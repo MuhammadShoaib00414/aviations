@@ -204,7 +204,7 @@ class AircraftController extends Controller
     public function airlineAircraftRegIndex($id)
     {
         $other_operators = OtherOperator::all();
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao',  'picture',)->get();
+        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao',  'picture')->get();
         $engines = Engine::all();
         $subfleets = SubFleet::select('id', 'name','airline_id')->where('airline_id',$id)->get();
 
@@ -913,7 +913,7 @@ class AircraftController extends Controller
         $sheetData = $spreadsheet->getActiveSheet()->toArray(null, true, true, true);
 
         // Get Airline ID
-        
+
         $iata =  'A3';
         $airline = Airline::where('iata', $iata)->first();
         $airline_id = !empty($airline)?$airline->id:null;
@@ -936,7 +936,7 @@ class AircraftController extends Controller
             //            $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
 
             //            dd($aircraft_reg,$aircraft_name);
-            
+
             $cabin_configuration = $row['C'];
             $date_registered = $row['D'];
 
@@ -1068,6 +1068,51 @@ class AircraftController extends Controller
         }
 
         return response()->json(['data' => $aircraft]);
+    }
+
+    public function storeSetData(Request $request)
+    {
+
+
+        $aircraft_master = MasterAircraftType::where('name', $request->name)
+            ->where('iata', $request->iata)
+            ->where('icao', $request->icao)
+            ->first();
+
+        if (!$aircraft_master) {
+            $aircraft_master = MasterAircraftType::create([
+                'name' => $request->name,
+                'iata' => $request->iata,
+                'icao' => $request->icao,
+            ]);
+        }
+
+        $aircraftData = $request->aircraft_type_id;
+
+        $firstAircraftId = $request->aircraft_type_id[0];
+        $aircraft = AircraftType::find($firstAircraftId);
+
+        if ($aircraft) {
+            $air = AircraftType::create([
+                'name' => $request->name,
+                'airline_id' => $aircraft->airline_id,
+                'aircraft_type_master_id' => $aircraft_master->id,
+                'iata_name' => $request->iata,
+                'icao' => $request->icao,
+                'config_a' => $aircraft->config_a,
+                'config_c' => $aircraft->config_c,
+                'config_w' => $aircraft->config_w,
+                'config_y' => $aircraft->config_y,
+            ]);
+
+            // If you want to assign this new parent to all old aircraft IDs:
+            AircraftType::whereIn('id', $request->aircraft_type_id)->update(['parent' => $air->id]);
+        }
+
+
+
+        return response()->json(['message' => 'Data saved successfully']);
+
     }
 
     //    public function storeUploadAircraft(Request $request)

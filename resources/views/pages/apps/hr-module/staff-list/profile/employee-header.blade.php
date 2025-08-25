@@ -212,20 +212,17 @@
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center align-items-center flex-column">
-                            @php
-                                if (isset($employee->user) && !empty($employee->user->avatar)) {
-                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
-                                } else {
-                                    // Check gender and set default image
-                                    if ($employee->gender != null && $employee->gender->name === 'Male') {
-                                        $profileImage = asset('uploads/avatar/male.jpg');
-                                    } elseif ($employee->gender != null && $employee->gender->name === 'Female') {
-                                        $profileImage = asset('uploads/avatar/female.jpg');
-                                    } else {
-                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
-                                    }
-                                }
+                           @php
+                               \Log::info($employee->gender);
+                               \Log::info($employee->gender == 'Female');
+                                $profileImage = asset(
+                                    'uploads/avatar/' . (
+                                        $employee->user?->avatar
+                                            ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')
+                                    )
+                                );
                             @endphp
+
                             <div
                                 class="profile-container position-relative w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 <!-- Profile Image -->

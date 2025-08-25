@@ -275,6 +275,7 @@
             <div class="tab-content p-0" id="myTabContent">
                 <div class="container ">
                     <div class="tab-pane fade show active" id="kt_tab_pane_0" role="tabpanel">
+                    {{-- FLT Information - Loaded initially --}}
                         <div class="flight-info-header p-0" style="padding:0px; background-color: #ffffff">
                             <table class="table-responsive flight-details" style="width: 38%;"
                                 id="flight-details-table">
@@ -1476,397 +1477,157 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_1" role="tabpanel">
-                        {{-- PRL --}}
-                        @forelse($flight_messages->where('message_type','PRL') as $message)
-                            <div class="popupYellowBody mt-2 prl-body p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- PRL - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 prl-body p-3 mb-2">No PRL data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading PRL data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_2" role="tabpanel">
-                        {{-- PNL --}}
-                        @forelse($flight_messages->where('message_type','PNL') as $message)
-                            <div class="popupYellowBody mt-2  p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- PNL - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 p-3 mb-2" style="background: white">No PNL data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading PNL data...</p>
+                        </div>
                     </div>
-                    <div class="tab-pane fade " id="kt_tab_pane_3" role="tabpanel">
-                        {{-- LDM --}}
-                        @forelse($flight_messages->where('message_type','LDM') as $message)
-                            <div class="popupYellowBody mt-2 ldm-body p-3 mb-2">
-                                {!! nl2br(utf8_decode($message['message'])) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    <div class="tab-pane fade" id="kt_tab_pane_3" role="tabpanel">
+                        {{-- LDM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 ldm-body p-3 mb-2">No LDM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading LDM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_4" role="tabpanel">
-                        {{-- MVT --}}
-                        <div class="row mt-3">
-                            <div class="col">
-                                <div class="upperHead d-flex">
-                                    <div class="square1 mt-1"></div> &nbsp;- Departure
-                                </div>
-                                <div id="departure-msg">
-                                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
-                                        <div class="departureBody p-3 mb-2" style="position: relative;">
-                                            {!! nl2br($mvt_message['message']) !!}
-                                            @if ($mvt_message['merge_message'])
-                                                <hr>
-                                                Source: {{ $mvt_message['merge_message']['source'] }}<br>
-                                                Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
-                                                Updated:
-                                                {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                            @endif
-                                            <hr>
-                                            Source: {{ $mvt_message['source'] }}<br>
-                                            Received: {{ $mvt_message['received_datetime'] }}<br>
-                                            Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
-
-                                        </div>
-                                    @empty
-                                    @endforelse
-                                </div>
+                        {{-- MVT - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                            <div class="col">
-                                <div class="upperHead d-flex">
-                                    <div class="square2 mt-1"></div>&nbsp; - Arrival
-                                </div>
-                                <div id="arrival-msg">
-                                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
-                                        <div class="arrivalBody p-3 mb-2" style="position: relative;">
-                                            {!! nl2br($mvt_message['message']) !!}
-                                            @if ($mvt_message['merge_message'])
-                                                <hr>
-                                                Source: {{ $mvt_message['merge_message']['source'] }}<br>
-                                                Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
-                                                Updated:
-                                                {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                            @endif
-                                            <hr>
-                                            Source: {{ $mvt_message['source'] }}<br>
-                                            Received: {{ $mvt_message['received_datetime'] }}<br>
-                                            Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
-                                            <hr>
-                                        </div>
-                                    @empty
-                                    @endforelse
-                                </div>
-                            </div>
+                            <p class="mt-2">Loading MVT data...</p>
                         </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_5" role="tabpanel">
-                        {{-- LIR --}}
-                        @forelse($flight_messages->where('message_type','LIR') as $message)
-                            <div class="popupYellowBody mt-2 lir-body p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- LIR - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading LIR data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_6" role="tabpanel">
-                        {{-- LDS --}}
-                        @forelse($flight_messages->where('message_type','LDS') as $message)
-                            <div class="popupYellowBody mt-2 lds-body p-3 mb-2">
-                                <pre class="bg-transparent fs-8">{!! $message['message'] !!}</pre>
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- LDS - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 lds-body p-3 mb-2">No LDS data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading LDS data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_7" role="tabpanel">
-                        {{-- NOTOC --}}
-                        @forelse($flight_messages->where('message_type','NOTOC') as $message)
-                            <div class="popupYellowBody mt-2 notoc-body p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- NOTOC - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 notoc-body p-3 mb-2">No NOTOC data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading NOTOC data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_8" role="tabpanel">
-                        {{-- CPM --}}
-                        @forelse($flight_messages->where('message_type','CPM') as $message)
-                            <div class="popupYellowBody mt-2 cpm-body p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- CPM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 cpm-body p-3 mb-2">No CPM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading CPM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_9" role="tabpanel">
-                        {{-- PAL CAL --}}
-                        @forelse($flight_messages->whereIn('message_type',['PAL','CAL']) as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- PAL CAL - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 pal-body p-3 mb-2">No PAL/CAL data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading PAL CAL data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_10" role="tabpanel">
-                        {{-- PSM --}}
-                        @forelse($flight_messages->where('message_type','PSM') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- PSM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 psm-body p-3 mb-2">No PSM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading PSM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_11" role="tabpanel">
-                        {{-- PTM --}}
-                        @forelse($flight_messages->where('message_type','PTM') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- PTM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 ptm-body p-3 mb-2">No PTM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading PTM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_12" role="tabpanel">
-                        {{-- UCM --}}
-                        @forelse($flight_messages->where('message_type','UCM') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- UCM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 ucm-body p-3 mb-2">No UCM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading UCM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_13" role="tabpanel">
-                        {{-- TPM --}}
-                        @forelse($flight_messages->where('message_type','TPM') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- TPM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 tpm-body p-3 mb-2">No TPM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading TPM data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_14" role="tabpanel">
-                        {{-- CREW --}}
-                        @forelse($flight_messages->where('message_type','CREW') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- CREW - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 crew-body p-3 mb-2">No CREW data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading CREW data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_15" role="tabpanel">
-                        {{-- OTHS --}}
-                        @forelse($flight_messages->where('message_type','OTHS') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- OTHS - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 oths-body p-3 mb-2">No OTHS data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading OTHS data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_16" role="tabpanel">
-                        {{-- SOD --}}
-                        @forelse($flight_messages->where('message_type','SOD') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- SOD - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-
-
-                            @include('partials/modals/sod-modals')
-                        @endforelse
+                            <p class="mt-2">Loading SOD data...</p>
+                        </div>
                     </div>
                     <div class="tab-pane fade" id="kt_tab_pane_17" role="tabpanel">
-                        {{-- SOD --}}
-                        @forelse($flight_messages->where('message_type','ACDM') as $message)
-                            <div class="arrivalBody p-3 mb-2">
-                                {!! nl2br($message['message']) !!}
-                                @if ($message['merge_message'])
-                                    <hr>
-                                    Source: {{ $message['merge_message']['source'] }}<br>
-                                    Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $message['source'] }}<br>
-                                Received: {{ $message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        {{-- ACDM - Lazy Loaded --}}
+                        <div class="lazy-loading-placeholder p-3 text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        @empty
-                            <div class=" mt-2 acdm-body p-3 mb-2">No ACDM data available</div>
-                        @endforelse
+                            <p class="mt-2">Loading ACDM data...</p>
+                        </div>
                     </div>
                 </div>
             </div>

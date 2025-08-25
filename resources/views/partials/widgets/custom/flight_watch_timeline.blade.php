@@ -748,9 +748,28 @@
 
         let popupController = null;
         let flightInfoController = null;
+        let isModalOpen = false;
+        let lastClickTime = 0;
+        const CLICK_DEBOUNCE_MS = 500; // Prevent multiple clicks within 500ms
 
         async function openModal(flightId) {
+            // Prevent multiple rapid clicks
+            const now = Date.now();
+            if (now - lastClickTime < CLICK_DEBOUNCE_MS) {
+                console.log('Click debounced, ignoring rapid clicks');
+                return;
+            }
+            lastClickTime = now;
+
+            // Prevent opening multiple modals
+            if (isModalOpen) {
+                console.log('Modal already open, ignoring click');
+                return;
+            }
+
             try {
+                isModalOpen = true;
+                
                 // Abort any previous popup request
                 if (popupController) popupController.abort();
                 popupController = new AbortController();
@@ -762,14 +781,12 @@
                 const flightDetailsModal = new bootstrap.Modal(document.getElementById('kt_modal_scrollable_2'));
                 flightDetailsModal.show();
 
-                // Fetch popup HTML
-                const popupResponse = await fetch("api/flight-watch/ajax-get-popup", {
-                    method: "POST",
+                // Use optimized endpoint with caching
+                const popupResponse = await fetch(`api/flight-watch/optimized-popup?flightId=${flightId}`, {
+                    method: "GET",
                     headers: {
-                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                        "Content-Type": "application/json"
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
                     },
-                    body: JSON.stringify({ flightId }),
                     signal: popupController.signal
                 });
 
@@ -787,6 +804,8 @@
                     console.error("Popup fetch error:", error);
                     $(".popupHtmlContent").html("<div class='text-danger p-4'>Failed to load data.</div>");
                 }
+            } finally {
+                isModalOpen = false;
             }
         }
 
@@ -799,13 +818,13 @@
                 const container = jQuery('.flighInfoHtmlContent');
                 container.empty().html('<div id="loader2" class="text-center py-3">Loading info...</div>');
 
-                const infoResponse = await fetch("api/flight-watch/ajax-get-flight-info", {
-                    method: "POST",
+                // Use optimized endpoint with caching
+                const infoResponse = await fetch(`api/flight-watch/optimized-flight-info?flightId=${flightId}`, {
+                    method: "GET",
                     headers: {
                         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                        "Content-Type": "application/json"
+                        "X-Requested-With": "XMLHttpRequest"
                     },
-                    body: JSON.stringify({ flightId }),
                     signal: flightInfoController.signal
                 });
 
@@ -828,6 +847,19 @@
                 }
             }
         }
+
+        // Reset modal state when modal is closed
+        $(document).on('hidden.bs.modal', '#kt_modal_scrollable_2', function () {
+            isModalOpen = false;
+            if (popupController) {
+                popupController.abort();
+                popupController = null;
+            }
+            if (flightInfoController) {
+                flightInfoController.abort();
+                flightInfoController = null;
+            }
+        });
 
         function initializeFlightInfoPlugins() {
             $('.flighInfoHtmlContent select[data-control="select2"]').select2();
@@ -1212,6 +1244,97 @@
                 $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().fixedHeader?.adjust();
             }, 200); // delay can be adjusted
         });
+
+        // Lazy loading for flight details popup tabs
+        $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function (e) {
+            const targetId = $(e.target).attr('href');
+            const tabPane = $(targetId);
+            
+            // Check if this is a lazy loading placeholder
+            if (tabPane.find('.lazy-loading-placeholder').length > 0) {
+                const flightId = getCurrentFlightId();
+                const tabType = getTabTypeFromId(targetId);
+                
+                if (flightId && tabType) {
+                    loadTabContent(flightId, tabType, targetId);
+                }
+            }
+        });
+
+        // Function to get current flight ID from modal
+        function getCurrentFlightId() {
+            const modal = $('.modal.show');
+            if (modal.length > 0) {
+                // Try to get flight ID from modal data or URL
+                const flightDataApiResponses = modal.find('.flightDataApiResponses');
+                if (flightDataApiResponses.length > 0) {
+                    return flightDataApiResponses.attr('data-id');
+                }
+            }
+            return null;
+        }
+
+        // Function to get tab type from tab ID
+        function getTabTypeFromId(tabId) {
+            const tabTypeMap = {
+                '#kt_tab_pane_1': 'prl',
+                '#kt_tab_pane_2': 'pnl',
+                '#kt_tab_pane_3': 'ldm',
+                '#kt_tab_pane_4': 'mvt',
+                '#kt_tab_pane_5': 'lir',
+                '#kt_tab_pane_6': 'lds',
+                '#kt_tab_pane_7': 'notoc',
+                '#kt_tab_pane_8': 'cpm',
+                '#kt_tab_pane_9': 'pal_cal',
+                '#kt_tab_pane_10': 'psm',
+                '#kt_tab_pane_11': 'ptm',
+                '#kt_tab_pane_12': 'ucm',
+                '#kt_tab_pane_13': 'tpm',
+                '#kt_tab_pane_14': 'crew',
+                '#kt_tab_pane_15': 'oths',
+                '#kt_tab_pane_16': 'sod',
+                '#kt_tab_pane_17': 'acdm'
+            };
+            return tabTypeMap[tabId] || null;
+        }
+
+        // Function to load tab content via AJAX
+        function loadTabContent(flightId, tabType, targetId) {
+            const tabPane = $(targetId);
+            const placeholder = tabPane.find('.lazy-loading-placeholder');
+            
+            // Show loading state
+            placeholder.html(`
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading ${tabType.toUpperCase()} data...</p>
+            `);
+
+            // Make AJAX request
+            $.ajax({
+                url: baseUrl + '/api/flight-watch/lazy-tab-content',
+                method: 'GET',
+                data: {
+                    flightId: flightId,
+                    tabType: tabType
+                },
+                success: function(response) {
+                    // Replace placeholder with actual content
+                    tabPane.html(response);
+                },
+                error: function(xhr, status, error) {
+                    // Show error state
+                    placeholder.html(`
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Failed to load ${tabType.toUpperCase()} data
+                            <br><small>${error}</small>
+                        </div>
+                    `);
+                }
+            });
+        }
 
         {{-- function my_method() {
             var now = new Date();

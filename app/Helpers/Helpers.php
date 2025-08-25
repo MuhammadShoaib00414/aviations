@@ -4607,15 +4607,31 @@ if (!function_exists('check_msg_available')) {
     function check_msg_available($flight_messages, $type)
     {
         $style = '';
-        if (is_array($type)) {
-            if (!empty($flight_messages) and $flight_messages->whereIn('message_type', $type)->count() > 0) {
-                $style = 'style="background: #6bf106;"';
+        
+        // Handle both arrays and collections
+        if (is_array($flight_messages)) {
+            if (is_array($type)) {
+                if (!empty($flight_messages) && collect($flight_messages)->whereIn('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
+            } else {
+                if (!empty($flight_messages) && collect($flight_messages)->where('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
             }
         } else {
-            if (!empty($flight_messages) and $flight_messages->where('message_type', $type)->count() > 0) {
-                $style = 'style="background: #6bf106;"';
+            // Handle Eloquent collections
+            if (is_array($type)) {
+                if (!empty($flight_messages) && $flight_messages->whereIn('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
+            } else {
+                if (!empty($flight_messages) && $flight_messages->where('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
             }
         }
+        
         return $style;
     }
 }
@@ -13449,6 +13465,7 @@ if (!function_exists('insertCRFFlight')) {
                     return $valueDate >= $dateParameter && $valueDate <= $dateParameterEnd;
                 });
             }
+
             if ($data->isNotEmpty()) {
                 $pattern = '/\((.*?)\)/';
                 $data = $data->map(function ($item) use ($pattern) {
@@ -13484,7 +13501,6 @@ if (!function_exists('insertCRFFlight')) {
                     $item['eta'] = $new_eta;
                     return $item;
                 });
-
                 if ($data) {
                     foreach ($data as $k => $datum) {
                         $update_data = [];
@@ -13537,7 +13553,8 @@ if (!function_exists('insertCRFFlight')) {
                         $airline_id = $airline->id ?? 0;
                         if ($airline_id < 1) {
                             \Log::info("Airline not available " . $flight_info);
-                            return false;
+                            continue;
+                            // return false;
                         }
 
                         $is_exist = Flight::where('flight_info', $flight_info)
@@ -13563,8 +13580,9 @@ if (!function_exists('insertCRFFlight')) {
                         if (empty($is_exist)) {
                             $isValid = airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id);
                             if (!$isValid) {
-                                \Log::info("Not handling flight: " . $flight_info);
-                                return false;
+                                \Log::info("Not handling flight: " . $flight_info.' '.$datum['from'].' -> '.$datum['to']);
+                                continue;
+                                // return false;
                             }
 
                             $update_data = [

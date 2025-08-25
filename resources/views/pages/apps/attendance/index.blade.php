@@ -128,7 +128,7 @@
 
         </div>
     </div>
-    <div class="data-table table-responsive">
+    <div class="data-table">
         <div id="airline-service-container">
             <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
                 <thead>

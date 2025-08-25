@@ -1325,6 +1325,204 @@ private function calculateFlightInfo($schedule)
             'flights', 'startDate', 'endDate'));
     }
 
+    /**
+     * Optimized version of getFlightPopup with caching and reduced queries
+     */
+    public function getOptimizedFlightPopup(Request $request)
+    {
+        $flight_id = $request->get('flightId');
+        
+        // Generate cache key for this specific flight popup
+        $cacheKey = "flight_popup_{$flight_id}";
+        
+        return Cache::remember($cacheKey, 300, function () use ($flight_id, $request) {
+            $view = $this->fetchOptimizedFlightPopupData($flight_id, $request);
+            // Render the view to HTML string to avoid serialization issues
+            return $view->render();
+        });
+    }
+
+    /**
+     * Fetch optimized flight popup data with reduced queries
+     */
+    private function fetchOptimizedFlightPopupData($flight_id, $request)
+    {
+        // Define current_flight_id for the view
+        $current_flight_id = $flight_id;
+        
+        // Cache handling airports for 1 hour
+        $h_airports = Cache::remember('h_airports', 3600, function() {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+
+        // Optimized flight query with selective relationships
+        $flightSchedules = Flight::with([
+            'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
+            'departureAirport:id,country_id,name,city,icao_code,iata_code,timezone',
+            'arrivalAirport:id,country_id,name,city,icao_code,iata_code,timezone',
+            'aircraft:id,name,aircraft_type_id',
+            'aircraft.aircraftType:id,icao,iata_name,config_a,config_c,config_w,config_y'
+        ])
+        ->where('id', $flight_id)
+        ->select([
+            'id', 'call_sign', 'note_1', 'note_2', 'aircraft_id', 'aircraft_type_id',
+            'airline_id', 'flight_datetime', 'departure_airport_id', 'arrival_airport_id',
+            'scheduled_departure_time', 'std_offset', 'scheduled_arrival_time', 'sta_offset',
+            'flight_info', 'flight_day', 'std', 'pta', 'etd', 'atd', 'update_atd', 'abn',
+            'sta', 'eta', 'tdn', 'ata', 'update_ata', 'etot', 'ptd', 'tsat', 'tobt',
+            'ctot', 'eibt', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual',
+            'pax_mvt_total', 'pax_mvt_inf', 'pax_inf_actual', 'pax_adults_actual',
+            'pax_m_actual', 'pax_f_actual', 'pax_ch_actual', 'cmp_total_wt', 'cmp_1_wt',
+            'cmp_2_wt', 'cmp_3_wt', 'cmp_4_wt', 'cmp_5_wt', 'baggage', 'baggage_pcs',
+            'cargo', 'cargo_pcs', 'mail', 'mail_pcs', 'fuel', 'capacity_f', 'capacity_w',
+            'capacity_y', 'capacity_c', 'capacity_r', 'crew', 'deadhead_crew', 'cargo_in_cabin',
+            'eic', 'eic_pcs', 'transit', 'transit_pcs', 'pax_a_booked', 'pax_c_booked',
+            'pax_w_booked', 'pax_y_booked', 'pax_inf_booked', 'capacity_s', 'capacity_m',
+            'capacity_j', 'route'
+        ])
+        ->first();
+
+        if (!$flightSchedules) {
+            return response()->json(['error' => 'Flight not found'], 404);
+        }
+
+        $flight_details = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+
+        // Optimized messages query - limit to recent messages and cache
+        $messagesCacheKey = "flight_messages_{$flight_id}";
+        $flight_messages = Cache::remember($messagesCacheKey, 60, function () use ($flight_id) {
+            return Messages::with('mergeMessage')
+                ->where('flight_id', $flight_id)
+                ->orderBy('received_datetime', 'DESC')
+                ->limit(50) // Limit to recent messages
+                ->get()
+                ->toArray();
+        });
+        
+        // Convert array back to Collection for Blade template compatibility
+        $flight_messages = collect($flight_messages);
+
+        // Optimized delays query with caching
+        $delaysCacheKey = "flight_delays_{$flight_id}";
+        $flight_delays = Cache::remember($delaysCacheKey, 300, function () use ($flight_id) {
+            $delays = FlightDelays::where('flight_id', $flight_id)->get();
+            $processed = [];
+            
+            foreach ($delays as $delay) {
+                if (!isset($processed[$delay->delay_code]) || 
+                    $processed[$delay->delay_code]->created_at < $delay->created_at) {
+                    $processed[$delay->delay_code] = $delay;
+                }
+            }
+            
+            return $processed;
+        });
+
+        // Determine tab based on handling airports
+        $tab = "all";
+        if (in_array($flightSchedules->departure_airport_id, $h_airports)) {
+            $tab = "departure";
+        } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
+            $tab = "arrival";
+        }
+
+        // Cache roster services for 1 hour
+        $groupedFlightRosters = Cache::remember('roster_services', 3600, function () {
+            return RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+        });
+
+        // Optimized airline SLA queries with caching
+        $airport_id = $flight_details['departure_airport_id'];
+        $datetime = $flight_details['flight_datetime'];
+        $date = Carbon::parse($datetime)->format('Y-m-d');
+        $startDate = Carbon::parse($date . ' 00:00:00');
+        $endDate = Carbon::parse($date . ' 11:59:59');
+
+        $slaCacheKey = "flight_sla_{$flight_id}_{$airport_id}";
+        $flights = Cache::remember($slaCacheKey, 300, function () use ($flight_id, $airport_id) {
+            // Optimized single query instead of three UNION queries
+            return DB::table('flights')
+                ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+                ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+                ->select([
+                    'airline_sla.service_id as airline_sla_service_id',
+                    'flights.id as flight_id',
+                    'airline_sla_services.turn_report_type',
+                    'airline_sla_services.turn_release_type',
+                    'airline_sla_services.turn_release_time',
+                    'airline_sla_services.turn_report_time',
+                    'flights.master_id',
+                    'airline_sla_services.turn_staff_req',
+                    'airline_sla_services.arr_staff_req',
+                    'airline_sla_services.dep_staff_req',
+                    'flights.itinerary',
+                    'flights.scheduled_arrival_time',
+                    'flights.sta',
+                    'flights.eta',
+                    'flights.ata',
+                    'flights.std',
+                    'flights.etd',
+                    'flights.atd',
+                    'flights.scheduled_departure_time',
+                    'flights.flight_info',
+                    'flights.airline_id',
+                    'airline_sla_services.abbr',
+                    'airline_sla_services.id AS service_id',
+                    'airline_sla_services.departure_service',
+                    'airline_sla_services.arrival_service',
+                    'airline_sla_services.turnaround_service',
+                    'airline_sla_services.dep_release_time',
+                    'airline_sla_services.dep_report_time',
+                    'airline_sla_services.arr_report_time',
+                    'airline_sla_services.arr_release_time',
+                    'airline_sla_services.arr_report_type',
+                    'airline_sla_services.arr_release_type',
+                    'airline_sla_services.dep_report_type',
+                    'airline_sla_services.dep_release_type'
+                ])
+                ->where('flights.id', $flight_id)
+                ->where('airline_sla.airport_id', $airport_id)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status', '!=', 'Removed')
+                ->whereNull('flights.deleted_at')
+                ->where(function ($query) {
+                    $query->where('airline_sla_services.dep_staff_req', '>=', 1)
+                          ->orWhere('airline_sla_services.arr_staff_req', '>=', 1)
+                          ->orWhere('airline_sla_services.turn_staff_req', '>=', 1);
+                })
+                ->get();
+        });
+
+        return view('partials.modals.flight_details_popup_data', compact(
+            'flight_details', 'flight_messages', 'flight_delays', 'tab',
+            'groupedFlightRosters', 'current_flight_id', 'flights', 'startDate', 'endDate'
+        ));
+    }
+
+    /**
+     * Clear flight popup cache for a specific flight
+     */
+    public function clearFlightPopupCache(Request $request): JsonResponse
+    {
+        $flight_id = $request->get('flightId');
+        
+        if ($flight_id) {
+            Cache::forget("flight_popup_{$flight_id}");
+            Cache::forget("flight_messages_{$flight_id}");
+            Cache::forget("flight_delays_{$flight_id}");
+            Cache::forget("flight_sla_{$flight_id}_*");
+        } else {
+            // Clear all flight popup related cache
+            $keys = Cache::get('flight_popup_cache_keys', []);
+            foreach ($keys as $key) {
+                Cache::forget($key);
+            }
+            Cache::forget('flight_popup_cache_keys');
+        }
+        
+        return response()->json(['success' => true, 'message' => 'Flight popup cache cleared']);
+    }
+
 
     public function addNewFormPopup(Request $request)
     {
@@ -2515,6 +2713,185 @@ private function calculateFlightInfo($schedule)
                 'departure_airport'
             )
         );
+    }
+
+    /**
+     * Optimized flight info endpoint with caching and reduced queries
+     */
+    public function getOptimizedFlightInfo(Request $request)
+    {
+        $flightId = $request->get('flightId');
+        
+        if (!$flightId) {
+            return response()->json(['error' => 'Flight ID is required'], 400);
+        }
+
+        // Cache key for this specific flight's info
+        $cacheKey = "optimized_flight_info_{$flightId}";
+        
+        return Cache::remember($cacheKey, 300, function () use ($flightId, $request) {
+            return $this->fetchOptimizedFlightInfoData($flightId, $request);
+        });
+    }
+
+    /**
+     * Fetch optimized flight info data with minimal queries
+     */
+    private function fetchOptimizedFlightInfoData($flightId, $request)
+    {
+        // Get flight with minimal relationships
+        $flightSchedules = Flight::with([
+            'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
+            'departureAirport:id,country_id,name,city,icao_code,iata_code,handling_airport',
+            'arrivalAirport:id,country_id,name,city,icao_code,iata_code,handling_airport',
+            'aircraft:id,name,aircraft_type_id,config_a,config_c,config_w,config_y',
+            'aircraft.aircraftType:id,icao,iata_name,airline_id',
+            'departureAirport.country:id,name',
+            'arrivalAirport.country:id,name',
+            'aircraftType:id,icao,iata_name,airline_id'
+        ])
+        ->where('id', $flightId)
+        ->select([
+            'id', 'aircraft_id', 'aircraft_type_id', 'airline_id', 'flight_datetime',
+            'departure_airport_id', 'flight_number_id', 'master_id', 'arrival_airport_id',
+            'scheduled_departure_time', 'scheduled_arrival_time', 'flight_info', 'flight_day',
+            'std', 'pta', 'etd', 'atd', 'abn', 'sta', 'eta', 'tdn', 'ata', 'pax_a_actual',
+            'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_mvt_total', 'pax_mvt_inf',
+            'pax_inf_actual', 'pax_adults_actual', 'pax_m_actual', 'pax_f_actual',
+            'pax_jmp_actual', 'pax_ch_actual', 'cmp_total_wt', 'cmp_1_wt', 'cmp_2_wt',
+            'cmp_3_wt', 'cmp_4_wt', 'cmp_5_wt', 'baggage', 'baggage_pcs', 'cargo',
+            'cargo_pcs', 'mail', 'mail_pcs', 'eic_pcs', 'transit_pcs', 'transit', 'eic',
+            'fuel', 'capacity_f', 'capacity_w', 'capacity_y', 'capacity_c', 'capacity_r',
+            'crew', 'deadhead_crew', 'cargo_in_cabin', 'call_sign', 'gate', 'gate_dep',
+            'pos', 'etot', 'ptd', 'ctot', 'tobt', 'eibt', 'tsat', 'flight_special',
+            'flight_booking_status', 'flight_schedule_info', 'flight_docs_check',
+            'flight_ramp', 'flight_other', 'ckin_desk_used', 'ckin_desk_no',
+            'pax_a_booked', 'pax_c_booked', 'pax_w_booked', 'pax_y_booked',
+            'pax_inf_booked', 'note_1', 'note_2', 'capacity_s', 'capacity_m', 'capacity_j'
+        ])
+        ->first();
+
+        if (!$flightSchedules) {
+            return response()->json(['error' => 'Flight not found'], 404);
+        }
+
+        $flight_details = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+
+        // Cache airlines data for 1 hour
+        $airlines = Cache::remember('active_airlines', 3600, function () {
+            return Airline::query()
+                ->select('id', 'name', 'icao', 'iata')
+                ->where('active', '=', 'Y')
+                ->orderByRaw('ISNULL(name), name ASC')
+                ->get();
+        });
+
+        // Cache aircraft types for this airline
+        $aircraftTypesCacheKey = "aircraft_types_airline_{$flight_details['airline_id']}";
+        $aircraftTypes = Cache::remember($aircraftTypesCacheKey, 1800, function () use ($flight_details) {
+            return AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')
+                ->orderBy('name', 'asc')
+                ->where('airline_id', $flight_details['airline_id'])
+                ->get();
+        });
+
+        // Cache aircrafts for this airline
+        $aircraftsCacheKey = "aircrafts_airline_{$flight_details['airline_id']}";
+        $aircrafts = Cache::remember($aircraftsCacheKey, 1800, function () use ($flight_details) {
+            return Aircraft::select('id', 'name', 'mvt_name')
+                ->orderBy('name', 'asc')
+                ->where('airline_id', $flight_details['airline_id'])
+                ->get();
+        });
+
+        // Cache TRC data for this flight
+        $trcCacheKey = "trc_flight_{$flightId}";
+        $trc = Cache::remember($trcCacheKey, 300, function () use ($flightId) {
+            return TRC::where('flight_id', $flightId)->first();
+        });
+
+        // Cache CKIN data for this flight
+        $ckinCacheKey = "ckin_flight_{$flightId}";
+        $ckin = Cache::remember($ckinCacheKey, 300, function () use ($flightId) {
+            return CKIN::where('flight_id', $flightId)->orderBy('id', 'desc')->first();
+        });
+
+        // Cache flight numbers for this airline
+        $flightNumbersCacheKey = "flight_numbers_airline_{$flight_details['airline_id']}";
+        $flight_numbers = Cache::remember($flightNumbersCacheKey, 1800, function () use ($flight_details) {
+            return FlightNumber::with(['departureAirport:id,iata_code', 'arrivalAirport:id,iata_code'])
+                ->where('airline_id', $flight_details['airline_id'])
+                ->get();
+        });
+
+        // Cache flight delays for this flight
+        $flightDelaysCacheKey = "flight_delays_{$flightId}";
+        $flight_delays_master = Cache::remember($flightDelaysCacheKey, 300, function () use ($flightId) {
+            return FlightDelays::where('flight_id', $flightId)->get();
+        });
+
+        // Process flight delays
+        $flight_delays = [];
+        foreach ($flight_delays_master as $flight_delay) {
+            if (isset($flight_delays[$flight_delay->delay_code])) {
+                if ($flight_delays[$flight_delay->delay_code]->created_at < $flight_delay->created_at) {
+                    $flight_delays[$flight_delay->delay_code] = $flight_delay;
+                }
+            } else {
+                $flight_delays[$flight_delay->delay_code] = $flight_delay;
+            }
+        }
+
+        // Cache airports data
+        $airport = Cache::remember('airports_basic', 3600, function () {
+            return Airport::select('id', 'iata_code', 'icao_code')->get();
+        });
+
+        // Render the view to HTML string
+        $view = view(
+            'partials.widgets.custom.flight_information_data',
+            compact(
+                'flight_details',
+                'airlines',
+                'aircraftTypes',
+                'aircrafts',
+                'flight_numbers',
+                'flight_delays',
+                'trc',
+                'airport'
+            )
+        );
+
+        return $view->render();
+    }
+
+    /**
+     * Clear flight info cache for a specific flight
+     */
+    public function clearFlightInfoCache(Request $request): JsonResponse
+    {
+        $flightId = $request->get('flightId');
+        
+        if (!$flightId) {
+            return response()->json(['error' => 'Flight ID is required'], 400);
+        }
+
+        $cacheKeys = [
+            "optimized_flight_info_{$flightId}",
+            "trc_flight_{$flightId}",
+            "ckin_flight_{$flightId}",
+            "flight_delays_{$flightId}"
+        ];
+
+        foreach ($cacheKeys as $key) {
+            Cache::forget($key);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => "Flight info cache cleared for flight {$flightId}",
+            'cleared_keys' => $cacheKeys
+        ]);
     }
 
     public function flightDetail(Request $request)
@@ -5608,5 +5985,440 @@ private function calculateFlightInfo($schedule)
         }
         return $result;
     }
+
+    /**
+     * Optimized method for fetching flight data with better performance
+     */
+    public function getOptimizedFlights(Request $request): JsonResponse
+    {
+        // Cache key based on request parameters
+        $cacheKey = $this->generateCacheKey($request);
+        
+        return Cache::remember($cacheKey, 300, function () use ($request) {
+            return $this->fetchOptimizedFlightData($request);
+        });
+    }
+
+    private function generateCacheKey(Request $request): string
+    {
+        $params = [
+            'start_date' => $request->get('start_date'),
+            'end_date' => $request->get('end_date'),
+            'airline' => $request->get('airline'),
+            'airport' => $request->get('airport')
+        ];
+        
+        return 'optimized_flights_' . md5(serialize($params));
+    }
+
+    private function fetchOptimizedFlightData(Request $request): JsonResponse
+    {
+        // Cache handling airports for 1 hour
+        $hAirports = Cache::remember('h_airports', 3600, function() {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+
+        $currentDate = Carbon::now();
+        $startDate = Carbon::parse($request->get('start_date', $currentDate->startOfDay()));
+        $endDate = Carbon::parse($request->get('end_date', $currentDate->endOfDay()));
+        $airlineId = $request->get('airline');
+        $airportId = $request->get('airport');
+
+        // Optimized query with minimal data selection
+        $query = FlightSequences::select([
+            'id', 'flight_id', 'airline_id', 'departure_airport_id',
+            'arrival_airport_id', 'scheduled_departure_time',
+            'scheduled_arrival_time', 'flight_info'
+        ])
+        ->with([
+            'flight:id,status,std,etd,atd,sta,eta,ata,gate,gate_dep,flight_datetime,ckin_num,update_atd,update_ata,etot,pta,abn,tdn',
+            'airline:id,name,picture',
+            'departureAirport:id,iata_code',
+            'arrivalAirport:id,iata_code'
+        ])
+        ->whereHas('flight', fn($query) => $query->where('status', '!=', 'Removed'))
+        ->whereHas('airline')
+        ->where(function($query) use ($startDate, $endDate) {
+            $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
+                  ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
+        });
+
+        // Apply filters
+        if ($airportId) {
+            $query->where(function ($subQuery) use ($airportId) {
+                $subQuery->whereIn('departure_airport_id', $airportId)
+                         ->orWhereIn('arrival_airport_id', $airportId);
+            });
+        }
+
+        if ($airlineId) {
+            $query->where('airline_id', $airlineId);
+        }
+
+        // Optimized ordering for handling airports
+        if (!empty($hAirports)) {
+            $query->orderByRaw("
+                CASE
+                    WHEN arrival_airport_id IN (" . implode(',', $hAirports) . ")
+                    THEN scheduled_arrival_time
+                    WHEN departure_airport_id IN (" . implode(',', $hAirports) . ")
+                    THEN scheduled_departure_time
+                END ASC
+            ");
+        }
+
+        $flightSchedules = $query->get();
+
+        // Process data efficiently
+        $departureFlights = [];
+        $arrivalFlights = [];
+        $allFlights = [];
+
+        foreach ($flightSchedules as $schedule) {
+            $flightData = $this->processFlightSchedule($schedule, $hAirports, $startDate, $endDate);
+            
+            if ($flightData) {
+                $allFlights[] = $flightData;
+                
+                if (in_array($schedule->arrival_airport_id, $hAirports) && 
+                    Carbon::parse($schedule->scheduled_arrival_time)->between($startDate, $endDate)) {
+                    $arrivalFlights[] = $flightData;
+                }
+                
+                if (in_array($schedule->departure_airport_id, $hAirports) && 
+                    Carbon::parse($schedule->scheduled_departure_time)->between($startDate, $endDate)) {
+                    $departureFlights[] = $flightData;
+                }
+            }
+        }
+
+        return response()->json([
+            'flightTables' => [
+                'DEPARTURE' => $departureFlights,
+                'ARRIVAL' => $arrivalFlights,
+                'ALL' => $allFlights
+            ],
+            'success' => true,
+            'cached' => true,
+            'timestamp' => now()->toISOString()
+        ]);
+    }
+
+    private function processFlightSchedule($schedule, $hAirports, $startDate, $endDate): ?array
+    {
+        if (!$schedule->flight || !$schedule->airline) {
+            return null;
+        }
+
+        $departureTime = Carbon::parse($schedule->scheduled_departure_time);
+        $arrivalTime = Carbon::parse($schedule->scheduled_arrival_time);
+
+        // Optimized time calculations
+        $depTime = $this->calculateOptimizedDepartureTime($schedule);
+        $arrTime = $this->calculateOptimizedArrivalTime($schedule);
+        $delayInfo = $this->calculateOptimizedDelay($schedule);
+
+        // Gate calculation
+        $gate = '';
+        if (in_array($schedule->departure_airport_id, $hAirports)) {
+            $gate = $schedule->flight->gate ?? '';
+        } elseif (in_array($schedule->arrival_airport_id, $hAirports)) {
+            $gate = $schedule->flight->gate_dep ?? '';
+        }
+
+        return [
+            'flight_id' => $schedule->id,
+            'notes' => ($schedule->flight->status == "Cancelled") ? "Cancelled" : "",
+            'logo' => $schedule->airline->picture ?? '',
+            'ac_registration' => '<div class="w-100px d-flex justify-content-between"><div></div><div></div></div>',
+            'fltflt_no' => '<a href="/flight-tracker-history/' . $schedule->flight_id . '" target="_blank">' . $schedule->flight_info . '</a>',
+            'adep' => $schedule->departureAirport?->iata_code ?? '',
+            'ades' => $schedule->arrivalAirport?->iata_code ?? '',
+            'departure_date' => $this->formatTimestamp($departureTime),
+            'arrival_date' => $this->formatTimestamp($arrivalTime),
+            'pos' => ' ',
+            'gate' => $gate,
+            'ckin' => $schedule->flight->ckin_num ?: ' ',
+            'pax_string' => '', // Simplified for performance
+            'pax_total' => 0,   // Simplified for performance
+            'flight_delays' => $delayInfo['delays'],
+            'delayTime' => $delayInfo['delayTime'],
+            'update_atd' => $schedule->flight->update_atd,
+            'update_ata' => $schedule->flight->update_ata,
+            'dep_time' => $depTime,
+            'arr_time' => $arrTime,
+            'flt_info' => $this->calculateOptimizedFlightInfo($schedule),
+            'std' => $this->formatTimestamp($schedule->flight->std),
+            'ptd' => $this->formatTimestamp($schedule->flight->ptd),
+            'etd' => $this->formatTimestamp($schedule->flight->etd),
+            'atd' => $this->formatTimestamp($schedule->flight->atd),
+            'etot' => $this->formatTimestamp($schedule->flight->etot),
+            'sta' => $this->formatTimestamp($schedule->flight->sta),
+            'pta' => $this->formatTimestamp($schedule->flight->pta),
+            'eta' => $this->formatTimestamp($schedule->flight->eta),
+            'ata' => $this->formatTimestamp($schedule->flight->ata),
+            'abn' => $this->formatTimestamp($schedule->flight->abn),
+            'tdn' => $this->formatTimestamp($schedule->flight->tdn),
+        ];
+    }
+
+    private function calculateOptimizedDepartureTime($schedule): string
+    {
+        $flight = $schedule->flight;
+        
+        if ($flight->atd) {
+            return '<span style="color: #000000;">' . $this->formatTime($flight->atd) . '</span>';
+        } elseif ($flight->etd) {
+            return '<span style="color: #ff0000;">' . $this->formatTime($flight->etd) . '</span>';
+        } elseif ($flight->std) {
+            return '<span style="color: #000000;">' . $this->formatTime($flight->std) . '</span>';
+        }
+        
+        return '<span style="color: #000000;">' . $this->formatTime($schedule->scheduled_departure_time) . '</span>';
+    }
+
+    private function calculateOptimizedArrivalTime($schedule): string
+    {
+        $flight = $schedule->flight;
+        
+        if ($flight->ata) {
+            return '<span style="color: #000000;">' . $this->formatTime($flight->ata) . '</span>';
+        } elseif ($flight->eta) {
+            return '<span style="color: #ff0000;">' . $this->formatTime($flight->eta) . '</span>';
+        } elseif ($flight->sta) {
+            return '<span style="color: #000000;">' . $this->formatTime($flight->sta) . '</span>';
+        }
+        
+        return '<span style="color: #000000;">' . $this->formatTime($schedule->scheduled_arrival_time) . '</span>';
+    }
+
+    private function calculateOptimizedDelay($schedule): array
+    {
+        $flight = $schedule->flight;
+        $delays = [];
+        $delayTime = '';
+
+        // Calculate departure delay
+        if ($flight->etd && $flight->std) {
+            $std = Carbon::parse($flight->std);
+            $etd = Carbon::parse($flight->etd);
+            $depDelay = $std->diffInMinutes($etd, false);
+            
+            if ($depDelay > 0) {
+                $delays[] = "D+{$depDelay}";
+                $delayTime = "+{$depDelay}";
+            } elseif ($depDelay < 0) {
+                $delays[] = "D{$depDelay}";
+                $delayTime = "{$depDelay}";
+            }
+        }
+
+        // Calculate arrival delay
+        if ($flight->eta && $flight->sta) {
+            $sta = Carbon::parse($flight->sta);
+            $eta = Carbon::parse($flight->eta);
+            $arrDelay = $sta->diffInMinutes($eta, false);
+            
+            if ($arrDelay > 0) {
+                $delays[] = "A+{$arrDelay}";
+            } elseif ($arrDelay < 0) {
+                $delays[] = "A{$arrDelay}";
+            }
+        }
+
+        return [
+            'delays' => implode(' ', $delays),
+            'delayTime' => $delayTime
+        ];
+    }
+
+    private function calculateOptimizedFlightInfo($schedule): string
+    {
+        $flight = $schedule->flight;
+        $info = [];
+
+        if ($flight->status) {
+            $info[] = $flight->status;
+        }
+
+        if ($flight->atd && $flight->std) {
+            $std = Carbon::parse($flight->std);
+            $atd = Carbon::parse($flight->atd);
+            $delay = $std->diffInMinutes($atd, false);
+            
+            if ($delay > 0) {
+                $info[] = "D+{$delay}";
+            } elseif ($delay < 0) {
+                $info[] = "D{$delay}";
+            }
+        }
+
+        return implode(' ', $info);
+    }
+
+    private function formatTimestamp($timestamp): string
+    {
+        if (!$timestamp) return '';
+        return Carbon::parse($timestamp)->format('H:i');
+    }
+
+    private function formatTime($timestamp): string
+    {
+        if (!$timestamp) return '';
+        return Carbon::parse($timestamp)->format('H:i');
+    }
+
+    /**
+     * Clear flight watch cache
+     */
+    public function clearCache(): JsonResponse
+    {
+        Cache::forget('h_airports');
+        
+        // Clear all optimized flight cache keys
+        $keys = Cache::get('optimized_flight_cache_keys', []);
+        foreach ($keys as $key) {
+            Cache::forget($key);
+        }
+        Cache::forget('optimized_flight_cache_keys');
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Flight watch cache cleared successfully'
+        ]);
+    }
+
+    /**
+     * Get flight watch performance statistics
+     */
+    public function getPerformanceStats(): JsonResponse
+    {
+        $stats = [
+            'cache_hits' => Cache::get('flight_watch_cache_hits', 0),
+            'cache_misses' => Cache::get('flight_watch_cache_misses', 0),
+            'total_requests' => Cache::get('flight_watch_total_requests', 0),
+            'average_response_time' => Cache::get('flight_watch_avg_response_time', 0),
+            'last_cache_clear' => Cache::get('flight_watch_last_cache_clear'),
+            'cache_size' => $this->getCacheSize(),
+        ];
+
+        $hitRate = $stats['total_requests'] > 0 ? 
+            round(($stats['cache_hits'] / $stats['total_requests']) * 100, 2) : 0;
+
+        return response()->json([
+            'success' => true,
+            'stats' => $stats,
+            'cache_hit_rate' => $hitRate . '%'
+        ]);
+    }
+
+    /**
+     * Get endpoint performance statistics
+     */
+    public function getEndpointStats(): JsonResponse
+    {
+        $endpointStats = Cache::get('flight_watch_endpoint_stats', []);
+        
+        return response()->json([
+            'success' => true,
+            'endpoints' => $endpointStats
+        ]);
+    }
+
+    private function getCacheSize(): int
+    {
+        // Count cache keys related to flight watch
+        $keys = Cache::get('optimized_flight_cache_keys', []);
+        return count($keys);
+    }
+
+    /**
+     * Lazy load tab content for flight details popup
+     */
+    public function getLazyTabContent(Request $request)
+    {
+        $flightId = $request->get('flightId');
+        $tabType = $request->get('tabType');
+        
+        if (!$flightId || !$tabType) {
+            return response()->json(['error' => 'Flight ID and tab type are required'], 400);
+        }
+
+        // Cache key for this specific tab content
+        $cacheKey = "lazy_tab_content_{$flightId}_{$tabType}";
+        
+        return Cache::remember($cacheKey, 300, function () use ($flightId, $tabType) {
+            return $this->fetchLazyTabContent($flightId, $tabType);
+        });
+    }
+
+    /**
+     * Fetch lazy tab content based on tab type
+     */
+    private function fetchLazyTabContent($flightId, $tabType)
+    {
+        // Get flight messages for this specific flight
+        $flightMessagesCacheKey = "flight_messages_{$flightId}";
+        $flight_messages = Cache::remember($flightMessagesCacheKey, 300, function () use ($flightId) {
+            return Messages::where('flight_id', $flightId)
+                ->orderBy('created_at', 'desc')
+                ->get();
+        });
+
+        // Convert to collection if it's an array
+        if (is_array($flight_messages)) {
+            $flight_messages = collect($flight_messages);
+        }
+
+        // Filter messages based on tab type
+        $filteredMessages = $this->filterMessagesByTabType($flight_messages, $tabType);
+
+        // Render the specific tab content
+        $view = view(
+            'partials.modals.lazy_tab_content',
+            compact('filteredMessages', 'tabType')
+        );
+
+        return $view->render();
+    }
+
+    /**
+     * Filter messages based on tab type
+     */
+    private function filterMessagesByTabType($flight_messages, $tabType)
+    {
+        $messageTypeMap = [
+            'prl' => 'PRL',
+            'pnl' => 'PNL',
+            'mvt' => ['MVT', 'MVA', 'DIV'],
+            'ldm' => 'LDM',
+            'lir' => 'LIR',
+            'lds' => 'LDS',
+            'notoc' => 'NOTOC',
+            'pal_cal' => ['PAL', 'CAL'],
+            'cpm' => 'CPM',
+            'psm' => 'PSM',
+            'ptm' => 'PTM',
+            'ucm' => 'UCM',
+            'tpm' => 'TPM',
+            'crew' => 'CREW',
+            'acdm' => 'ACDM',
+            'oths' => 'OTHS',
+            'sod' => 'SOD'
+        ];
+
+        $messageTypes = $messageTypeMap[$tabType] ?? [];
+
+        if (empty($messageTypes)) {
+            return collect();
+        }
+
+        if (is_array($messageTypes)) {
+            return $flight_messages->whereIn('message_type', $messageTypes);
+        } else {
+            return $flight_messages->where('message_type', $messageTypes);
+        }
+    }
+
     //Auto schedule end
 }

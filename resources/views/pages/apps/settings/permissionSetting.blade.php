@@ -47,6 +47,15 @@
         <div class="col-lg-1 col-sm-3 pt-1">Role Name</div>
         <div class="col-lg-3 col-sm-3"><input type="text" name="name" class="input rounded h-25px"
                 value="{{ $permissionData['role']->name ?? old('name') }}"></div>
+                <div class="col-lg-1 col-sm-3 pt-1">User Name</div>
+        <div class="col-lg-3 col-sm-3"><input type="text" name="user_name" class="input rounded h-25px"
+                value="{{ $permissionData['employee']?->name ?? old('user_name') }}"></div>
+                <div class="col-lg-1 col-sm-3 pt-1">User Email</div>
+        <div class="col-lg-3 col-sm-3"><input type="text" name="user_email" class="input rounded h-25px"
+                value="{{ $permissionData['employee']?->email ?? old('user_email') }}"></div>
+                <div class="col-lg-1 col-sm-3 pt-1">Password</div>
+        <div class="col-lg-3 col-sm-3"><input type="password" name="password" class="input rounded h-25px"
+                value=""></div>
 
 
         <div class="col-lg-4 col-sm-6 d-flex justify-content-end align-items-center">
@@ -354,14 +363,14 @@
 
 
                 $.ajax({
-                    url: '{{ route("admin.StoreClientPermission") }}',
+                    url: '{{ route('admin.StoreClientPermission') }}',
                     type: 'POST',
                     data: formData,
                     success: function(response) {
                         $('#PermissionSaveButton').prop('disabled', false);
 
                         $('#flash-message-container').html(response.flasher);
-                        
+
                     },
                     error: function() {
                         $('#PermissionSaveButton').prop('disabled', false);
