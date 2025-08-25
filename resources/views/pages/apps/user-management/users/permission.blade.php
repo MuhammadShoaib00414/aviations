@@ -107,9 +107,9 @@
                                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
                             } else {
                                 // Check gender and set default image
-                                if ($employee->gender != null && $employee->gender->name === 'Male') {
+                                if ($employee->gender != null && $employee->gender === 'Male') {
                                     $profileImage = asset('uploads/avatar/male.jpg');
-                                } elseif ($employee->gender != null && $employee->gender->name === 'Female') {
+                                } elseif ($employee->gender != null && $employee->gender === 'Female') {
                                     $profileImage = asset('uploads/avatar/female.jpg');
                                 } else {
                                     $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender

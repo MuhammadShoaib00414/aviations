@@ -241,13 +241,12 @@ class UserManagementController extends Controller
     public function userAdminData(Request $request)
     {
 
-        $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender_id', 'user_id', 'is_active')
+        $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
             ->with([
                 'department:id,name',
                 'position:id,name',
                 'user:id,type,avatar,airport_id',
                 'airport:id,iata_code',
-                'gender:id,name',
 
             ]);
 
@@ -295,7 +294,7 @@ class UserManagementController extends Controller
             if (isset($employee->user) && !empty($employee->user->avatar)) {
                 $employee->profileImage = asset($avatarPath . $employee->user->avatar);
             } else {
-                $employee->profileImage = ($employee->gender != null && $employee->gender->name === 'Female')
+                $employee->profileImage = ($employee->gender != null && $employee->gender === 'Female')
                     ? $femaleDefaultImage
                     : $maleDefaultImage;
             }
@@ -357,13 +356,12 @@ class UserManagementController extends Controller
     {
 
         $employeeId = $id;
-        $employee = Employee::select(['id', 'report_id', 'name', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'gender_id', 'designation_id', 'email'])
+        $employee = Employee::select(['id', 'report_id', 'name', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'gender', 'designation_id', 'email'])
             ->with([
                 'user:id,type,avatar',
                 'department:id,name',
                 'position:id,name',
                 'airport:id,iata_code',
-                'gender:id,name'
             ])
             ->findOrFail($employeeId);
 

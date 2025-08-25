@@ -1811,9 +1811,10 @@ class RosterController extends Controller
                 });
             })
             ->with(['airline', 'departureAirport', 'arrivalAirport'])
-
             ->orderBy('flight_info')
-            ->get();
+            ->get()
+            ->unique('flight_info')
+            ->values();
 
 
         return response()->json(['flights' => $flights]);
