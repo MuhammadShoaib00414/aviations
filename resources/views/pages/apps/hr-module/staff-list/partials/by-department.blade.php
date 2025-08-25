@@ -31,7 +31,7 @@
                 id="deleteAllCheckedDepartmentStaff">Delete
                 selected Staff</button>
                 @endcan
-                
+
             </div>
             <div class="col mt-1">
                 <div class="d-flex justify-content-end exportBtns pe-0">
@@ -290,6 +290,9 @@
                             orderable: false,
                             searchable: false
                         }
+                    ],
+                    order: [
+                        [3, 'asc']
                     ],
                     drawCallback: function(settings) {
                         var table = this.api();

@@ -215,8 +215,8 @@
                            @php
                                 $profileImage = asset(
                                     'uploads/avatar/' . (
-                                        $employee->user?->avatar 
-                                            ?? ($employee->gender?->name === 'Female' ? 'female.jpg' : 'male.jpg')
+                                        $employee->user?->avatar
+                                            ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')
                                     )
                                 );
                             @endphp
