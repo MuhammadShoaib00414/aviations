@@ -1949,11 +1949,11 @@ class RosterController extends Controller
             $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
             $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
 
-
             $roster = Roster::whereDate('from', $date)
                 ->whereDate('to', $date)
-                ->where('airport_id', $airlineId)
+                ->where('airport_id', $request->airport_id)
                 ->first();
+// dd($roster);
             if ($roster) {
                 $airline_ids = json_decode($roster['airline_id'], true);
                 if (!in_array($airlineId, $airline_ids)) {
