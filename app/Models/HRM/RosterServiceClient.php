@@ -126,9 +126,10 @@ public function getClientAirportAirlineMapping()
         return $this->belongsTo(Airport::class, 'airport_id', 'id');
     }
 
-
-
-
+    public function condition()
+    {
+        return $this->belongsTo(Condition::class, 'condition_id');
+    }
 
     public function sla()
     {
