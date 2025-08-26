@@ -1356,6 +1356,8 @@ class StaffWatchController extends Controller
             $encryptedMap = [];
             foreach ($roster_services as $roster_service) {
                 $tooltipIconDetail = '';
+                $dataAttr = '';
+                $iconClass = '';
                 if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
                         $i++;
@@ -1390,6 +1392,10 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
+                    
+
+                    $dataAttr = 'data-duty-hour="'.$total_time.'" data-working-hour="'.$total_working_Hours.'" data-wastage-time="'.$total_gap.'" data-break-time="'.$formattedBreakTime.'" data-monthly-hour="'.$employee_monthly.'"';
+                    $iconClass = "single-employee-modal";
 
                     $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
                                   Duty Hour: {$total_time}h <br/>
@@ -1557,8 +1563,8 @@ class StaffWatchController extends Controller
                     "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>     
                                 {$employee_link}
-                                <button class='tooltip-trigger'>i</button>
-                                {$tooltipIconDetail}
+                                <button {$dataAttr} class='tooltip-trigger {$iconClass}'>i</button>
+                                
                             </span> 
                             ",
                     // "group"         => "<span class='tooltip-wrapper' tabindex='0'>

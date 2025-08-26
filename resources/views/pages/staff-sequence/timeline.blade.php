@@ -489,6 +489,34 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="singleEmployeeModal" tabindex="-1" aria-labelledby="singleEmployeeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="singleEmployeeModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Employee Details
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Duty Hours:</strong> <span id="dutyHour"></span></li>
+                    <li class="list-group-item"><strong>Working Hours:</strong> <span id="workingHour"></span></li>
+                    <li class="list-group-item"><strong>Wastage Time:</strong> <span id="wastageTime"></span></li>
+                    <li class="list-group-item"><strong>Break Time:</strong> <span id="breakTime"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
@@ -2275,6 +2303,21 @@
             $('.color-green').on('contextmenu', function(e) {
                 e.preventDefault(); // Disable the default browser context menu
             });
+
+            $(document).on('click','.single-employee-modal',function(){
+                const dutyHour = $(this).data('duty-hour');
+                const workingHour = $(this).data('working-hour');
+                const wastageTime = $(this).data('wastage-time');
+                const breakTime = $(this).data('break-time');
+                const monthlyHour = $(this).data('monthly-hour');
+
+                $('#dutyHour').text(dutyHour + 'h')
+                $('#workingHour').text(workingHour + 'h')
+                $('#wastageTime').text(wastageTime)
+                $('#breakTime').text(breakTime)
+
+                $('#singleEmployeeModal').modal('show');
+            })
         });
 
 
