@@ -1372,18 +1372,35 @@ class StaffWatchController extends Controller
                     $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
                     $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
+                    // $currentTime = Carbon::now();
+                    // $EmployeeLastDuty = RosterServiceClient::where([
+                    //     'employee_id' => $roster_service->employee_id,
+                    //     'airport_id' => $airport_id,
+                    //     'is_active' => 1,
+                    //     'deleted_at' => null
+                    // ])
+                    //     ->whereDate('date', '<', $startDate->format('Y-m-d'))
+                    //     ->orderBy('date', 'desc')
+                    //     ->select('time_out')
+                    //     ->first();
+
+                    // $EmployeeCurrentDuty = 
+                    //     Log::info($EmployeeLastDuty?->time_out);
+                    // dd($EmployeeLastDuty);
+
 
                     // $employee_name    = $employee->first_name . ' ' . $employee->last_name;
                     $department_id  = $employee->department_id ?? 0;
                     $breakTimeIn = 0;
                     $breakTimeOut = 0;
                     $break_time = 0;
-                    if (isset($groupedByEmployee[$roster_service->employee_id]) ) {
+                    if (isset($groupedByEmployee[$roster_service->employee_id])) {
                         $breakTimeIn =  $groupedByEmployee[$roster_service->employee_id]['sla_time_in'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_in']) : 0;
                         $breakTimeOut = $groupedByEmployee[$roster_service->employee_id]['sla_time_out'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_out']) : 0;
                         $break_time = $breakTimeIn->diffInMinutes($breakTimeOut);
                     }
 
+                    $WorkingHour = $roster_service->working_hours - $break_time;
 
                     $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
                     $formattedworktime = $this->formatDecimalHoursToTime($roster_service->working_hours); // if inside the same class
@@ -1392,9 +1409,16 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
-                    
 
-                    $dataAttr = 'data-duty-hour="'.$total_time.'" data-working-hour="'.$total_working_Hours.'" data-wastage-time="'.$total_gap.'" data-break-time="'.$formattedBreakTime.'" data-monthly-hour="'.$employee_monthly.'"';
+                    $workingMinutes = strtotime($formattedworktime) - strtotime('TODAY');
+                    $breakMinutes = strtotime($formattedBreakTime) - strtotime('TODAY');
+
+                    $netWorkingMinutes = $workingMinutes - $breakMinutes;
+
+                    $total_working_Hours = gmdate('H:i', $netWorkingMinutes);
+
+
+                    $dataAttr = 'data-duty-hour="' . $total_time . '" data-working-hour="' . $total_working_Hours . '" data-wastage-time="' . $total_gap . '" data-break-time="' . $formattedBreakTime . '" data-monthly-hour="' . $employee_monthly . '"';
                     $iconClass = "single-employee-modal";
 
                     $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
@@ -1423,6 +1447,9 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
+
+                    $dataAttr = 'data-duty-hour="' . $total_time . '" data-working-hour="' . $total_working_Hours . '" data-wastage-time="' . $total_gap . '"';
+                    $iconClass = "single-line-modal";
 
                     $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
                                     Total Time: {$total_time} <br/>
@@ -1712,10 +1739,8 @@ class StaffWatchController extends Controller
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Max Monthly: {$employee_monthly}h
-                                </span>
+                                <button  class='tooltip-trigger un-employee-modal'>i</button>
+                               
                             </span>
                             ",
                         'className'     => "unassigned",
@@ -6583,9 +6608,9 @@ class StaffWatchController extends Controller
         $this->makingBreakTime($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         // if ($flightGroup) {
-            $this->fitLeftData($airportId, $date, $department);
-            // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-            $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        $this->fitLeftData($airportId, $date, $department);
+        // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
+        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
