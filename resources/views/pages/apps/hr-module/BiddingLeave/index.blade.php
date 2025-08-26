@@ -43,13 +43,8 @@
             font-weight: bold;
             cursor: pointer;
         }
-
-        #tableContainer .dataTables_length {
-            padding-right: 1.25rem !important;
-        }
-
-        #LeaveSummaryTable_wrapper .dataTables_length {
-            padding-right: 1.25rem !important;
+        #LeaveTable_wrapper .dataTables_length {
+            padding-right: 0.15rem !important;
         }
     </style>
     <div class=" d-flex align-items-start">
@@ -198,13 +193,13 @@
             </div>
         </form>
         <div class="container" id="LeaveDetail">
-            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
+            <div class="nav nav-tabs nav-line-tabs ps-1" role="tablist" id="monthButtonsContainer">
             </div>
             <div class="tab-contant">
                 <div class="tab-pane fade show active" id="january">
                     <div class="row mt-2">
                         <div class="col mt-1 ">
-                            <div class="d-flex justify-content-end exportBtns pe-5">
+                            <div class="d-flex justify-content-end exportBtns pe-1">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -780,7 +775,7 @@
                         table.destroy();
                     }
 
-                    
+
 
                     $('#monthButtonsContainer').html('');
                     $('#tableContainer').html('');

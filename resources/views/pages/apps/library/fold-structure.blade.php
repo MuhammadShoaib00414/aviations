@@ -210,7 +210,7 @@
                         <i class="bi bi-folder d-flex mt-n3 align-items-center fs-3 ps-3 me-3 h-35px"
                             style="color: black !important;"></i> {{ $folder->name }}
                     </button>
-                    <div class="step1 buttons1 rounded-end mb-4">
+                    <div class="step1 buttons1 rounded-end mb-4 h-35px">
                         <div class="folder-icons d-flex align-items-center">
                             @can('Folder Structure Edit')
                                 <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
@@ -237,7 +237,7 @@
                                         <i class="bi bi-folder d-flex mt-n3 align-items-center fs-3 ps-3 me-3 h-35px"
                                             style="color: black !important;"></i>{{ $subfolder->name }}
                                     </button>
-                                    <div class="step2 buttons1 rounded-end mb-4">
+                                    <div class="step2 buttons1 rounded-end mb-4 h-35px">
                                         <div class="folder-icons d-flex align-items-center">
                                             @can('Folder Structure Edit')
                                                 <i class="fas fa-edit icon text-dark mx-2"
@@ -267,7 +267,7 @@
                                                         <i class="bi bi-folder d-flex mt-n3 align-items-center fs-3 ps-3 me-3 h-35px"
                                                             style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
                                                     </button>
-                                                    <div class="step3 buttons1 rounded-end mb-4">
+                                                    <div class="step3 buttons1 rounded-end mb-4 h-35px">
                                                         <div class="folder-icons d-flex align-items-center">
                                                             <i class="fas fa-edit icon text-light mx-2"
                                                                 onclick="editFolder({{ $subchild->id }})"></i>
