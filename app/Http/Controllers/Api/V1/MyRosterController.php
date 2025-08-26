@@ -420,7 +420,7 @@ class MyRosterController extends Controller
 
     public function getBreakTime(Request $request)
     {
-        
+
 
         $validator = Validator::make($request->all(), [
             'employee_Id' => 'required|integer',
