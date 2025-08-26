@@ -242,7 +242,7 @@ if (!function_exists('calculate_flight_turnaround_time')) {
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id = 0, $employee_id = 0, $service_id = 0)
     {
-        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight', 'airlineSlaService'])
+        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight', 'airlineSlaService', 'condition'])
             ->where('roster_id', $roster)
             ->where('is_active', 1)
             ->whereHas('service', function ($query) use ($flight_id, $service_id) {

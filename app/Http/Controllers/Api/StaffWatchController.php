@@ -1042,6 +1042,13 @@ class StaffWatchController extends Controller
         $airline_id    = $validated['airline_id'];
         $airport_id   = $validated['airport_id'];
         $airport_name = $request->airport_name;
+        $airport_name = preg_replace('/\s+/', ' ', $airport_name);
+
+        // remove spaces around |
+        $airport_name = preg_replace('/\s*\|\s*/', ' | ', $airport_name);
+
+        // trim leading/trailing spaces
+        $airport_name = trim($airport_name);
 
         $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
             ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
@@ -1356,6 +1363,8 @@ class StaffWatchController extends Controller
             $encryptedMap = [];
             foreach ($roster_services as $roster_service) {
                 $tooltipIconDetail = '';
+                $dataAttr = '';
+                $iconClass = '';
                 if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
                         $i++;
@@ -1376,7 +1385,7 @@ class StaffWatchController extends Controller
                     $breakTimeIn = 0;
                     $breakTimeOut = 0;
                     $break_time = 0;
-                    if (isset($groupedByEmployee[$roster_service->employee_id]) ) {
+                    if (isset($groupedByEmployee[$roster_service->employee_id])) {
                         $breakTimeIn =  $groupedByEmployee[$roster_service->employee_id]['sla_time_in'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_in']) : 0;
                         $breakTimeOut = $groupedByEmployee[$roster_service->employee_id]['sla_time_out'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_out']) : 0;
                         $break_time = $breakTimeIn->diffInMinutes($breakTimeOut);
@@ -1390,6 +1399,10 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
+
+
+                    $dataAttr = 'data-duty-hour="' . $total_time . '" data-working-hour="' . $total_working_Hours . '" data-wastage-time="' . $total_gap . '" data-break-time="' . $formattedBreakTime . '" data-monthly-hour="' . $employee_monthly . '"';
+                    $iconClass = "single-employee-modal";
 
                     $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
                                   Duty Hour: {$total_time}h <br/>
@@ -1470,6 +1483,7 @@ class StaffWatchController extends Controller
                 $is_break = $roster_service->is_break ?? 0;
                 $is_travel = $roster_service->is_travel ?? 0;
                 $is_info = $roster_service->is_info ?? 0;
+                $airline_id = $roster_service?->airline_id ?? 0;
 
                 $infoData = null;
 
@@ -1557,8 +1571,8 @@ class StaffWatchController extends Controller
                     "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>     
                                 {$employee_link}
-                                <button class='tooltip-trigger'>i</button>
-                                {$tooltipIconDetail}
+                                <button {$dataAttr} class='tooltip-trigger {$iconClass}'>i</button>
+                                
                             </span> 
                             ",
                     // "group"         => "<span class='tooltip-wrapper' tabindex='0'>
@@ -1566,7 +1580,7 @@ class StaffWatchController extends Controller
                     // ",
 
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -6576,9 +6590,9 @@ class StaffWatchController extends Controller
         $this->makingBreakTime($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         // if ($flightGroup) {
-            $this->fitLeftData($airportId, $date, $department);
-            // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-            $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        $this->fitLeftData($airportId, $date, $department);
+        // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
+        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
