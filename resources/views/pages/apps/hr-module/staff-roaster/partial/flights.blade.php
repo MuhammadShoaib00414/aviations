@@ -82,11 +82,11 @@
 
                             {{-- Minimun Not Met --}}
                             @if ($totalStaffMin < $totalStaffAct )
-                                <div class="greenBtn rounded py-1  text-center min-w-90px">
+                                <div class="greenBtn rounded pt-2 text-center min-w-90px">
                                     Requirement Met
                                 </div>
                             @else
-                                <div class="deleteBtn rounded py-1  text-center min-w-90px">
+                                <div class="deleteBtn rounded pt-2 text-center min-w-90px">
                                     Minimum Not Met
                                 </div>
                             @endif

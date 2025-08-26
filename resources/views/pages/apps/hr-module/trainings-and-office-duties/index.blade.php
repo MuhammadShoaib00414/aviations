@@ -40,26 +40,26 @@
 
             @can('Office Dutie List View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 active"
                         data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
                 </li>
             @endcan
             @can('Query')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
                 </li>
             @endcan
             @can('Condition')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
                         role="tab">Condition</a>
                 </li>
             @endcan
             @can('Trainigs And Office Duties Log View')
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#logTab" id="LogTabButton" aria-selected="false" tabindex="-1"
                         role="tab">Log</a>
                 </li>
@@ -88,7 +88,7 @@
                     <div class="row">
                         <div class="col">
                             @can('Office Dutie Create')
-                                <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                                <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ms-7 mt-1">
                                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                     Add New Duty
                                 </button>
