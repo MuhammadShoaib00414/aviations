@@ -257,14 +257,14 @@
                     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                         @can('Airline Detail General View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 active"
                                     data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
                                     tabindex="-1">General</a>
                             </li>
                         @endCan
                         @can('Airline Detail SLA View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                     role="tab">SLA</a>
                             </li>
@@ -272,14 +272,14 @@
 
                         @can('Airline Detail FHR View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="clickFhr" href="#tabfhr" aria-selected="false"
                                     role="tab" tabindex="-1">FHR</a>
                             </li>
                         @endCan
                         @can('Airline Detail Licence Approval View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval"
                                     aria-selected="false" role="tab" tabindex="-1">
                                     Licenses Approvals
@@ -289,7 +289,7 @@
 
                         @can('Airline Detail Approved Staff View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="approvedStaffTab" href="#appstaff" role="tab"
                                     tabindex="-1">Approved Staff</a>
                             </li>
@@ -297,14 +297,14 @@
 
                         @can('Airline Detail Aircraft View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
                                     role="tab">Aircraft</a>
                             </li>
                         @endCan
                         @can('Airline Detail Delay Codes View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
                                     tabindex="-1" role="tab">Delay Codes</a>
                             </li>
@@ -312,7 +312,7 @@
 
                         @can('Airline Detail Flight Numbers View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
                                     tabindex="-1" role="tab">Flight Numbers</a>
                             </li>
@@ -320,7 +320,7 @@
 
                         @can('Airline Detail Flight Schedule View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
                                     role="tab">Schedule</a>
                             </li>
@@ -328,7 +328,7 @@
 
                         @can('Airline Detail Library View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 libraryTab"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 libraryTab"
                                     href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false"
                                     target="_blank" tabindex="-1">Library</a>
                             </li>
@@ -336,7 +336,7 @@
 
                         @can('Airline Detail Contact View')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
                                     data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
                                     role="tab">Contact</a>
                             </li>
