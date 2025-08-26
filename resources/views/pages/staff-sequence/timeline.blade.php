@@ -497,7 +497,7 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-bold" id="singleEmployeeModalLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Employee Details
+                    Details
                 </h5>
                 <button type="button"
                     class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -2304,7 +2304,13 @@
                 e.preventDefault(); // Disable the default browser context menu
             });
 
-            $(document).on('click','.single-employee-modal',function(){
+            $(document).on('click', '.single-employee-modal', function() {
+                $('#dutyHour').text('')
+                $('#workingHour').text('')
+                $('#wastageTime').text('')
+                $('#breakTime').text('')
+
+
                 const dutyHour = $(this).data('duty-hour');
                 const workingHour = $(this).data('working-hour');
                 const wastageTime = $(this).data('wastage-time');
