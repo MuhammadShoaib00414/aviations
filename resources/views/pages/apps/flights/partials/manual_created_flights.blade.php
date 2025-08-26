@@ -316,6 +316,13 @@
                 stateSave: false,
                 retrieve: false,
                 destroy: false,
+                 initComplete: function() {
+                    const $tableWrapper = $('#kt_table_manual_created_flights').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }
             });
 
             // Export to CSV

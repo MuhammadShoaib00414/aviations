@@ -65,7 +65,7 @@
                 </button>
             </div>
         @endcan
-        <div class="col-lg-10 col-sm-6 mt-1 ">
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns mt-1">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
