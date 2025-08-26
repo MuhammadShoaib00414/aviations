@@ -1042,6 +1042,13 @@ class StaffWatchController extends Controller
         $airline_id    = $validated['airline_id'];
         $airport_id   = $validated['airport_id'];
         $airport_name = $request->airport_name;
+        $airport_name = preg_replace('/\s+/', ' ', $airport_name);
+
+        // remove spaces around |
+        $airport_name = preg_replace('/\s*\|\s*/', ' | ', $airport_name);
+
+        // trim leading/trailing spaces
+        $airport_name = trim($airport_name);
 
         $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
             ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
@@ -1378,7 +1385,7 @@ class StaffWatchController extends Controller
                     $breakTimeIn = 0;
                     $breakTimeOut = 0;
                     $break_time = 0;
-                    if (isset($groupedByEmployee[$roster_service->employee_id]) ) {
+                    if (isset($groupedByEmployee[$roster_service->employee_id])) {
                         $breakTimeIn =  $groupedByEmployee[$roster_service->employee_id]['sla_time_in'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_in']) : 0;
                         $breakTimeOut = $groupedByEmployee[$roster_service->employee_id]['sla_time_out'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_out']) : 0;
                         $break_time = $breakTimeIn->diffInMinutes($breakTimeOut);
@@ -1392,9 +1399,9 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
-                    
 
-                    $dataAttr = 'data-duty-hour="'.$total_time.'" data-working-hour="'.$total_working_Hours.'" data-wastage-time="'.$total_gap.'" data-break-time="'.$formattedBreakTime.'" data-monthly-hour="'.$employee_monthly.'"';
+
+                    $dataAttr = 'data-duty-hour="' . $total_time . '" data-working-hour="' . $total_working_Hours . '" data-wastage-time="' . $total_gap . '" data-break-time="' . $formattedBreakTime . '" data-monthly-hour="' . $employee_monthly . '"';
                     $iconClass = "single-employee-modal";
 
                     $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
@@ -6583,9 +6590,9 @@ class StaffWatchController extends Controller
         $this->makingBreakTime($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         // if ($flightGroup) {
-            $this->fitLeftData($airportId, $date, $department);
-            // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-            $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        $this->fitLeftData($airportId, $date, $department);
+        // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
+        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
