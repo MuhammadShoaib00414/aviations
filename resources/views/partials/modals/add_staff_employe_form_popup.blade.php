@@ -101,7 +101,7 @@
             }
 
             return $(`
-               <div style="color:${color}; display: grid; grid-template-columns: 55px 80px;">
+               <div style="color:${color}; display: grid; grid-template-columns: 55px 80px 80px;">
                    <span>${flightInfo}</span>
                    <span>${depCode}-${arrCode}</span>
                    <span>${time}</span>
