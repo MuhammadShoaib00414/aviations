@@ -657,6 +657,11 @@
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
 
                     const items = {
+                        "view": {
+                            name: "View All SLA",
+                            icon: "paste"
+                        },
+                        
                         ...(isBreak ? {
                             "remove_break": {
                                 name: "Remove Break",
@@ -709,10 +714,43 @@
                             let dataEleme = opt.$trigger
                             let employeeId = opt.$trigger.attr('data-employee_id');
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                            let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
                             console.log(isBreak);
 
+                            if (key === "view") {                             
+                            let airline_id = $(this).attr('data-airline_id');
+                            console.log(airline_id);
+                            if (airline_id) {
+                                $('#loader').show();
+                                let airport_id = $('#airport').find(":selected").val()
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/staff-watch/view-flight-details') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'airline_id': airline_id,
+                                        'airport_id': airport_id,
+                                        'airport_name': airport_name
+                                    },
+                                    success: function(data) {
+                                        $("#viewStaffModalMain").addClass('Width60');
+                                        $("#viewStaffModalMain").removeClass('Width900');
+                                        $("#viewStafffFormBody").html(data);
+                                        $("#viewStaffModalMain").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                        }
 
                             if (key === "cut") {
 
