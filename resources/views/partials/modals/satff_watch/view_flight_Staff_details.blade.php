@@ -1,6 +1,6 @@
 <style>
     .not-available {
-        background-color: #eb2e31 !important;
+        background-color: #f16b6d !important;
     }
 
     .emp-leave {
@@ -104,7 +104,7 @@
         cursor: pointer;
     }
     .duty-color{
-        background-color: rgb(113, 245, 113) !important;
+        background-color: rgb(193 245 172) !important;
     }
 </style>
 @php
@@ -235,7 +235,7 @@
                                     'airlineHandlingAirports.airlineAirportTerminals',
                                 ])->where('id',$rosterService?->service?->flight?->airline_id)->first())
                             @if ($airline)
-    
+
                             @php( $airlineHandlingAirport = $airline->airlineHandlingAirports
                                     ->where('airport_id', $airport_id)
                                     ->first())
@@ -245,7 +245,7 @@
                                     @php( $terminal = \App\Models\AirportTerminal::find($terminal_id))
                                     @php(  $terminal_name = $terminal ? $terminal->terminal_name : null)
                         @endif
-                                
+
                             <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
                         </span>
                         <span
