@@ -70,7 +70,7 @@
             @can('Airline')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#handlingairport" aria-selected="true" role="tab" tabindex="-1">
                         Airlines</button>
                 </li>
@@ -78,7 +78,7 @@
             @can('Services')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 "
                         data-bs-toggle="tab" id="service_sla" href="#tabstaffloc" aria-selected="false" role="tab"
                         tabindex="-1">
                         Services</button>
@@ -87,7 +87,7 @@
             @can('Airline Reports')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 "
                         data-bs-toggle="tab" id="report_tab" href="#tabreports" aria-selected="false" role="tab"
                         tabindex="-1">
                         Reports
@@ -98,7 +98,7 @@
             @can('Airline Other Operator View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 "
                         data-bs-toggle="tab" id="other_operator" href="#other_operator_tab" aria-selected="false"
                         role="tab" tabindex="-1">
                         Other Operators
