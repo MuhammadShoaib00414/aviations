@@ -39,6 +39,12 @@ class ProcessLoadsheetMessageJob implements ShouldQueue
    
     public function handle()
     {
+        Log::info('ProcessLoadsheetMessageJob started processing message', [
+            'message_id' => $this->message->id,
+            'message_type' => $this->message->message_type ?? 'unknown',
+            'received_datetime' => $this->message->received_datetime ?? 'unknown'
+        ]);
+        
         createFlightSchedule($this->message);
     }
 }

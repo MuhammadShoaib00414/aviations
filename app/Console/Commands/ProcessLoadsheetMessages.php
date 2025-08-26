@@ -37,7 +37,7 @@ class ProcessLoadsheetMessages extends Command
         Log::info('ProcessLoadsheetMessages command started');
 
         $today = Carbon::today();
-        $messages = IMAPMsgs::where('message_type','LDS')->whereDate('created_at', $today)->get();
+        $messages = IMAPMsgs::where('message_type','LDS')->get();
 
         $totalMessages = $messages->count();
         $processedCount = 0;
