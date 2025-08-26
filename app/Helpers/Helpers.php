@@ -11920,7 +11920,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $duplicateFlights = DB::table('flights')
+        /*$duplicateFlights = DB::table('flights')
             ->select(
                 'flight_info',
                 'flight_datetime',
@@ -11960,7 +11960,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     }
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -11972,15 +11972,18 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             ->distinct()
             ->pluck('airline_id');
 
-        $h_airports = Airport::where('handling_airport', 1)
+        /*$h_airports = Airport::where('handling_airport', 1)
             ->orderBy('iata_code', 'ASC')
             ->pluck('id')
-            ->toArray();
+            ->toArray();*/
+        $h_airports = Cache::remember('h_airports', 3600, function() {
+                return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+            });
 
         /*******************************
             Delete non handling flights
          *******************************/
-        $flights = Flight::whereNotNull('departure_airport_id')
+        /*$flights = Flight::whereNotNull('departure_airport_id')
             ->where('departure_airport_id', '!=', '')
             ->where('departure_airport_id', '!=', 0)
             ->whereNotIn('departure_airport_id', $h_airports)
@@ -12007,7 +12010,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
 
             Flight::whereIn('id', $flightIds)->forceDelete();
-        }
+        }*/
         /*******************************
             Delete non handling flights
          *******************************/
@@ -12275,7 +12278,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
             spacesNew($startDate, $endDate);
 
-            DB::statement("
+            /*DB::statement("
                 DELETE FROM flight_sequences
                 WHERE id NOT IN (
                     SELECT MAX(id)
@@ -12297,7 +12300,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     ) AS duplicates
                 )
                 AND flight_date BETWEEN '$startDate' AND '$endDate'
-            ");
+            ");*/
 
             DB::commit();
         } catch (\Exception $e) {
