@@ -256,7 +256,9 @@ if (!function_exists('getRosterServices')) {
         if (isset($employee_id) && $employee_id != 0) {
             $rosterService = $rosterService->where('employee_id', $employee_id);
         }
-        $rosterService = $rosterService->orderBy('sla_time_in')->get();
+        // $rosterService = $rosterService->orderBy('sla_time_in')->get();
+        $rosterService = $rosterService->orderByRaw('COALESCE(sla_time_in, time_in)')->get();
+
         $rosterService = json_decode($rosterService);
         return $rosterService;
     }
