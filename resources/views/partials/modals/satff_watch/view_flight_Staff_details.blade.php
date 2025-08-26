@@ -432,6 +432,16 @@
                                     textColor: '#000',
                                 });
                             }
+                            if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
+                                events.push({
+                                    title: `${@json($totaltime)}`,
+                                    start: formattedDate,
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
+                                });
+                            }
                         });
 
                         if (info.isToday) {
