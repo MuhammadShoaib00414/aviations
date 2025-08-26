@@ -15,7 +15,7 @@
 
             </div>
         @endcan
-        <div class="col-sm-12 col-lg-9 mt-1 ">
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns mt-1">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -122,10 +122,6 @@
                                     <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
                                 @endcan
-                                {{-- @can('Department Position Delete')
-                                    <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
-                                        data-id="{{ $position->id }}">Delete</button>
-                                @endcan --}}
                                 @can('Department Position Delete')
                                     <form method="POST"
                                         action="{{ route('hr.department-positions.destroy', $position->id) }}"
@@ -324,34 +320,6 @@
                 </div>
             </div>
         </div>
-        {{-- <!-- Delete Confirmation Modal -->
-        <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-light">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Confirm Deletion
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        <p>Are you sure you want to delete this position?</p>
-                        <form id="deletePositionForm" method="POST" action="">
-                            @csrf
-                            @method('DELETE')
-                            <div class="modal-footer pt-0">
-                                <button type="button" class="submitButton" data-bs-dismiss="modal">Cancel</button>
-                                <button type="submit" class="submitButton submitButton-red">Delete</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
     </div>
 
 </x-default-layout>
