@@ -11977,7 +11977,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             ->pluck('id')
             ->toArray();*/
         $h_airports = Cache::remember('h_airports', 3600, function() {
-                return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                return Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
             });
 
         /*******************************
@@ -12447,19 +12447,19 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         // $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
 
         //Wrong flight_datetime update
-        DB::statement("
+        /*DB::statement("
             UPDATE flights
             SET 
                 flight_datetime = CONCAT(DATE(scheduled_departure_time), ' ', TIME(flight_datetime)),
                 flight_day = DAY(scheduled_departure_time)
             WHERE DATE(scheduled_departure_time) != DATE(flight_datetime)
-        ");
+        ");*/
         //Wrong flight_datetime update
 
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $duplicateFlights = DB::table('flights')
+        /*$duplicateFlights = DB::table('flights')
             ->select(
                 'flight_info',
                 'flight_datetime',
@@ -12499,7 +12499,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     }
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -12510,10 +12510,9 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
             ->distinct()
             ->pluck('airline_id');
 
-        $h_airports = Airport::where('handling_airport', 1)
-            ->orderBy('iata_code', 'ASC')
-            ->pluck('id')
-            ->toArray();
+        $h_airports = Cache::remember('h_airports', 3600, function() {
+                return Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
+            });
 
         if ($airlines->isEmpty()) {
             return; // Early return if no airlines
@@ -12778,7 +12777,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
 
             spacesNew($startDate, $endDate);
 
-            DB::statement("
+            /*DB::statement("
                 DELETE FROM flight_sequences
                 WHERE id NOT IN (
                     SELECT MAX(id)
@@ -12800,7 +12799,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     ) AS duplicates
                 )
                 AND flight_date BETWEEN '$startDate' AND '$endDate'
-            ");
+            ");*/
 
             DB::commit();
         } catch (\Exception $e) {
