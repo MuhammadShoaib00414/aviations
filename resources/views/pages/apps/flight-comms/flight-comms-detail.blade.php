@@ -106,8 +106,8 @@
             <input type="hidden" id="airportIataIcao" value="{{ $airportIataIcao }}">
             <input type="hidden" id="flight_airline_id" value="{{ $flight_airline_id }}">
 
-
-
+            
+            
             <div class="col-lg-9 ps-5 d-flex">
                 <div class="w-100">
                     @php
@@ -115,9 +115,10 @@
                             $pos = $flight_details['flight']['pos'] ?? null;
                         @endphp
                         <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                            href="#">{{ $flight_details['flight']['flight_info'] }} |
-                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                        <a class="gatePost ps-3">
+                        href="#">{{ $flight_details['flight']['flight_info'] }} |
+                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
+                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
+                        <a class="gatePost ps-5">
                             @if ($gate)
                                 GATE: {{ $gate }}
                             @endif
@@ -131,7 +132,7 @@
                             @endif
                         </a>
                     </div>
-                    <div class="d-flex w-100">
+                    <div class="d-flex w-25">
                     @if ($status == 'Cancelled')
                         <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
                     @endif
@@ -175,13 +176,13 @@
 
                     {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
                     @if(!empty($time_label))
-                        <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">
+                        <div class="badge h-20px ms-8 {{ $time_label_color }}" style="font-size:12px!important">
                             {{ $time_label }}
                         </div>
                     @endif
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
-                    <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
-                    <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
+                    <span style="margin-left: 58px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
