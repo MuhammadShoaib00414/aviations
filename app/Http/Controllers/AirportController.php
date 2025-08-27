@@ -18,12 +18,23 @@ use App\Models\Admin\AircraftType;
 
 
 use App\Models\Admin\OtherOperator;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
+
 use function Laravel\Prompts\select;
 use Yajra\DataTables\Facades\DataTables;
 
 class AirportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
         // $countries = \App\Models\Admin\Country::all();
@@ -227,8 +238,13 @@ class AirportController extends Controller
                 'path' => 'admin/airports/handling-airlines',
             ]);
 
-            $instance = Airline::query()->orderBy('name', 'asc');
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
+            $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+            $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+            $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
+            $instance = Airline::query()->whereIn('id',$AuthEmployeeAirlineIds)->orderBy('name', 'asc');
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->whereIn('id',$AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
@@ -1369,7 +1385,7 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             //            $instance = AircraftType::where('airline_id', $id)->get();
-                /*$instance = AircraftType::with([
+            /*$instance = AircraftType::with([
                     'airline:id,name,iata,icao',
                     'sub_fleet:id,name',
                 ])
@@ -1381,25 +1397,25 @@ class AirportController extends Controller
                 ->where('parent',0)
                 ->where('airline_id', $id)
                 ->get();*/
-                $instance = AircraftType::with([
-                    'airline:id,name,iata,icao',
-                    'sub_fleet:id,name',
-                ])
+            $instance = AircraftType::with([
+                'airline:id,name,iata,icao',
+                'sub_fleet:id,name',
+            ])
                 ->select('aircraft_types.*')
                 ->where('aircraft_types.parent', 0)
                 ->where('aircraft_types.airline_id', $id)
                 ->addSelect([
                     'count' => function ($q) use ($id) {
                         $q->selectRaw('COUNT(*)')
-                          ->from('aircraft')
-                          ->where('airline_id', $id)
-                          ->whereNull('deleted_at')
-                          ->whereIn('aircraft_type_id', function ($sub) {
-                              $sub->select('id')
-                                  ->from('aircraft_types as at2')
-                                  ->whereColumn('at2.parent', 'aircraft_types.id')
-                                  ->orWhereColumn('at2.id', 'aircraft_types.id');
-                          });
+                            ->from('aircraft')
+                            ->where('airline_id', $id)
+                            ->whereNull('deleted_at')
+                            ->whereIn('aircraft_type_id', function ($sub) {
+                                $sub->select('id')
+                                    ->from('aircraft_types as at2')
+                                    ->whereColumn('at2.parent', 'aircraft_types.id')
+                                    ->orWhereColumn('at2.id', 'aircraft_types.id');
+                            });
                     }
                 ])
                 ->get();

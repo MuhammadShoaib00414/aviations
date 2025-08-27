@@ -70,6 +70,7 @@ use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Models\Gender;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
@@ -77,9 +78,17 @@ use Spatie\Permission\Models\Role;
 class StaffController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         if (Auth::user()->type == 'employee') {
             $employees = Employee::with('staffcompany', 'gender')->where('user_id', '=', Auth::user()->id)->get();
@@ -557,7 +566,9 @@ class StaffController extends Controller
 
     public function getEmployeeData(Request $request)
     {
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $authUser = Auth::user()->load([
             'role:id,name,role_level',
             'employee:id,user_id,first_name,last_name'
@@ -1048,7 +1059,8 @@ class StaffController extends Controller
     public function getDeleteStaffData(Request $request)
     {
         $authUser = Auth::user();
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
 
         $employeesQuery = Employee::select([
@@ -1295,7 +1307,8 @@ class StaffController extends Controller
     public function getTerminatedStaffData(Request $request)
     {
 
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $employeesQuery = Employee::select([
             'id',
