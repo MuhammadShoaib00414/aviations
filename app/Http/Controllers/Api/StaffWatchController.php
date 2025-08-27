@@ -1950,7 +1950,7 @@ class StaffWatchController extends Controller
 
         return sprintf('%02d:%02d', $hours, $minutes);
     }
-    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id)
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type)
     {
 
         $jsonDataEmp    = [];
@@ -2038,7 +2038,10 @@ class StaffWatchController extends Controller
         }
 
         $jsonData    = [];
+        if($roster_type == 'fresh'){
         StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
+        }
+        
         if ($jsonDataEmp) {
             StaffSequence::insert($jsonDataEmp);
         }
