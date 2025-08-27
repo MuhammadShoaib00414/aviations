@@ -4206,6 +4206,7 @@ class StaffWatchController extends Controller
         $department             = $request->group_id;
         $airline_id             = $request->airline_id;
         $flightGroup            = $this->rosterSetting->flight_group ?? 0;
+        $roster_type            = $request->roster_type;
 
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
@@ -4219,7 +4220,7 @@ class StaffWatchController extends Controller
         $employeesIds = $employeesQuery->pluck('id')->toArray();
         $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)->whereIn('staff_id', $employeesIds)->pluck('service_id')->unique()->toArray();
 
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
+        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
         // $this->repackSlasFromTRC($airportId, $date, [37]);
         // $this->updateShortRowsTo498($airportId, $date);
