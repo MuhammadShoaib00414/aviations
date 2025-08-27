@@ -321,7 +321,11 @@
                 destroy: false,
 
                 initComplete: function() {
-                    {{-- console.log('DataTable initialized with Yajra pagination'); --}}
+                    const $tableWrapper = $('#kt_table_cancel_flights').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 }
             });
 

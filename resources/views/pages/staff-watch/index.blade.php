@@ -532,7 +532,7 @@
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            <span id="heading">view</span>
+                            <span id="heading">Service Level Agreement</span>
                         </h5>
 
                         <button type="button"

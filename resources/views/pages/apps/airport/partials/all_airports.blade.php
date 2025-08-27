@@ -41,7 +41,7 @@
                 action-from="Live">Delete selected airports</button>
         </div>
     @endcan
-    <div class="col-lg-7 col-sm-6  ">
+    <div class="col">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">

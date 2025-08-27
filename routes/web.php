@@ -142,12 +142,12 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing/{date}', function ($date) {
-    $startDate = Carbon::now()->format('Y-m-d');
-    $endDate = Carbon::now()->addDays(7)->format('Y-m-d');
-    dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
+    // $startDate = Carbon::now()->format('Y-m-d');
+    // $endDate = Carbon::now()->addDays(7)->format('Y-m-d');
+    // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
     // flightNumberVerify();
     // pairingFlightNumbers();
-    // flightSequenceByFlightNumber($date);
+    flightSequenceByFlightNumber($date);
     // futureFlightSequenceByFlightNumber();
     // $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
     // createFlightSchedule($im);

@@ -903,7 +903,7 @@ div.timeline-frame div.TRC2 {
 }
 .WOUT,
 div.timeline-frame div.WOUT {
-    background: #ee0045;
+    background: #8ba3fd;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -1040,7 +1040,7 @@ div.timeline-frame div.GATE3 {
     color: #8f5e0494;
 }
 .WOUT .IconCircle.bg-white {
-    color: #ee0045;
+    color: #8ba3fd;
 }
 .LOFO .IconCircle.bg-white {
     color: #8f8c2b;

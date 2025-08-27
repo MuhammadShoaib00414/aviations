@@ -133,7 +133,7 @@
             @can('Module List')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#modulesList" aria-selected="true" role="tab" tabindex="-1">
                         Module List</button>
                 </li>
@@ -142,7 +142,7 @@
             @can('Module Map')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0  "
                         data-bs-toggle="tab" id="service_sla" href="#modulesMap" aria-selected="false" role="tab"
                         tabindex="-1">
                         Module Map</button>
@@ -1435,15 +1435,15 @@
                                 return `
                                                                                                                                                                                                                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                                                                                                                                                                                                                 @can('Module List Edit')
-                                                                                                                                                                                                                                    
+
                                                                                                                                                                                                                                 <button id="${editBtnId}" class="editBtn w-45px rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
                                                                                                                                                                                                                                 @endcan
                                                                                                                                                                                                                                 @can('Edit Permissions')
-                                                                                                                                                                                                                                    
+
                                                                                                                                                                                                                                 <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
                                                                                                                                                                                                                                 @endcan
                                                                                                                                                                                                                                 @can('Module List Edit')
-                                                                                                                                                                                                                                    
+
                                                                                                                                                                                                                                 <button id="${deleteBtnId}" class="deleteBtn w-45px rounded-end" onclick="deleteModule(${row.id})">Delete</button>
                                                                                                                                                                                                                                 @endcan
                                                                                                                                                                                                                             </div>`;
@@ -1452,8 +1452,8 @@
                     ],
                     "order": [],
                     "columnDefs": [{
-                        "orderable": true, 
-                        "sorting": false, 
+                        "orderable": true,
+                        "sorting": false,
                     }],
                 });
                 // Export to CSV

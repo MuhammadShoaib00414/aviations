@@ -51,17 +51,17 @@
         <div class="col-lg-10">
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 @can('Asset')
-                    <li class="nav-item-inner" role="presentation">
+                    <li class="nav-item-inner me-3" role="presentation">
                         <a role="tab" aria-selected="false" href="#Assets" data-bs-toggle="tab"
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 active"
                             tabindex="-1">Assets
                         </a>
                     </li>
                 @endcan
                 @can('Equipment')
-                    <li class="nav-item-inner ms-3" role="presentation">
+                    <li class="nav-item-inner me-3" role="presentation">
                         <a role="tab" aria-selected="false" href="#EquipmentsMain" data-bs-toggle="tab"
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 "
                             tabindex="-1">
                             Equipments
                         </a>
@@ -69,9 +69,9 @@
                 @endcan
 
                 @can('Inventory Report')
-                    <li class="nav-item-inner ms-3" role="presentation">
+                    <li class="nav-item-inner me-3" role="presentation">
                         <a role="tab" aria-selected="false" href="#InventoryReport" data-bs-toggle="tab"
-                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 "
                             tabindex="-1">
                             Inventory Report
                         </a>
