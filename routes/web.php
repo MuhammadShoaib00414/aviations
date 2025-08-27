@@ -134,6 +134,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\HRM\BiddingLeaveController;
 use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RosterSettingController;
+use App\Http\Controllers\SystemAccessController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -915,6 +916,16 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
             Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlinesAndAirports'])->name('save.airlines');
             // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
+
+            // System Access Routes Here
+            Route::post('/save-employee-authorized-airport', [SystemAccessController::class, 'saveAuthAirport'])->name('SaveEmployeeAuthAirport');
+            Route::get('/employee-authorized-airport-data', [SystemAccessController::class, 'EmployeeAuthAirportData'])->name('EmployeeAuthAirportData');
+            Route::delete('/delete-employee-authorized-airport', [SystemAccessController::class, 'DeleteEmployeeAuthAirport'])->name('DeleteEmployeeAuthAirport');
+            Route::post('/save-employee-authorized-airline', [SystemAccessController::class, 'saveAuthAirline'])->name('SaveEmployeeAuthAirline');
+            Route::get('/employee-authorized-airline-data', [SystemAccessController::class, 'EmployeeAuthAirlineData'])->name('EmployeeAuthAirlineData');
+            Route::delete('/delete-employee-authorized-airline', [SystemAccessController::class, 'DeleteEmployeeAuthAirline'])->name('DeleteEmployeeAuthAirline');
+
+
 
             Route::post('/get-airports-by-airlines', [StaffModulePermissionController::class, 'getAirportsByAirlines']);
             Route::post('/get-airlines-by-airports', [StaffModulePermissionController::class, 'getAirlinesByAirports']);
