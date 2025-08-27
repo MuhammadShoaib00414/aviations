@@ -311,13 +311,13 @@
             </div>
             <div class=" d-flex justify-content-end">
                 <!-- Group Flight Checkbox -->
-                {{-- <div class="form-check align-items-center me-3 mt-3">
-                    <input class="form-check-input me-1" type="checkbox" id="groupFlight">
-                <label class="form-check-label mt-1" for="groupFlight">
-                    Group Flight
-                </label>
-                </div> --}}
+
+
                 <!-- Generate Button -->
+                {{-- <button id="reset" type="submit"
+                    class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
+                    Reset
+                </button> --}}
                 <button id="autoGenerate" type="submit"
                     class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
                     Staff Planning
@@ -518,6 +518,45 @@
         </div>
     </div>
 </div>
+<!-- Publish Confirmation Modal -->
+<div class="modal fade" id="publishConfirmModal" tabindex="-1" aria-labelledby="publishConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="publishConfirmModalLabel">Confirm Publish</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Are you sure you want to publish this roster?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmPublishBtn">Yes, Publish</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Confirmation Modal -->
+<div class="modal fade" id="rosterConfirmModal" tabindex="-1" aria-labelledby="rosterConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rosterConfirmModalLabel">Confirm Roster Generation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Do you want to bring the existing roster or make a fresh roster?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" id="bringRosterBtn">Bring Roster</button>
+                <button type="button" class="btn btn-primary" id="freshRosterBtn">Make Fresh Roster</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="UnEmployeeModal" tabindex="-1" aria-labelledby="UnEmployeeModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
@@ -563,7 +602,8 @@
             <div class="modal-body">
                 <ul class="list-group">
                     <li class="list-group-item"><strong>Duty Hours:</strong> <span id="lineDutyHour"></span></li>
-                    <li class="list-group-item"><strong>Working Hours:</strong> <span id="lineWorkingHour"></span></li>
+                    <li class="list-group-item"><strong>Working Hours:</strong> <span id="lineWorkingHour"></span>
+                    </li>
                     <li class="list-group-item"><strong>Wastage Time:</strong> <span id="lineWastageTime"></span></li>
                 </ul>
             </div>
@@ -752,8 +792,18 @@
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if (airport_id) {
-                    $('#loader').show()
+
+                if (!airport_id) {
+                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    return;
+                }
+
+                $('#publishConfirmModal').modal('show');
+
+                $('#confirmPublishBtn').off('click').on('click', function() {
+                    $('#publishConfirmModal').modal('hide');
+                    $('#loader').show();
+
                     $.ajax({
                         url: '{{ route('admin.staffSequencePublishData') }}',
                         method: 'post',
@@ -763,6 +813,7 @@
                         },
                         success: function(data) {
                             $('#loader').hide();
+
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
@@ -770,21 +821,54 @@
 
                             customMethod(inputDate, airlines, airport, group_id);
 
-                            renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                `Roster published.` // Message
-                            );
+                            renderFlasher('success', 'Success', `Roster published.`);
                         },
-                        error: function(xhr, status, error) {
+                        error: function(xhr) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                .message ?
+                                xhr.responseJSON.message : "Failed to publish roster";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
-                }
+                });
             });
+            // jQuery('#publishData').on('click', function() {
+            //     let airport_id = $('#airport').find(":selected").val();
+            //     let date = $('.dateFilter').val();
+            //     if (airport_id) {
+            //         $('#loader').show()
+            //         $.ajax({
+            //             url: '{{ route('admin.staffSequencePublishData') }}',
+            //             method: 'post',
+            //             data: {
+            //                 'airport_id': airport_id,
+            //                 'date': date,
+            //             },
+            //             success: function(data) {
+            //                 $('#loader').hide();
+            //                 var inputDate = $(".dateFilter").val();
+            //                 var airlines = '';
+            //                 var airport = jQuery('#airport').val();
+            //                 var group_id = jQuery('#group_id').val();
+
+            //                 customMethod(inputDate, airlines, airport, group_id);
+
+            //                 renderFlasher(
+            //                     'success', // Type (success/error/warning/info)
+            //                     'Success', // Title
+            //                     `Roster published.` // Message
+            //                 );
+            //             },
+            //             error: function(xhr, status, error) {
+            //                 $('#loader').hide();
+            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+            //                     xhr.responseJSON.message : "Failed to add draff ";
+            //                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            //             }
+            //         });
+            //     }
+            // });
 
             jQuery('#autoAssign').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -827,10 +911,21 @@
                 let airline_id = $('#airline').val();
                 let group_id = jQuery('#group_id').val();
                 let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
-
                 let date = $('.dateFilter').val();
-                if (airport_id) {
-                    $('#loader').show()
+
+                if (!airport_id) {
+                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    return;
+                }
+
+                $('#rosterConfirmModal').modal('show');
+
+                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+                    let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+
+                    $('#rosterConfirmModal').modal('hide');
+                    $('#loader').show();
+
                     $.ajax({
                         url: "{{ url('api/staff-sequence-auto-generate') }}",
                         method: 'post',
@@ -840,6 +935,7 @@
                             'date': date,
                             'flight_group': flight_group,
                             'airline_id': airline_id,
+                            'roster_type': roster_type,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
@@ -848,22 +944,62 @@
                             var group_id = jQuery('#group_id').val();
 
                             customMethod(inputDate, airlines, airport, group_id);
-                            renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                `Staff Planning has been generated successfully` // Message
-                            );
+                            renderFlasher('success', 'Success',
+                                `Staff Planning has been generated successfully`);
                             $('#loader').hide();
                         },
-                        error: function(xhr, status, error) {
+                        error: function(xhr) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                .message ?
+                                xhr.responseJSON.message : "Failed to add draft";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
-                }
+                });
             });
+            // jQuery('#autoGenerate').on('click', function() {
+            //     let airport_id = $('#airport').find(":selected").val();
+            //     let airline_id = $('#airline').val();
+            //     let group_id = jQuery('#group_id').val();
+            //     let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
+
+            //     let date = $('.dateFilter').val();
+            //     if (airport_id) {
+            //         $('#loader').show()
+            //         $.ajax({
+            //             url: "{{ url('api/staff-sequence-auto-generate') }}",
+            //             method: 'post',
+            //             data: {
+            //                 'airport_id': airport_id,
+            //                 'group_id': group_id,
+            //                 'date': date,
+            //                 'flight_group': flight_group,
+            //                 'airline_id': airline_id,
+            //             },
+            //             success: function(data) {
+            //                 var inputDate = $(".dateFilter").val();
+            //                 var airlines = '';
+            //                 var airport = jQuery('#airport').val();
+            //                 var group_id = jQuery('#group_id').val();
+
+            //                 customMethod(inputDate, airlines, airport, group_id);
+            //                 renderFlasher(
+            //                     'success', // Type (success/error/warning/info)
+            //                     'Success', // Title
+            //                     `Staff Planning has been generated successfully` // Message
+            //                 );
+            //                 $('#loader').hide();
+            //             },
+            //             error: function(xhr, status, error) {
+            //                 $('#loader').hide();
+            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+            //                     xhr.responseJSON.message : "Failed to add draff ";
+            //                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            //             }
+            //         });
+            //     }
+            // });
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
@@ -2397,9 +2533,9 @@
             })
 
             $(document).on('click', '.un-employee-modal', function() {
-          
 
-              
+
+
 
                 $('#UnEmployeeModal').modal('show');
             })

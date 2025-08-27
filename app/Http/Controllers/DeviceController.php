@@ -56,6 +56,7 @@ class DeviceController extends Controller
 
     public function DeviceRequest(Request $request)
     {
+
         if ($request->ajax()) {
             $status = $request->get('status', 'pending');
 
@@ -104,7 +105,7 @@ class DeviceController extends Controller
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->addColumn('user_name', function ($device) {
-                    return $device->user->name ?? 'N/A';
+                    return $device->user->name ?? '-';
                 })
                 ->addColumn('device_name', function ($device) {
                     return $device->device_name ?? 'N/A';
@@ -121,15 +122,25 @@ class DeviceController extends Controller
                 ->addColumn('device_status', function ($device) {
                     return  $device->device_status ?? 'Inactive';
                 })
+//                ->addColumn('airport', function ($device) {
+//                    return optional($device->user->employee->airport)->iata_code ?? 'N/A';
+//                })
                 ->addColumn('airport', function ($device) {
-                    return optional($device->user->employee->airport)->iata_code ?? 'N/A';
+                    return $device->user?->employee?->airport?->iata_code ?? '-';
                 })
                 ->addColumn('position', function ($device) {
-                    return $device->user->employee->devicedesignation->name ?? '-';
+                    return $device->user?->employee?->devicedesignation?->name ?? '-';
                 })
+//                ->addColumn('position', function ($device) {
+//                    return $device->user->employee->devicedesignation->name ?? '-';
+//                })
                 ->addColumn('department', function ($device) {
-                    return  $device->user->employee->department->name ?? '-';
+                    return $device->user?->employee?->department?->name ?? '-';
                 })
+
+                //                ->addColumn('department', function ($device) {
+//                    return  $device->user->employee->department->name ?? '-';
+//                })
                 ->addColumn('requested_at', function ($device) {
                     return optional($device->requested_at)->format('Y-m-d H:i') ?? 'N/A';
                 })
@@ -247,25 +258,7 @@ class DeviceController extends Controller
         return response()->json(['success' => false, 'message' => 'Device not in rejected state.'], 400);
     }
 
-    // public function approve($id)
-    // {
-    //     $user   = auth()->user();
-    //     $device = UserDevice::findOrFail($id);
-    //     $device->status = 'approved';
-    //     $device->approved_by = $user->id;
-    //     $device->device_approved = true;
-    //     $device->device_status = 'Active';
-    //     $device->approved_at = now();
-    //     $device->rejected_at = null;
-    //     $device->save();
 
-    //     Flasher::addSuccess('Device approved!');
-
-    //     return response()->json([
-    //         'success' => true,
-    //         'flasher' => Flasher::render(),
-    //     ], 200);
-    // }
     public function approve($id)
     {
         $user = auth()->user();

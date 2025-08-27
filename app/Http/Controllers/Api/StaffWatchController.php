@@ -1950,7 +1950,7 @@ class StaffWatchController extends Controller
 
         return sprintf('%02d:%02d', $hours, $minutes);
     }
-    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id)
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type)
     {
 
         $jsonDataEmp    = [];
@@ -2038,7 +2038,10 @@ class StaffWatchController extends Controller
         }
 
         $jsonData    = [];
+        if($roster_type == 'fresh'){
         StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
+        }
+        
         if ($jsonDataEmp) {
             StaffSequence::insert($jsonDataEmp);
         }
@@ -4206,6 +4209,7 @@ class StaffWatchController extends Controller
         $department             = $request->group_id;
         $airline_id             = $request->airline_id;
         $flightGroup            = $this->rosterSetting->flight_group ?? 0;
+        $roster_type            = $request->roster_type;
 
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
@@ -4219,7 +4223,7 @@ class StaffWatchController extends Controller
         $employeesIds = $employeesQuery->pluck('id')->toArray();
         $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)->whereIn('staff_id', $employeesIds)->pluck('service_id')->unique()->toArray();
 
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
+        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
         // $this->repackSlasFromTRC($airportId, $date, [37]);
         // $this->updateShortRowsTo498($airportId, $date);
