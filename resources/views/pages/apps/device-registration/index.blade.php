@@ -17,7 +17,7 @@
         @can('Register Devices View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab" id="tab-registered"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 active"
                     tabindex="-1">Registered Devices
                     <span class="underline"></span>
                 </a>
@@ -28,7 +28,7 @@
         @can('Pending Devices View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="tab-pending"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 "
                     tabindex="-1">
                     Pending Devices
                     <span class="underline"></span>
@@ -38,7 +38,7 @@
 
         {{-- <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="tab-temp"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 "
                 tabindex="-1">
                 Temporary Registered
                 <span class="underline"></span>
@@ -47,7 +47,7 @@
         @can('Rejected Devices View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="tab-rejected"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 "
                     tabindex="-1">
                     Rejected Devices
                     <span class="underline"></span>

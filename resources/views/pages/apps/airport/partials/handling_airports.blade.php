@@ -16,7 +16,7 @@
         @endcan
 
     </div>
-    <div class="col-sm-6 col-lg-10">
+    <div class="col">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
@@ -471,7 +471,7 @@
 
 
             $('#addDistance').on('show.bs.modal', function(e) {
-               
+
                 const button = $(e.relatedTarget); // The button that triggered the modal
                 // const airportId = button.data('airport-id');
                 const airportId = e.relatedTarget.getAttribute('data-airport-id');

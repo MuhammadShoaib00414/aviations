@@ -113,10 +113,8 @@ class EmployeeAvailabilityService
                 . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Max Monthly: {$employee_monthly}h
-                                </span></a></span>",
+                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                </a></span>",
             'className' => "not-available",
             'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
                 data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
@@ -169,10 +167,8 @@ class EmployeeAvailabilityService
                         . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Max Monthly: {$employee_monthly}h
-                                </span></a></span>",
+                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                </a></span>",
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
                                         data-location='{$airport_name}' 
@@ -233,10 +229,8 @@ class EmployeeAvailabilityService
                             . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Max Monthly: {$employee_monthly}h
-                                </span></a></span>",
+                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                </a></span>",
                         'className' => "day_off",
                         'content' => "<div id='employee-{$employee->id}' data-item='employee' 
                                     data-location='{$airport_name}' data-department_id='{$department_id}' 

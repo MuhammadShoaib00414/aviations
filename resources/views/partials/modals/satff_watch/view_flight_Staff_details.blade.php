@@ -251,7 +251,7 @@
                         <span
                             class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? '') }}</span>
+                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? $rosterService->condition->abbr) }}</span>
                     </div>
                     @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
                     @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
@@ -426,6 +426,16 @@
                                 info.el.classList.add('duty-color');
                                 events.push({
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
+                                    start: formattedDate,
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
+                                });
+                            }
+                            if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
+                                events.push({
+                                    title: `${@json($totaltime)}`,
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',

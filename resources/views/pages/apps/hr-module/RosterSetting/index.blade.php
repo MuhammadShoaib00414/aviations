@@ -184,6 +184,12 @@
 
                 MultiSelect2('#exclude_service_id')
                 MultiSelect2('#single_line_service_id')
+
+                setTimeout(() => {
+                    $('#exclude_service_id').trigger('change')
+                    $('#single_line_service_id').trigger('change')
+                }, 500);
+
                 $('#assigned_service_id').select2()
                 $('#break_type').select2()
                 $('#roster-setting-form').on('submit', function(e) {
