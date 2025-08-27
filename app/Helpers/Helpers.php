@@ -65,6 +65,7 @@ use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
 use App\Http\Controllers\Api\FlightWatchController;
+use App\Models\EmployeeAuthorizedAirport;
 
 //if (!function_exists('getCabinSymbolsByAirline')) {
 //    function getCabinSymbolsByAirline($airline_id)
@@ -14706,6 +14707,26 @@ function SaveUserActivity(array $params)
             'airline_id' => $mergedParams['airlineId'],
         ]);
     }
+}
+
+function GetAuthEmployeeAirport(){
+
+    $auth = Auth::user();
+    if($auth != null){
+        $employee = Employee::where('user_id',$auth->id)->first();
+        if($employee != null){
+            $airports = EmployeeAuthorizedAirport::where('employee_id',$employee->id)->get();
+            if($airports->isNotEmpty()){
+                $ids = $airports->pluck('airport_id')->toArray();
+                return $ids;
+            }
+            return [];
+
+        }
+        return null;
+    }
+
+    return null;
 }
 
 //For Auto scheduler begin
