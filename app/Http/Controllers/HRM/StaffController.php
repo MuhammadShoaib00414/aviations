@@ -79,13 +79,15 @@ class StaffController extends Controller
 
     public function index(Request $request)
     {
+        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+
         if (Auth::user()->type == 'employee') {
             $employees = Employee::with('staffcompany', 'gender')->where('user_id', '=', Auth::user()->id)->get();
-            $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
+            $airports = Airport::where('handling_airport', 1)->whereIn('id', $AuthEmployeeAirportIds)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         } else {
             $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user', 'gender'])->get();
-            $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
+            $airports = Airport::where('handling_airport', 1)->whereIn('id', $AuthEmployeeAirportIds)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         }
 
@@ -111,6 +113,7 @@ class StaffController extends Controller
 
         $roleLevel = $authUser->role->role_level;
         $airportId = $authUser->airport_id;
+
 
         // Select only necessary columns
         $employeesQuery = Employee::select([
@@ -147,6 +150,7 @@ class StaffController extends Controller
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
             ])->whereNull('deleted_at')
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->orderBy('name', 'ASC');
 
         // if ($roleLevel > 2) {
@@ -553,6 +557,7 @@ class StaffController extends Controller
 
     public function getEmployeeData(Request $request)
     {
+        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
         $authUser = Auth::user()->load([
             'role:id,name,role_level',
             'employee:id,user_id,first_name,last_name'
@@ -587,6 +592,7 @@ class StaffController extends Controller
             'designation_id',
             'gender'
         ])
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->with([
                 'staffcompany:id,name',
                 'airport:id,iata_code',
@@ -682,7 +688,7 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit,$EditPermission, $roleLevel, $request) {
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $EditPermission, $roleLevel, $request) {
             $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
@@ -745,7 +751,7 @@ class StaffController extends Controller
                 // ";
                 //     $actionButtons .= "</div>";
             }
-//            dd($EditPermission);
+            //            dd($EditPermission);
             return [
                 'sel' => '<input type="checkbox" class="select-Staff-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
@@ -1042,6 +1048,8 @@ class StaffController extends Controller
     public function getDeleteStaffData(Request $request)
     {
         $authUser = Auth::user();
+        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+
 
         $employeesQuery = Employee::select([
             'id',
@@ -1070,6 +1078,7 @@ class StaffController extends Controller
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable'
             ])
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->withTrashed()
             ->whereNotNull('deleted_at');
 
@@ -1286,6 +1295,8 @@ class StaffController extends Controller
     public function getTerminatedStaffData(Request $request)
     {
 
+        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+
         $employeesQuery = Employee::select([
             'id',
             'first_name',
@@ -1314,6 +1325,7 @@ class StaffController extends Controller
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable'
             ])
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->whereNotNull('date_of_termination');
 
         $employees = $employeesQuery->get();
@@ -3475,7 +3487,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id','gender')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id', 'gender')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
@@ -3586,8 +3598,7 @@ class StaffController extends Controller
                 // Check if dates are valid
                 if ($start && $end) {
                     $BidExist = $current->between($start, $end);
-                }
-                else{
+                } else {
                     $BidExist = false;
                 }
 

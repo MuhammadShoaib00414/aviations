@@ -304,9 +304,9 @@ class CommentController extends Controller
                 ->editColumn('date', function ($row) {
                     return $row->date ? Carbon::parse($row->date)->format('d-M-Y') : '';
                 })
-                ->addColumn('resource', function ($row) {
-                    return $row->resource_name ?? 'N/A';
-                })
+//                ->addColumn('resource', function ($row) {
+//                    return $row->resource_name ?? 'N/A';
+//                })
                 ->addColumn('document', function ($row) {
                     if ($row->document) {
                         $docs = json_decode($row->document, true);

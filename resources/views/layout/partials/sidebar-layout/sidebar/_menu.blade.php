@@ -163,7 +163,7 @@
                      <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                      </span>
-                            <span class="menu-title">Ticket Open</span>
+                            <span class="menu-title">Suggestions/ Errors</span>
                         </a>
                     </div>
                     @php
