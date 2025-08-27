@@ -1560,153 +1560,175 @@ private function calculateFlightInfo($schedule)
 
     public function addFlightFromPopup(Request $request)
     {
+        // Validation
         $validator = Validator::make($request->all(), [
-            'airline_id_main'        =>  ['required'],
+            'airline_id_main' => ['required'],
         ]);
 
         if ($validator->fails()) {
-            $errors = $validator->errors()->toArray();
-            foreach ($errors as $error) {
-                return ajax_form_response($error[0], false, 'error_exception');
-            }
+            return ajax_form_response($validator->errors()->first(), false, 'error_exception');
         }
 
-        $msg    =   "";
-        $reply  =   0;
-        $data   =   [];
         DB::beginTransaction();
         try {
-            $h_airports = Airport::where('handling_airport', 1)
-            ->orderBy('iata_code', 'ASC')
-            ->pluck('id')
-            ->toArray();
-
-            $h_airports = Cache::remember('h_airports', 3600, function() {
+            // Cached handling airports
+            $h_airports = Cache::remember('h_airports', 3600, function () {
                 return Airport::where('handling_airport', 1)->pluck('id')->toArray();
             });
 
-            $airline = Airline::where('id', $request->airline_id_main)->first();
-
-            $flight_number_id   =   $request->flight_number_id_main ?? '';
-            $new_flight_number   =   $request->flight_number_main ?? '';
-            $arrival_airport_id   =   $request->arrival_airport_id_main ?? '';
-            $departure_airport_id   =   $request->departure_airport_id_main ?? '';
-
-            if (!empty($flight_number_id)) {
-                $flight_number      =   FlightNumber::where('id', $flight_number_id)->first();
-            } elseif (!empty($new_flight_number) && !empty($arrival_airport_id) && !empty($departure_airport_id)) {
-                $parts = preg_split("/[\s-]+/", $new_flight_number, 2);
-                if (count($parts) > 1) {
-                    $fn     =   trim($parts[1]);
-                } else {
-                    $fn     =   $new_flight_number;
-                }
-
-                $flight_info    =   $fn;
-                if (!empty($airline)) {
-                    if (!empty($airline->iata)) {
-                        $flight_info    =   $airline->iata . ' ' . $fn;
-                    } elseif (!empty($airline->icao)) {
-                        $flight_info    =   $airline->icao . ' ' . $fn;
-                    }
-                }
-
-                $flight_number  =   FlightNumber::where([
-                    'flight_info'               =>  $flight_info,
-                    'airline_id'                =>  $airline->id,
-                    'departure_airport_id'      =>  $departure_airport_id,
-                    'arrival_airport_id'        =>  $arrival_airport_id,
-                ])->first();
-
-                if (empty($flight_number)) {
-                    $flight_number     =   FlightNumber::create([
-                        'flight_number'         =>  $fn,
-                        'flight_info'           =>  $flight_info,
-                        'airline_id'            =>  $airline->id,
-                        'departure_airport_id'  =>  $departure_airport_id,
-                        'arrival_airport_id'    =>  $arrival_airport_id,
-                    ]);
-                }
+            $airline = Airline::find($request->airline_id_main);
+            if (!$airline) {
+                return ajax_form_response('Invalid airline.', false, 'error_exception');
             }
 
-            if (!empty($flight_number)) {
-                $date = Carbon::parse($request->flight_datetime_main);
-                $flight_day    =   $date->day;
-                $flight_datetime = $date->format("Y-m-d");
+            // --- Get / Create Flight Number ---
+            $flight_number = null;
+            $flight_number_id = $request->flight_number_id_main ?? null;
+            $new_flight_number = $request->flight_number_main ?? null;
+            $arrival_airport_id = $request->arrival_airport_id_main ?? null;
+            $departure_airport_id = $request->departure_airport_id_main ?? null;
 
+            if ($flight_number_id) {
+                $flight_number = FlightNumber::find($flight_number_id);
+            } elseif ($new_flight_number && $arrival_airport_id && $departure_airport_id) {
+                $fn = preg_split("/[\s-]+/", $new_flight_number, 2)[1] ?? $new_flight_number;
+
+                $flight_info = $fn;
+                if ($airline->iata) {
+                    $flight_info = $airline->iata . ' ' . $fn;
+                } elseif ($airline->icao) {
+                    $flight_info = $airline->icao . ' ' . $fn;
+                }
+
+                $flight_number = FlightNumber::firstOrCreate(
+                    [
+                        'flight_info'          => $flight_info,
+                        'airline_id'           => $airline->id,
+                        'departure_airport_id' => $departure_airport_id,
+                        'arrival_airport_id'   => $arrival_airport_id,
+                    ],
+                    [
+                        'flight_number' => $fn,
+                    ]
+                );
+            }
+
+            if (!$flight_number) {
+                return ajax_form_response("Flight number not created.", false, 'error_exception');
+            }
+
+            // --- Create Flights for Dates ---
+            $departure_airport_id = $flight_number->departure_airport_id ?? null;
+            $arrival_airport_id = $flight_number->arrival_airport_id ?? null;
+
+            $std_time = $request->std_main;
+            $sta_time = $request->sta_main;
+            $createdCount = 0;
+
+            foreach ((array)$request->flight_datetime_main as $flight_date) {
+                $date = Carbon::parse($flight_date);
+                $flight_day = $date->day;
+                $flight_datetime = $date->toDateString();
+
+                $stdParse = Carbon::parse("$flight_datetime $std_time");
+                $staParse = Carbon::parse("$flight_datetime $sta_time");
+
+                if ($staParse->lessThan($stdParse)) {
+                    $staParse->addDay();
+                }
+
+                $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
+                $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+
+                // Prevent duplicate flights
+                $flightExist = Flight::where('flight_info', $flight_number->flight_info)
+                    ->where('flight_day', $flight_day)
+                    ->whereDate('flight_datetime', $flight_datetime)
+                    ->when($departure_airport_id, function ($q) use ($departure_airport_id) {
+                        $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
+                          ->orWhereNull('departure_airport_id');
+                    })
+                    ->when($arrival_airport_id, function ($q) use ($arrival_airport_id) {
+                        $q->whereIn('arrival_airport_id', [$arrival_airport_id, 0])
+                          ->orWhereNull('arrival_airport_id');
+                    })
+                    ->first();
+
+                if ($flightExist) {
+                    continue;
+                }
+
+                // --- Create Flight ---
                 $flight = Flight::create([
-                    'airline_id'                =>  $airline->id,
-                    'master_id'                 =>  $flight_number->id,
-                    'flight_info'               =>  $flight_number->flight_info,
-                    'flight_day'                =>  $flight_day,
-                    'aircraft_type_id'          =>  $request->aircraft_type_id_main ?? NULL,
-                    'aircraft_id'               =>  $request->aircraft_id_main ?? NULL,
-                    'departure_airport_id'      =>  $flight_number->departure_airport_id,
-                    'arrival_airport_id'        =>  $flight_number->arrival_airport_id,
-                    'flight_datetime'           =>  $flight_datetime,
-                    'scheduled_departure_time'  =>  $request->std_main,
-                    'scheduled_arrival_time'    =>  $request->sta_main,
-                    'departure_date'            =>  $request->std_main,
-                    'arrival_date'              =>  $request->sta_main,
-                    'std'                       =>  $request->std_main,
-                    'sta'                       =>  $request->sta_main,
-                    'create_type'               =>  'Manual',
-                    'created_by_email'          =>  2,
+                    'airline_id'               => $airline->id,
+                    'master_id'                => $flight_number->id,
+                    'flight_info'              => $flight_number->flight_info,
+                    'flight_day'               => $flight_day,
+                    'aircraft_type_id'         => $request->aircraft_type_id_main,
+                    'aircraft_id'              => $request->aircraft_id_main,
+                    'departure_airport_id'     => $departure_airport_id,
+                    'arrival_airport_id'       => $arrival_airport_id,
+                    'flight_datetime'          => $flight_datetime,
+                    'scheduled_departure_time' => $scheduled_departure_time,
+                    'scheduled_arrival_time'   => $scheduled_arrival_time,
+                    'departure_date'           => $stdParse->toDateString(),
+                    'arrival_date'             => $staParse->toDateString(),
+                    'std'                      => $scheduled_departure_time,
+                    'sta'                      => $scheduled_arrival_time,
+                    'create_type'              => 'Manual',
+                    'created_by_email'         => 2,
                 ]);
-                if (!empty($flight)) {
 
-                    $h_airport = 0;
-                    if (in_array($flight->departure_airport_id,$h_airports)) {
-                        $h_airport = $flight->departure_airport_id;
-                    } elseif (in_array($flight->arrival_airport_id,$h_airports)) {
-                        $h_airport = $flight->arrival_airport_id;
-                    }
+                if ($flight) {
+                    // Find handling airport
+                    $h_airport = in_array($flight->departure_airport_id, $h_airports)
+                        ? $flight->departure_airport_id
+                        : (in_array($flight->arrival_airport_id, $h_airports) ? $flight->arrival_airport_id : 0);
 
+                    // Find previous sequence for positioning
                     $flightSequence = FlightSequences::where('airline_id', $flight->airline_id)
-                        ->where('scheduled_arrival_time', '<',$flight->scheduled_departure_time)
-                        ->where(function ($query) use ($h_airport) {
-                            $query->where('departure_airport_id', $h_airport)
-                                ->orWhere('arrival_airport_id', $h_airport);
+                        ->where('scheduled_arrival_time', '<', $flight->scheduled_departure_time)
+                        ->where(function ($q) use ($h_airport) {
+                            $q->where('departure_airport_id', $h_airport)
+                              ->orWhere('arrival_airport_id', $h_airport);
                         })
-                        ->orderBy('scheduled_arrival_time', 'DESC')
+                        ->orderByDesc('scheduled_arrival_time')
                         ->first();
 
                     FlightSequences::create([
-                        'flight_id'                     =>  $flight->id,
-                        'airline_id'                    =>  $flight->airline_id,
-                        'flight_date'                   =>  $flight_datetime,
-                        'flight_day'                    =>  $flight->flight_day,
-                        'flight_info'                   =>  $flight->flight_info,
-                        'scheduled_departure_time'      =>  $flight->scheduled_departure_time,
-                        'scheduled_arrival_time'        =>  $flight->scheduled_arrival_time,
-                        'arrival_airport_id'            =>  $flight->arrival_airport_id,
-                        'departure_airport_id'          =>  $flight->departure_airport_id,
-                        'aircraft_type_id'              =>  $flight->aircraft_type_id,
-                        'aircraft_id'                   =>  $flight->aircraft_id,
-                        'row'                           =>  !empty($flightSequence)?$flightSequence->row:0,
-                        'column'                        =>  !empty($flightSequence)?($flightSequence->column+1):0,
+                        'flight_id'                => $flight->id,
+                        'airline_id'               => $flight->airline_id,
+                        'flight_date'              => $flight->flight_datetime,
+                        'flight_day'               => $flight->flight_day,
+                        'flight_info'              => $flight->flight_info,
+                        'scheduled_departure_time' => $flight->scheduled_departure_time,
+                        'scheduled_arrival_time'   => $flight->scheduled_arrival_time,
+                        'arrival_airport_id'       => $flight->arrival_airport_id,
+                        'departure_airport_id'     => $flight->departure_airport_id,
+                        'aircraft_type_id'         => $flight->aircraft_type_id,
+                        'aircraft_id'              => $flight->aircraft_id,
+                        'row'                      => $flightSequence->row ?? 0,
+                        'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
                     ]);
-                    // flightSequenceByFlightNumber($flight_datetime);
 
-                    $reply = 1;
-                    $msg = "Flight created.";
+                    $createdCount++;
                 }
-            } else {
-                $msg = "Flight number not created.";
             }
+
+            if ($createdCount > 0) {
+                DB::commit();
+                return ajax_form_response([], true, "Flight(s) created successfully. Total: {$createdCount}");
+            }
+
+            DB::rollBack();
+            return ajax_form_response("No new flights created.", false, 'error_exception');
+
         } catch (\Exception $e) {
-            DB::rollback();
+            DB::rollBack();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
-
-        if ($reply == 1) {
-            DB::commit();
-            return ajax_form_response([], true, $msg);
-        } else {
-            DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
-        }
     }
+
 
     public function flightExist(Request $request)
     {

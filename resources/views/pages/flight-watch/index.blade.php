@@ -190,7 +190,7 @@
     <!-- Add new flight modal Begin -->
     <div class="modal fade" id="addNewFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog w-650px modal-lg" role="document">
+        <div class="modal-dialog w-1000px modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -866,6 +866,15 @@
             }
             initDateTimePicker();
 
+            function initTimePicker(){
+                jQuery('.timePickerOnly').datetimepicker({
+                    datepicker:false,
+                    format:'H:i'
+                });
+            }
+
+            initTimePicker();
+
             function formatDateToUTC(date) {
                 const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
                 let utcDate = new Date(date);
@@ -1009,6 +1018,8 @@
                                     timepicker:false
                                 });
                                 initDateTimePicker();
+
+                                initTimePicker();
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
@@ -1538,6 +1549,8 @@
                 }
             });
 
+
+
             $(document).on('submit','#manualCreatedFormMain',function(e){
                 e.preventDefault();
                 $(".manualCreatedMainSubmitBtn").attr('disabled', true);
@@ -1551,7 +1564,7 @@
                 var departure_airport_id = $("#departure_airport_id_main").val()??'';
                 var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
 
-                var flight_datetime = $("#flight_datetime_main").val();
+                //var flight_datetime = $("#flight_datetime_main").val();
                 var aircraft_type_id = $("#aircraft_type_id_main").val();
                 var std = $("#std_main").val();
                 var sta = $("#sta_main").val();
@@ -1564,17 +1577,6 @@
                     $("#error_airline_id_main").text("");
                 }
 
-                // $.each(form_fields, function(index, field) {
-                //     var f_name = field.name;
-                //     var f_value = field.value;
-                //     if ($("#" + f_name).hasClass('required') && f_value == '') {
-                //         flag = false;
-                //         $("#error_" + f_name).html(f_name + " is required.");
-                //     } else {
-                //         $("#error_" + f_name).html("");
-                //     }
-                // });
-
                 if(flight_number_id == ""){
                     if(flight_number == ""){
                         $("#error_flight_number_id_main").text("Flight no is required.");
@@ -1584,12 +1586,23 @@
                     $("#error_flight_number_id_main").text("");
                 }
 
-                if(flight_datetime == "") {
-                    $("#error_flight_datetime_main").text("Date is required.");
+                let flight_datetime = $("input[name='flight_datetime_main[]']").map(function(){ 
+                    return $(this).val();
+                }).get();
+
+                if(flight_datetime.length === 0 || flight_datetime.some(v => v === "")) {
+                    $("#error_flight_datetime_main").text("At least one Date is required.");
                     flag = false;
                 } else {
                     $("#error_flight_datetime_main").text("");
                 }
+
+                {{-- if(flight_datetime == "") {
+                    $("#error_flight_datetime_main").text("Date is required.");
+                    flag = false;
+                } else {
+                    $("#error_flight_datetime_main").text("");
+                } --}}
 
                 if(std == "") {
                     $("#error_std_main").text("STD is required.");
@@ -1624,7 +1637,7 @@
                             } else {
                                 $("#addNewFlightModalMain").modal('hide');
                                 $("#manualCreatedFormMain")[0].reset();
-                                customMethod(flight_datetime)
+                                //customMethod(flight_datetime)
                                 if (typeof renderFlasher === 'function') {
                                     renderFlasher('success', 'Success', data.message);
                                 } else {
@@ -1648,13 +1661,39 @@
                 $(".manualCreatedMainSubmitBtn").text('Submit');
             });
 
+            //Manual flight date multiple
+            $(document).on("click", "#addMoreManualFCDate", function(e) {
+                e.preventDefault();
+
+                let newInput = `
+                    <div class="d-flex mt-2">
+                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                               value="" name="flight_datetime_main[]" type="text" />
+                        <a href="javascript:void(0);" style="width:25px;padding-left:2px;" class="removeManualFCDate button bg-transparent border-0 ms-1">
+                            ❌
+                        </a>
+                    </div>`;
+                
+                $("#flight_datetime_main").closest(".d-flex").parent().append(newInput);
+
+                $('.dmyDatepicker').datetimepicker({
+                    format:'d-M-Y',
+                    timepicker:false
+                });
+            });
+
+            $(document).on("click",".removeManualFCDate",function(e){
+                e.preventDefault();
+                $(this).closest(".d-flex").remove();
+            });
+
             $(document).on('click','#showAddFlightFieldsBtn',function(){
                 $('.addFlightNumberFields').toggleClass('showAddFlightFields');
             });
 
             $(document).on('change','#flight_number_id_main,#flight_datetime_main',function(){
 
-                var flight_number_id = $("#flight_number_id_main").val()??'';
+                {{-- var flight_number_id = $("#flight_number_id_main").val()??'';
 
                 var flight_number = $("#flight_number_main").val()??'';
                 var departure_airport_id = $("#departure_airport_id_main").val()??'';
@@ -1693,7 +1732,7 @@
                             }
                         }
                     });
-                }
+                } --}}
             });
 
             $(document).on('change','#e_flight_number_id_main,#e_flight_datetime_main',function(){

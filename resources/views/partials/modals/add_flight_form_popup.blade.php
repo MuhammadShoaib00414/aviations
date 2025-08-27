@@ -151,37 +151,50 @@
                     <div class="row mb-2">
                         <div class="col-md-4">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="flight_datetime_main">Date<span class="text-danger" >*</span></label>
+                            <div class="d-flex">
+                                <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="flight_datetime_main[]" id="flight_datetime_main" type="text" />
 
-                            <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="flight_datetime_main" id="flight_datetime_main" type="text" />
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" id="addMoreManualFCDate">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon " style="width: 23px; height: 23px;" >
+                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
 
                             <div class="text-danger" id="error_flight_datetime_main"></div>
                         </div>
 
                         <div class="col-md-4">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="std_main">STD<span class="text-danger">*</span></label>
+                            <input  type="text" name="std_main" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
 
-                            {{-- <input type="text" name="std_main" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50  datetimepicker-input" value=""> --}}
-                            <div class="input-group">
+                            <div class="text-danger" id="error_std_main"></div>
+                            {{-- <div class="input-group">
                                 <div class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
 
                                 <input  type="hidden" name="std_main" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input required" value="">
 
                                 <div class="text-danger" id="error_std_main"></div>
-                            </div>
+                            </div> --}}
                         </div>
 
                         <div class="col-md-4">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="sta_main">STA<span class="text-danger">*</span></label>
 
-                            {{-- <input type="text" name="sta_main" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50  datetimepicker-input" value=""> --}}
+                            <input  type="text" name="sta_main" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
 
-                            <div class="input-group">
+                            <div class="text-danger" id="error_sta_main"></div>
+                            {{-- <div class="input-group">
                                 <div class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
 
                                 <input  type="hidden" name="sta_main" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input required" value="">
 
                                 <div class="text-danger" id="error_sta_main"></div>
-                            </div>
+                            </div> --}}
                         </div>
 
                     </div>
