@@ -714,7 +714,7 @@
 
             $(document).on('change', '#direction', function() {
                 var direction = $(this).val();
-                var handling_airports = @json($handling_airports);
+                var handling_airports = @json($handling_airports->whereIn('id', $AuthEmployeeAirportIds));
                 var airports = @json($non_handling_airports);
                 $("#departure_airport").empty();
                 $("#arrival_airport").empty();
