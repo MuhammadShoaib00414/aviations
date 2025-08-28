@@ -1158,6 +1158,7 @@
                         },
                         {
                             data: 'attachments',
+                            class: 'text-center',
                             name: 'attachments'
                         },
                         {
