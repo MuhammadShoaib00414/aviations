@@ -32,6 +32,7 @@ use App\Services\EmployeeServiceTransection;
 use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use DatePeriod;
 use Illuminate\Support\Str;
@@ -41,9 +42,12 @@ class LeaveController extends Controller
     protected $firebaseService;
 
     private EmployeeServiceTransection $employeeServiceTransection;
+    private EmployeePermissionService $employeePermissionService;
+
     public function __construct(FirebaseService $firebaseService)
     {
         $this->employeeServiceTransection = new EmployeeServiceTransection();
+        $this->employeePermissionService =  new EmployeePermissionService();
         $this->firebaseService = $firebaseService;
     }
 
@@ -405,7 +409,7 @@ class LeaveController extends Controller
                 }
 
                 if ($final_approver) {
-                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id',$emp->airport_id)->select('user_id')->first();
+                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
 
                 if ($leave_override) {
@@ -3384,6 +3388,8 @@ class LeaveController extends Controller
     public function LeaveReport(Request $request)
     {
         $module = Module::where('name', 'Leave Report')->first();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -3393,7 +3399,7 @@ class LeaveController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $handling = Airport::select('id', 'icao_code', 'iata_code')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         return view('pages.apps.hr-module.leave-management.leave-report', compact('departments', 'handling'));
     }
@@ -3972,6 +3978,8 @@ class LeaveController extends Controller
     private function LeaveReportData($startDate, $endDate, $request)
     {
         $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $leavesQuery = Leave::with([
             'employee:id,name,airport_id,department_id,designation_id',
@@ -3980,7 +3988,9 @@ class LeaveController extends Controller
             'employee.airport:id,iata_code',
             'HRMleaveType:id,title,days,color'
         ])
-            ->whereHas('employee')
+            ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->WhereIn('airport_id', $AuthEmployeeAirportIds);
+            })
             ->whereHas('HRMleaveType');
 
         if ($request->filled('status')) {
@@ -4764,6 +4774,9 @@ class LeaveController extends Controller
 
     private function LeaveSummaryReportData($request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $leaves = Leave::with([
             'employee:id,name,airport_id,department_id,designation_id',
             'employee.department:id,name',
@@ -4771,7 +4784,9 @@ class LeaveController extends Controller
             'employee.airport:id,iata_code',
             'HRMleaveType:id,title'
         ])
-            ->whereHas('employee')
+            ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+            })
             ->whereHas('HRMleaveType');
 
 
