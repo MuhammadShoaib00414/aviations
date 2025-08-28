@@ -707,6 +707,40 @@
                 );
                 return $option;
             }
+            $(document).on('click', '.api-line-data-get', function() {
+    let row = $(this).data('id');
+    let airport_id = $(this).data('airport_id');
+    let date = $(this).data('date');
+    let associate = $(this).data('associate');
+    console.log(row, airport_id, date);
+
+    $.ajax({
+        url: '/api/staff-sequence-get-employee-row-data',
+        method: 'GET',
+        data: { 
+            row: row,
+            airport_id: airport_id,
+            date: date,
+            associate: associate,
+        },
+        success: function(response) {
+            console.log(response);
+
+            // ✅ Fill modal data dynamically
+            $('#dutyHour').text(response.total_hours + " hrs");
+            $('#workingHour').text(response.working_hour + " hrs");
+            $('#wastageTime').text(response.total_gap + " mins");
+            $('#breakTime').text(response.break_minutes ? response.break_minutes + " mins" : "");
+            $('#restPeriod').text(response.rest_period ? response.rest_period + " mins" : "");
+
+            // ✅ Show modal
+            $('#singleEmployeeModal').modal('show');
+        },
+        error: function(xhr) {
+            console.error(xhr.responseText);
+        }
+    });
+});
 
             jQuery('#getEmpDetail').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -869,6 +903,7 @@
             //         });
             //     }
             // });
+            
 
             jQuery('#autoAssign').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();

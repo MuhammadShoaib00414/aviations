@@ -147,6 +147,7 @@ Route::post('/assign-sequenceServiceDrag', [StaffWatchController::class, 'sequen
 Route::post('/remove-staffRemoveSla', [StaffWatchController::class,'staffRemoveSla'])->name('staffRemoveSla');
 Route::post('/assign-sequenceServiceDrag-line', [StaffWatchController::class, 'sequenceServiceDragLine'])->name('sequenceServiceDragLine');
 Route::post('/sequence-service-multi-assign', [StaffWatchController::class, 'sequenceServiceMultiAssign'])->name('sequenceServiceMultiAssign');
+Route::get('/staff-sequence-get-employee-row-data', [StaffWatchController::class, 'getEmployeeRowData']);
 
 Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
