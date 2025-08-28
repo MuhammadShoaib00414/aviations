@@ -373,6 +373,9 @@ class LeaveController extends Controller
                 ]
             );
 
+            $emp = Employee::where('id', $request->employee_id)->select('id', 'airport_id')->first();
+
+
 
             $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
             //            dd($leaveApproved);
@@ -398,16 +401,17 @@ class LeaveController extends Controller
 
                 // Fetch employees based on positions
                 if ($leave_approved_by) {
-                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
 
                 if ($final_approver) {
-                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id',$emp->airport_id)->select('user_id')->first();
                 }
 
                 if ($leave_override) {
-                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
+
                 // Fetch employees in those positions
 
 
