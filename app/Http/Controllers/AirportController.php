@@ -69,6 +69,10 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         if (!$request->ajax()) {
             // Save User Page Visit Activity
 
@@ -85,7 +89,7 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Airport::query()
-                ->with('airportTerminals')
+                ->whereIn('id', $AuthEmployeeAirportIds)->with('airportTerminals')
                 ->orderBy('name', 'ASC');
 
             // if ($request->has('filter_status')) {
@@ -218,9 +222,9 @@ class AirportController extends Controller
         }
 
         // $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::whereIn('id',$AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
 
-        return view('pages.apps.airport.index', compact('airports'));
+        return view('pages.apps.airport.index', compact('airports','AuthEmployeeAirportIds'));
     }
 
     public function handling_airline(Request $request)
@@ -243,8 +247,8 @@ class AirportController extends Controller
             $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
 
-            $instance = Airline::query()->whereIn('id',$AuthEmployeeAirlineIds)->orderBy('name', 'asc');
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->whereIn('id',$AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
+            $instance = Airline::query()->whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc');
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()

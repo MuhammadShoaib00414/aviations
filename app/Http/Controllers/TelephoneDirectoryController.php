@@ -11,17 +11,32 @@ use App\Models\AirlineContact;
 use App\Models\TelephoneDirectory;
 use App\Models\ClientConfiguration;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
 
 
 class TelephoneDirectoryController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function indexMain(Request $request)
     {
-        $airlines = Airline::all();
-        $airports = Airport::select('id', 'iata_code', 'icao_code', 'name')->where('handling_airport', 1)->get();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'iata_code', 'icao_code', 'name')->where('handling_airport', 1)->get();
         $logo = ClientConfiguration::first();
 
         // Save User Page Visit Activity
@@ -86,6 +101,11 @@ class TelephoneDirectoryController extends Controller
     }
     public function index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         if ($request->ajax()) {
             // Save User Page Visit Activity
 
@@ -101,6 +121,8 @@ class TelephoneDirectoryController extends Controller
 
             try {
                 $instance = AirlineContact::query()
+                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
@@ -271,6 +293,10 @@ class TelephoneDirectoryController extends Controller
     }
     public function indexAirport(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         if ($request->ajax()) {
             // Save User Page Visit Activity
 
@@ -286,7 +312,8 @@ class TelephoneDirectoryController extends Controller
             try {
                 $instance = TelephoneDirectory::query()
                     ->with(['airport'])
-                    ->where('type', 'Airport') // Added this condition
+                    ->where('type', 'Airport')
+                    ->whereIn('airport_id',$AuthEmployeeAirportIds) // Added this condition
                     ->orderBy('id', 'desc');
                 return DataTables::of($instance)
                     ->addIndexColumn()
