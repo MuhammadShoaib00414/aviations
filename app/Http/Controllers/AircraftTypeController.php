@@ -14,10 +14,19 @@ use App\Models\Admin\SubFleet;
 use App\Models\AirlineSetting;
 use App\Models\AirlineCabin;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
 class AircraftTypeController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -135,6 +144,10 @@ class AircraftTypeController extends Controller
 
     public function index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+            
         if ($request->ajax()) {
             $user = \Auth::user();
             $canEdit = $user->can('Aircraft Type Edit');
@@ -142,6 +155,7 @@ class AircraftTypeController extends Controller
 
             // Save User Page Activity
             $module = Module::where('name', 'Aircraft Type')->first();
+           
 
             SaveUserVisitActivity([
                 'moduleId' =>  $module->id,
@@ -158,46 +172,46 @@ class AircraftTypeController extends Controller
                 ->withCount('aircraft')
                 ->get();*/
 
-            $data = AircraftType::with([
-                    'aircraft:id,aircraft_type_id,flexi_config',
-                    'airline:id,name,iata,icao',
-                ])
+            $data = AircraftType::whereIn('airline_id',$AuthEmployeeAirlineIds)->with([
+                'aircraft:id,aircraft_type_id,flexi_config',
+                'airline:id,name,iata,icao',
+            ])
                 ->select('aircraft_types.*')
                 ->where('aircraft_types.parent', 0)
                 // ->where('aircraft_types.airline_id', $id)
                 ->addSelect([
                     'count' => function ($q) {
                         $q->selectRaw('COUNT(*)')
-                          ->from('aircraft')
-                          ->whereNull('deleted_at')
-                          // ->where('airline_id', $id)
-                          ->whereIn('aircraft_type_id', function ($sub) {
-                              $sub->select('id')
-                                  ->from('aircraft_types as at2')
-                                  ->whereColumn('at2.parent', 'aircraft_types.id')
-                                  ->orWhereColumn('at2.id', 'aircraft_types.id');
-                          });
+                            ->from('aircraft')
+                            ->whereNull('deleted_at')
+                            // ->where('airline_id', $id)
+                            ->whereIn('aircraft_type_id', function ($sub) {
+                                $sub->select('id')
+                                    ->from('aircraft_types as at2')
+                                    ->whereColumn('at2.parent', 'aircraft_types.id')
+                                    ->orWhereColumn('at2.id', 'aircraft_types.id');
+                            });
                     }
                 ])
                 ->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
-//
-//                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
-//
-//                ->editColumn('icao', function ($row) {
-//                    $icao = $row->icao;
-//
-//                    if (!$icao) {
-//                        return '-';
-//                    }
-//
-//
-//                    return '
-//                       <p class="w-30px mb-0 d-inline-flex"> ' . $icao . '</p>
-//                    ';
-//                })
+                //
+                //                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
+                //
+                //                ->editColumn('icao', function ($row) {
+                //                    $icao = $row->icao;
+                //
+                //                    if (!$icao) {
+                //                        return '-';
+                //                    }
+                //
+                //
+                //                    return '
+                //                       <p class="w-30px mb-0 d-inline-flex"> ' . $icao . '</p>
+                //                    ';
+                //                })
 
                 ->editColumn('name', function ($row) {
                     return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->name ?: '-') . '</a>';
@@ -294,13 +308,13 @@ class AircraftTypeController extends Controller
                     return $buttons ?: '-';
                 })
 
-                ->rawColumns(['airline','name','iata', 'icao', 'airline_iata', 'airline_icao', 'body_type', 'performance_data', 'action'])
+                ->rawColumns(['airline', 'name', 'iata', 'icao', 'airline_iata', 'airline_icao', 'body_type', 'performance_data', 'action'])
                 ->make(true);
         }
 
         // Static page load
         $data = [
-            'airlines' => Airline::select('id', 'name', 'iata', 'icao')->orderBy('name', 'asc')->get(),
+            'airlines' => Airline::whereIn('id',$AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->orderBy('name', 'asc')->get(),
             'master_aircraft_types' => MasterAircraftType::select('id', 'name', 'iata', 'icao')->get(),
             'sub_fleets' => SubFleet::select('id', 'name')->get(),
             'canEdit' => \Auth::user()->can('Aircraft Type Edit'),

@@ -37,13 +37,19 @@ use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Models\AirportTerminal;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class AirlineController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
     public function __construct()
     {
         // $this->middleware('auth');
+
+        $this->employeePermissionService =  new EmployeePermissionService();
 
         // Middleware to restrict access based on permissions
         // $this->middleware('permission:airline-create')->only(['create', 'store']);
@@ -71,15 +77,19 @@ class AirlineController extends Controller
 
     public function index(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
 
         if ($request->ajax()) {
-            $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+            $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
             if ($request->get('tab') === 'reports') {
                 $type = $request->get('type', 'All');
                 $currentYear = date('Y');
                 $years = range(2018, $currentYear);
                 $groupByAirport = $request->get('group_by_airport') === 'true';
-                $query = Airline::withCount('flights');
+                $query = Airline::whereIn('id', $AuthEmployeeAirlineIds)->withCount('flights');
 
 
                 if ($request->has('airline') && !empty($request->get('airline'))) {
@@ -184,9 +194,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
 
@@ -509,9 +519,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
 
@@ -895,9 +905,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
 
@@ -1176,9 +1186,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
 
@@ -1475,9 +1485,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
 
@@ -1786,9 +1796,9 @@ class AirlineController extends Controller
                                     ->pluck('airport_id');
 
                                 if ($request->has('airport') && !empty($request->get('airport'))) {
-                                    $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                                 } else {
-                                    $airports = Airport::whereIn('id', $airportIds)->get();
+                                    $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                                 }
 
                                 if (isset($airports) && count($airports) > 0) {
@@ -2298,7 +2308,7 @@ class AirlineController extends Controller
 
                     $airlines = $query->get();
 
-                    $weekdaysData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths, $request) {
+                    $weekdaysData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths, $request, $AuthEmployeeAirportIds) {
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
@@ -2317,7 +2327,7 @@ class AirlineController extends Controller
                         foreach ($weekdays as $weekday) {
                             $data[$weekday] = 0; // Initialize flight count for each weekday
                         }
-                        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                        $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
                         foreach ($selectedYears as $year) {
                             foreach ($selectedMonths as $month) {
                                 $daysInMonth = Carbon::create($year, $month)->daysInMonth;
@@ -2374,11 +2384,11 @@ class AirlineController extends Controller
                     $airlines = $query->get();
                     $columns = [];
 
-                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears, &$columns, $request, $h_airports): ?array {
+                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears, &$columns, $request, $h_airports, $AuthEmployeeAirportIds): ?array {
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
-                        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                        $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
 
                         // Initialize the data array with the airline details
                         $data = [
@@ -2664,8 +2674,8 @@ class AirlineController extends Controller
 
                         $airportIds = ClientAirportAirlineMapping::where('airline_id', $airline->id)->pluck('airport_id');
                         $airports = $request->has('airport') && !empty($request->get('airport'))
-                            ? Airport::whereIn('id', $request->get('airport'))->get()
-                            : Airport::whereIn('id', $airportIds)->get();
+                            ? Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get()
+                            : Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
 
                         foreach ($airports as $airport) {
                             $airportRow = array_fill_keys($weekdays, 0); // Initialize totals for weekdays
@@ -2675,7 +2685,7 @@ class AirlineController extends Controller
                             $airportRow['icao'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
                             $airportRow['airports'] = '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>';
                             $airportRow['name'] = $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '';
-                            $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                            $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
 
                             foreach ($selectedYears as $year) {
                                 foreach ($selectedMonths as $month) {
@@ -2777,9 +2787,9 @@ class AirlineController extends Controller
                             ->pluck('airport_id');
 
                         if ($request->has('airport') && !empty($request->get('airport'))) {
-                            $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                            $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get();
                         } else {
-                            $airports = Airport::whereIn('id', $airportIds)->get();
+                            $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
                         }
 
                         $isFirstAirport = true; // Flag to track the first airport row
@@ -4052,7 +4062,7 @@ class AirlineController extends Controller
                     // $selectedMonths = range($dateFrom->month, $dateTo->month);
                     // $selectedYears = range($dateFrom->year, $dateTo->year);
 
-                    $airlines = Airline::withCount('flights')->get();
+                    $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->withCount('flights')->get();
                     $airlines = $query->get();
                     $columns = [];
 
@@ -4215,8 +4225,8 @@ class AirlineController extends Controller
                         $airportIds = ClientAirportAirlineMapping::where('airline_id', $airline->id)->pluck('airport_id');
 
                         $airports = $request->has('airport') && !empty($request->get('airport')) ?
-                            Airport::whereIn('id', $request->get('airport'))->get() :
-                            Airport::whereIn('id', $airportIds)->get();
+                            Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get() :
+                            Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
 
                         $isFirstAirport = true;
 
@@ -4485,8 +4495,8 @@ class AirlineController extends Controller
 
                         $airportIds = ClientAirportAirlineMapping::where('airline_id', $airline->id)->pluck('airport_id');
                         $airports = $request->has('airport') && !empty($request->get('airport'))
-                            ? Airport::whereIn('id', $request->get('airport'))->get()
-                            : Airport::whereIn('id', $airportIds)->get();
+                            ? Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $request->get('airport'))->get()
+                            : Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $airportIds)->get();
 
                         foreach ($airports as $airport) {
                             $airportRow = array_fill_keys($weekdays, 0); // Initialize totals for weekdays
@@ -4496,7 +4506,7 @@ class AirlineController extends Controller
                             $airportRow['icao'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
                             $airportRow['airports'] = '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>';
                             $airportRow['name'] = $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '';
-                            $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                            $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
 
                             foreach ($selectedYears as $year) {
                                 foreach ($selectedMonths as $month) {
@@ -4787,7 +4797,7 @@ class AirlineController extends Controller
 
 
 
-            $query = Airline::with('country')
+            $query = Airline::whereIn('id', $AuthEmployeeAirlineIds)->with('country')
                 ->orderBy('name', 'ASC');
 
             if ($request->has('filter_status')) {
@@ -4879,13 +4889,13 @@ class AirlineController extends Controller
                 ->make(true);
         }
 
-        $airlines = Airline::orderBy('name', 'ASC')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'ASC')->get();
         $currentYear = date('Y');
         $years = range(2018, $currentYear);
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
 
 
-        return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports'));
+        return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports', 'AuthEmployeeAirportIds'));
     }
 
 
@@ -4992,10 +5002,14 @@ class AirlineController extends Controller
 
     public function airline_handling_airports(Request $request)
     {
-        if ($request->ajax()) {
-            $instance = Airline::query()->orderBy('name', 'asc');
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-             // Save User Page Visit Activity
+        if ($request->ajax()) {
+            $instance = Airline::query()->whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc');
+
+            // Save User Page Visit Activity
 
             $module = Module::where('name', 'Hanling Airlines')->first();
 
@@ -5012,7 +5026,7 @@ class AirlineController extends Controller
             //     $instance->whereActive('Y');
             // }
 
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
+            $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
@@ -5213,21 +5227,25 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         if (\Auth::user()->can('Airline Operator')) {
             $users = User::select('id', 'name')->get();
             $other_operators = OtherOperator::all();
             $engines = Engine::all();
             $generalInfo = ContactGeneral::where('airline_id', $id)->get();
-            $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active', 'founded', 'frequent_flyer', 'fleet_size', 'destinations', 'key_people', 'headquarters', 'employees', 'commenced', 'hubs', 'parent_company', 'website', 'slogan', 'operating_bases')->get();
-            $airline = Airline::where('id', $id)->first();
-            $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
-            $airline_name = Airline::select('name')->where('id', $airline->id)->first();
+            $airlineId = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('id', $id)->first(['id', 'name']);
+            $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active', 'founded', 'frequent_flyer', 'fleet_size', 'destinations', 'key_people', 'headquarters', 'employees', 'commenced', 'hubs', 'parent_company', 'website', 'slogan', 'operating_bases')->get();
+            $airline = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('id', $id)->first();
+            $airline_code = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
+            $airline_name = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('name')->where('id', $airline->id)->first();
             $countries = Country::select('id', 'name')->get();
             $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
             $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-            $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
+            $airport1 = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'name', 'iata_code', 'icao_code')
                 ->where('handling_airport', 1)
                 ->get();
             $logo = ClientConfiguration::first();
@@ -5290,13 +5308,13 @@ class AirlineController extends Controller
             $staffServiceedit_ids = DB::table('airline_sla')->whereIn('id', $staffServiceedit->pluck('id')->toArray())->pluck('service_id')->toArray();
 
 
-            $countryid = Airline::where('id', $airline->id)->value('country_id');
+            $countryid = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('id', $airline->id)->value('country_id');
             $unique_airport_ids = $airports;
-            $iata_code = Airport::select('iata_code')->get();
+            $iata_code = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('iata_code')->get();
             $services = Service::all();
             $airlineId = $airlineId->id;
             $flighttypes = Flighttype::all();
-            $slaData = Sla::where('airline_id', $airlineId)->get();
+            $slaData = Sla::where('airline_id', $airlineId)->whereIn('airport_id', $AuthEmployeeAirportIds)->get();
 
 
             foreach ($slaData as $sla) {
@@ -5357,6 +5375,7 @@ class AirlineController extends Controller
                 'airport:id,icao_code,iata_code'
             ])
                 ->where('airline_id', $id)
+                ->whereIn('airport_id', $AuthEmployeeAirportIds)
                 ->get();
 
             $airline_Aircrafts = AircraftType::where('airline_id', $id)->get();
@@ -5409,6 +5428,7 @@ class AirlineController extends Controller
                     'master_aircraft_types' => $master_aircraft_types,
                     'mapping_airline_airports' => $mapping_airline_airports,
                     'airline_Aircrafts' => $airline_Aircrafts,
+                    'AuthEmployeeAirportIds' => $AuthEmployeeAirportIds,
                     //                    'save_service' => $save_service,
                 ]
             );
@@ -5510,9 +5530,13 @@ class AirlineController extends Controller
 
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         if ($request->ajax()) {
             $instance = Airline::query()
+                ->whereIn('id', $AuthEmployeeAirlineIds)
                 ->with('airline')
                 ->orderBy('name', 'ASC');
             if ($request->has('filter_status')) {
@@ -5559,7 +5583,12 @@ class AirlineController extends Controller
 
     public function airline_service(Request $request)
     {
-        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->with(['airlineSlas'])->orderBy('name', 'asc')->get();
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC',  'SECS', 'ASVC', 'SECG', 'ACCS'];
 
         $orderByCase = "CASE ";
@@ -5573,7 +5602,7 @@ class AirlineController extends Controller
         // $services = Service::whereIn('abbr', $selectedServices)
         //     ->orderByRaw($orderByCase)
         //     ->get();
-        $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         // dd($services);
         $direction = 'airline';
         if ($request->has('sort_column') && $request->sort_column === 'airport') {
@@ -6040,13 +6069,16 @@ class AirlineController extends Controller
 
     public function unAuthorizeEmployees(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $staffAirlineSla = DB::table('staff_airport')
             ->where('airline_id', $request->airline_id)
             ->groupBy('employee_id')
             ->pluck('employee_id')
             ->toArray();
 
-        $employees = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id')
+        $employees = Employee::where('deleted_at', null)->whereIn('airport_id', $AuthEmployeeAirportIds)->select('id', 'first_name', 'last_name', 'user_id')
             ->with('user.airport')
             ->whereNotIn('id', $staffAirlineSla)
             ->get()
@@ -6104,13 +6136,16 @@ class AirlineController extends Controller
 
     public function approvedStaffList(Request $request, $airline_id)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         if ($request->ajax()) {
             $isEdit = $request->isEdit;
 
             $employees = Employee::where('deleted_at', null)->with([
                 'user',
-                'staffAirports' => function ($query) use ($airline_id, $isEdit) {
-                    $query->with([
+                'staffAirports' => function ($query) use ($airline_id, $isEdit,$AuthEmployeeAirportIds) {
+                    $query->whereIn('airport_id',$AuthEmployeeAirportIds)->with([
                         'airport:id,iata_code,icao_code',
                         'staffAirlineSlas' => function ($q) use ($airline_id) {
                             $q->where('airline_id', $airline_id);

@@ -8,19 +8,33 @@ use App\Models\Admin\Airport;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\EmailNotificationFhr;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
 class EmailNotificationFhrController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         if ($request->ajax()) {
-            $fhrs = EmailNotificationFhr::with('airline', 'creator', 'updater')
+            $fhrs = EmailNotificationFhr::whereIn('airline_id',$AuthEmployeeAirlineIds)->whereIn('airport_id',$AuthEmployeeAirportIds)->with('airline', 'creator', 'updater')
                 ->selectRaw('name, airline_id,
                 MAX(disabled) as disabled,
                 MAX(notes) as notes,
@@ -58,10 +72,10 @@ class EmailNotificationFhrController extends Controller
                     }
                     return '';
                 })
-                ->addColumn('emails', function ($row) {
+                ->addColumn('emails', function ($row)  use ($AuthEmployeeAirportIds){
                     $html = '';
                     // Get all entries for this name and airline
-                    $entries = EmailNotificationFhr::where('name', $row->name)
+                    $entries = EmailNotificationFhr::whereIn('airport_id',$AuthEmployeeAirportIds)->where('name', $row->name)
                         ->where('airline_id', $row->airline_id)
                         ->get();
 
@@ -113,8 +127,10 @@ class EmailNotificationFhrController extends Controller
                 ->make(true);
         }
 
-        $handling_airports = Airport::where('handling_airport', 1)->get();
-        $airlines = Airline::orderBy('name', 'asc')->get();
+
+
+        $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc')->get();
         return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports'));
     }
 
@@ -165,7 +181,7 @@ class EmailNotificationFhrController extends Controller
                 ]);
             }
         }
-        
+
         foreach ($request->airpot_ids as $item) {
             if (!is_array($item)) continue;
 
