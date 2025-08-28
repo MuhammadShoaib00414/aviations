@@ -168,44 +168,50 @@ class AnnouncementController extends Controller
                     return $row->card_img;
                 })
                 ->addColumn('attachments', function ($row) {
+                    $canEdit   = auth()->user()->can('Announcement Attachment Edit');
+                    $canView   = auth()->user()->can('Announcement Attachment View');
+                    $canDelete = auth()->user()->can('Announcement Attachment Delete');
+
                     $html = '';
 
                     foreach ($row->attachments as $attachment) {
-                        $filePath = $attachment['file_path']; // adjust if needed
-                        $fileId = $attachment['id']; // for edit/delete actions
+                        $filePath = $attachment['file_path'];
+                        $fileId   = $attachment['id'];
 
-                        $html .= '<div style="display: flex;">
-                        <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                          ';
+                        $html .= ' <div class="btn-group btn-group-sm" role="group">';
 
-                        if (auth()->user()->can('Announcement Attachment Edit')) {
-
-                            $html .= '<button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>';
+                        // ---- Edit ----
+                        if ($canEdit) {
+                            $editClass = (!$canView && !$canDelete) ? 'rounded' : 'rounded-start';
+                            $html .= '<button class="editBtn w-45px attachment-edit-btn editDocument ' . $editClass . '" data-id="' . $fileId . '">Edit</button>';
                         }
 
-                        if (auth()->user()->can('Announcement Attachment View')) {
+                        // ---- View ----
+                        if ($canView) {
+                            if (!$canDelete && $canEdit) {
+                                $viewClass = 'rounded-end';
+                            } elseif (!$canDelete && !$canEdit) {
+                                $viewClass = 'rounded';
+                            } else {
+                                $viewClass = '';
+                            }
 
-                            $html .= '<button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>';
+                            $html .= '<button class="blueBtn w-45px attachment-view-btn viewDocument ' . $viewClass . '" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>';
                         }
 
-                        if (auth()->user()->can('Announcement Attachment Delete')) {
-
-                            $html .= '<button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>';
+                        // ---- Delete ----
+                        if ($canDelete) {
+                            $deleteClass = (!$canView && !$canEdit) ? 'rounded' : 'rounded-end';
+                            $html .= '<button class="deleteBtn w-45px attachment-delete-btn deleteDocument ' . $deleteClass . '" data-id="' . $fileId . '">Delete</button>';
                         }
 
-                        $html .= '</div></div>';
-
-                        //  <div style="display: flex;">
-                        //     <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                        //     <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
-                        //         <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
-                        //         <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
-                        //     </div>
-                        //  </div>';
+                        $html .= '   </div>
+                        ';
                     }
 
                     return $html;
                 })
+
                 ->addColumn('attachments_path', function ($row) {
                     return $row->attachments->map(function ($item) {
                         return [
