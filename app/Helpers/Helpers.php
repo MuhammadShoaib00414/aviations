@@ -242,7 +242,7 @@ if (!function_exists('calculate_flight_turnaround_time')) {
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id = 0, $employee_id = 0, $service_id = 0)
     {
-        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight', 'airlineSlaService'])
+        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight', 'airlineSlaService', 'condition'])
             ->where('roster_id', $roster)
             ->where('is_active', 1)
             ->whereHas('service', function ($query) use ($flight_id, $service_id) {
@@ -256,7 +256,9 @@ if (!function_exists('getRosterServices')) {
         if (isset($employee_id) && $employee_id != 0) {
             $rosterService = $rosterService->where('employee_id', $employee_id);
         }
-        $rosterService = $rosterService->orderBy('sla_time_in')->get();
+        // $rosterService = $rosterService->orderBy('sla_time_in')->get();
+        $rosterService = $rosterService->orderByRaw('COALESCE(sla_time_in, time_in)')->get();
+
         $rosterService = json_decode($rosterService);
         return $rosterService;
     }
@@ -893,13 +895,15 @@ if (!function_exists('createFlightSchedule')) {
                     $raw_msg = $message->message ?? null;
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
-                } else if (trim($message->message_type) === 'LDS') {
+                } 
+                // else if (trim($message->message_type) === 'LDS') {
                  
-                    $raw_msg = $message->message ?? null;
-                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                //     $raw_msg = $message->message ?? null;
+                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
                    
-                    LDSHandler($parsed_lds, $message, $raw_msg);
-                } else {
+                //     LDSHandler($parsed_lds, $message, $raw_msg);
+                // } 
+                else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
                     MVTHandler($parsedMessage, $message, $raw_msg);
@@ -11916,7 +11920,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $duplicateFlights = DB::table('flights')
+        /*$duplicateFlights = DB::table('flights')
             ->select(
                 'flight_info',
                 'flight_datetime',
@@ -11956,7 +11960,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     }
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -11968,15 +11972,18 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             ->distinct()
             ->pluck('airline_id');
 
-        $h_airports = Airport::where('handling_airport', 1)
+        /*$h_airports = Airport::where('handling_airport', 1)
             ->orderBy('iata_code', 'ASC')
             ->pluck('id')
-            ->toArray();
+            ->toArray();*/
+        $h_airports = Cache::remember('h_airports', 3600, function() {
+                return Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
+            });
 
         /*******************************
             Delete non handling flights
          *******************************/
-        $flights = Flight::whereNotNull('departure_airport_id')
+        /*$flights = Flight::whereNotNull('departure_airport_id')
             ->where('departure_airport_id', '!=', '')
             ->where('departure_airport_id', '!=', 0)
             ->whereNotIn('departure_airport_id', $h_airports)
@@ -12003,7 +12010,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
 
             Flight::whereIn('id', $flightIds)->forceDelete();
-        }
+        }*/
         /*******************************
             Delete non handling flights
          *******************************/
@@ -12271,7 +12278,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
             spacesNew($startDate, $endDate);
 
-            DB::statement("
+            /*DB::statement("
                 DELETE FROM flight_sequences
                 WHERE id NOT IN (
                     SELECT MAX(id)
@@ -12293,7 +12300,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     ) AS duplicates
                 )
                 AND flight_date BETWEEN '$startDate' AND '$endDate'
-            ");
+            ");*/
 
             DB::commit();
         } catch (\Exception $e) {
@@ -12440,19 +12447,19 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         // $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
 
         //Wrong flight_datetime update
-        DB::statement("
+        /*DB::statement("
             UPDATE flights
             SET 
                 flight_datetime = CONCAT(DATE(scheduled_departure_time), ' ', TIME(flight_datetime)),
                 flight_day = DAY(scheduled_departure_time)
             WHERE DATE(scheduled_departure_time) != DATE(flight_datetime)
-        ");
+        ");*/
         //Wrong flight_datetime update
 
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $duplicateFlights = DB::table('flights')
+        /*$duplicateFlights = DB::table('flights')
             ->select(
                 'flight_info',
                 'flight_datetime',
@@ -12492,7 +12499,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     }
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -12503,10 +12510,9 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
             ->distinct()
             ->pluck('airline_id');
 
-        $h_airports = Airport::where('handling_airport', 1)
-            ->orderBy('iata_code', 'ASC')
-            ->pluck('id')
-            ->toArray();
+        $h_airports = Cache::remember('h_airports', 3600, function() {
+                return Airport::where('handling_airport', 1)->orderBy('iata_code', 'ASC')->pluck('id')->toArray();
+            });
 
         if ($airlines->isEmpty()) {
             return; // Early return if no airlines
@@ -12771,7 +12777,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
 
             spacesNew($startDate, $endDate);
 
-            DB::statement("
+            /*DB::statement("
                 DELETE FROM flight_sequences
                 WHERE id NOT IN (
                     SELECT MAX(id)
@@ -12793,7 +12799,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     ) AS duplicates
                 )
                 AND flight_date BETWEEN '$startDate' AND '$endDate'
-            ");
+            ");*/
 
             DB::commit();
         } catch (\Exception $e) {
@@ -14782,6 +14788,8 @@ function SaveUserActivity(array $params)
         ]);
     }
 }
+
+
 
 //For Auto scheduler begin
 if (!function_exists('getAirlineId')) {

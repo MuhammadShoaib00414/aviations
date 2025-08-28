@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Open Ticket
+        Suggestions/ Errors
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -10,7 +10,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Open Ticket</a></li>
+                <li><a href="#" class="secondStep">Suggestions/ Errors</a></li>
             </ul>
         </div>
     </div>
@@ -60,7 +60,7 @@
                 <div class="d-flex justify-content-end">
                     <button class="submitButton submitButton-green h-30px d-flex justify-content-between align-items-center w-95px me-0"
                         id="submitBtn">
-                        Submit Ticket
+                        Submit
                     </button>
                 </div>
             </div>
@@ -106,8 +106,8 @@
                     <th class="text-center align-middle text-nowrap px-5 ">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Comment</th>
-                    <th class="text-center align-middle text-nowrap px-5">Resource</th>
-                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+{{--                    <th class="text-center align-middle text-nowrap px-5">Resource</th>--}}
+{{--                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>--}}
                     <th class="text-center align-middle text-nowrap px-5">Document</th>
                     <th class="text-center align-middle text-nowrap px-5">Status</th>
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
@@ -164,14 +164,14 @@
                     data: 'comment',
                     name: 'comment'
                 },
-                {
-                    data: 'resource',
-                    name: 'resource'
-                },
-                {
-                    data: 'assigned_by',
-                    name: 'assigned_by'
-                },
+                // {
+                //     data: 'resource',
+                //     name: 'resource'
+                // },
+                // {
+                //     data: 'assigned_by',
+                //     name: 'assigned_by'
+                // },
                 {
                     data: 'document',
                     class: 'text-center',

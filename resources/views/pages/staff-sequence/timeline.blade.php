@@ -95,9 +95,9 @@
         /* opacity: 0; */
         display: none;
         position: absolute;
-        padding: 8px 12px;
-        background: #333;
-        color: #fff;
+        padding: 3px 6px;
+        background: #b0cef9;
+        color: #080808;
         border-radius: 6px;
         transition: opacity 0.3s ease;
         white-space: normal;
@@ -137,7 +137,7 @@
 
     /* Tooltip positioning */
     .tooltip-top {
-        bottom: 125%;
+        bottom: 95%;
         left: 50%;
         transform: translateX(-50%);
     }
@@ -154,7 +154,7 @@
         top: 100%;
         left: 94%;
         transform: translateX(-50%);
-        border-color: #333 transparent transparent transparent;
+        border-color: #b0cef9 transparent transparent transparent;
     }
 
     div.timeline-frame div.leave,
@@ -193,7 +193,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-3 col-sm-12 d-flex">
+                <div class="col-lg-2 col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -223,9 +223,9 @@
 
                     </div>
                 </div>
-                <div class="col-lg-6 col-sm-12 displaynone">
+                <div class="col-lg-8 col-sm-12 displaynone">
                     <div class="d-flex flex-row weeklyDates">
-                        <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
+                        <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1 ms-5">
                             @foreach ($dates as $date)
                                 <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2 h-40px py-3' : 'h-35px' }}"
                                     style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
@@ -238,49 +238,8 @@
                         </div>
                     </div>
                 </div>
-                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
-                    <div class="input-group">
-                        <select autocomplete="off" class="input rounded" data-close-on-select="false"
-                            data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
-                            @foreach ($airlines as $airline)
-                                <option value="{{ $airline->id }}" class="airline-option"
-                                    data-full-name="{{ $airline->full_name }}">
-                                    <span>{{ $airline->full_name }}</span>
-                                </option>
-                            @endforeach
-                        </select>
-                        <label class="user-label">Airline/Operator</label>
-                    </div>
-                </div>
-                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
-                    <div class="input-group">
-                        <select autocomplete="off" class="input rounded" data-close-on-select="false"
-                            data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
-                            @foreach ($departments as $department)
-                                <option value="{{ $department->id }}" class="group-option">
-                                    {{ $department->abbr }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <label class="user-label">Department</label>
-                    </div>
-                </div>
-                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
-                    <div class="input-group w-150px">
-                        <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
-                            id="airport">
-                            <option value="" disabled>Select Airport</option>
-                            @foreach ($airports as $index => $airport)
-                                <option value="{{ $airport->id }}" class="airport-option"
-                                    data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                    data-iata="{{ $airport->iata_code ?? 'X' }}" {{ $index === 0 ? 'selected' : '' }}>
-                                    <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                    <span>{{ $airport->icao_code ?? 'X' }}</span>
-                                </option>
-                            @endforeach
-                        </select>
-                        <label class="user-label">Airport</label>
-                    </div>
+                <div class=" col-lg-2 my-2 col-sm-6 d-flex justify-content-end">
+
                 </div>
             </div>
             {{-- <div class="row justify-content-end">
@@ -307,36 +266,79 @@
 
             <div></div>
         </div>
-        <div class=" col-lg-5 my-2 col-sm-6 d-flex justify-content-end">
+        <div class=" col-lg-5 my-2 col-sm-6">
+            <div class=" d-flex justify-content-end mt-2">
+                <div class="w-100px mx-1"></div>
+                <div class="input-group w-100px mx-1">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="airline" multiple="multiple">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}" class="airline-option"
+                                data-full-name="{{ $airline->full_name }}">
+                                <span>{{ $airline->full_name }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airline/Operator</label>
+                </div>
 
-            <!-- Group Flight Checkbox -->
-            <div class="form-check align-items-center me-3 mt-3">
-                {{-- <input class="form-check-input me-1" type="checkbox" id="groupFlight">
-                <label class="form-check-label mt-1" for="groupFlight">
-                    Group Flight
-                </label> --}}
+                <div class="input-group w-100px mx-1">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="group_id" multiple="multiple">
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" class="group-option">
+                                {{ $department->abbr }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Department</label>
+                </div>
+
+                <div class="input-group w-100px ms-1">
+                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                        <option value="" disabled>Select Airport</option>
+                        @foreach ($airports as $index => $airport)
+                            <option value="{{ $airport->id }}" class="airport-option"
+                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                data-iata="{{ $airport->iata_code ?? 'X' }}" {{ $index === 0 ? 'selected' : '' }}>
+                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                <span>{{ $airport->icao_code ?? 'X' }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airport</label>
+                </div>
             </div>
-            <!-- Generate Button -->
-            <button id="autoGenerate" type="submit"
-                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
-                Staff Planning
-            </button>
+            <div class=" d-flex justify-content-end">
+                <!-- Group Flight Checkbox -->
 
-            <button id="autoEmployee" type="submit"
-                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-100px">
-                Allocate Staff
-            </button>
 
-            <button id="publishData" type="submit"
-                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
-                Publish
-            </button>
+                <!-- Generate Button -->
+                {{-- <button id="reset" type="submit"
+                    class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
+                    Reset
+                </button> --}}
+                <button id="autoGenerate" type="submit"
+                    class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
+                    Staff Planning
+                </button>
 
-            <button type="button"
-                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px"
-                data-bs-toggle="modal" id="getEmpDetail" data-bs-target="#empDetailsModal">
-                Emp Details
-            </button>
+                <button id="autoEmployee" type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-100px">
+                    Allocate Staff
+                </button>
+
+                <button id="publishData" type="submit"
+                    class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
+                    Publish
+                </button>
+
+                <button type="button"
+                    class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px"
+                    data-bs-toggle="modal" id="getEmpDetail" data-bs-target="#empDetailsModal">
+                    Emp Details
+                </button>
+            </div>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
@@ -460,31 +462,155 @@
 <!-- Modal -->
 <div class="modal fade" id="empDetailsModal" tabindex="-1" aria-labelledby="empDetailsModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
 
-            <div class="modal-header">
-                <h5 class="modal-title" id="empDetailsModalLabel">Employee Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="empDetailsModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Employee Details
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
 
             <div class="modal-body">
                 <ul class="list-group">
                     <li class="list-group-item"><strong>Head Count Required:</strong> 20</li>
-                    <li class="list-group-item"><strong>Total Available Employees Count:</strong> 15</li>
+                    <li class="list-group-item"><strong>Available Employees Count:</strong> 15</li>
                     <li class="list-group-item"><strong>Employee Leave Count:</strong> 3</li>
                     <li class="list-group-item"><strong>Employee Not Available Count:</strong> 2</li>
                     <li class="list-group-item"><strong>Employee Day Off Count:</strong> 4</li>
                 </ul>
             </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-
         </div>
     </div>
 </div>
+<div class="modal fade" id="singleEmployeeModal" tabindex="-1" aria-labelledby="singleEmployeeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="singleEmployeeModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Details
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Shift Duty Hours:</strong> <span id="dutyHour"></span></li>
+                    <li class="list-group-item"><strong>Working Hours:</strong> <span id="workingHour"></span></li>
+                    <li class="list-group-item"><strong>Wastage Time:</strong> <span id="wastageTime"></span></li>
+                    <li class="list-group-item"><strong>Break Time:</strong> <span id="breakTime"></span></li>
+                    <li class="list-group-item"><strong>Rest Period:</strong> <span id="restPeriod"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Publish Confirmation Modal -->
+<div class="modal fade" id="publishConfirmModal" tabindex="-1" aria-labelledby="publishConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="publishConfirmModalLabel">Confirm Publish</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Are you sure you want to publish this roster?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmPublishBtn">Yes, Publish</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Confirmation Modal -->
+<div class="modal fade" id="rosterConfirmModal" tabindex="-1" aria-labelledby="rosterConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rosterConfirmModalLabel">Confirm Roster Generation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Do you want to bring the existing roster or make a fresh roster?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" id="bringRosterBtn">Bring Roster</button>
+                <button type="button" class="btn btn-primary" id="freshRosterBtn">Make Fresh Roster</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="UnEmployeeModal" tabindex="-1" aria-labelledby="UnEmployeeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="UnEmployeeModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Details
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Rest Period:</strong> <span id="restPeriod"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="singleLineModal" tabindex="-1" aria-labelledby="singleLineModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="singleLineModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Details
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Duty Hours:</strong> <span id="lineDutyHour"></span></li>
+                    <li class="list-group-item"><strong>Working Hours:</strong> <span id="lineWorkingHour"></span>
+                    </li>
+                    <li class="list-group-item"><strong>Wastage Time:</strong> <span id="lineWastageTime"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
@@ -596,8 +722,9 @@
                         },
                         success: function(data) {
                             let list = `
+                                <li class="list-group-item"><strong>Total Employee:</strong> ${data.total_employee}</li>
                                 <li class="list-group-item"><strong>Head Count Required:</strong> ${data.head_count_required}</li>
-                                <li class="list-group-item"><strong>Total Available Employees Count:</strong> ${data.total_available}</li>
+                                <li class="list-group-item"><strong>Available Employee Count:</strong> ${data.total_available}</li>
                                 <li class="list-group-item"><strong>Employee Leave Count:</strong> ${data.leave_count}</li>
                                 <li class="list-group-item"><strong>Employee Not Available Count:</strong> ${data.not_available_count}</li>
                                 <li class="list-group-item"><strong>Employee Day Off Count:</strong> ${data.day_off_count}</li>
@@ -665,8 +792,18 @@
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if (airport_id) {
-                    $('#loader').show()
+
+                if (!airport_id) {
+                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    return;
+                }
+
+                $('#publishConfirmModal').modal('show');
+
+                $('#confirmPublishBtn').off('click').on('click', function() {
+                    $('#publishConfirmModal').modal('hide');
+                    $('#loader').show();
+
                     $.ajax({
                         url: '{{ route('admin.staffSequencePublishData') }}',
                         method: 'post',
@@ -676,16 +813,62 @@
                         },
                         success: function(data) {
                             $('#loader').hide();
+
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
+
+                            renderFlasher('success', 'Success', `Roster published.`);
                         },
-                        error: function(xhr, status, error) {
+                        error: function(xhr) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                .message ?
+                                xhr.responseJSON.message : "Failed to publish roster";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
-                }
+                });
             });
+            // jQuery('#publishData').on('click', function() {
+            //     let airport_id = $('#airport').find(":selected").val();
+            //     let date = $('.dateFilter').val();
+            //     if (airport_id) {
+            //         $('#loader').show()
+            //         $.ajax({
+            //             url: '{{ route('admin.staffSequencePublishData') }}',
+            //             method: 'post',
+            //             data: {
+            //                 'airport_id': airport_id,
+            //                 'date': date,
+            //             },
+            //             success: function(data) {
+            //                 $('#loader').hide();
+            //                 var inputDate = $(".dateFilter").val();
+            //                 var airlines = '';
+            //                 var airport = jQuery('#airport').val();
+            //                 var group_id = jQuery('#group_id').val();
+
+            //                 customMethod(inputDate, airlines, airport, group_id);
+
+            //                 renderFlasher(
+            //                     'success', // Type (success/error/warning/info)
+            //                     'Success', // Title
+            //                     `Roster published.` // Message
+            //                 );
+            //             },
+            //             error: function(xhr, status, error) {
+            //                 $('#loader').hide();
+            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+            //                     xhr.responseJSON.message : "Failed to add draff ";
+            //                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            //             }
+            //         });
+            //     }
+            // });
 
             jQuery('#autoAssign').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -728,10 +911,21 @@
                 let airline_id = $('#airline').val();
                 let group_id = jQuery('#group_id').val();
                 let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
-
                 let date = $('.dateFilter').val();
-                if (airport_id) {
-                    $('#loader').show()
+
+                if (!airport_id) {
+                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    return;
+                }
+
+                $('#rosterConfirmModal').modal('show');
+
+                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+                    let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+
+                    $('#rosterConfirmModal').modal('hide');
+                    $('#loader').show();
+
                     $.ajax({
                         url: "{{ url('api/staff-sequence-auto-generate') }}",
                         method: 'post',
@@ -741,6 +935,7 @@
                             'date': date,
                             'flight_group': flight_group,
                             'airline_id': airline_id,
+                            'roster_type': roster_type,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
@@ -749,22 +944,62 @@
                             var group_id = jQuery('#group_id').val();
 
                             customMethod(inputDate, airlines, airport, group_id);
-                            renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                `Staff Planning has been generated successfully` // Message
-                            );
+                            renderFlasher('success', 'Success',
+                                `Staff Planning has been generated successfully`);
                             $('#loader').hide();
                         },
-                        error: function(xhr, status, error) {
+                        error: function(xhr) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                .message ?
+                                xhr.responseJSON.message : "Failed to add draft";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
-                }
+                });
             });
+            // jQuery('#autoGenerate').on('click', function() {
+            //     let airport_id = $('#airport').find(":selected").val();
+            //     let airline_id = $('#airline').val();
+            //     let group_id = jQuery('#group_id').val();
+            //     let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
+
+            //     let date = $('.dateFilter').val();
+            //     if (airport_id) {
+            //         $('#loader').show()
+            //         $.ajax({
+            //             url: "{{ url('api/staff-sequence-auto-generate') }}",
+            //             method: 'post',
+            //             data: {
+            //                 'airport_id': airport_id,
+            //                 'group_id': group_id,
+            //                 'date': date,
+            //                 'flight_group': flight_group,
+            //                 'airline_id': airline_id,
+            //             },
+            //             success: function(data) {
+            //                 var inputDate = $(".dateFilter").val();
+            //                 var airlines = '';
+            //                 var airport = jQuery('#airport').val();
+            //                 var group_id = jQuery('#group_id').val();
+
+            //                 customMethod(inputDate, airlines, airport, group_id);
+            //                 renderFlasher(
+            //                     'success', // Type (success/error/warning/info)
+            //                     'Success', // Title
+            //                     `Staff Planning has been generated successfully` // Message
+            //                 );
+            //                 $('#loader').hide();
+            //             },
+            //             error: function(xhr, status, error) {
+            //                 $('#loader').hide();
+            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+            //                     xhr.responseJSON.message : "Failed to add draff ";
+            //                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            //             }
+            //         });
+            //     }
+            // });
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
@@ -932,6 +1167,14 @@
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
                 customMethod(formatedDate, airlines, airport, group_id);
+            });
+            // Auto-load data on page load
+            $(document).ready(function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport, group_id);
             });
         });
 
@@ -2028,7 +2271,7 @@
                                 let airport = $("#airport").val();
                                 var group_id = jQuery('#group_id').val();
 
-                                customMethod(inputDate, airlines, airport,group_id);
+                                customMethod(inputDate, airlines, airport, group_id);
                                 toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
                             }
@@ -2250,6 +2493,52 @@
             $('.color-green').on('contextmenu', function(e) {
                 e.preventDefault(); // Disable the default browser context menu
             });
+
+            $(document).on('click', '.single-employee-modal', function() {
+                $('#dutyHour').text('')
+                $('#workingHour').text('')
+                $('#wastageTime').text('')
+                $('#breakTime').text('')
+
+
+                const dutyHour = $(this).data('duty-hour');
+                const workingHour = $(this).data('working-hour');
+                const wastageTime = $(this).data('wastage-time');
+                const breakTime = $(this).data('break-time');
+                const monthlyHour = $(this).data('monthly-hour');
+
+                $('#dutyHour').text(dutyHour + 'h')
+                $('#workingHour').text(workingHour + 'h')
+                $('#wastageTime').text(wastageTime)
+                $('#breakTime').text(breakTime)
+
+                $('#singleEmployeeModal').modal('show');
+            })
+
+            $(document).on('click', '.single-line-modal', function() {
+                $('#lineDutyHour').text('')
+                $('#lineWorkingHour').text('')
+                $('#lineWastageTime').text('')
+
+
+                const dutyHour = $(this).data('duty-hour');
+                const workingHour = $(this).data('working-hour');
+                const wastageTime = $(this).data('wastage-time');
+
+                $('#lineDutyHour').text(dutyHour + 'h')
+                $('#lineWorkingHour').text(workingHour + 'h')
+                $('#lineWastageTime').text(wastageTime)
+
+                $('#singleLineModal').modal('show');
+            })
+
+            $(document).on('click', '.un-employee-modal', function() {
+
+
+
+
+                $('#UnEmployeeModal').modal('show');
+            })
         });
 
 

@@ -1504,11 +1504,11 @@ class RosterController extends Controller
             //     ->get();
             $staffSequences = StaffSequence::where('airport_id', $airport_id)
                 ->whereDate('date', $date)
-                ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498]) // Exclude special rows
-                ->where('is_break', 0)
-                ->where('is_info', 0)
-                ->where('is_travel', 0)
-                ->whereNotNull('sla_id')
+                ->whereNotIn('row', [498]) 
+                // ->where('is_break', 0)
+                // ->where('is_info', 0)
+                // ->where('is_travel', 0)
+                // ->whereNotNull('sla_id')
                 ->get();
             foreach ($staffSequences as $key => $staffSequence) {
                 $airline_id = $staffSequence->airline_id;
@@ -1528,7 +1528,8 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-
+                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel && $staffSequence->sla_id) {
+                
                 if ($roster) {
                     $airline_ids = json_decode($roster['airline_id'], true);
                     if (!in_array($airline_id, $airline_ids)) {
@@ -1598,6 +1599,9 @@ class RosterController extends Controller
                         'updated_at' => now(),
                     ]);
                 }
+            }
+            $staffSequence->update(['is_published' => true]);
+
             }
 
             DB::commit();
@@ -1949,11 +1953,11 @@ class RosterController extends Controller
             $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
             $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
 
-
             $roster = Roster::whereDate('from', $date)
                 ->whereDate('to', $date)
-                ->where('airport_id', $airlineId)
+                ->where('airport_id', $request->airport_id)
                 ->first();
+// dd($roster);
             if ($roster) {
                 $airline_ids = json_decode($roster['airline_id'], true);
                 if (!in_array($airlineId, $airline_ids)) {

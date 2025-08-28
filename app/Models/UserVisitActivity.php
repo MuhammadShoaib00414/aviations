@@ -22,4 +22,9 @@ class UserVisitActivity extends Model
     {
         return $this->belongsTo(Module::class, 'module_id', 'id');
     }
+
+     public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
 }

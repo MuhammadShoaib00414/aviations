@@ -23,14 +23,17 @@ use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 
 class AirlineLibraryController extends Controller
 {
     protected $firebaseService;
+    private EmployeePermissionService $employeePermissionService;
     public function __construct(FirebaseService $firebaseService)
     {
         $this->firebaseService = $firebaseService;
+        $this->employeePermissionService =  new EmployeePermissionService();
     }
 
 
@@ -51,6 +54,9 @@ class AirlineLibraryController extends Controller
     {
 
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $airline_id = $request->input('airline');
         $selectedFolderId = $request->get('folder_id');
 
@@ -58,6 +64,7 @@ class AirlineLibraryController extends Controller
             $libraries = DB::table('library')
                 ->latest()
                 ->leftJoin('read_and_sign', 'library.id', '=', 'read_and_sign.library_id')
+                ->leftJoin('library_location', 'library.id', '=', 'library_location.library_id')
                 ->select(
                     'library.id',
                     DB::raw('MAX(library.name) as name'),
@@ -78,6 +85,10 @@ class AirlineLibraryController extends Controller
                     DB::raw('CASE WHEN COUNT(read_and_sign.id) > 0 THEN 1 ELSE 0 END AS is_signed')
                 )
                 ->where('library.airline_id', $airline_id)
+                ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                    $query->whereIn('library_location.location_id', $AuthEmployeeAirportIds)
+                        ->orWhereNull('library_location.location_id');
+                })
                 ->groupBy('library.id');
 
 
@@ -94,7 +105,7 @@ class AirlineLibraryController extends Controller
             foreach ($data as $library) {
                 $library->read_and_sign = $library->is_signed ? '✔️' : '❌';
 
-                $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
+                $locations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id', $AuthEmployeeAirportIds)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
                 $locationNames = $locationNames->map(function ($airport) {
                     return $airport->iata_code;
@@ -147,9 +158,15 @@ class AirlineLibraryController extends Controller
 
     public function addAirlineLibrary($id)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+            ->whereIn('id', $AuthEmployeeAirportIds)
             ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
+
 
         $folders = LibraryClosure::where('airline_id', $id)
             ->whereDoesntHave('parent.airline')
@@ -592,6 +609,10 @@ class AirlineLibraryController extends Controller
 
     public function edit($id)
     {
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $airline = Library::where('id', $id)->select('airline_id')->first();
 
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
@@ -607,6 +628,7 @@ class AirlineLibraryController extends Controller
         $positions = Position::select('id', 'name')->orderBy('name');
         $employees = Employee::select('id', 'name')->orderBy('name');
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+            ->whereIn('id', $AuthEmployeeAirportIds)
             ->where('handling_airport', 1)
             ->get();
 
@@ -633,6 +655,9 @@ class AirlineLibraryController extends Controller
     public function airlineReadSign(Request $request, $id)
     {
         $airline = Airline::where('id', $id)->first();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
 
         if ($request->ajax()) {
             $airline_id = $id;
@@ -645,6 +670,9 @@ class AirlineLibraryController extends Controller
 
 
             $data = Library::with('readAndSign', 'libraryLocations')
+                ->whereHas('libraryLocations', function ($query) use ($AuthEmployeeAirportIds) {
+                    $query->whereIn('location_id', $AuthEmployeeAirportIds);
+                })
                 ->whereIn('id', $libraryIds)
                 ->get();
 
@@ -655,8 +683,8 @@ class AirlineLibraryController extends Controller
                 ->addColumn('library', function ($row) {
                     return $row->name;
                 })
-                ->addColumn('station', function ($row) {
-                    $locationIds = $row->libraryLocations->pluck('location_id')->toArray();
+                ->addColumn('station', function ($row) use ($AuthEmployeeAirportIds) {
+                    $locationIds = $row->libraryLocations->whereIn('location_id', $AuthEmployeeAirportIds)->pluck('location_id')->toArray();
 
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
@@ -701,8 +729,13 @@ class AirlineLibraryController extends Controller
     public function viewAirlineStaff(Request $request, $id)
     {
 
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
         $library = Library::findOrFail($id);
-        $readAndSign = ReadAndSign::where('library_id', $id)->get();
+        $readAndSign = ReadAndSign::where('library_id', $id)->with('user')->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        })->get();
 
         $departments = null;
         $positions = null;
@@ -717,7 +750,7 @@ class AirlineLibraryController extends Controller
             $positions = Position::whereIn('id', $positions)->orderBy('name', 'asc')->pluck('name')->toArray();
         }
 
-        $libraryLocations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id', $AuthEmployeeAirportIds)->pluck('location_id')->toArray();
         $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
 
         $createdBy = $library->created_by_user;
@@ -787,7 +820,13 @@ class AirlineLibraryController extends Controller
     public function viewAirlineStaffFilter(Request $request, $id)
     {
         $library = Library::findOrFail($id);
-        $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->pluck('user_id')->unique()->toArray();
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $readAndSign = ReadAndSign::with(['user.employee.airport'])->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        })->where('library_id', $id)->pluck('user_id')->unique()->toArray();
 
         $departments = null;
         $positions = null;
@@ -802,11 +841,11 @@ class AirlineLibraryController extends Controller
             $positions = Position::whereIn('id', $positions)->orderBy('name', 'asc')->pluck('name')->toArray();
         }
 
-         if (!empty($readAndSign)) {
+        if (!empty($readAndSign)) {
             $employees = Employee::whereIn('user_id', $readAndSign)->pluck('name')->toArray();
         }
 
-        $libraryLocations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id',$AuthEmployeeAirportIds)->pluck('location_id')->toArray();
         $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
 
         $createdBy = $library->created_by_user;

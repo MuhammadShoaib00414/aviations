@@ -7,7 +7,7 @@
             </div>
         </div>
         <div class="col-lg-6 col-sm-6 text-center">
-            <h4 class="mb-0 text-center">Service Level Agreement</h4>
+            <h4 class="mb-0 text-center">{{$airport_name}}</h4>
         </div>
         <div class="col-lg-3 col-sm-6 pe-2">
             <div class="d-flex justify-content-end align-items-center h-100">

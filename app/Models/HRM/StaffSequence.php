@@ -36,6 +36,7 @@ class StaffSequence extends Model
         'working_hours',
         'is_info',
         'is_travel',
+        'is_published',
         'terminal_name',
         'department_id',
         'total_hours',

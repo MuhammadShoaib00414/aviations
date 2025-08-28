@@ -101,6 +101,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
         Route::post('add-break-time', [MyRosterController::class, 'storeBreakTime']);
         Route::post('monthly-roster', [MyRosterController::class, 'monthlyRoster']);
         Route::post('custom-range',   [MyRosterController::class, 'customRange']);
+        Route::post('get-break-time', [MyRosterController::class, 'getBreakTime']);
 
     });
 });

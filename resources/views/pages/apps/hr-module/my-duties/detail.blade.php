@@ -409,20 +409,20 @@
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 active "
                     data-bs-toggle="tab" href="#TodayData" aria-selected="true" role="tab" tabindex="-1">
                     Today</button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="service_sla" href="#FourWeeks" aria-selected="false" role="tab"
                     tabindex="-1">
                     Monthly Roster</button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="report_tab" href="#Last15Days" aria-selected="false" role="tab"
                     tabindex="-1">
                     Custom Range
@@ -646,7 +646,7 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                @if ($duty->roster_type_id == 1) 
+                                @if ($duty->roster_type_id == 1)
                                         data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                         data-services-color="{{ $Color ? $Color : '' }}"
                                 @elseif($duty->roster_type_id == 2)

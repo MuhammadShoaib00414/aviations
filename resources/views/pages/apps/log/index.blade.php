@@ -31,7 +31,7 @@
             @can('Activity Log View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#LogTab" aria-selected="true" role="tab" tabindex="-1">
                         Logs</button>
                 </li>
@@ -39,7 +39,7 @@
             @can('Page View Log View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0 "
                         data-bs-toggle="tab" href="#pageView" aria-selected="false" role="tab" tabindex="-1">
                         Page View Logs</button>
                 </li>
