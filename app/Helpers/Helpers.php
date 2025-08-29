@@ -14752,7 +14752,9 @@ function SaveUserVisitActivity(array $params)
 
 
     $mergedParams = array_merge($defaults, $params);
-    if (!Auth::user()->hasRole('System Admin')) {
+    $user = \Auth::user();
+    $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+    if (!$isSystemAdmin) {
         UserVisitActivity::create([
             'module_id' => $mergedParams['moduleId'],
             'user_id' => auth()->user()->id,
@@ -14779,8 +14781,10 @@ function SaveUserActivity(array $params)
 
 
     $mergedParams = array_merge($defaults, $params);
+    $user = \Auth::user();
+    $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
 
-    if (!Auth::user()->hasRole('System Admin')) {
+    if (!$isSystemAdmin) {
         UserActivity::create([
             'module_id' => $mergedParams['moduleId'],
             'user_id' => auth()->user()->id,

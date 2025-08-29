@@ -24,6 +24,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserActivity;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 
 class TrainingsAndOfficeController extends Controller
@@ -31,10 +32,22 @@ class TrainingsAndOfficeController extends Controller
     /**
      * Display a listing of the resource.
      */
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
 
         $module = Module::where('name', 'Trainigs And Office Dutie')->first();
+
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -52,7 +65,7 @@ class TrainingsAndOfficeController extends Controller
             ->with('airline')
             ->orderBy('flight_info')
             ->get();
-        $employees = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
+        $employees = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
             ->with(['user' => function ($q) {
                 $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
             }, 'user.airport' => function ($q) {
@@ -60,11 +73,11 @@ class TrainingsAndOfficeController extends Controller
             }])->orderBy('first_name')
             ->get();
         $shifts = Shift::orderBy('shift_name')->get();
-        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
 
         // $sla = DB::table('services')->select('abbr', 'id')->orderBy('abbr')->get();
         $sla = Service::select('abbr', 'id')->orderBy('abbr')->get();
-        $handling_airlines = Airport::where('handling_airport', 1)
+        $handling_airlines = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->select('id', 'iata_code', 'icao_code')
             ->orderBy('iata_code')
             ->get();
@@ -121,8 +134,13 @@ class TrainingsAndOfficeController extends Controller
 
     public function TrainingsAndOfficeDutiesLogs(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $modules = Module::whereIn('name', ['Condition', 'Query', 'Office Dutie Create'])->pluck('id', 'subname')->toArray();
-        $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module'])->get();
+        $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module', 'user'])->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        })->get();
 
         $module = Module::where('name', 'Trainigs And Office Duties Log')->first();
 

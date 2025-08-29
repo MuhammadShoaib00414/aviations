@@ -521,18 +521,25 @@
 <!-- Publish Confirmation Modal -->
 <div class="modal fade" id="publishConfirmModal" tabindex="-1" aria-labelledby="publishConfirmModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-3 shadow">
-            <div class="modal-header">
-                <h5 class="modal-title" id="publishConfirmModalLabel">Confirm Publish</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="publishConfirmModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Confirm Publish
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
             <div class="modal-body text-center">
                 <p>Are you sure you want to publish this roster?</p>
             </div>
-            <div class="modal-footer justify-content-center">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" id="confirmPublishBtn">Yes, Publish</button>
+            <div class="modal-footer justify-content-end p-4">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="submitButton submitButton-green w-90px" id="confirmPublishBtn">Yes,
+                    Publish</button>
             </div>
         </div>
     </div>
@@ -707,6 +714,42 @@
                 );
                 return $option;
             }
+            $(document).on('click', '.api-line-data-get', function() {
+                let row = $(this).data('id');
+                let airport_id = $(this).data('airport_id');
+                let date = $(this).data('date');
+                let associate = $(this).data('associate');
+                console.log(row, airport_id, date);
+
+                $.ajax({
+                    url: '/api/staff-sequence-get-employee-row-data',
+                    method: 'GET',
+                    data: {
+                        row: row,
+                        airport_id: airport_id,
+                        date: date,
+                        associate: associate,
+                    },
+                    success: function(response) {
+                        console.log(response);
+
+                        // ✅ Fill modal data dynamically
+                        $('#dutyHour').text(response.total_hours + " hrs");
+                        $('#workingHour').text(response.working_hour + " hrs");
+                        $('#wastageTime').text(response.total_gap + " mins");
+                        $('#breakTime').text(response.break_minutes ? response.break_minutes +
+                            " mins" : "");
+                        $('#restPeriod').text(response.rest_period ? response.rest_period +
+                            " mins" : "");
+
+                        // ✅ Show modal
+                        $('#singleEmployeeModal').modal('show');
+                    },
+                    error: function(xhr) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            });
 
             jQuery('#getEmpDetail').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -870,6 +913,7 @@
             //     }
             // });
 
+
             jQuery('#autoAssign').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
@@ -918,45 +962,45 @@
                     return;
                 }
 
-                $('#rosterConfirmModal').modal('show');
+                // $('#rosterConfirmModal').modal('show');
 
-                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
-                    let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+                // $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+                let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
 
-                    $('#rosterConfirmModal').modal('hide');
-                    $('#loader').show();
+                //     $('#rosterConfirmModal').modal('hide');
+                $('#loader').show();
 
-                    $.ajax({
-                        url: "{{ url('api/staff-sequence-auto-generate') }}",
-                        method: 'post',
-                        data: {
-                            'airport_id': airport_id,
-                            'group_id': group_id,
-                            'date': date,
-                            'flight_group': flight_group,
-                            'airline_id': airline_id,
-                            'roster_type': roster_type,
-                        },
-                        success: function(data) {
-                            var inputDate = $(".dateFilter").val();
-                            var airlines = '';
-                            var airport = jQuery('#airport').val();
-                            var group_id = jQuery('#group_id').val();
+                $.ajax({
+                    url: "{{ url('api/staff-sequence-auto-generate') }}",
+                    method: 'post',
+                    data: {
+                        'airport_id': airport_id,
+                        'group_id': group_id,
+                        'date': date,
+                        'flight_group': flight_group,
+                        'airline_id': airline_id,
+                        'roster_type': roster_type,
+                    },
+                    success: function(data) {
+                        var inputDate = $(".dateFilter").val();
+                        var airlines = '';
+                        var airport = jQuery('#airport').val();
+                        var group_id = jQuery('#group_id').val();
 
-                            customMethod(inputDate, airlines, airport, group_id);
-                            renderFlasher('success', 'Success',
-                                `Staff Planning has been generated successfully`);
-                            $('#loader').hide();
-                        },
-                        error: function(xhr) {
-                            $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                .message ?
-                                xhr.responseJSON.message : "Failed to add draft";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                        }
-                    });
+                        customMethod(inputDate, airlines, airport, group_id);
+                        renderFlasher('success', 'Success',
+                            `Staff Planning has been generated successfully`);
+                        $('#loader').hide();
+                    },
+                    error: function(xhr) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                            .message ?
+                            xhr.responseJSON.message : "Failed to add draft";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
                 });
+                // });
             });
             // jQuery('#autoGenerate').on('click', function() {
             //     let airport_id = $('#airport').find(":selected").val();

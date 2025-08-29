@@ -14,6 +14,7 @@ use App\Models\AssetAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
 use App\Models\User;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,14 @@ use Illuminate\Support\Facades\Validator;
 
 class AssetsController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function getPositionsByDepartment($departmentId)
     {
         try {
@@ -49,11 +58,14 @@ class AssetsController extends Controller
     public function index(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
-        $handling = Airport::select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code')->get();
+        $employees = Employee::where('deleted_at', null)->whereIn('airport_id', $AuthEmployeeAirportIds)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code')->get();
 
         // Save User Visit Activity Here
 
@@ -1452,6 +1464,8 @@ class AssetsController extends Controller
     public function getAssignments(Request $request)
     {
         // Save User Visit Activity Here
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $module = Module::where('name', 'Asset List')->first();
 
