@@ -44,9 +44,7 @@
                         <option value="Areeba">Areeba</option>
                         <option value="Babar">Babar</option>
                         <option value="Fahad">Fahad</option>
-                        <option value="Farjad">Farjad</option>
                         <option value="Jannat">Jannat</option>
-                        <option value="Junaid">Junaid</option>
                         <option value="Osama">Osama</option>
                         <option value="Shoaib">Shoaib</option>
                         <option value="Waqar">Waqar</option>
@@ -100,11 +98,13 @@
 
     <div class="row mt-2">
         <div class="add-button  col-11  col-lg-3 text-md-start">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewComment">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Comment
-            </button>
+            @can('Admin Error Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addNewComment">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Comment
+                </button>
+            @endcan
 
         </div>
         <div class="col ">
@@ -148,6 +148,7 @@
                 <th class="text-center align-middle text-nowrap px-5">Resource</th>
                 <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
                 <th class="text-center align-middle text-nowrap px-5">Document</th>
+                <th class="text-center align-middle text-nowrap px-5">Type</th>
                 <th class="text-center align-middle text-nowrap px-5">Deadline</th>
                 <th class="text-center align-middle text-nowrap px-5">Done On</th>
                 <th class="text-center align-middle text-nowrap px-5">Status</th>
@@ -232,9 +233,7 @@
                                         <option value="Areeba">Areeba</option>
                                         <option value="Babar">Babar</option>
                                         <option value="Fahad">Fahad</option>
-                                        <option value="Farjad">Farjad</option>
                                         <option value="Jannat">Jannat</option>
-                                        <option value="Junaid">Junaid</option>
                                         <option value="Osama">Osama</option>
                                         <option value="Shoaib">Shoaib</option>
                                         <option value="Waqar">Waqar</option>
@@ -646,9 +645,7 @@
                                         <option value="Areeba" ${data === 'Areeba' ? 'selected' : ''}>Areeba</option>
                                         <option value="Babar" ${data === 'Babar' ? 'selected' : ''}>Babar</option>
                                         <option value="Fahad" ${data === 'Fahad' ? 'selected' : ''}>Fahad</option>
-                                        <option value="Farjad" ${data === 'Farjad' ? 'selected' : ''}>Farjad</option>
                                         <option value="Jannat" ${data === 'Jannat' ? 'selected' : ''}>Jannat</option>
-                                        <option value="Junaid" ${data === 'Junaid' ? 'selected' : ''}>Junaid</option>
                                         <option value="Osama" ${data === 'Osama' ? 'selected' : ''}>Osama</option>
                                         <option value="Shoaib" ${data === 'Shoaib' ? 'selected' : ''}>Shoaib</option>
                                         <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
@@ -665,27 +662,80 @@
                         }
                     },
 
+                    // {
+                    //     data: 'document',
+                    //     name: 'document',
+                    //     class: 'text-center',
+                    //     render: function (data, type, row) {
+                    //         if (row.resource_name && data && data !== 'N/A') {
+                    //             return `
+                    //       <div class="btn-group btn-group-sm" role="group">
+                    //           <button class="blueBtn rounded-start w-70px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>
+                    //           <button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>
+                    //           <button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
+                    //       </div>`;
+                    //         } else if (row.resource_name) {
+                    //             return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                    //               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                    //             </svg>Upload</button>`;
+                    //         } else {
+                    //             return ''; // Return empty string if employee data is null
+                    //         }
+                    //     },
+                    //     defaultContent: '',
+                    // },
+
                     {
                         data: 'document',
                         name: 'document',
                         class: 'text-center',
                         render: function (data, type, row) {
                             if (row.resource_name && data && data !== 'N/A') {
-                                return `
-                          <div class="btn-group btn-group-sm" role="group">
-                              <button class="blueBtn rounded-start w-70px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>
-                              <button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
-                          </div>`;
-                            } else if (row.resource_name) {
-                                return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                </svg>Upload</button>`;
-                            } else {
-                                return ''; // Return empty string if employee data is null
+                                let buttons = `<div class="btn-group btn-group-sm" role="group">`;
+
+                                @can('Admin Error Attachment View')
+                                    buttons += `<button class="blueBtn rounded-start w-70px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>`;
+                                @endcan
+
+                                    @can('Admin Error Attachment Edit')
+                                    @can('Admin Error Attachment View')
+                                    buttons += `<button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>`;
+                                @else
+                                    buttons += `<button class="editBtn w-70px editDocument rounded-start" data-id="${row.id}">Edit</button>`;
+                                @endcan
+                                    @endcan
+
+                                    @can('Admin Error Attachment Delete')
+                                    @if(auth()->user()->can('Admin Error Attachment Edit') || auth()->user()->can('Admin Error Attachment View'))
+                                    buttons += `<button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>`;
+                                @else
+                                    buttons += `<button class="deleteBtn w-70px deleteDocument rounded" data-id="${row.id}">Delete</button>`;
+                                @endif
+                                    @endcan
+
+                                    buttons += `</div>`;
+                                return buttons;
+                            }
+                            else if (row.resource_name) {
+                                @can('Admin Error Attachment Edit')
+                                    return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                        </svg>Upload
+                                    </button>`;
+                                @endcan
+                                    return '';
+                            }
+                            else {
+                                return ''; // no employee resource_name
                             }
                         },
                         defaultContent: '',
+                    },
+
+                    {
+                        data: 'type',
+                        name: 'type'
                     },
                     {
                         data: 'deadline',
@@ -709,27 +759,53 @@
                         },
                         defaultContent: ''
                     },
+                    // {
+                    //     data: 'action',
+                    //     name: 'action',
+                    //     render: function (data, type, row) {
+                    //         // Check if the asset is assigned
+                    //         if (row.resource_name) {
+                    //             return `
+                    //         <div class="btn-group btn-group-sm" role="group">
+                    //             <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    //             <button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>
+                    //         </div>`;
+                    //                     } else {
+                    //                         return `
+                    //         <div class="btn-group btn-group-sm" role="group">
+                    //             <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    //             <button class="deleteBtn deletecomment rounded-end w-45px" data-id="${row.id}">Delete</button>
+                    //         </div>`;
+                    //         }
+                    //     },
+                    //     defaultContent: ''
+                    // }
+
                     {
                         data: 'action',
                         name: 'action',
                         render: function (data, type, row) {
-                            // Check if the asset is assigned
-                            if (row.resource_name) {
-                                return `
-                <div class="btn-group btn-group-sm" role="group">
-                    <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
-                    <button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>
-                </div>`;
-                            } else {
-                                return `
-                <div class="btn-group btn-group-sm" role="group">
-                    <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
-                    <button class="deleteBtn deletecomment rounded-end w-45px" data-id="${row.id}">Delete</button>
-                </div>`;
-                            }
+                            let buttons = `<div class="btn-group btn-group-sm" role="group">`;
+
+                            @can('Admin Error Edit')
+                                buttons += `<button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>`;
+                            @endcan
+
+                            @can('Admin Error Delete')
+                            // agar edit allowed hai to rounded-end, warna single button
+                            @can('Admin Error Edit')
+                                buttons += `<button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>`;
+                            @else
+                                buttons += `<button class="deleteBtn deleteasset rounded w-45px" data-id="${row.id}">Delete</button>`;
+                            @endcan
+                                @endcan
+
+                                buttons += `</div>`;
+                            return buttons;
                         },
                         defaultContent: ''
                     }
+
                 ],
                 createdRow: function (row, data, dataIndex) {
                     // Debugging: Log the deadline and status values

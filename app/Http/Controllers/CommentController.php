@@ -204,6 +204,7 @@ class CommentController extends Controller
                 'date' => $comment->date ?? '',
                 'complete_at' => $comment->completed_date ?? '',
                 'document' => $comment->document ?? '',
+                'type' => $comment->type ?? '',
                 'status' => $comment->status ?? '',
             ];
         });
@@ -296,6 +297,7 @@ class CommentController extends Controller
     {
         if ($request->ajax()) {
             $data = Comment::select('id', 'comment', 'resource_name', 'document','date', 'assigned_by','status')
+                ->where('type', 'error')
                 ->where('assigned_by', Auth::user()->name);
 
 
@@ -316,9 +318,12 @@ class CommentController extends Controller
                     return 'No Document';
                 })
                 ->addColumn('action', function ($row) {
-                    return '
-                    <button class="deleteBtn w-70px rounded deleteTicketBtn" data-id="'.$row->id.'">Delete</button>
-                ';
+                    if (auth()->user()->can('Error Reporting Delete')) {
+                        return '
+                            <button class="deleteBtn w-70px rounded deleteTicketBtn" data-id="'.$row->id.'">Delete</button>
+                        ';
+                    }
+                    return '';
                 })
                 ->rawColumns(['document', 'action'])
                 ->make(true);
@@ -331,6 +336,8 @@ class CommentController extends Controller
             'comment' => 'required|string',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+
 
         $Comment = new Comment();
         $Comment->comment = $request->comment;
@@ -355,7 +362,7 @@ class CommentController extends Controller
 
         $Comment->save();
 
-        Flasher::addSuccess('Ticket submitted successfully!');
+        Flasher::addSuccess('Data submitted successfully!');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -369,7 +376,7 @@ class CommentController extends Controller
 
         $ticket->delete();
 
-        Flasher::addSuccess('Ticket deleted successfully!');
+        Flasher::addSuccess('Data deleted successfully!');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -377,6 +384,49 @@ class CommentController extends Controller
 
     }
 
+    // Suggestion
+
+    public function suggestionPage(Request $request)
+    {
+        return view('pages.apps.ticket-open.suggestion');
+    }
+
+    public function getSuggestionData(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = Comment::select('id', 'comment', 'resource_name', 'document','date', 'assigned_by','status')
+                ->where('type', 'suggestion')
+                ->where('assigned_by', Auth::user()->name);
+
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->editColumn('date', function ($row) {
+                    return $row->date ? Carbon::parse($row->date)->format('d-M-Y') : '';
+                })
+//                ->addColumn('resource', function ($row) {
+//                    return $row->resource_name ?? 'N/A';
+//                })
+                ->addColumn('document', function ($row) {
+                    if ($row->document) {
+                        $docs = json_decode($row->document, true);
+                        $btn = '<button class="blueBtn rounded w-70px viewDocBtn" data-docs=\''.json_encode($docs).'\'>View</button>';
+                        return $btn;
+                    }
+                    return 'No Document';
+                })
+                ->addColumn('action', function ($row) {
+                    if (auth()->user()->can('Suggestion Reporting Delete')) {
+                        return '
+                            <button class="deleteBtn w-70px rounded deleteTicketBtn" data-id="'.$row->id.'">Delete</button>
+                        ';
+                    }
+                    return '';
+                })
+                ->rawColumns(['document', 'action'])
+                ->make(true);
+        }
+    }
 
 
 

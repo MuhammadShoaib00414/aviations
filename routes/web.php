@@ -720,6 +720,12 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
         Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
 
+
+        Route::get('/suggestion', [CommentController::class, 'suggestionPage'])->name('suggestion');
+        Route::get('/suggestion/data', [CommentController::class, 'getSuggestionData']);
+        Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
+        Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
+
         Route::post('/equipment-types', [EquipmentsController::class, 'store']);
         Route::get('/equipment-types', [EquipmentsController::class, 'getEquipmentTypes']);
         Route::put('/equipment-types/{id}', [EquipmentsController::class, 'updatetype']);

@@ -18,8 +18,14 @@
     <div class="card my-2">
         <div class="card-body py-3 px-5">
             <div class="row">
+                <!-- Ticket Comment -->
+                <div class="col-6">
+                    <label for="comment" class="block text-sm font-medium text-gray-700">Comment</label>
+                    <textarea id="comment" class="w-100 border rounded-md p-2" rows="4" placeholder="Describe the issue..."></textarea>
+                </div>
+
                 <!-- Image Upload Box -->
-                <div class="col-12 mb-4">
+                <div class="col-6">
                     <label for="fileInput" class="form-label mb-1">Attachment</label>
 
                     <div id="dropzone"
@@ -38,12 +44,6 @@
                         <input type="file" id="fileInput" class="d-none" multiple accept="image/*">
                     </div>
                 </div>
-                <!-- Ticket Comment -->
-                <div class="col-12 ">
-                    <label for="comment" class="block text-sm font-medium text-gray-700">Suggestions/Errors</label>
-                    <textarea id="comment" class="w-100 border rounded-md p-2" rows="4" placeholder="Describe the issue..."></textarea>
-                </div>
-
 
                 <!-- Bootstrap Icons CDN -->
                 <link rel="stylesheet"
@@ -59,7 +59,7 @@
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end">
-                    <button class="submitButton submitButton-green w-95px me-0"
+                    <button class="submitButton submitButton-green h-30px d-flex justify-content-between align-items-center w-95px me-0"
                         id="submitBtn">
                         Submit
                     </button>
@@ -107,7 +107,7 @@
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 ">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Suggestions/Errors</th>
+                    <th class="text-center align-middle text-nowrap px-5">Comment</th>
 {{--                    <th class="text-center align-middle text-nowrap px-5">Resource</th>--}}
 {{--                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>--}}
                     <th class="text-center align-middle text-nowrap px-5">Document</th>
@@ -219,7 +219,7 @@
         $(document).on('click', '.deleteTicketBtn', function() {
             const ticketId = $(this).data('id');
 
-            if (confirm('Are you sure you want to delete this ticket?')) {
+            if (confirm('Are you sure you want to delete this Data?')) {
                 $.ajax({
                     url: `/tickets/${ticketId}`,
                     type: 'GET',
@@ -347,7 +347,7 @@
 
             var formData = new FormData();
             formData.append("comment", $('#comment').val());
-            formData.append("type", "error");
+            formData.append("type", "Error");
 
             // images array ko append karo
             images.forEach(function(img) {
