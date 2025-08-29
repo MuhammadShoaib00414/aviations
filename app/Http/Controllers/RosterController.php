@@ -1476,7 +1476,6 @@ class RosterController extends Controller
             $date = Carbon::parse($request->get('date'));
 
 
-
             $removeData = StaffSequence::where('airport_id', $airport_id)
                 ->where('date', $date)
                 ->where('employee_id', '!=', null)
@@ -1511,18 +1510,18 @@ class RosterController extends Controller
                 // ->whereNotNull('sla_id')
                 ->get();
             foreach ($staffSequences as $key => $staffSequence) {
-                $airline_id = $staffSequence->airline_id;
-                $flight_id = $staffSequence->flight_id;
-
-                $employee_id = $staffSequence->employee_id;
-                $service_id = $staffSequence->sla_id;
-                $departure_service = $staffSequence->dep_service;
-                $arrival_service = $staffSequence->arr_service;
+                $airline_id         = $staffSequence->airline_id;
+                $flight_id          = $staffSequence->flight_id;
+                $employee_id        = $staffSequence->employee_id;
+                $service_id         = $staffSequence->sla_id;
+                $departure_service  = $staffSequence->dep_service;
+                $arrival_service    = $staffSequence->arr_service;
+                $row                =$staffSequence->row;
                 $turnaround_service = $staffSequence->turn_around_service;
-                $start = $staffSequence->sla_time_in;
-                $end = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
-                $startTimeSla = $staffSequence->sla_time_in;
-                $releaseTimeSla = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
+                $start              = $staffSequence->sla_time_in;
+                $end                = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
+                $startTimeSla       = $staffSequence->sla_time_in;
+                $releaseTimeSla     = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
 
                 // $roster = Roster::whereDate('from', $date)
                 //                 ->whereDate('to', $date)
@@ -1573,37 +1572,38 @@ class RosterController extends Controller
                     $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
 
                     RosterServiceClient::create([
-                        'roster_id' => $roster->id,
+                        'roster_id'         => $roster->id,
                         'roster_service_id' => $rosterService->id,
-                        'employee_id' => $employee_id,
-                        'airline_id' => $airline_id,
-                        'flight_id' => $flight_id,
-                        'airport_id' => $airport_id,
-                        'roster_type_id' => 1,
-                        'sla_id' => $service_id,
-                        'is_active' => 1,
-                        'date' => $formattedDate,
-                        'time_in' => $start ?? Null,
-                        'time_out' => $end ?? Null,
-                        'actual_time_in' => $start_time_act ?? Null,
-                        'actual_time_out' => $release_time_act ?? Null,
-                        'dep_service' => $departure_service ?? 0,
-                        'arr_service' => $arrival_service ?? 0,
+                        'employee_id'       => $employee_id,
+                        'row'               => $row,
+                        'airline_id'        => $airline_id,
+                        'flight_id'         => $flight_id,
+                        'airport_id'        => $airport_id,
+                        'roster_type_id'    => 1,
+                        'sla_id'            => $service_id,
+                        'is_active'         => 1,
+                        'date'              => $formattedDate,
+                        'time_in'           => $start ?? Null,
+                        'time_out'          => $end ?? Null,
+                        'actual_time_in'    => $start_time_act ?? Null,
+                        'actual_time_out'   => $release_time_act ?? Null,
+                        'dep_service'       => $departure_service ?? 0,
+                        'arr_service'       => $arrival_service ?? 0,
                         'turn_around_service' => $turnaround_service ?? 0,
                         'last_modified_by_id' => Auth::user()->id,
-                        'user_ip' => request()->ip(),
-                        'sla_time_in' => $sla_time_in,
-                        'sla_time_out' => $sla_time_out,
-                        'user_id' => Auth::user()->id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
+                        'user_ip'           => request()->ip(),
+                        'sla_time_in'       => $sla_time_in,
+                        'sla_time_out'      => $sla_time_out,
+                        'user_id'           => Auth::user()->id,
+                        'created_at'        => now(),
+                        'updated_at'        => now(),
                     ]);
                 }
             }
             $staffSequence->update(['is_published' => true]);
 
             }
-
+            
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
