@@ -8,13 +8,27 @@ use App\Models\Admin\Department;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BiddingLeaveController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         $module = Module::where('name', 'Leave Report')->first();
 
         SaveUserVisitActivity([
@@ -25,7 +39,7 @@ class BiddingLeaveController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         return view('pages.apps.hr-module.BiddingLeave.index', compact('departments', 'handling'));
     }
@@ -251,6 +265,8 @@ class BiddingLeaveController extends Controller
     private function LeaveReportData($startDate, $endDate, $request)
     {
         $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $leavesQuery = Leave::with([
             'employee:id,name,airport_id,department_id,designation_id',
@@ -260,7 +276,9 @@ class BiddingLeaveController extends Controller
             'HRMleaveType:id,title,days,color'
         ])
             ->where('status', 'BidLeave')
-            ->whereHas('employee')
+            ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+            })
             ->whereHas('HRMleaveType');
 
 
@@ -276,7 +294,7 @@ class BiddingLeaveController extends Controller
             });
         }
 
-        $groupedLeaves = $leavesQuery->orderBy('applied_on','desc')->get()->groupBy('employee_id');
+        $groupedLeaves = $leavesQuery->orderBy('applied_on', 'desc')->get()->groupBy('employee_id');
 
         $reportData = $groupedLeaves->map(function ($employeeLeaves) use ($startDate, $endDate, $request, $allLeaveTypes) {
             $employee = $employeeLeaves->first()->employee;

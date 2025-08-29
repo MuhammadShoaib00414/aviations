@@ -106,8 +106,8 @@
             <input type="hidden" id="airportIataIcao" value="{{ $airportIataIcao }}">
             <input type="hidden" id="flight_airline_id" value="{{ $flight_airline_id }}">
 
-            
-            
+
+
             <div class="col-lg-9 ps-5 d-flex">
                 <div class="w-100">
                     @php
