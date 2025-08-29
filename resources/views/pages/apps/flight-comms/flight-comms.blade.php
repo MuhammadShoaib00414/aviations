@@ -1697,71 +1697,7 @@
             }
             //ALL
 
-            //MY
-            // function initializeMyDataTable(data) {
-            //     my_flightsTotalRecords = data.length;
-            //     my_flightsFlightsTable = $('#myFlightTable').DataTable({
-            //         processing: true,
-            //         data: data,
-            //         columns: [{
-            //             data: 'timeline_item',
-            //             name: 'timeline_item',
-            //             orderable: false,
-            //             searchable: true
-            //         }],
-            //         paging: false,
-            //         info: false,
-            //         searching: true,
-            //         order: [],
-            //         drawCallback: function(settings) {
-            //             var api = this.api();
-            //             var info = api.page.info();
-            //             var filteredRecords = api.rows({
-            //                 filter: 'applied'
-            //             }).data().length;
-            //             var displayMessage = filteredRecords == my_flightsTotalRecords ?
-            //                 `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
-            //                 `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${my_flightsTotalRecords} total Flights)`;
-            //             $('#my-total-flights').text(displayMessage);
-            //         }
-            //     });
-            //
-            //     $('#my-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-            //
-            //     $('#searchMYFlight').on('keyup', function() {
-            //         my_flightsFlightsTable.search($(this).val()).draw();
-            //     });
-            //
-            // }
-            //
-            // $(document).on('shown.bs.tab', 'a#My_flights', function(e) {
-            //     alert('a');
-            //     $.ajax({
-            //         url: '/get-fav-flight', // Apna Laravel route
-            //         type: 'GET',
-            //         success: function(response) {
-            //             loadOrReloadMyFlights(response.data);
-            //         },
-            //         error: function(xhr) {
-            //             console.error("Error fetching My Flights:", xhr);
-            //         }
-            //     });
-            //
-            // });
-            //
-            // function loadOrReloadMyFlights(data) {
-            //     if ($.fn.DataTable.isDataTable('#myFlightTable')) {
-            //         // Table already initialized, update data
-            //         my_flightsFlightsTable.clear().rows.add(data).draw();
-            //         my_flightsTotalRecords = data.length;
-            //         $('#my-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-            //     } else {
-            //         // Table not initialized yet, initialize
-            //         initializeMyDataTable(data);
-            //     }
-            // }
-
-            // let my_flightsFlightsTable;
+            // MY FLIGHTS Tab
             let my_flightsTotalRecords = 0;
 
             // Initialize DataTable
@@ -1824,7 +1760,7 @@
                 loadOrReloadMyFlights();
             });
 
-            //ALL
+            //End MY FLIGHTS Tab
 
             //CANCELLED
             function initializeCencelledDataTable(data) {
