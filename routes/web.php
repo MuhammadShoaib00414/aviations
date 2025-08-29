@@ -1875,6 +1875,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
     Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
     Route::get('/delete-message/{id}', [FlightCommController::class, 'deleteChatMessage']);
+    Route::get('/get-fav-flight', [FlightCommController::class, 'getFavFlight']);
 
     Route::get('/fligh-comm/add-staff_model', [FlightCommController::class, 'addStaffModel']);
     Route::post('/flight-comm/save-staff', [FlightCommController::class, 'flightCommStaffSave'])->name('flight_comm_staff_save');

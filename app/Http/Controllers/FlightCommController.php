@@ -111,6 +111,69 @@ class FlightCommController extends Controller
         ]);
     }
 
+//    public function getFavFlight(Request $request){
+//        $userId = auth()->id();
+//
+//        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id');
+//        $data = $favFlightIds->map(function ($flightId) {
+//            return [
+//                'timeline_item' => "Flight ID: {$flightId}" // Customize as needed
+//            ];
+//        });
+//
+//        return response()->json([
+//            'data' => $data,
+//        ]);
+//
+//    }
+
+    public function getFavFlight(Request $request)
+    {
+        $userId = auth()->id();
+
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
+        // Get favorite flight IDs
+        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
+
+        $startDate = $request->from_date ? Carbon::parse($request->from_date)->format('Y-m-d') : null;
+        $endDate   = $request->to_date ? Carbon::parse($request->to_date)->format('Y-m-d') : null;
+
+        // Get flights, filter by favorite IDs
+        $flights = Flight::select(
+            'id', 'flight_info', 'airline_id', 'departure_airport_id',
+            'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time',
+            'status', 'aircraft_id','aircraft_type_id', 'std', 'atd', 'sta', 'ata', 'eta', 'etd'
+        )
+            ->whereIn('id', $favFlightIds)
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            })
+            ->get();
+
+
+
+        // Map flights to timeline items
+        $flight_id = null;
+
+        $my_flights = $flights->map(function ($item) use ($h_airports, $flight_id) {
+            $item->is_favorite = true;
+
+            return (object) [
+                'id' => $item->id,
+                'timeline_item' => view(
+                    'pages.apps.flight-comms.timeline_item',
+                    compact('item', 'h_airports', 'flight_id') // pass both variables
+                )->render()
+            ];
+        })->values();
+
+        return response()->json([
+            'data' => $my_flights
+        ]);
+    }
+
     public function flightCommsDataNewFlightPosotion(Request $request)
     {
 
@@ -324,185 +387,7 @@ class FlightCommController extends Controller
             'my_flights' => $my_flights,
         ]);
     }
-//
-//    public function flightCommsDataNew(Request $request)
-//    {
-//        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-//        $currentDate = Carbon::parse($request->date);
-//        $startDate = $currentDate->startOfDay();
-//        $endDate = $currentDate->copy()->endOfDay();
-//        $flight_id = \Request::get('flight_id');
-//
-//
-//        $userId = auth()->id();
-//        $employeeId = Employee::where('user_id', $userId)->value('id');
-//
-//        if ($employeeId) {
-//            // Get flight IDs that exist in both roster_service_employee AND flights tables
-//            $newFavoriteFlights = RosterServiceClient::where('employee_id', $employeeId)
-//                ->whereExists(function ($query) {
-//                    $query->select(DB::raw(1))
-//                        ->from('flights')
-//                        ->whereColumn('flights.id', 'roster_service_employee.flight_id');
-//                })
-//                ->whereNotExists(function ($query) use ($userId) {
-//                    $query->select(DB::raw(1))
-//                        ->from('favorite_flights')
-//                        ->whereColumn('favorite_flights.flight_id', 'roster_service_employee.flight_id')
-//                        ->where('favorite_flights.user_id', $userId);
-//                })
-//                ->distinct('flight_id')
-//                ->pluck('flight_id');
-//
-//            if ($newFavoriteFlights->isNotEmpty()) {
-//                $data = $newFavoriteFlights->map(function ($flightId) use ($userId) {
-//                    return [
-//                        'user_id' => $userId,
-//                        'flight_id' => $flightId,
-//                        'created_at' => now(),
-//                        'updated_at' => now()
-//                    ];
-//                })->toArray();
-//
-//                // Insert in chunks to avoid issues
-//                foreach (array_chunk($data, 100) as $chunk) {
-//                    FavoriteFlight::insert($chunk);
-//                }
-//            }
-//        }
-//
-//        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
-//
-//        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
-//
-//
-//
-//
-//        $query = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id',
-//            'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status',
-//            'aircraft_id','aircraft_type_id', 'std', 'atd', 'sta', 'ata','eta','etd')
-//            ->with([
-//                'airline:id,picture,mobile_logo', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
-//                'aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
-//            ])
-//            ->withCount([
-//                'chats',
-//                'chats as unseen_chats_count' => function ($query) {
-//                    $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-//                        ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
-//                        ->where('chat_recipients.is_seen', 0);
-//                }
-//            ])
-//            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
-//            ->where('status', '<>', 'Removed')
-//            ->where(function ($query) use ($startDate, $endDate) {
-//                $query->where('scheduled_arrival_time', '>=', $startDate)
-//                    ->where('scheduled_departure_time', '<=', $endDate);
-//            })
-//            ->where(function ($query) use ($h_airports) {
-//                $query->whereIn('departure_airport_id', $h_airports)
-//                    ->orWhereIn('arrival_airport_id', $h_airports);
-//            });
-//
-//        $flights = $query->orderByRaw("
-//        CASE
-//            WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
-//            WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
-//        END ASC
-//    ")->get();
-//
-//        //DEPARTURE FLIGHTS
-//        $departure_flights = $flights->filter(function ($schedule) use ($h_airports) {
-//            return in_array($schedule->departure_airport_id, $h_airports);
-//        });
-//
-//        $departure_flights = $departure_flights->map(function ($item) use ($h_airports, $flight_id, $startDate, $endDate, $favFlightIds) {
-//            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
-//                return null;
-//            }
-//            $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
-//
-//            return [
-//                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render(),
-//
-//            ];
-//        })->filter()->values();
-//        //DEPARTURE FLIGHTS
-//
-//        //ARRIVAL FLIGHTS
-//        $arrival_flights = $flights->filter(function ($schedule) use ($h_airports) {
-//            return in_array($schedule->arrival_airport_id, $h_airports);
-//        });
-//
-//        $arrival_flights = $arrival_flights->map(function ($item) use ($h_airports, $flight_id, $startDate, $endDate, $favFlightIds) {
-//            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
-//                return null;
-//            }
-//            $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
-//
-//            return [
-//                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
-//            ];
-//        })->filter()->values();
-//        //ARRIVAL FLIGHTS
-//
-//        //ALL FLIGHTS
-//        $all_flights = $flights->map(function ($item) use ($h_airports, $flight_id, $startDate, $endDate, $favFlightIds) {
-//            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
-//                return null;
-//            }
-//            $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
-//
-//            return [
-//                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render(),
-//                'flight_id' =>  $item->id
-//            ];
-//        })->filter()->values();
-//        //ARRIVAL FLIGHTS
-//
-//        // MY FAVORITE FLIGHTS
-//        $my_flights = $flights->filter(function ($item) use ($favFlightIds) {
-//            return in_array($item->id, $favFlightIds);
-//        })->map(function ($item) use ($h_airports, $flight_id) {
-//            $item->is_favorite = true; // All are favorites, so mark as true
-//
-//            return [
-//                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
-//            ];
-//        })->values();
-//
-//        //CANCELLED FLIGHTS
-//        $cancelled_flights = $flights->filter(function ($schedule) {
-//            return ($schedule->status == "Cancelled");
-//        });
-//
-//        $cancelled_flights = $cancelled_flights->map(function ($item) use ($h_airports, $flight_id, $startDate, $endDate, $favFlightIds) {
-//            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
-//                return null;
-//            }
-//            $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
-//
-//            return [
-//                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
-//            ];
-//        })->filter()->values();
-//        //CANCELLED FLIGHTS
-//
-//        $newMessageAlert = ChatRecipient::where([
-//            'recipient_id' => auth()->user()->id ?? 0,
-//            'is_seen' => 0
-//        ])
-//            ->where('created_at', '>=', Carbon::now()->subSeconds(5))
-//            ->count();
-//        return response()->json([
-//            'departure_flights' => $departure_flights,
-//            'arrival_flights' => $arrival_flights,
-//            'all_flights' => $all_flights,
-//            'cancelled_flights' => $cancelled_flights,
-//            'newMessageAlert' => $newMessageAlert,
-//            'my_flights' => $my_flights,
-//        ]);
-//    }
+
 
     public function flightCommsDataNew(Request $request)
     {
