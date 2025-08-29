@@ -41,7 +41,7 @@
                                                 data-placeholder="Select Airport" data-allow-clear="true"
                                                 multiple="multiple">
                                                 <option value="select-all">Select All</option>
-                                                @foreach ($handlingairports as $codes)
+                                                @foreach ($AllHandlingairports as $codes)
                                                     <option value="{{ $codes->id }}"
                                                         data-icao="{{ $codes->icao_code }}"
                                                         data-iata="{{ $codes->iata_code }}">
