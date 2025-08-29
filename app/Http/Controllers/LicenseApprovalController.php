@@ -14,13 +14,30 @@ use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\LicenseApproval;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class LicenseApprovalController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
+
+
     public function index(Request $request)
     {
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
         $logo = ClientConfiguration::first();
 
         // Save User Page Visit Activity

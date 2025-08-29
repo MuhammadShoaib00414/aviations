@@ -1634,6 +1634,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
+            
             Route::get('flight-position-new', [FlightPositionNewController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');

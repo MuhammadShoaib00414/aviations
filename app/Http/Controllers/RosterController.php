@@ -86,8 +86,11 @@ class RosterController extends Controller
             'path' => 'trainings-and-other-duties/list',
         ]);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
-        $listData = RosterServiceClient::where('roster_service_employee.airport_id', $request->airport)
+
+        $listData = RosterServiceClient::where('roster_service_employee.airport_id', $request->airport)->whereIn('roster_service_employee.airline_id', $AuthEmployeeAirlineIds)
             ->with(['shift', 'airline'])
             ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
@@ -550,6 +553,10 @@ class RosterController extends Controller
     {
 
         $module = Module::where('name', 'Query')->first();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -575,7 +582,7 @@ class RosterController extends Controller
                 'airlineSlaService',
                 'createdByUser',
                 'updatedByUser'
-            ])->where('is_active', 1)
+            ])->where('is_active', 1)->whereIn('airport_id', $AuthEmployeeAirportIds)->whereIn('airline_id', $AuthEmployeeAirlineIds)
 
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
