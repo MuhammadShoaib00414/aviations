@@ -134,8 +134,13 @@ class TrainingsAndOfficeController extends Controller
 
     public function TrainingsAndOfficeDutiesLogs(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $modules = Module::whereIn('name', ['Condition', 'Query', 'Office Dutie Create'])->pluck('id', 'subname')->toArray();
-        $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module'])->get();
+        $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module', 'user'])->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        })->get();
 
         $module = Module::where('name', 'Trainigs And Office Duties Log')->first();
 
