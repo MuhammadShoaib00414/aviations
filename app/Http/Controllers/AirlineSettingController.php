@@ -10,11 +10,19 @@ use App\Models\AirlineOtpSetting;
 use App\Models\Admin\AirlineSSRSetting;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
-
+use Illuminate\Support\Facades\Auth;
 
 class AirlineSettingController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -55,11 +63,14 @@ class AirlineSettingController extends Controller
         $airline = Airline::find($id);
         $otpSetting = AirlineOtpSetting::where('airline_id', $id)->get();
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $airlineId = $airline->id;
-               $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
-                   $query->where('airline_id', $airlineId);
-               })
-                   ->get();
+        $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereHas('clientMappings', function ($query) use ($airlineId) {
+            $query->where('airline_id', $airlineId);
+        })
+            ->get();
         // $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('handling_airport', 1)->get();
 
 
@@ -117,7 +128,8 @@ class AirlineSettingController extends Controller
 
 
 
-        return view('pages.apps.airlines.partials.airline.airline_setting',
+        return view(
+            'pages.apps.airlines.partials.airline.airline_setting',
             compact(
                 'airlineSetting',
                 'airline',

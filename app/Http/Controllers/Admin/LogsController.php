@@ -9,26 +9,42 @@ use App\Models\Module;
 use App\Models\User;
 use App\Models\UserActivity;
 use App\Models\UserVisitActivity;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class LogsController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index()
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $modules = Module::where('parent_id', 0)->orderBy('subname')->get();
         $submodules = Module::orderBy('subname')->get();
-        $users = User::orderBy('name')->get();
+        $users = User::orderBy('name')->whereIn('airport_id',$AuthEmployeeAirportIds)->get();
 
         return view('pages.apps.log.index', compact('modules', 'users', 'submodules'));
     }
 
     public function LogData(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-        $query = UserActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+        $query = UserActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent', 'user'])->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        });
 
         // if ($request->has('module_id')) {
         //     $query->whereIn('module_id', $request->module_id);
@@ -294,7 +310,7 @@ class LogsController extends Controller
 
 
                 'action' => $action,
-                'user' => $user ?  ucwords($user->name) :"-",
+                'user' => $user ?  ucwords($user->name) : "-",
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
@@ -307,7 +323,12 @@ class LogsController extends Controller
 
     public function PageLogData(Request $request)
     {
-        $query = UserVisitActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $query = UserVisitActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent'])->whereHas('user', function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+        });
 
         if ($request->has('module_id')) {
             $query->where(function ($q) use ($request) {

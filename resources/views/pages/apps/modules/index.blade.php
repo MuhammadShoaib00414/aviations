@@ -1429,26 +1429,49 @@
                             "orderable": false,
                             "searchable": false,
                             "render": function(data, type, row) {
-                                var editBtnId = 'editBtn_' + row.id;
-                                var editPermBtnId = 'editPermBtn_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-                                return `
-                                                                                                                                                                                                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                                                                                                                                                                                                @can('Module List Edit')
+                                var buttons = [];
 
-                                                                                                                                                                                                                                <button id="${editBtnId}" class="editBtn w-45px rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
-                                                                                                                                                                                                                                @endcan
-                                                                                                                                                                                                                                @can('Edit Permissions')
+                                // Edit
+                                @can('Module List Edit')
+                                    var editBtnId = 'editBtn_' + row.id;
+                                    buttons.push(
+                                        `<button id="${editBtnId}" class="editBtn w-45px" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>`
+                                        );
+                                @endcan
 
-                                                                                                                                                                                                                                <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
-                                                                                                                                                                                                                                @endcan
-                                                                                                                                                                                                                                @can('Module List Edit')
+                                // Edit Permissions
+                                @can('Edit Permissions')
+                                    var editPermBtnId = 'editPermBtn_' + row.id;
+                                    buttons.push(
+                                        `<button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>`
+                                        );
+                                @endcan
 
-                                                                                                                                                                                                                                <button id="${deleteBtnId}" class="deleteBtn w-45px rounded-end" onclick="deleteModule(${row.id})">Delete</button>
-                                                                                                                                                                                                                                @endcan
-                                                                                                                                                                                                                            </div>`;
+                                // Delete
+                                @can('Module List Edit')
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    buttons.push(
+                                        `<button id="${deleteBtnId}" class="deleteBtn w-45px" onclick="deleteModule(${row.id})">Delete</button>`
+                                        );
+                                @endcan
+
+                                // Apply rounded classes
+                                var count = buttons.length;
+                                if (count === 1) {
+                                    buttons[0] = buttons[0].replace('class="', 'class="rounded ');
+                                } else if (count > 1) {
+                                    buttons[0] = buttons[0].replace('class="', 'class="rounded-start ');
+                                    buttons[count - 1] = buttons[count - 1].replace('class="',
+                                        'class="rounded-end ');
+                                }
+
+                                // Final HTML
+                                return `<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                    ${buttons.join('')}
+                </div>`;
                             }
                         }
+
                     ],
                     "order": [],
                     "columnDefs": [{

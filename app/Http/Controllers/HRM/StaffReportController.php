@@ -26,14 +26,24 @@ use App\Models\HRM\StaffBreak;
 use App\Models\HRM\User;
 use App\Models\Module;
 use App\Models\Position;
+use App\Services\EmployeePermissionService;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class StaffReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
 
@@ -1708,6 +1718,9 @@ class StaffReportController extends Controller
     // Updated Controller Method
     public function staff_turnover_index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
 
         $module = Module::where('name', 'Staff Turnover')->first();
 
@@ -1718,8 +1731,8 @@ class StaffReportController extends Controller
             'path' => $request->path(),
         ]);
 
-        $handling_airlines = Airport::where('handling_airport', 1)->get();
-        $staff_turnover = Employee::with(['user.airport', 'designation']);
+        $handling_airlines = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
+        $staff_turnover = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->with(['user.airport', 'designation']);
         // Set default values
         $currentYear = date('Y');
         $currentMonth = date('n');
@@ -1874,7 +1887,7 @@ class StaffReportController extends Controller
         // Additional data for filters
         $airlines = Airline::orderBy('name', 'ASC')->get();
         $currentYear = date('Y');
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
         $years = range(2018, $currentYear + 2);
 
         if ($request->ajax()) {

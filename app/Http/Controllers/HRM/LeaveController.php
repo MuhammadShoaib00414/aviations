@@ -32,6 +32,7 @@ use App\Services\EmployeeServiceTransection;
 use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use DatePeriod;
 use Illuminate\Support\Str;
@@ -41,9 +42,12 @@ class LeaveController extends Controller
     protected $firebaseService;
 
     private EmployeeServiceTransection $employeeServiceTransection;
+    private EmployeePermissionService $employeePermissionService;
+
     public function __construct(FirebaseService $firebaseService)
     {
         $this->employeeServiceTransection = new EmployeeServiceTransection();
+        $this->employeePermissionService =  new EmployeePermissionService();
         $this->firebaseService = $firebaseService;
     }
 
@@ -373,6 +377,9 @@ class LeaveController extends Controller
                 ]
             );
 
+            $emp = Employee::where('id', $request->employee_id)->select('id', 'airport_id')->first();
+
+
 
             $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
             //            dd($leaveApproved);
@@ -398,16 +405,17 @@ class LeaveController extends Controller
 
                 // Fetch employees based on positions
                 if ($leave_approved_by) {
-                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
 
                 if ($final_approver) {
-                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
 
                 if ($leave_override) {
-                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', $emp->airport_id)->select('user_id')->first();
                 }
+
                 // Fetch employees in those positions
 
 
@@ -2461,6 +2469,7 @@ class LeaveController extends Controller
             $userId = $user->id;
         }
 
+
         // Save User Visit Activity
 
         $module = Module::where('name', 'Leave Requests')->first();
@@ -2472,31 +2481,84 @@ class LeaveController extends Controller
             'path' => '/hr/leave-management/leave-requests/pending',
         ]);
 
+//        $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+//            $query
+//
+//                // Requirement 1
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('leave_approved_by', $userId)
+//                        ->where('level', 1)
+//                        ->where('status', 'Pending');
+//                })
+//
+//                // Requirement 2
+//                ->orWhere(function ($q) {
+//                    $q->whereNull('final_approver')
+//                        ->whereNull('leave_override')
+//                        ->where('status', 'Pending');
+//                })
+//
+//                // Requirement 3
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('final_approver', $userId)
+//                        ->where('level', 1)
+//                        ->where('status', 'Approved');
+//                })
+//
+//                // Requirement 4
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('leave_override', $userId)
+//                        ->where('level', 1)
+//                        ->where('status', 'Pending');
+//                });
+//        })
+//            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+//                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+//                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+//                        $q->whereBetween('start_date', [
+//                            date('Y-m-d', strtotime($fromDate)),
+//                            date('Y-m-d', strtotime($toDate))
+//                        ])
+//                            ->orWhereBetween('end_date', [
+//                                date('Y-m-d', strtotime($fromDate)),
+//                                date('Y-m-d', strtotime($toDate))
+//                            ])
+//                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+//                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+//                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+//                            });
+//                    });
+//                });
+//            })
+//            ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+//            ->orderBy('id', 'desc')
+//            ->get();
+
         $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
             $query
-
-                // Requirement 1
+                // Requirement 1: User is approver, pending at level 1
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('leave_approved_by', $userId)
                         ->where('level', 1)
                         ->where('status', 'Pending');
                 })
 
-                // Requirement 2
-                ->orWhere(function ($q) {
+                // Requirement 2: For user, final approver & override not yet set, pending
+                ->orWhere(function ($q) use ($userId) {
                     $q->whereNull('final_approver')
                         ->whereNull('leave_override')
-                        ->where('status', 'Pending');
+                        ->where('status', 'Pending')
+                        ->where('leave_approved_by', $userId); // 👈 yahan bind karna zaroori
                 })
 
-                // Requirement 3
+                // Requirement 3: User is final approver
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('final_approver', $userId)
                         ->where('level', 1)
                         ->where('status', 'Approved');
                 })
 
-                // Requirement 4
+                // Requirement 4: User is override approver
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('leave_override', $userId)
                         ->where('level', 1)
@@ -2524,6 +2586,7 @@ class LeaveController extends Controller
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
             ->orderBy('id', 'desc')
             ->get();
+
 
 
         // Map data for DataTables
@@ -2740,9 +2803,34 @@ class LeaveController extends Controller
         ]);
 
         // Role checks
-        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
-            $query->where('final_approver', $user->id);
-        })
+//        $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+//            $query->where('final_approver', $user->id);
+//        })
+//            ->where('status', 'Pending')
+//            ->where('level', 1)
+//            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+//                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+//                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+//                        $q->whereBetween('start_date', [
+//                            date('Y-m-d', strtotime($fromDate)),
+//                            date('Y-m-d', strtotime($toDate))
+//                        ])
+//                            ->orWhereBetween('end_date', [
+//                                date('Y-m-d', strtotime($fromDate)),
+//                                date('Y-m-d', strtotime($toDate))
+//                            ])
+//                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+//                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+//                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+//                            });
+//                    });
+//                });
+//            })
+//            ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+//            ->orderBy('id', 'desc')
+//            ->get();
+
+        $inlineLeaves = LeaveApproval::where('final_approver', $user->id)
             ->where('status', 'Pending')
             ->where('level', 1)
             ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
@@ -2846,22 +2934,68 @@ class LeaveController extends Controller
             'path' => '/hr/leave-management/leave-requests/approved',
         ]);
 
-        $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
-            $query
+//        $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+//            $query
+//
+//                // Requirement 1
+//                ->orWhere(function ($q) {
+//                    $q->whereNull('final_approver')
+//                        ->whereNull('leave_override')
+//                        ->where('status', 'Approved');
+//                })
+//
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('final_approver', $userId)
+//                        ->where('level', 2)
+//                        ->where('status', 'Approved');
+//                })
+//
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('leave_override', $userId)
+//                        ->where('level', 3)
+//                        ->where('status', 'Approved');
+//                });
+//        })
+//            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+//                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+//                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+//                        $q->whereBetween('start_date', [
+//                            date('Y-m-d', strtotime($fromDate)),
+//                            date('Y-m-d', strtotime($toDate))
+//                        ])
+//                            ->orWhereBetween('end_date', [
+//                                date('Y-m-d', strtotime($fromDate)),
+//                                date('Y-m-d', strtotime($toDate))
+//                            ])
+//                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+//                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+//                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+//                            });
+//                    });
+//                });
+//            })
+//            ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+//            ->orderBy('id', 'desc')
+//            ->get();
 
-                // Requirement 1
-                ->orWhere(function ($q) {
+                $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+            $query
+                // Requirement 1: User is first approver and no final approver/override set
+                ->orWhere(function ($q) use ($userId) {
                     $q->whereNull('final_approver')
                         ->whereNull('leave_override')
-                        ->where('status', 'Approved');
+                        ->where('status', 'Approved')
+                        ->where('leave_approved_by', $userId); // 👈 bind with user
                 })
 
+                // Requirement 2: User is final approver at level 2
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('final_approver', $userId)
                         ->where('level', 2)
                         ->where('status', 'Approved');
                 })
 
+                // Requirement 3: User is override approver at level 3
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('leave_override', $userId)
                         ->where('level', 3)
@@ -2889,6 +3023,7 @@ class LeaveController extends Controller
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
             ->orderBy('id', 'desc')
             ->get();
+
 
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($userId) {
@@ -2974,22 +3109,68 @@ class LeaveController extends Controller
             'path' => '/hr/leave-management/leave-requests/declined',
         ]);
 
-        $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
-            $query
+//        $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+//            $query
+//
+//                // Requirement 1
+//                ->orWhere(function ($q) {
+//                    $q->whereNull('final_approver')
+//                        ->whereNull('leave_override')
+//                        ->where('status', 'Declined');
+//                })
+//
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('final_approver', $userId)
+//                        ->where('level', 2)
+//                        ->where('status', 'Declined');
+//                })
+//
+//                ->orWhere(function ($q) use ($userId) {
+//                    $q->where('leave_override', $userId)
+//                        ->where('level', 3)
+//                        ->where('status', 'Declined');
+//                });
+//        })
+//            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
+//                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
+//                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
+//                        $q->whereBetween('start_date', [
+//                            date('Y-m-d', strtotime($fromDate)),
+//                            date('Y-m-d', strtotime($toDate))
+//                        ])
+//                            ->orWhereBetween('end_date', [
+//                                date('Y-m-d', strtotime($fromDate)),
+//                                date('Y-m-d', strtotime($toDate))
+//                            ])
+//                            ->orWhere(function ($q) use ($fromDate, $toDate) {
+//                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
+//                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
+//                            });
+//                    });
+//                });
+//            })
+//            ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+//            ->orderBy('id', 'desc')
+//            ->get();
 
-                // Requirement 1
-                ->orWhere(function ($q) {
+                $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
+            $query
+                // Requirement 1: User was the approver but no final approver/override set
+                ->orWhere(function ($q) use ($userId) {
                     $q->whereNull('final_approver')
                         ->whereNull('leave_override')
-                        ->where('status', 'Declined');
+                        ->where('status', 'Declined')
+                        ->where('leave_approved_by', $userId); // 👈 user filter added
                 })
 
+                // Requirement 2: User is final approver at level 2
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('final_approver', $userId)
                         ->where('level', 2)
                         ->where('status', 'Declined');
                 })
 
+                // Requirement 3: User is override approver at level 3
                 ->orWhere(function ($q) use ($userId) {
                     $q->where('leave_override', $userId)
                         ->where('level', 3)
@@ -3017,6 +3198,7 @@ class LeaveController extends Controller
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
             ->orderBy('id', 'desc')
             ->get();
+
 
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($userId) {
@@ -3131,52 +3313,6 @@ class LeaveController extends Controller
             ->get();
 
 
-        //        $voidLeaves = LeaveApproval::where(function ($query) use ($userId) {
-        //            $query
-        //
-        //                // Requirement 1
-        //                ->orWhere(function ($q) {
-        //                    $q->whereNull('final_approver')
-        //                        ->whereNull('leave_override')
-        //                        ->where('status', 'Cancelled');
-        //
-        //                })
-        //
-        //                ->orWhere(function ($q) use ($userId) {
-        //                    $q->where('final_approver', $userId)
-        //                        ->where('level', 2)
-        //                        ->where('status', 'Cancelled');
-        //                })
-        //
-        //                ->orWhere(function ($q) use ($userId) {
-        //                    $q->where('leave_override', $userId)
-        //                        ->where('level', 3)
-        //                        ->where('status', 'Cancelled');
-        //                });
-        //
-        //
-        //        })
-        //            ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
-        //                $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
-        //                    $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
-        //                        $q->whereBetween('start_date', [
-        //                            date('Y-m-d', strtotime($fromDate)),
-        //                            date('Y-m-d', strtotime($toDate))
-        //                        ])
-        //                            ->orWhereBetween('end_date', [
-        //                                date('Y-m-d', strtotime($fromDate)),
-        //                                date('Y-m-d', strtotime($toDate))
-        //                            ])
-        //                            ->orWhere(function ($q) use ($fromDate, $toDate) {
-        //                                $q->where('start_date', '<=', date('Y-m-d', strtotime($fromDate)))
-        //                                    ->where('end_date', '>=', date('Y-m-d', strtotime($toDate)));
-        //                            });
-        //                    });
-        //                });
-        //            })
-        //            ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
-        //            ->orderBy('id', 'desc')
-        //            ->get();
 
         $data = $voidLeaves->map(function ($leaveApproval, $index) {
             $leave = $leaveApproval->leave;
@@ -3380,6 +3516,8 @@ class LeaveController extends Controller
     public function LeaveReport(Request $request)
     {
         $module = Module::where('name', 'Leave Report')->first();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -3389,7 +3527,7 @@ class LeaveController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $handling = Airport::select('id', 'icao_code', 'iata_code')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         return view('pages.apps.hr-module.leave-management.leave-report', compact('departments', 'handling'));
     }
@@ -3968,6 +4106,8 @@ class LeaveController extends Controller
     private function LeaveReportData($startDate, $endDate, $request)
     {
         $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $leavesQuery = Leave::with([
             'employee:id,name,airport_id,department_id,designation_id',
@@ -3976,7 +4116,9 @@ class LeaveController extends Controller
             'employee.airport:id,iata_code',
             'HRMleaveType:id,title,days,color'
         ])
-            ->whereHas('employee')
+            ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->WhereIn('airport_id', $AuthEmployeeAirportIds);
+            })
             ->whereHas('HRMleaveType');
 
         if ($request->filled('status')) {
@@ -4760,6 +4902,9 @@ class LeaveController extends Controller
 
     private function LeaveSummaryReportData($request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $leaves = Leave::with([
             'employee:id,name,airport_id,department_id,designation_id',
             'employee.department:id,name',
@@ -4767,7 +4912,9 @@ class LeaveController extends Controller
             'employee.airport:id,iata_code',
             'HRMleaveType:id,title'
         ])
-            ->whereHas('employee')
+            ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+            })
             ->whereHas('HRMleaveType');
 
 

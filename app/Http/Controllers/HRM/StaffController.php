@@ -70,6 +70,7 @@ use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Models\Gender;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
@@ -77,9 +78,17 @@ use Spatie\Permission\Models\Role;
 class StaffController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         if (Auth::user()->type == 'employee') {
             $employees = Employee::with('staffcompany', 'gender')->where('user_id', '=', Auth::user()->id)->get();
@@ -557,7 +566,9 @@ class StaffController extends Controller
 
     public function getEmployeeData(Request $request)
     {
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $authUser = Auth::user()->load([
             'role:id,name,role_level',
             'employee:id,user_id,first_name,last_name'
@@ -1048,7 +1059,8 @@ class StaffController extends Controller
     public function getDeleteStaffData(Request $request)
     {
         $authUser = Auth::user();
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
 
         $employeesQuery = Employee::select([
@@ -1295,7 +1307,8 @@ class StaffController extends Controller
     public function getTerminatedStaffData(Request $request)
     {
 
-        $AuthEmployeeAirportIds = GetAuthEmployeeAirport();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $employeesQuery = Employee::select([
             'id',
@@ -1431,6 +1444,8 @@ class StaffController extends Controller
         // dd('sa');
         // if (\Auth::user()->can('Create Employee')) {
         // Save User Visit Activity Here
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $module = Module::where('name', 'Add New Staff')->first();
 
@@ -1459,7 +1474,7 @@ class StaffController extends Controller
         $maxHour = Setting::where('name', 'max_hour')->value('value');
         $minHours = Setting::where('name', 'min_hours')->value('value');
         $leaveType = LeaveType::get()->toArray();
-        $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
+        $airports = DB::table('airports')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
         $logo = ClientConfiguration::first();
         return view('pages.apps.hr-module.staff-list.create', compact('logo', 'genders', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings', 'shift'));

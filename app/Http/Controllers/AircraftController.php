@@ -16,6 +16,8 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Engine;
 use App\Models\Admin\AircraftClass;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -23,12 +25,24 @@ use Illuminate\Support\Facades\Cache;
 
 class AircraftController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
 
     public function Aircraft_reg_index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         // Cache time ko kam karein
-        $airlines = Cache::remember('airlines_list', 30 * 60, function () {
-            return Airline::select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
+        $airlines = Cache::remember('airlines_list', 30 * 60, function () use ($AuthEmployeeAirlineIds) {
+            return Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
         });
 
         $engines = Cache::remember('engines_list', 30 * 60, function () {
@@ -64,7 +78,7 @@ class AircraftController extends Controller
                 'path' => 'admin/aircraft_registration/aircraft/airline',
             ]);
 
-            $data = Aircraft::with([
+            $data = Aircraft::whereIn('airline_id', $AuthEmployeeAirlineIds)->with([
                 'airline:id,name,iata,icao',
                 'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
                 'aircraft_type.sub_fleet:id,name',
@@ -203,14 +217,17 @@ class AircraftController extends Controller
     // Show Aircraft Reg list in Airline Side
     public function airlineAircraftRegIndex($id)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $other_operators = OtherOperator::all();
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao',  'picture')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'alias', 'iata', 'icao',  'picture')->get();
         $engines = Engine::all();
-        $subfleets = SubFleet::select('id', 'name','airline_id')->where('airline_id',$id)->get();
+        $subfleets = SubFleet::select('id', 'name', 'airline_id')->where('airline_id', $id)->get();
 
         return view(
             'pages.apps.airlines.partials.airline.partials.aircraft_reg',
-            compact('id', 'other_operators', 'airlines', 'engines','subfleets')
+            compact('id', 'other_operators', 'airlines', 'engines', 'subfleets')
         );
     }
 
@@ -916,8 +933,8 @@ class AircraftController extends Controller
 
         $iata =  'WS';
         $airline = Airline::where('iata', $iata)->first();
-        $airline_id = !empty($airline)?$airline->id:null;
-        $country_id = !empty($airline)?$airline->country_id:null;
+        $airline_id = !empty($airline) ? $airline->id : null;
+        $country_id = !empty($airline) ? $airline->country_id : null;
 
         $aircraft = [];
         foreach ($sheetData as $key => $row) {
@@ -931,9 +948,9 @@ class AircraftController extends Controller
             $aircraft_reg = strtoupper($aircraft_reg);
 
             //            // convert  N266JB to this N-266JB
-//                        $aircraft_reg = $row['A']; // Example: "N266JB"
-//                        $aircraft_name = str_replace('-', '', $aircraft_reg);
-//                        $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
+            //                        $aircraft_reg = $row['A']; // Example: "N266JB"
+            //                        $aircraft_name = str_replace('-', '', $aircraft_reg);
+            //                        $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
 
             //            dd($aircraft_reg,$aircraft_name);
 
@@ -955,7 +972,7 @@ class AircraftController extends Controller
                 $getFirstLetter = $explode_ar[0];
                 $prefix_id = DB::table('aircraft_registration_prefix')
                     ->where('prefix', $getFirstLetter)
-                    ->where('country_id',$country_id)
+                    ->where('country_id', $country_id)
                     ->value('id');
                 if (!$prefix_id) {
                     $prefix_id = DB::table('aircraft_registration_prefix')->insertGetId([
@@ -966,12 +983,12 @@ class AircraftController extends Controller
             }
 
             // Aircraft Type
-//            //  Configurations
-//            preg_match('/F(\d+)/', $cabin_configuration, $matchA);
-//            preg_match('/J(\d+)/', $cabin_configuration, $matchB);
-//            preg_match('/C(\d+)/', $cabin_configuration, $matchC);
-//            preg_match('/W(\d+)/', $cabin_configuration, $matchW);
-//            preg_match('/M(\d+)/', $cabin_configuration, $matchY);
+            //            //  Configurations
+            //            preg_match('/F(\d+)/', $cabin_configuration, $matchA);
+            //            preg_match('/J(\d+)/', $cabin_configuration, $matchB);
+            //            preg_match('/C(\d+)/', $cabin_configuration, $matchC);
+            //            preg_match('/W(\d+)/', $cabin_configuration, $matchW);
+            //            preg_match('/M(\d+)/', $cabin_configuration, $matchY);
 
             preg_match('/F(\d+)/', $cabin_configuration, $matchA); // First
             preg_match('/J(\d+)/', $cabin_configuration, $matchB); // Business J
@@ -985,10 +1002,10 @@ class AircraftController extends Controller
             $config_w = $matchW[1] ?? null;
             $config_y = $matchY[1] ?? $matchM[1] ?? null;
 
-//            $config_a = $matchA[1] ?? 0;
-//            $config_c = $matchB[1] ?? $matchC[1] ?? 0;
-//            $config_w = $matchW[1] ?? 0;
-//            $config_y = $matchY[1] ?? 0;
+            //            $config_a = $matchA[1] ?? 0;
+            //            $config_c = $matchB[1] ?? $matchC[1] ?? 0;
+            //            $config_w = $matchW[1] ?? 0;
+            //            $config_y = $matchY[1] ?? 0;
 
 
             //            $aircraft_type_check = AircraftType::firstOrNew([
@@ -1008,10 +1025,10 @@ class AircraftController extends Controller
             $aircraft_type_check->aircraft_type_master_id = $master_aircraft->id;
             $aircraft_type_check->iata_name = $master_aircraft->iata;
             $aircraft_type_check->icao = $master_aircraft->icao;
-//            $aircraft_type_check->config_a = $config_a;
-//            $aircraft_type_check->config_c = $config_c;
-//            $aircraft_type_check->config_w = $config_w;
-//            $aircraft_type_check->config_y = $config_y;
+            //            $aircraft_type_check->config_a = $config_a;
+            //            $aircraft_type_check->config_c = $config_c;
+            //            $aircraft_type_check->config_w = $config_w;
+            //            $aircraft_type_check->config_y = $config_y;
             $aircraft_type_check->save();
 
 
@@ -1020,7 +1037,7 @@ class AircraftController extends Controller
 
 
             // Aircraft Registration
-            $aircraftReg = Aircraft::where(['name' => $aircraft_name,'airline_id'=>$airline_id])->first();
+            $aircraftReg = Aircraft::where(['name' => $aircraft_name, 'airline_id' => $airline_id])->first();
             if (!empty($aircraftReg)) {
                 $aircraftReg->update(
                     [
@@ -1062,7 +1079,7 @@ class AircraftController extends Controller
                 'ac_reg' => $aircraft_reg ?? '',
                 'ac_type' => $aircraft_type ?? '',
                 'config' => $cabin_configuration ?? '',
-//                'data_registered' => $data_registered ?? '',
+                //                'data_registered' => $data_registered ?? '',
                 'hex_code' => $hex_code ?? '',
             ];
         }
@@ -1112,7 +1129,6 @@ class AircraftController extends Controller
 
 
         return response()->json(['message' => 'Data saved successfully']);
-
     }
 
     //    public function storeUploadAircraft(Request $request)

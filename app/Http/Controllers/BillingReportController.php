@@ -13,13 +13,26 @@ use App\Exports\AirlineDataExport1;
 use App\Exports\MonthlyDataExport2;
 use App\Exports\BillingReportExport;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 
 class BillingReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index2(Request $request)
     {
         // Save User Visit Activity Here
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         $module = Module::where('name', 'View 2')->first();
 
@@ -32,11 +45,13 @@ class BillingReportController extends Controller
 
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
+            ->whereIn('id', $AuthEmployeeAirportIds)
             ->where('handling_airport', 1)
-            ->orderBy('iata_code','asc')
+            ->orderBy('iata_code', 'asc')
             ->get();
 
         $airlines = DB::table('airline')
+            ->whereIn('id', $AuthEmployeeAirlineIds)
             ->where('deleted_at', null)
             ->select('id', 'name', 'icao', 'iata')
             ->orderBy('name', 'asc') // Ascending order
@@ -50,6 +65,9 @@ class BillingReportController extends Controller
 
     public function getBillingReportData2(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         // Apply filters conditionally
         if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
             return response()->json([
@@ -58,7 +76,7 @@ class BillingReportController extends Controller
             ], 400); // HTTP 400 Bad Request
         }
         // dd($request->all());
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         // Initialize $flights with a default query
         $flights = Flight::query()
@@ -271,6 +289,10 @@ class BillingReportController extends Controller
     public function index(Request $request)
     {
         // Save User Visit Activity Here
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         $module = Module::where('name', 'View 1')->first();
 
@@ -283,11 +305,13 @@ class BillingReportController extends Controller
 
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
+            ->whereIn('id', $AuthEmployeeAirportIds)
             ->where('handling_airport', 1)
-            ->orderBy('iata_code','asc')
+            ->orderBy('iata_code', 'asc')
             ->get();
 
         $airlines = DB::table('airline')
+            ->whereIn('id', $AuthEmployeeAirlineIds)
             ->where('deleted_at', null)
             ->select('id', 'name', 'icao', 'iata')
             ->orderBy('name', 'asc') // Ascending order
@@ -302,8 +326,10 @@ class BillingReportController extends Controller
     public function getBillingReportData(Request $request)
     {
         // dd($request->all());
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
 
         $flights = Flight::query()
@@ -568,6 +594,10 @@ class BillingReportController extends Controller
         // dd($request->all());
         $requestData = $request->all();
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         // Normalize "null" strings to actual null values
         foreach ($requestData as $key => $value) {
             if ($value === "null") {
@@ -577,7 +607,7 @@ class BillingReportController extends Controller
         $request->merge($requestData);
 
         // dd($request->all());
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         // Initialize $flights with a default query
         $flights = Flight::query()
@@ -850,6 +880,9 @@ class BillingReportController extends Controller
                 $requestData[$key] = null;
             }
         }
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
         // dd([
         //     'original' => $request->all(),
         //     'normalized' => $requestData,
@@ -858,7 +891,7 @@ class BillingReportController extends Controller
         $request->merge($requestData);
 
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         // Initialize $flights with a default query
         $flights = Flight::query()
@@ -1136,8 +1169,10 @@ class BillingReportController extends Controller
         // Use the normalized data
         $request->merge($requestData);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
 
         $flights = Flight::query()
@@ -1411,8 +1446,11 @@ class BillingReportController extends Controller
         // // Use the normalized data
         // $request->merge($requestData);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
 
         $flights = Flight::query()
