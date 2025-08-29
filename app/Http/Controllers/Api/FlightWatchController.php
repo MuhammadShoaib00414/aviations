@@ -1530,32 +1530,75 @@ private function calculateFlightInfo($schedule)
 
         $airline_id =   !empty($flight) ? $flight->airline_id : '';
 
+        // $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
+        //     ->where('active', '=', 'Y')
+        //     ->orderBy('name', 'asc')
+        //     ->get();
+
+        // $flight_numbersQ         =  FlightNumber::with('departureAirport')->with('arrivalAirport');
+        // if ($airline_id != "") {
+        //     $flight_numbersQ->where('airline_id', $airline_id);
+        // }
+        // $flight_numbers         =   $flight_numbersQ->get();
+
+        // $airports = Airport::select('id', 'iata_code', 'icao_code')->orderBy('name', 'ASC')->get();
+
+        // $aircraftTypesQ          = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id');
+        // if ($airline_id != "") {
+        //     $aircraftTypesQ->where('airline_id', $airline_id);
+        // }
+        // $aircraftTypes          = $aircraftTypesQ->orderBy('name', 'asc')->get();
+
+        // $aircraftsQ = Aircraft::select('id', 'name', 'mvt_name');
+        // if ($airline_id != "") {
+        //     $aircraftsQ->where('airline_id', $airline_id);
+        // }
+        // $aircrafts  = $aircraftsQ->orderBy('name', 'asc')
+        //     ->get();
+        return view('partials.modals.add_flight_form_popup', compact('airline_id'));
+    }
+
+    public function addNewFlightSelectors(Request $request)
+    {
+        $flight     =   Flight::select('airline_id')->where('id', $request->flight_id)->first();
+
+        $airline_id =   !empty($flight) ? $flight->airline_id : '';
+
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
             ->where('active', '=', 'Y')
             ->orderBy('name', 'asc')
             ->get();
 
-        $flight_numbersQ         =  FlightNumber::with('departureAirport')->with('arrivalAirport');
-        if ($airline_id != "") {
-            $flight_numbersQ->where('airline_id', $airline_id);
-        }
-        $flight_numbers         =   $flight_numbersQ->get();
+        // $flight_numbersQ         =  FlightNumber::with('departureAirport')->with('arrivalAirport');
+        // if ($airline_id != "") {
+        //     $flight_numbersQ->where('airline_id', $airline_id);
+        // }
+        // $flight_numbers         =   $flight_numbersQ->get();
 
         $airports = Airport::select('id', 'iata_code', 'icao_code')->orderBy('name', 'ASC')->get();
 
-        $aircraftTypesQ          = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id');
-        if ($airline_id != "") {
-            $aircraftTypesQ->where('airline_id', $airline_id);
-        }
-        $aircraftTypes          = $aircraftTypesQ->orderBy('name', 'asc')->get();
+        // $aircraftTypesQ          = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id');
+        // if ($airline_id != "") {
+        //     $aircraftTypesQ->where('airline_id', $airline_id);
+        // }
+        // $aircraftTypes          = $aircraftTypesQ->orderBy('name', 'asc')->get();
 
-        $aircraftsQ = Aircraft::select('id', 'name', 'mvt_name');
-        if ($airline_id != "") {
-            $aircraftsQ->where('airline_id', $airline_id);
-        }
-        $aircrafts  = $aircraftsQ->orderBy('name', 'asc')
-            ->get();
-        return view('partials.modals.add_flight_form_popup', compact('airlines', 'airports', 'aircrafts', 'aircraftTypes', 'airline_id', 'flight_numbers'));
+        // $aircraftsQ = Aircraft::select('id', 'name', 'mvt_name');
+        // if ($airline_id != "") {
+        //     $aircraftsQ->where('airline_id', $airline_id);
+        // }
+        // $aircrafts  = $aircraftsQ->orderBy('name', 'asc')
+        //     ->get();
+
+        $data   =   [
+            "airline_id"        =>  $airline_id,
+            "airlines"          =>  $airlines,
+            "airports"          =>  $airports,
+            // "aircraft_types"    =>  $aircraftTypes,
+            // "flight_numbers"    =>  $flight_numbers,
+        ];   
+        return response()->json($data);
+
     }
 
     public function addFlightFromPopup(Request $request)
@@ -1727,6 +1770,11 @@ private function calculateFlightInfo($schedule)
             DB::rollBack();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
+    }
+
+    public function manualScheduleSubmit(Request $request)
+    {
+        return $request->all();
     }
 
 

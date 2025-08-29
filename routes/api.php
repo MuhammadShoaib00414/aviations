@@ -151,7 +151,11 @@ Route::post('/sequence-service-multi-assign', [StaffWatchController::class, 'seq
 Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
+
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
+Route::get('/flight-watch/add-new-flight-selectors', [FlightWatchController::class, 'addNewFlightSelectors'])->name('addNewFlightSelectors');
+
+
 Route::post('/flight-watch/flight-aware-job', [FlightWatchController::class, 'flightAwareJob'])->name('flightAwareJob');
 Route::post('/flight-watch/flight-rad-job', [FlightWatchController::class, 'flightRadarJob'])->name('flightRadarJob');
 Route::post('/flight-watch/flight-data-api-responses', [FlightWatchController::class, 'flightDataApiResponses'])->name('flightDataApiResponses');
@@ -205,6 +209,9 @@ Route::get('/flight-watch/ajax-get-flight/{id}', function () {
 Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFlight'])->name('flight-watch.addFlight');
 
 Route::post('/flight-watch/add-flight-from-popup', [FlightWatchController::class, 'addFlightFromPopup'])->name('flight-watch.addFlightFromPopup');
+
+Route::post('/flight-watch/manual-schedule-submit', [FlightWatchController::class, 'manualScheduleSubmit'])->name('flight-watch.manualScheduleSubmit');
+
 Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flightExist'])->name('flight-watch.flightExist');
 
 Route::post('/flight-watch/merge-flight-popup-form', [FlightWatchController::class, 'mergeFlightPopupForm'])->name('flight-watch.mergeFlightPopupForm');
