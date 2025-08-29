@@ -44,7 +44,7 @@ class SLAReportController extends Controller
 
 
         $services = Service::orderBy('abbr', 'asc')->get();
-        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'icao', 'iata')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('deleted_at', null)->select('id', 'name', 'icao', 'iata')->get();
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
         $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
@@ -256,11 +256,18 @@ class SLAReportController extends Controller
     {
         $groupedData = [];
         $services = [];
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         if (!is_null($request->service_id)) {
             $query = StaffAirlineSla::whereIn('service_id', $request->service_id)
                 ->whereNull('deleted_at')
-                ->whereHas('employee')->with([
+                ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                ->whereIn('airport_id', $AuthEmployeeAirportIds)
+                ->whereHas('employee', function ($query) use ($AuthEmployeeAirportIds) {
+                    $query->whereIn('airport_id', $AuthEmployeeAirportIds);
+                })->with([
                     'employee:id,airport_id,department_id',
                     'employee.department:id,name',
                     'employee.airport:id,iata_code',
