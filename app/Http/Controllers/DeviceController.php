@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Mail\DeviceApprovedMail;
 use App\Models\HRM\Employee;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -14,6 +15,15 @@ use Yajra\DataTables\Facades\DataTables;
 
 class DeviceController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+    
 
     public function index(Request $request)
     {
@@ -57,6 +67,9 @@ class DeviceController extends Controller
     public function DeviceRequest(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         if ($request->ajax()) {
             $status = $request->get('status', 'pending');
 
@@ -68,7 +81,10 @@ class DeviceController extends Controller
                 'user.employee.devicedesignation:id,name',
                 'user.employee.airport:id,iata_code',
 
-            )->where('status', $status);
+            )->whereHas('user.employee',function($query) use ($AuthEmployeeAirportIds){
+                $query->whereIn('airport_id',$AuthEmployeeAirportIds);
+
+            })->where('status', $status);
 
             // Save User Page Visit Activity
 

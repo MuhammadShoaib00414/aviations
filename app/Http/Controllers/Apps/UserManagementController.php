@@ -21,6 +21,7 @@ use App\Models\Module;
 use App\Models\UserActivity;
 use App\Models\UserDevice;
 use App\Models\UserVisitActivity;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
@@ -36,6 +37,14 @@ class UserManagementController extends Controller
     /**
      * Display a listing of the resource.
      */
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(UsersDataTable $dataTable)
     {
         return $dataTable->render('pages.apps.user-management.users.list');
@@ -241,7 +250,11 @@ class UserManagementController extends Controller
     public function userAdminData(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
+           ->whereIn('airport_id',$AuthEmployeeAirportIds)
             ->with([
                 'department:id,name',
                 'position:id,name',

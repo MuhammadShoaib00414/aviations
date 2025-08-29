@@ -57,7 +57,7 @@
                                 <div class="input-group">
                                     <select name="airport[]" id="airport-{{ $index ?? 'new' }}"
                                         class="input rounded h-25px">
-                                        @foreach ($handling_airports as $codes)
+                                        @foreach ($handling_airports->whereIn('id',$AuthEmployeeAirportIds) as $codes)
                                             <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}"
                                                 {{ $contact->airport_id === $codes->id ? 'selected' : '' }}>
                                                 {{ $codes->iata_code }}</option>
@@ -114,7 +114,7 @@
                         <div class="col-lg-1 col-sm-6 mt-2">
                             <div class="input-group">
                                 <select name="airport[]" id="airport-{{ $index ?? 'new' }}" class="input rounded">
-                                    @foreach ($handling_airports as $codes)
+                                    @foreach ($handling_airports->whereIn('id',$AuthEmployeeAirportIds) as $codes)
                                         <option value="{{ $codes->id }}" data-iata="{{ $codes->iata_code }}">
                                             {{ $codes->iata_code }}</option>
                                     @endforeach
