@@ -953,12 +953,12 @@
                     return;
                 }
 
-                $('#rosterConfirmModal').modal('show');
+                // $('#rosterConfirmModal').modal('show');
 
-                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+                // $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
                     let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
 
-                    $('#rosterConfirmModal').modal('hide');
+                //     $('#rosterConfirmModal').modal('hide');
                     $('#loader').show();
 
                     $.ajax({
@@ -991,7 +991,7 @@
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
-                });
+                // });
             });
             // jQuery('#autoGenerate').on('click', function() {
             //     let airport_id = $('#airport').find(":selected").val();
