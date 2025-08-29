@@ -70,7 +70,7 @@ use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-
+use App\Http\Controllers\FlightPositionNewController;
 
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -1628,6 +1628,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
+            Route::get('flight-position-new', [FlightPositionNewController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
