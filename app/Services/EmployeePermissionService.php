@@ -21,7 +21,7 @@ class EmployeePermissionService
             }
             return [];
         }
-        return null;
+        return [];
     }
 
     public function GetEmployeeAirline($employeeId)
@@ -36,6 +36,6 @@ class EmployeePermissionService
             }
             return [];
         }
-        return null;
+        return [];
     }
 }

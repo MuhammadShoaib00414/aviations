@@ -10,15 +10,29 @@ use App\Models\Module;
 use App\Models\SubDepartment;
 use Illuminate\Http\Request;
 use App\Models\PublicHoliday;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class PublicHolidayController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         $module = Module::where('name', 'Public Holiday')->first();
 
         SaveUserVisitActivity([
@@ -28,8 +42,16 @@ class PublicHolidayController extends Controller
             'path' => $request->path(),
         ]);
 
-        $publicHolidays = PublicHoliday::orderBy('name', 'asc')->get();
-        $airports = Airport::where('handling_airport', 1)->get();
+        $publicHolidays = PublicHoliday::orderBy('name', 'asc')->get()->filter(function ($publicHolidays) use ($AuthEmployeeAirportIds) {
+            if (empty($publicHolidays->station_id) || $publicHolidays->station_id == '[]') {
+                return true;
+            }
+
+            $stationIds = json_decode($publicHolidays->station_id, true) ?? [];
+
+            return count(array_intersect($stationIds, $AuthEmployeeAirportIds)) > 0;
+        });
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
         return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));
     }
 

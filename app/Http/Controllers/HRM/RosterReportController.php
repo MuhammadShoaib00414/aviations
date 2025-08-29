@@ -10,18 +10,32 @@ use App\Models\HRM\Employee;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
 class RosterReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
         // Save User Page Visit Activity
 
         $module = Module::where('name', 'Roster Report')->first();
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -31,7 +45,7 @@ class RosterReportController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling'));
     }
@@ -208,15 +222,21 @@ class RosterReportController extends Controller
     {
         $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         // Get ALL employees with required relationships
-        $employeesQuery = Employee::with([
+        $employeesQuery = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->with([
             'department:id,name',
             'position:id,name',
             'airport:id,iata_code',
             'offDays',
-            'rosterServices' => function ($q) use ($startDate, $endDate) {
+            'rosterServices' => function ($q) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
                 $q->whereBetween('date', [$startDate, $endDate])
                     ->where('is_active', 1)
+                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
                     ->where('deleted_at', null)
                     ->orderBy('time_in');
             },
@@ -605,23 +625,23 @@ class RosterReportController extends Controller
             // First month: from selected start date to end of that month
             $firstMonthEnd = $globalStart->copy()->endOfMonth();
             $monthRanges[] = [
-            'month' => $startMonth,
-            'year' => $startYear,
-            'start' => $globalStart->copy(),
-            'end' => $firstMonthEnd->copy()->lt($globalEnd) ? $firstMonthEnd : $globalEnd->copy()
+                'month' => $startMonth,
+                'year' => $startYear,
+                'start' => $globalStart->copy(),
+                'end' => $firstMonthEnd->copy()->lt($globalEnd) ? $firstMonthEnd : $globalEnd->copy()
             ];
 
             // If start and end are in different months, add second month
             if ($startMonth != $endMonth || $startYear != $endYear) {
-            $secondMonthStart = $firstMonthEnd->copy()->addDay()->startOfDay();
-            $secondMonthEnd = $globalEnd->copy();
+                $secondMonthStart = $firstMonthEnd->copy()->addDay()->startOfDay();
+                $secondMonthEnd = $globalEnd->copy();
 
-            $monthRanges[] = [
-                'month' => $endMonth,
-                'year' => $endYear,
-                'start' => $secondMonthStart,
-                'end' => $secondMonthEnd
-            ];
+                $monthRanges[] = [
+                    'month' => $endMonth,
+                    'year' => $endYear,
+                    'start' => $secondMonthStart,
+                    'end' => $secondMonthEnd
+                ];
             }
         }
 
@@ -634,7 +654,13 @@ class RosterReportController extends Controller
 
     protected function getEmployeeDataForMonth($startDate, $endDate, $request, $leaveTypes)
     {
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $query = Employee::query()
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->with([
                 'department:id,name',
                 'position:id,name',
@@ -642,6 +668,8 @@ class RosterReportController extends Controller
                 'offDays',
                 'rosterServices' => fn($q) => $q
                     ->whereBetween('date', [$startDate, $endDate])
+                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
                     ->where('is_active', 1)
                     ->whereNull('deleted_at')
                     ->orderBy('time_in'),

@@ -27,10 +27,12 @@ class LogsController extends Controller
 
     public function index()
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $modules = Module::where('parent_id', 0)->orderBy('subname')->get();
         $submodules = Module::orderBy('subname')->get();
-        $users = User::orderBy('name')->get();
+        $users = User::orderBy('name')->whereIn('airport_id',$AuthEmployeeAirportIds)->get();
 
         return view('pages.apps.log.index', compact('modules', 'users', 'submodules'));
     }
