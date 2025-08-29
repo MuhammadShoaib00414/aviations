@@ -111,21 +111,7 @@ class FlightCommController extends Controller
         ]);
     }
 
-//    public function getFavFlight(Request $request){
-//        $userId = auth()->id();
-//
-//        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id');
-//        $data = $favFlightIds->map(function ($flightId) {
-//            return [
-//                'timeline_item' => "Flight ID: {$flightId}" // Customize as needed
-//            ];
-//        });
-//
-//        return response()->json([
-//            'data' => $data,
-//        ]);
-//
-//    }
+
 
     public function getFavFlight(Request $request)
     {
@@ -135,9 +121,11 @@ class FlightCommController extends Controller
 
         // Get favorite flight IDs
         $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
+//        dd($favFlightIds);
 
-        $startDate = $request->from_date ? Carbon::parse($request->from_date)->format('Y-m-d') : null;
-        $endDate   = $request->to_date ? Carbon::parse($request->to_date)->format('Y-m-d') : null;
+        $startDate = $request->from_date ? Carbon::parse($request->from_date)->startOfDay() : null;
+        $endDate   = $request->to_date ? Carbon::parse($request->to_date)->endOfDay() : null;
+
 
         // Get flights, filter by favorite IDs
         $flights = Flight::select(
@@ -159,7 +147,6 @@ class FlightCommController extends Controller
 
         $my_flights = $flights->map(function ($item) use ($h_airports, $flight_id) {
             $item->is_favorite = true;
-
             return (object) [
                 'id' => $item->id,
                 'timeline_item' => view(
@@ -743,6 +730,10 @@ class FlightCommController extends Controller
 
     public function get_flight(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $flight_id = $request->flight_id;
 
         $flightSchedules = Flight::with(
@@ -783,8 +774,8 @@ class FlightCommController extends Controller
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
         $flightNbr = FlightNumber::get();
-        $airlines = Airline::all();
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->get();
 
 
         //Show Last TRC Data
@@ -854,9 +845,9 @@ class FlightCommController extends Controller
             }
         }
 
-        $staffs = Employee::with('user')->whereHas('user', function ($query) use ($handling_airport) {
-            $query->where('airport_id', $handling_airport);
-        })->get();
+        $staffs = Employee::select('id','airport_id','name')->whereIn('airport_id', $AuthEmployeeAirportIds)->get();
+
+//        dd($staffs);
 
 
         // Get SSR Airline Setting
@@ -1580,6 +1571,9 @@ class FlightCommController extends Controller
             'date'       => 'required',
         ]);
 
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $flight_id    = $validated['flight_id'];
         $airport_id   = $validated['airport_id'];
         $airline_id   = $request->airline_id;
@@ -1643,6 +1637,7 @@ class FlightCommController extends Controller
             ->whereHas('staffAirports', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id);
             })
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('is_active', 1)
             ->orderBy('first_name')
             ->get();
