@@ -117,12 +117,12 @@
             '</div></div><div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
             $obo_time .
             '</span></div>';
-          
+
             $outbound_html .=
             '<div class="text-danger fw-semibold fs-xxl-8 fs-9 align-items ms-2"><span style="position:absolute;bottom:1px">' .
             $flight_delays .
             '</span></div>';
-        
+
 
         if (!empty($delayTime)) {
             $outbound_html .=
@@ -304,7 +304,7 @@
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
                     <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer msg-count-{{ $item->id }}" onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'" style="height:41px;position:absolute;right: 8px;">
-                        
+
                     </div>
                 </div>
 
@@ -366,50 +366,7 @@
         elem.style.pointerEvents = 'auto';
     });
 }
-    // function toggleFavorite(el) {
-    //     const flightId = el.getAttribute('data-id');
-    //     console.log(flightId);
-        // fetch(`/flights/${flightId}/toggle-favorite`, {
-        //     method: 'POST',
-        //     headers: {
-        //         'Content-Type': 'application/json',
-        //         'X-CSRF-TOKEN': '{{ csrf_token() }}'
-        //     },
-        // })
-        // .then(res => res.json())
-        // .then(data => {
-        //     const icon = el.querySelector('i');
-        //     if (data.is_favorite) {
-        //         icon.className = 'bi bi-star-fill text-warning fs-5';
-        //     } else {
-        //         icon.className = 'bi bi-star text-muted fs-5';
-        //     }
-        // });
-    // }
-//     function toggleFavorite(elem) {
-//     const flightId = elem.getAttribute('data-id');
-//         // console.log(flightId);
 
-//     fetch(`/flights/${flightId}/toggle-favorite`, {
-//         method: 'POST',
-//         headers: {
-//             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-//             'Accept': 'application/json',
-//             'Content-Type': 'application/json',
-//         },
-//     })
-//     .then(res => res.json())
-//     .then(data => {
-//         $('#flash-message-container').html(data.flasher);
-
-//         if (data.status === 'added') {
-//             elem.innerHTML = '<i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>';
-//         } else {
-//             elem.innerHTML = '<i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>';
-//         }
-//     })
-//     .catch(error => console.error('Error:', error));
-// }
 
 function getCurrentDate() {
     const date = new Date();

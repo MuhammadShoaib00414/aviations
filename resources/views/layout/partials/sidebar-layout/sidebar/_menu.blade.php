@@ -28,6 +28,7 @@
             @php
                 $isActive = (
                     request()->routeIs('admin.*') ||
+                    request()->routeIs('openTicket') ||
                     request()->routeIs('comments') ||
                     request()->is('Logs') ||
                     request()->routeIs('admin-list')
