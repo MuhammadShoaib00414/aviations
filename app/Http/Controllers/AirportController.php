@@ -18,12 +18,23 @@ use App\Models\Admin\AircraftType;
 
 
 use App\Models\Admin\OtherOperator;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
+
 use function Laravel\Prompts\select;
 use Yajra\DataTables\Facades\DataTables;
 
 class AirportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
         // $countries = \App\Models\Admin\Country::all();
@@ -58,6 +69,10 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         if (!$request->ajax()) {
             // Save User Page Visit Activity
 
@@ -74,7 +89,7 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Airport::query()
-                ->with('airportTerminals')
+                ->whereIn('id', $AuthEmployeeAirportIds)->with('airportTerminals')
                 ->orderBy('name', 'ASC');
 
             // if ($request->has('filter_status')) {
@@ -172,28 +187,38 @@ class AirportController extends Controller
                     }
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions = "";
+                    $buttons = [];
 
-                    $actions .= '<div class="btn-group btn-group-sm" role="group">';
+                    // Collect buttons into array (without rounded classes first)
                     if (auth()->user()->can('Hanling Airport Edit')) {
-                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
+                        $buttons[] = '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
                     }
+
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="blueBtn h-25px text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                        $buttons[] = '<button type="button" class="blueBtn h-25px text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
                     }
 
                     if (auth()->user()->can('Handling Airport Licenses Approvals')) {
-                        $actions .= '<button type="button" class="greenBtn h-25px text-nowrap licenseApprovalBtn"
-                                     data-id="' . $row->id . '"
-                                     data-iata="' . $row->iata_code . '">Licenses & Approvals</button>';
+                        $buttons[] = '<button type="button" class="greenBtn h-25px text-nowrap licenseApprovalBtn"
+                         data-id="' . $row->id . '"
+                         data-iata="' . $row->iata_code . '">Licenses & Approvals</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Delete')) {
-                        $actions .= '<button type="button" class="removeBtn h-25px removeHandlingAirport btn-disable text-nowrap rounded-end w-65px" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                        $buttons[] = '<button type="button" class="removeBtn h-25px removeHandlingAirport btn-disable text-nowrap w-65px" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
                     }
 
-                    // End the button group
-                    $actions .= '</div>';
+                    // Apply rounded classes
+                    $count = count($buttons);
+                    if ($count === 1) {
+                        $buttons[0] = str_replace('class="', 'class="rounded ', $buttons[0]);
+                    } elseif ($count > 1) {
+                        $buttons[0] = str_replace('class="', 'class="rounded-start ', $buttons[0]);
+                        $buttons[$count - 1] = str_replace('class="', 'class="rounded-end ', $buttons[$count - 1]);
+                    }
+
+                    // Build final HTML
+                    $actions = '<div class="btn-group btn-group-sm" role="group">' . implode('', $buttons) . '</div>';
 
                     return $actions;
                 })
@@ -207,9 +232,9 @@ class AirportController extends Controller
         }
 
         // $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::whereIn('id',$AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
 
-        return view('pages.apps.airport.index', compact('airports'));
+        return view('pages.apps.airport.index', compact('airports','AuthEmployeeAirportIds'));
     }
 
     public function handling_airline(Request $request)
@@ -227,8 +252,13 @@ class AirportController extends Controller
                 'path' => 'admin/airports/handling-airlines',
             ]);
 
-            $instance = Airline::query()->orderBy('name', 'asc');
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
+            $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+            $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+            $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
+            $instance = Airline::query()->whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc');
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
@@ -1369,7 +1399,7 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             //            $instance = AircraftType::where('airline_id', $id)->get();
-                /*$instance = AircraftType::with([
+            /*$instance = AircraftType::with([
                     'airline:id,name,iata,icao',
                     'sub_fleet:id,name',
                 ])
@@ -1381,25 +1411,25 @@ class AirportController extends Controller
                 ->where('parent',0)
                 ->where('airline_id', $id)
                 ->get();*/
-                $instance = AircraftType::with([
-                    'airline:id,name,iata,icao',
-                    'sub_fleet:id,name',
-                ])
+            $instance = AircraftType::with([
+                'airline:id,name,iata,icao',
+                'sub_fleet:id,name',
+            ])
                 ->select('aircraft_types.*')
                 ->where('aircraft_types.parent', 0)
                 ->where('aircraft_types.airline_id', $id)
                 ->addSelect([
                     'count' => function ($q) use ($id) {
                         $q->selectRaw('COUNT(*)')
-                          ->from('aircraft')
-                          ->where('airline_id', $id)
-                          ->whereNull('deleted_at')
-                          ->whereIn('aircraft_type_id', function ($sub) {
-                              $sub->select('id')
-                                  ->from('aircraft_types as at2')
-                                  ->whereColumn('at2.parent', 'aircraft_types.id')
-                                  ->orWhereColumn('at2.id', 'aircraft_types.id');
-                          });
+                            ->from('aircraft')
+                            ->where('airline_id', $id)
+                            ->whereNull('deleted_at')
+                            ->whereIn('aircraft_type_id', function ($sub) {
+                                $sub->select('id')
+                                    ->from('aircraft_types as at2')
+                                    ->whereColumn('at2.parent', 'aircraft_types.id')
+                                    ->orWhereColumn('at2.id', 'aircraft_types.id');
+                            });
                     }
                 ])
                 ->get();

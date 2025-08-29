@@ -70,7 +70,7 @@ use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-
+use App\Http\Controllers\FlightPositionNewController;
 
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -134,6 +134,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\HRM\BiddingLeaveController;
 use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RosterSettingController;
+use App\Http\Controllers\SystemAccessController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -141,12 +142,12 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing/{date}', function ($date) {
-    $startDate = Carbon::now()->format('Y-m-d');
-    $endDate = Carbon::now()->addDays(7)->format('Y-m-d');
-    dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
+    // $startDate = Carbon::now()->format('Y-m-d');
+    // $endDate = Carbon::now()->addDays(7)->format('Y-m-d');
+    // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
     // flightNumberVerify();
     // pairingFlightNumbers();
-    // flightSequenceByFlightNumber($date);
+    flightSequenceByFlightNumber($date);
     // futureFlightSequenceByFlightNumber();
     // $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
     // createFlightSchedule($im);
@@ -701,7 +702,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::put('/asset-types/{id}', [AssetsController::class, 'updatetype']);
         // Route::view('/comment', 'pages.apps.comments.index');
 
-        Route::get('/comment', [CommentController::class, 'index'])->name('comments');
+        Route::get('/admin-error-inbox', [CommentController::class, 'index'])->name('comments');
         Route::POST('/comments-assign', [CommentController::class, 'create'])->name('comments.create');
         Route::POST('/comments-assign/{id}', [CommentController::class, 'create'])->name('comments.create.id');
         Route::get('/comments-assign/data', [CommentController::class, 'getComments'])->name('comments.assign.data');
@@ -715,7 +716,13 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
         Route::get('/tickets/data', [CommentController::class, 'getTicketsData']);
-        Route::get('/ticket-open', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::get('/errors', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
+        Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
+
+
+        Route::get('/suggestions', [CommentController::class, 'suggestionPage'])->name('suggestions');
+        Route::get('/suggestion/data', [CommentController::class, 'getSuggestionData']);
         Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
         Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
 
@@ -915,6 +922,16 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
             Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlinesAndAirports'])->name('save.airlines');
             // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
+
+            // System Access Routes Here
+            Route::post('/save-employee-authorized-airport', [SystemAccessController::class, 'saveAuthAirport'])->name('SaveEmployeeAuthAirport');
+            Route::get('/employee-authorized-airport-data', [SystemAccessController::class, 'EmployeeAuthAirportData'])->name('EmployeeAuthAirportData');
+            Route::delete('/delete-employee-authorized-airport', [SystemAccessController::class, 'DeleteEmployeeAuthAirport'])->name('DeleteEmployeeAuthAirport');
+            Route::post('/save-employee-authorized-airline', [SystemAccessController::class, 'saveAuthAirline'])->name('SaveEmployeeAuthAirline');
+            Route::get('/employee-authorized-airline-data', [SystemAccessController::class, 'EmployeeAuthAirlineData'])->name('EmployeeAuthAirlineData');
+            Route::delete('/delete-employee-authorized-airline', [SystemAccessController::class, 'DeleteEmployeeAuthAirline'])->name('DeleteEmployeeAuthAirline');
+
+
 
             Route::post('/get-airports-by-airlines', [StaffModulePermissionController::class, 'getAirportsByAirlines']);
             Route::post('/get-airlines-by-airports', [StaffModulePermissionController::class, 'getAirlinesByAirports']);
@@ -1617,6 +1634,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
+            
+            Route::get('flight-position-new', [FlightPositionNewController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
@@ -1812,7 +1831,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::view('/acdm-parse', 'pages.custom.acdm_parse');
     Route::view('/lir-parse', 'pages.custom.lir_parse');
     Route::view('/lds-parse', 'pages.custom.lds_parse');
-    
+
     Route::view('/custom-msg', 'pages.custom.custom_parse');
     Route::view('/crawler-history', 'pages.custom.crawler_history');
 

@@ -124,7 +124,7 @@
                 <td></td>
                 <td></td>
                 <td class="totalTd text-light oceanBg"></td>
-                <td class="totalTd text-center text-light oceanBg">{{ $employee->name }} Total</td>
+                <td class="totalTd text-center text-light oceanBg">{{ $employee?->name }} Total</td>
                 <td class="totalTd text-light oceanBg">{{ number_format($employeeTotal, 2) }}</td>
                 <td class="totalTd  text-light oceanBg"></td>
                 <td></td>

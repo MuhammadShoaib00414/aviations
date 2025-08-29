@@ -11,6 +11,7 @@ use App\Models\UserDevice;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Module;
 use App\Services\DeviceFingerprintService;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,14 @@ use Stevebauman\Location\Facades\Location;
 
 class AttendaceController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
     //
     public function storeTimeIn(Request $request)
@@ -302,6 +311,9 @@ class AttendaceController extends Controller
     {
         $module = Module::where('name', 'Attendance')->first();
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
             'action' =>  'View',
@@ -309,8 +321,8 @@ class AttendaceController extends Controller
             'path' => $request->path(),
         ]);
 
-        $employees = Employee::where('deleted_at', null)->select('id', 'name')->get();
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
+        $employees = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->where('deleted_at', null)->select('id', 'name')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         //        dd($airports);
         return view('pages.apps.attendance.index', compact('employees', 'airports'));
     }
@@ -621,10 +633,15 @@ class AttendaceController extends Controller
     public function getAttendanceData(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         $query = StaffAttendance::with([
             'employee:id,name',
             'station:id,iata_code'
         ])
+            ->whereIn('station_id', $AuthEmployeeAirportIds)
             ->orderBy('date', 'asc')
             ->orderBy('employee_id', 'asc');
 

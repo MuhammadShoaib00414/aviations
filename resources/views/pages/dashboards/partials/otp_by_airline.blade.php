@@ -28,7 +28,7 @@
         </div>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="departure-pane">
-                <div class="d-flex justify-content-end px-5">
+                <div class="d-flex justify-content-end px-5 pt-1 pb-3">
                     <p class="h-15px mb-0 w-85px fw-bold me-2 fs-7 text-gray-400 text-center">
                         {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights
                     </p>

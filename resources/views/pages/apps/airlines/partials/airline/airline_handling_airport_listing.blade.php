@@ -1,6 +1,7 @@
 @php
     $h_airports = \App\Models\Admin\Airport::with('airportTerminals')
         ->select('id', 'iata_code')
+        ->whereIn('id',$AuthEmployeeAirportIds)
         ->where('handling_airport', 1)
         ->orderBy('iata_code', 'ASC')
         ->get();

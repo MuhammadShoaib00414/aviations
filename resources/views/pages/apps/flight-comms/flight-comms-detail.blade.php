@@ -2,33 +2,27 @@
     $time_label = '';
     $date_time = '';
     $time_label_color = 'lightBlueBtn';
+    $std_show = '';
+    $sta_show = '';
 
+    // ==== Departure Section ====
     if (in_array($flight_details['departure_airport_id'], $h_airports)) {
-        $std =
-            (isset($flight_details['flight']['std']['day_time']) and
-            !empty($flight_details['flight']['std']['day_time']) and
-            $flight_details['flight']['std']['day_time'] != '--')
-                ? $flight_details['flight']['std']['day_time']
-                : '';
+        $std = (!empty($flight_details['flight']['std']['day_time']) && $flight_details['flight']['std']['day_time'] != '--')
+            ? $flight_details['flight']['std']['day_time'] : '';
 
-        $etd =
-            (isset($flight_details['flight']['etd']['day_time']) and
-            !empty($flight_details['flight']['etd']['day_time']) and
-            $flight_details['flight']['etd']['day_time'] != '--')
-                ? $flight_details['flight']['etd']['day_time']
-                : '';
+        $etd = (!empty($flight_details['flight']['etd']['day_time']) && $flight_details['flight']['etd']['day_time'] != '--')
+            ? $flight_details['flight']['etd']['day_time'] : '';
 
-        $atd =
-            (isset($flight_details['flight']['atd']['day_time']) and
-            !empty($flight_details['flight']['atd']['day_time']) and
-            $flight_details['flight']['atd']['day_time'] != '--')
-                ? $flight_details['flight']['atd']['day_time']
-                : '';
+        $atd = (!empty($flight_details['flight']['atd']['day_time']) && $flight_details['flight']['atd']['day_time'] != '--')
+            ? $flight_details['flight']['atd']['day_time'] : '';
 
-        if (isset($atd) and !empty($atd)) {
+        $std_show = $std; // 👈 STD always show for departure
+
+        if (!empty($atd)) {
+
             $time_label = 'ATD';
             $date_time = $atd;
-            if (isset($std) and !empty($std) && $std != '--') {
+            if (!empty($std) && $std != '--') {
                 $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
                 $atdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['atd']['time']);
                 if ($atdC->greaterThan($stdC)) {
@@ -43,46 +37,39 @@
                     $time_label_color = 'greenBtn';
                 }
             }
-        } elseif (isset($etd) and !empty($etd) and $etd != '--') {
+        } elseif (!empty($etd)) {
             $time_label = 'ETD';
             $date_time = $etd;
             $time_label_color = 'yellowBtn';
-        } elseif (isset($std) and !empty($std) && $std != '--') {
-            $time_label = 'STD';
-            $date_time = $std;
         }
-    } elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
-        $sta =
-            (isset($flight_details['flight']['sta']['day_time']) and
-            !empty($flight_details['flight']['sta']['day_time']) and
-            $flight_details['flight']['sta']['day_time'] != '--')
-                ? $flight_details['flight']['sta']['day_time']
-                : '';
+        elseif (!empty($std)) {
+            $time_label = 'STA';
+            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+        }
+    }
 
-        $eta =
-            (isset($flight_details['flight']['eta']['day_time']) and
-            !empty($flight_details['flight']['eta']['day_time']) and
-            $flight_details['flight']['eta']['day_time'] != '--')
-                ? $flight_details['flight']['eta']['day_time']
-                : '';
+    // ==== Arrival Section ====
+    elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
+        $sta = (!empty($flight_details['flight']['sta']['day_time']) && $flight_details['flight']['sta']['day_time'] != '--')
+            ? $flight_details['flight']['sta']['day_time'] : '';
 
-        $ata =
-            (isset($flight_details['flight']['ata']['day_time']) and
-            !empty($flight_details['flight']['ata']['day_time']) and
-            $flight_details['flight']['ata']['day_time'] != '--')
-                ? $flight_details['flight']['ata']['day_time']
-                : '';
+        $eta = (!empty($flight_details['flight']['eta']['day_time']) && $flight_details['flight']['eta']['day_time'] != '--')
+            ? $flight_details['flight']['eta']['day_time'] : '';
 
-        if (isset($ata) && !empty($ata)) {
+        $ata = (!empty($flight_details['flight']['ata']['day_time']) && $flight_details['flight']['ata']['day_time'] != '--')
+            ? $flight_details['flight']['ata']['day_time'] : '';
+
+        $sta_show = $sta; // 👈 STA always show for arrival
+
+        if (!empty($ata)) {
             $time_label = 'ATA';
             $date_time = $ata;
-            if (isset($sta) && !empty($sta) && $sta != '--') {
+            if (!empty($sta) && $sta != '--') {
                 $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
                 $ataC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['ata']['time']);
                 $delay = $staC->diff($ataC)->format('%H:%I');
                 if ($ataC->greaterThan($staC)) {
                     $delay = 'LIB - ' . $delay;
-
                     $time_label_color = 'redBtn';
                     $delay_color = 'text-danger';
                 } else {
@@ -95,32 +82,18 @@
                     $time_label_color = 'greenBtn';
                 }
             }
-        } elseif (isset($eta) && !empty($eta)) {
+        } elseif (!empty($eta)) {
             $time_label = 'ETA';
             $date_time = $eta;
             $time_label_color = 'yellowBtn';
-            if (isset($sta) && !empty($sta) && $sta != '--') {
-                $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
-                $etaC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['eta']['time']);
-                $delay = $staC->diff($etaC)->format('%H:%I');
-                if ($etaC->greaterThan($staC)) {
-                    $delay_color = 'text-danger';
-                    $delay = 'LIB - ' . $delay;
-                } else {
-                    if ($delay != '00:00') {
-                        $delay = 'EIB - ' . $delay;
-                        $delay_color = 'text-success';
-                    } else {
-                        $delay = '';
-                    }
-                }
-            }
-        } elseif (isset($sta) && !empty($sta) && $sta != '--') {
-            $time_label = 'ETA';
-            $date_time = $sta;
+        }
+        elseif (!empty($sta)) {
+            $time_label = 'STD';
+            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
         }
     }
 @endphp
+
 <div class="card" id="kt_chat_messenger">
     @php
         $flight = \App\Models\Admin\Flight::where('id', $flight_details['flight']['id'])->select('status')->first();
@@ -142,9 +115,10 @@
                             $pos = $flight_details['flight']['pos'] ?? null;
                         @endphp
                         <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                            href="#">{{ $flight_details['flight']['flight_info'] }} |
-                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                        <a class="gatePost ps-3">
+                        href="#">{{ $flight_details['flight']['flight_info'] }} |
+                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
+                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
+                        <a class="gatePost ps-5">
                             @if ($gate)
                                 GATE: {{ $gate }}
                             @endif
@@ -158,7 +132,7 @@
                             @endif
                         </a>
                     </div>
-                    <div class="d-flex w-100">
+                    <div class="d-flex w-25">
                     @if ($status == 'Cancelled')
                         <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
                     @endif
@@ -184,11 +158,31 @@
         <div class="row w-100">
             <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">
-                        {{ $time_label }}
-                    </div>
+
+                    @if(!empty($std_show))
+                        <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
+                            STD
+                        </div>
+                        <span style="margin-left: 10px;"> {{  $std_show }}</span>
+                    @endif
+
+                    {{-- ==== Arrival STA Badge ==== --}}
+                    @if(!empty($sta_show))
+                        <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
+                            STA
+                        </div>
+                        <span style="margin-left: 10px;"> {{ $sta_show  }}</span>
+                    @endif
+
+                    {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
+                    @if(!empty($time_label))
+                        <div class="badge h-20px ms-8 {{ $time_label_color }}" style="font-size:12px!important">
+                            {{ $time_label }}
+                        </div>
+                    @endif
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
-                    <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
+                    {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
+                    <span style="margin-left: 58px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
@@ -2756,7 +2750,7 @@
             success: function(response) {
                 $('#attchmentModal').modal('hide');
                 $('.attachSendBtn').prop('disabled', false).text('Attach');
-                
+
                 if (response.success && response.message) {
                     toastr.success(response.message);
                 }

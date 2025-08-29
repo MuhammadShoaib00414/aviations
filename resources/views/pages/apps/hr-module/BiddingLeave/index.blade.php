@@ -55,7 +55,7 @@
             </ul>
         </div>
     </div>
-    <div class="container" id="ListView">
+    <div class="container px-0" id="ListView">
         <form id="filterForm">
             <div class="card my-2">
                 <div class="card-body py-3 px-5">

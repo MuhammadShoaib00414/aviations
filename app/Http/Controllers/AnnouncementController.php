@@ -12,6 +12,7 @@ use App\Models\Position;
 use App\Models\TempFile;
 use App\Rules\BannerImageDimensions;
 use App\Rules\ThumbnailImageDimensions;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -20,9 +21,18 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 
 class AnnouncementController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
     private function resizeAndSaveImage($sourcePath, $destinationPath, $width, $height, $quality = 70)
     {
@@ -116,9 +126,12 @@ class AnnouncementController extends Controller
     public function index(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         $departments = Department::orderBy('name', "ASC")->get();
         $positions = Position::orderBy('name', 'ASC')->get();
-        $airports = Airport::where('handling_airport', 1)->orderBy('name', "ASC")->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('name', "ASC")->get();
 
         // Save User Visit Activity Here
 
@@ -138,10 +151,22 @@ class AnnouncementController extends Controller
     public function getAnnouncementData(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
         if ($request->ajax()) {
             $announcements = Announcement::query()->with('attachments');
 
 
+            $announcements = $announcements->get()->filter(function ($announcement) use ($AuthEmployeeAirportIds) {
+                if (empty($announcement->station_id) || $announcement->station_id == '[]') {
+                    return true;
+                }
+
+                $stationIds = json_decode($announcement->station_id, true) ?? [];
+
+                return count(array_intersect($stationIds, $AuthEmployeeAirportIds)) > 0;
+            });
             return DataTables::of($announcements)
                 ->addColumn('thumbnail', function ($row) {
                     $path = 'announcementFiles/thumbnail/' . $row->thumbnail;
@@ -168,44 +193,50 @@ class AnnouncementController extends Controller
                     return $row->card_img;
                 })
                 ->addColumn('attachments', function ($row) {
+                    $canEdit   = auth()->user()->can('Announcement Attachment Edit');
+                    $canView   = auth()->user()->can('Announcement Attachment View');
+                    $canDelete = auth()->user()->can('Announcement Attachment Delete');
+
                     $html = '';
 
                     foreach ($row->attachments as $attachment) {
-                        $filePath = $attachment['file_path']; // adjust if needed
-                        $fileId = $attachment['id']; // for edit/delete actions
+                        $filePath = $attachment['file_path'];
+                        $fileId   = $attachment['id'];
 
-                        $html .= '<div style="display: flex;">
-                        <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                          ';
+                        $html .= ' <div class="btn-group btn-group-sm" role="group">';
 
-                        if (auth()->user()->can('Announcement Attachment Edit')) {
-
-                            $html .= '<button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>';
+                        // ---- Edit ----
+                        if ($canEdit) {
+                            $editClass = (!$canView && !$canDelete) ? 'rounded' : 'rounded-start';
+                            $html .= '<button class="editBtn w-45px attachment-edit-btn editDocument ' . $editClass . '" data-id="' . $fileId . '">Edit</button>';
                         }
 
-                        if (auth()->user()->can('Announcement Attachment View')) {
+                        // ---- View ----
+                        if ($canView) {
+                            if (!$canDelete && $canEdit) {
+                                $viewClass = 'rounded-end';
+                            } elseif (!$canDelete && !$canEdit) {
+                                $viewClass = 'rounded';
+                            } else {
+                                $viewClass = '';
+                            }
 
-                            $html .= '<button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>';
+                            $html .= '<button class="blueBtn w-45px attachment-view-btn viewDocument ' . $viewClass . '" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>';
                         }
 
-                        if (auth()->user()->can('Announcement Attachment Delete')) {
-
-                            $html .= '<button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>';
+                        // ---- Delete ----
+                        if ($canDelete) {
+                            $deleteClass = (!$canView && !$canEdit) ? 'rounded' : 'rounded-end';
+                            $html .= '<button class="deleteBtn w-45px attachment-delete-btn deleteDocument ' . $deleteClass . '" data-id="' . $fileId . '">Delete</button>';
                         }
 
-                        $html .= '</div></div>';
-
-                        //  <div style="display: flex;">
-                        //     <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                        //     <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
-                        //         <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
-                        //         <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
-                        //     </div>
-                        //  </div>';
+                        $html .= '   </div>
+                        ';
                     }
 
                     return $html;
                 })
+
                 ->addColumn('attachments_path', function ($row) {
                     return $row->attachments->map(function ($item) {
                         return [
@@ -214,11 +245,11 @@ class AnnouncementController extends Controller
                         ];
                     })->toArray();
                 })
-                ->addColumn('station', function ($row) {
+                ->addColumn('station', function ($row) use ($AuthEmployeeAirportIds) {
                     $ids = json_decode($row->station_id, true);
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
                     $ids = array_filter((array) $ids);
-                    $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
+                    $names = Airport::whereIn('id', $AuthEmployeeAirportIds)->whereIn('id', $ids)->pluck('iata_code')->toArray();
                     return '<div style="display: flex; gap: 8px;">' . implode(' | ', $names) . '</div>';
                 })
                 ->addColumn('station_id', function ($row) {
