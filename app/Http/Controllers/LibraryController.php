@@ -393,7 +393,10 @@ class LibraryController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-        $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $locations = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
 
@@ -1363,7 +1366,7 @@ class LibraryController extends Controller
             $employees = Employee::whereIn('user_id', $readAndSign)->pluck('name')->toArray();
         }
 
-        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id',$AuthEmployeeAirportIds)->pluck('location_id')->toArray();
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id', $AuthEmployeeAirportIds)->pluck('location_id')->toArray();
         $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
 
         $createdBy = $library->created_by_user;
