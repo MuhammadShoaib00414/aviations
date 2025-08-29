@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-       Suggestion
+       Suggestions
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -10,7 +10,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Errors</a></li>
+                <li><a href="#" class="secondStep">Suggestions</a></li>
             </ul>
         </div>
     </div>
@@ -19,13 +19,13 @@
             <div class="card-body py-3 px-5">
                 <div class="row">
                     <!-- Ticket Comment -->
-                    <div class="col-6">
-                        <label for="comment" class="block text-sm font-medium text-gray-700">Comment</label>
+                    <div class="col-12 mb-4">
+                        <label for="comment" class="block text-sm font-medium text-gray-700">Suggestions</label>
                         <textarea id="comment" class="w-100 border rounded-md p-2" rows="4" placeholder="Describe the issue..."></textarea>
                     </div>
 
                     <!-- Image Upload Box -->
-                    <div class="col-6">
+                    <div class="col-12">
                         <label for="fileInput" class="form-label mb-1">Attachment</label>
 
                         <div id="dropzone"
@@ -59,7 +59,7 @@
             <div class="card-footer p-3">
                 <div class="col-sm-12 mt-1 ">
                     <div class="d-flex justify-content-end">
-                        <button class="submitButton submitButton-green h-30px d-flex justify-content-between align-items-center w-95px me-0"
+                        <button class="submitButton submitButton-green h-30px  w-95px me-0"
                                 id="submitBtn">
                             Submit
                         </button>
@@ -107,7 +107,7 @@
             <tr>
                 <th class="text-center align-middle text-nowrap px-5 ">No</th>
                 <th class="text-center align-middle text-nowrap px-5">Date</th>
-                <th class="text-center align-middle text-nowrap px-5">Comment</th>
+                <th class="text-center align-middle text-nowrap px-5">Suggestions</th>
                 {{--                    <th class="text-center align-middle text-nowrap px-5">Resource</th>--}}
                 {{--                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>--}}
                 <th class="text-center align-middle text-nowrap px-5">Document</th>

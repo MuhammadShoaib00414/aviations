@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Comments
+        Admin Error Inbox
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -26,7 +26,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Comments</a></li>
+                <li><a href="#" class="secondStep w-225px" >Admin Error Inbox</a></li>
             </ul>
         </div>
     </div>

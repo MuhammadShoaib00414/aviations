@@ -721,7 +721,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
 
 
-        Route::get('/suggestion', [CommentController::class, 'suggestionPage'])->name('suggestion');
+        Route::get('/suggestions', [CommentController::class, 'suggestionPage'])->name('suggestions');
         Route::get('/suggestion/data', [CommentController::class, 'getSuggestionData']);
         Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
         Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
