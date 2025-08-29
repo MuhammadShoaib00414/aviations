@@ -338,6 +338,7 @@ class CommentController extends Controller
         $Comment->status = 'Pending';
         $Comment->assigned_by = auth()->user()->name;
         $Comment->resource_name = 'General'; // or any default value
+        $Comment->type = $request->type;
 
 
         // Handle multiple images

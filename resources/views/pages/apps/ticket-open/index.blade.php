@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Suggestions/ Errors
+      Errors
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -10,10 +10,11 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Suggestions/ Errors</a></li>
+                <li><a href="#" class="secondStep">Errors</a></li>
             </ul>
         </div>
     </div>
+    @can('Error Reporting Create')
     <div class="card my-2">
         <div class="card-body py-3 px-5">
             <div class="row">
@@ -66,6 +67,7 @@
             </div>
         </div>
     </div>
+     @endcan       
 
     <div class="row mt-2">
 
@@ -345,6 +347,7 @@
 
             var formData = new FormData();
             formData.append("comment", $('#comment').val());
+            formData.append("type", "error");
 
             // images array ko append karo
             images.forEach(function(img) {

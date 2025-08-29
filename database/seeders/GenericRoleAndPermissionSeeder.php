@@ -240,10 +240,27 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ]
                 ],
+                'Admin Error Inbox' => [
+                    'Admin Error' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Admin Error Attachment' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ]
+                ],
                 'Error Reporting' => [
                     'Create',
                     'View',
-                    'Edit',
+                    'Delete',
+                ],
+                'Suggestion Reporting' => [
+                    'Create',
+                    'View',
                     'Delete',
                 ],
                 'Device Registration' => [
@@ -484,7 +501,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'Delete',
                         ],
                     ],
-                    'Inventory Report'
+                    'Inventory Report' => [
+                        'View',
+                    ],
                 ],
 
             ],
@@ -508,12 +527,17 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Leave List' => [
                         'Leave Detailed Report' => [
                             'Export',
+                            'View',
                         ],
                         'Leave Summary Report' => [
                             'Export',
+                            'View',
                         ],
                     ],
                     'Leave Dashboard',
+                ],
+                'Bidding Leave Report' => [
+                     'View',
                 ],
                 'Payroll Hours Report' => [
                     'View'
@@ -743,7 +767,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Roster Setting' => [
                         'View',
                         'Edit',
-                       
+
                     ]
 
                 ],
@@ -828,6 +852,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Permissions Airline/Airport' => [
                             'Create',
                             'View',
+                        ],
+                        'Permissions System Access' => [
+                            'Authorized Airports' =>[
+                                'Create',
+                                 'View',
+                                 'Delete',
+                            ],
+
+                            'Authorized Airlines'=> [
+                                    'Create',
+                                    'View',
+                                    'Delete',
+                                ],
+
                         ],
                     ],
                     'Staff Profile Asset Management' => [

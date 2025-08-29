@@ -141,7 +141,7 @@
                         }
                     @endphp
                     @php
-                        $module = \App\Models\Module::where('name', 'Error Reporting')->with(['childModules.permission'])->first();
+                        $module = \App\Models\Module::where('name', 'Admin Error Inbox')->with(['childModules.permission'])->first();
                         $user = auth()->user();
                         $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -153,17 +153,48 @@
                      <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                      </span>
-                            <span class="menu-title">Error Reporting</span>
+                            <span class="menu-title">Admin Error Inbox</span>
                         </a>
                     </div>
 
+                    @php
+                        }
+                    @endphp
+
+                    @php
+                        $module = \App\Models\Module::where('name','Error Reporting')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('openTicket') ? 'active' : '' }}"
                            href="{{ route('openTicket') }}" target="_blank">
                      <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                      </span>
-                            <span class="menu-title">Suggestions/ Errors</span>
+                            <span class="menu-title">Errors</span>
+                        </a>
+                    </div>
+                    @php
+                        }
+                    @endphp
+
+                    @php
+                        $module = \App\Models\Module::where('name','Suggestion Reporting')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('openTicket') ? 'active' : '' }}"
+                           href="{{ route('openTicket') }}" target="_blank">
+                     <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                     </span>
+                            <span class="menu-title">Suggestions</span>
                         </a>
                     </div>
                     @php
