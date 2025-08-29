@@ -702,7 +702,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::put('/asset-types/{id}', [AssetsController::class, 'updatetype']);
         // Route::view('/comment', 'pages.apps.comments.index');
 
-        Route::get('/comment', [CommentController::class, 'index'])->name('comments');
+        Route::get('/admin-error-inbox', [CommentController::class, 'index'])->name('comments');
         Route::POST('/comments-assign', [CommentController::class, 'create'])->name('comments.create');
         Route::POST('/comments-assign/{id}', [CommentController::class, 'create'])->name('comments.create.id');
         Route::get('/comments-assign/data', [CommentController::class, 'getComments'])->name('comments.assign.data');
@@ -716,7 +716,13 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
         Route::get('/tickets/data', [CommentController::class, 'getTicketsData']);
-        Route::get('/suggestions', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::get('/errors', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
+        Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
+
+
+        Route::get('/suggestions', [CommentController::class, 'suggestionPage'])->name('suggestions');
+        Route::get('/suggestion/data', [CommentController::class, 'getSuggestionData']);
         Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
         Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
 
@@ -1824,7 +1830,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::view('/acdm-parse', 'pages.custom.acdm_parse');
     Route::view('/lir-parse', 'pages.custom.lir_parse');
     Route::view('/lds-parse', 'pages.custom.lds_parse');
-    
+
     Route::view('/custom-msg', 'pages.custom.custom_parse');
     Route::view('/crawler-history', 'pages.custom.crawler_history');
 
