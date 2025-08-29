@@ -49,14 +49,17 @@ class StaffReportController extends Controller
 
 
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
 
         $license_approvals = LicenseApproval::all();
         // Show Airports
-        $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         // Show Airlines
-        $airlines = Airline::orderBy('name', 'asc')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc')->get();
 
         // Show Sla Service
         $sla_services = AirlineSlaService::all();
@@ -155,9 +158,14 @@ class StaffReportController extends Controller
         $length = $request->input('length', 10);
         $searchValue = $request->input('search.value');
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
 
         $employeesQuery = Employee::query()
             ->where('deleted_at', null)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->whereHas('attachLicenses', function ($query) {
                 $query->whereNotNull('dex');
             })
@@ -319,8 +327,14 @@ class StaffReportController extends Controller
     // Roster Hours Report
     public function getRosterHoursReport(Request $request)
     {
-        // dd($request->all());
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $query = RosterServiceClient::where('is_active', 1)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('roster_type_id', 1);
 
         if ($request->filled('airline_id')) {
@@ -500,10 +514,17 @@ class StaffReportController extends Controller
         $airport_id = $request->airport_id;
         $flight_id = $request->flight_id;
 
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $allServices = Service::all();
 
 
         $query = RosterServiceClient::where('is_active', 1)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('roster_type_id', 1);
 
         if ($request->filled('flight_id')) {
@@ -689,10 +710,17 @@ class StaffReportController extends Controller
         $airport_id = $request->airport_id;
         $flight_id = $request->flight_id;
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         // Fetch all services to use for headers
         $allServices = Service::all();
 
         $query = RosterServiceClient::where('is_active', 1)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('roster_type_id', 1);
 
         if ($request->filled('flight_id')) {
@@ -852,7 +880,15 @@ class StaffReportController extends Controller
         $department_id = $request->department_id;
         $service_id = $request->sla_service_id;
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+
         $query = RosterServiceClient::with(['employee', 'rosterService'])
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('is_active', 1)
             ->where('roster_type_id', 1);
 
@@ -1154,7 +1190,14 @@ class StaffReportController extends Controller
         $department_id = $request->department_id;
         $officeRosterType = '2';
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $query = RosterServiceClient::with(['employee', 'rosterService'])
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('is_active', 1)
             ->where('roster_type_id', 2);
 
@@ -1299,8 +1342,15 @@ class StaffReportController extends Controller
         $flight_id = $request->flight_id;
         $airline_id = $request->airline_id;
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $query = RosterServiceClient::where('is_active', 1)
             ->where('roster_type_id', 1)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->orderBy(Airline::select('name')->whereColumn('airline.id', 'roster_service_employee.airline_id'));
 
         if ($request->filled('airline_id')) {
@@ -1433,7 +1483,13 @@ class StaffReportController extends Controller
         $flight_id = $request->flight_id;
         $airline_id = $request->airline_id;
 
-        $query = RosterServiceClient::where('is_active', 1);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $query = RosterServiceClient::where('is_active', 1)->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds);
 
         if ($request->filled('flight_id')) {
             $flightIds = Flight::whereIn('master_id', $flight_id)->pluck('id');
@@ -1562,7 +1618,13 @@ class StaffReportController extends Controller
 
         $index = 1;
 
-        $query = RosterServiceClient::where('is_active', 1);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $query = RosterServiceClient::where('is_active', 1)->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds);
 
         if ($request->filled('flight_id')) {
             $flightIds = Flight::whereIn('master_id', $flight_id)->pluck('id');
@@ -1913,7 +1975,10 @@ class StaffReportController extends Controller
     public function getExpirySummaryData(Request $request)
     {
 
-        $query = Employee::query()->where('deleted_at', null)->with([
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $query = Employee::query()->where('deleted_at', null)->whereIn('airport_id', $AuthEmployeeAirportIds)->with([
             'position:id,name',
             'department:id,name',
             'user:id,airport_id',
