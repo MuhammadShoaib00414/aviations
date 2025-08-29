@@ -537,7 +537,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Leave Dashboard',
                 ],
                 'Bidding Leave Report' => [
-                     'View',
+                    'View',
                 ],
                 'Payroll Hours Report' => [
                     'View'
@@ -854,18 +854,18 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'View',
                         ],
                         'Permissions System Access' => [
-                            'Authorized Airports' =>[
-                                'Create',
-                                 'View',
-                                 'Delete',
-                            ],
+                            'View',
+                        ],
+                        'Permissions System Access Authorized Airports' => [
+                            'Create',
+                            'View',
+                            'Delete',
+                        ],
 
-                            'Authorized Airlines'=> [
-                                    'Create',
-                                    'View',
-                                    'Delete',
-                                ],
-
+                        'Permissions System Access Authorized Airlines' => [
+                            'Create',
+                            'View',
+                            'Delete',
                         ],
                     ],
                     'Staff Profile Asset Management' => [
