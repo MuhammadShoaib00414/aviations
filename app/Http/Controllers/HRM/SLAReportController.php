@@ -10,14 +10,28 @@ use App\Models\Admin\Service;
 use App\Models\HRM\Employee;
 use App\Models\HRM\StaffAirlineSla;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SLAReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
 
         // Save User Page Visit Activity
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         $module = Module::where('name', 'SLA Report')->first();
 
@@ -32,7 +46,7 @@ class SLAReportController extends Controller
         $services = Service::orderBy('abbr', 'asc')->get();
         $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'icao', 'iata')->get();
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         return view('pages.apps.hr-module.SLAReport.SLA-report', compact('services', 'departments', 'handling', 'airlines'));
     }
