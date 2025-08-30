@@ -45,20 +45,20 @@
     @csrf
     <div class="row mt-3">
         <div class="col-lg-1 col-sm-3 pt-1">Role Name</div>
-        <div class="col-lg-3 col-sm-3"><input type="text" name="name" class="input rounded h-25px"
+        <div class="col-lg-2 col-sm-3"><input type="text" name="name" class="input rounded h-25px"
                 value="{{ $permissionData['role']->name ?? old('name') }}"></div>
                 <div class="col-lg-1 col-sm-3 pt-1">User Name</div>
-        <div class="col-lg-3 col-sm-3"><input type="text" name="user_name" class="input rounded h-25px"
+        <div class="col-lg-2 col-sm-3"><input type="text" name="user_name" class="input rounded h-25px"
                 value="{{ $permissionData['employee']?->name ?? old('user_name') }}"></div>
                 <div class="col-lg-1 col-sm-3 pt-1">User Email</div>
-        <div class="col-lg-3 col-sm-3"><input type="text" name="user_email" class="input rounded h-25px"
+        <div class="col-lg-2 col-sm-3"><input type="text" name="user_email" class="input rounded h-25px"
                 value="{{ $permissionData['employee']?->email ?? old('user_email') }}"></div>
                 <div class="col-lg-1 col-sm-3 pt-1">Password</div>
-        <div class="col-lg-3 col-sm-3"><input type="password" name="password" class="input rounded h-25px"
+        <div class="col-lg-2 col-sm-3"><input type="password" name="password" class="input rounded h-25px"
                 value=""></div>
 
 
-        <div class="col-lg-4 col-sm-6 d-flex justify-content-end align-items-center">
+        <div class="col mt-2 d-flex justify-content-end align-items-center">
 
             <button type="submit" style="height: 27px" id="PermissionSaveButton"
                 class="submitButton submitButton-green d-flex justify-content-between my-0 ms-0 align-items-center w-95px me-0">Save

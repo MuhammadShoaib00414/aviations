@@ -919,14 +919,14 @@
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
                     scrollX: true,
-                    drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(1, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
+                    // drawCallback: function(settings) {
+                    //     var table = this.api();
+                    //     table.column(1, {
+                    //         order: 'applied'
+                    //     }).nodes().each(function(cell, i) {
+                    //         cell.innerHTML = i + 1;
+                    //     });
+                    // },
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -1137,14 +1137,14 @@
                             }
                         ],
                         scrollX: true,
-                        drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(1, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        },
+                        // drawCallback: function(settings) {
+                        //     var table = this.api();
+                        //     table.column(1, {
+                        //         order: 'applied'
+                        //     }).nodes().each(function(cell, i) {
+                        //         cell.innerHTML = i + 1;
+                        //     });
+                        // },
                         fixedHeader: true,
                         fixedColumns: {
                             leftColumns: 3,
@@ -1291,14 +1291,14 @@
                         serverSide: false,
                         searching: true,
                         scrollX: true,
-                        drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(1, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        },
+                        // drawCallback: function(settings) {
+                        //     var table = this.api();
+                        //     table.column(1, {
+                        //         order: 'applied'
+                        //     }).nodes().each(function(cell, i) {
+                        //         cell.innerHTML = i + 1;
+                        //     });
+                        // },
                         enableExport: true,
                         paging: true,
                         initComplete: function() {
@@ -1370,7 +1370,6 @@
 
                         "columns": [{
                                 "data": "DT_RowIndex",
-                                "orderable": true,
                             },
                             {
                                 "data": "name",
@@ -1521,14 +1520,14 @@
                             leftColumns: 3,
                         },
                         scrollX: true,
-                        drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(1, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        },
+                        // drawCallback: function(settings) {
+                        //     var table = this.api();
+                        //     table.column(1, {
+                        //         order: 'applied'
+                        //     }).nodes().each(function(cell, i) {
+                        //         cell.innerHTML = i + 1;
+                        //     });
+                        // },
 
                         initComplete: function() {
                             const $tableWrapper = $('#otherTypeTable').closest(
@@ -1582,8 +1581,7 @@
                         ajax: "{{ url('/otherType-index') }}",
 
                         "columns": [{
-                                "data": "DT_RowIndex",
-                                "orderable": true,
+                                        "orderable": false,   // 🚀 disable sorting
                             },
                             {
                                 "data": "name",
@@ -1719,14 +1717,14 @@
                         searching: true,
                         enableExport: true,
                         scrollX: true,
-                        drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(1, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        },
+                        // drawCallback: function(settings) {
+                        //     var table = this.api();
+                        //     table.column(1, {
+                        //         order: 'applied'
+                        //     }).nodes().each(function(cell, i) {
+                        //         cell.innerHTML = i + 1;
+                        //     });
+                        // },
                         paging: true,
                         reportName: "Export GSRM Airports",
                         pageLength: 500,
@@ -1785,8 +1783,7 @@
                         ajax: "{{ url('/gsrm-index') }}",
 
                         "columns": [{
-                                "data": "DT_RowIndex",
-                                "orderable": true,
+                                        "searchable": false
                             },
                             {
                                 "data": "name",

@@ -1,14 +1,6 @@
 <x-default-layout>
     @push('styles')
         <style>
-            .scroll-buttons {
-                position: fixed;
-                bottom: 10px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 1000;
-            }
-
             .select2-container .select2-selection--single .select2-selection__rendered {
                 margin-top: 2px !important;
                 padding-left: 3px !important;
