@@ -38,7 +38,7 @@
         margin-top: -5.4rem
     }
 
-    @media(max-width:1250px) {
+    @media(max-width:1360px) {
         .mt-n22 {
             margin-top: -7.9rem !important
         }

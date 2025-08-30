@@ -1086,7 +1086,7 @@
                 }
 
                 $.ajax({
-                    url: "{{ route('admin.flight-position.map-data') }}",
+                    url: "{{ url('map-data') }}",
                     method: 'GET',
                     data: {
                         // date: date,
