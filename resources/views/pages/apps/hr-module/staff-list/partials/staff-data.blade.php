@@ -46,7 +46,7 @@
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="employeeTable">
         <thead class="text-center">
             <tr>
-                <th class="text-dark px-5 align-middle text-nowrap">sel</th>
+                <th class="text-dark px-5 align-middle text-nowrap">Sel</th>
                 <th class="text-dark px-5 align-middle text-nowrap">No</th>
                 <th class="text-dark px-5 align-middle">Picture</th>
                 <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>

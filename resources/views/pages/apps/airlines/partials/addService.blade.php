@@ -92,7 +92,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" name="arr_report_time" id="arr_report_time" autocomplete="off"
-                                        min="0" class="input  rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        min="0" class="input  rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
                                         for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -127,7 +127,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="arr_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -187,7 +187,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" name="turn_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -221,7 +221,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="turn_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -282,7 +282,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" name="dep_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -316,7 +316,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="dep_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
