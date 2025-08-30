@@ -415,9 +415,18 @@ class MonthlyStaticsController extends Controller
             'airport_iata' => $request->airport_iata,
             'singlemonth' => $request->singlemonth,
         ];
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',

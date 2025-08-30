@@ -24,6 +24,7 @@ class EquipmentAssignment extends Model
         'assign_staff',
         'equipment_id',
         'asset_location',
+        'asset_location_id',
         'attachment',
         'department_id',
         'position_id',
