@@ -7,11 +7,26 @@ use App\Models\HRM\Employee;
 use Illuminate\Http\Request;
 use App\Models\Admin\Department;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 
 class hierarchyController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
+
     public function hierarchy(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         if ($request) {
             $dep_id = $request->department_id;
         }
@@ -40,6 +55,7 @@ class hierarchyController extends Controller
                 'departmenthierarchy',
                 'positionhierarchy'
             )
+                ->whereIn('airport_id', $AuthEmployeeAirportIds)
                 ->get()
                 ->groupBy('designation_id');
         } elseif ($dep_id) {
@@ -47,6 +63,7 @@ class hierarchyController extends Controller
                 'departmenthierarchy',
                 'positionhierarchy'
             )
+                ->whereIn('airport_id', $AuthEmployeeAirportIds)
                 ->where('department_id', $dep_id)
                 ->whereNull('deleted_at')
                 ->get()
@@ -62,12 +79,12 @@ class hierarchyController extends Controller
                 'ipAddress' => $request->ip(),
                 'path' => 'organization-hierarchy/' . ($department->name ?? 'all'),
             ]);
-
         } else {
             $employeesByPosition = Employee::with(
                 'departmenthierarchy',
                 'positionhierarchy',
             )
+                ->whereIn('airport_id', $AuthEmployeeAirportIds)
                 ->get()
                 ->groupBy('designation_id');
 

@@ -542,7 +542,7 @@
                                 airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
-                                    // Also check alt attribute for airline codes
+                                    // Also check alt attribute for airline codes       
                                     let alt = element.getAttribute('alt') || '';
                                     flightInfo += ' ' + content + ' ' + alt;
                                 });

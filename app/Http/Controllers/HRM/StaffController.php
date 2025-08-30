@@ -1444,6 +1444,8 @@ class StaffController extends Controller
         // dd('sa');
         // if (\Auth::user()->can('Create Employee')) {
         // Save User Visit Activity Here
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $module = Module::where('name', 'Add New Staff')->first();
 
@@ -1472,7 +1474,7 @@ class StaffController extends Controller
         $maxHour = Setting::where('name', 'max_hour')->value('value');
         $minHours = Setting::where('name', 'min_hours')->value('value');
         $leaveType = LeaveType::get()->toArray();
-        $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
+        $airports = DB::table('airports')->whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
         $logo = ClientConfiguration::first();
         return view('pages.apps.hr-module.staff-list.create', compact('logo', 'genders', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings', 'shift'));
@@ -3628,6 +3630,10 @@ class StaffController extends Controller
             ->orderBy('iata_code', 'asc')
             ->where('handling_airport', 1)->get();
 
+        $AllHandlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
+            ->orderBy('iata_code', 'asc')
+            ->whereIn('handling_airport', [1,2])->get();
+
 
 
         // Duties Fetch Here
@@ -3842,7 +3848,8 @@ class StaffController extends Controller
                 "weeksData",
                 'shift',
                 'BidExist',
-                "services"
+                "services",
+                'AllHandlingairports',
             )
             //
 

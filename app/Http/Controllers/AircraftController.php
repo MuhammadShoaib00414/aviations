@@ -42,7 +42,7 @@ class AircraftController extends Controller
 
         // Cache time ko kam karein
         $airlines = Cache::remember('airlines_list', 30 * 60, function () use ($AuthEmployeeAirlineIds) {
-            return Airline::whereIn('id',$AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
+            return Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
         });
 
         $engines = Cache::remember('engines_list', 30 * 60, function () {
@@ -78,7 +78,7 @@ class AircraftController extends Controller
                 'path' => 'admin/aircraft_registration/aircraft/airline',
             ]);
 
-            $data = Aircraft::whereIn('airline_id',$AuthEmployeeAirlineIds)->with([
+            $data = Aircraft::whereIn('airline_id', $AuthEmployeeAirlineIds)->with([
                 'airline:id,name,iata,icao',
                 'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
                 'aircraft_type.sub_fleet:id,name',
@@ -217,8 +217,11 @@ class AircraftController extends Controller
     // Show Aircraft Reg list in Airline Side
     public function airlineAircraftRegIndex($id)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $other_operators = OtherOperator::all();
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao',  'picture')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'alias', 'iata', 'icao',  'picture')->get();
         $engines = Engine::all();
         $subfleets = SubFleet::select('id', 'name', 'airline_id')->where('airline_id', $id)->get();
 

@@ -311,7 +311,7 @@
                             </div>
                             <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
-                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center mb-0 me-0">Save
                                     <i class="fa-save fa-solid"></i></button>
                             </div>
 

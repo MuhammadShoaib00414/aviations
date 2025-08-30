@@ -304,7 +304,7 @@
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::textarea('address', old('address'), [
                                                     'class' => 'input rounded',
-                                                    'rows' => 4,
+                                                    'rows' => 6,
                                                     'placeholder' => '',
                                                 ]) !!}
                                             </div>
@@ -319,7 +319,7 @@
                             <div class="card-header min-h-30px py-3 ">
                                 <h5 class="mb-0">{{ __('Company Detail') }}</h5>
                             </div>
-                            <div class="card-body pt-4 employee-detail-create-body pb-20">
+                            <div class="card-body pt-4 employee-detail-create-body pb-4">
                                 <div class="row">
                                     @csrf
                                     {{-- $employeesId --}}

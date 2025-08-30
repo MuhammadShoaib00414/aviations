@@ -101,7 +101,7 @@
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" name="arr_report_time" value="{{ $service->arr_report_time }}"
                                         id="arr_report_time" autocomplete="off" min="0"
-                                        class="input  rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="input  rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
                                         for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -141,7 +141,7 @@
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" value="{{ $service->arr_release_time }}"
                                         name="arr_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -210,7 +210,7 @@
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" value="{{ $service->turn_report_time }}"
                                         name="turn_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -249,7 +249,7 @@
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" value="{{ $service->turn_release_time }}"
                                         name="turn_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -317,7 +317,7 @@
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" value="{{ $service->dep_report_time }}"
                                         name="dep_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -356,7 +356,7 @@
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" value="{{ $service->dep_release_time }}"
                                         name="dep_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-70px">
+                                        class="rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
