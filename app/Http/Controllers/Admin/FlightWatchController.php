@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Services\EmployeePermissionService;
 use Illuminate\Http\Request;
 use App\Models\Admin\Flight;
 use App\Models\FlightSequence;
 use GuzzleHttp\Client as GuzzleHttpClient;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 use Symfony\Component\DomCrawler\Crawler;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
@@ -18,6 +20,12 @@ use App\Models\Module;
 class FlightWatchController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
 
     // public function getFlightData()
@@ -187,6 +195,11 @@ class FlightWatchController extends Controller
 
     public function index(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         // Save User Page Visit Activity
 
         $module = Module::where('name', 'Flight Watch')->first();
@@ -197,7 +210,7 @@ class FlightWatchController extends Controller
             'ipAddress' => $request->ip(),
             'path' => $request->path(),
         ]);
-        
+
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/timeline/timeline.css');
         addCssFile('assets/js/custom/timeline/timeline-theme.css');
@@ -231,12 +244,14 @@ class FlightWatchController extends Controller
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
 
-        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')
+            ->whereIn('id', $AuthEmployeeAirportIds)->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
             ->where('active', '=', 'Y')
+            ->whereIn('id', $AuthEmployeeAirlineIds)
             ->orderByRaw('ISNULL(name), name ASC')
             ->get();
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
@@ -249,7 +264,7 @@ class FlightWatchController extends Controller
             'aircrafts',
             'master_aircraftTypes',
             'aircraftTypes',
-            'all_airport'
+            'all_airport',
         ));
     }
 }
