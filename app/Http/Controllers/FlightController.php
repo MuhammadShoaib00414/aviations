@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\EmployeePermissionService;
 use DB;
 use App\Models\Admin\Flight;
 use Illuminate\Http\Request;
@@ -14,26 +15,50 @@ use App\Models\Admin\FlightNumber;
 use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 use Illuminate\Support\Facades\Cache;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 
 class FlightController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         // Cache static data that doesn't change often
-        $airlines = Cache::remember('airlines', 3600, function () {
-            return Airline::select('id', 'name', 'iata', 'icao')->get();
+//        $airlines = Cache::remember('airlines', 3600, function () {
+//            return Airline::select('id', 'name', 'iata', 'icao')->whereIn('id',$AuthEmployeeAirlineIds)->get();
+//        });
+        $airlines = Cache::remember('airlines_' . implode('_', $AuthEmployeeAirlineIds), 3600, function () use ($AuthEmployeeAirlineIds) {
+            return Airline::select('id', 'name', 'iata', 'icao')
+                ->whereIn('id', $AuthEmployeeAirlineIds)
+                ->get();
         });
 
-        $airports = Cache::remember('handling_airports', 3600, function () {
+//        $airports = Cache::remember('handling_airports', 3600, function () {
+//            return Airport::select('id', 'name', 'iata_code', 'icao_code')
+//                ->whereIn('id', $AuthEmployeeAirportIds)
+//                ->orderBy('iata_code','asc')
+//                ->get();
+//        });
+
+        $airports = Cache::remember('handling_airports_' . implode('_', $AuthEmployeeAirportIds), 3600, function () use ($AuthEmployeeAirportIds) {
             return Airport::select('id', 'name', 'iata_code', 'icao_code')
-                ->where('handling_airport', 1)
-                ->orderBy('iata_code','asc')
+                ->whereIn('id', $AuthEmployeeAirportIds)
+                ->orderBy('iata_code', 'asc')
                 ->get();
         });
 
@@ -110,7 +135,10 @@ class FlightController extends Controller
                 ]);
             }
 
+//            $hAirportIds = $airports->pluck('id')->toArray();
             $hAirportIds = $airports->pluck('id')->toArray();
+
+
             $query = Flight::with([
                 'flightNumber:id,call_sign',
                 'departureAirport:id,iata_code',
@@ -156,7 +184,12 @@ class FlightController extends Controller
                     'call_sign',
                     'created_by_email',
                     'updated_by_id'
-                ]);
+                ])->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                ->where(function ($q) use ($hAirportIds) {
+                    $q->whereIn('departure_airport_id', $hAirportIds)
+                        ->orWhereIn('arrival_airport_id', $hAirportIds);
+                });
+
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->addColumn('sel', function ($row) {
