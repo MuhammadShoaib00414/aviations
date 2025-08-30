@@ -82,7 +82,7 @@
                 <div class="add-button px-0 col-11 ms-0  text-md-start d-flex">
                     @can('Add Library Create')
                         <a href="{{ url('/add-library') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                                 data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                                 Add Document
@@ -90,7 +90,7 @@
                     @endcan
                     @can('Folder Structure View')
                         <a href="{{ url('/fold-structure') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                                 data-target="">
                                 Folder Structure
                             </button></a>
@@ -98,14 +98,14 @@
 
                     @can('Read & Sign View')
                         <a href="{{ url('/Read&Sign') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                                 data-target="">
                                 Read & Sign
                             </button></a>
                     @endcan
 
                     @can('Folder Structure Create')
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-bs-toggle="modal"
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-bs-toggle="modal"
                             data-bs-target="#Create-Folder">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                             Create Folder

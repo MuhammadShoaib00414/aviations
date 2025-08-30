@@ -2,6 +2,16 @@
     .dataTables_wrapper {
         overflow: visible !important;
     }
+
+    /* Aircraft Type group header (sticks above Name/IATA/ICAO) */
+    #kt_table_handling_aircraft_wrapper .dataTables_scrollHead tr:first-child th:nth-of-type(2) {
+        position: sticky;
+        left: 40px;
+        /* adjust to Id col width */
+        z-index: 3;
+        /* above its children */
+        background: #fff;
+    }
 </style>
 <div class="row mt-2">
     @can('Airline Detail A/C Type Create')
@@ -39,22 +49,23 @@
                     <button class="menu-link px-3 tableExportBtns exportPdfAircraftType">Export to PDF</button>
                 </div>
 
-{{--                <div class="menu-item px-3">--}}
-{{--                    <button id="btn-set-data" class="menu-link px-3">Set Data</button>--}}
-{{--                </div>--}}
+                {{--                <div class="menu-item px-3"> --}}
+                {{--                    <button id="btn-set-data" class="menu-link px-3">Set Data</button> --}}
+                {{--                </div> --}}
             </div>
         </div>
     </div>
 </div>
 
-<div class="data-table   ">
+<div class="data-table data-table-aircraft  ">
     <table class="table mt-4 align-middle" id="kt_table_handling_aircraft">
         <thead class="text-center h-20px">
             <tr class="">
                 <th rowspan="2" class="px-1 align-middle">Id</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                <th rowspan="1" class="px-5 align-middle text-nowrap" colspan="{{ count($symbols) ?: 1 }}">Default Configuration
+                <th rowspan="1" class="px-5 align-middle text-nowrap" colspan="{{ count($symbols) ?: 1 }}">Default
+                    Configuration
                 </th>
                 <th rowspan="2" class="px-5 align-middle">Body Type</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
@@ -79,29 +90,30 @@
             </tr>
         </thead>
         <tfoot>
-        <tr>
-            <th></th> <!-- Id column -->
-            <th></th> <!-- Name column -->
-            <th></th> <!-- IATA column -->
-            <th></th> <!-- Performance Data -->
-            <th style="text-align:right; font-weight: bold;">Total:</th> <!-- ICAO column - show "Total" label -->
-            <th id="aircraft-total" style="text-align:center; font-weight: bold;"></th> <!-- Count column - show total -->
-            <th></th> <!-- Airline Name -->
-            <th></th> <!-- Airline IATA -->
-            <th></th> <!-- Airline ICAO -->
+            <tr>
+                <th></th> <!-- Id column -->
+                <th></th> <!-- Name column -->
+                <th></th> <!-- IATA column -->
+                <th></th> <!-- Performance Data -->
+                <th style="text-align:right; font-weight: bold;">Total:</th> <!-- ICAO column - show "Total" label -->
+                <th id="aircraft-total" style="text-align:center; font-weight: bold;"></th>
+                <!-- Count column - show total -->
+                <th></th> <!-- Airline Name -->
+                <th></th> <!-- Airline IATA -->
+                <th></th> <!-- Airline ICAO -->
 
-            <!-- Dynamic config columns -->
-            @forelse($symbols as $item)
-                <th></th>
-            @empty
-                <th></th>
-            @endforelse
+                <!-- Dynamic config columns -->
+                @forelse($symbols as $item)
+                    <th></th>
+                @empty
+                    <th></th>
+                @endforelse
 
 
-            <th></th> <!-- Body Type -->
-            <th></th> <!-- Flexi Config -->
-            <th></th> <!-- Action -->
-        </tr>
+                <th></th> <!-- Body Type -->
+                <th></th> <!-- Flexi Config -->
+                <th></th> <!-- Action -->
+            </tr>
         </tfoot>
     </table>
 </div>
@@ -365,7 +377,7 @@
                     <label>Aircraft Type</label>
                     <select id="aircraft_data_id" name="aircraft_data_id[]" class="form-select" multiple>
 
-                        @foreach($airline_Aircrafts as $type)
+                        @foreach ($airline_Aircrafts as $type)
                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                         @endforeach
                     </select>
@@ -383,6 +395,21 @@
 
 @push('scripts')
     <script>
+        $(document).ready(function() {
+            function updateAircraftHeader() {
+                let table = $('#kt_table_handling_aircraft');
+                let idWidth = table.find('.dataTables_scrollHead tr:first-child th:first-of-type').outerWidth();
+
+                // Move the "Aircraft Type" group header
+                table.find('.dataTables_scrollHead tr:first-child th:nth-of-type(2)')
+                    .css('left', idWidth + 'px');
+            }
+
+            $(window).on('resize', updateAircraftHeader);
+            setTimeout(updateAircraftHeader, 500);
+
+        });
+
         $(document).ready(function() {
             $('#aircraft_data_id').select2({
                 placeholder: "--Select Aircraft Type--",
@@ -780,7 +807,7 @@
             $('#aircraftModalData').modal('show');
         });
 
-        $(document).on('click', '#saveAircraftCode', function () {
+        $(document).on('click', '#saveAircraftCode', function() {
             var name = $("#aircraft_name").val() ?? "";
             var iata = $("#iata").val() ?? "";
             var icao = $("#icao").val() ?? "";
@@ -801,7 +828,7 @@
                         "icao": icao,
                         "aircraft_type_id": aircraft_type_id
                     },
-                    success: function (response) {
+                    success: function(response) {
                         // Reset form
                         $("#aircraft_name").val("");
                         $("#iata").val("");
@@ -815,12 +842,13 @@
 
 
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         if (xhr.status === 422) {
                             let errors = xhr.responseJSON.errors;
                             if (errors.iata) toastr.error("Error", errors.iata[0]);
                             if (errors.icao) toastr.error("Error", errors.icao[0]);
-                            if (errors.aircraft_type_id) toastr.error("Error", errors.aircraft_type_id[0]);
+                            if (errors.aircraft_type_id) toastr.error("Error", errors.aircraft_type_id[
+                                0]);
                         } else {
                             toastr.error("Error", "Something went wrong!");
                         }
@@ -828,6 +856,5 @@
                 });
             }
         });
-
     </script>
 @endpush

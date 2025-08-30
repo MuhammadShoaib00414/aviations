@@ -42,7 +42,6 @@
                     <option value="no" {{ $logo->ip_require == 'no' ? 'selected' : '' }}>No</option>
                 </select>
             </div>
-            <hr class="my-2">
             @can('Attendance Setting Edit')
                 <div class="col-12">
                     <div class="d-flex justify-content-end">

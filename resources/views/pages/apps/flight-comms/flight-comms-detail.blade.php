@@ -108,7 +108,7 @@
 
 
 
-            <div class="col-lg-9 ps-5 d-flex">
+            <div class="col-lg-10 ps-5 d-flex">
                 <div class="w-100">
                     @php
                             $gate = $flight_details['flight']['gate'] ?? null;
@@ -182,7 +182,7 @@
                     @endif
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                    <span style="margin-left: 58px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
