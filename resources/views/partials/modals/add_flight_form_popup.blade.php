@@ -351,7 +351,7 @@
 
                         <div class="flex-fill" style="width:50px!important">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="period">Period<span class="text-danger">*</span></label>
-                            <select autocomplete="off" class="input rounded period" name="period[]"
+                            <select autocomplete="off" class="input rounded period" name="period[0][]"
                                 data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="period" multiple="multiple" data-control="select2">
                                 <option value="select-all" >All</option>
                                 <option value="1" >1</option>

@@ -820,7 +820,7 @@ PX180";
 
     public function futureFlightSequences()
     {
-        futureFlightSequenceByFlightNumber();
+        futureFlightSequenceByFlightNumber('2025-08-01','2025-10-30');
     }
 
     public function syncAircraftTypes()

@@ -1071,12 +1071,23 @@
                                 mc_departure_airport_id_main.append(
                                     $("<option>", { value: "", text: "Select" })
                                 );
+
+                                var departure_airport_id_ms = $("#departure_airport_id_ms");
+                                departure_airport_id_ms.empty();
+                                departure_airport_id_ms.append(
+                                    $("<option>", { value: "", text: "Select" })
+                                );
+
                                 $.each(selectors[0].airports, function(index, airport) {
                                     var optionText = airport.icao_code + " " + airport.iata_code;
 
                                     mc_departure_airport_id_main.append(
                                         $("<option>", { value: airport.id, text: optionText })
                                     );
+
+                                    departure_airport_id_ms.append(
+                                        $("<option>", { value: airport.id, text: optionText })
+                                    ); 
                                 });
 
                                 var mc_arrival_airport_id_main = $("#arrival_airport_id_main");
@@ -1084,10 +1095,22 @@
                                 mc_arrival_airport_id_main.append(
                                     $("<option>", { value: "", text: "Select" })
                                 );
+
+                                var arrival_airport_id_ms = $("#arrival_airport_id_ms");
+                                arrival_airport_id_ms.empty();
+                                arrival_airport_id_ms.append(
+                                    $("<option>", { value: "", text: "Select" })
+                                );
+
+
                                 $.each(selectors[0].airports, function(index, airport) {
                                     var optionText = airport.icao_code + " " + airport.iata_code;
 
                                     mc_arrival_airport_id_main.append(
+                                        $("<option>", { value: airport.id, text: optionText })
+                                    );
+
+                                    arrival_airport_id_ms.append(
                                         $("<option>", { value: airport.id, text: optionText })
                                     );
                                 });
@@ -2108,6 +2131,28 @@
             });
 
 
+            function renumberPeriods() {
+              // Sirf visible rows ko count karo (templates skip)
+              $('.multiple-rows:visible').each(function (idx) {
+                const $period = $(this).find('select.period').first();
+
+                // id dupes avoid
+                $period.removeAttr('id');
+
+                // sequential 0,1,2...
+                $period.attr({
+                  name: `period[${idx}][]`,
+                  id: `period_${idx}`
+                });
+
+                // matching label bhi update (agar for pehle se period_* tha)
+                $(this).find('label[for]').filter(function () {
+                  const f = $(this).attr('for') || '';
+                  return f.startsWith('period_') || f === 'period';
+                }).attr('for', `period_${idx}`);
+              });
+            }
+
             $(document).on("click", "#addMoreMS", function () {
                 let parentDiv = $(this).closest('.multiple-rows');
 
@@ -2129,9 +2174,12 @@
 
                 parentDiv.after(parentDivClone);
 
+
+
                 parentDiv.find('[data-control="select2"]').select2({
                     dropdownParent: $("#addNewFlightModalMain")
                 });
+
                 parentDivClone.find('[data-control="select2"]').select2({
                     dropdownParent: $("#addNewFlightModalMain")
                 });
@@ -2143,12 +2191,15 @@
 
                 let firstPeriodRow = $('.multiple-rows').first().find(".period");
                 setPeriodLable(firstPeriodRow);
+                renumberPeriods();
+                
 
                 initTimePicker();
             });
 
             $(document).on("click",".removeMoreMS",function(){
                 $(this).closest('.multiple-rows').remove();
+                renumberPeriods();
             });
 
             $(document).on("submit", "#manualScheduleFormMain", function(e) {
@@ -2186,14 +2237,18 @@
 
                     let from = $(this).find('input[name="from_ms[]"]').val();
                     let to   = $(this).find('input[name="to_ms[]"]').val();
-                    let period = $(this).find('select[name="period[]"]').val();
+                    {{-- let period = $(this).find('select[name="period[]"]').val(); --}}
                     let std  = $(this).find('input[name="std_ms[]"]').val();
                     let sta  = $(this).find('input[name="sta_ms[]"]').val();
 
+                    let period = $(this).find('select.period').val();
+                    if (!period || period.length === 0) {
+                        errorMsg += "Period, ";
+                    }
 
                     if (!from)  errorMsg += "From, ";
                     if (!to)    errorMsg += "To, ";
-                    if (!period) errorMsg += "Period, ";
+                    {{-- if (!period) errorMsg += "Period, "; --}}
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
                     
@@ -2214,7 +2269,7 @@
                         url: "{{ route('flight-watch.manualScheduleSubmit') }}",
                         data: formData,
                         success: function(data) {
-                            {{-- if (data.status == false) {
+                            if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     if (typeof renderFlasher === 'function') {
                                         renderFlasher('error', 'Error', data.message);
@@ -2225,16 +2280,16 @@
                                     $("#error_" + data.error_code).html(data.message);
                                 }
                             } else {
-                                $("#pairedFlightPopupModal").modal('hide');
-                                $("#pairedFlightPopupForm")[0].reset();
-                                customMethod(flight_datetime)
-                                // my_method(flight_datetime)
+                                $("#manualScheduleFormMain")[0].reset();
                                 if (typeof renderFlasher === 'function') {
                                     renderFlasher('success', 'Success', data.message);
                                 } else {
                                     toastr.success("", data.message, "");
                                 }
-                            } --}}
+                                $("#addNewFlightModalMain").modal('hide');
+                                var selected_date = $(".dateFilter").val();
+                                customMethod(selected_date)
+                            }
                             $(".manualScheduleSubmitBtn").removeAttr('disabled');
                             $(".manualScheduleSubmitBtn").text('Submit');
                         },
