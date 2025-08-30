@@ -66,6 +66,13 @@
                     @php
                         }
                     @endphp
+                     @php
+                        $module = \App\Models\Module::where('name','Flight Position')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item  pt-1">
 
                         <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-position') ? 'active' : '' }}"
@@ -77,6 +84,9 @@
                         </a>
 
                     </div>
+                    @php
+                        }
+                    @endphp
                     @php
                         $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
                         $user = auth()->user();
@@ -699,7 +709,7 @@
                     @endphp
 
                     @php
-                        $module = \App\Models\Module::where('name','Leave Report')->with(['childModules.permission'])->first();
+                        $module = \App\Models\Module::where('name','Bidding Leave Report')->with(['childModules.permission'])->first();
                         $user = auth()->user();
                         $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -789,6 +799,13 @@
                     @php
                         }
                     @endphp
+                    @php
+                        $module = \App\Models\Module::where('name','SLA Report')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item pt-1">
 
                         <a target="_blank"
@@ -801,7 +818,9 @@
                         </a>
 
                     </div>
-
+                    @php
+                        }
+                    @endphp
                     @php
                         $module = \App\Models\Module::where('name','Staff Roster')->with(['childModules.permission'])->first();
                         $user = auth()->user();
@@ -871,7 +890,13 @@
                     @php
                         }
                     @endphp
-
+                    @php
+                        $module = \App\Models\Module::where('name','Roster Report')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item pt-1">
 
                         <a target="_blank"
@@ -884,6 +909,9 @@
                         </a>
 
                     </div>
+                    @php
+                        }
+                    @endphp
                     @php
                         $module = \App\Models\Module::where('name','Attendance')->with(['childModules.permission'])->first();
                         $user = auth()->user();
@@ -1943,7 +1971,7 @@
              @php
                         }
                     @endphp
-            @canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties'])
+            @canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties','Staff Planning'])
                 <div class="menu-item pt-1 pe-1 pt-5">
                     <div class="menu-content border-bottom border-light">
                         <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
@@ -2061,7 +2089,7 @@
             @endphp
 
             @php
-                $module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','Staff Planning')->with(['childModules.permission'])->first();
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
