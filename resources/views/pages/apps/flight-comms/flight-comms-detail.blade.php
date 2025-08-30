@@ -182,7 +182,7 @@
                     @endif
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                    <span style="margin-left: 55px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
