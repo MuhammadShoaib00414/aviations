@@ -3630,6 +3630,10 @@ class StaffController extends Controller
             ->orderBy('iata_code', 'asc')
             ->where('handling_airport', 1)->get();
 
+        $AllHandlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
+            ->orderBy('iata_code', 'asc')
+            ->whereIn('handling_airport', [1,2])->get();
+
 
 
         // Duties Fetch Here
@@ -3844,7 +3848,8 @@ class StaffController extends Controller
                 "weeksData",
                 'shift',
                 'BidExist',
-                "services"
+                "services",
+                'AllHandlingairports',
             )
             //
 
