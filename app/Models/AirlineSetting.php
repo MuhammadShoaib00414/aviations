@@ -13,7 +13,7 @@ class AirlineSetting extends Model
     protected $table = 'airlines_settings';
 
     protected $fillable = [
-        'airline_id', 
+        'airline_id',
         'description',
         'delay_tol',
         'flight_numbers',
@@ -36,9 +36,10 @@ class AirlineSetting extends Model
         return $this->belongsTo(Airline::class, 'airline_id');
 
     }
+
     public function cabins()
-{
-    return $this->hasMany(AirlineCabin::class, 'airline_setting_id');
-}
+    {
+        return $this->hasMany(AirlineCabin::class);
+    }
 
 }
