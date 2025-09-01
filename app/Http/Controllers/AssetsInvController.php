@@ -10,10 +10,20 @@ use App\Models\Department;
 use App\Models\Admin\Airport;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AssetsInvController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+    
     public function index()
     {
 
@@ -38,8 +48,11 @@ class AssetsInvController extends Controller
             'ipAddress' => $request->ip(),
             'path' => $request->path(),
         ]);
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
-        $query = Asset::latest()->with(['assignment.department', 'assignment.position', 'assignment.employee', 'assetType']);
+
+        $query = Asset::latest()->whereIn('current_location_id', $AuthEmployeeAirportIds)->with(['assignment.department', 'assignment.position', 'assignment.employee', 'assetType']);
 
         // Apply filters
         if ($request->asset_type) {

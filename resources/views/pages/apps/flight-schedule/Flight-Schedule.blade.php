@@ -97,8 +97,8 @@ display: none;
                                 <label class="w-175px" for="airline_id">Airline <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <select name="airline_id" id="airline_id" class="input rounded required">
-                                        @if(count(allAirlines()) > 0)
-                                            @foreach(allAirlines() AS $airline)
+                                        @if(count(allAirlines()->whereIn('id',$AuthEmployeeAirlineIds)) > 0)
+                                            @foreach(allAirlines()->whereIn('id',$AuthEmployeeAirlineIds) AS $airline)
                                             <option value="{{$airline->id}}">{{$airline->name}}</option>
                                             @endforeach
                                         @endif

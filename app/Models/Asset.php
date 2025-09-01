@@ -23,6 +23,7 @@ class Asset extends Model
         'purchase_cost', 
         'condition', 
         'current_location', 
+        'current_location_id', 
         'authorised_by', 
         'order_by',
         'receive_by',
