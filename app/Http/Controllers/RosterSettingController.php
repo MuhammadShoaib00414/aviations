@@ -5,16 +5,29 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\RosterSetting;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class RosterSettingController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index()
     {
 
-        $handling_airports = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         $services = Service::orderBy('abbr', 'asc')->get();
         return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports'));
     }
@@ -51,7 +64,6 @@ class RosterSettingController extends Controller
                 'errors' => $validation->errors(),
             ]);
         }
-
         foreach ($request->selected_handling_airports as $airport) {
             RosterSetting::updateOrCreate(
                 ['airport_id' => $airport],

@@ -144,7 +144,7 @@
                 <label class="fs-7 mb-0 ms-2 d-block" for="">Group Flight</label>
                 <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight">
             </div>
-            
+
     </form>
 
     @push('scripts')
@@ -215,6 +215,16 @@
                 $('#assigned_service_id').select2()
                 $('#break_type').select2()
 
+                $('#selected_handling_airports').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+
                 var firstAirportTab = $('.airport-tab').first();
                 firstAirportTab.addClass('active');
                 var firstAirportId = firstAirportTab.data('airport-id');
@@ -269,6 +279,15 @@
                             $('#single_line_service_id').val(JSON.parse(response.single_line_services))
                                 .trigger('change');
                             $('#assigned_service_id').val(response.assigned_services).trigger('change');
+
+                            $('#break_type').val(response.break_type).trigger('change');
+
+                            if (response.flight_group == 1) {
+                                $('#group_flight').prop('checked', true)
+                            } else {
+                                $('#group_flight').prop('checked', false)
+
+                            }
 
 
                         },
