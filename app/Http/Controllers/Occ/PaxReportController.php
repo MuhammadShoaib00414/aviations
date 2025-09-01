@@ -8,20 +8,35 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
 use App\Models\Admin\FlightNumber;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
-class
-PaxReportController extends Controller
+class PaxReportController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
 
         // Save User Page Activity
 
         $module = Module::where('name', 'Pax Report')->first();
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -30,9 +45,12 @@ PaxReportController extends Controller
             'path' => $request->path(),
         ]);
 
-        $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
-        $flightno = FlightNumber::select('id', 'flight_info')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'icao', 'iata')->get();
+        $flightno = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->select('id', 'flight_info')->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
         $currentYear = Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
 
@@ -51,9 +69,14 @@ PaxReportController extends Controller
     public function PaxReportData(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $flightsData = collect();
         $groupedData = collect();
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $hasFilters = collect([
             $request->fromDate,
@@ -68,6 +91,11 @@ PaxReportController extends Controller
         ])->filter()->isNotEmpty();
 
         $flights = Flight::query()
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->where('status', 'Active')
             ->whereNotNull('airline_id')
             ->with([
@@ -373,6 +401,12 @@ PaxReportController extends Controller
         $date = $request->query('date');
         $aircraftId = $request->query('aircraft_id');
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+
         // Save User Page Activity
 
         $module = Module::where('name', 'PAX Report Detail')->first();
@@ -381,12 +415,15 @@ PaxReportController extends Controller
             'moduleId' =>  $module->id,
             'action' =>  'View',
             'ipAddress' => $request->ip(),
-            'path' => $request->path() . '/' . $date ,
+            'path' => $request->path() . '/' . $date,
         ]);
 
-        $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
-        $flightno = FlightNumber::select('id', 'flight_info')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'icao', 'iata')->get();
+        $flightno = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->select('id', 'flight_info')->get();
+        $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
 
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
 
@@ -406,9 +443,11 @@ PaxReportController extends Controller
 
     private function applyFlightFilters($query, $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         if ($request->has('type') && !empty($request->type) && $request->type !== 'all') {
 
@@ -485,10 +524,19 @@ PaxReportController extends Controller
 
     public function PaxReportDetailData(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $date = $request->date;
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->where('status', 'Active')
             ->whereNotNull('airline_id')
             ->whereDate('scheduled_departure_time', $date)

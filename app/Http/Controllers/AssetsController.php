@@ -365,7 +365,7 @@ class AssetsController extends Controller
             // Generate the new asset_id with a hyphen separator
             $asset_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
             $asset_id = strtoupper($asset_id);
-
+            $airport = Airport::where('iata_code', $request->input('current_location'))->first();
             if (!$request->input('allocate_now')) {
                 $asset = Asset::create([
                     'asset_type' => $request->input('asset_type'), // Correct way to get input
@@ -381,6 +381,7 @@ class AssetsController extends Controller
                     'purchase_cost' => $request->input('purchase_cost'),
                     'condition' => $request->input('condition'),
                     'current_location' => $request->input('current_location'),
+                    'current_location_id' => $airport?->id ?? null,
                     'authorised_by' => $request->input('authorised_by'),
                     'order_by' => $request->input('order_by'),
                     'receive_by' => $request->input('receive_by'),
@@ -596,6 +597,8 @@ class AssetsController extends Controller
             );
         }
 
+        $airport = Airport::where('iata_code', $validatedData['current_location'])->first();
+
         $asset->update([
             'asset_id' => $validatedData['asset'],
             'manual_asset_id' => $validatedData['manually_asset_id'],
@@ -610,6 +613,7 @@ class AssetsController extends Controller
             'purchase_cost' => $validatedData['purchase_cost'],
             'condition' => $validatedData['condition'],
             'current_location' => $validatedData['current_location'] ?? null,
+            'current_location_id' => $airport?->id ?? null,
             'authorised_by' => $validatedData['authorised_by'] ?? null,
             'order_by' => $validatedData['order_by'] ?? null,
             'receive_by' => $validatedData['receive_by'] ?? null,
@@ -741,6 +745,7 @@ class AssetsController extends Controller
             $assetType_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
             $assetType_id = strtoupper($assetType_id);
 
+            $airport = Airport::whereIn('iata_code', $assetData['current_location'])->first();
             $asset = Asset::create([
                 'asset_type' => $assetValidated['asset_type'],
                 'asset_id' => $assetType_id,
@@ -755,6 +760,7 @@ class AssetsController extends Controller
                 'purchase_cost' => $assetValidated['purchase_cost'] ?? null,
                 'condition' => $assetValidated['condition'] ?? null,
                 'current_location' => $assetData['current_location'] ?? null,
+                'current_location_id' => $airport?->id ?? null,
                 'asset_status' => 'Assigned to staff',
                 'authorised_by' => $assetData['authorised_by'] ?? null,
                 'order_by' => $assetData['order_by'] ?? null,
@@ -1138,6 +1144,7 @@ class AssetsController extends Controller
                 );
             }
 
+            $airport = Airport::where('iata_code', $assetData['current_location'])->first();
 
             $asset->update(
                 [
@@ -1154,6 +1161,7 @@ class AssetsController extends Controller
                     'purchase_cost' => $assetValidated['purchase_cost'] ?? null,
                     'condition' => $assetValidated['condition'] ?? null,
                     'current_location' => $assetData['current_location'] ?? null,
+                    'current_location_id' => $airport?->id ?? null,
                     'asset_status' => 'Assigned to staff',
                     'authorised_by' => $assetData['authorised_by'] ?? null,
                     'order_by' => $assetData['order_by'] ?? null,
@@ -1476,7 +1484,7 @@ class AssetsController extends Controller
             'path' => $request->path(),
         ]);
 
-        $assets = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee', 'assignment.empdepdartment', 'assignment.emppostion', 'assetType'])
+        $assets = Asset::whereIn('current_location_id', $AuthEmployeeAirportIds)->with(['assignment.department', 'assignment.position', 'assignment.employee', 'assignment.empdepdartment', 'assignment.emppostion', 'assetType'])
             ->latest()->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;

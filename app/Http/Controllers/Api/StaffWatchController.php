@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Kreait\Firebase\Factory;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\RosterSetting;
 use Illuminate\Support\Carbon;
 use App\Models\TerminalDistance;
 use App\Models\HRM\StaffSequence;
@@ -26,19 +27,19 @@ use Illuminate\Support\Facades\DB;
 use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+
+
 use App\Services\SlaDurationService;
-
-
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\FlightSequences;
-use App\Services\EmployeeAvailabilityService;
 use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\StaffSequencesDraff;
+use App\Services\EmployeePermissionService;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
+use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Models\RosterSetting;
 
 class StaffWatchController extends Controller
 {
@@ -52,12 +53,15 @@ class StaffWatchController extends Controller
 
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
+    private EmployeePermissionService $employeePermissionService;
+    
     public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
         $this->employeeAvailabilityService =  new EmployeeAvailabilityService();
         $this->firebaseService = $firebaseService;
         $this->rosterSetting = RosterSetting::first();
+        $this->employeePermissionService =  new EmployeePermissionService();
     }
 
     public function getTimelineData(Request $request)
@@ -334,6 +338,11 @@ class StaffWatchController extends Controller
 
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
+       
+        // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
+        // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
+        // dd($sla_flights, $airlines,$authEmployeeId);
 
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -11292,7 +11301,7 @@ class StaffWatchController extends Controller
             foreach ($typesToTry as $type) {
                 // Get a fresh list of employees for this type
                 $eligibleEmployees = $employeeTypes[$type];
-
+// dd($eligibleEmployees);
                 // Filter only those who can handle all required services
                 $filtered = $eligibleEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
