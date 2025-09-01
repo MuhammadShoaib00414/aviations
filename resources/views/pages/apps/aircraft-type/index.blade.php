@@ -106,7 +106,9 @@
                 <thead class="text-center">
                     <tr class="h-20px">
                         <th rowspan="2" class="px-1 align-middle">Id</th>
-                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="5">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="3">Aircraft Type</th>
+                        <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Performance Data</th>
+                        <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Count</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                         <th rowspan="2" class="px-5 align-middle">Body Type</th>
@@ -117,8 +119,6 @@
                         <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                         <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
@@ -130,11 +130,11 @@
                     </tr>
                 </thead>
                 <tfoot>
-                <tr>
-                    <th colspan="5" style="text-align:right">Total</th>
-                    <th id="count-total"></th> <!-- This is where total will show -->
-                    <th colspan="10"></th>
-                </tr>
+                    <tr>
+                        <th colspan="5" style="text-align:right">Total</th>
+                        <th id="count-total"></th> <!-- This is where total will show -->
+                        <th colspan="10"></th>
+                    </tr>
                 </tfoot>
             </table>
         </div>
@@ -580,11 +580,14 @@
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var status = data === 1 ? 'Yes' : 'No';
-                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+                                var badgeClass = data === 1 ? 'badge-light-success' :
+                                    'badge-light-danger';
 
-                                return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                                return '<span class="flexiConfigEdit badge ' + badgeClass +
+                                    ' editable-flexi" data-id="' + row.id + '" data-value="' + data +
+                                    '">' + status + '</span>';
                             }
                         },
 
@@ -619,7 +622,9 @@
                         var api = this.api();
 
                         var total = api
-                            .column(5, { search: 'applied' })
+                            .column(5, {
+                                search: 'applied'
+                            })
                             .data()
                             .reduce(function(a, b) {
                                 return (parseInt(a) || 0) + (parseInt(b) || 0);
@@ -664,7 +669,7 @@
                         data: {
                             id: recordId,
                             flexi_config: newValue,
-                             aircraftType: 'aircraft_type',
+                            aircraftType: 'aircraft_type',
                             _token: '{{ csrf_token() }}',
                         },
                         success: function(response) {

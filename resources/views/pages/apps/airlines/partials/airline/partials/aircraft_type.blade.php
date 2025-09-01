@@ -62,7 +62,9 @@
         <thead class="text-center h-20px">
             <tr class="">
                 <th rowspan="2" class="px-1 align-middle">Id</th>
-                <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Performance Data</th>
+                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Count</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                 <th rowspan="1" class="px-5 align-middle text-nowrap" colspan="{{ count($symbols) ?: 1 }}">Default
                     Configuration
@@ -75,8 +77,7 @@
                 <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                 <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
-                <th class="px-5 align-middle" nowrap="nowrap">Count</th>
+
                 <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                 <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
