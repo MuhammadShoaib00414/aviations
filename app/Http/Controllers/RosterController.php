@@ -1327,7 +1327,6 @@ class RosterController extends Controller
 
 
 
-
             // if ($serviceMatch) {
             if ($type == 1) {
                 $arrival_service = 1;
@@ -1344,6 +1343,8 @@ class RosterController extends Controller
                 ->whereDate('to', $date)
                 ->where('airport_id', $airport_id)
                 ->first();
+                // dd($request->all(),$roster);
+
             if ($roster) {
                 $airline_ids = json_decode($roster['airline_id'], true);
                 if (!in_array($airline_id, $airline_ids)) {
@@ -1535,9 +1536,9 @@ class RosterController extends Controller
                 $row                = $staffSequence->row;
                 $turnaround_service = $staffSequence->turn_around_service;
                 $start              = $staffSequence->sla_time_in;
-                $end                = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
+                $end                = carbon::parse($staffSequence->sla_time_out);
                 $startTimeSla       = $staffSequence->sla_time_in;
-                $releaseTimeSla     = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
+                $releaseTimeSla     = carbon::parse($staffSequence->sla_time_out);
 
                 // $roster = Roster::whereDate('from', $date)
                 //                 ->whereDate('to', $date)
