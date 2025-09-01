@@ -11301,9 +11301,34 @@ class StaffWatchController extends Controller
             foreach ($typesToTry as $type) {
                 // Get a fresh list of employees for this type
                 $eligibleEmployees = $employeeTypes[$type];
-// dd($eligibleEmployees);
-                // Filter only those who can handle all required services
-                $filtered = $eligibleEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
+                // dd($eligibleEmployees);
+                $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
+                    foreach ($employee->notAvailable as $na) {
+                        if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                            // If this date is inside unavailable range → exclude employee
+                            if (
+                                Carbon::parse($date)->between(
+                                    Carbon::parse($na->from_date_time),
+                                    Carbon::parse($na->to_date_time)
+                                )
+                            ) {
+                                return false; // employee is not available
+                            }
+                        }
+            
+                        // Optional: handle day-of-week NA
+                        if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                            $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                            if (strtolower($na->days) === $currentDay) {
+                                return false;
+                            }
+                        }
+                    }
+                    return true; 
+                });
+            
+                // 🔎 Step 2: Filter by services
+                $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
                         $match = $employee->staffAirlineServices
                             ->where('airport_id', $airportId)
