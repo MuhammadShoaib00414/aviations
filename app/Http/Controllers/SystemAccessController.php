@@ -57,7 +57,7 @@ class SystemAccessController extends Controller
             return [
                 'iata' => $item->airport?->iata_code ?? '-',
                 'icao' => $item->airport?->icao_code ?? '-',
-                'action' => '<button class="deleteBtn AuthAirportDeleteBtn rounded w-45px" data-id="' . $item->id . '">Delete</button>'
+                'action' => auth()->user()->can('Permissions System Access Authorized Airports Delete') ? '<button class="deleteBtn AuthAirportDeleteBtn rounded w-45px" data-id="' . $item->id . '">Delete</button>' : ''
             ];
         });
 
@@ -137,7 +137,7 @@ class SystemAccessController extends Controller
                 'name' => $item->airline?->name ?? '-',
                 'iata' => $item->airline?->iata ?? '-',
                 'icao' => $item->airline?->icao ?? '-',
-                'action' => '<button class="deleteBtn AuthAirlineDeleteBtn rounded w-45px" data-id="' . $item->id . '">Delete</button>'
+                'action' => auth()->user()->can('Permissions System Access Authorized Airlines Delete') ? '<button class="deleteBtn AuthAirlineDeleteBtn rounded w-45px" data-id="' . $item->id . '">Delete</button>' : ''
             ];
         });
 

@@ -93,14 +93,20 @@ class StaffLocationController extends Controller
                     }
                 })
                 ->addColumn('actions', function ($row) {
-                    if ($row->status == "Active") {
-                        return '<div class="btn-group btn-group-sm" role="group">
+                    $canDelete = auth()->user()->can('Staff Location Delete');
+
+                    if ($canDelete) {
+                        if ($row->status == "Active") {
+                            return '<div class="btn-group btn-group-sm" role="group">
                                     <button type="button" class="StaffLocationRemoveBtn removeBtn rounded"
                                         data-url="' . route('admin.airport.update_stafflocation', ['staff_locations' => 'Inactive', 'airport' => $row->id]) . '">
                                         Remove
                                     </button>
                                 </div>';
+                        }
                     }
+
+                    return '';
                 })
                 ->filterColumn('country', function ($query, $keyword) {
                     $query->whereHas("country", function ($q) use ($keyword) {

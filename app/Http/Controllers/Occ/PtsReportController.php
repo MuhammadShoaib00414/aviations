@@ -11,13 +11,29 @@ use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 
 class PtsReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
+
     public function index(Request $request)
     {
 
         // Save User Page Activity
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         $module = Module::where('name', 'Pts Report')->first();
 
@@ -28,9 +44,12 @@ class PtsReportController extends Controller
             'path' => $request->path(),
         ]);
 
-        $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
-        $flightno = FlightNumber::select('id', 'flight_info')->get();
-        $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'icao', 'iata')->get();
+        $flightno = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->select('id', 'flight_info')->get();
+        $handling = airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
 
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         return view('pages.apps.occ.pts-report', [
@@ -43,9 +62,19 @@ class PtsReportController extends Controller
 
     public function getPtsData(Request $request)
     {
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',

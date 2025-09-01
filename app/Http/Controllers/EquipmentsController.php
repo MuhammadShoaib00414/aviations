@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Airport;
 use App\Models\Admin\Department;
 use App\Models\Admin\EquipmentHours;
 use Exception;
@@ -15,6 +16,7 @@ use Illuminate\Support\Arr; // Import Arr helper
 use App\Models\EquipmentAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +26,13 @@ use Illuminate\Support\Facades\Validator;
 
 class EquipmentsController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
     public function getPositions(Request $request)
     {
@@ -526,7 +535,7 @@ class EquipmentsController extends Controller
                 'attachment' => 'nullable|file',
                 'department_id' => 'nullable',
                 'position_id' => 'nullable',
-                'employee_id' => 'nullable|exists:hrm_employees,id',
+                'employee_id' => 'nullable',
                 'assignment_date' => 'nullable|date',
             ]);
 
@@ -686,6 +695,7 @@ class EquipmentsController extends Controller
 
             $equipmentId = $equipment->id;
             $AccStaff = Employee::find($validated['acc_staff']);
+            $airport = Airport::where('iata_code', $validated['asset_location'])->first();
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
@@ -697,6 +707,7 @@ class EquipmentsController extends Controller
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
+                    'asset_location_id' => $airport?->id ?? null,
                     'attachment' => $validated['attachment'],
                     'position_id' => null,
                     'department_id' => null,
@@ -1104,6 +1115,8 @@ class EquipmentsController extends Controller
 
             $AccStaff = Employee::find($validated['acc_staff']);
 
+            $airport = Airport::where('iata_code', $validated['asset_location'])->first();
+
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
@@ -1114,6 +1127,7 @@ class EquipmentsController extends Controller
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
+                    'asset_location_id' => $airport?->id ?? null,
                     'attachment' => $validated['attachment'] ?? $SpecificEquipmentAssignment?->attachment,
                     'position_id' => null,
                     'department_id' => null,
@@ -1165,7 +1179,14 @@ class EquipmentsController extends Controller
             'path' => $request->path(),
         ]);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+
         $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
+            ->whereHas('EquipmentsAssign', function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('asset_location_id', $AuthEmployeeAirportIds);
+            })
             ->latest()->get()
 
             ->map(function ($equipment) {
