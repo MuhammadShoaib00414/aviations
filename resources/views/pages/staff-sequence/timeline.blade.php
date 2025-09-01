@@ -525,7 +525,8 @@
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-bold" id="publishConfirmModalLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Confirm Publish
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Confirm
+                    Publish
                 </h5>
                 <button type="button"
                     class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -547,18 +548,25 @@
 <!-- Confirmation Modal -->
 <div class="modal fade" id="rosterConfirmModal" tabindex="-1" aria-labelledby="rosterConfirmModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-3 shadow">
-            <div class="modal-header">
-                <h5 class="modal-title" id="rosterConfirmModalLabel">Confirm Roster Generation</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog min-w-500px">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="UnEmployeeModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Confirm Roster Generation
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
             <div class="modal-body text-center">
-                <p>Do you want to bring the existing roster or make a fresh roster?</p>
+                <p class="mb-0">Do you want to bring the existing roster or make a new roster?</p>
             </div>
-            <div class="modal-footer justify-content-center">
-                <button type="button" class="btn btn-secondary" id="bringRosterBtn">Bring Roster</button>
-                <button type="button" class="btn btn-primary" id="freshRosterBtn">Make Fresh Roster</button>
+            <div class="modal-footer justify-content-end p-4">
+                <button type="button" class="submitButton w-150px" id="bringRosterBtn">Bring Existing Roster</button>
+                <button type="button" class="submitButton submitButton-green w-125px" id="freshRosterBtn">Make New Roster</button>
             </div>
         </div>
     </div>
@@ -966,41 +974,41 @@
                 $('#rosterConfirmModal').modal('show');
 
                 $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
-                let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+                    let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
 
                     $('#rosterConfirmModal').modal('hide');
-                $('#loader').show();
+                    $('#loader').show();
 
-                $.ajax({
-                    url: "{{ url('api/staff-sequence-auto-generate') }}",
-                    method: 'post',
-                    data: {
-                        'airport_id': airport_id,
-                        'group_id': group_id,
-                        'date': date,
-                        'flight_group': flight_group,
-                        'airline_id': airline_id,
-                        'roster_type': roster_type,
-                    },
-                    success: function(data) {
-                        var inputDate = $(".dateFilter").val();
-                        var airlines = '';
-                        var airport = jQuery('#airport').val();
-                        var group_id = jQuery('#group_id').val();
+                    $.ajax({
+                        url: "{{ url('api/staff-sequence-auto-generate') }}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'group_id': group_id,
+                            'date': date,
+                            'flight_group': flight_group,
+                            'airline_id': airline_id,
+                            'roster_type': roster_type,
+                        },
+                        success: function(data) {
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            var group_id = jQuery('#group_id').val();
 
-                        customMethod(inputDate, airlines, airport, group_id);
-                        renderFlasher('success', 'Success',
-                            `Staff Planning has been generated successfully`);
-                        $('#loader').hide();
-                    },
-                    error: function(xhr) {
-                        $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON
-                            .message ?
-                            xhr.responseJSON.message : "Failed to add draft";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                    }
-                });
+                            customMethod(inputDate, airlines, airport, group_id);
+                            renderFlasher('success', 'Success',
+                                `Staff Planning has been generated successfully`);
+                            $('#loader').hide();
+                        },
+                        error: function(xhr) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                .message ?
+                                xhr.responseJSON.message : "Failed to add draft";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
                 });
             });
             // jQuery('#autoGenerate').on('click', function() {
