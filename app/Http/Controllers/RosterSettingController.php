@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\RosterSetting;
 use Flasher\Laravel\Facade\Flasher;
@@ -13,9 +14,10 @@ class RosterSettingController extends Controller
     public function index()
     {
 
+        $handling_airports = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         $setting = RosterSetting::first();
         $services = Service::orderBy('abbr', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('setting', 'services'));
+        return view('pages.apps.hr-module.RosterSetting.index', compact('setting', 'services','handling_airports'));
     }
 
     public function store(Request $request)

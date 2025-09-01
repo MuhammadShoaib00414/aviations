@@ -7,6 +7,20 @@
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
+    <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist">
+        <div class="d-flex w-50">
+            @foreach ($handling_airports as $index => $handling_airport)
+                <span role="presentation" class="mr-3 nav-item-inner ms-1">
+                    <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                        data-airport-id="{{ $handling_airport->id }}" id="airport-tab-{{ $handling_airport->id }}">
+                        <span class="underline"></span>
+                        {{ $handling_airport->iata_code }}
+                    </a>
+                </span>
+            @endforeach
+        </div>
+    </ul>
     <form id="roster-setting-form" method="post">
         @csrf
         <div class="row">
@@ -94,7 +108,7 @@
 
                 </select>
             </div>
-              <div class="col-lg-3 col-sm-6 mt-6">
+            <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Overlapping Allowed (Mins)</label>
                 <div class="d-flex ms-2" style="gap:15px;">
                     <div class="d-flex">
@@ -114,7 +128,8 @@
             </div>
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2 d-block" for="">Group Flight</label>
-                <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight" {{ $setting->flight_group == true ? 'checked' : '' }}>
+                <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"
+                    {{ $setting->flight_group == true ? 'checked' : '' }}>
             </div>
             <div class="col mt-6">
                 <div class="float-end">
@@ -192,6 +207,72 @@
 
                 $('#assigned_service_id').select2()
                 $('#break_type').select2()
+
+                var firstAirportTab = $('.airport-tab').first();
+                firstAirportTab.addClass('active');
+                var firstAirportId = firstAirportTab.data('airport-id');
+                $('#selected_handling_airports').val([firstAirportId]).multiselect('reload');
+                fetchAirportRosterSetting(firstAirportId);
+
+
+                $('.airport-tab').on('click', function() {
+                    $('.airport-tab').removeClass('active');
+
+                    $(this).addClass('active');
+
+                    var airportId = $(this).data('airport-id');
+                    $('#selected_handling_airports').val([airportId]).multiselect('reload');
+
+                    fetchAirportRosterSetting(airportId);
+                });
+
+                function fetchAirportRosterSetting(airportId) {
+
+                    $.ajax({
+                        url: "{{ route('hr.roster.settings.fetch') }}",
+                        type: 'GET',
+                        data: {
+                            airport_id: airportId,
+                        },
+                        success: function(response) {
+                            $('#roster-setting-form')[0].reset();
+                            $('#exclude_service_id').val('').trigger(
+                                'change');
+                            $('#single_line_service_id').val('')
+                                .trigger('change');
+                            $('#assigned_service_id').val('').trigger('change');
+
+                            $('#selected_handling_airports').val([airportId]).multiselect('reload');
+
+                            $('#allowed_gap').val(response.allowed_gap);
+                            $('#minimum_duty_hours').val(response.minimum_duty_hours);
+                            $('#maximum_duty_hours').val(response.maximum_duty_hours);
+                            if (response.allowed_overlapping == 'yes') {
+                                $('#allowed_overlapping_yes').prop('checked', true);
+                            } else if (response.allowed_overlapping == 'no') {
+                                $('#allowed_overlapping_no').prop('checked', true);
+
+                            }
+
+                            $('#allowed_overlapping_minutes').val(response.allowed_overlapping_minutes);
+                            $('#break_time').val(response.break_time);
+
+                            $('#exclude_service_id').val(JSON.parse(response.exclude_services)).trigger(
+                                'change');
+                            $('#single_line_service_id').val(JSON.parse(response.single_line_services))
+                                .trigger('change');
+                            $('#assigned_service_id').val(response.assigned_services).trigger('change');
+
+
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching airport fields:", xhr.responseText);
+                        }
+                    });
+
+                }
+
+
                 $('#roster-setting-form').on('submit', function(e) {
                     e.preventDefault();
                     let formData = new FormData(this);
