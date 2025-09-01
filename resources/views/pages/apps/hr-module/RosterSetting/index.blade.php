@@ -26,18 +26,17 @@
         <div class="row">
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Allowed Gap (Mins)</label>
-                <input type="number" value="{{ $setting->allowed_gap ?? '' }}" name="allowed_gap" id="allowed_gap"
-                    class="input rounded h-25px">
+                <input type="number" value="" name="allowed_gap" id="allowed_gap" class="input rounded h-25px">
             </div>
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Minimum Duty Time (Mins)</label>
-                <input type="number" value="{{ $setting->minimum_duty_hours ?? '' }}" name="minimum_duty_hours"
-                    id="minimum_duty_hours" class="input rounded h-25px">
+                <input type="number" value="" name="minimum_duty_hours" id="minimum_duty_hours"
+                    class="input rounded h-25px">
             </div>
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Maximum Duty Time (Mins)</label>
-                <input type="number" value="{{ $setting->maximum_duty_hours ?? '' }}" name="maximum_duty_hours"
-                    id="maximum_duty_hours" class="input rounded h-25px">
+                <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
+                    class="input rounded h-25px">
             </div>
 
             {{-- <div class="col-lg-3 col-sm-6 mt-6">
@@ -46,14 +45,13 @@
         </div> --}}
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Break Time (Mins)</label>
-                <input name="break_time" value="{{ $setting->break_time ?? '' }}" id="break_time"
-                    class="input rounded h-25px">
+                <input name="break_time" value="" id="break_time" class="input rounded h-25px">
             </div>
 
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
-                <input type="number" value="{{ $setting->allowed_overlapping_minutes ?? '' }}"
-                    name="allowed_overlapping_minutes" id="allowed_overlapping_minutes" class="input rounded h-25px">
+                <input type="number" value="" name="allowed_overlapping_minutes" id="allowed_overlapping_minutes"
+                    class="input rounded h-25px">
             </div>
 
             <div class="col-lg-3 col-sm-6 mt-6">
@@ -63,8 +61,7 @@
                     data-placeholder="Select Service" multiple="multiple">
                     <option value="select-all">Select all</option>
                     @foreach ($services as $service)
-                        <option value="{{ $service->id }}"
-                            {{ in_array($service->id, json_decode($setting?->exclude_services, true) ?? []) ? 'selected' : '' }}>
+                        <option value="{{ $service->id }}">
                             {{ $service->abbr }}</option>
                     @endforeach
 
@@ -77,8 +74,7 @@
                     data-placeholder="Select Service" multiple="multiple">
                     <option value="select-all">Select all</option>
                     @foreach ($services as $service)
-                        <option value="{{ $service->id }}"
-                            {{ in_array($service->id, json_decode($setting?->single_line_services, true) ?? []) ? 'selected' : '' }}>
+                        <option value="{{ $service->id }}">
                             {{ $service->abbr }}</option>
                     @endforeach
 
@@ -90,8 +86,7 @@
                     name="assigned_service_id">
                     <option value="">Select Service</option>
                     @foreach ($services as $service)
-                        <option value="{{ $service->id }}"
-                            {{ $service->id == $setting?->assigned_services ? 'selected' : '' }}>
+                        <option value="{{ $service->id }}">
                             {{ $service->abbr }}</option>
                     @endforeach
 
@@ -101,9 +96,9 @@
                 <label class="fs-7 mb-0 ms-2" for="">Break Type</label>
                 <select autocomplete="off" class="input rounded h-25px" id="break_type" name="break_type">
                     <option value="">Select Break Type</option>
-                    <option value="shortest" {{ $setting->break_type == 'shortest' ? 'selected' : '' }}>Shortest
+                    <option value="shortest">Shortest
                     </option>
-                    <option value="most_isolated" {{ $setting->break_type == 'most_isolated' ? 'selected' : '' }}>Most
+                    <option value="most_isolated">Most
                         Isolated</option>
 
                 </select>
@@ -113,13 +108,13 @@
                 <div class="d-flex ms-2" style="gap:15px;">
                     <div class="d-flex">
                         <input class="h-25px" id="allowed_overlapping_yes" name="allowed_overlapping" type="radio"
-                            value="yes" {{ $setting?->allowed_overlapping == 'yes' ? 'checked' : '' }}>
+                            value="yes">
                         <label for="allowed_overlapping_yes"
                             class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
                     </div>
                     <div class="d-flex">
                         <input class="h-25px" id="allowed_overlapping_no" name="allowed_overlapping" type="radio"
-                            value="no" {{ $setting?->allowed_overlapping == 'no' ? 'checked' : '' }}>
+                            value="no">
                         <label for="allowed_overlapping_no"
                             class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
                     </div>
@@ -128,8 +123,7 @@
             </div>
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2 d-block" for="">Group Flight</label>
-                <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"
-                    {{ $setting->flight_group == true ? 'checked' : '' }}>
+                <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight">
             </div>
             <div class="col mt-6">
                 <div class="float-end">

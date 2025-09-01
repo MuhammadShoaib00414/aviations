@@ -10,6 +10,7 @@ class RosterSetting extends Model
     use HasFactory;
     protected $table = 'roster_setting';
     protected $fillable = [
+        'airport_id',
         'allowed_gap',
         'break_time',
         'minimum_duty_hours',
