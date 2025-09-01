@@ -837,7 +837,8 @@
                 let date = $('.dateFilter').val();
 
                 if (!airport_id) {
-                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    renderFlasher('error', 'Error', `Please select an airport first.`);
                     return;
                 }
 
@@ -962,12 +963,12 @@
                     return;
                 }
 
-                // $('#rosterConfirmModal').modal('show');
+                $('#rosterConfirmModal').modal('show');
 
-                // $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
                 let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
 
-                //     $('#rosterConfirmModal').modal('hide');
+                    $('#rosterConfirmModal').modal('hide');
                 $('#loader').show();
 
                 $.ajax({
@@ -1000,7 +1001,7 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-                // });
+                });
             });
             // jQuery('#autoGenerate').on('click', function() {
             //     let airport_id = $('#airport').find(":selected").val();
