@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Flighttype;
 use App\Models\Admin\Flight;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airline;
@@ -20,10 +22,20 @@ use Illuminate\Support\Facades\DB;
 class AdminFlightNumberController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
     public function index(Request $request)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         // Save User Page Activity
-        
+
         $module = Module::where('name', 'Flight Numbers')->first();
 
         SaveUserVisitActivity([
@@ -38,13 +50,21 @@ class AdminFlightNumberController extends Controller
 
         try {
             if ($request->ajax()) {
-                $query = FlightNumber::orderBy('flight_info', 'asc')->with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
+//                $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
+                $handlingAirportIds = $AuthEmployeeAirportIds;
+                $query = FlightNumber::orderBy('flight_info', 'asc')->with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code')
+                          ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                            ->where(function ($q) use ($handlingAirportIds) {
+                                $q->whereIn('departure_airport_id', $handlingAirportIds)
+                                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+                            });
 
                 if ($request->has('airline_id')) {
                     $query->whereIn('airline_id', $request->airline_id);
                 }
 
-                $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
 
                 if ($request->type) {
                     if ($request->type == 'departure') {
@@ -114,14 +134,7 @@ class AdminFlightNumberController extends Controller
                         }
                         return  $departure_airport;
                     })
-                    //                    ->addColumn('actions', function ($row) {
-                    //                        return '<td>
-                    //                            <div class="btn-group btn-group-sx" style="padding: 0px;">
-                    //                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
-                    //                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
-                    //                        </div>
-                    //                        </td>';
-                    //                    })
+
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sx" style="padding: 0px;">';
 
@@ -144,9 +157,9 @@ class AdminFlightNumberController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
 
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->orderBy('name', 'asc')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->orderBy('name', 'asc')->whereIn('id', $AuthEmployeeAirlineIds)->get();
+        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereIn('id', $AuthEmployeeAirportIds)->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereIn('id', $AuthEmployeeAirportIds)->get();
         $flighttypes = Flighttype::orderBy('code')->get();
 
         $data   =   [
@@ -293,11 +306,17 @@ class AdminFlightNumberController extends Controller
 
     public function edit($id)
     {
+        $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $flight_number = FlightNumber::where('id', $id)->first();
         $flighttypes = Flighttype::all();
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereNull('handling_airport')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+
+        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->orderBy('name', 'asc')->whereIn('id', $AuthEmployeeAirlineIds)->get();
+        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereIn('id', $AuthEmployeeAirportIds)->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereIn('id', $AuthEmployeeAirportIds)->get();
 
         return view('pages.apps.airlines.partials.airline.edit_flight_number', [
             'flighttypes'   =>  $flighttypes,
