@@ -23,6 +23,25 @@
     </ul>
     <form id="roster-setting-form" method="post">
         @csrf
+        <div class="row justify-content-between">
+            <div class="col-lg-3 col-sm-6 mt-4">
+                <div class="form-group mb-3">
+                    <label for="delay-tolerance">Airports</label>
+                    <select name="selected_handling_airports[]" id="selected_handling_airports" class="form-control"
+                        multiple="multiple">
+                        @foreach ($handling_airports as $airport)
+                            <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-3">
+                <!-- Save Changes Button -->
+                <button
+                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end mt-6">Save
+                    Changes <i class="fa-save fa-solid"></i></button>
+            </div>
+        </div>
         <div class="row">
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Allowed Gap (Mins)</label>
@@ -125,13 +144,7 @@
                 <label class="fs-7 mb-0 ms-2 d-block" for="">Group Flight</label>
                 <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight">
             </div>
-            <div class="col mt-6">
-                <div class="float-end">
-                    <button
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
-            </div>
+            
     </form>
 
     @push('scripts')
