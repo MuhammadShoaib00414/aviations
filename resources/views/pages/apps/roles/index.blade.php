@@ -85,18 +85,22 @@
 
                             <div class="btn-group btn-group-sm" role="group">
                                 @can('Roles & Permissions Edit')
-                                    <a href="{{ route('admin.roles.edit', $role->id) }}"><button
-                                            class="editBtn w-45px {{ stripos($role->name, 'admin') === false ? 'rounded-start' : 'rounded' }}">Edit</button></a>
+                                    @if ($role->role_level != 12)
+                                        <a href="{{ route('admin.roles.edit', $role->id) }}"><button
+                                                class="editBtn w-45px {{ stripos($role->name, 'admin') === false ? 'rounded-start' : 'rounded' }}">Edit</button></a>
+                                    @endif
                                 @endcan
 
                                 @can('Roles & Permissions Delete')
-                                    @if (strpos($role->name, 'admin') === false)
-                                        <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
-                                            class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
-                                        </form>
+                                    @if ($role->role_level != 12)
+                                        @if (strpos($role->name, 'admin') === false)
+                                            <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
+                                                class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
+                                            </form>
+                                        @endif
                                     @endif
                                 @endcan
 
