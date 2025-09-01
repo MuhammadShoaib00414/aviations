@@ -250,6 +250,7 @@
         // var currentAjaxRequest = null;
         {{-- var currentAjaxRequests = []; --}}
         var loadFlightsData;
+        var user_id = "{{auth()->user()?->id}}";
 
         $(function() {
             //Flight Information Begin
@@ -994,12 +995,12 @@
 
                 // Abort previous requests
                 clearAjaxRequests();
-
                 const requestData = {
                     type: "GET",
                     dataType: "JSON",
                     url: `${baseUrl}/api/flight-watch/ajax-get-range`,
                     data: {
+                        user_id: user_id,
                         start_date: formattedStartDate,
                         end_date: formattedEndDate,
                         airline,

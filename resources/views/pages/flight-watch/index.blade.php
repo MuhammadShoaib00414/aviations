@@ -371,6 +371,7 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
+            
             $(".modal .modal-content").draggable({
                 handle: ".modal-header"
             });
