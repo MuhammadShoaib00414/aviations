@@ -289,7 +289,7 @@ class StaffWatchController extends Controller
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
                                 //     class='row fw-flight-item context-menu-three' 
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                'content' => "<div id='employee-{$employee->id}' 
+                                'content' => "<div id='employee-{$flight_id}' 
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='{$flight_id}' 
@@ -340,6 +340,8 @@ class StaffWatchController extends Controller
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
        
         // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
+        // dd(Auth::user()->id,$authEmployeeId);
+        
         // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
         // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
         // dd($sla_flights, $airlines,$authEmployeeId);
@@ -360,8 +362,8 @@ class StaffWatchController extends Controller
                 if ($display) {
                     $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
                     $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
-                    $showDepartureTime      = Carbon::parse($scheduled_times['startTime']);
-                    $showArrivalTime        = Carbon::parse($scheduled_times['endTime']);
+                    $showDepartureTime  = Carbon::parse($scheduled_times['startTime']);
+                    $showArrivalTime    = Carbon::parse($scheduled_times['endTime']);
                     $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                     $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
                     $departure_count    = $sla_flight->dep_staff_req ?? 0;
