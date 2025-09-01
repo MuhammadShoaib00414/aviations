@@ -1679,7 +1679,7 @@ class StaffWatchController extends Controller
             ->unique()
             ->values()
             ->toArray();
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays', 'staffAirlineServices'])
+        $employees = Employee::with(['approvedLeaves', 'notAvailable', 'staffAirports', 'offDays', 'staffAirlineServices'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
@@ -1727,19 +1727,21 @@ class StaffWatchController extends Controller
                     $employeeId,
                     $employee_name,
                     $airport_name,
-                    $department_id
+                    $department_id,
+                    $is_unassigned
                 );
                 $jsonData = array_merge($jsonData, $offDayData);
             }
             // Process leaves
-            if ($employee->leaves->count() > 0) {
+            if ($employee->approvedLeaves->count() > 0) {
                 [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
                     $employee,
                     $startDate,
                     $endDate,
                     $employeeId,
                     $employee_name,
-                    $airport_name
+                    $airport_name,
+                    $is_unassigned
                 );
                 $jsonData = array_merge($jsonData, $leaveData);
             }
@@ -1752,7 +1754,8 @@ class StaffWatchController extends Controller
                     $employeeId,
                     $employee_name,
                     $airport_name,
-                    $department_id
+                    $department_id,
+                    $is_unassigned
                 );
 
                 $jsonData = array_merge($jsonData, $naData);
@@ -11310,8 +11313,8 @@ class StaffWatchController extends Controller
                                 Carbon::parse($date)->between(
                                     Carbon::parse($na->from_date_time),
                                     Carbon::parse($na->to_date_time)
-                                )
-                            ) {
+                                    )
+                                    ) {
                                 return false; // employee is not available
                             }
                         }
