@@ -779,7 +779,7 @@
                                 <label class="w-150px">Owner Operator</label>
                                 <div class="input-group ms-6">
 
-                                    <select class="input rounded w-200px" id="owner_operator_ID"
+                                    <select class="input rounded" id="owner_operator_ID"
                                         data-control="select2" data-placeholder="Select Owner Operator">
                                         <option value=""></option>
                                         @foreach ($other_operators as $airline)
@@ -795,7 +795,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Body Type</label>
                                 <div class="input-group ms-6">
-                                    <select class="input rounded w-200px" id="air_body_type" name="body_type"
+                                    <select class="input rounded" id="air_body_type" name="body_type"
                                         data-control="select2" data-placeholder="Select Body Type">
                                         <option value=""></option>
                                         <option value="narrow body">Narrow Body</option>
