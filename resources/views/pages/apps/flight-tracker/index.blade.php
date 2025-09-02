@@ -799,8 +799,8 @@
                         className: "p-2 text-center",
                         "render": function(data) {
                             var url = "/storage/airline_img/" + data.logo;
-                            var airlineUrl = "/admin/airline-list?id=" + data.id +
-                                "&mode=edit"; // Adjust as needed
+                            var airlineUrl = "/admin/airlines/list/" + data.id +
+                                "?mode=edit"; // Adjust as needed
 
                             return '<a target="_blank" href="' + airlineUrl + '">' +
                                 '<img class="mw-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +

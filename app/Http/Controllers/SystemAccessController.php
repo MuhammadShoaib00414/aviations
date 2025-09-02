@@ -6,6 +6,7 @@ use App\Models\EmployeeAuthorizedAirline;
 use App\Models\EmployeeAuthorizedAirport;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class SystemAccessController extends Controller
@@ -55,6 +56,7 @@ class SystemAccessController extends Controller
 
         $data = $records->map(function ($item) {
             return [
+                'sel' => '<input type="checkbox" class="select-airport-checkbox" value="' . $item->id . '">',
                 'iata' => $item->airport?->iata_code ?? '-',
                 'icao' => $item->airport?->icao_code ?? '-',
                 'action' => auth()->user()->can('Permissions System Access Authorized Airports Delete') ? '<button class="deleteBtn AuthAirportDeleteBtn rounded w-45px" data-id="' . $item->id . '">Delete</button>' : ''
@@ -64,7 +66,7 @@ class SystemAccessController extends Controller
         return datatables()->of($data)
             ->addIndexColumn()
 
-            ->rawColumns(['action'])
+            ->rawColumns(['sel', 'action'])
             ->make(true);
     }
 
@@ -88,6 +90,43 @@ class SystemAccessController extends Controller
             'status' => false,
             'flasher' => Flasher::render(),
         ]);
+    }
+
+    public function DeleteMultipleEmployeeAuthAirport(Request $request)
+    {
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $ids = $request->input('ids');
+            // Save User Activity Here
+
+            EmployeeAuthorizedAirport::whereIn('id', $ids)->delete();
+            $reply = 1;
+            Flasher::addSuccess('Airports deleted');
+        } catch (\Exception $e) {
+            DB::rollback();
+            Flasher::addError('Airport not found!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'error' => true,
+            ]);
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+        } else {
+            DB::rollback();
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'error' => true,
+            ]);
+        }
     }
 
     public function saveAuthAirline(Request $request)
@@ -134,6 +173,7 @@ class SystemAccessController extends Controller
 
         $data = $records->map(function ($item) {
             return [
+                'sel' => '<input type="checkbox" class="select-airline-checkbox" value="' . $item->id . '">',
                 'name' => $item->airline?->name ?? '-',
                 'iata' => $item->airline?->iata ?? '-',
                 'icao' => $item->airline?->icao ?? '-',
@@ -143,7 +183,7 @@ class SystemAccessController extends Controller
 
         return datatables()->of($data)
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['sel', 'action'])
             ->make(true);
     }
 
@@ -167,5 +207,42 @@ class SystemAccessController extends Controller
             'status' => false,
             'flasher' => Flasher::render(),
         ]);
+    }
+
+    public function DeleteMultipleEmployeeAuthAirline(Request $request)
+    {
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $ids = $request->input('ids');
+            // Save User Activity Here
+
+            EmployeeAuthorizedAirline::whereIn('id', $ids)->delete();
+            $reply = 1;
+            Flasher::addSuccess('Airlines deleted');
+        } catch (\Exception $e) {
+            DB::rollback();
+            Flasher::addError('Airline not found!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'error' => true,
+            ]);
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+        } else {
+            DB::rollback();
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'error' => true,
+            ]);
+        }
     }
 }
