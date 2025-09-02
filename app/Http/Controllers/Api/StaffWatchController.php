@@ -54,7 +54,7 @@ class StaffWatchController extends Controller
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
     private EmployeePermissionService $employeePermissionService;
-    
+
     public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
@@ -1608,7 +1608,7 @@ class StaffWatchController extends Controller
                 //             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>     
                 //                 {$employee_link}
                 //                 <button data-id='{$row_id}' data-associate='{$line_type}' data-airport_id='{$roster_service->airport_id}' data-date='{$roster_service->date}' class='tooltip-trigger api-line-data-get'>i</button>
-                                
+
                 //             </span> 
                 //             "`;
                 if ($roster_service->row == 498) {
@@ -1623,7 +1623,7 @@ class StaffWatchController extends Controller
                         . "<button data-id='{$row_id}' data-associate='{$line_type}' data-airport_id='{$roster_service->airport_id}' data-date='{$roster_service->date}' class='tooltip-trigger api-line-data-get'>i</button>"
                         . "</span>";
                 }
-                
+
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -1681,7 +1681,7 @@ class StaffWatchController extends Controller
             ->unique()
             ->values()
             ->toArray();
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays', 'staffAirlineServices'])
+        $employees = Employee::with(['approvedLeaves', 'notAvailable', 'staffAirports', 'offDays', 'staffAirlineServices'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
@@ -1729,19 +1729,21 @@ class StaffWatchController extends Controller
                     $employeeId,
                     $employee_name,
                     $airport_name,
-                    $department_id
+                    $department_id,
+                    $is_unassigned
                 );
                 $jsonData = array_merge($jsonData, $offDayData);
             }
             // Process leaves
-            if ($employee->leaves->count() > 0) {
+            if ($employee->approvedLeaves->count() > 0) {
                 [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
                     $employee,
                     $startDate,
                     $endDate,
                     $employeeId,
                     $employee_name,
-                    $airport_name
+                    $airport_name,
+                    $is_unassigned
                 );
                 $jsonData = array_merge($jsonData, $leaveData);
             }
@@ -1754,7 +1756,8 @@ class StaffWatchController extends Controller
                     $employeeId,
                     $employee_name,
                     $airport_name,
-                    $department_id
+                    $department_id,
+                    $is_unassigned
                 );
 
                 $jsonData = array_merge($jsonData, $naData);
@@ -2149,7 +2152,7 @@ class StaffWatchController extends Controller
 
         return sprintf('%02d:%02d', $hours, $minutes);
     }
-    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type = null)
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type = null,$rosterSetting=null)
     {
 
         $jsonDataEmp    = [];
@@ -2256,7 +2259,7 @@ class StaffWatchController extends Controller
 
         if ($jsonDataEmp) {
             StaffSequence::insert($jsonDataEmp);
-            $this->generateBreaksForRows($airport_id, $date, null, 1);
+            $this->generateBreaksForRows($airport_id, $date, null, 1,$rosterSetting);
             //  $this->updateTotalHoursByRow($airport_id, $date);
 
         }
@@ -4471,10 +4474,11 @@ class StaffWatchController extends Controller
         // }
         // $department = array_unique(array_map('intval', $department));
         $airportId              = $request->get('airport_id');
+        $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
         $date                   = Carbon::parse($request->get('date'))->toDateString();
         $department             = $request->group_id;
         $airline_id             = $request->airline_id;
-        $flightGroup            = $this->rosterSetting->flight_group ?? 0;
+        $flightGroup            = $rosterSetting->flight_group ?? 0;
         $roster_type            = $request->roster_type;
 
         $startDate              = Carbon::parse($request->get('date'));
@@ -4489,7 +4493,7 @@ class StaffWatchController extends Controller
         $employeesIds = $employeesQuery->pluck('id')->toArray();
         $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)->whereIn('staff_id', $employeesIds)->pluck('service_id')->unique()->toArray();
 
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type);
+        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type,$rosterSetting);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
         // $this->repackSlasFromTRC($airportId, $date, [37]);
         // $this->updateShortRowsTo498($airportId, $date);
@@ -4497,15 +4501,15 @@ class StaffWatchController extends Controller
         // if (empty($department)) {
         // Case 1: No department provided → Run twice
         // 1st run: Normal (null department)
-        $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
+        $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id,$rosterSetting);
 
         // 2nd run: Only for departments 75 and 36
         // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
-        $singleLineSlas = $this->rosterSetting->single_line_services ?? 0;
-        $this->repackSlasFromTRC($airportId, $date, $singleLineSlas);
-        $assigned_services = $this->rosterSetting->assigned_services ?? 0;
-        $this->allowedOverlappSla($airportId, $date, [$assigned_services]);
-        $this->leftdataFitToSecurityServices($airportId, $date, $department);
+        $singleLineSlas = $rosterSetting->single_line_services ?? 0;
+        $this->repackSlasFromTRC($airportId, $date, $singleLineSlas,$rosterSetting);
+        $assigned_services = $rosterSetting->assigned_services ?? 0;
+        $this->allowedOverlappSla($airportId, $date, [$assigned_services],$rosterSetting);
+        $this->leftdataFitToSecurityServices($airportId, $date, $department,$rosterSetting);
 
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
         $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
@@ -5130,11 +5134,11 @@ class StaffWatchController extends Controller
             'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
         ]);
     }
-    public function repackSlasFromTRC($airportId, $date, $singleLineSlas)
+    public function repackSlasFromTRC($airportId, $date, $singleLineSlas,$rosterSetting)
     {
-        $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
-        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
-        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
+        $maxGapMinutes = $rosterSetting->allowed_gap ?? 0;
+        $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+        $allowedOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0;
         // $maxGapMinutes = 120; // 2 hours max between SLAs
         // $maxRowDuration = 600; // 10 hours total duration
         // $allowedOverlap = 5; // 5 minutes max allowed overlap
@@ -6325,7 +6329,7 @@ class StaffWatchController extends Controller
     //         'message' => 'SLAs repacked into rows with logging of skipped/reprocessed items.',
     //     ]);
     // }
-    public function repackSlasFromRow400($airportId, $date, $department, $airline_id)
+    public function repackSlasFromRow400($airportId, $date, $department, $airline_id,$rosterSetting)
     {
         Log::info('Starting repackSlasFromRow400', [
             'airport_id' => $airportId,
@@ -6335,10 +6339,10 @@ class StaffWatchController extends Controller
         ]);
 
         $newRowStart = 1;
-        $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
-        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0;
-        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
-        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $maxGapMinutes = $rosterSetting->allowed_gap ?? 0;
+        $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0;
+        $allowedOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0;
+        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
         $priorityServices = [34, 35, 39];
 
         // Get all SLAs and group by flight number first
@@ -6851,20 +6855,20 @@ class StaffWatchController extends Controller
         $rowCount += 1; // Add 1 to the count
         return $rowCount;
     }
-    public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup, $airline_id)
+    public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup, $airline_id,$rosterSetting)
     {
         // Step 1: Ensure shifts are assigned
         // $this->assignShiftToStaffSequence($airportId, $date, $department, $airline_id);
         // $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id);
 
         if ($flightGroup) {
-            $this->repackSlasFromRow400($airportId, $date, $department, $airline_id);
+            $this->repackSlasFromRow400($airportId, $date, $department, $airline_id,$rosterSetting);
         } else {
             $this->sequencebytimeroster($airportId, $date, $department, $airline_id);
         }
 
-        $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
-        $this->checkOverlappingSequences($airportId, $date, $department, $airline_id);
+        $this->optimizeFlightGroupingWithGaps($airportId, $date, $department,$rosterSetting);
+        $this->checkOverlappingSequences($airportId, $date, $department, $airline_id,$rosterSetting);
 
         $newRows = $this->getNewlyCreatedRows();
 
@@ -6876,22 +6880,22 @@ class StaffWatchController extends Controller
 
         // // $this->generateBreaksForRows($airportId, $date, $department);
 
-        $this->updateShortRowsTo498($airportId, $date);
+        $this->updateShortRowsTo498($airportId, $date,$rosterSetting);
         // // $this->rowForEachSla($airportId, $date, $department);
         // $this->rowForlofo($airportId, $date);
         // // $this->moveLofosToOneRow($airportId, $date, $department);
         // // // $this->informationSlaBar($airportId, $date);
 
-        $this->makingBreakTime($airportId, $date, $department);
-        $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
+        $this->makingBreakTime($airportId, $date, $department,null,$rosterSetting);
+        $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department,$rosterSetting);
         // if ($flightGroup) {
-        $this->fitLeftData($airportId, $date, $department);
+        $this->fitLeftData($airportId, $date, $department,$rosterSetting);
         // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
-        $this->generateBreaksForRows($airportId, $date, $department);
+        $this->generateBreaksForRows($airportId, $date, $department,null,$rosterSetting);
 
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -7098,10 +7102,10 @@ class StaffWatchController extends Controller
             })),
         ]);
     }
-    public function reassignSpecificRowsToNewSequences1($airportId, $date, $department)
+    public function reassignSpecificRowsToNewSequences1($airportId, $date, $department,$rosterSetting)
     {
         $fromRows = [498];
-        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
 
         $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services'])
             ->whereNull('employee_id')
@@ -7121,10 +7125,10 @@ class StaffWatchController extends Controller
         $newRow = $lastRow + 1;
         $startingRow = $newRow;
         $currentRow = $startingRow;
-        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
-        $maxAllowedGap = $this->rosterSetting->allowed_gap ?? 0;
-        $minTotalRowDuration = $this->rosterSetting->minimum_duty_hours ?? 0;
-        $maxTotalRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0;
+        $allowedOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0;
+        $maxAllowedGap = $rosterSetting->allowed_gap ?? 0;
+        $minTotalRowDuration = $rosterSetting->minimum_duty_hours ?? 0;
+        $maxTotalRowDuration = $rosterSetting->maximum_duty_hours ?? 0;
         $minTerminalSwitchGap = 15;
 
         $rowAssignments = [];
@@ -7475,7 +7479,7 @@ class StaffWatchController extends Controller
     //         }
     //     }
     // }
-    public function allowedOverlappSla($airportId, $date, $department)
+    public function allowedOverlappSla($airportId, $date, $department,$rosterSetting)
     {
 
         $fromRows = [498];
@@ -7518,12 +7522,12 @@ class StaffWatchController extends Controller
         $startingRow = $newRow;
         $currentRow = $startingRow;
 
-        $maxAllowedGap = $this->rosterSetting->allowed_gap ?? 0;
-        $maxTotalRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
-        $minTotalRowDuration = $this->rosterSetting->minimum_duty_hours ?? 0;
+        $maxAllowedGap = $rosterSetting->allowed_gap ?? 0;
+        $maxTotalRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+        $minTotalRowDuration = $rosterSetting->minimum_duty_hours ?? 0;
 
         $allowedOverlap = 5;       // in minutes
-        $maxAllowedGap = 120;      // in minutes
+        // $maxAllowedGap = 120;      // in minutes
         // $minTotalRowDuration = 180; // in minutes (3 hours)
         // $maxTotalRowDuration = 540; // in minutes (9 hours)
         $minTerminalSwitchGap = 15; // in minutes
@@ -7598,13 +7602,13 @@ class StaffWatchController extends Controller
             }
         }
     }
-    public function fitLeftData($airportId, $date, $department)
+    public function fitLeftData($airportId, $date, $department,$rosterSetting)
     {
-        $maxOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
-        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // minutes
-        $maxGapToFit = $this->rosterSetting->allowed_gap / 2 ?? 0;; // minutes
+        $maxOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
+        $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // minutes
+        $maxGapToFit = $rosterSetting->allowed_gap / 2 ?? 0;; // minutes
         $rows = [498];
-        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
 
         Log::info("🔧 Starting fitLeftData", [
             'airport_id' => $airportId,
@@ -8165,9 +8169,9 @@ class StaffWatchController extends Controller
             ], 500);
         }
     }
-    public function checkOverlappingSequences($airportId, $date, $department, $airline_id)
+    public function checkOverlappingSequences($airportId, $date, $department, $airline_id,$rosterSetting)
     {
-        $allowedOverlapMinutes = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
+        $allowedOverlapMinutes = $rosterSetting->allowed_overlapping_minutes ?? 0;
 
         // Get ALL existing row numbers across all shifts first
         $allExistingRows = StaffSequence::where('airport_id', $airportId)
@@ -8333,8 +8337,8 @@ class StaffWatchController extends Controller
     }
     public function optimizeFlightGroupingWithGaps($airportId, $date, $department)
     {
-        $allowedOverlapMinutes = 5;
-        $maxAllowedGapMinutes = 120;
+        $allowedOverlapMinutes = $rosterSetting->allowed_overlapping_minutes ?? 0;
+        $maxAllowedGapMinutes = $rosterSetting->allowed_gap ?? 120;
 
         // Get all sequences for the date
         $allSequences = StaffSequence::with('slaService.airlineSla', 'flight.airline')
@@ -9420,9 +9424,9 @@ class StaffWatchController extends Controller
     //         'assigned_lofo_count' => count($lofoServices->whereNotNull('row'))
     //     ]);
     // }
-    public function generateBreaksForRows($airportId, $date, $department, $emp = null)
+    public function generateBreaksForRows($airportId, $date, $department, $emp = null,$rosterSetting = null)
     {
-        $breakTime = $this->rosterSetting->break_time ?? 0;
+        $breakTime = $rosterSetting->break_time ?? 0;
 
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -9646,13 +9650,13 @@ class StaffWatchController extends Controller
 
         return response()->json(['status' => 'Completed rows marked']);
     }
-    public function leftdataFitToSecurityServices($airportId, $date, $department)
+    public function leftdataFitToSecurityServices($airportId, $date, $department,$rosterSetting)
     {
-        $maxOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
-        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // minutes
-        $maxGapToFit = $this->rosterSetting->allowed_gap / 2 ?? 0;; // minutes
+        $maxOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
+        $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // minutes
+        $maxGapToFit = $rosterSetting->allowed_gap / 2 ?? 0;; // minutes
         $rows = [498];
-        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
 
         Log::info("🔧 Starting fitLeftData", [
             'airport_id' => $airportId,
@@ -10307,10 +10311,10 @@ class StaffWatchController extends Controller
         }
         return false;
     }
-    public function makingBreakTime($airportId, $date, $department, $strategy = null)
+    public function makingBreakTime($airportId, $date, $department, $strategy = null,$rosterSetting)
     {
         // If no strategy provided, use default
-        $selectedStrategy = $this->rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
+        $selectedStrategy = $rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
 
         // 1. Input Validation
         if (!$airportId || !$date) {
@@ -10347,7 +10351,7 @@ class StaffWatchController extends Controller
                 // Log::debug("makingBreakTime: Processing row $rowNumber", ['sla_count' => $slasInRow->count()]);
 
                 // 4. Check if the row already has a valid break
-                if ($this->rowHasValidBreak($slasInRow, $airportId)) {
+                if ($this->rowHasValidBreak($slasInRow, $airportId,$rosterSetting)) {
                     // Log::debug("makingBreakTime: Row $rowNumber already has a valid break.");
                     continue;
                 }
@@ -10361,7 +10365,8 @@ class StaffWatchController extends Controller
                     $airportId,
                     $date,
                     $rows,
-                    $selectedStrategy // Pass the selected strategy
+                    $selectedStrategy,
+                    $rosterSetting // Pass the selected strategy
                 );
                 if ($reassignmentResult['success']) {
                     $reassigned[] = $reassignmentResult['data'];
@@ -10488,7 +10493,7 @@ class StaffWatchController extends Controller
     /**
      * Checks if a sequence of SLAs already contains a valid break.
      */
-    private function rowHasValidBreak($slas, $airportId): bool
+    private function rowHasValidBreak($slas, $airportId,$rosterSetting): bool
     {
         $slas = $slas->sortBy('sla_time_in')->unique(function ($s) {
             return $s->sla_time_in . '-' . $s->sla_time_out . '-' . $s->terminal_name;
@@ -10509,7 +10514,7 @@ class StaffWatchController extends Controller
             if ($index < count($slas) - 1) {
                 $nextSla = $slas[$index + 1];
                 $gap = $this->calculateGap($sla, $nextSla);
-                $requiredGap = $this->getRequiredGap($sla->terminal_name, $nextSla->terminal_name, $airportId);
+                $requiredGap = $this->getRequiredGap($sla->terminal_name, $nextSla->terminal_name, $airportId,$rosterSetting);
 
                 if ($gap >= $requiredGap) {
                     // We found a gap long enough to be a break. Reset continuous work.
@@ -10530,9 +10535,9 @@ class StaffWatchController extends Controller
     /**
      * Attempts to reassign an SLA from a row to create a valid break.
      */
-    private function attemptReassignmentForRow($originalSlas, $originalRowNumber, $airportId, $date, &$allRows, $strategy = null)
+    private function attemptReassignmentForRow($originalSlas, $originalRowNumber, $airportId, $date, &$allRows, $strategy = null,$rosterSetting)
     {
-        $strategy = $this->rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
+        $strategy = $rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
 
         $viableCandidates = [];
         $sortedSlas = $originalSlas->sortBy('sla_time_in')->values();
@@ -10542,7 +10547,7 @@ class StaffWatchController extends Controller
         foreach ($originalSlas as $candidateSla) {
             $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
 
-            if ($this->rowHasValidBreak($testSLAs, $airportId)) {
+            if ($this->rowHasValidBreak($testSLAs, $airportId,$rosterSetting)) {
                 $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
                     ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
 
@@ -10617,9 +10622,9 @@ class StaffWatchController extends Controller
     /**
      * Fetches the required gap (break + travel time) between two terminals.
      */
-    private function getRequiredGap($currentTerminal, $nextTerminal, $airportId): int
+    private function getRequiredGap($currentTerminal, $nextTerminal, $airportId,$rosterSetting): int
     {
-        $break_time = $this->rosterSetting->break_time ?? 0;
+        $break_time = $rosterSetting->break_time ?? 0;
         $breakTimeRequired = $break_time - 5;
         if ($currentTerminal === $nextTerminal) {
             return $breakTimeRequired; // Minimum break time
@@ -11325,7 +11330,7 @@ class StaffWatchController extends Controller
                             }
                         }
                     }
-                    return true; 
+                    return true;
                 });
             
                 $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
@@ -11713,9 +11718,9 @@ class StaffWatchController extends Controller
     //         ]
     //     ]);
     // }
-    function updateShortRowsTo498($airportId, $date)
+    function updateShortRowsTo498($airportId, $date,$rosterSetting)
     {
-        $minimumHours = $this->rosterSetting->minimum_duty_hours ?? 0;
+        $minimumHours = $rosterSetting->minimum_duty_hours ?? 0;
 
         $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
             ->whereNotNull('row')

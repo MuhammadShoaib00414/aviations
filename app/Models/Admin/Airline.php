@@ -3,6 +3,7 @@
 namespace App\Models\Admin;
 
 use App\Models\Admin\Sla;
+use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -133,6 +134,12 @@ class Airline extends Model
     {
         return $this->hasMany(LibraryClosure::class, 'parent_id', 'id');
     }
+
+    public function setting()
+    {
+        return $this->hasOne(AirlineSetting::class);
+    }
+
     public function clientAirportMappings()
     {
         return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id', 'id');
