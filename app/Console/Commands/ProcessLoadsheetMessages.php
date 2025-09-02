@@ -37,9 +37,13 @@ class ProcessLoadsheetMessages extends Command
     {
        
         $today = Carbon::today();
-        $messages = Messages::where('message_type','LDS')->get();
-
+        $messages = Messages::where('message_type', 'LDS')
+        ->whereDate('created_at', $today)
+        ->get();
+    
+      
         $totalMessages = $messages->count();
+        // dd($totalMessages);
         $this->info("Found {$totalMessages} LDS messages to process");
         
         $processedCount = 0;
