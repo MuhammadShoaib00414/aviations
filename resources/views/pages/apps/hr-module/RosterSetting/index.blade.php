@@ -24,7 +24,7 @@
     <form id="roster-setting-form" method="post">
         @csrf
         <div class="row justify-content-between">
-            <div class="col-lg-3 col-sm-6 mt-4">
+            <div class="col-lg-3 col-sm-6 mt-4 ps-4">
                 <div class="form-group mb-3">
                     <label for="delay-tolerance">Airports</label>
                     <select name="selected_handling_airports[]" id="selected_handling_airports" class="form-control"
@@ -38,112 +38,312 @@
             <div class="col-3">
                 <!-- Save Changes Button -->
                 <button
-                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end mt-6">Save
+                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end my-3">Save
                     Changes <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
-        <div class="row">
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Allowed Gap (Mins)</label>
-                <input type="number" value="" name="allowed_gap" id="allowed_gap" class="input rounded h-25px">
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Shift Duty Timings</label>
             </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Minimum Duty Time (Mins)</label>
-                <input type="number" value="" name="minimum_duty_hours" id="minimum_duty_hours"
-                    class="input rounded h-25px">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Minimum Duty Time (Mins)</label>
+                    <input type="number" value="" name="minimum_duty_hours" id="minimum_duty_hours"
+                        class="input rounded h-25px">
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Maximum Duty Time (Mins)</label>
+                    <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
+                        class="input rounded h-25px">
+                </div>
+                <div class="col-2"></div>
+                <div class="col-lg-2 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Check Preffered Airline</label>
+                    <input class="form-check-input ms-2 mt-1" type="checkbox" id=" " name=" ">
+                </div>
+                <div class="col-lg-2 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Check Preffered Staff</label>
+                    <input class="form-check-input ms-2 mt-1" type="checkbox" id=" " name=" ">
+                </div>
             </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Maximum Duty Time (Mins)</label>
-                <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
-                    class="input rounded h-25px">
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Overlapping and Gaps</label>
             </div>
 
-            {{-- <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div> --}}
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Break Time (Mins)</label>
-                <input name="break_time" value="" id="break_time" class="input rounded h-25px">
-            </div>
-
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
-                <input type="number" value="" name="allowed_overlapping_minutes" id="allowed_overlapping_minutes"
-                    class="input rounded h-25px">
-            </div>
-
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Exclude Services</label>
-                <select autocomplete="off" class="input rounded h-25px" id="exclude_service_id"
-                    name="exclude_service_id[]" data-allow-clear="true" data-close-on-select="false"
-                    data-placeholder="Select Service" multiple="multiple">
-                    <option value="select-all">Select all</option>
-                    @foreach ($services as $service)
-                        <option value="{{ $service->id }}">
-                            {{ $service->abbr }}</option>
-                    @endforeach
-
-                </select>
-            </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Single Line Services</label>
-                <select autocomplete="off" class="input rounded h-25px" id="single_line_service_id"
-                    name="single_line_service_id[]" data-allow-clear="true" data-close-on-select="false"
-                    data-placeholder="Select Service" multiple="multiple">
-                    <option value="select-all">Select all</option>
-                    @foreach ($services as $service)
-                        <option value="{{ $service->id }}">
-                            {{ $service->abbr }}</option>
-                    @endforeach
-
-                </select>
-            </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Assigned Services</label>
-                <select autocomplete="off" class="input rounded h-25px" id="assigned_service_id"
-                    name="assigned_service_id">
-                    <option value="">Select Service</option>
-                    @foreach ($services as $service)
-                        <option value="{{ $service->id }}">
-                            {{ $service->abbr }}</option>
-                    @endforeach
-
-                </select>
-            </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Break Type</label>
-                <select autocomplete="off" class="input rounded h-25px" id="break_type" name="break_type">
-                    <option value="">Select Break Type</option>
-                    <option value="shortest">Shortest
-                    </option>
-                    <option value="most_isolated">Most
-                        Isolated</option>
-
-                </select>
-            </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2" for="">Overlapping Allowed (Mins)</label>
-                <div class="d-flex ms-2" style="gap:15px;">
-                    <div class="d-flex">
-                        <input class="h-25px" id="allowed_overlapping_yes" name="allowed_overlapping" type="radio"
-                            value="yes">
-                        <label for="allowed_overlapping_yes"
-                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Overlapping Allowed (Mins)</label>
+                    <div class="d-flex ms-2" style="gap:15px;">
+                        <div class="d-flex">
+                            <input class="h-25px" id="allowed_overlapping_yes" name="allowed_overlapping" type="radio"
+                                value="yes">
+                            <label for="allowed_overlapping_yes"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="h-25px" id="allowed_overlapping_no" name="allowed_overlapping" type="radio"
+                                value="no">
+                            <label for="allowed_overlapping_no"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+                        </div>
                     </div>
-                    <div class="d-flex">
-                        <input class="h-25px" id="allowed_overlapping_no" name="allowed_overlapping" type="radio"
-                            value="no">
-                        <label for="allowed_overlapping_no"
-                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
-                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
+                    <input type="number" value="" name="allowed_overlapping_minutes"
+                        id="allowed_overlapping_minutes" class="input rounded h-25px">
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Allowed Gap (Mins)</label>
+                    <input type="number" value="" name="allowed_gap" id="allowed_gap"
+                        class="input rounded h-25px">
                 </div>
 
             </div>
-            <div class="col-lg-3 col-sm-6 mt-6">
-                <label class="fs-7 mb-0 ms-2 d-block" for="">Group Flight</label>
-                <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight">
+        </div>
+        <div class="row px-1">
+            <div class="col-6">
+                <div class="tabLowerTrc1 rounded my-1 px-4 py-1">
+                    <div class="w-250px d-block">
+                        <label class="serviceHeading">Reporting Time Variance</label>
+                    </div>
+                    <div class="col-lg-8 col-sm-6 my-3">
+                        <div class="d-flex align-items-center">
+                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <div class="w-100">
+                                <label class="fs-7 mb-0 ms-2" for="">Reporting time before start of
+                                    SLA</label>
+                                <div class="d-flex">
+                                    <select class="input rounded h-25px me-3">
+                                        <option>LOFO</option>
+                                        <option>TRC</option>
+                                    </select>
+                                    <div class="d-flex">
+                                        <input type="text" name="text" autocomplete="off"
+                                            class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                                        <button class="button ms-1 border-0 bg-transparent">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="button border-0 bg-transparent px-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mt-4">
+                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <div>
+                                <label class="fs-7 mb-0 ms-2 d-block" for="">Reporting time before start of
+                                    duty</label>
+                                <input type="text" name="text" autocomplete="off"
+                                    class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+            <div class="col-6">
+                <div class="tabLowerTrc1 rounded my-1 px-4 py-1">
+                    <div class="w-250px d-block">
+                        <label class="serviceHeading">Release Time Variance</label>
+                    </div>
+                    <div class="col-lg-8 col-sm-6 my-3">
+                        <div class="d-flex align-items-center">
+                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <div class="w-100">
+                                <label class="fs-7 mb-0 ms-2" for="">Release time before start of
+                                    SLA</label>
+                                <div class="d-flex">
+                                    <select class="input rounded h-25px me-3">
+                                        <option>LOFO</option>
+                                        <option>TRC</option>
+                                    </select>
+                                    <div class="d-flex">
+                                        <input type="text" name="text" autocomplete="off"
+                                            class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                                        <button class="button ms-1 border-0 bg-transparent">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="button border-0 bg-transparent px-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mt-4">
+                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <div>
+                                <label class="fs-7 mb-0 ms-2 d-block" for="">Release time after end of shift
+                                    duty</label>
+                                <input type="text" name="text" autocomplete="off"
+                                    class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Break Management</label>
+            </div>
+            <div class="row">
+
+                {{-- <div class="col-lg-3 col-sm-6 my-3">
+    <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
+    <input name="" id="" class="input rounded h-25px">
+</div> --}}
+                {{-- <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Break Time (Mins)</label>
+                    <input name="break_time" value="" id="break_time" class="input rounded h-25px">
+                </div> --}}
+                <div class="col-lg-3 col-sm-6 mb-3 mt-4">
+                    <label class="fs-7 mb-1 ms-2" for="">Min duty time to allocate break</label>
+                    <input name="" value="" id="" class="input rounded h-25px">
+                </div>
+                <div class="col-lg-2 col-sm-6 mb-3 mt-4">
+                    <label class="fs-7 mb-1 ms-2" for="">Mandatory break After</label>
+                    <input name="" value="" id="" class="input rounded h-25px">
+                </div>
+
+                <div class="col-lg-4 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Break Type</label><button
+                        class="button ms-1 border-0 bg-transparent">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
+                    </button>
+                    <div class="d-flex">
+                        <select autocomplete="off" class="input rounded h-25px" id="" name="">
+                            <option value="">Select Break Type</option>
+                            <option>Mandatory
+                            </option>
+                            <option>Meal
+                            </option>
+                        </select>
+
+                        <input name="" value="" id="" class="input rounded h-25px ms-3"
+                            placeholder="Duration (Min)">
+                        <button class="button ms-1 border-0 bg-transparent">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                <path
+                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                        <button class="button border-0 bg-transparent px-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6mb-3 mt-4">
+                    <label class="fs-7 mb-1 ms-2" for="">Break Condition</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="break_type" name="break_type">
+                        <option value="">Select Break Condition</option>
+                        <option value="shortest">Shortest
+                        </option>
+                        <option value="most_isolated">Most
+                            Isolated</option>
+
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Line Mechanism</label>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Exclude SLAs</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="exclude_service_id"
+                        name="exclude_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Service" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($services as $service)
+                            <option value="{{ $service->id }}">
+                                {{ $service->abbr }}</option>
+                        @endforeach
+
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Single Line Services</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="single_line_service_id"
+                        name="single_line_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Service" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($services as $service)
+                            <option value="{{ $service->id }}">
+                                {{ $service->abbr }}</option>
+                        @endforeach
+
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Single Line Overlapping</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="assigned_service_id"
+                        name="assigned_service_id">
+                        <option value="">Select Service</option>
+                        @foreach ($services as $service)
+                            <option value="{{ $service->id }}">
+                                {{ $service->abbr }}</option>
+                        @endforeach
+
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Group SLA / Flight</label>
+                    <div class="d-flex ms-2" style="gap:15px;">
+                        <div class="d-flex">
+                            <input class="h-25px" id="group_flight" name="group_flight" type="radio" value="yes">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="h-25px" id="" name="" type="radio" value="no">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+                        </div>
+                    </div>
+                    {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
+                </div>
+            </div>
+        </div>
 
     </form>
 

@@ -122,10 +122,10 @@
                         <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
 
                     </tr>
                 </thead>
@@ -562,18 +562,43 @@
                             "data": "airline_icao",
                             "orderable": true,
                         },
+                        // {
+                        //     "data": "config_a",
+                        // },
+                        // {
+                        //     "data": "config_c",
+                        // },
+                        // {
+                        //     "data": "config_w",
+                        // },
+                        // {
+                        //     "data": "config_y",
+                        // },
                         {
                             "data": "config_a",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_a" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_c",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_c" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_w",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_w" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_y",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_y" data-id="${row.id}">${data}</span>`;
+                            }
                         },
+
                         {
                             data: 'body_type',
                         },
@@ -653,6 +678,55 @@
                 $('.copyToClipboard').on('click', function() {
                     ATtable.button('.buttons-copy').trigger();
                 });
+
+                // Edit Config Change
+                $('#aircraftTypeTable').on('click', '.editable-config', function() {
+                    var $span = $(this);
+                    var currentText = $span.text().trim();
+                    var currentValue = currentText.replace(/[^\d.-]/g, '');
+                    var column = $span.data('column');
+                    var id = $span.data('id');
+
+                    // Avoid multiple inputs
+                    if ($span.find('input').length) return;
+
+                    var $input = $(`
+                            <input type="text" class="form-control"value="${currentValue}"
+                                   style="min-width: 20px; width: auto; display: inline-block;">
+                        `);
+                    $span.html($input);
+                    $input.focus();
+
+                    $input.on('blur keydown', function(e) {
+                        if (e.type === 'blur' || e.key === 'Enter') {
+                            var newValue = $input.val().trim();
+
+                            // Ajax call to update the backend
+                            $.ajax({
+                                url: '/admin/aircraft-type/update-config',
+                                type: 'POST',
+                                data: {
+                                    _token: $('meta[name="csrf-token"]').attr('content'),
+                                    id: id,
+                                    column: column,
+                                    value: newValue
+                                },
+                                success: function(response) {
+                                    if (response.success) {
+                                        $('#flash-message-container').html(response.flasher);
+                                        $('#aircraftTypeTable').DataTable().ajax.reload();
+                                    }
+
+                                },
+                                error: function(err) {
+                                    alert('Update failed');
+                                    $span.text(currentValue); // Revert on error
+                                }
+                            });
+                        }
+                    });
+                });
+
 
 
                 // Flex Config Change
