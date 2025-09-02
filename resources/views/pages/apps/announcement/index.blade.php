@@ -731,46 +731,55 @@
                     }
                 });
 
-                $('#station_id').select2({
-                    dropdownParent: $('#addNewAnnouncement'),
+                
 
+                $('#station_id').select2({
                     dropdownAutoWidth: true,
+                    dropdownParent: $('#addNewAnnouncement'),
                     closeOnSelect: false
                 });
 
+                
                 $('#station_id').on('select2:select', function(e) {
                     const selectedValue = e.params.data.id;
                     const $select = $(this);
                     if (selectedValue === "select-all") {
 
-                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
-                            'selected',
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
                             true);
                         $select.trigger('change');
                         $select.select2("close");
                     }
                 });
 
+
                 $('#station_id').on('change', function() {
                     const $select = $(this);
                     const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.val()?.length || 0;
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
                     const allSelected = selectedOptions === allOptions.length;
 
                     if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true).text(
-                            "Unselect All");
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
                     } else {
-                        $select.find('option[value="select-all"]').prop('selected', false).text(
-                            "Select All");
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                     }
 
                     if (selectedOptions > 0) {
                         $select.next('span.select2').find('ul').html(
                             `<li class="select2-selection__choice">${selectedOptions} selected</li>`
                         );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
                     }
                 });
+
 
 
 
@@ -1210,7 +1219,7 @@
                         const $scrollBody = $('.dataTables_scrollBody');
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                     drawCallback: function(settings) {
+                    drawCallback: function(settings) {
                         var table = this.api();
                         table.column(0, {
                             order: 'applied'

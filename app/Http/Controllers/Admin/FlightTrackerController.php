@@ -369,6 +369,7 @@ class FlightTrackerController extends Controller
             return [];
 
         $airline_picture = $airline_name = '';
+        $record_airline_id = $airline->id;
         if ($airline) {
             $airline_picture = $airline->picture ?? '';
             $airline_name = $airline->name ?? '';
@@ -891,6 +892,7 @@ class FlightTrackerController extends Controller
             'flight_id'         => $schedule->flight_id,
             'notes'             => '',
             'logo'              => $airline_picture,
+            'id'                => $record_airline_id,
             'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
             'fltflt_no'         => $flight_info,
             'adep'              => $departureAirport,
@@ -925,8 +927,14 @@ class FlightTrackerController extends Controller
 
     public function flightTrackerHistory(Request $request, $id)
     {
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->where('active', 'Y')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('status', 'Active')->where('handling_airport', 1)->get();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->where('active', 'Y')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'name', 'iata_code', 'icao_code')->where('status', 'Active')->where('handling_airport', 1)->get();
 
 
         $flight_id          = $id;

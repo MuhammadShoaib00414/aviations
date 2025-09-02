@@ -147,7 +147,7 @@ class AircraftTypeController extends Controller
         $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
         $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
-            
+
         if ($request->ajax()) {
             $user = \Auth::user();
             $canEdit = $user->can('Aircraft Type Edit');
@@ -155,7 +155,7 @@ class AircraftTypeController extends Controller
 
             // Save User Page Activity
             $module = Module::where('name', 'Aircraft Type')->first();
-           
+
 
             SaveUserVisitActivity([
                 'moduleId' =>  $module->id,
@@ -175,6 +175,7 @@ class AircraftTypeController extends Controller
             $data = AircraftType::whereIn('airline_id',$AuthEmployeeAirlineIds)->with([
                 'aircraft:id,aircraft_type_id,flexi_config',
                 'airline:id,name,iata,icao',
+                'airline.setting.cabins:id,airline_setting_id,cabin_type,symbol'
             ])
                 ->select('aircraft_types.*')
                 ->where('aircraft_types.parent', 0)
@@ -197,21 +198,7 @@ class AircraftTypeController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                //
-                //                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
-                //
-                //                ->editColumn('icao', function ($row) {
-                //                    $icao = $row->icao;
-                //
-                //                    if (!$icao) {
-                //                        return '-';
-                //                    }
-                //
-                //
-                //                    return '
-                //                       <p class="w-30px mb-0 d-inline-flex"> ' . $icao . '</p>
-                //                    ';
-                //                })
+
 
                 ->editColumn('name', function ($row) {
                     return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->name ?: '-') . '</a>';
@@ -281,6 +268,64 @@ class AircraftTypeController extends Controller
                     ';
                 })
 
+
+                ->addColumn('config_a', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+
+                    $firstCabins = $cabins->where('cabin_type', 'First class');
+
+                    if ($row->config_a === null || $firstCabins->isEmpty()) {
+                        return '-';
+                    }
+
+
+                    $symbols = $firstCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_a;
+                })
+                ->addColumn('config_c', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $businessCabins = $cabins->where('cabin_type', 'Business class');
+
+                    if ($row->config_c === null || $businessCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $businessCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_c;
+                })
+                ->addColumn('config_w', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $premiumCabins = $cabins->where('cabin_type', 'Premium economy');
+
+                    if ($row->config_w === null || $premiumCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $premiumCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_w;
+                })
+                ->addColumn('config_y', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $economyCabins = $cabins->where('cabin_type', 'Economy class'); // 👈 lagta hai aapne galti se "Premium economy" likha tha
+
+                    if ($row->config_y === null || $economyCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $economyCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_y;
+                })
+
+
+
                 ->addColumn('count', fn($row) => $row->count)
 
                 ->addColumn('body_type', fn($row) => $row->body_type ?: '-')
@@ -323,6 +368,27 @@ class AircraftTypeController extends Controller
 
         return view('pages.apps.aircraft-type.index', $data);
     }
+
+    public function updateConfigValue(Request $request) {
+
+
+        if ($request->value == '-') {
+            return;
+        }
+
+        $aircraftType = AircraftType::findOrFail($request->id);
+        $aircraftType->{$request->column} = $request->value;
+        $aircraftType->save();
+
+        Flasher::addSuccess('Data updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+    }
+
 
 
 

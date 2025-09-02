@@ -289,7 +289,7 @@ class StaffWatchController extends Controller
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
                                 //     class='row fw-flight-item context-menu-three' 
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                'content' => "<div id='employee-{$employee->id}' 
+                                'content' => "<div id='employee-{$flight_id}' 
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='{$flight_id}' 
@@ -339,9 +339,11 @@ class StaffWatchController extends Controller
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
        
-        // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
-        // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
-        // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
+        $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
+        // dd(Auth::user()->id,$authEmployeeId);
+        
+        $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
         // dd($sla_flights, $airlines,$authEmployeeId);
 
         if ($sla_flights) {
@@ -360,8 +362,8 @@ class StaffWatchController extends Controller
                 if ($display) {
                     $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
                     $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
-                    $showDepartureTime      = Carbon::parse($scheduled_times['startTime']);
-                    $showArrivalTime        = Carbon::parse($scheduled_times['endTime']);
+                    $showDepartureTime  = Carbon::parse($scheduled_times['startTime']);
+                    $showArrivalTime    = Carbon::parse($scheduled_times['endTime']);
                     $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                     $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
                     $departure_count    = $sla_flight->dep_staff_req ?? 0;
@@ -1485,7 +1487,7 @@ class StaffWatchController extends Controller
                 $flight_end           = Carbon::parse($carbonDateOut);
                 $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
                 $displayArrivalTime   = Carbon::parse($roster_service->sla_time_in ?? 0)->format('H:i');
-                $displayDepartureTime = Carbon::parse($roster_service->sla_time_out ?? 0)->addSeconds(60)->format('H:i');
+                $displayDepartureTime = Carbon::parse($roster_service->sla_time_out ?? 0)->format('H:i');
                 $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
                 $displayStdSta        = "";
                 $service_type         = '';
@@ -2273,8 +2275,8 @@ class StaffWatchController extends Controller
                     $scheduled_times = $this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time, $sla_flight->arr_release_time, $sla_flight->departure_service, $sla_flight->arrival_service);
                 }
                 if ($display) {
-                    $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
-                    $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
+                    $departureTime      = Carbon::parse($scheduled_times['startTime']);
+                    $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                     $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                     $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
                     $departure_count    = $sla_flight->dep_staff_req ?? 0;
@@ -11301,9 +11303,32 @@ class StaffWatchController extends Controller
             foreach ($typesToTry as $type) {
                 // Get a fresh list of employees for this type
                 $eligibleEmployees = $employeeTypes[$type];
-// dd($eligibleEmployees);
-                // Filter only those who can handle all required services
-                $filtered = $eligibleEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
+                // dd($eligibleEmployees);
+                $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
+                    foreach ($employee->notAvailable as $na) {
+                        if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                            // If this date is inside unavailable range → exclude employee
+                            if (
+                                Carbon::parse($date)->between(
+                                    Carbon::parse($na->from_date_time),
+                                    Carbon::parse($na->to_date_time)
+                                )
+                            ) {
+                                return false; // employee is not available
+                            }
+                        }
+
+                        if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                            $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                            if (strtolower($na->days) === $currentDay) {
+                                return false;
+                            }
+                        }
+                    }
+                    return true; 
+                });
+            
+                $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
                         $match = $employee->staffAirlineServices
                             ->where('airport_id', $airportId)
