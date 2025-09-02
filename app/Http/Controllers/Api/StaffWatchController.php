@@ -289,10 +289,10 @@ class StaffWatchController extends Controller
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
                                 //     class='row fw-flight-item context-menu-three' 
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                'content' => "<div id='employee-{$flight_id}' 
+                                'content' => "<div id='employee-{$employee->id}' 
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
-                                    data-flight_id='{$flight_id}' 
+                                    data-flight_id='employee-{$flight_id}' 
                                     data-item='employee' data-airline_id='{$airline_id}' 
                                     data-sla_id='{$roster_service_data?->servicesairline?->airlineSla?->services->id}'
                                      data-service_id='{$roster_service->service_id}' 
@@ -339,11 +339,11 @@ class StaffWatchController extends Controller
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
        
-        $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
+        // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
         // dd(Auth::user()->id,$authEmployeeId);
         
-        $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
-        $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
+        // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
         // dd($sla_flights, $airlines,$authEmployeeId);
 
         if ($sla_flights) {
@@ -434,7 +434,7 @@ class StaffWatchController extends Controller
 
                             'className'     => $sla_flight->abbr,
 
-                            'content'       => "<div id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
+                            'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                         ];
                     }
