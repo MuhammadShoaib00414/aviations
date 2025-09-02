@@ -112,7 +112,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedColumns: {
-                    leftColumns: 6
+                    leftColumns: 4
                 },
                 initComplete: function() {
                     const $tableWrapper = $('#kt_table_handling_aircraft').closest(
