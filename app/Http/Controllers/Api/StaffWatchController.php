@@ -339,11 +339,11 @@ class StaffWatchController extends Controller
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
        
-        $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
+        // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
         // dd(Auth::user()->id,$authEmployeeId);
         
-        $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
-        $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
+        // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+        // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
         // dd($sla_flights, $airlines,$authEmployeeId);
 
         if ($sla_flights) {
