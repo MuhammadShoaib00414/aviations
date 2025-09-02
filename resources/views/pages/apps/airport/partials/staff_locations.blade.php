@@ -3,11 +3,14 @@
 </div>
 <div class="row mt-2">
     <div class="col searchCol">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-            data-bs-target="#addStaffLocation">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Staff Location
-        </button>
+        @can('Staff Location Create')
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                data-bs-target="#addStaffLocation">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add Staff Location
+            </button>
+        @endcan
+
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
@@ -294,14 +297,14 @@
                         searchable: false
                     },
                 ],
-                 drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(0, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    }
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             staffAirportTable.fixedHeader.adjust();
         }

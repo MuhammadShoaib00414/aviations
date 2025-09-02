@@ -16,6 +16,8 @@ use App\Exports\MonthlyFhrExport;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 
 use function Laravel\Prompts\select;
 use Maatwebsite\Excel\Facades\Excel;
@@ -23,8 +25,22 @@ use Maatwebsite\Excel\Facades\Excel;
 class MonthlyStaticsController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
+
+
     public function index(Request $request)
     {
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         // Save User Page Activity
 
@@ -38,11 +54,13 @@ class MonthlyStaticsController extends Controller
         ]);
 
         $handling = DB::table('airports')
+            ->whereIn('id', $AuthEmployeeAirportIds)
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
         $airlines = DB::table('airline')
             ->where('deleted_at', null)
+            ->whereIn('id', $AuthEmployeeAirlineIds)
             ->select('id', 'name', 'icao', 'iata')
             ->get();
         return view('pages.apps.occ.monthly-statics', [
@@ -53,7 +71,10 @@ class MonthlyStaticsController extends Controller
 
     public function getMonthlyStaticsData(Request $request)
     {
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
         if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
             return response()->json([
                 'error' => true,
@@ -394,9 +415,18 @@ class MonthlyStaticsController extends Controller
             'airport_iata' => $request->airport_iata,
             'singlemonth' => $request->singlemonth,
         ];
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',

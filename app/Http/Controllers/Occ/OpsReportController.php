@@ -13,9 +13,19 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightSequences;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 
 class OpsReportController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
         // Save User Page Activity
@@ -29,10 +39,17 @@ class OpsReportController extends Controller
             'path' => $request->path(),
         ]);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
-        $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
-        $flightno = FlightNumber::select('id', 'flight_info')->get();
-        $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'icao', 'iata')->get();
+        $flightno = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->select('id', 'flight_info')->get();
+        $handling = airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
         $yesterday = Carbon::yesterday()->format('Y-m-d');
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
 
@@ -46,6 +63,11 @@ class OpsReportController extends Controller
     }
     public function OpsReportData(Request $request)
     {
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         // dd($request->all());
         $filters = [
@@ -63,10 +85,15 @@ class OpsReportController extends Controller
             'airport_iata' => $request->airport_iata,
             'singlemonth' => $request->singlemonth,
         ];
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
 
         $flights = Flight::query()
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->where(function ($query) use ($AuthEmployeeAirportIds) {
+                $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',

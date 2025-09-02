@@ -14,10 +14,20 @@ use App\Models\Admin\Messages;
 use App\Http\Resources\FlightWatchModalResource;
 use App\Models\Admin\FlightDelays;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class FlightTrackerController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function index(Request $request)
     {
         // Save User Page Visit Activity
@@ -31,16 +41,25 @@ class FlightTrackerController extends Controller
             'path' => $request->path(),
         ]);
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->where('active', 'Y')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('status', 'Active')->where('handling_airport', 1)->get();
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'name', 'iata', 'icao')->where('active', 'Y')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'name', 'iata_code', 'icao_code')->where('status', 'Active')->where('handling_airport', 1)->get();
 
         return view('pages.apps.flight-tracker.index', compact('airlines', 'airports'));
     }
 
     public function flightMessages(Request $request)
     {
-        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $h_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
         $startDate          = Carbon::parse($request->get('start_date'));
         $endDate            = Carbon::parse($request->get('end_date'));
 
@@ -50,7 +69,10 @@ class FlightTrackerController extends Controller
 
         $flight_messages    = [];
 
-        $flightQuery    = Flight::with('departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
+        $flightQuery    = Flight::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->with('departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where('status', '!=', 'Remove')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
             ->where(function ($query) use ($h_airports) {
@@ -154,7 +176,12 @@ class FlightTrackerController extends Controller
 
     public function flightTrackerData(Request $request)
     {
-        $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $h_airports             = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
 
         // $currentDate            = Carbon::now();
         // $startOfDay             = $currentDate->startOfDay();
@@ -190,7 +217,10 @@ class FlightTrackerController extends Controller
         $arrival_flights_all    = [];
         $flights_all            = [];
 
-        $fsQuery        = FlightSequences::with('flight', 'departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
+        $fsQuery        = FlightSequences::whereIn('airline_id', $AuthEmployeeAirlineIds)->where(function ($query) use ($AuthEmployeeAirportIds) {
+            $query->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+        })->with('flight', 'departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->whereHas('flight', function ($query) {
                 $query->where('status', '!=', 'Remove');
             })

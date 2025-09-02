@@ -62,7 +62,9 @@
         <thead class="text-center h-20px">
             <tr class="">
                 <th rowspan="2" class="px-1 align-middle">Id</th>
-                <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Performance Data</th>
+                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Count</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                 <th rowspan="1" class="px-5 align-middle text-nowrap" colspan="{{ count($symbols) ?: 1 }}">Default
                     Configuration
@@ -75,8 +77,7 @@
                 <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                 <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
-                <th class="px-5 align-middle" nowrap="nowrap">Count</th>
+
                 <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                 <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
@@ -499,6 +500,58 @@
                 $("#aircraft_type_master_id").val(null).trigger('change');
                 $("#sub_fleet_id").val(null).trigger('change');
             });
+
+
+            // Cofig change
+
+            $('#kt_table_handling_aircraft').on('click', '.config-edit.editable', function () {
+                var $this = $(this);
+                var currentValue = $this.data('value');
+                var column = $this.data('column');
+                var rowId = $this.data('id');
+
+                // Create inline input
+                var $input = $('<input type="text" class="form-control form-control-sm" />')
+                    .val(currentValue)
+                    .css('width', '60px');
+
+                $this.replaceWith($input);
+                $input.focus();
+
+                // Save on blur / enter
+                $input.on('blur keypress', function (e) {
+                    if (e.type === 'blur' || e.which === 13) {
+                        var newValue = $input.val();
+
+                        if (newValue === '-') {
+                            // Do nothing, reset back
+                            $input.replaceWith('<span class="config-edit editable" data-id="'+rowId+'" data-column="'+column+'" data-value="'+currentValue+'">'+ currentValue +'</span>');
+                            return;
+                        }
+
+                        $.ajax({
+                            url: '/admin/aircraft-type/update-config',
+                            method: 'POST',
+                            data: {
+                                id: rowId,
+                                column: column,
+                                value: newValue,
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#kt_table_handling_aircraft').DataTable().ajax.reload();
+                                }
+                            },
+                            error: function () {
+                                alert('Update failed');
+                            }
+                        });
+                    }
+                });
+            });
+
 
 
 

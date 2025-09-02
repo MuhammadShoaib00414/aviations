@@ -128,15 +128,17 @@
             </a>
         </li>
     @endcan
+    @can('Permissions System Access View')
+        <li class="nav-item-inner ms-3" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+                href="#system-permissions" id="SystemPermissionTabBtn">
+                {{ __('System Access') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
 
-    <li class="nav-item-inner ms-3" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
-            href="#system-permissions" id="SystemPermissionTabBtn">
-            {{ __('System Access') }}
-            <span class="underline"></span>
-        </a>
-    </li>
 
 </ul>
 
@@ -187,9 +189,12 @@
         </div>
     @endcan
 
-    <div class="tab-pane fade" id="system-permissions" role="tabpanel">
-        @include('pages.apps.hr-module.staff-list.system-permission')
-    </div>
+    @can('Permissions System Access View')
+        <div class="tab-pane fade" id="system-permissions" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.system-permission')
+        </div>
+    @endcan
+
 </div>
 
 <script>

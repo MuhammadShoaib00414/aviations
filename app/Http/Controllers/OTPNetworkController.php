@@ -14,17 +14,31 @@ use App\Models\Admin\FlightDelays;
 use Illuminate\Support\Facades\DB;
 use App\Models\Admin\FlightSequences;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
+use Illuminate\Support\Facades\Auth;
 
 class OTPNetworkController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
 
     // OTP Network
     public function otpNetworkReport(Request $request)
     {
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
             ->where('status', 'Active')
@@ -69,6 +83,10 @@ class OTPNetworkController extends Controller
     public function filterOTPNetworkData(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         // Save User Page Activity
 
         $module = Module::where('name', 'Networks Dashboard')->first();
@@ -89,7 +107,7 @@ class OTPNetworkController extends Controller
         $startDate = null;
         $endDate = null;
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -109,6 +127,7 @@ class OTPNetworkController extends Controller
 
 
         $query = Flight::where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->whereNull('deleted_at')
@@ -409,8 +428,13 @@ class OTPNetworkController extends Controller
 
     public function otpByStationReport(Request $request)
     {
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
-        $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
+        $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
 
@@ -433,6 +457,9 @@ class OTPNetworkController extends Controller
 
     public function filterOTPStationData(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         $airlines = $request->input('airline', []);
         $airports = $request->input('airport', []);
@@ -442,7 +469,7 @@ class OTPNetworkController extends Controller
         $endDate = null;
 
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -462,6 +489,7 @@ class OTPNetworkController extends Controller
         ])->toArray();
 
         $query = Flight::where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->whereExists(function ($subQuery) {
@@ -719,6 +747,10 @@ class OTPNetworkController extends Controller
     {
         $type = $request->get('type');
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         // Save User Page Activity
 
         $module = Module::where('name', 'Networks Delayed Flights')->first();
@@ -730,9 +762,10 @@ class OTPNetworkController extends Controller
             'path' => 'otp-network-report/delayed-flights',
         ]);
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',
@@ -999,17 +1032,23 @@ class OTPNetworkController extends Controller
     public function otpByAirline(Request $request)
     {
         // dd($request->all());
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $startDate = Carbon::parse($request->date_from)->startOfDay();
         $endDate = Carbon::parse($request->date_to)->endOfDay();
         $type = $request->get('type');
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
         $handlingAirportIds = $handlingAirports->keys()->toArray();
 
         $flightData = Flight::where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->where(function ($query) use ($handlingAirportIds) {
