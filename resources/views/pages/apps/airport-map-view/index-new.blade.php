@@ -1089,7 +1089,7 @@
                     url: "{{ url('map-data') }}",
                     method: 'GET',
                     data: {
-                        // date: date,
+                        date: date,
                         // airport_id: airport_id
                     },
                     success: function(response) {
