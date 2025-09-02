@@ -16,7 +16,9 @@ use App\Models\Admin\Flight;
 use App\Models\Admin\FlightCommPDF;
 use App\Models\TRC;
 use App\Models\ZoneSeating;
-use App\Models\Admin\IMAPMsgs;
+use App\Models\Admin\Messages as AdminMessages;
+use App\libraries\LDSMessageParser;
+
 
 class ProcessLoadsheetMessageJob implements ShouldQueue
 {
@@ -29,9 +31,9 @@ class ProcessLoadsheetMessageJob implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param Messages $message
+     * @param AdminMessages $message
      */
-    public function __construct(IMAPMsgs $message)
+    public function __construct(AdminMessages $message)
     {
         $this->message = $message;
     }
@@ -39,6 +41,7 @@ class ProcessLoadsheetMessageJob implements ShouldQueue
    
     public function handle()
     {
-        createFlightSchedule($this->message);
+       $parsed_LDS = (new LDSMessageParser($this->message->message))->parse();
+       LDSHandler($parsed_LDS, $this->message, $this->message->message);
     }
 }

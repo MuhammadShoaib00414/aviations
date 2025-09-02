@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Crypt;
 class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+        // $is_unassigned = true;
         $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
         $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
@@ -128,7 +128,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$is_unassigned)
     {
         $jsonData = [];
         $is_unassigned = true;
@@ -137,7 +137,8 @@ class EmployeeAvailabilityService
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
 
-        foreach ($employee->leaves as $leave) {
+        foreach ($employee->approvedLeaves as $leave) {
+            $leaveTypeTitle = isset($leave->HRMleaveType) && isset($leave->HRMleaveType->title) ? $leave->HRMleaveType->title : "Leave";
             $leaveStart = Carbon::parse($leave->start_date);
             $leaveEnd   = Carbon::parse($leave->end_date);
 
@@ -179,7 +180,7 @@ class EmployeeAvailabilityService
                                         data-rmks='{$leave->leave_reason}' 
                                         data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>LEAVE</span>
+                                            <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
                                     </div>"
                 ];
@@ -190,7 +191,7 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
     {
         $jsonData = [];
         $is_unassigned = true;

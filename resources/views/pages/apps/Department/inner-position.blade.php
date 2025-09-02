@@ -111,7 +111,7 @@
                                 ❌
                             @endif
                         </td>
-                        <td class="text-center align-middle">{{ $position->type }}</td>
+                        <td class="text-center align-middle">{{ ucwords($position->type) }}</td>
                         <td class="text-center align-middle">
                             <!-- Show All Leave Requests Logic Here -->
                         </td>

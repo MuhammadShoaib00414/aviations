@@ -927,9 +927,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/save-employee-authorized-airport', [SystemAccessController::class, 'saveAuthAirport'])->name('SaveEmployeeAuthAirport');
             Route::get('/employee-authorized-airport-data', [SystemAccessController::class, 'EmployeeAuthAirportData'])->name('EmployeeAuthAirportData');
             Route::delete('/delete-employee-authorized-airport', [SystemAccessController::class, 'DeleteEmployeeAuthAirport'])->name('DeleteEmployeeAuthAirport');
+            Route::delete('/delete-multiple-employee-authorized-airport', [SystemAccessController::class, 'DeleteMultipleEmployeeAuthAirport'])->name('DeleteMultipleEmployeeAuthAirport');
             Route::post('/save-employee-authorized-airline', [SystemAccessController::class, 'saveAuthAirline'])->name('SaveEmployeeAuthAirline');
             Route::get('/employee-authorized-airline-data', [SystemAccessController::class, 'EmployeeAuthAirlineData'])->name('EmployeeAuthAirlineData');
             Route::delete('/delete-employee-authorized-airline', [SystemAccessController::class, 'DeleteEmployeeAuthAirline'])->name('DeleteEmployeeAuthAirline');
+            Route::delete('/delete-multiple-employee-authorized-airline', [SystemAccessController::class, 'DeleteMultipleEmployeeAuthAirline'])->name('DeleteMultipleEmployeeAuthAirline');
 
 
 

@@ -169,6 +169,7 @@ class LDSMessageParser
                         $data['traffic'] = (int) $matches[5];
                     
                 }
+                
 
                 // Parse aircraft type
                 if (preg_match('/B787-9UX/', $line, $matches)) {
@@ -230,6 +231,196 @@ class LDSMessageParser
                         'comp_5_type' => $matches[9],
                         'comp_5_weight' => (int) $matches[10]
                     ];
+                }
+
+                // Parse CMD loadsheet format patterns
+                // Parse flight header: AI2029/31     31AUG25
+                if (preg_match('/^([A-Z]{2}\d{4})\/(\d+)\s+(\d{2}[A-Z]{3}\d{2})$/', $line, $matches)) {
+                    $data['flight'] = $matches[1];
+                    $data['flight_day'] = $matches[2];
+                    $data['flight_date'] = $matches[3];
+                }
+
+                // Parse route and aircraft: DEL FRA VT-TSO   2/11
+                if (preg_match('/^([A-Z]{3})\s+([A-Z]{3})\s+([A-Z0-9\-]+)\s+(\d+)\/(\d+)$/', $line, $matches)) {
+                    $data['from'] = $matches[1];
+                    $data['to'] = $matches[2];
+                    $data['aircraft'] = $matches[3];
+                    $data['crew'] = $matches[4] . '/' . $matches[5];
+                }
+
+                // Parse ZFW: ZFW 161158 MAX 172000  L
+                if (preg_match('/ZFW\s+(\d+)\s+MAX\s+(\d+)(?:\s+([A-Z]))?/', $line, $matches)) {
+                    $data['zfw'] = (int) $matches[1];
+                    $data['zfw_max'] = (int) $matches[2];
+                    $data['zfw_adj'] = isset($matches[3]) ? $matches[3] : '';
+                }
+
+                // Parse TOF: TOF 56570
+                if (preg_match('/TOF\s+(\d+)/', $line, $matches)) {
+                    $data['tof'] = (int) $matches[1];
+                }
+
+                // Parse TOW: TOW 217728 MAX 233917
+                if (preg_match('/TOW\s+(\d+)\s+MAX\s+(\d+)/', $line, $matches)) {
+                    $data['tow'] = (int) $matches[1];
+                    $data['tow_max'] = (int) $matches[2];
+                }
+
+                // Parse TIF: TIF 48826
+                if (preg_match('/TIF\s+(\d+)/', $line, $matches)) {
+                    $data['tif'] = (int) $matches[1];
+                }
+
+                // Parse LAW: LAW 168902 MAX 192776
+                if (preg_match('/LAW\s+(\d+)\s+MAX\s+(\d+)/', $line, $matches)) {
+                    $data['law'] = (int) $matches[1];
+                    $data['law_max'] = (int) $matches[2];
+                }
+
+                // Parse UNDLD: UNDLD 10842
+                if (preg_match('/UNDLD\s+(\d+)/', $line, $matches)) {
+                    $data['undld'] = (int) $matches[1];
+                }
+
+                // Parse PAX: PAX/26/20/247 TTL 296
+                if (preg_match('/PAX\/(\d+)\/(\d+)\/(\d+)\s+TTL\s+(\d+)/', $line, $matches)) {
+                    $data['pax_1'] = (int) $matches[1];
+                    $data['pax_2'] = (int) $matches[2];
+                    $data['pax_3'] = (int) $matches[3];
+                    $data['pax_total'] = (int) $matches[4];
+                }
+
+                // Parse PAX details: PAX 293 PLUS 3
+                if (preg_match('/PAX\s+(\d+)\s+PLUS\s+(\d+)/', $line, $matches)) {
+                    $data['pax_count'] = (int) $matches[1];
+                    $data['pax_plus'] = (int) $matches[2];
+                }
+
+                // Parse seat distribution: A26 B20 C108 D139
+                if (preg_match('/A(\d+)\s+B(\d+)\s+C(\d+)\s+D(\d+)/', $line, $matches)) {
+                    $data['seat_a'] = (int) $matches[1];
+                    $data['seat_b'] = (int) $matches[2];
+                    $data['seat_c'] = (int) $matches[3];
+                    $data['seat_d'] = (int) $matches[4];
+                }
+
+                // Parse SEATROW TRIM
+                if (preg_match('/SEATROW TRIM/', $line)) {
+                    $data['seatrow_trim'] = true;
+                }
+
+                // Parse RADIO
+                if (preg_match('/RADIO/', $line)) {
+                    $data['radio'] = true;
+                }
+
+                // Parse station details: FRA FRE 3642 POS    0 BAG 7353 TRA    0
+                if (preg_match('/([A-Z]{3})\s+FRE\s+(\d+)\s+POS\s+(\d+)\s+BAG\s+(\d+)\s+TRA\s+(\d+)/', $line, $matches)) {
+                    $data['station'] = $matches[1];
+                    $data['fre'] = (int) $matches[2];
+                    $data['pos'] = (int) $matches[3];
+                    $data['bag'] = (int) $matches[4];
+                    $data['tra'] = (int) $matches[5];
+                }
+
+                // Parse SI CAPT: SI CAPT. BARRETTO LIONEL
+                if (preg_match('/SI CAPT\.\s+([A-Za-z\s]+)/', $line, $matches)) {
+                    $data['captain'] = trim($matches[1]);
+                }
+
+                // Parse PREPARED BY: PREPARED BY ABU HURERAH/SHAIKH LC-095
+                if (preg_match('/PREPARED BY\s+([A-Za-z\/\s]+)\s+([A-Z0-9\-]+)/', $line, $matches)) {
+                    $data['prepared_by'] = trim($matches[1]);
+                    $data['prepared_by_code'] = trim($matches[2]);
+                }
+
+                // Parse phone number: 9624729798
+                if (preg_match('/^(\d{10,15})$/', $line, $matches)) {
+                    $data['phone'] = $matches[1];
+                }
+
+                // Parse DOW: DOW 127799
+                if (preg_match('/DOW\s+(\d+)/', $line, $matches)) {
+                    $data['dow'] = (int) $matches[1];
+                }
+
+                // Parse SERVICE WEIGHT ADJUSTMENT
+                if (preg_match('/SERVICE WEIGHT ADJUSTMENT WEIGHT\/INDEX/', $line)) {
+                    $data['service_weight_adjustment'] = true;
+                }
+
+                // Parse ADD
+                if (preg_match('/ADD/', $line)) {
+                    $data['add'] = true;
+                }
+
+                // Parse potable water: FRA POTABLE WATER 1058   4.5
+                if (preg_match('/([A-Z]{3})\s+POTABLE WATER\s+(\d+)\s+([\d\.]+)/', $line, $matches)) {
+                    $data['potable_water_station'] = $matches[1];
+                    $data['potable_water_weight'] = (int) $matches[2];
+                    $data['potable_water_index'] = (float) $matches[3];
+                }
+
+                // Parse DEDUCTIONS
+                if (preg_match('/DEDUCTIONS/', $line)) {
+                    $data['deductions'] = true;
+                }
+
+                // Parse potable water deduction: FRA POTW 75% 264    1.2-
+                if (preg_match('/([A-Z]{3})\s+POTW\s+(\d+)%\s+(\d+)\s+([\d\.]+)-/', $line, $matches)) {
+                    $data['potw_station'] = $matches[1];
+                    $data['potw_percentage'] = (int) $matches[2];
+                    $data['potw_weight'] = (int) $matches[3];
+                    $data['potw_index'] = (float) $matches[4];
+                }
+
+                // Parse LOAD IN CPTS: LOAD IN CPTS 0/0 1/2604 2/3020 3/3074 4/2994 5/422
+                if (preg_match('/LOAD IN CPTS\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)/', $line, $matches)) {
+                    $data['cpt_0'] = (int) $matches[1];
+                    $data['cpt_0_weight'] = (int) $matches[2];
+                    $data['cpt_1'] = (int) $matches[3];
+                    $data['cpt_1_weight'] = (int) $matches[4];
+                    $data['cpt_2'] = (int) $matches[5];
+                    $data['cpt_2_weight'] = (int) $matches[6];
+                    $data['cpt_3'] = (int) $matches[7];
+                    $data['cpt_3_weight'] = (int) $matches[8];
+                    $data['cpt_4'] = (int) $matches[9];
+                    $data['cpt_4_weight'] = (int) $matches[10];
+                    $data['cpt_5'] = (int) $matches[11];
+                    $data['cpt_5_weight'] = (int) $matches[12];
+                }
+
+                // Parse PANTRY CODE: PANTRY CODE  NON ULR
+                if (preg_match('/PANTRY CODE\s+([A-Z\s]+)/', $line, $matches)) {
+                    $data['pantry_code'] = trim($matches[1]);
+                }
+
+                // Parse NOTOC: NOTOC: NO
+                if (preg_match('/NOTOC:\s+([A-Z]+)/', $line, $matches)) {
+                    $data['notoc'] = $matches[1];
+                }
+
+                // Parse ALL WEIGHTS IN KGS
+                if (preg_match('/ALL WEIGHTS IN KGS/', $line)) {
+                    $data['weights_in_kgs'] = true;
+                }
+
+                // Parse BW: BW  122562
+                if (preg_match('/BW\s+(\d+)/', $line, $matches)) {
+                    $data['bw'] = (int) $matches[1];
+                }
+
+                // Parse CREW EFFECT: CREW EFFECT  1249 / 0.3 -
+                if (preg_match('/CREW EFFECT\s+(\d+)\s+\/\s+([\d\.]+)\s*-/', $line, $matches)) {
+                    $data['crew_effect_weight'] = (int) $matches[1];
+                    $data['crew_effect_index'] = (float) $matches[2];
+                }
+
+                // Parse PANTRY EFFECT: PANTRY EFFECT  3194 / 0
+                if (preg_match('/PANTRY EFFECT\s+(\d+)\s+\/\s+([\d\.]+)/', $line, $matches)) {
+                    $data['pantry_effect_weight'] = (int) $matches[1];
+                    $data['pantry_effect_index'] = (float) $matches[2];
                 }
 
                 // Parse balance and seating conditions section
@@ -582,7 +773,7 @@ class LDSMessageParser
 
             if (preg_match($pattern, $line, $matches)) {
                 $data['flight'] = trim($matches['flight']);
-                $data['date'] = trim($matches['date']);
+                $data['flight_date'] = trim($matches['date']);
                 $data['from_to'] = trim($matches['from_to']);
                 $data['etd'] = trim($matches['etd']);
                 $data['a_c_reg'] = trim($matches['a_c_reg']);
