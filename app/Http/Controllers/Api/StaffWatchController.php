@@ -6895,7 +6895,7 @@ class StaffWatchController extends Controller
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
-        $this->generateBreaksForRows($airportId, $date, $department,$rosterSetting);
+        $this->generateBreaksForRows($airportId, $date, $department,null,$rosterSetting);
 
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -10351,7 +10351,7 @@ class StaffWatchController extends Controller
                 // Log::debug("makingBreakTime: Processing row $rowNumber", ['sla_count' => $slasInRow->count()]);
 
                 // 4. Check if the row already has a valid break
-                if ($this->rowHasValidBreak($slasInRow, $airportId)) {
+                if ($this->rowHasValidBreak($slasInRow, $airportId,$rosterSetting)) {
                     // Log::debug("makingBreakTime: Row $rowNumber already has a valid break.");
                     continue;
                 }
@@ -10493,7 +10493,7 @@ class StaffWatchController extends Controller
     /**
      * Checks if a sequence of SLAs already contains a valid break.
      */
-    private function rowHasValidBreak($slas, $airportId): bool
+    private function rowHasValidBreak($slas, $airportId,$rosterSetting): bool
     {
         $slas = $slas->sortBy('sla_time_in')->unique(function ($s) {
             return $s->sla_time_in . '-' . $s->sla_time_out . '-' . $s->terminal_name;
@@ -10514,7 +10514,7 @@ class StaffWatchController extends Controller
             if ($index < count($slas) - 1) {
                 $nextSla = $slas[$index + 1];
                 $gap = $this->calculateGap($sla, $nextSla);
-                $requiredGap = $this->getRequiredGap($sla->terminal_name, $nextSla->terminal_name, $airportId);
+                $requiredGap = $this->getRequiredGap($sla->terminal_name, $nextSla->terminal_name, $airportId,$rosterSetting);
 
                 if ($gap >= $requiredGap) {
                     // We found a gap long enough to be a break. Reset continuous work.
@@ -10547,7 +10547,7 @@ class StaffWatchController extends Controller
         foreach ($originalSlas as $candidateSla) {
             $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
 
-            if ($this->rowHasValidBreak($testSLAs, $airportId)) {
+            if ($this->rowHasValidBreak($testSLAs, $airportId,$rosterSetting)) {
                 $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
                     ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
 
@@ -10622,9 +10622,9 @@ class StaffWatchController extends Controller
     /**
      * Fetches the required gap (break + travel time) between two terminals.
      */
-    private function getRequiredGap($currentTerminal, $nextTerminal, $airportId): int
+    private function getRequiredGap($currentTerminal, $nextTerminal, $airportId,$rosterSetting): int
     {
-        $break_time = $this->rosterSetting->break_time ?? 0;
+        $break_time = $rosterSetting->break_time ?? 0;
         $breakTimeRequired = $break_time - 5;
         if ($currentTerminal === $nextTerminal) {
             return $breakTimeRequired; // Minimum break time
