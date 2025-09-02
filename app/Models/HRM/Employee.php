@@ -15,7 +15,7 @@ use SebastianBergmann\CodeCoverage\Percentage;
 class Employee extends Model
 {
     use SoftDeletes;
-    
+
     protected $table = 'hrm_employees';
     protected $fillable = [
         'user_id',
@@ -424,6 +424,10 @@ class Employee extends Model
     public function leaves(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Leave::class, 'employee_id');
+    }
+    public function approvedLeaves(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Leave::class, 'employee_id')->where('status', 'Approved');
     }
     public function notAvailable(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

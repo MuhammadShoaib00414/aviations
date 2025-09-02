@@ -8,6 +8,16 @@ class SlaDurationService
 {
     public function calculateTotalDurationWithNewSla($row, $newSlaTimeIn, $newSlaTimeOut, $date, $airport)
     {
+        if ($row == 498) {
+            return [
+                'success' => true,
+                'totalDuration' => 0, 
+                'details' => [
+                    'message' => 'Row Moved skipped from duty time check'
+                ]
+            ];
+        }
+    
         $slas = StaffSequence::where('date',$date)
         ->where('airport_id',$airport)
         ->where('row', $row)->get();
