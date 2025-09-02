@@ -770,7 +770,7 @@
 
             try {
                 isModalOpen = true;
-                
+
                 // Abort any previous popup request
                 if (popupController) popupController.abort();
                 popupController = new AbortController();
@@ -966,7 +966,7 @@
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
-        
+
         async function customMethod(date, airline = [], airport = [], rangeChange = false) {
             const loading = $("#loading-fleetwatch-data");
             loading.show();
@@ -1085,8 +1085,8 @@
                 data: null,
                 title: "DEP",
                 className: "text-nowrap",
-                render: data => data.update_atd == 1 
-                    ? `<span style='color:blue'>${data.dep_time}</span>` 
+                render: data => data.update_atd == 1
+                    ? `<span style='color:blue'>${data.dep_time}</span>`
                     : data.dep_time
             },
             {
@@ -1133,16 +1133,16 @@
                 data: null,
                 title: "ARR",
                 className: "text-nowrap",
-                render: data => data.update_ata == 1 
-                    ? `<span style='color:blue'>${data.arr_time}</span>` 
+                render: data => data.update_ata == 1
+                    ? `<span style='color:blue'>${data.arr_time}</span>`
                     : data.arr_time
             },
             {
                 data: "flt_info",
                 title: "FLT INFO",
                 className: "text-nowrap p-2 text-start",
-                render: data => data === "Cancelled" 
-                    ? "<span style='color:red'>Cancelled</span>" 
+                render: data => data === "Cancelled"
+                    ? "<span style='color:red'>Cancelled</span>"
                     : data
             }
         ];
@@ -1162,7 +1162,7 @@
                     type: "GET",
                     dataType: "JSON",
                     url: baseUrl + "/api/flight-watch/ajax-get-flights",
-                    data: { airline, airport, start_date: start_visible_time, end_date: end_visible_time }
+                    data: { airline, airport, start_date: start_visible_time, end_date: end_visible_time ,  user_id: user_id,}
                 });
 
                 // Messages request
@@ -1170,7 +1170,7 @@
                     type: "GET",
                     dataType: "JSON",
                     url: baseUrl + "/api/flight-watch/get-flight-messages",
-                    data: { start_date: start_visible_time, end_date: end_visible_time }
+                    data: { start_date: start_visible_time, end_date: end_visible_time , user_id: user_id}
                 });
 
                 // Push both to currentAjaxRequests for abort tracking
@@ -1250,12 +1250,12 @@
         $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function (e) {
             const targetId = $(e.target).attr('href');
             const tabPane = $(targetId);
-            
+
             // Check if this is a lazy loading placeholder
             if (tabPane.find('.lazy-loading-placeholder').length > 0) {
                 const flightId = getCurrentFlightId();
                 const tabType = getTabTypeFromId(targetId);
-                
+
                 if (flightId && tabType) {
                     loadTabContent(flightId, tabType, targetId);
                 }
@@ -1303,7 +1303,7 @@
         function loadTabContent(flightId, tabType, targetId) {
             const tabPane = $(targetId);
             const placeholder = tabPane.find('.lazy-loading-placeholder');
-            
+
             // Show loading state
             placeholder.html(`
                 <div class="spinner-border text-primary" role="status">

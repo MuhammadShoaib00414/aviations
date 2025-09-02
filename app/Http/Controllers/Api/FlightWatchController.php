@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\CKIN;
+use App\Models\EmployeeAuthorizedAirport;
+use App\Models\EmployeeAuthorizedAirline;
 use DateTime;
 use App\Models\TRC;
 use App\Models\User;
@@ -38,6 +40,7 @@ use App\Models\Admin\FlightDayPairing;
 use Illuminate\Support\Facades\Cache;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\AutoScheduleLog;
+use App\Models\Employee;
 
 use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\FlightWatchModalResource;
@@ -57,11 +60,18 @@ class FlightWatchController extends Controller
 
     public function getFlightMessagesByDate(Request $request)
     {
-        $h_airports = Cache::remember('h_airports', 3600, function() {
-            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        });
+        $employeeID = Employee::where('user_id', $request->user_id)->select('user_id', 'id')->first()->id;
 
-        // $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $AuthEmployeeAirportIds  = EmployeeAuthorizedAirport::where('employee_id', $employeeID)->pluck('airport_id')->toArray();
+        $AuthEmployeeAirlineIds  = EmployeeAuthorizedAirline::where('employee_id', $employeeID)
+            ->pluck('airline_id')
+            ->toArray();
+
+//        $h_airports = Cache::remember('h_airports', 3600, function() {
+//            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//        });
+
+         $h_airports = $AuthEmployeeAirportIds;
         $currentDate = Carbon::now();
         $dateRange = [
             'start' => Carbon::parse($request->get('start_date', $currentDate->copy()->startOfDay())),
@@ -86,6 +96,11 @@ class FlightWatchController extends Controller
             ])
             ->whereHas('flight', fn($query) => $query->where('status', '!=', 'Removed'))
             ->whereHas('airline')
+            ->whereIn('airline_id',$AuthEmployeeAirlineIds)
+            ->where(function ($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
             ->where(function($query) use ($dateRange) {
                 $query->whereBetween('scheduled_arrival_time', [$dateRange['start'], $dateRange['end']])
                       ->orWhereBetween('scheduled_departure_time', [$dateRange['start'], $dateRange['end']]);
@@ -165,9 +180,19 @@ class FlightWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
-        $h_airports = Cache::remember('h_airports', 3600, function() {
-            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        });
+        $employeeID = Employee::where('user_id', $request->user_id)->select('user_id', 'id')->first()->id;
+
+        $AuthEmployeeAirportIds  = EmployeeAuthorizedAirport::where('employee_id', $employeeID)->pluck('airport_id')->toArray();
+        $AuthEmployeeAirlineIds  = EmployeeAuthorizedAirline::where('employee_id', $employeeID)
+            ->pluck('airline_id')
+            ->toArray();
+
+
+//        $h_airports = Cache::remember('h_airports', 3600, function() {
+//            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//        });
+
+        $h_airports = $AuthEmployeeAirportIds;
 
         // $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::now();
@@ -189,6 +214,7 @@ class FlightWatchController extends Controller
             ])
             ->whereHas('flight')
             ->whereHas('airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                       ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
@@ -631,10 +657,17 @@ class FlightWatchController extends Controller
 
     public function getFlights(Request $request)
     {
-        $h_airports = Cache::remember('h_airports', 3600, function() {
-            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        });
-        // $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $employeeID = Employee::where('user_id', $request->user_id)->select('user_id', 'id')->first()->id;
+
+        $AuthEmployeeAirportIds  = EmployeeAuthorizedAirport::where('employee_id', $employeeID)->pluck('airport_id')->toArray();
+        $AuthEmployeeAirlineIds  = EmployeeAuthorizedAirline::where('employee_id', $employeeID)
+            ->pluck('airline_id')
+            ->toArray();
+
+//        $h_airports = Cache::remember('h_airports', 3600, function() {
+//            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+//        });
+         $h_airports = $AuthEmployeeAirportIds;
         $currentDate = Carbon::now();
         $startOfDay = $currentDate->startOfDay();
         $endOfDay = $currentDate->copy()->endOfDay();
@@ -660,6 +693,11 @@ class FlightWatchController extends Controller
             $query->where('status', '!=', 'Removed');
         })
         ->whereHas('airline')
+        ->whereIn('airline_id',  $AuthEmployeeAirlineIds)
+        ->where(function ($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+        })
         ->where(function ($query) use ($startDate, $endDate) {
             $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                   ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
@@ -1331,10 +1369,10 @@ private function calculateFlightInfo($schedule)
     public function getOptimizedFlightPopup(Request $request)
     {
         $flight_id = $request->get('flightId');
-        
+
         // Generate cache key for this specific flight popup
         $cacheKey = "flight_popup_{$flight_id}";
-        
+
         return Cache::remember($cacheKey, 300, function () use ($flight_id, $request) {
             $view = $this->fetchOptimizedFlightPopupData($flight_id, $request);
             // Render the view to HTML string to avoid serialization issues
@@ -1349,7 +1387,7 @@ private function calculateFlightInfo($schedule)
     {
         // Define current_flight_id for the view
         $current_flight_id = $flight_id;
-        
+
         // Cache handling airports for 1 hour
         $h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -1398,7 +1436,7 @@ private function calculateFlightInfo($schedule)
                 ->get()
                 ->toArray();
         });
-        
+
         // Convert array back to Collection for Blade template compatibility
         $flight_messages = collect($flight_messages);
 
@@ -1407,14 +1445,14 @@ private function calculateFlightInfo($schedule)
         $flight_delays = Cache::remember($delaysCacheKey, 300, function () use ($flight_id) {
             $delays = FlightDelays::where('flight_id', $flight_id)->get();
             $processed = [];
-            
+
             foreach ($delays as $delay) {
-                if (!isset($processed[$delay->delay_code]) || 
+                if (!isset($processed[$delay->delay_code]) ||
                     $processed[$delay->delay_code]->created_at < $delay->created_at) {
                     $processed[$delay->delay_code] = $delay;
                 }
             }
-            
+
             return $processed;
         });
 
@@ -1505,7 +1543,7 @@ private function calculateFlightInfo($schedule)
     public function clearFlightPopupCache(Request $request): JsonResponse
     {
         $flight_id = $request->get('flightId');
-        
+
         if ($flight_id) {
             Cache::forget("flight_popup_{$flight_id}");
             Cache::forget("flight_messages_{$flight_id}");
@@ -1519,7 +1557,7 @@ private function calculateFlightInfo($schedule)
             }
             Cache::forget('flight_popup_cache_keys');
         }
-        
+
         return response()->json(['success' => true, 'message' => 'Flight popup cache cleared']);
     }
 
@@ -1596,7 +1634,7 @@ private function calculateFlightInfo($schedule)
             "airports"          =>  $airports,
             // "aircraft_types"    =>  $aircraftTypes,
             // "flight_numbers"    =>  $flight_numbers,
-        ];   
+        ];
         return response()->json($data);
 
     }
@@ -2011,7 +2049,7 @@ private function calculateFlightInfo($schedule)
 
                 foreach ($flightsToUpdate as $flightSeqToUpdate) {
                     $flightSeq = FlightSequences::where('flight_id', $flightSeqToUpdate['id'])->first();
-                    
+
                     if (!empty($flightSeq)) {
                         // ✅ Existing sequence - prepare for update
                         $sequencesToUpdate[] = [
@@ -2035,7 +2073,7 @@ private function calculateFlightInfo($schedule)
                         $h_airport = in_array($flightSeqToUpdate['departure_airport_id'], $h_airports)
                             ? $flightSeqToUpdate['departure_airport_id']
                             : (in_array($flightSeqToUpdate['arrival_airport_id'], $h_airports) ? $flightSeqToUpdate['arrival_airport_id'] : 0);
-                            
+
                         $flightSequence = FlightSequences::where('airline_id', $flightSeqToUpdate['airline_id'])
                             ->where('scheduled_arrival_time', '<', $flightSeqToUpdate['scheduled_departure_time'])
                             ->where(function ($q) use ($h_airport) {
@@ -2044,7 +2082,7 @@ private function calculateFlightInfo($schedule)
                             })
                             ->orderByDesc('scheduled_arrival_time')
                             ->first();
-                            
+
                         $sequencesToInsert[] = [
                             'flight_id'                => $flightSeqToUpdate['id'],
                             'airline_id'               => $flightSeqToUpdate['airline_id'],
@@ -2103,10 +2141,10 @@ private function calculateFlightInfo($schedule)
                         ]
                     );
                 }
-                
+
             }
 
-            
+
 
             if ($createdCount > 0 || $updatedCount > 0) {
                 DB::commit();
@@ -2175,7 +2213,7 @@ private function calculateFlightInfo($schedule)
             }
             $departure_airport_id = $flight_number->departure_airport_id ?? null;
             $arrival_airport_id = $flight_number->arrival_airport_id ?? null;
-            
+
             $from               =   $request->from_ms;
             $to                 =   $request->to_ms;
             $period             =   $request->period;
@@ -2188,8 +2226,8 @@ private function calculateFlightInfo($schedule)
             $createdCount = 0;
             $updatedCount = 0;
             if (count($from) > 0) {
-                for ($i=0; $i < count($from); $i++) { 
-                    
+                for ($i=0; $i < count($from); $i++) {
+
                     $periodDays     =   $period[$i];
                     $std_time       =   $std[$i];
                     $sta_time       =   $sta[$i];
@@ -2233,7 +2271,7 @@ private function calculateFlightInfo($schedule)
                                 ->first();
 
                             $flightCreate = "";
-                            
+
                             if (!$flightExist) {
                                 $flightCreate = Flight::create([
                                     'airline_id'               => $airline->id,
@@ -2303,7 +2341,7 @@ private function calculateFlightInfo($schedule)
                                 $createdCount++;
                             }
 
-                            
+
                         }
                     } //end foreach loop
 
@@ -3366,14 +3404,14 @@ private function calculateFlightInfo($schedule)
     public function getOptimizedFlightInfo(Request $request)
     {
         $flightId = $request->get('flightId');
-        
+
         if (!$flightId) {
             return response()->json(['error' => 'Flight ID is required'], 400);
         }
 
         // Cache key for this specific flight's info
         $cacheKey = "optimized_flight_info_{$flightId}";
-        
+
         return Cache::remember($cacheKey, 300, function () use ($flightId, $request) {
             return $this->fetchOptimizedFlightInfoData($flightId, $request);
         });
@@ -3516,7 +3554,7 @@ private function calculateFlightInfo($schedule)
     public function clearFlightInfoCache(Request $request): JsonResponse
     {
         $flightId = $request->get('flightId');
-        
+
         if (!$flightId) {
             return response()->json(['error' => 'Flight ID is required'], 400);
         }
@@ -6115,7 +6153,7 @@ private function calculateFlightInfo($schedule)
 
                 // Cache airline lookup
                 $airlineKey = $columns["l_airline_code"];
-                
+
                 $deletedAirline = Airline::select('id')->where('iata', $airlineKey)->orWhere('icao', $airlineKey)->onlyTrashed()->first();
                 if ($deletedAirline) {
                     continue;
@@ -6637,7 +6675,7 @@ private function calculateFlightInfo($schedule)
     {
         // Cache key based on request parameters
         $cacheKey = $this->generateCacheKey($request);
-        
+
         return Cache::remember($cacheKey, 300, function () use ($request) {
             return $this->fetchOptimizedFlightData($request);
         });
@@ -6651,7 +6689,7 @@ private function calculateFlightInfo($schedule)
             'airline' => $request->get('airline'),
             'airport' => $request->get('airport')
         ];
-        
+
         return 'optimized_flights_' . md5(serialize($params));
     }
 
@@ -6720,16 +6758,16 @@ private function calculateFlightInfo($schedule)
 
         foreach ($flightSchedules as $schedule) {
             $flightData = $this->processFlightSchedule($schedule, $hAirports, $startDate, $endDate);
-            
+
             if ($flightData) {
                 $allFlights[] = $flightData;
-                
-                if (in_array($schedule->arrival_airport_id, $hAirports) && 
+
+                if (in_array($schedule->arrival_airport_id, $hAirports) &&
                     Carbon::parse($schedule->scheduled_arrival_time)->between($startDate, $endDate)) {
                     $arrivalFlights[] = $flightData;
                 }
-                
-                if (in_array($schedule->departure_airport_id, $hAirports) && 
+
+                if (in_array($schedule->departure_airport_id, $hAirports) &&
                     Carbon::parse($schedule->scheduled_departure_time)->between($startDate, $endDate)) {
                     $departureFlights[] = $flightData;
                 }
@@ -6809,7 +6847,7 @@ private function calculateFlightInfo($schedule)
     private function calculateOptimizedDepartureTime($schedule): string
     {
         $flight = $schedule->flight;
-        
+
         if ($flight->atd) {
             return '<span style="color: #000000;">' . $this->formatTime($flight->atd) . '</span>';
         } elseif ($flight->etd) {
@@ -6817,14 +6855,14 @@ private function calculateFlightInfo($schedule)
         } elseif ($flight->std) {
             return '<span style="color: #000000;">' . $this->formatTime($flight->std) . '</span>';
         }
-        
+
         return '<span style="color: #000000;">' . $this->formatTime($schedule->scheduled_departure_time) . '</span>';
     }
 
     private function calculateOptimizedArrivalTime($schedule): string
     {
         $flight = $schedule->flight;
-        
+
         if ($flight->ata) {
             return '<span style="color: #000000;">' . $this->formatTime($flight->ata) . '</span>';
         } elseif ($flight->eta) {
@@ -6832,7 +6870,7 @@ private function calculateFlightInfo($schedule)
         } elseif ($flight->sta) {
             return '<span style="color: #000000;">' . $this->formatTime($flight->sta) . '</span>';
         }
-        
+
         return '<span style="color: #000000;">' . $this->formatTime($schedule->scheduled_arrival_time) . '</span>';
     }
 
@@ -6847,7 +6885,7 @@ private function calculateFlightInfo($schedule)
             $std = Carbon::parse($flight->std);
             $etd = Carbon::parse($flight->etd);
             $depDelay = $std->diffInMinutes($etd, false);
-            
+
             if ($depDelay > 0) {
                 $delays[] = "D+{$depDelay}";
                 $delayTime = "+{$depDelay}";
@@ -6862,7 +6900,7 @@ private function calculateFlightInfo($schedule)
             $sta = Carbon::parse($flight->sta);
             $eta = Carbon::parse($flight->eta);
             $arrDelay = $sta->diffInMinutes($eta, false);
-            
+
             if ($arrDelay > 0) {
                 $delays[] = "A+{$arrDelay}";
             } elseif ($arrDelay < 0) {
@@ -6889,7 +6927,7 @@ private function calculateFlightInfo($schedule)
             $std = Carbon::parse($flight->std);
             $atd = Carbon::parse($flight->atd);
             $delay = $std->diffInMinutes($atd, false);
-            
+
             if ($delay > 0) {
                 $info[] = "D+{$delay}";
             } elseif ($delay < 0) {
@@ -6918,14 +6956,14 @@ private function calculateFlightInfo($schedule)
     public function clearCache(): JsonResponse
     {
         Cache::forget('h_airports');
-        
+
         // Clear all optimized flight cache keys
         $keys = Cache::get('optimized_flight_cache_keys', []);
         foreach ($keys as $key) {
             Cache::forget($key);
         }
         Cache::forget('optimized_flight_cache_keys');
-        
+
         return response()->json([
             'success' => true,
             'message' => 'Flight watch cache cleared successfully'
@@ -6946,7 +6984,7 @@ private function calculateFlightInfo($schedule)
             'cache_size' => $this->getCacheSize(),
         ];
 
-        $hitRate = $stats['total_requests'] > 0 ? 
+        $hitRate = $stats['total_requests'] > 0 ?
             round(($stats['cache_hits'] / $stats['total_requests']) * 100, 2) : 0;
 
         return response()->json([
@@ -6962,7 +7000,7 @@ private function calculateFlightInfo($schedule)
     public function getEndpointStats(): JsonResponse
     {
         $endpointStats = Cache::get('flight_watch_endpoint_stats', []);
-        
+
         return response()->json([
             'success' => true,
             'endpoints' => $endpointStats
@@ -6983,14 +7021,14 @@ private function calculateFlightInfo($schedule)
     {
         $flightId = $request->get('flightId');
         $tabType = $request->get('tabType');
-        
+
         if (!$flightId || !$tabType) {
             return response()->json(['error' => 'Flight ID and tab type are required'], 400);
         }
 
         // Cache key for this specific tab content
         $cacheKey = "lazy_tab_content_{$flightId}_{$tabType}";
-        
+
         return Cache::remember($cacheKey, 300, function () use ($flightId, $tabType) {
             return $this->fetchLazyTabContent($flightId, $tabType);
         });

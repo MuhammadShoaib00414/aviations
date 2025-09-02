@@ -773,7 +773,16 @@ class FlightCommController extends Controller
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
-        $flightNbr = FlightNumber::get();
+
+
+        $flightNbr = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->where(function ($q) use ($AuthEmployeeAirportIds) {
+                $q->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
+                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
+            })
+            ->orderBy('flight_info', 'asc')
+           ->get();
+
         $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->get();
         $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->get();
 
