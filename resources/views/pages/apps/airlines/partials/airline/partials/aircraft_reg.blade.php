@@ -755,7 +755,7 @@
                             {{--                                </div> --}}
                             {{--                            </div> --}}
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px">Aircraft ICAO</label>
                                 <div class="input-group ms-6" id="type">
                                     <select id="aircraftICAO" data-control="select2" class="input rounded">
@@ -764,7 +764,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px">Aircraft IATA</label>
                                 <div class="input-group ms-6" id="type">
                                     <select id="aircraftIATA" data-control="select2" class="input rounded">
@@ -775,7 +775,7 @@
 
 
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px">Owner Operator</label>
                                 <div class="input-group ms-6">
 
@@ -792,7 +792,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px">Body Type</label>
                                 <div class="input-group ms-6">
                                     <select class="input rounded" id="air_body_type" name="body_type"
@@ -804,7 +804,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px">Sub Fleet</label>
                                 <div class="input-group ms-6" id="type">
                                     <select id="subfleet_id" data-control="select2" class="input rounded">
@@ -819,11 +819,11 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-150px"><b>Default Configuration</b></label>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 @forelse($symbols as $item)
                                     <div class="col-lg-3">
                                         <label class="w-150px"
@@ -841,7 +841,7 @@
                             </div>
 
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class=" w-125px">Flexi Config
                                 </label>
                                 <div class="form-check form-switch ms-4">
