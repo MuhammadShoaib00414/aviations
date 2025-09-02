@@ -4111,38 +4111,10 @@ class StaffWatchController extends Controller
             ], 404);
         }
 
-        // Mapping abbr => row
-        $abbrToRow = [
-            'TRC'     => 499,
-            'LOFO'    => 498,
-            'CKIN'    => 497,
-            'GATE'    => 496,
-            'C-COOR'  => 495,
-            'B-COOR'  => 494,
-            'ARR-A'   => 493,
-            'LDCL'    => 492,
-            'GBAG'    => 491,
-            'SVC-C'   => 490,
-            'TKTG'    => 489,
-            'SECG'    => 488,
-            'ASVC'    => 487,
-            'TRC-2'   => 486,
-            'CKIN-2'  => 485,
-            'ADMN'    => 484,
-            'SPVR'    => 483,
-            'QH-CKI'  => 482,
-        ];
-
         $abbr = $staffSequence->slaService->abbr;
 
-        if (!isset($abbrToRow[$abbr])) {
-            return response()->json([
-                'success' => false,
-                'message' => "No row mapping found for abbreviation: {$abbr}",
-            ], 400);
-        }
 
-        $rowValue = $abbrToRow[$abbr];
+        $rowValue = 498;
 
         $staffSequence->update([
             'employee_id' => null,
@@ -4212,11 +4184,15 @@ class StaffWatchController extends Controller
                     ->where('service_id', $staffSequence->slaService->airlineSla->service_id);
             })
             ->exists();
+        $rowAssigneIn = StaffSequence::where('employee_id', $employee_id)
+            ->where('date', \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString())
+            ->where('airport_id', (string)$airport_id)
+            ->value('row');
 
         if ($serviceMatch) {
             $staffSequence->update([
                 'employee_id' => $employee_id,
-                'row'         => $row ?? $staffSequence->row, // update row if provided, otherwise keep old
+                'row'         => $rowAssigneIn ?? $staffSequence->row,
             ]);
 
             $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
