@@ -121,7 +121,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-number-verify')->everyTwoHours();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
-
+        $schedule->command('loadsheet:process')->everyFifteenMinutes();
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
         // $schedule->command('send:delay-notifications')->everyMinute();
