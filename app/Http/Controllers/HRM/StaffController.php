@@ -3494,6 +3494,11 @@ class StaffController extends Controller
     public function profiles($id)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $id = Crypt::decrypt($id);
         $edit_user_id = $id;
 
@@ -3506,7 +3511,8 @@ class StaffController extends Controller
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-        $airlines = Airline::where('deleted_at', null)->orderBy('name', 'asc')->select('id', 'name', 'iata', 'icao')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->where('deleted_at', null)->orderBy('name', 'asc')->select('id', 'name', 'iata', 'icao')->get();
+        $allAirlines = Airline::where('deleted_at', null)->orderBy('name', 'asc')->select('id', 'name', 'iata', 'icao')->get();
 
         // Get Attach License IDs against current Employee
 
@@ -3577,8 +3583,8 @@ class StaffController extends Controller
         //            $query->where('handling_airport', 1);
         //        })->with('airports')->get();
 
-        $airportData = Airport::select('id', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
+        $airportData = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'iata_code', 'icao_code')
+            ->whereIn('handling_airport', [1, 2])->get();
 
 
         //        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -3626,13 +3632,13 @@ class StaffController extends Controller
             }
         }
 
-        $handlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
+        $handlingairports = DB::table('airports')->whereIn('id', $AuthEmployeeAirportIds)->select('id', 'iata_code', 'icao_code')
             ->orderBy('iata_code', 'asc')
             ->where('handling_airport', 1)->get();
 
         $AllHandlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
             ->orderBy('iata_code', 'asc')
-            ->whereIn('handling_airport', [1,2])->get();
+            ->whereIn('handling_airport', [1, 2])->get();
 
 
 
@@ -3850,6 +3856,7 @@ class StaffController extends Controller
                 'BidExist',
                 "services",
                 'AllHandlingairports',
+                'allAirlines'
             )
             //
 
@@ -4240,7 +4247,14 @@ class StaffController extends Controller
 
     public function getEmployeeAirlineAirports(Request $request, $id)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('employee_id', $id)
             ->get();
 

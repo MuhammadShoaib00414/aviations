@@ -844,7 +844,7 @@
                 "data-department_id": flightItem.getAttribute("data-department_id") || null,
                 "departuretime": flightItem.getAttribute("data-departuretime") || null,
                 "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
-                "flight_id": flightItem.getAttribute("id") || null,
+                "flight_id": flightItem.getAttribute("data-flight_id") || null,
                 "type": flightItem.getAttribute("data-type") || null,
                 "airport_id": jQuery('#airport').val(),
                 "roster_client_id": flightItem.getAttribute("data-roster_service_client_id") || null,

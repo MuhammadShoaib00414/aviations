@@ -47,12 +47,12 @@
                             <td>{{$percentageCount}}%</td>
                         </tr>
                         <tr>
-                            <td class="fw-bold text-start" colspan="2">Flights with no ATD </td>
+                            <td class="fw-bold text-start" colspan="3">Flights with no ATD </td>
                             <td>{{ $other }}</td>
                         </tr>
 
                         <tr>
-                            <td class="fw-bold text-start" colspan="2">Grand Total</td>
+                            <td class="fw-bold text-start" colspan="3">Grand Total</td>
                             <td>{{ $totalCount + $totalCount }}  </td>
 
                         </tr>

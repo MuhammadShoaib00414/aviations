@@ -10,11 +10,22 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\HRM\StaffAirlineSla;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class StaffServiceController extends Controller
 {
+
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     // public function airline_service(Request $request)
     // {
     //     $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
@@ -171,6 +182,11 @@ class StaffServiceController extends Controller
         $allSlas = Sla::all();
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC', 'SECS', 'ASVC', 'SECG', 'ACCS'];
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $orderByCase = "CASE ";
         foreach ($selectedServices as $index => $abbr) {
             $orderByCase .= "WHEN abbr = '$abbr' THEN $index ";
@@ -182,6 +198,8 @@ class StaffServiceController extends Controller
         // dd($services);
         // Get all assigned rows for this employee
         $staffAirports = StaffAirport::with(['airport', 'airline'])
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('employee_id', $employeeId)
             ->get();
 

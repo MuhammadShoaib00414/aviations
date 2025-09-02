@@ -71,6 +71,17 @@
                                     </div>
                                 </form>
                             @endcan
+                            <div class="col-sm-5 d-flex align-items-center ps-9">
+                                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                                    flight-for="Live" type="checkbox" id="selectAllAirportCheckbox" aria-label="Select All">
+                                <label class="fs-5 mt-n2" for="selectAllAirportCheckbox">Select All</label>
+                                @can('Permissions System Access Authorized Airports Delete')
+                                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                                        id="deleteAllCheckedAuthAirport">Delete
+                                        selected Authorized Airport</button>
+                                @endcan
+
+                            </div>
 
                             <div class="row">
                                 <div class="col-xl-12">
@@ -79,6 +90,7 @@
                                             id="AuthAirportTable">
                                             <thead>
                                                 <tr>
+                                                    <th class="">Sel</th>
                                                     <th class="align-middle">No</th>
                                                     <th class="align-middle">IATA</th>
                                                     <th class="align-middle">ICAO</th>
@@ -119,7 +131,7 @@
                                                         data-allow-clear="true" id="permission-airline-select"
                                                         multiple="multiple">
                                                         <option value="select-all" class="airline-option">select all</option>
-                                                        @foreach ($airlines as $airline)
+                                                        @foreach ($allAirlines as $airline)
                                                             <option value="{{ $airline->id }}" class="airline-option"
                                                                 data-icao="{{ $airline->icao }}"
                                                                 data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
@@ -145,7 +157,18 @@
                                     </div>
                                 </form>
                             @endcan
+                            <div class="col-sm-5 d-flex align-items-center ps-9">
+                                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                                    flight-for="Live" type="checkbox" id="selectAllAirlineCheckbox"
+                                    aria-label="Select All">
+                                <label class="fs-5 mt-n2" for="selectAllAirlineCheckbox">Select All</label>
+                                @can('Permissions System Access Authorized Airlines Delete')
+                                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                                        id="deleteAllCheckedAuthAirline">Delete
+                                        selected Authorized Airport</button>
+                                @endcan
 
+                            </div>
 
 
 
@@ -157,6 +180,7 @@
                                             id="AuthAirlineTable">
                                             <thead>
                                                 <tr>
+                                                    <th class="">Sel</th>
                                                     <th class="align-middle">No</th>
                                                     <th class="align-middle">Name</th>
                                                     <th class="align-middle">ICAO</th>
@@ -254,9 +278,7 @@
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
+
                     ajax: {
                         url: "{{ route('hr.EmployeeAuthAirportData') }}",
                         data: {
@@ -265,6 +287,10 @@
                         type: 'GET',
                     },
                     columns: [{
+
+                            data: 'sel',
+                            name: 'sel'
+                        }, {
                             data: 'DT_RowIndex',
                             searchable: false,
                             sortable: true,
@@ -320,6 +346,9 @@
                         type: 'GET',
                     },
                     columns: [{
+                            data: 'sel',
+                            name: 'sel'
+                        }, {
                             data: 'DT_RowIndex',
                             searchable: false,
                             sortable: true,
@@ -347,6 +376,49 @@
 
                 });
             }
+
+            $('#selectAllAirportCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-airport-checkbox"]').prop('checked', isChecked);
+            });
+
+            $('#deleteAllCheckedAuthAirport').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-airport-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one airport to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected airports?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.DeleteMultipleEmployeeAuthAirport') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                AuthAirport();
+                                $('#selectAllAirportCheckbox').prop('checked', false)
+
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+                }
+            });
 
             $(document).on('click', '#AuthAirlineTabBtn', function() {
                 AuthAirline();
@@ -462,6 +534,49 @@
                         },
                         error: function() {
                             alert('Error deleting record!');
+                        }
+                    });
+                }
+            });
+
+            $('#selectAllAirlineCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-airline-checkbox"]').prop('checked', isChecked);
+            });
+
+            $('#deleteAllCheckedAuthAirline').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-airline-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one airline to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected airlines?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.DeleteMultipleEmployeeAuthAirline') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                AuthAirline();
+                                $('#selectAllAirlineCheckbox').prop('checked', false)
+
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
                         }
                     });
                 }

@@ -76,6 +76,12 @@
                 justify-content: space-between;
                 margin-top: 10px;
             }
+            #all_flights tr,
+            #departure_all tr,
+            #flightMessages tr,
+            #arrival_all tr {
+                height: 40px !important;
+            }
         </style>
     @endpush
 
@@ -796,11 +802,11 @@
                 var flightColumns = [{
                         "data": null,
                         "title": "Airline",
-                        className: "p-2 text-center",
+                        className: "p-2",
                         "render": function(data) {
                             var url = "/storage/airline_img/" + data.logo;
-                            var airlineUrl = "/admin/airline-list?id=" + data.id +
-                                "&mode=edit"; // Adjust as needed
+                            var airlineUrl = "/admin/airlines/list/" + data.id +
+                                "?mode=edit"; // Adjust as needed
 
                             return '<a target="_blank" href="' + airlineUrl + '">' +
                                 '<img class="mw-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
@@ -1337,10 +1343,10 @@
                                 {
                                     "data": null,
                                     "title": "Airline",
-                                    className: "p-2 text-center",
+                                    className: "p-2 ",
                                     "render": function(data) {
                                         var url = baseUrl + "storage/airline_img/" + data.logo;
-                                        return "<img class='ops-airline-logo w-60px mt-n1' src='" +
+                                        return "<img class='ops-airline-logo mw-75px mh-35px' src='" +
                                             url +
                                             "' alt='Airline Logo'/>";
                                     }
