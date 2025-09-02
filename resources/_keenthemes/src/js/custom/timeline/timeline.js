@@ -513,6 +513,7 @@ function drawVisualization() {
                 dataType: "JSON",
                 url: baseUrl + "/api/flight-watch/ajax-get-range",
                 data: {
+                    user_id:user_id,
                     airport_id: airportIDs,
                     airline_id: airlineIDs,
                     start_date: moment(dates.start).format("YYYY-MM-DD HH:mm:ss"),
@@ -592,6 +593,7 @@ function updateTimeline () {
             dataType: "JSON",
             url: baseUrl + "/api/flight-watch/ajax-get-range",
             data: {
+                user_id: user_id,
                 airport_id: airportIDs,
                 airline_id: airlineIDs,
                 start_date: start_visible_time,
@@ -667,6 +669,7 @@ async function loadiTimelineToCache() {
                 dataType: "JSON",
                 url: baseUrl + "/api/flight-watch/ajax-get-range",
                 data: {
+                    user_id:user_id,
                     start_date: formattedDate + " 00:00:00",
                     end_date: formattedDate + " 23:59:59",
                 }

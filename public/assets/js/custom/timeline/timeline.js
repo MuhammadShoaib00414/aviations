@@ -592,6 +592,7 @@ function updateTimeline () {
             dataType: "JSON",
             url: baseUrl + "/api/flight-watch/ajax-get-range",
             data: {
+                user_id: user_id,
                 airport_id: airportIDs,
                 airline_id: airlineIDs,
                 start_date: start_visible_time,
