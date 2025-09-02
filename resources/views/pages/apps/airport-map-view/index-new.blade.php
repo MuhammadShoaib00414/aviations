@@ -1004,7 +1004,7 @@
                 }
                 loadMapDataInterval = setInterval(function() {
                     loadMapData();
-                }, 30000); // 50 seconds
+                }, 30000); // 30 seconds
             }
 
             function loadFlights(updateOnly = false) {
@@ -1129,10 +1129,18 @@
 
             // Function to clear existing map data
             function clearMapData() {
-                // Remove all trajectory lines
+                // Remove all trajectory lines and waypoint markers from both systems
                 allTrajectoryLines.forEach(t => {
                     if (t.line && map.hasLayer(t.line)) {
                         map.removeLayer(t.line);
+                    }
+                });
+                
+                // Also remove from trajectoryLinesForMap system
+                Object.keys(trajectoryLinesForMap).forEach(key => {
+                    const line = trajectoryLinesForMap[key];
+                    if (line && map.hasLayer(line)) {
+                        map.removeLayer(line);
                     }
                 });
 
@@ -1160,12 +1168,10 @@
                 trajectoryLinesForMap = {};
                 trajectoryVisibilityForMap = {};
 
-                console.log('Map data cleared successfully');
             }
 
             // Function to update existing aircraft positions when new data arrives
             function updateAircraftPositions() {
-                console.log('Updating aircraft positions with new flight data...');
 
                 flightData.forEach(function(point, index) {
                     const flightId = point.flight_position?.flight_id || `flight_${index}`;
@@ -1217,11 +1223,9 @@
             function addAircraftMarkersToMap() {
                 // Check if we have flight data
                 if (!flightData || flightData.length === 0) {
-                    console.log('No flight data to display on map');
                     return;
                 }
 
-                console.log('Adding', flightData.length, 'aircraft to map');
 
                 flightData.forEach(function(point, index) {
                     if (point.flight_position?.lat && point.flight_position?.lon) {
@@ -1733,6 +1737,12 @@
                         item.classList.remove('leftPanelItemActive');
                     });
 
+                    allTrajectoryLines.forEach(t => {
+                        if (t.line && map.hasLayer(t.line)) {
+                            map.removeLayer(t.line);
+                        }
+                    });
+
                     return;
                 }
 
@@ -1756,11 +1766,19 @@
                         }
                     }
                 });
-
-                // Remove all trajectory lines
+                
+                // Remove from allTrajectoryLines array
                 allTrajectoryLines.forEach(t => {
                     if (t.line && map.hasLayer(t.line)) {
                         map.removeLayer(t.line);
+                    }
+                });
+                
+                // Also remove from trajectoryLinesForMap system
+                Object.keys(trajectoryLinesForMap).forEach(key => {
+                    const line = trajectoryLinesForMap[key];
+                    if (line && map.hasLayer(line)) {
+                        map.removeLayer(line);
                     }
                 });
 
@@ -1808,15 +1826,46 @@
                         duration: 1
                     });
 
-                    // Show selected flight's trajectory
+                    // Show selected flight's trajectory (both trajectory lines and waypoint markers)
                     const flightTrajectories = allTrajectoryLines.filter(t => t.flightId === flight_id);
                     flightTrajectories.forEach(t => {
                         if (t.line) {
                             map.addLayer(t.line);
                         }
                     });
+                    
+                    // Also show from trajectoryLinesForMap system
+                    if (trajectoryLinesForMap[flight_id]) {
+                        map.addLayer(trajectoryLinesForMap[flight_id]);
+                    }
+                    
+                    // Show waypoint markers for this flight
+                    Object.keys(trajectoryLinesForMap).forEach(key => {
+                        if (key.startsWith(flight_id + '_waypoint_')) {
+                            map.addLayer(trajectoryLinesForMap[key]);
+                        }
+                    });
                 }
             }
+            
+            // Test function to debug trajectory removal
+            window.testTrajectoryRemoval = function(flightId) {
+                
+                // Try to remove all trajectories
+                allTrajectoryLines.forEach(t => {
+                    if (t.line && map.hasLayer(t.line)) {
+                        map.removeLayer(t.line);
+                    }
+                });
+                
+                // Also try trajectoryLinesForMap
+                Object.keys(trajectoryLinesForMap).forEach(key => {
+                    const line = trajectoryLinesForMap[key];
+                    if (line && map.hasLayer(line)) {
+                        map.removeLayer(line);
+                    }
+                });
+            };
         </script>
     @endpush
     <script>
