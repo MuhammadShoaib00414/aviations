@@ -141,12 +141,12 @@
             <div class="col">
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
-                        <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
                             FLT
                             {{ $inbound_pairing_flight->flight_info }}</a>
                     @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
                             FLT
                             {{ $outbound_pairing_flight->flight_info }}</a>

@@ -64,6 +64,7 @@ class FlightCommController extends Controller
 
     public function index(Request $request)
     {
+
         // Save User Page Visit Activity
 
         $module = Module::where('name', 'Flight Comms')->first();
@@ -530,14 +531,6 @@ class FlightCommController extends Controller
             'messages'
         ])
             ->withCount('messages')
-            ->withCount([
-                'chats',
-                'chats as unseen_chats_count' => function ($query) {
-                    $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                        ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
-                        ->where('chat_recipients.is_seen', 0);
-                }
-            ])
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed');
 
@@ -550,11 +543,13 @@ class FlightCommController extends Controller
             END ASC
         ")->get();
 
-        $flightsData = $flights->map(function ($item) use ($h_airports, $startDate, $endDate, $flight_id) {
+        $today = $flights->map(function ($item) use ($h_airports, $startDate, $endDate, $flight_id) {
             return $this->filterAndFormatFlightData($item, $h_airports, $startDate, $endDate, $flight_id);
         })->filter()->values();
 
-        return response()->json(['data' => $flightsData]);
+        return view('pages.apps.flight-comms.flight-comms',compact('today'));
+
+//        return response()->json(['data' => $flightsData]);
     }
 
     private function applyTabFilter($query, $tab, $h_airports, $startDate, $endDate)
@@ -853,6 +848,7 @@ class FlightCommController extends Controller
                     ->first();
             }
         }
+//        dd($inbound_pairing_flight, $outbound_pairing_flight);
 
         $staffs = Employee::select('id','airport_id','name')->whereIn('airport_id', $AuthEmployeeAirportIds)->get();
 
