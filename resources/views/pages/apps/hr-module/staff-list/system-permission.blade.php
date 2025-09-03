@@ -71,7 +71,7 @@
                                     </div>
                                 </form>
                             @endcan
-                            <div class="col-sm-5 d-flex align-items-center ps-9">
+                            <div class="col-sm-5 d-flex align-items-center ps-6">
                                 <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
                                     flight-for="Live" type="checkbox" id="selectAllAirportCheckbox" aria-label="Select All">
                                 <label class="fs-5 mt-n3 ms-3" for="selectAllAirportCheckbox">Select All</label>
@@ -157,7 +157,7 @@
                                     </div>
                                 </form>
                             @endcan
-                            <div class="col-sm-5 d-flex align-items-center ps-9">
+                            <div class="col-sm-5 d-flex align-items-center ps-6">
                                 <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
                                     flight-for="Live" type="checkbox" id="selectAllAirlineCheckbox"
                                     aria-label="Select All">
