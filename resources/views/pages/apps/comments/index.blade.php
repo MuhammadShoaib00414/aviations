@@ -703,6 +703,8 @@
                     viewClass = 'rounded';
                 } else if (canEdit && !canDelete) {
                     viewClass = 'rounded-start';
+                } else if (canEdit && canDelete) {
+                    viewClass = 'rounded-start';
                 }
                 buttons += `<button class="blueBtn w-70px viewDocument ${viewClass}"
                                 data-url="${data}" data-comment="${row.comment}">View</button>`;
@@ -816,15 +818,15 @@
                             let buttons = `<div class="btn-group btn-group-sm" role="group">`;
 
                             @can('Admin Error Edit')
-                                buttons += `<button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>`;
+                                buttons += `<button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>`;
                             @endcan
 
                             @can('Admin Error Delete')
                             // agar edit allowed hai to rounded-end, warna single button
                             @can('Admin Error Edit')
-                                buttons += `<button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>`;
+                                buttons += `<button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>`;
                             @else
-                                buttons += `<button class="deleteBtn deleteasset rounded w-45px" data-id="${row.id}">Delete</button>`;
+                                buttons += `<button class="deleteBtn deleteasset rounded w-65px" data-id="${row.id}">Delete</button>`;
                             @endcan
                                 @endcan
 

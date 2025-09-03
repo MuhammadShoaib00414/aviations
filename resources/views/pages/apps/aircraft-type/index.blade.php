@@ -691,8 +691,7 @@
                     if ($span.find('input').length) return;
 
                     var $input = $(`
-                            <input type="text" class="form-control"value="${currentValue}"
-                                   style="min-width: 20px; width: auto; display: inline-block;">
+                            <input type="text" class="input rounded w-40px px-2" value="${currentValue}">
                         `);
                     $span.html($input);
                     $input.focus();
@@ -713,7 +712,8 @@
                                 },
                                 success: function(response) {
                                     if (response.success) {
-                                        $('#flash-message-container').html(response.flasher);
+                                        $('#flash-message-container').html(response
+                                        .flasher);
                                         $('#aircraftTypeTable').DataTable().ajax.reload();
                                     }
 
