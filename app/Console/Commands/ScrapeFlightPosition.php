@@ -43,7 +43,7 @@ class ScrapeFlightPosition extends Command
         $allowedInstances = [
             //'https://asg.avsysdev.com',
             'https://global.avsysdev.com',
-            //'https://dhs.avsysdev.com',
+            'https://dhs.avsysdev.com',
             // 'https://avsystesting.com'
         ];
 
@@ -77,7 +77,7 @@ class ScrapeFlightPosition extends Command
 
         $airlineCodesByInstance = [
             'https://global.avsysdev.com' => ['ALL'],//['BA', 'AI'], // British Airways and Air India
-           // 'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
+            'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
             //'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
             // 'https://avsystesting.com'    => ['ALL'],
         ];

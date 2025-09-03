@@ -1637,7 +1637,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
-            // Route::get('flight-position', [FlightPositionController::class, 'index']);
+            Route::get('flight-position-old', [FlightPositionController::class, 'index']);
 
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
