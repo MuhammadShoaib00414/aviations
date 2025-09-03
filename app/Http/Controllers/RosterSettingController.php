@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\RosterSetting;
+use App\Models\ServiceGracePeriod;
 use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -34,7 +35,7 @@ class RosterSettingController extends Controller
 
     public function fetch(Request $request)
     {
-        $setting = RosterSetting::where('airport_id', $request->airport_id)->first();
+        $setting = RosterSetting::where('airport_id', $request->airport_id)->with('gracePeriods')->first();
 
         return response()->json($setting);
     }
@@ -53,8 +54,42 @@ class RosterSettingController extends Controller
             'break_type' => 'nullable',
             'group_flight' => 'nullable',
             'allowed_overlapping' => 'nullable|in:yes,no',
-        ]);
+            'reporting_time_variance' => 'nullable|in:start_of_sla,start_of_duty',
+            'reporting_time_sla' => 'required_if:reporting_time_variance,start_of_sla|array',
+            'reporting_time_sla_time' => 'required_if:reporting_time_variance,start_of_sla|array',
+            'reporting_time_sla.*' => ['required_if:reporting_time_variance,start_of_sla', function ($attribute, $value, $fail) use ($request) {
+                $services = $request->reporting_time_sla;
+                // Remove null/empty values before checking duplicates
+                $filteredServices = array_filter($services, function ($val) {
+                    return !is_null($val) && $val !== '';
+                });
 
+                $duplicates = array_diff_assoc($filteredServices, array_unique($filteredServices));
+
+                if (!empty($duplicates)) {
+                    $fail('Each service can only be selected once for SLA reporting time.');
+                }
+            }],
+            'reporting_time_sla_time.*' => 'required_if:reporting_time_variance,start_of_sla',
+            'reporting_start_of_duty' => 'required_if:reporting_time_variance,start_of_duty',
+        ], [
+            'selected_handling_airports.required' => 'Please select at least one handling airport.',
+            'allowed_gap.numeric' => 'Allowed gap must be a number.',
+            'break_time.numeric' => 'Break time must be a number.',
+            'minimum_duty_hours.numeric' => 'Minimum duty hours must be a number.',
+            'maximum_duty_hours.numeric' => 'Maximum duty hours must be a number.',
+            'allowed_overlapping_minutes.numeric' => 'Allowed overlapping minutes must be a number.',
+            'allowed_overlapping.in' => 'Allowed overlapping must be either "yes" or "no".',
+            'reporting_time_variance.in' => 'Reporting time variance must be either "start of SLA" or "start of duty".',
+            'reporting_time_sla.required_if' => 'Please select at least one service for SLA reporting time.',
+            'reporting_time_sla_time.required_if' => 'Please provide SLA reporting times for the selected services.',
+            'reporting_time_sla_time.*.required_if' => 'Please provide SLA reporting time for service :position.',
+            'reporting_start_of_duty.required_if' => 'Please provide the reporting start of duty time.',
+            'reporting_time_sla.required_if' => 'Please select at least one service for SLA reporting time.',
+            'reporting_time_sla.*.required_if' => 'The service selection is required when reporting time variance is start of SLA.',
+            'reporting_time_sla_time.required_if' => 'Please provide SLA reporting times for the selected services.',
+            'reporting_time_sla_time.*.required_if' => 'The reporting time is required when reporting time variance is start of SLA.',
+        ]);
         if ($validation->fails()) {
             $firstErrorMessage = $validation->errors()->first();
             Flasher::addError($firstErrorMessage);
@@ -64,23 +99,49 @@ class RosterSettingController extends Controller
                 'errors' => $validation->errors(),
             ]);
         }
+        $data = [
+            'allowed_gap' => $request->allowed_gap,
+            'break_time' => $request->break_time,
+            'minimum_duty_hours' => $request->minimum_duty_hours,
+            'maximum_duty_hours' => $request->maximum_duty_hours,
+            'allowed_overlapping' => $request->allowed_overlapping,
+            'allowed_overlapping_minutes' => $request->allowed_overlapping == 'yes' ? $request->allowed_overlapping_minutes : 0,
+            'exclude_services' => $request->exclude_service_id ? json_encode($request->exclude_service_id) : null,
+            'single_line_services' => $request->single_line_service_id ? json_encode($request->single_line_service_id) : null,
+            'assigned_services' => $request->assigned_service_id ?? null,
+            'break_type' => $request->break_type ? $request->break_type : null,
+            'flight_group' =>  $request->group_flight ? true : false,
+        ];
+
+        if ($request->filled('reporting_time_variance')) {
+            $data['reporting_time_variance'] = $request->reporting_time_variance;
+            if ($request->input('reporting_time_variance') == 'start_of_duty') {
+                $data['start_of_duty_time'] = $request->reporting_start_of_duty;
+            } else {
+                $data['start_of_duty_time'] = 0;
+            }
+        }
+
         foreach ($request->selected_handling_airports as $airport) {
-            RosterSetting::updateOrCreate(
+            $RosterSetting = RosterSetting::updateOrCreate(
                 ['airport_id' => $airport],
-                [
-                    'allowed_gap' => $request->allowed_gap,
-                    'break_time' => $request->break_time,
-                    'minimum_duty_hours' => $request->minimum_duty_hours,
-                    'maximum_duty_hours' => $request->maximum_duty_hours,
-                    'allowed_overlapping' => $request->allowed_overlapping,
-                    'allowed_overlapping_minutes' => $request->allowed_overlapping == 'yes' ? $request->allowed_overlapping_minutes : 0,
-                    'exclude_services' => $request->exclude_service_id ? json_encode($request->exclude_service_id) : null,
-                    'single_line_services' => $request->single_line_service_id ? json_encode($request->single_line_service_id) : null,
-                    'assigned_services' => $request->assigned_service_id ?? null,
-                    'break_type' => $request->break_type ? $request->break_type : null,
-                    'flight_group' =>  $request->group_flight ? true : false,
-                ]
+                $data
             );
+
+
+            ServiceGracePeriod::where(['roster_setting_id' => $RosterSetting->id, 'airport_id' => $airport])->delete();
+
+            if (isset($request->reporting_time_sla)) {
+                foreach ($request->reporting_time_sla as $index => $serviceId) {
+                    ServiceGracePeriod::updateOrCreate([
+                        'roster_setting_id' => $RosterSetting->id,
+                        'airport_id' => $airport,
+                        'sla_id' => $serviceId,
+                    ], [
+                        'sla_time' => $request->reporting_time_sla_time[$index],
+                    ]);
+                }
+            }
         }
 
 

@@ -110,48 +110,60 @@
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Reporting Time Variance</label>
                     </div>
+                    <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_sla"
+                        name="reporting_time_variance" type="radio" value="start_of_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
-                        <div class="d-flex align-items-center">
-                            <input class="h-25px me-3" id="" name="" type="radio" value="">
-                            <div class="w-100">
-                                <label class="fs-7 mb-0 ms-2" for="">Reporting time before start of
-                                    SLA</label>
-                                <div class="d-flex">
-                                    <select class="input rounded h-25px me-3">
-                                        <option>LOFO</option>
-                                        <option>TRC</option>
-                                    </select>
+                        <div id="reportingSlaContainerGroup">
+                            <div class="d-flex align-items-center reporting-time-sla-container">
+                                <div class="w-100">
+                                    <label class="fs-7 mb-0 ms-2" for="">Reporting time before start of
+                                        SLA</label>
                                     <div class="d-flex">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded h-25px w-100px" placeholder="Duration (Min)">
-                                        <button class="button ms-1 border-0 bg-transparent">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button>
-                                        <button class="button border-0 bg-transparent px-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
+                                        <select class="input rounded h-25px me-3 reporting-time-sla"
+                                            name="reporting_time_sla[]">
+                                            <option value="">Select Service</option>
+                                            @foreach ($services as $service)
+                                                <option value="{{ $service->id }}">
+                                                    {{ $service->abbr }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="d-flex">
+                                            <input type="number" autocomplete="off" name="reporting_time_sla_time[]"
+                                                class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                                            <button type="button"
+                                                class="button ms-1 border-0 bg-transparent add-reporting-time-sla-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                            <button type="button"
+                                                class="button border-0 bg-transparent px-0 remove-reporting-time-sla-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="iconMinus">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
                         <div class="d-flex align-items-center mt-4">
-                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_duty"
+                                name="reporting_time_variance" type="radio" value="start_of_duty">
                             <div>
                                 <label class="fs-7 mb-0 ms-2 d-block" for="">Reporting time before start of
                                     duty</label>
-                                <input type="text" name="text" autocomplete="off"
-                                    class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                                <input type="number" name="reporting_start_of_duty" id="reporting_start_of_duty"
+                                    autocomplete="off" class="input rounded h-25px w-100px"
+                                    placeholder="Duration (Min)">
                             </div>
                         </div>
                     </div>
@@ -332,7 +344,8 @@
                     <label class="fs-7 mb-0 ms-2 d-block" for="">Group SLA / Flight</label>
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="group_flight" name="group_flight" type="radio" value="yes">
+                            <input class="h-25px" id="group_flight" name="group_flight" type="radio"
+                                value="yes">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
                         </div>
                         <div class="d-flex">
@@ -413,7 +426,175 @@
                 }, 500);
 
                 $('#assigned_service_id').select2()
+
+
                 $('#break_type').select2()
+
+                function reportingTimeSLASelect() {
+                    $('select[name="reporting_time_sla[]"]').each(function() {
+                        $(this).select2({
+                            placeholder: 'Select Service',
+                            dropdownAutoWidth: true,
+
+                        });
+                    });
+                }
+                reportingTimeSLASelect();
+
+                let containerCounter = 1;
+
+                // Function to update the container counter
+                function updateContainerCount() {
+                    const count = $('.reporting-time-sla-container').length;
+                    $('#containerCount').text(count);
+                }
+
+                // Add new container
+                $(document).on('click', '.add-reporting-time-sla-btn', function() {
+                    const originalContainer = $('.reporting-time-sla-container:first');
+
+                    const clonedContainer = originalContainer.clone(false);
+
+                    clonedContainer.find('input[type="number"]').val('');
+                    clonedContainer.find('select').val('');
+
+                    clonedContainer.find('.select2-container').remove();
+                    clonedContainer.find('select')
+                        .removeClass('select2-hidden-accessible')
+                        .removeAttr('data-select2-id')
+
+                    // Add to container group
+                    $('#reportingSlaContainerGroup').append(clonedContainer);
+                    reportingTimeSLASelect();
+
+                    // Re-initialize Select2 on the NEW select element only
+
+                    updateContainerCount();
+                });
+
+                $(document).on('click', '.remove-reporting-time-sla-btn', function() {
+                    const $container = $(this).closest('.reporting-time-sla-container');
+
+                    if ($('.reporting-time-sla-container').length > 1) {
+                        $container.remove();
+                        updateContainerCount();
+                    } else {
+                        alert('At least one SLA container must remain.');
+                    }
+                });
+
+                function ReportingTimeInitialize(val = null) {
+                    if (val != null) {
+                        if (val == 'start_of_sla') {
+                            $('select[name="reporting_time_sla[]"]').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+                            $('input[name="reporting_time_sla_time[]"]').each(function() {
+                                $(this).removeAttr('readonly')
+                            });
+                            $('button.add-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+                            $('button.remove-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+
+
+                            $('#reporting_start_of_duty').prop('readonly', true);
+                            $('#reporting_start_of_duty').val('');
+                        } else if (val == 'start_of_duty') {
+                            $('select[name="reporting_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                                $(this).prop('disabled', true)
+                            });
+                            $('input[name="reporting_time_sla_time[]"]').each(function() {
+                                $(this).val('')
+                                $(this).prop('readonly', true);
+                            });
+                            $('button.add-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('button.remove-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('#reportingSlaContainerGroup').children('.reporting-time-sla-container:not(:first)')
+                                .remove();
+
+                            $('#reporting_start_of_duty').removeAttr('readonly')
+                        }
+                    }
+
+                }
+
+                function StartReportingTimeInitialize() {
+                    $('select[name="reporting_time_sla[]"]').each(function() {
+                        $(this).val('').trigger('change')
+                        $(this).prop('disabled', true)
+                    });
+                    $('input[name="reporting_time_sla_time[]"]').each(function() {
+                        $(this).val('')
+                        $(this).prop('readonly', true);
+                    });
+                    $('button.add-reporting-time-sla-btn').each(function() {
+                        $(this).prop('disabled', true)
+                    });
+                    $('button.remove-reporting-time-sla-btn').each(function() {
+                        $(this).prop('disabled', true)
+                    });
+                    $('#reportingSlaContainerGroup').children('.reporting-time-sla-container:not(:first)')
+                        .remove();
+
+                    $('#reporting_start_of_duty').prop('readonly', true);
+                }
+
+                $(document).on('change', '.reporting-time-variance', function() {
+                    let val = $(this).val()
+
+                    if (val == 'start_of_sla') {
+                        $('select[name="reporting_time_sla[]"]').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+                        $('input[name="reporting_time_sla_time[]"]').each(function() {
+                            $(this).removeAttr('readonly')
+                        });
+                        $('button.add-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+                        $('button.remove-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+
+
+                        $('#reporting_start_of_duty').prop('readonly', true);
+                        $('#reporting_start_of_duty').val('');
+                    } else if (val == 'start_of_duty') {
+                        $('select[name="reporting_time_sla[]"]').each(function() {
+                            $(this).val('').trigger('change')
+                            $(this).prop('disabled', true)
+                        });
+                        $('input[name="reporting_time_sla_time[]"]').each(function() {
+                            $(this).val('')
+                            $(this).prop('readonly', true);
+                        });
+                        $('button.add-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('button.remove-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('#reportingSlaContainerGroup').children('.reporting-time-sla-container:not(:first)')
+                            .remove();
+
+                        $('#reporting_start_of_duty').removeAttr('readonly')
+                    }
+
+                })
+
+
+                // Initialize container count
+                updateContainerCount();
+
+
 
                 $('#selected_handling_airports').multiselect({
                     columns: 1,
@@ -458,6 +639,14 @@
                             $('#single_line_service_id').val('')
                                 .trigger('change');
                             $('#assigned_service_id').val('').trigger('change');
+                            $('select[name="reporting_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                            });
+                            $('#reportingSlaContainerGroup').children(
+                                    '.reporting-time-sla-container:not(:first)')
+                                .remove();
+                            StartReportingTimeInitialize();
+
 
                             $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
@@ -488,6 +677,35 @@
                                 $('#group_flight').prop('checked', false)
 
                             }
+
+                            if (response.reporting_time_variance == 'start_of_duty') {
+                                $('#reporting_start_of_duty').val(response.start_of_duty_time);
+                                $('#reporting_time_variance_duty').prop('checked', true)
+                            } else if (response.reporting_time_variance == 'start_of_sla') {
+                                console.log(response.grace_periods);
+                                response.grace_periods.forEach(function(item) {
+                                    const originalContainer = $(
+                                        '.reporting-time-sla-container:first');
+                                    const clonedContainer = originalContainer.clone(false);
+
+                                    clonedContainer.find('.select2-container').remove();
+                                    clonedContainer.find('select')
+                                        .removeClass('select2-hidden-accessible')
+                                        .removeAttr('data-select2-id')
+
+                                    $('#reportingSlaContainerGroup').append(clonedContainer);
+                                    reportingTimeSLASelect();
+
+                                    clonedContainer.find('select[name="reporting_time_sla[]"]').val(
+                                        item.sla_id).trigger('change');
+                                    clonedContainer.find('input[name="reporting_time_sla_time[]"]')
+                                        .val(item.sla_time);
+                                });
+                                $('.reporting-time-sla-container:first').remove();
+                                $('#reporting_time_variance_sla').prop('checked', true)
+                            }
+
+                            ReportingTimeInitialize(response.reporting_time_variance)
 
 
                         },
