@@ -174,48 +174,62 @@
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Release Time Variance</label>
                     </div>
+                    <input class="h-25px me-3 release-time-variance" id="release_time_variance_sla"
+                        name="release_time_variance" type="radio" value="start_of_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
-                        <div class="d-flex align-items-center">
-                            <input class="h-25px me-3" id="" name="" type="radio" value="">
-                            <div class="w-100">
+                        <div id="releaseSlaContainerGroup">
+                            <div class="w-100 release-time-sla-container">
                                 <label class="fs-7 mb-0 ms-2" for="">Release time before start of
                                     SLA</label>
-                                <div class="d-flex">
-                                    <select class="input rounded h-25px me-3">
-                                        <option>LOFO</option>
-                                        <option>TRC</option>
-                                    </select>
+                                <div class="d-flex align-items-center">
+
                                     <div class="d-flex">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded h-25px w-100px" placeholder="Duration (Min)">
-                                        <button class="button ms-1 border-0 bg-transparent">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button>
-                                        <button class="button border-0 bg-transparent px-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
+                                        <select class="input rounded h-25px me-3 release-time-sla"
+                                            name="release_time_sla[]">
+                                            <option value="">Select Service</option>
+                                            @foreach ($services as $service)
+                                                <option value="{{ $service->id }}">
+                                                    {{ $service->abbr }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="d-flex">
+                                            <input type="number" autocomplete="off"
+                                                class="input rounded h-25px w-100px" placeholder="Duration (Min)"
+                                                name="release_time_sla_time[]">
+                                            <button type="button"
+                                                class="button ms-1 border-0 bg-transparent add-release-time-sla-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="icon">
+                                                    <path
+                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                        stroke-width="1.5"></path>
+                                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                                </svg>
+                                            </button>
+                                            <button type="button"
+                                                class="button border-0 bg-transparent px-0 remove-release-time-sla-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                    class="iconMinus">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
                         <div class="d-flex align-items-center mt-4">
-                            <input class="h-25px me-3" id="" name="" type="radio" value="">
+                            <input class="h-25px me-3 release-time-variance" id="release_time_variance_duty"
+                                name="release_time_variance" type="radio" value="start_of_duty">
                             <div>
                                 <label class="fs-7 mb-0 ms-2 d-block" for="">Release time after end of shift
                                     duty</label>
-                                <input type="text" name="text" autocomplete="off"
-                                    class="input rounded h-25px w-100px" placeholder="Duration (Min)">
+                                <input type="text" autocomplete="off" name="release_start_of_duty"
+                                    id="release_start_of_duty" class="input rounded h-25px w-100px"
+                                    placeholder="Duration (Min)">
                             </div>
                         </div>
                     </div>
@@ -441,13 +455,9 @@
                 }
                 reportingTimeSLASelect();
 
-                let containerCounter = 1;
 
                 // Function to update the container counter
-                function updateContainerCount() {
-                    const count = $('.reporting-time-sla-container').length;
-                    $('#containerCount').text(count);
-                }
+
 
                 // Add new container
                 $(document).on('click', '.add-reporting-time-sla-btn', function() {
@@ -469,7 +479,6 @@
 
                     // Re-initialize Select2 on the NEW select element only
 
-                    updateContainerCount();
                 });
 
                 $(document).on('click', '.remove-reporting-time-sla-btn', function() {
@@ -477,7 +486,6 @@
 
                     if ($('.reporting-time-sla-container').length > 1) {
                         $container.remove();
-                        updateContainerCount();
                     } else {
                         alert('At least one SLA container must remain.');
                     }
@@ -592,7 +600,162 @@
 
 
                 // Initialize container count
-                updateContainerCount();
+
+
+
+                function releaseTimeSLASelect() {
+                    $('select[name="release_time_sla[]"]').each(function() {
+                        $(this).select2({
+                            placeholder: 'Select Service',
+                            dropdownAutoWidth: true,
+
+                        });
+                    });
+                }
+                releaseTimeSLASelect();
+
+
+
+
+                // Add new container
+                $(document).on('click', '.add-release-time-sla-btn', function() {
+                    const originalContainer = $('.release-time-sla-container:first');
+
+                    const clonedContainer = originalContainer.clone(false);
+
+                    clonedContainer.find('input[type="number"]').val('');
+                    clonedContainer.find('select').val('');
+
+                    clonedContainer.find('.select2-container').remove();
+                    clonedContainer.find('select')
+                        .removeClass('select2-hidden-accessible')
+                        .removeAttr('data-select2-id')
+
+                    // Add to container group
+                    $('#releaseSlaContainerGroup').append(clonedContainer);
+                    releaseTimeSLASelect();
+
+
+                });
+
+                $(document).on('click', '.remove-release-time-sla-btn', function() {
+                    const $container = $(this).closest('.release-time-sla-container');
+
+                    if ($('.release-time-sla-container').length > 1) {
+                        $container.remove();
+                    } else {
+                        alert('At least one SLA container must remain.');
+                    }
+                });
+
+                function ReleaseTimeInitialize(val = null) {
+                    if (val != null) {
+                        if (val == 'start_of_sla') {
+                            $('select[name="release_time_sla[]"]').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+                            $('input[name="release_time_sla_time[]"]').each(function() {
+                                $(this).removeAttr('readonly')
+                            });
+                            $('button.add-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+                            $('button.remove-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', false)
+                            });
+
+
+                            $('#release_start_of_duty').prop('readonly', true);
+                            $('#release_start_of_duty').val('');
+                        } else if (val == 'start_of_duty') {
+                            $('select[name="release_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                                $(this).prop('disabled', true)
+                            });
+                            $('input[name="release_time_sla_time[]"]').each(function() {
+                                $(this).val('')
+                                $(this).prop('readonly', true);
+                            });
+                            $('button.add-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('button.remove-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('#releaseSlaContainerGroup').children('.release-time-sla-container:not(:first)')
+                                .remove();
+
+                            $('#release_start_of_duty').removeAttr('readonly')
+                        }
+                    }
+
+                }
+
+                function StartReleaseTimeInitialize() {
+                    $('select[name="release_time_sla[]"]').each(function() {
+                        $(this).val('').trigger('change')
+                        $(this).prop('disabled', true)
+                    });
+                    $('input[name="release_time_sla_time[]"]').each(function() {
+                        $(this).val('')
+                        $(this).prop('readonly', true);
+                    });
+                    $('button.add-release-time-sla-btn').each(function() {
+                        $(this).prop('disabled', true)
+                    });
+                    $('button.remove-release-time-sla-btn').each(function() {
+                        $(this).prop('disabled', true)
+                    });
+                    $('#releaseSlaContainerGroup').children('.release-time-sla-container:not(:first)')
+                        .remove();
+
+                    $('#release_start_of_duty').prop('readonly', true);
+                }
+
+                $(document).on('change', '.release-time-variance', function() {
+                    let val = $(this).val()
+                    if (val == 'start_of_sla') {
+                        $('select[name="release_time_sla[]"]').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+                        $('input[name="release_time_sla_time[]"]').each(function() {
+                            $(this).removeAttr('readonly')
+                        });
+                        $('button.add-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+                        $('button.remove-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', false)
+                        });
+
+
+                        $('#release_start_of_duty').prop('readonly', true);
+                        $('#release_start_of_duty').val('');
+                    } else if (val == 'start_of_duty') {
+                        $('select[name="release_time_sla[]"]').each(function() {
+                            $(this).val('').trigger('change')
+                            $(this).prop('disabled', true)
+                        });
+                        $('input[name="release_time_sla_time[]"]').each(function() {
+                            $(this).val('')
+                            $(this).prop('readonly', true);
+                        });
+                        $('button.add-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('button.remove-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('#releaseSlaContainerGroup').children('.release-time-sla-container:not(:first)')
+                            .remove();
+
+                        $('#release_start_of_duty').removeAttr('readonly')
+                    }
+
+                })
+
+
+                // Initialize container count
 
 
 
@@ -647,6 +810,14 @@
                                 .remove();
                             StartReportingTimeInitialize();
 
+                            $('select[name="release_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                            });
+                            $('#releaseSlaContainerGroup').children(
+                                    '.release-time-sla-container:not(:first)')
+                                .remove();
+                            StartReleaseTimeInitialize();
+
 
                             $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
@@ -682,7 +853,6 @@
                                 $('#reporting_start_of_duty').val(response.start_of_duty_time);
                                 $('#reporting_time_variance_duty').prop('checked', true)
                             } else if (response.reporting_time_variance == 'start_of_sla') {
-                                console.log(response.grace_periods);
                                 response.grace_periods.forEach(function(item) {
                                     const originalContainer = $(
                                         '.reporting-time-sla-container:first');
@@ -706,6 +876,35 @@
                             }
 
                             ReportingTimeInitialize(response.reporting_time_variance)
+
+
+                            if (response.release_time_variance == 'start_of_duty') {
+                                $('#release_start_of_duty').val(response.release_start_of_duty_time);
+                                $('#release_time_variance_duty').prop('checked', true)
+                            } else if (response.release_time_variance == 'start_of_sla') {
+                                response.release_periods.forEach(function(item) {
+                                    const originalContainer = $(
+                                        '.release-time-sla-container:first');
+                                    const clonedContainer = originalContainer.clone(false);
+
+                                    clonedContainer.find('.select2-container').remove();
+                                    clonedContainer.find('select')
+                                        .removeClass('select2-hidden-accessible')
+                                        .removeAttr('data-select2-id')
+
+                                    $('#releaseSlaContainerGroup').append(clonedContainer);
+                                    releaseTimeSLASelect();
+
+                                    clonedContainer.find('select[name="release_time_sla[]"]').val(
+                                        item.sla_id).trigger('change');
+                                    clonedContainer.find('input[name="release_time_sla_time[]"]')
+                                        .val(item.sla_time);
+                                });
+                                $('.release-time-sla-container:first').remove();
+                                $('#release_time_variance_sla').prop('checked', true)
+                            }
+
+                            ReleaseTimeInitialize(response.release_time_variance)
 
 
                         },
