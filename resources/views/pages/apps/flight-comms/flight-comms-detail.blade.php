@@ -117,7 +117,7 @@
                         <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
+                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comm_aircraft'] !!}</span>
                         <a class="gatePost ps-5">
                             @if ($gate)
                                 GATE: {{ $gate }}
@@ -182,7 +182,8 @@
                     @endif
                     <span class="ms-3 w-100px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                    <span class="ms-1" style="color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                        <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_com_capacity'] !!}</span>
+                    <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
