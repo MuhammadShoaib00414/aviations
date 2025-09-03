@@ -511,9 +511,9 @@
                 var rowId = $this.data('id');
 
                 // Create inline input
-                var $input = $('<input type="text" class="form-control form-control-sm" />')
+                var $input = $('<input type="text" class="input rounded px-2" />')
                     .val(currentValue)
-                    .css('width', '60px');
+                    .css('width', '40px');
 
                 $this.replaceWith($input);
                 $input.focus();
