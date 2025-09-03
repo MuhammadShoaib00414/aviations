@@ -43,8 +43,8 @@ class ScrapeFlightPosition extends Command
         $allowedInstances = [
             //'https://asg.avsysdev.com',
             'https://global.avsysdev.com',
-            //'https://dhs.avsysdev.com',
-            'https://avsystesting.com'
+            'https://dhs.avsysdev.com',
+            // 'https://avsystesting.com'
         ];
 
         $currentUrl = config('app.url');
@@ -77,9 +77,9 @@ class ScrapeFlightPosition extends Command
 
         $airlineCodesByInstance = [
             'https://global.avsysdev.com' => ['ALL'],//['BA', 'AI'], // British Airways and Air India
-           // 'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
+            'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
             //'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
-            'https://avsystesting.com'    => ['ALL'],
+            // 'https://avsystesting.com'    => ['ALL'],
         ];
 
         $airlineCodes = $airlineCodesByInstance[$currentUrl] ?? [];
@@ -96,9 +96,9 @@ class ScrapeFlightPosition extends Command
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            // ->where('airline_id', '=', 49)
-            ->select('id as flight_id', 'flight_info', 'call_sign')
-            // ->limit(1)
+           
+            ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
+
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
@@ -119,17 +119,77 @@ class ScrapeFlightPosition extends Command
 
             $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
 
-            $this->info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
-            Log::info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
-            dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
-                ->onQueue(queue: 'flight-position-scraping');
+            // Calculate flight duration
+            $departureTime = Carbon::parse($flight->scheduled_departure_time);
+            $arrivalTime = Carbon::parse($flight->scheduled_arrival_time);
+            $flightDuration = $departureTime->diffInHours($arrivalTime);
+        
+            // $this->info("Flight ID: {$flight->flight_id}, Duration: {$flightDuration} hours, ICAO: {$icaoCode}");
+            // dd($flightDuration);
+            // Determine tracking strategy based on flight duration
+            if ($flightDuration > 5) {
+                // Long flight: Track for first hour, then resume 1 hour before arrival
+                // $this->info("→ Long flight detected (>{$flightDuration}h), applying intermittent tracking strategy");
+                $this->handleLongFlight($icaoCode, $flight, $departureTime, $arrivalTime);
+            } else {
+                // Short flight: Track continuously
+                // $this->info("→ Short flight detected (≤{$flightDuration}h), applying continuous tracking strategy");
+                $this->handleShortFlight($icaoCode, $flight);
+            }
         }
 
         $this->info("Dispatched Flights scraping jobs successfully.");
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Handle short flights (≤5 hours) - track continuously
+     */
+    protected function handleShortFlight($icaoCode, $flight)
+    {
+        // $this->info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+        // Log::info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+
+        dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
+            ->onQueue(queue: 'flight-position-scraping');
+    }
+
+    /**
+     * Handle long flights (>5 hours) - track for first hour, then resume 1 hour before arrival
+     */
+    protected function handleLongFlight($icaoCode, $flight, $departureTime, $arrivalTime)
+    {
+        $now = Carbon::now();
+       
+        // Calculate when to stop tracking (1 hour after departure)
+        $stopTrackingTime = $departureTime->copy()->addHour();
+        
+        // Calculate when to resume tracking (1 hour before arrival)
+        $resumeTrackingTime = $arrivalTime->copy()->subHour();
+
+        
+        // $this->info("Long flight detected - ID: {$flight->flight_id}, Duration: " . $departureTime->diffInHours($arrivalTime) . " hours");
+        // $this->info("Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}");
+        // $this->info("Resume tracking at: {$resumeTrackingTime->format('Y-m-d H:i:s')}");
+        // $this->info("Current time: {$now->format('Y-m-d H:i:s')}");
+        
+        // Log::info("Long flight detected - ID: {$flight->flight_id}, Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}, Resume at: {$resumeTrackingTime->format('Y-m-d H:i:s')}, Current time: {$now->format('Y-m-d H:i:s')}");
+
+        // // Check if we're in the stop tracking period
+        if ($now->between($stopTrackingTime, $resumeTrackingTime)) {
+            // $this->warn("Flight ID: {$flight->flight_id} is in stop tracking period. Skipping job dispatch.");
+            // Log::info("Flight ID: {$flight->flight_id} is in stop tracking period. Skipping job dispatch.");
+            return;
+        }
+
+        // Dispatch tracking job (either initial tracking or resumed tracking)
+        // $trackingPhase = $now->lt($stopTrackingTime) ? 'initial' : 'resumed';
+        // $this->info("Dispatching {$trackingPhase} Flight Position scraping job for long flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+        // Log::info("Dispatching {$trackingPhase} Flight Position scraping job for long flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+        // // dd($trackingPhase);
+        dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
+            ->onQueue(queue: 'flight-position-scraping');
     }
 
 

@@ -29,22 +29,25 @@
     </style>
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 @endpush
-
-<ul class="nav nav-tabs nav-line-tabs" role="tablist">
-    <li class="nav-item-inner col" role="presentation">
-        <a role="tab" aria-selected="true" href="#flightDetailsTab" data-bs-toggle="tab"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
-            Flight Details <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-2 col-1 w-100px" role="presentation">
-        <a role="tab" aria-selected="false" href="#staffTabDetail" data-bs-toggle="tab"
-            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-            tabindex="-1" data-id="{{ $flight_details['flight']['id'] }}">
-            Staff <span class="underline"></span>
-        </a>
-    </li>
-    <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
+<div class="row">
+    <div class="col-lg-3">
+        <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" href="#flightDetailsTab" data-bs-toggle="tab"
+                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
+                    Flight Details <span class="underline"></span>
+                </a>
+            </li>
+            <li class="nav-item-inner ms-2" role="presentation">
+                <a role="tab" aria-selected="false" href="#staffTabDetail" data-bs-toggle="tab"
+                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                    tabindex="-1" data-id="{{ $flight_details['flight']['id'] }}">
+                    Staff <span class="underline"></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="col-lg-9 d-flex justify-content-end align-items-end">
         <button type="button"
             class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiUpdate">Reset
             <i class="fa-refresh  fa-solid"></i></button>
@@ -54,7 +57,7 @@
             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px update_flight_data">Save<i
                 class="fa-save fa-solid"></i></button>
     </div>
-</ul>
+</div>
 
 <input type="hidden" value="{{ $flight_details['flight']['id'] }}" id="flight_id">
 <div id="loader" style="display:none;text-align: center;">

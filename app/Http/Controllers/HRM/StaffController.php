@@ -276,7 +276,7 @@ class StaffController extends Controller
                 'staff_no' => $employee->staff_no ?? '',
                 'email' => "<span>{$employee->user?->email}<br>" .
                     (auth()->user()->can('All Current Staff Edit') ?
-                        "<a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        "<a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded px-1 pb-1-1 fs-7'>Login as user</a>" :
                         ''
                     ) .
                     "</span>",
@@ -776,7 +776,7 @@ class StaffController extends Controller
                 'position' => $employee->position?->name ?? '',
                 'staff_no' => '#EMP00' . $employee->id,
                 'email' => "<span>{$employee->user?->email}<br>" .
-                    ($EditPermission ? " <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>"  : "") .
+                    ($EditPermission ? " <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded px-1 pb-1-1 fs-7'>Login as user</a>"  : "") .
                     "</span>",
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
@@ -1156,7 +1156,7 @@ class StaffController extends Controller
                 $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
                 return "<span>{$employee->user?->email}<br> " .
                     (auth()->user()->can('Deleted Staff Edit') ?
-                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded px-1 pb-1-1 fs-7 '>Login as user</a>" :
                         ''
                     ) .
                     "</span>";
@@ -1180,7 +1180,7 @@ class StaffController extends Controller
                 return $deleted_at;
             })
             ->editColumn('action', function ($employee) {
-                return ' <button class="blueBtn StaffRestoreBtn rounded-start" data-id="' . $employee->id . '">Restore</button>';
+                return ' <button class="blueBtn StaffRestoreBtn rounded" data-id="' . $employee->id . '">Restore</button>';
             })
             ->rawColumns(['picture', 'first_name', 'last_name', 'email', 'action'])
             ->make(true);
@@ -1403,7 +1403,7 @@ class StaffController extends Controller
                 $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
                 return "<span>{$employee->user?->email}<br>" .
                     (auth()->user()->can('Terminated Staff Edit') ?
-                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded px-1 pb-1-1 fs-7'>Login as user</a>" :
                         ''
                     ) .
                     "</span>";

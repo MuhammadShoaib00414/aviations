@@ -163,7 +163,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
-                        <span style="margin-left: 10px;"> {{  $std_show }}</span>
+                        <span class="ms-3 w-90px d-inline-flex"> {{  $std_show }}</span>
                     @endif
 
                     {{-- ==== Arrival STA Badge ==== --}}
@@ -171,16 +171,16 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STA
                         </div>
-                        <span style="margin-left: 10px;"> {{ $sta_show  }}</span>
+                        <span class="ms-3 w-90px d-inline-flex"> {{ $sta_show  }}</span>
                     @endif
 
                     {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
                     @if(!empty($time_label))
-                        <div class="badge h-20px ms-8 {{ $time_label_color }}" style="font-size:12px!important">
+                        <div class="badge h-20px ms-1 {{ $time_label_color }}" style="font-size:12px!important">
                             {{ $time_label }}
                         </div>
                     @endif
-                    <span style="margin-left: 10px;"> {{ $date_time }}</span>
+                    <span class="ms-3 w-100px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
                         <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_com_capacity'] !!}</span>
                     <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
