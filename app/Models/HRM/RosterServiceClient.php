@@ -47,6 +47,8 @@ class RosterServiceClient extends Model
         'roster_type_id',
         'created_at',
         'shift_id',
+        'is_initial_grace',
+        'is_end_grace',
         'updated_at',
         'created_by',
         'updated_by',

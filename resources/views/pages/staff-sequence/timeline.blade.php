@@ -113,6 +113,12 @@
         border-width: 0 !important;
         padding: 0 !important;
     }
+    .RT,
+    div.timeline-frame div.RT {
+        background: #e8c900 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
 
     .TRAVEL,
     div.timeline-frame div.TRAVEL {
