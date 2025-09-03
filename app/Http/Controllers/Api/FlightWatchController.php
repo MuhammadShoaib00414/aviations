@@ -3593,7 +3593,7 @@ private function calculateFlightInfo($schedule)
         $airport = Cache::remember('airports_basic', 3600, function () {
             return Airport::select('id', 'iata_code', 'icao_code')->get();
         });
-
+        $user_id = $request->userId;
         // Render the view to HTML string
         $view = view(
             'partials.widgets.custom.flight_information_data',
@@ -3605,7 +3605,8 @@ private function calculateFlightInfo($schedule)
                 'flight_numbers',
                 'flight_delays',
                 'trc',
-                'airport'
+                'airport',
+                'user_id'
             )
         );
 
