@@ -1681,9 +1681,106 @@
 
             $(document).on('submit','#manualCreatedFormMain',function(e){
                 e.preventDefault();
-                $(".manualCreatedMainSubmitBtn").attr('disabled', true);
-                $(".manualCreatedMainSubmitBtn").text('Please wait...');
-                var form_fields = $(this).serializeArray();
+                
+
+                let flag = true;
+                
+                let airline = $(this).find('select[name="airline_id_main"]').val();
+                if (!airline){
+                    renderFlasher('error', 'Failed', "Airline ir required.");
+                    flag = false;
+                    return false;
+                } 
+
+                let flightNo = $(this).find('select[name="flight_number_id_main"]').val();
+
+                // flight number / airport check
+                if (!flightNo) {
+                    let newFlightNo = $(this).find('input[name="flight_number_main"]').val();
+                    let depAir   = $(this).find('select[name="departure_airport_id_main"]').val();
+                    let arrAir   = $(this).find('select[name="arrival_airport_id_main"]').val();
+                    
+                    if (!newFlightNo || !depAir || !arrAir) {
+                        renderFlasher('error', 'Failed', "Either Flight Number OR New Flight Number, Departure & Arrival Airports are required.");
+                        flag = false;
+
+                        return false;
+                    }
+                }
+
+                $(".mc-multiple-rows").each(function(rowIndex) {
+                    let rowNum = rowIndex + 1; // row number (1-based)
+                    
+                    let errorMsg = "";
+
+                    let flight_datetime = $(this).find('input[name="flight_datetime_main[]"]').val();
+                    let std  = $(this).find('input[name="std_main[]"]').val();
+                    let sta  = $(this).find('input[name="sta_main[]"]').val();
+
+                  
+
+                    if (!flight_datetime)  errorMsg += "Date, ";
+                    if (!std)   errorMsg += "STD, ";
+                    if (!sta)   errorMsg += "STA, ";
+                    
+                    if(errorMsg != ""){
+                        renderFlasher('error', 'Failed', "Rwo# "+rowNum+" "+errorMsg+" is required.");
+                        flag = false;
+                        return false;
+                    }
+                });
+
+                if (flag) {
+                    $(".manualCreatedMainSubmitBtn").attr('disabled', true);
+                    $(".manualCreatedMainSubmitBtn").text('Please wait...');
+
+                    var form_fields = $(this).serializeArray();
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.addFlightFromPopup') }}",
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addNewFlightModalMain").modal('hide');
+                                $("#manualCreatedFormMain")[0].reset();
+                                var selected_date = $(".dateFilter").val();
+                                customMethod(selected_date)
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
+                            }
+
+                            $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                            $(".manualCreatedMainSubmitBtn").text('Submit');
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Failed', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
+
+                            $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                            $(".manualCreatedMainSubmitBtn").text('Submit');
+                        }
+                    });
+                }
+                {{-- var form_fields = $(this).serializeArray();
                 var airline_id = $("#airline_id_main").val()??'';
 
                 var flight_number_id = $("#flight_number_id_main").val()??'';
@@ -1724,13 +1821,6 @@
                 } else {
                     $("#error_flight_datetime_main").text("");
                 }
-
-                {{-- if(flight_datetime == "") {
-                    $("#error_flight_datetime_main").text("Date is required.");
-                    flag = false;
-                } else {
-                    $("#error_flight_datetime_main").text("");
-                } --}}
 
                 if(std == "") {
                     $("#error_std_main").text("STD is required.");
@@ -1784,13 +1874,12 @@
                                 }
                         }
                     });
-                }
-                $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
-                $(".manualCreatedMainSubmitBtn").text('Submit');
+                } --}}
+                
             });
 
             //Manual flight date multiple
-            $(document).on("click", "#addMoreManualFCDate", function(e) {
+            {{-- $(document).on("click", "#addMoreManualFCDate", function(e) {
                 e.preventDefault();
 
                 let newInput = `
@@ -1813,7 +1902,7 @@
             $(document).on("click",".removeManualFCDate",function(e){
                 e.preventDefault();
                 $(this).closest(".d-flex").remove();
-            });
+            }); --}}
 
             $(document).on('click','#showAddFlightFieldsBtn',function(){
                 $('.addFlightNumberFields').toggleClass('showAddFlightFields');
@@ -1823,15 +1912,16 @@
                 $('.addFlightNumberFields1').toggleClass('showAddFlightFields');
             });
 
-            $(document).on('change','#flight_number_id_main,#flight_datetime_main',function(){
+            $(document).on('change','.flight_datetime_main',function(){
+                let self = $(this);
 
-                {{-- var flight_number_id = $("#flight_number_id_main").val()??'';
+                var flight_number_id = $("#flight_number_id_main").val()??'';
 
                 var flight_number = $("#flight_number_main").val()??'';
                 var departure_airport_id = $("#departure_airport_id_main").val()??'';
                 var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
 
-                var flight_datetime = $("#flight_datetime_main").val();
+                var flight_datetime = self.val();
                 if(flight_number_id != "" && flight_datetime != ""){
                     $(".manualCreatedMainSubmitBtn").attr('disabled', true);
                     $(".manualCreatedMainSubmitBtn").text('Please wait...');
@@ -1843,15 +1933,44 @@
                             flight_datetime: flight_datetime
                         },
                         success: function(response) {
-                            if(response != 0){
-                                $(".manualCreatedMainSubmitBtn").text('Stop');
-                                $(".manualCreatedMainSubmitBtn").attr('disabled', true);
-                                $("#flightAlreadyExistMain").text(response)
+                            if(response != ""){
+                                self.closest(".mc-multiple-rows").find('input[name="mc_flight_id[]"]').val(response.id)
+
+                                self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val(response.scheduled_departure_time)
+                                self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val(response.scheduled_arrival_time)
+                                
+                                if(response.aircraft_type_id > 0){
+                                    self.closest(".mc-multiple-rows")
+                                        .find('select[name="aircraft_type_id_main[]"]')
+                                        .val(response.aircraft_type_id)
+                                        .trigger("change");
+                                }
+
+                                if(response.aircraft_id > 0){
+                                    self.closest(".mc-multiple-rows")
+                                        .find('select[name="aircraft_id_main[]"]')
+                                        .val(response.aircraft_id)
+                                        .trigger("change");
+                                }
                             } else {
-                                $("#flightAlreadyExistMain").text("");
-                                $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
-                                $(".manualCreatedMainSubmitBtn").text('Submit');
+                                self.closest(".mc-multiple-rows").find('input[name="mc_flight_id[]"]').val("")
+
+                                self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val("")
+                                self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val("")
+                                
+                                self.closest(".mc-multiple-rows")
+                                    .find('select[name="aircraft_type_id_main[]"]')
+                                    .val("")
+                                    .trigger("change");
+
+                                self.closest(".mc-multiple-rows")
+                                    .find('select[name="aircraft_id_main[]"]')
+                                    .val("")
+                                    .trigger("change");
                             }
+                            
+                            $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                            $(".manualCreatedMainSubmitBtn").text('Submit');
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
@@ -1864,7 +1983,7 @@
                             }
                         }
                     });
-                } --}}
+                }
             });
 
             $(document).on('change','#e_flight_number_id_main,#e_flight_datetime_main',function(){
@@ -2153,6 +2272,51 @@
                 }).attr('for', `period_${idx}`);
               });
             }
+
+            //Manual Create Begin
+            $(document).on("click", "#addMoreMC", function () {
+                let parentDiv = $(this).closest('.mc-multiple-rows');
+
+                parentDiv.find('[data-control="select2"]').select2('destroy');
+
+                let parentDivClone = parentDiv.clone();
+                parentDivClone.find(".table-heading-conf").remove();
+                parentDivClone.find('input').val('');
+                parentDivClone.find('select').val('');
+                parentDivClone.find('[id]').removeAttr('id');
+
+                let newInput = `
+                    <div class="d-flex mt-2">
+                        <a href="javascript:void(0);" style="width:25px;padding-left:2px;" class="removeMoreMC button bg-transparent border-0 ms-1">
+                            ❌
+                        </a>
+                    </div>`;
+                parentDivClone.find(".addMoreMC").replaceWith(newInput);
+
+                parentDiv.after(parentDivClone);
+
+
+
+                parentDiv.find('[data-control="select2"]').select2({
+                    dropdownParent: $("#addNewFlightModalMain")
+                });
+
+                parentDivClone.find('[data-control="select2"]').select2({
+                    dropdownParent: $("#addNewFlightModalMain")
+                });
+
+                parentDivClone.find(".dmyDatepicker").datetimepicker({
+                    format: "d-M-Y",
+                    timepicker: false
+                });
+
+                initTimePicker();
+            });
+
+            $(document).on("click",".removeMoreMC",function(){
+                $(this).closest('.mc-multiple-rows').remove();
+            });
+            //Manual Create End
 
             $(document).on("click", "#addMoreMS", function () {
                 let parentDiv = $(this).closest('.multiple-rows');

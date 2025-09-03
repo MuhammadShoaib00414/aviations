@@ -76,18 +76,8 @@
                     <div class="row mb-2">
                         <div class="col-md-6 ">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
-
                             <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="airline_id_main" name="airline_id_main">
                                 <option value="">Select</option>
-                                {{-- @foreach ($airlines as $airline)
-                                    <?php
-                                        $selected_airline = "";
-                                        if($airline_id != "" && $airline_id == $airline->id){
-                                            $selected_airline = "selected";
-                                        }
-                                    ?>
-                                    <option {{$selected_airline}}  value="{{ $airline->id }}" ><span class="w-30px"> {{ $airline->icao }}</span> |<span class="w-30px"> {{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}</option>
-                                @endforeach --}}
                             </select>
                             <div class="text-danger" id="error_airline_id_main"></div>
                         </div>
@@ -98,14 +88,6 @@
                             <div class="d-flex">
                                 <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="flight_number_id_main" name="flight_number_id_main">
                                     <option value="">Select</option>
-                                    {{-- @foreach ($flight_numbers as $flight)
-                                        @php
-                                            $airport_detail = $flight->departureAirport?->iata_code ?? null;
-                                            $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
-                                            $flight_info = substr($flight->flight_info, 2);
-                                        @endphp
-                                        <option value="{{ $flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
-                                    @endforeach --}}
                                 </select>
 
                                 <div class="d-flex align-items-center">
@@ -136,10 +118,6 @@
 
                             <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="departure_airport_id_main" name="departure_airport_id_main">
                                 <option value="">Select</option>
-                                {{-- @foreach ($airports as $item)
-                                    <option value="{{ $item->id }}">{{ $item->icao_code }} |
-                                        {{ $item->iata_code }}</option>
-                                @endforeach --}}
                             </select>
                         </div>
 
@@ -148,21 +126,69 @@
 
                             <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="arrival_airport_id_main" name="arrival_airport_id_main">
                                 <option value="">Select</option>
-                                {{-- @foreach ($airports as $item)
-                                    <option value="{{ $item->id }}">{{ $item->icao_code }} |
-                                        {{ $item->iata_code }}</option>
-                                @endforeach --}}
                             </select>
                         </div>
                     </div>
                     <!-- Add New Flight Number End -->
 
-                    <div class="row mb-2">
-                        <div class="col-md-4">
+                    <div class="d-flex flex-wrap gap-2 mb-2 mc-multiple-rows">
+                        <input type="hidden" name="mc_flight_id[]">
+                        <div class="flex-fill" style="width:65px!important">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="flight_datetime_main">Date<span class="text-danger" >*</span></label>
-                            <div class="d-flex">
-                                <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="flight_datetime_main[]" id="flight_datetime_main" type="text" />
+                        
+                            <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker flight_datetime_main" value="" name="flight_datetime_main[]" id="flight_datetime_main" type="text" />
+                            
+                            <div class="text-danger" id="error_flight_datetime_main"></div>
+                        </div>
 
+                        <div class="flex-fill" style="width:20px!important">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="std_main">STD<span class="text-danger">*</span></label>
+                            <input  type="text" name="std_main[]" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
+                            <div class="text-danger" id="error_std_main"></div>
+                        </div>
+
+                        <div class="flex-fill" style="width:20px!important">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="sta_main">STA<span class="text-danger">*</span></label>
+
+                            <input  type="text" name="sta_main[]" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
+
+                            <div class="text-danger" id="error_sta_main"></div>
+                        </div>
+
+                        <div class="flex-fill" style="width:40px!important">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="aircraft_type_id_main">A/C Type</label>
+
+                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="aircraft_type_id_main" name="aircraft_type_id_main[]">
+                                <option value="">Select</option>
+                              
+                            </select>
+                        </div>
+
+                        <div class="flex-fill" style="width:40px!important">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="aircraft_id_main">A/C REGN</label>
+
+                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="aircraft_id_main" name="aircraft_id_main[]">
+                                <option value="">Select</option>
+                               
+                            </select>
+                        </div>
+
+                        <div class="flex-fill" style="width:40px!important">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="svc_type_main">SVC Type</label>
+
+                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="svc_type_main" name="svc_type_main[]">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+
+                        <a class="button bg-transparent border-0 ms-1 addMoreMC" id="addMoreMC">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon " style="width: 23px; height: 23px;margin-top: 20px;" >
+                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </a>
+                        {{-- <div class="d-flex">
                                 <div class="d-flex align-items-center">
                                     <a class="button bg-transparent border-0 ms-1" id="addMoreManualFCDate">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon " style="width: 23px; height: 23px;" >
@@ -172,60 +198,7 @@
                                         </svg>
                                     </a>
                                 </div>
-                            </div>
-
-                            <div class="text-danger" id="error_flight_datetime_main"></div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="std_main">STD<span class="text-danger">*</span></label>
-                            <input  type="text" name="std_main" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
-
-                            <div class="text-danger" id="error_std_main"></div>
-                           
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="sta_main">STA<span class="text-danger">*</span></label>
-
-                            <input  type="text" name="sta_main" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 timePickerOnly required" value="">
-
-                            <div class="text-danger" id="error_sta_main"></div>
-                            
-                        </div>
-
-                    </div>
-
-                    <div class="row mb-2">
-                        <div class="col-md-4">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="aircraft_type_id_main">A/C Type</label>
-
-                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="aircraft_type_id_main" name="aircraft_type_id_main">
-                                <option value="">Select</option>
-                                {{-- @foreach ($aircraftTypes as $aircraftType)
-                                    <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
-                                @endforeach --}}
-                            </select>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="aircraft_id_main">A/C REGN</label>
-
-                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="aircraft_id_main" name="aircraft_id_main">
-                                <option value="">Select</option>
-                                {{-- @foreach ($aircrafts as $aircraft)
-                                    <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
-                                @endforeach --}}
-                            </select>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="svc_type_main">SVC Type</label>
-
-                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="svc_type_main" name="svc_type_main">
-                                <option value="">Select</option>
-                            </select>
-                        </div>
+                            </div> --}}
                     </div>
 
 
