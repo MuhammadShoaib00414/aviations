@@ -1,19 +1,23 @@
 <div class="tab-pane text-center">
     <div class="d-flex justify-content-between">
-        <label class="px-1"><b>{{ $flights[0]->flight_info }} {{ $flights[0]->itinerary ?? '' }}</b></label>
-        @if ($flights[0]->departure_service == 1)
-            <label class="px-1">STD:<b>{{ dateTimeFormate($flights[0]->std, 'H:i') }}</b></label>
-            <label class="px-1">ETD:<b>{{ dateTimeFormate($flights[0]->etd, 'H:i') }}</b></label>
-            <label class="px-1">ATD:<b>{{ dateTimeFormate($flights[0]->atd, 'H:i') }}</b></label>
-        @elseif($flights[0]->arrival_service == 1)
-            <label class="px-1">STA:<b>{{ dateTimeFormate($flights[0]->sta, 'H:i') }}</b></label>
-            <label class="px-1">ETA:<b>{{ dateTimeFormate($flights[0]->eta, 'H:i') }}</b></label>
-            <label class="px-1">ATA:<b>{{ dateTimeFormate($flights[0]->ata, 'H:i') }}</b></label>
+        @if($flights->isNotEmpty())
+            <label class="px-1"><b>{{ $flights[0]->flight_info }} {{ $flights[0]->itinerary ?? '' }}</b></label>
+            @if ($flights[0]->departure_service == 1)
+                <label class="px-1">STD:<b>{{ dateTimeFormate($flights[0]->std, 'H:i') }}</b></label>
+                <label class="px-1">ETD:<b>{{ dateTimeFormate($flights[0]->etd, 'H:i') }}</b></label>
+                <label class="px-1">ATD:<b>{{ dateTimeFormate($flights[0]->atd, 'H:i') }}</b></label>
+            @elseif($flights[0]->arrival_service == 1)
+                <label class="px-1">STA:<b>{{ dateTimeFormate($flights[0]->sta, 'H:i') }}</b></label>
+                <label class="px-1">ETA:<b>{{ dateTimeFormate($flights[0]->eta, 'H:i') }}</b></label>
+                <label class="px-1">ATA:<b>{{ dateTimeFormate($flights[0]->ata, 'H:i') }}</b></label>
+            @endif
+            <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
         @endif
-        <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
+
     </div>
     <hr>
-    <form>
+    @if($flights->isNotEmpty())
+      <form>
         <input type="hidden" class="airline_id" value="{{ $flights[0]->airline_id }}">
         <input type="hidden" class="flight_scheduled_arrival_time" value="{{ $flights[0]->sta }}">
         <input type="hidden" class="flight_scheduled_departure_time" value="{{ $flights[0]->std }}">
@@ -278,6 +282,11 @@
                 class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save
             <i class="fa-save fa-solid"></i></button>
     </form>
+    @else
+        <div class="alert alert-warning">
+            No flight data available.
+        </div>
+    @endif
 
 </div>
 

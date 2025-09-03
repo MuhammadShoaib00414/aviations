@@ -1427,9 +1427,8 @@
                             </div>
                             <div id="toggleInput" class="subDep_field" style="display: none;">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-175px" for="sub_department_name">Sub Department
-                                            Name</label>
+                                    <div class="col-sm-12 d-flex mt-7 mb-4">
+                                        <label class="w-175px" for="sub_department_name">Name</label>
                                         <div class="input-group w-75">
                                             <input type="text" class="input rounded" id="sub_department_name"
                                                 name="sub_department_name">
@@ -1594,7 +1593,7 @@
                             </div>
                             <div id="toggleInput" class="subDep_field" style="display: none;">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-7">
+                                    <div class="col-sm-12 d-flex mt-7 mb-4">
                                         <label class="w-175px">Name</label>
                                         <div class="input-group w-75">
                                             <input type="text" name="sub_department_name" autocomplete="off"

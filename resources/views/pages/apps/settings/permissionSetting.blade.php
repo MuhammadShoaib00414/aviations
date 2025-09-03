@@ -44,20 +44,26 @@
 <form method="POST" id="ClientPermissionForm">
     @csrf
     <div class="row mt-3">
-        <div class="col-lg-1 col-sm-3 pt-1">Role Name</div>
-        <div class="col-lg-2 col-sm-3"><input type="text" name="name" class="input rounded h-25px"
-                value="{{ $permissionData['role']->name ?? old('name') }}"></div>
-                <div class="col-lg-1 col-sm-3 pt-1">User Name</div>
-        <div class="col-lg-2 col-sm-3"><input type="text" name="user_name" class="input rounded h-25px"
-                value="{{ $permissionData['employee']?->name ?? old('user_name') }}"></div>
-                <div class="col-lg-1 col-sm-3 pt-1">User Email</div>
-        <div class="col-lg-2 col-sm-3"><input type="text" name="user_email" class="input rounded h-25px"
-                value="{{ $permissionData['employee']?->email ?? old('user_email') }}"></div>
-                <div class="col-lg-1 col-sm-3 pt-1">Password</div>
-        <div class="col-lg-2 col-sm-3"><input type="password" name="password" class="input rounded h-25px"
-                value=""></div>
-
-
+        <div class="col-lg-3">
+            <div class="ms-2">Role Name</div>
+            <div class=""><input type="text" name="name" class="input rounded h-25px"
+                    value="{{ $permissionData['role']->name ?? old('name') }}"></div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ms-2">User Name</div>
+            <div class=""><input type="text" name="user_name" class="input rounded h-25px"
+                    value="{{ $permissionData['employee']?->name ?? old('user_name') }}"></div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ms-2">User Email</div>
+            <div class=""><input type="text" name="user_email" class="input rounded h-25px"
+                    value="{{ $permissionData['employee']?->email ?? old('user_email') }}"></div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ms-2">Password</div>
+            <div class=""><input type="password" name="password" class="input rounded h-25px" value="">
+            </div>
+        </div>
         <div class="col mt-2 d-flex justify-content-end align-items-center">
 
             <button type="submit" style="height: 27px" id="PermissionSaveButton"
@@ -70,7 +76,7 @@
 
     <hr>
 
-    <h2 class="mt-3">
+    <h2 class="mt-3 ms-2">
         Permissions
     </h2>
     <div class="data-table table-responsive">

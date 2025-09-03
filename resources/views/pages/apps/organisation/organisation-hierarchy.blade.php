@@ -18,7 +18,6 @@
             width: 100%;
             overflow-x: auto;
             padding-bottom: 20px;
-            padding-left: 50px;
             cursor: grab;
             /* to avoid sidebar overlap */
         }
@@ -204,15 +203,6 @@
             background: #3B82F6;
             border-radius: 3px;
         }
-
-        /* Left padding for first card */
-        .subordinates-scrollable>.employee-node:first-child {
-            margin-left: 10px;
-        }
-
-        /* .subordinates-container .employee-card {
-            background-color: #ffffff
-        } */
     </style>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
