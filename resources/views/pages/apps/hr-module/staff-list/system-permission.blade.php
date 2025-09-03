@@ -74,7 +74,7 @@
                             <div class="col-sm-5 d-flex align-items-center ps-9">
                                 <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
                                     flight-for="Live" type="checkbox" id="selectAllAirportCheckbox" aria-label="Select All">
-                                <label class="fs-5 mt-n2" for="selectAllAirportCheckbox">Select All</label>
+                                <label class="fs-5 mt-n3 ms-3" for="selectAllAirportCheckbox">Select All</label>
                                 @can('Permissions System Access Authorized Airports Delete')
                                     <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
                                         id="deleteAllCheckedAuthAirport">Delete
@@ -161,7 +161,7 @@
                                 <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
                                     flight-for="Live" type="checkbox" id="selectAllAirlineCheckbox"
                                     aria-label="Select All">
-                                <label class="fs-5 mt-n2" for="selectAllAirlineCheckbox">Select All</label>
+                                <label class="fs-5 mt-n3 ms-3" for="selectAllAirlineCheckbox">Select All</label>
                                 @can('Permissions System Access Authorized Airlines Delete')
                                     <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
                                         id="deleteAllCheckedAuthAirline">Delete

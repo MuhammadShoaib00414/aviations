@@ -1,28 +1,35 @@
 @push('styles')
-
 @endpush
 
 <form method="POST" action="javascript:void(0)" accept-charset="UTF-8" class="form-horizontal" id="form_flight_watch">
-    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-        <li class="nav-item-inner col" role="presentation">
-            <a role="tab" aria-selected="true" href="#flightDetailsTab" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">Flight
-                Details
-                <span class="underline"></span>
-            </a>
-        </li>
-        <li class="nav-item-inner ms-2 col-1 w-100px" role="presentation">
-            <a role="tab" aria-selected="false" href="#staffTab" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                tabindex="-1">Staff
-                <span class="underline"></span>
-            </a>
-        </li>
-        <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-            <button type="button" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate" >Reset <i class="fa-refresh  fa-solid"></i></button>
-            <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
+    <div class="row">
+        <div class="col-lg-3">
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="true" href="#flightDetailsTab" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center text-nowrap active">Flight
+                        Details
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a role="tab" aria-selected="false" href="#staffTab" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        tabindex="-1">Staff
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
         </div>
-    </ul>
+        <div class="col-lg-9 d-flex justify-content-end align-items-end">
+            <button type="button"
+                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate">Reset
+                <i class="fa-refresh  fa-solid"></i></button>
+            <button type="submit"
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i
+                    class="fa-save fa-solid"></i></button>
+        </div>
+    </div>
     <div class="tab-content">
         <div class="tab-pane active" id="flightDetailsTab">
             <div class="row px-1">
@@ -32,10 +39,16 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id" data-control="select2">
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded"
+                                data-close-on-select="false" data-placeholder="" data-allow-clear="true"
+                                name="airline_id" id="airline_id" data-control="select2">
                                 @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                        <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                                    <option value="{{ $airline->id }}" class="airline-option"
+                                        data-icao="{{ $airline->icao }}"
+                                        data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                        <span>{{ $airline->icao }}</span> |
+                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                        {{ $airline->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -61,8 +74,9 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                                data-placeholder="" data-allow-clear="true" id="flight_number" name="flight_number">
+                            <select class="input rounded h-25px fs-8" data-control="select2"
+                                data-close-on-select="false" data-placeholder="" data-allow-clear="true"
+                                id="flight_number" name="flight_number">
                             </select>
                         </div>
                         <div class="d-flex align-items-center">
@@ -84,7 +98,8 @@
                         Callsign
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" id="call_sign" name="call_sign" />
+                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                            id="call_sign" name="call_sign" />
                     </div>
                 </div>
 
@@ -93,7 +108,9 @@
                         Date
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker" name="flight_datetime" id="flight_datetime" type="text" />
+                        <input autocomplete="off"
+                            class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                            name="flight_datetime" id="flight_datetime" type="text" />
                     </div>
                 </div>
 
@@ -103,13 +120,9 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select class="input rounded h-25px fs-8"
-                                    data-control="select2"
-                                    data-close-on-select="false"
-                                    data-placeholder=""
-                                    data-allow-clear="true"
-                                    id="aircraft_type_id"
-                                    name="aircraft_type_id">
+                            <select class="input rounded h-25px fs-8" data-control="select2"
+                                data-close-on-select="false" data-placeholder="" data-allow-clear="true"
+                                id="aircraft_type_id" name="aircraft_type_id">
                                 {{--
                                 @foreach ($aircraftTypes as $aircraftType)
                                 <option value="{{ $aircraftType->id }}">
@@ -139,8 +152,9 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                                data-placeholder="" data-allow-clear="true" id="aircraft_regn_id" name="aircraft_regn_id">
+                            <select class="input rounded h-25px fs-8" data-control="select2"
+                                data-close-on-select="false" data-placeholder="" data-allow-clear="true"
+                                id="aircraft_regn_id" name="aircraft_regn_id">
                                 {{--
                                 @foreach ($aircrafts as $aircraft)
                                     <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
@@ -170,8 +184,9 @@
                         Gate
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                         id="gate" name="gate" class="input rounded h-25px fs-8" />
+                        <input autocomplete="off"
+                            class="input rounded h-25px border border-dark fs-8 border-opacity-50" id="gate"
+                            name="gate" class="input rounded h-25px fs-8" />
                     </div>
                 </div>
                 <div class="col px-2 mt-3">
@@ -179,8 +194,9 @@
                         Stand
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                            id="pos" name="pos"/>
+                        <input autocomplete="off"
+                            class="input rounded h-25px border border-dark fs-8 border-opacity-50" id="pos"
+                            name="pos" />
                     </div>
                 </div>
                 <div class="col px-2 mt-3">
@@ -188,8 +204,9 @@
                         Baggage Belt
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                            id=" " name=" "/>
+                        <input autocomplete="off"
+                            class="input rounded h-25px border border-dark fs-8 border-opacity-50" id=" "
+                            name=" " />
                     </div>
                 </div>
             </div>
@@ -197,190 +214,230 @@
             <div class="row">
                 <div class="col-lg-8 col-sm-12 ">
                     <div class="tables-structure mt-4 mx-0 h-lg-200px">
-                            <div class=" mt-2">
-                                <div class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    MVT</div>
-                                <div class="row">
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex"><span class="w-35px me-1">SOBT</span> | <span class="w-35px ms-3">STD</span></div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="std_display" id="std_display"input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"/>
+                        <div class=" mt-2">
+                            <div class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                MVT</div>
+                            <div class="row">
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex"><span class="w-35px me-1">SOBT</span> |
+                                        <span class="w-35px ms-3">STD</span></div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="std_display" id="std_display"input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"/>
                                             <input type="hidden" name="std" id="std"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="std" id="std" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
 
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">EOBT</div> | <div class="w-35px ms-3">ETD</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="etd_display" id="etd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="etd" id="etd"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="etd" id="etd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">TSAT</div> | <div class="w-35px ms-3"></div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="tsat_display" id="tsat_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tsat" id="tsat"> -->
-
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="tsat" id="tsat" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">TOBT</div> | <div class="w-35px ms-3"></div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="tobt_display" id="tobt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tobt" id="tobt"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="tobt" id="tobt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">AOBT</div> | <div class="w-35px ms-3"> ATD</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="atd_display" id="atd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="atd" id="atd"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="atd" id="atd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">ETOT</div> | <div class="w-35px ms-3"></div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="etot_display" id="etot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="etot" id="etot"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="etot" id="etot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">CTOT</div> | <div class="w-35px ms-3"></div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="ctot_display" id="ctot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="ctot" id="ctot"> -->
-
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="ctot" id="ctot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">ATOT</div> | <div class="w-35px ms-3"> ABN</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="abn_display" id="abn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="abn" id="abn"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="abn" id="abn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">SIBT</div> | <div class="w-35px ms-3">STA</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="sta_display" id="sta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="sta" id="sta"> -->
 
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="sta" id="sta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">EOBT</div> | <div class="w-35px ms-3">ETD</div>
                                     </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="etd_display" id="etd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="etd" id="etd"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="etd" id="etd" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
 
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">ELDT</div> | <div class="w-35px ms-3">ETA</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="eta_display" id="eta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="eta" id="eta"> -->
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="eta" id="eta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">TSAT</div> | <div class="w-35px ms-3"></div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">ALDT</div> | <div class="w-35px ms-3">TDN</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="tdn_display" id="tdn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tdn" id="tdn"> -->
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="tsat_display" id="tsat_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tsat" id="tsat"> -->
 
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="tdn" id="tdn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="tsat" id="tsat" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">EIBT</div> | <div class="w-35px ms-3"></div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="eibt_display" id="eibt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="eibt" id="eibt"> -->
+                                </div>
 
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="eibt" id="eibt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">TOBT</div> | <div class="w-35px ms-3"></div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-35px me-1">AIBT</div> | <div class="w-35px ms-3">ATA</div>
-                                        </div>
-                                        <div class="input-group">
-                                            <!-- <input type="text" name="ata_display" id="ata_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="ata" id="ata"> -->
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="tobt_display" id="tobt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tobt" id="tobt"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="tobt" id="tobt" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">AOBT</div> | <div class="w-35px ms-3"> ATD</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="atd_display" id="atd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="atd" id="atd"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="atd" id="atd" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">ETOT</div> | <div class="w-35px ms-3"></div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="etot_display" id="etot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="etot" id="etot"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="etot" id="etot" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">CTOT</div> | <div class="w-35px ms-3"></div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="ctot_display" id="ctot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="ctot" id="ctot"> -->
 
-                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="ata" id="ata" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                                        </div>
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="ctot" id="ctot" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4 displayNone">
-
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">ATOT</div> | <div class="w-35px ms-3"> ABN</div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
-                                        <label class="radio radio-square fw-semibold text-danger">
-                                            <input type="radio" name="radios15_1" data-bs-toggle="modal"
-                                                class="mt-1"data-bs-target="#diversionmodal" />
-                                            <span>DIV</span>
-                                        </label>
-                                    </div>
-                                    <div class="col-lg-2 col-sm-6 d-flex mt-4 ps-lg-0">
-                                        <label class="radio radio-square fw-semibold text-danger">
-                                            <input type="radio" name="radios15_1" data-bs-toggle="modal"
-                                                class="mt-1"data-bs-target="#rrmodal" />
-                                            <span>RR</span>
-                                        </label>
-                                    </div>
-                                    <div class="col-lg-1 justify-content-end col-sm-6 d-flex mt-4 ">
-                                        <label class="radio radio-square fw-semibold text-danger">
-                                            <input type="radio" name="radios15_1"class="mt-1"
-                                                data-bs-toggle="modal" data-bs-target="#frmodal" />
-                                            <span>FR</span>
-                                        </label>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="abn_display" id="abn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="abn" id="abn"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="abn" id="abn" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">SIBT</div> | <div class="w-35px ms-3">STA</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="sta_display" id="sta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="sta" id="sta"> -->
+
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="sta" id="sta" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">ELDT</div> | <div class="w-35px ms-3">ETA</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="eta_display" id="eta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="eta" id="eta"> -->
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="eta" id="eta" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">ALDT</div> | <div class="w-35px ms-3">TDN</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="tdn_display" id="tdn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tdn" id="tdn"> -->
+
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="tdn" id="tdn" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">EIBT</div> | <div class="w-35px ms-3"></div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="eibt_display" id="eibt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="eibt" id="eibt"> -->
+
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="eibt" id="eibt" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4">
+                                    <div class="fs-8 text-dark pe-1 d-flex">
+                                        <div class="w-35px me-1">AIBT</div> | <div class="w-35px ms-3">ATA</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <!-- <input type="text" name="ata_display" id="ata_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="ata" id="ata"> -->
+
+                                        <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view"
+                                            style="display: flex;align-items: center;height: 20px;"
+                                            contenteditable="true"></div>
+                                        <input type="hidden" name="ata" id="ata" autocomplete="off"
+                                            class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4 displayNone">
+
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
+                                    <label class="radio radio-square fw-semibold text-danger">
+                                        <input type="radio" name="radios15_1" data-bs-toggle="modal"
+                                            class="mt-1"data-bs-target="#diversionmodal" />
+                                        <span>DIV</span>
+                                    </label>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 d-flex mt-4 ps-lg-0">
+                                    <label class="radio radio-square fw-semibold text-danger">
+                                        <input type="radio" name="radios15_1" data-bs-toggle="modal"
+                                            class="mt-1"data-bs-target="#rrmodal" />
+                                        <span>RR</span>
+                                    </label>
+                                </div>
+                                <div class="col-lg-1 justify-content-end col-sm-6 d-flex mt-4 ">
+                                    <label class="radio radio-square fw-semibold text-danger">
+                                        <input type="radio" name="radios15_1"class="mt-1" data-bs-toggle="modal"
+                                            data-bs-target="#frmodal" />
+                                        <span>FR</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
 
                     </div>
                 </div>
@@ -398,14 +455,18 @@
                                                 <div class="col-lg-6 col-sm-6 fs-8">
                                                     Delay Code
                                                     <div class="d-flex">
-                                                        <select type="text" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px delay-code" id="delay_code" name="delay_code[]">
+                                                        <select type="text"
+                                                            class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px delay-code"
+                                                            id="delay_code" name="delay_code[]">
                                                             {{-- <option disabled selected>Select Delay Code</option>
                                                             <option value="1">1</option>
                                                             <option value="2">2</option> --}}
                                                         </select>
                                                         <div class="d-flex align-items-center mt-n1">
-                                                            <a class="button ms-1" data-bs-toggle="modal" data-bs-target="#adddelaycode">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon ">
+                                                            <a class="button ms-1" data-bs-toggle="modal"
+                                                                data-bs-target="#adddelaycode">
+                                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                                    viewBox="0 0 24 24" class="icon ">
                                                                     <path
                                                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                                         stroke-width="1.5"></path>
@@ -419,17 +480,23 @@
 
                                                 <div class="col-lg-6 col-sm-6 fs-8">
                                                     Delay Time
-                                                    <input type="text"  autocomplete="off" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 w-75 h-25px delay-time" id="delay_time" name="delay_time[]">
+                                                    <input type="text" autocomplete="off"
+                                                        class="input rounded mb-1 border border-dark fs-8 border-opacity-50 w-75 h-25px delay-time"
+                                                        id="delay_time" name="delay_time[]">
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 col-sm-6 fs-8">Total Delay
-                                        <input type="text"  autocomplete="off" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px">
+                                        <input type="text" autocomplete="off"
+                                            class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px">
                                     </div>
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                        <button type="button" class="h-20px w-50px submitButton submitButton-info" id="addRowBtn">Add</button>
-                                        <button type="button" class="h-20px w-65px mx-0 submitButton-red submitButton" id="removeButton">Remove</button>
+                                        <button type="button" class="h-20px w-50px submitButton submitButton-info"
+                                            id="addRowBtn">Add</button>
+                                        <button type="button"
+                                            class="h-20px w-65px mx-0 submitButton-red submitButton"
+                                            id="removeButton">Remove</button>
                                     </div>
                                 </div>
                             </div>
@@ -446,8 +513,7 @@
                                 <th colspan="2"
                                     class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                     A/C type</th>
-                                <th
-                                    class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
+                                <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                     {{-- {{ $flight_details['aircraft']['name'] }} --}}
                                 </th>
                                 <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
@@ -472,8 +538,7 @@
                                 <th colspan="1" class="fw-semibold table-heading-conf text-center px-4">
                                     {{-- {{ $flight_details['aircraft']['aircraftType']['iata'] }} --}}
                                 </th>
-                                <th colspan="1"
-                                    class=" fw-semibold table-heading-conf text-center text-nowrap">
+                                <th colspan="1" class=" fw-semibold table-heading-conf text-center text-nowrap">
                                     {{-- {{ $flight_details['airline']['iata'] }}-{{ $flight_details['aircraft']['aircraftType']['iata'] }} --}}
                                 </th>
                                 <th class="px-7"></th>
@@ -487,77 +552,77 @@
                                 <td class="border-0">C</td>
                                 <td class="border-0">W</td>
                                 <td class="border-0">Y</td>
-                                {{-- @if($flight_details['flight']['capacity_j'] == null)
+                                {{-- @if ($flight_details['flight']['capacity_j'] == null)
                                 <td class="border-0">C</td>
                                 @else
                                 <td class="border-0">J</td>
                                 @endif
-                                @if($flight_details['flight']['capacity_s'] == null)
+                                @if ($flight_details['flight']['capacity_s'] == null)
                                 <td class="border-0">W</td>
                                 @else
                                 <td class="border-0">S</td>
                                 @endif
-                                @if($flight_details['flight']['capacity_m'] == null)
+                                @if ($flight_details['flight']['capacity_m'] == null)
                                 <td class="border-0">Y</td>
                                 @else
                                 <td class="border-0">M</td>
                                 @endif --}}
                             </tr>
                         </thead>
-                                <tbody>
+                        <tbody>
 
-                                    <tr class="h-30px">
-                                        <td class=" text-dark fs-8">CAP</td>
-                                        <td class="border-0 text-center">
+                            <tr class="h-30px">
+                                <td class=" text-dark fs-8">CAP</td>
+                                <td class="border-0 text-center">
 
-                                                <input  type="text"  autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    id="aircraft_config_a" name="aircraft_config_a"  >
-                                        </td>
-                                        <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="aircraft_config_a" name="aircraft_config_a">
+                                </td>
+                                <td class="border-0 text-center">
 
-                                                <input  type="text"  autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    id="aircraft_config_c" name="aircraft_config_c">
-                                        </td>
-                                        <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="aircraft_config_c" name="aircraft_config_c">
+                                </td>
+                                <td class="border-0 text-center">
 
-                                                <input  type="text"  autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    id="aircraft_config_w" name="aircraft_config_w">
-                                        </td>
-                                        <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="aircraft_config_w" name="aircraft_config_w">
+                                </td>
+                                <td class="border-0 text-center">
 
-                                                <input  type="text"  autocomplete="off"
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    id="aircraft_config_y" name="aircraft_config_y">
-                                        </td>
-                                    </tr>
-                                    <tr class="h-35px">
-                                        <td class=" text-dark fs-8">CFG</td>
-                                        <td class="border-0 text-center">
-                                            <input type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                 id="cfg_capacity_a" name="cfg_capacity_a">
-                                        </td>
-                                        <td class="border-0 text-center">
-                                            <input type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                id="cfg_capacity_c" name="cfg_capacity_c">
-                                        </td>
-                                        <td class="border-0 text-center">
-                                            <input type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                id="cfg_capacity_w" name="cfg_capacity_w">
-                                        </td>
-                                        <td class="border-0 text-center">
-                                            <input type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                id="cfg_capacity_y" name="cfg_capacity_y">
-                                        </td>
-                                    </tr>
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="aircraft_config_y" name="aircraft_config_y">
+                                </td>
+                            </tr>
+                            <tr class="h-35px">
+                                <td class=" text-dark fs-8">CFG</td>
+                                <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="cfg_capacity_a" name="cfg_capacity_a">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="cfg_capacity_c" name="cfg_capacity_c">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="cfg_capacity_w" name="cfg_capacity_w">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="cfg_capacity_y" name="cfg_capacity_y">
+                                </td>
+                            </tr>
 
-                                </tbody>
+                        </tbody>
                     </table>
                 </div>
                 <div class="col-lg-3 col-sm-12 px-lg-0">
@@ -578,17 +643,17 @@
                                     <td class="border-0">C</td>
                                     <td class="border-0">W</td>
                                     <td class="border-0">Y</td>
-                                    {{-- @if($flight_details['flight']['capacity_j'] == null)
+                                    {{-- @if ($flight_details['flight']['capacity_j'] == null)
                                     <td class="border-0">C</td>
                                     @else
                                     <td class="border-0">J</td>
                                     @endif
-                                    @if($flight_details['flight']['capacity_s'] == null)
+                                    @if ($flight_details['flight']['capacity_s'] == null)
                                     <td class="border-0">W</td>
                                     @else
                                     <td class="border-0">S</td>
                                     @endif
-                                    @if($flight_details['flight']['capacity_m'] == null)
+                                    @if ($flight_details['flight']['capacity_m'] == null)
                                     <td class="border-0">Y</td>
                                     @else
                                     <td class="border-0">M</td>
@@ -603,28 +668,33 @@
 
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_booked" name="pax_a_booked">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_a_booked" name="pax_a_booked">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_c_booked" name="pax_c_booked">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_c_booked" name="pax_c_booked">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_w_booked" name="pax_w_booked">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_w_booked" name="pax_w_booked">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_y_booked" name="pax_y_booked">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_y_booked" name="pax_y_booked">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_inf_booked" name="pax_inf_booked">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_inf_booked" name="pax_inf_booked">
                                     </td>
                                 </tr>
 
@@ -634,38 +704,32 @@
                                     <td class="border-0 text-start fs-8 text-dark">Total</td>
 
                                     <td class="border-0 text-center">
-                                        <input type="text"
-                                            value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"
-                                        value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
@@ -673,27 +737,27 @@
                                 <tr>
                                     <td class="border-0 text-start fs-9 text-dark">Available</td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
@@ -716,29 +780,29 @@
                                 </tr>
                                 <tr class="fs-8 fw-normal text-center">
                                     <td class="border-0"></td>
-                            <td class="border-0">F</td>
-                            <td class="border-0">C</td>
-                            <td class="border-0">Y</td>
-                            <td class="border-0">W</td>
-                            {{-- @if($flight_details['flight']['capacity_j'] == null)
+                                    <td class="border-0">F</td>
+                                    <td class="border-0">C</td>
+                                    <td class="border-0">Y</td>
+                                    <td class="border-0">W</td>
+                                    {{-- @if ($flight_details['flight']['capacity_j'] == null)
                             <td class="border-0">C</td>
                             @else
                             <td class="border-0">J</td>
                             @endif
 
-                            @if($flight_details['flight']['capacity_s'] == null)
+                            @if ($flight_details['flight']['capacity_s'] == null)
                                 <td class="border-0">W</td>
                             @else
                                 <td class="border-0">S</td>
                             @endif
-                            @if($flight_details['flight']['capacity_m'] == null)
+                            @if ($flight_details['flight']['capacity_m'] == null)
                                 <td class="border-0">Y</td>
                             @else
                                 <td class="border-0">M</td>
                                 @endif --}}
-                                <td class="border-0 fw-bold">Total</td>
-                            <td class="border-0">INF</td>
-                            <td class="border-0">JMP</td>
+                                    <td class="border-0 fw-bold">Total</td>
+                                    <td class="border-0">INF</td>
+                                    <td class="border-0">JMP</td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -747,80 +811,82 @@
 
                                     </td>
                                     <td class="border-0 text-center">
-                                            <input type="text"
-                                                autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_actual" name="pax_a_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_a_actual" name="pax_a_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input type="text"
-                                                autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_c_actual" name="pax_c_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_c_actual" name="pax_c_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input type="text"
-                                                autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_w_actual" name="pax_w_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_w_actual" name="pax_w_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input type="text"
-                                                autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_y_actual" name="pax_y_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_y_actual" name="pax_y_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"   value=""
-                                        autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_actual" name="pax_a_actual">
+                                        <input type="text" value="" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_a_actual" name="pax_a_actual">
                                     </td>
                                     <td class="border-0 text-center">
-                                            <input type="text"
-                                                autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_inf_actual" name="pax_inf_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_inf_actual" name="pax_inf_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
-                                            <input type="text"   value=""
-                                                autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_actual" name="pax_a_actual">
+                                        <input type="text" value="" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_a_actual" name="pax_a_actual">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="fs-8 text-dark">Total</td>
 
                                     <td class="border-0 text-center">
-                                        <input type="text"  value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off" value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off" value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off" value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off" value=" "
+                                        <input type="text" autocomplete="off" value=" "
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off" value=" "
+                                        <input type="text" autocomplete="off" value=" "
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
@@ -830,38 +896,38 @@
                                     <td class="fs-9 text-dark">Available</td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off" value=" "
+                                        <input type="text" autocomplete="off" value=" "
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off" value=" "
+                                        <input type="text" autocomplete="off" value=" "
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off" value=" "
+                                        <input type="text" autocomplete="off" value=" "
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
@@ -878,7 +944,8 @@
                         <table class=" inline-table mt-4 h-150px" style="width: 110%">
                             <thead>
                                 <tr>
-                                    <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                    <th colspan="7"
+                                        class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                                         Catering</th>
                                 </tr>
                                 <tr>
@@ -901,92 +968,97 @@
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_f" name="catering_f">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="catering_f" name="catering_f">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_c" name="catering_c">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="catering_c" name="catering_c">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_w" name="catering_w">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="catering_w" name="catering_w">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_y" name="catering_y">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="catering_y" name="catering_y">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_inf" name="catering_inf">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="catering_inf" name="catering_inf">
 
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="fs-9 text-dark">SPCL MEAL</td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="fs-9 text-dark">Total</td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
-                                        <input type="text"  autocomplete="off"
+                                        <input type="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 </tr>
@@ -998,7 +1070,8 @@
                     <table class=" inline-table mt-4 h-125px" style="width: 110%">
                         <thead>
                             <tr>
-                                <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                <th colspan="7"
+                                    class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                                     Zone
                                     Seating
                                 </th>
@@ -1023,65 +1096,70 @@
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oa" name="oa">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="oa" name="oa">
 
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="ob" name="ob">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="ob" name="ob">
 
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oc" name="oc">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="oc" name="oc">
 
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="od" name="od">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="od" name="od">
 
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oe" name="oe">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        id="oe" name="oe">
 
                                 </td>
                                 <td class="border-0 text-center">
 
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
 
                                 </td>
                             </tr>
                             <tr>
                                 <td class="fs-9 text-dark">Total</td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
+                                    <input type="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                             </tr>
@@ -1098,7 +1176,9 @@
                         <table class=" inline-table mt-4 w-100 h-125px">
                             <thead>
                                 <tr>
-                                    <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
+                                    <th colspan="8"
+                                        class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type
+                                    </th>
                                 </tr>
                                 <tr>
                                     <th></th>
@@ -1121,44 +1201,49 @@
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_adults_actual" name="pax_adults_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_adults_actual" name="pax_adults_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_m_actual" name="pax_m_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_m_actual" name="pax_m_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_f_actual" name="pax_f_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_f_actual" name="pax_f_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_ch_actual" name="pax_ch_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_ch_actual" name="pax_ch_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_inf_actual" name="pax_inf_actual">
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            id="pax_inf_actual" name="pax_inf_actual">
 
                                     </td>
                                     <td class="border-0 text-center">
 
-                                            <input  type="text"  autocomplete="off"
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" >
+                                        <input type="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
 
                                     </td>
                                 </tr>
@@ -1167,47 +1252,40 @@
                                     <td class="fs-8 text-dark">Total</td>
 
                                     <td class="border-0 text-center">
-                                        <input type="text"
-                                            value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"
-                                        value="" autocomplete="off"
+                                        <input type="text" value="" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                        value=""
+                                        <input type="text" autocomplete="off" value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                     <td class="border-0 text-center">
 
-                                        <input type="text"  autocomplete="off"
-                                            value=""
-                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                        </td>
-                                        <td class="border-0 text-center">
+                                        <input type="text" autocomplete="off" value=""
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
+                                    <td class="border-0 text-center">
 
-                                            <input type="text"  autocomplete="off"
-                                                value=""
-                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                            </td>
-                                    </tr>
+                                        <input type="text" autocomplete="off" value=""
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
+                                </tr>
                                 </tr>
 
                             </tbody>
@@ -1230,7 +1308,7 @@
                 <tbody>
                     <tr class="">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">SPECIALS: &nbsp;&nbsp;&nbsp;
-                         </td>
+                        </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">BOOKING STATUS:
@@ -1238,11 +1316,11 @@
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">SCHEDULE INFO: &nbsp;&nbsp;&nbsp;
-                          </td>
+                        </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">DOCS CHECK: &nbsp;&nbsp;&nbsp;
-                          </td>
+                        </td>
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">RAMP (SPECIAL):
@@ -1250,7 +1328,7 @@
                     </tr>
                     <tr class="border border-0">
                         <td class="b-row fs-8 ps-2 py-2 fw-semibold border border-0">OTHERS: &nbsp;&nbsp;&nbsp;
-                          </td>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -1271,8 +1349,9 @@
                     </tr>
                     <tr>
                         <td colspan="3">
-                            <input type="text"  autocomplete="off"
-                                class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50" value="">
+                            <input type="text" autocomplete="off"
+                                class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50"
+                                value="">
                         </td>
                     </tr>
                     <tr>
@@ -1280,8 +1359,9 @@
                     </tr>
                     <tr>
                         <td colspan="3">
-                            <input type="text"  autocomplete="off"
-                                class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50" value="">
+                            <input type="text" autocomplete="off"
+                                class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50"
+                                value="">
                         </td>
                     </tr>
                     <tr>
@@ -1323,7 +1403,7 @@
 
                     <tr>
                         <td class=" d-flex pt-12 fs-2 fw-bolder text-danger ps-5">
-                             </td>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -1333,7 +1413,8 @@
                     <table class="inline-table mt-4 ms-lg-1 w-100">
                         <thead>
                             <tr>
-                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                <th colspan="8"
+                                    class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                                     A/C & Fuel Data</th>
                             </tr>
                             <tr>
@@ -1344,64 +1425,74 @@
                             <tr>
                                 <td class="fs-9 text-dark">CREW</td>
                                 <td>
-                                    <input type="input"
-                                        autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="crew" name="crew">
+                                    <input type="input" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="crew" name="crew">
                                 </td>
                                 <td class="fs-9 text-dark">PANTRY</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="pantry" name="pantry">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="pantry" name="pantry">
                                 </td>
                                 <td class="fs-9 text-dark">DOW</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="dow" name="dow">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="dow" name="dow">
                                 </td>
                                 <td class="fs-9 text-dark">DOI</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="doi_trc" name="doi_trc">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="doi_trc" name="doi_trc">
                                 </td>
                             </tr>
 
                             <tr>
                                 <td class="fs-9 text-dark">MTOW</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"  id="mtow" name="mtow">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="mtow" name="mtow">
                                 </td>
                                 <td class="fs-9 text-dark">RTOW</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="rtow" name="rtow">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="rtow" name="rtow">
                                 </td>
                                 <td class="fs-9 text-dark">E.E.T.</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="eet" name="eet">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="eet" name="eet">
                                 </td>
 
                             <tr>
-                                <td class="fs-9 text-dark text-nowrap" >BLOCK FUEL</td>
+                                <td class="fs-9 text-dark text-nowrap">BLOCK FUEL</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"  disabled>
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        disabled>
                                 </td>
                                 <td class="fs-9 text-dark">TAXI</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="taxi" name="taxi">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="taxi" name="taxi">
                                 </td>
                                 <td class="fs-9 text-dark">TOF</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="tof_fuel" name="tof_fuel">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="tof_fuel" name="tof_fuel">
                                 </td>
                                 <td class="fs-9 text-dark">TRIP</td>
                                 <td>
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8" id="trip" name="trip">
+                                    <input type="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                                        id="trip" name="trip">
                                 </td>
 
                             </tr>
@@ -1418,18 +1509,25 @@
                             <thead>
                                 <tr>
                                     <th colspan="1"
-                                        class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">Payload</th>
-                                    <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">CARGO
+                                        class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">
+                                        Payload</th>
+                                    <th colspan="2"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">CARGO
                                         </td>
-                                    <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">BAG
+                                    <th colspan="2"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">BAG
                                         </td>
-                                    <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">MAIL
+                                    <th colspan="2"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">MAIL
                                         </td>
-                                    <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">EIC
+                                    <th colspan="2"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">EIC
                                         </td>
-                                    <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    <th colspan="2"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                                         TRANSIT</td>
-                                    <th colspan="1" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">TOTAL
+                                    <th colspan="1"
+                                        class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">TOTAL
                                         </td>
                                 </tr>
                             </thead>
@@ -1458,7 +1556,7 @@
 
                                         <input type="text" name="cargo_pcs" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                            id="cargo_pcs" >
+                                            id="cargo_pcs">
 
                                     </td>
                                     <td class="text-center">
@@ -1532,69 +1630,58 @@
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                          >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="ps-5 text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="ps-5 text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
 
                                     <td class="ps-5 text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
                                     <td class="ps-5 text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
 
                                     <td class="text-center">
                                         <input type="text" name="text" autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                           >
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
                                     <td class="ps-3">
 
                                         <input type="text" name="text" autocomplete="off"
-
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                     </td>
 
@@ -1614,17 +1701,25 @@
                     <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50">
                 </div>
                 <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
-                    <button type="button" class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate" >Reset <i class="fa-refresh  fa-solid"></i></button>
-                    <button type="submit" class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
+                    <button type="button"
+                        class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate">Reset
+                        <i class="fa-refresh  fa-solid"></i></button>
+                    <button type="submit"
+                        class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                 <div class="col d-flex justify-content-end align-items-end pe-0">
-                    <button type="button" class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
+                    <button type="button" class="w-150px mb-0 submitButton-green submitButton me-0"
+                        type="button">Merge Flights</button>
 
-                    <button type="button" data-bs-toggle="modal" data-bs-target="#removeFlightModal" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#removeFlightModal"
+                        class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
 
-                    <button type="button" data-bs-toggle="modal" data-bs-target="#cancelFlightModal" class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel Flight</button>
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#cancelFlightModal"
+                        class="submitButton-red w-150px mb-0 submitButton float-end me-0"
+                        id="cancel_flight_div">Cancel Flight</button>
                 </div>
             </div>
             <div class="clearfix"></div>
@@ -1658,7 +1753,7 @@
                                     <div class="row">
                                         <div class="col-8 p-0">
                                             <div class="input-group">
-                                                <select type="text"  autocomplete="off"
+                                                <select type="text" autocomplete="off"
                                                     class="h-25px assigned-staff input rounded" name="s_8[]">
                                                     <option>Select Staff</option>
                                                     <option value="1571">
@@ -1778,7 +1873,7 @@
                                         </div>
                                         <div class="col-6 d-flex">
                                             <div class="no-padding">
-                                                <input type="text"  autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
@@ -1803,7 +1898,7 @@
                                         </div>
                                         <div class="col-6 mt-2 d-flex">
                                             <div class="no-padding">
-                                                <input type="text"  autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
@@ -1843,7 +1938,7 @@
                                         </div>
                                         <div class="col-6 d-flex">
                                             <div class="no-padding">
-                                                <input type="text"  autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
@@ -1868,7 +1963,7 @@
                                         </div>
                                         <div class="col-6 d-flex mt-2">
                                             <div class="no-padding">
-                                                <input type="text"  autocomplete="off"
+                                                <input type="text" autocomplete="off"
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
@@ -1902,8 +1997,12 @@
                         value="">
                 </div>
                 <div class="col col-lg-2 col-sm-6 mt-3 pt-1 d-flex justify-content-end align-items-end">
-                    <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
+                    <button
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">Reset
+                        <i class="fa-refresh  fa-solid"></i></button>
+                    <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-3" id="cancel_flight_div">
@@ -1947,493 +2046,512 @@
 </form>
 
 <!-- Add Flight Modal Begin -->
-    <div class="modal fade" id="addFlightNoModal"  role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        Add Flight No
-                    </h5>
+<div class="modal fade" id="addFlightNoModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add Flight No
+                </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-
-                <form action="{{route('add_flight_no')}}" id="add_flight_no_form" method="POST">
-                    <div class="modal-body py-4">
-                        <div class="row">
-                            <input type="hidden" name="airline_id" id="addFlightNo_airline_id">
-                            <div class="col-sm-12 d-flex mt-2">
-                                <label class=" w-200px"> Flight No <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <input type="text" class="rounded input required" id="flight_info" name="flight_info">
-                                    <div class="text-danger" id="error_flight_info"></div>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-2">
-                                <label class=" w-200px">From <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airport" data-allow-clear="true" id="departure_airport_id" name="departure_airport_id">
-                                        <option value=""></option>
-                                        @foreach ($all_airport as $item)
-                                            <option value="{{$item->id}}">{{$item->icao_code}} | {{$item->iata_code}}</option>
-                                        @endforeach
-                                    </select>
-                                    <div class="text-danger" id="error_departure_airport_id"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-12 d-flex mt-2">
-                                <label class=" w-200px">To <span class="text-danger">*</span></label>
-                                <div class="input-group">
-
-                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airport" data-allow-clear="true" id="arrival_airport_id" name="arrival_airport_id">
-                                        <option value=""></option>
-                                        @foreach ($all_airport as $item)
-                                            <option value="{{$item->id}}">{{$item->icao_code}} | {{$item->iata_code}}</option>
-                                        @endforeach
-                                    </select>
-
-                                    <div class="text-danger" id="error_arrival_airport_id"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer py-1">
-                        <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton ">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                                data-bs-dismiss="modal" aria-label="Close">Back</button>
-                        </div>
-                    </div>
-                </form>
-
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
-        </div>
-    </div>
-<!-- Add Flight Modal End -->
 
-<!-- Add Aircraft Type Modal Begin -->
-    <div class="modal fade" id="addAircraftTypeModal"  role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <form action="{{route('add_aircraft_type')}}" id="addAircraftTypeForm" method="POST">
-                    <div class="modal-header darkbluebg text-white py-0 px-2">
-                        <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                height="35px">
-                            Add A/C Type
-                        </h5>
-
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-4">
-                        <div class="row">
-                            <input type="hidden" value="" id="addAircraftType_airline_id" name="airline_id">
-
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-175px">A/C Type</label>
-                                <div class="input-group ms-6">
-
-                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Aircraft Type" data-allow-clear="true" id="aircraft_type" name="aircraft_type">
-                                        <option value=""></option>
-                                        @foreach ($master_aircraftTypes as $item)
-                                            <option value="{{ $item->id }}">{{ $item->iata_name }}-{{ $item->icao }}</option>
-                                        @endforeach
-                                    </select>
-                                    <div class="text-danger" id="error_aircraft_type"></div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer py-1">
-                        <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton lh-lg text-center">Add</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                                data-bs-dismiss="modal" aria-label="Close">Back</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-<!-- Add Aircraft Type Modal End -->
-
-<!-- Add operator Begin -->
-
-    <div class="modal fade" id="addoperator" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true" id="airline">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        Add Operator
-                    </h5>
-
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
+            <form action="{{ route('add_flight_no') }}" id="add_flight_no_form" method="POST">
                 <div class="modal-body py-4">
                     <div class="row">
+                        <input type="hidden" name="airline_id" id="addFlightNo_airline_id">
                         <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">Operator Name</label>
+                            <label class=" w-200px"> Flight No <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <input type="text" class="rounded input" id="airline_name">
+                                <input type="text" class="rounded input required" id="flight_info"
+                                    name="flight_info">
+                                <div class="text-danger" id="error_flight_info"></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">From <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <select class="input rounded h-25px fs-8 required" data-control="select2"
+                                    data-close-on-select="false"
+                                    style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
+                                    data-placeholder="Select Airport" data-allow-clear="true"
+                                    id="departure_airport_id" name="departure_airport_id">
+                                    <option value=""></option>
+                                    @foreach ($all_airport as $item)
+                                        <option value="{{ $item->id }}">{{ $item->icao_code }} |
+                                            {{ $item->iata_code }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="text-danger" id="error_departure_airport_id"></div>
                             </div>
                         </div>
 
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">To <span class="text-danger">*</span></label>
+                            <div class="input-group">
+
+                                <select class="input rounded h-25px fs-8 required" data-control="select2"
+                                    data-close-on-select="false"
+                                    style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
+                                    data-placeholder="Select Airport" data-allow-clear="true"
+                                    id="arrival_airport_id" name="arrival_airport_id">
+                                    <option value=""></option>
+                                    @foreach ($all_airport as $item)
+                                        <option value="{{ $item->id }}">{{ $item->icao_code }} |
+                                            {{ $item->iata_code }}</option>
+                                    @endforeach
+                                </select>
+
+                                <div class="text-danger" id="error_arrival_airport_id"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
-                        <button id="add_airline" class="submitButton">Add</button>
+                        <button type="submit" class="submitButton ">Add</button>
                         <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
-            </div>
+            </form>
+
         </div>
     </div>
-<!-- Add operator end -->
+</div>
+<!-- Add Flight Modal End -->
 
-<!-- Add delay code Begin -->
-    <div class="modal fade" id="adddelaycode" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
+<!-- Add Aircraft Type Modal Begin -->
+<div class="modal fade" id="addAircraftTypeModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <form action="{{ route('add_aircraft_type') }}" id="addAircraftTypeForm" method="POST">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        Add Delay Code
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add A/C Type
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-4">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">Delay Code</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
+                        <input type="hidden" value="" id="addAircraftType_airline_id" name="airline_id">
 
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="modal-footer py-1">
-                    <div class=" d-flex mt-4">
-                        <button class="submitButton">Add</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                            data-bs-dismiss="modal">Back</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-<!-- Add delay code end -->
-
-<!-- Add aircraft regn Begin -->
-    <div class="modal fade" id="addaircraftRegn" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        Add A/C REGN
-                    </h5>
-
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-4">
-                    <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">A/C Type</label>
                             <div class="input-group ms-6">
-                                <select type="text" class="input rounded fs-8 h-20px mb-1"
-                                    id="aircraft_type_id">
-                                    <option selected disabled>Select A/C Type</option>
+
+                                <select class="input rounded h-25px fs-8 required" data-control="select2"
+                                    data-close-on-select="false"
+                                    style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
+                                    data-placeholder="Select Aircraft Type" data-allow-clear="true"
+                                    id="aircraft_type" name="aircraft_type">
+                                    <option value=""></option>
                                     @foreach ($master_aircraftTypes as $item)
                                         <option value="{{ $item->id }}">
                                             {{ $item->iata_name }}-{{ $item->icao }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-2">
-                            <label class=" w-200px">A/C REGN</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input" id="name">
+                                <div class="text-danger" id="error_aircraft_type"></div>
 
                             </div>
                         </div>
                     </div>
                 </div>
+
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
-                        <button class="submitButton lh-lg text-center" id="add_aircraft_registration">Add</button>
+                        <button type="submit" class="submitButton lh-lg text-center">Add</button>
                         <button type="button" aria-hidden="true" class="submitButton submitButton-info"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
                 </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Add Aircraft Type Modal End -->
+
+<!-- Add operator Begin -->
+
+<div class="modal fade" id="addoperator" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true" id="airline">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add Operator
+                </h5>
+
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
+                    <div class="col-sm-12 d-flex mt-2">
+                        <label class=" w-200px">Operator Name</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input" id="airline_name">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button id="add_airline" class="submitButton">Add</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal" aria-label="Close">Back</button>
+                </div>
             </div>
         </div>
     </div>
+</div>
+<!-- Add operator end -->
+
+<!-- Add delay code Begin -->
+<div class="modal fade" id="adddelaycode" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add Delay Code
+                </h5>
+
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
+                    <div class="col-sm-12 d-flex mt-2">
+                        <label class=" w-200px">Delay Code</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button class="submitButton">Add</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Add delay code end -->
+
+<!-- Add aircraft regn Begin -->
+<div class="modal fade" id="addaircraftRegn" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add A/C REGN
+                </h5>
+
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">A/C Type</label>
+                        <div class="input-group ms-6">
+                            <select type="text" class="input rounded fs-8 h-20px mb-1" id="aircraft_type_id">
+                                <option selected disabled>Select A/C Type</option>
+                                @foreach ($master_aircraftTypes as $item)
+                                    <option value="{{ $item->id }}">
+                                        {{ $item->iata_name }}-{{ $item->icao }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 d-flex mt-2">
+                        <label class=" w-200px">A/C REGN</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input" id="name">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button class="submitButton lh-lg text-center" id="add_aircraft_registration">Add</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal" aria-label="Close">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Add aircraft regn end -->
 
 <!--  diversion Begin -->
-    <div class="modal fade" id="diversionmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        DIVERSION
-                    </h5>
+<div class="modal fade" id="diversionmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    DIVERSION
+                </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-4">
-                    <div class="row">
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class="  w-125px">Airport</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class="  w-125px">Airport</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-12">
-                            <label class="mt-2">Flight to Original
-                                Destination</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="mt-2">Flight to Original
+                            Destination</label>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">PTD</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">PTD</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">PTA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">PTA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ETD</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ETD</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ETA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ETA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ATD</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ATD</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ATA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ATA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">TDN</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">TDN</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ABN</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ABN</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
+                    </div>
 
-                    </div>
                 </div>
-                <div class="modal-footer py-1">
-                    <div class=" d-flex mt-4">
-                        <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
-                    </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button class="submitButton">Update</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal" aria-label="Close">Back</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <!--  diversion end -->
 
 <!--  rr Begin -->
-    <div class="modal fade" id="rrmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        RR.
-                    </h5>
+<div class="modal fade" id="rrmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    RR.
+                </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-4">
-                    <div class="row">
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">EIBT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">EIBT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ATA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ATA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer py-1">
-                    <div class=" d-flex mt-4">
-                        <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
-                    </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button class="submitButton">Update</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal" aria-label="Close">Back</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <!--  rr end -->
 
 <!--  fr Begin -->
-    <div class="modal fade" id="frmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                            height="35px">
-                        FR.
-                    </h5>
+<div class="modal fade" id="frmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    FR.
+                </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-4">
-                    <div class="row">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="row">
 
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ETD</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ETD</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
                         </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ETA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ATD</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ATA</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">TDN</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ABN</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">ETOT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">CTOT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">TOBT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">EIBT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-                        <div class="col-sm-6 d-flex mt-2">
-                            <label class=" w-125px">TSAT</label>
-                            <div class="input-group">
-                                <input type="text" class="rounded input">
-                            </div>
-                        </div>
-
                     </div>
-                </div>
-                <div class="modal-footer py-1">
-                    <div class=" d-flex mt-4">
-                        <button class="submitButton">Update</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-info"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ETA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
                     </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ATD</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ATA</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">TDN</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ABN</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">ETOT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">CTOT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">TOBT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">EIBT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex mt-2">
+                        <label class=" w-125px">TSAT</label>
+                        <div class="input-group">
+                            <input type="text" class="rounded input">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <div class=" d-flex mt-4">
+                    <button class="submitButton">Update</button>
+                    <button type="button" aria-hidden="true" class="submitButton submitButton-info"
+                        data-bs-dismiss="modal" aria-label="Close">Back</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <!--  fr end -->
 
 <!--  Remove Flight Modal Begin -->
@@ -2447,8 +2565,9 @@
                     Remove Flight
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -2469,8 +2588,8 @@
 
             <div class="modal-footer py-1">
                 <div class=" d-flex">
-                    <button type="button" aria-hidden="true" class="submitButton "
-                    data-bs-dismiss="modal" aria-label="Close">Close</button>
+                    <button type="button" aria-hidden="true" class="submitButton " data-bs-dismiss="modal"
+                        aria-label="Close">Close</button>
                     <button type="submit" id="removeFlight"
                         class="submitButton lh-lg text-center submitButton-red">Remove</button>
                 </div>
@@ -2491,8 +2610,9 @@
                     <span id="heading">Cancel</span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -2531,9 +2651,10 @@
                 </div>
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
-                        <button type="button" aria-hidden="true" class="submitButton "
-                        data-bs-dismiss="modal" aria-label="Close">Close</button>
-                        <button type="submit" id="cancelFlight" class="submitButton submitButton-red">Confirm</button>
+                        <button type="button" aria-hidden="true" class="submitButton " data-bs-dismiss="modal"
+                            aria-label="Close">Close</button>
+                        <button type="submit" id="cancelFlight"
+                            class="submitButton submitButton-red">Confirm</button>
                     </div>
                 </div>
             </form>
@@ -2543,352 +2664,358 @@
 </div>
 <!-- Cancel Flight modal -->
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        // $('.dmyDatepicker').datetimepicker({
-        //     format:'d-M-Y',
-        //     timepicker:false
-        // });
+    <script>
+        $(document).ready(function() {
+            // $('.dmyDatepicker').datetimepicker({
+            //     format:'d-M-Y',
+            //     timepicker:false
+            // });
 
-        /*initDateTimePicker();
-        function initDateTimePicker() {
-            $(".datetimepicker-input").datetimepicker({
-                format:'Y-m-d H:i',
-                step: 5,
-                closeOnDateSelect: true,
-                onChangeDateTime: function(ct, $i) {
-                    var formattedDate = moment(ct).format("DD H:mm");
-                    if (formattedDate != "Invalid date") {
-                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                    }
-                    $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
-                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-                }
-            });
-        }*/
-
-        /*$(document).on('click','.datetimepicker-view',function(){
-            var sl = $(this);
-            sl.css('display', 'none');
-            sl.addClass("active");
-            sl.parent().find('.datetimepicker-input').attr('type', 'text');
-            sl.parent().find('.datetimepicker-input').addClass("active");
-            sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
-        });*/
-
-        /*$('#airline_id').select2({
-            dropdownAutoWidth : true,
-            templateResult: formatAirlineOption,
-            templateSelection: formatAirlineOption
-        });
-        function formatAirlineOption(option) {
-            if (!option.id) {
-                return option.text;
-            }
-            var $option = $(
-                '<div class="airline-option">' +
-                '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                option.text.split('|')[2].trim() +
-                '</div>'
-            );
-            return $option;
-        }*/
-
-        $('#addRowBtn').click(function(e) {
-            e.preventDefault();
-            var newRow = $('#delayRows .row').first().clone().show();
-            $('#delayRows').append(newRow);
-        });
-
-
-        $('#removeButton').click(function() {
-            $('#delayRows .row:last').remove();
-        });
-
-        $(".kt_datepicker_8").flatpickr({
-            enableTime: true,
-            noCalendar: true,
-            dateFormat: "H:i",
-            time_24hr: true,
-        });
-
-        function getCurrentUTCTime() {
-            const now = new Date();
-            const hours = now.getUTCHours();
-            const minutes = now.getUTCMinutes();
-            const formattedHours = hours.toString().padStart(2, '0');
-            const formattedMinutes = minutes.toString().padStart(2, '0');
-            return formattedHours+":"+formattedMinutes;
-        }
-
-        $('.getTimeButton').click(function() {
-            const utcTime = getCurrentUTCTime();
-            // console.log(utcTime);
-            // let parentDiv = $(this).parent();
-            // parentDiv.find('.utcTimeInput').val(utcTime);
-        });
-
-        $('#add_airline').on('click', function() {
-            var airline_name = $('#airline_name').val();
-            $.ajax({
-                url: "{{ route('add_airline') }}",
-                method: 'POST',
-                data: {
-                    airline_name: airline_name
-                },
-                success: function(data) {
-                    toastr.success("Success", "Airline Added!", MESSAGE_SUCCESS);
-                }
-            });
-        });
-        //Dates formatting end
-
-        /*$("#airline_id").on('change',function(){
-            getAirlineFlights();
-            getAirlineAircraftType();
-            getAirlineAircraft();
-        });
-
-        function getAirlineFlights(){
-            var airline_id = $("#airline_id").val();
-            $.ajax({
-                url: "{{ route('flight-watch.getAirlineFlights') }}",
-                method: 'GET',
-                data: {
-                    airline_id: airline_id,
-                },
-                success: function(data) {
-                    var flight_number = $('#flight_number');
-                    flight_number.empty();
-                    flight_number.append(data)
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to add aircraft type";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                }
-            });
-        }
-
-        function getAirlineAircraftType(){
-            var airline_id = $("#airline_id").val();
-            $.ajax({
-                url: "{{ route('flight-watch.getAirlineAircraftType') }}",
-                method: 'GET',
-                data: {
-                    airline_id: airline_id,
-                },
-                success: function(data) {
-                    var aircraft_type_id = $('#aircraft_type_id');
-                    aircraft_type_id.empty();
-                    aircraft_type_id.append(data)
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to add aircraft type";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                }
-            });
-        }
-
-        function getAirlineAircraft(){
-            var airline_id = $("#airline_id").val();
-            $.ajax({
-                url: "{{ route('flight-watch.getAirlineAircraft') }}",
-                method: 'GET',
-                data: {
-                    airline_id: airline_id,
-                },
-                success: function(data) {
-                    var aircraft_id = $('#aircraft_regn_id');
-                    aircraft_id.empty();
-                    aircraft_id.append(data)
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to add aircraft type";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                }
-            });
-        }*/
-
-        //Add Aircraft Type Begin
-        $("#addAircraftType").on('click',function() {
-            var airline_id = $("#airline_id").val();
-            if (airline_id) {
-                $("#addAircraftType_airline_id").val(airline_id);
-                $('#addAircraftTypeModal').modal('show');
-                $('#addAircraftTypeForm [data-control="select2"]').select2({ dropdownParent: "#addAircraftTypeModal" });
-            } else {
-                toastr.error("Error", 'Select airline first.', MESSAGE_ERROR);
-            }
-        });
-
-        $(document).on('submit','#addAircraftTypeForm',function(e) {
-            e.preventDefault();
-            var url         =   $(this).attr('action');
-            var form_fields =   $(this).serializeArray();
-            var flag    =   true;
-            $.each(form_fields, function( index, field ) {
-                var f_name = field.name;
-                var f_value = field.value;
-                if ($("#"+f_name).hasClass('required') && f_value == '') {
-                    flag = false;
-                    $("#error_"+f_name).html(f_name+" is required.");
-                } else {
-                    $("#error_"+f_name).html("");
-                }
-            });
-            if (flag == true) {
-                console.log(url);
-                $.ajax({
-                    url: url,
-                    method: 'POST',
-                    data: form_fields,
-                    success: function(data) {
-                        if (data.status == false) {
-                            if (data.error_code == "error_exception") {
-                                // ShowNotification(data.message,'failed');
-                                toastr.error("Error", data.message, MESSAGE_ERROR);
-                            } else {
-                                $("#error_"+data.error_code).html(data.message);
-                            }
-                        } else {
-                            $("#addAircraftTypeModal").modal('hide');
-                            $("#addAircraftTypeForm")[0].reset();
-                            getAirlineAircraftType();
-                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
-                            // ShowNotification(data.message,'success');
+            /*initDateTimePicker();
+            function initDateTimePicker() {
+                $(".datetimepicker-input").datetimepicker({
+                    format:'Y-m-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    onChangeDateTime: function(ct, $i) {
+                        var formattedDate = moment(ct).format("DD H:mm");
+                        if (formattedDate != "Invalid date") {
+                            $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
                         }
+                        $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                        $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                        $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                    }
+                });
+            }*/
 
-                        // toastr.success("Success", data.message, MESSAGE_SUCCESS);
+            /*$(document).on('click','.datetimepicker-view',function(){
+                var sl = $(this);
+                sl.css('display', 'none');
+                sl.addClass("active");
+                sl.parent().find('.datetimepicker-input').attr('type', 'text');
+                sl.parent().find('.datetimepicker-input').addClass("active");
+                sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
+            });*/
+
+            /*$('#airline_id').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
+            }*/
+
+            $('#addRowBtn').click(function(e) {
+                e.preventDefault();
+                var newRow = $('#delayRows .row').first().clone().show();
+                $('#delayRows').append(newRow);
+            });
+
+
+            $('#removeButton').click(function() {
+                $('#delayRows .row:last').remove();
+            });
+
+            $(".kt_datepicker_8").flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true,
+            });
+
+            function getCurrentUTCTime() {
+                const now = new Date();
+                const hours = now.getUTCHours();
+                const minutes = now.getUTCMinutes();
+                const formattedHours = hours.toString().padStart(2, '0');
+                const formattedMinutes = minutes.toString().padStart(2, '0');
+                return formattedHours + ":" + formattedMinutes;
+            }
+
+            $('.getTimeButton').click(function() {
+                const utcTime = getCurrentUTCTime();
+                // console.log(utcTime);
+                // let parentDiv = $(this).parent();
+                // parentDiv.find('.utcTimeInput').val(utcTime);
+            });
+
+            $('#add_airline').on('click', function() {
+                var airline_name = $('#airline_name').val();
+                $.ajax({
+                    url: "{{ route('add_airline') }}",
+                    method: 'POST',
+                    data: {
+                        airline_name: airline_name
+                    },
+                    success: function(data) {
+                        toastr.success("Success", "Airline Added!", MESSAGE_SUCCESS);
+                    }
+                });
+            });
+            //Dates formatting end
+
+            /*$("#airline_id").on('change',function(){
+                getAirlineFlights();
+                getAirlineAircraftType();
+                getAirlineAircraft();
+            });
+
+            function getAirlineFlights(){
+                var airline_id = $("#airline_id").val();
+                $.ajax({
+                    url: "{{ route('flight-watch.getAirlineFlights') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
+                    success: function(data) {
+                        var flight_number = $('#flight_number');
+                        flight_number.empty();
+                        flight_number.append(data)
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to add Flight No ";
+                            .responseJSON.message : "Failed to add aircraft type";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             }
-        });
-        //Add Aircraft Type End
 
-
-        $('#add_aircraft_registration').on('click', function() {
-            var aircraft_type_id = $('#aircraft_type_id').val();
-            var name = $('#name').val();
-            var airline_id = $('#airline_id').val();
-            $.ajax({
-                url: "{{ route('add_aircraft_reg') }}",
-                method: 'POST',
-                data: {
-                    aircraft_type_id: aircraft_type_id,
-                    airline_id: airline_id,
-                    name: name
-                },
-                success: function(data) {
-                    console.log(data.message);
-                    toastr.success("Success", data.message, MESSAGE_SUCCESS);
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to add aircraft reg";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                }
-            });
-        });
-
-        //Add Flight Number Begin
-        $("#addFlightNo").on('click',function() {
-            var airline_id = $("#airline_id").val();
-            if (airline_id) {
-                $("#addFlightNo_airline_id").val(airline_id);
-                $('#addFlightNoModal').modal('show');
-                $('#add_flight_no_form [data-control="select2"]').select2({ dropdownParent: "#addFlightNoModal" });
-            } else {
-                toastr.error("Error", 'Select airline first.', MESSAGE_ERROR);
-            }
-        });
-
-        $(document).on('submit','#add_flight_no_form',function(e) {
-            e.preventDefault();
-            var url         =   $(this).attr('action');
-            var form_fields =   $(this).serializeArray();
-            var flag    =   true;
-            $.each(form_fields, function( index, field ) {
-                var f_name = field.name;
-                var f_value = field.value;
-                if ($("#"+f_name).hasClass('required') && f_value == '') {
-                    flag = false;
-                    $("#error_"+f_name).html(f_name+" is required.");
-                } else {
-                    $("#error_"+f_name).html("");
-                }
-            });
-            if (flag == true) {
-                console.log(url);
+            function getAirlineAircraftType(){
+                var airline_id = $("#airline_id").val();
                 $.ajax({
-                    url: url,
-                    method: 'POST',
-                    data: form_fields,
+                    url: "{{ route('flight-watch.getAirlineAircraftType') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
                     success: function(data) {
-                        if (data.status == false) {
-                            if (data.error_code == "error_exception") {
-                                // ShowNotification(data.message,'failed');
-                                toastr.error("Error", data.message, MESSAGE_ERROR);
-                            } else {
-                                $("#error_"+data.error_code).html(data.message);
-                            }
-                        } else {
-                            $("#addFlightNoModal").modal('hide');
-                            $("#add_flight_no_form")[0].reset();
-                            getAirlineFlights();
-                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
-                            // ShowNotification(data.message,'success');
-                        }
-
-                        // toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        var aircraft_type_id = $('#aircraft_type_id');
+                        aircraft_type_id.empty();
+                        aircraft_type_id.append(data)
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to add Flight No ";
+                            .responseJSON.message : "Failed to add aircraft type";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             }
-        });
-        //Add Flight Number End
 
-        $("#form_flight_watch").submit(function(e){
-            e.preventDefault(0);
-            var formData = $(this).serializeArray();
-            var flight_datetime = $("#flight_datetime").val();
-            // console.log(formData);
-            $.ajax({
-                url: "{{ route('flight-watch.addFlight') }}",
-                method: 'POST',
-                data: formData,
-                success: function(data) {
-                    if (data.status == false) {
-                        toastr.error("", data.message, '');
+            function getAirlineAircraft(){
+                var airline_id = $("#airline_id").val();
+                $.ajax({
+                    url: "{{ route('flight-watch.getAirlineAircraft') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
+                    success: function(data) {
+                        var aircraft_id = $('#aircraft_regn_id');
+                        aircraft_id.empty();
+                        aircraft_id.append(data)
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add aircraft type";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }*/
+
+            //Add Aircraft Type Begin
+            $("#addAircraftType").on('click', function() {
+                var airline_id = $("#airline_id").val();
+                if (airline_id) {
+                    $("#addAircraftType_airline_id").val(airline_id);
+                    $('#addAircraftTypeModal').modal('show');
+                    $('#addAircraftTypeForm [data-control="select2"]').select2({
+                        dropdownParent: "#addAircraftTypeModal"
+                    });
+                } else {
+                    toastr.error("Error", 'Select airline first.', MESSAGE_ERROR);
+                }
+            });
+
+            $(document).on('submit', '#addAircraftTypeForm', function(e) {
+                e.preventDefault();
+                var url = $(this).attr('action');
+                var form_fields = $(this).serializeArray();
+                var flag = true;
+                $.each(form_fields, function(index, field) {
+                    var f_name = field.name;
+                    var f_value = field.value;
+                    if ($("#" + f_name).hasClass('required') && f_value == '') {
+                        flag = false;
+                        $("#error_" + f_name).html(f_name + " is required.");
                     } else {
-                        $("#form_flight_watch")[0].reset();
-                        $('[data-control="select2"]').val(null).trigger('change');
-                        customMethod(flight_datetime)
-                        // my_method(flight_datetime)
-                        toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        $("#error_" + f_name).html("");
                     }
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to add Flight No ";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                });
+                if (flag == true) {
+                    console.log(url);
+                    $.ajax({
+                        url: url,
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    // ShowNotification(data.message,'failed');
+                                    toastr.error("Error", data.message, MESSAGE_ERROR);
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addAircraftTypeModal").modal('hide');
+                                $("#addAircraftTypeForm")[0].reset();
+                                getAirlineAircraftType();
+                                toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                                // ShowNotification(data.message,'success');
+                            }
+
+                            // toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
                 }
             });
-        });
+            //Add Aircraft Type End
 
-    })
-</script>
+
+            $('#add_aircraft_registration').on('click', function() {
+                var aircraft_type_id = $('#aircraft_type_id').val();
+                var name = $('#name').val();
+                var airline_id = $('#airline_id').val();
+                $.ajax({
+                    url: "{{ route('add_aircraft_reg') }}",
+                    method: 'POST',
+                    data: {
+                        aircraft_type_id: aircraft_type_id,
+                        airline_id: airline_id,
+                        name: name
+                    },
+                    success: function(data) {
+                        console.log(data.message);
+                        toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add aircraft reg";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+
+            //Add Flight Number Begin
+            $("#addFlightNo").on('click', function() {
+                var airline_id = $("#airline_id").val();
+                if (airline_id) {
+                    $("#addFlightNo_airline_id").val(airline_id);
+                    $('#addFlightNoModal').modal('show');
+                    $('#add_flight_no_form [data-control="select2"]').select2({
+                        dropdownParent: "#addFlightNoModal"
+                    });
+                } else {
+                    toastr.error("Error", 'Select airline first.', MESSAGE_ERROR);
+                }
+            });
+
+            $(document).on('submit', '#add_flight_no_form', function(e) {
+                e.preventDefault();
+                var url = $(this).attr('action');
+                var form_fields = $(this).serializeArray();
+                var flag = true;
+                $.each(form_fields, function(index, field) {
+                    var f_name = field.name;
+                    var f_value = field.value;
+                    if ($("#" + f_name).hasClass('required') && f_value == '') {
+                        flag = false;
+                        $("#error_" + f_name).html(f_name + " is required.");
+                    } else {
+                        $("#error_" + f_name).html("");
+                    }
+                });
+                if (flag == true) {
+                    console.log(url);
+                    $.ajax({
+                        url: url,
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    // ShowNotification(data.message,'failed');
+                                    toastr.error("Error", data.message, MESSAGE_ERROR);
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addFlightNoModal").modal('hide');
+                                $("#add_flight_no_form")[0].reset();
+                                getAirlineFlights();
+                                toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                                // ShowNotification(data.message,'success');
+                            }
+
+                            // toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+            //Add Flight Number End
+
+            $("#form_flight_watch").submit(function(e) {
+                e.preventDefault(0);
+                var formData = $(this).serializeArray();
+                var flight_datetime = $("#flight_datetime").val();
+                // console.log(formData);
+                $.ajax({
+                    url: "{{ route('flight-watch.addFlight') }}",
+                    method: 'POST',
+                    data: formData,
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("", data.message, '');
+                        } else {
+                            $("#form_flight_watch")[0].reset();
+                            $('[data-control="select2"]').val(null).trigger('change');
+                            customMethod(flight_datetime)
+                            // my_method(flight_datetime)
+                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+
+        })
+    </script>
 @endpush
