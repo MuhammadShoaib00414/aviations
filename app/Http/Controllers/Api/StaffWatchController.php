@@ -5144,7 +5144,7 @@ class StaffWatchController extends Controller
 
         $ignoredRows = [498];
 
-        $singleLineSlas = json_decode($singleLineSlas);
+        $singleLineSlas = $singleLineSlas ? json_decode($singleLineSlas) : [];
         $lastRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', $ignoredRows)
@@ -7099,7 +7099,7 @@ class StaffWatchController extends Controller
     public function reassignSpecificRowsToNewSequences1($airportId, $date, $department, $rosterSetting)
     {
         $fromRows = [498];
-        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = $rosterSetting?->exclude_services ? json_decode($rosterSetting?->exclude_services, true) : [];
 
         $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services'])
             ->whereNull('employee_id')
@@ -7598,11 +7598,11 @@ class StaffWatchController extends Controller
     }
     public function fitLeftData($airportId, $date, $department, $rosterSetting)
     {
-        $maxOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
-        $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // minutes
-        $maxGapToFit = $rosterSetting->allowed_gap / 2 ?? 0;; // minutes
+        $maxOverlap = $rosterSetting?->allowed_overlapping_minutes ?? 0; // minutes
+        $maxRowDuration = $rosterSetting?->maximum_duty_hours ?? 0; // minutes
+        $maxGapToFit = $rosterSetting?->allowed_gap ? $rosterSetting?->allowed_gap / 2 : 0;; // minutes
         $rows = [498];
-        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = $rosterSetting?->exclude_services ? json_decode($rosterSetting->exclude_services, true) : [];
 
         Log::info("🔧 Starting fitLeftData", [
             'airport_id' => $airportId,
@@ -9648,9 +9648,9 @@ class StaffWatchController extends Controller
     {
         $maxOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
         $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // minutes
-        $maxGapToFit = $rosterSetting->allowed_gap / 2 ?? 0;; // minutes
+        $maxGapToFit = $rosterSetting?->allowed_gap  ? $rosterSetting->allowed_gap / 2 : 0;; // minutes
         $rows = [498];
-        $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = $rosterSetting?->exclude_services ? json_decode($rosterSetting->exclude_services, true) : [];
 
         Log::info("🔧 Starting fitLeftData", [
             'airport_id' => $airportId,
