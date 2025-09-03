@@ -770,11 +770,7 @@ class FlightCommController extends Controller
 
 
 
-        $flightNbr = FlightNumber::whereIn('airline_id', $AuthEmployeeAirlineIds)
-            ->where(function ($q) use ($AuthEmployeeAirportIds) {
-                $q->whereIn('departure_airport_id', $AuthEmployeeAirportIds)
-                    ->orWhereIn('arrival_airport_id', $AuthEmployeeAirportIds);
-            })
+        $flightNbr = FlightNumber::where('airline_id', $flight_details['airline_id'])
             ->orderBy('flight_info', 'asc')
            ->get();
 
@@ -1570,6 +1566,7 @@ class FlightCommController extends Controller
 
     public function addStaffModel(Request $request)
     {
+
         $validated = $request->validate([
             'flight_id'  => 'exists:flights,id',
             'airport_id' => 'required|exists:airports,id',
@@ -1646,7 +1643,7 @@ class FlightCommController extends Controller
             ->where('is_active', 1)
             ->orderBy('first_name')
             ->get();
-        // dd($employees);
+
 
         return view('pages.apps.flight-comms.partials.add_staff_model', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
