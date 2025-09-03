@@ -149,7 +149,7 @@ class StaffWatchController extends Controller
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -1761,6 +1761,7 @@ class StaffWatchController extends Controller
                     $employeeId,
                     $employee_name,
                     $airport_name,
+                    $department_id,
                     $is_unassigned
                 );
                 $jsonData = array_merge($jsonData, $leaveData);
