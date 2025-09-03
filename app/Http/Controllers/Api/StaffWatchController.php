@@ -219,6 +219,7 @@ class StaffWatchController extends Controller
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
+
                                 // dd($roster_service_data);
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
@@ -276,7 +277,18 @@ class StaffWatchController extends Controller
                             if ($employee->id !== $lastEmpId) {
                                 $lastEmpId = $employee->id;
                             }
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0);
+
+                            $is_initial_grace = $roster_service_data->is_initial_grace ?? 0;
+                            $is_end_grace  = $roster_service_data->is_end_grace ?? 0;
+                            if($is_initial_grace || $is_end_grace){
+                                $abbr = 'RT';
+                            }
+                            $grace = null;
+                            if ($is_initial_grace || $is_end_grace) {
+                                $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
+                            }
+
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -566,14 +578,17 @@ class StaffWatchController extends Controller
         return $display;
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0)
     {
 
+        $is_initial_grace = $grace['is_initial_grace'] ?? 0;
+        $is_end_grace = $grace['is_end_grace'] ?? 0;
 
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-
-            if ($minutesDifference > 140 && $condition_name) {
+            if ($grace = $is_initial_grace || $is_end_grace) {
+                $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
+            } elseif ($minutesDifference > 140 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -603,8 +618,9 @@ class StaffWatchController extends Controller
             // }
         } else {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-
-            if ($minutesDifference > 90 && $condition_name) {
+            if ($grace = $is_initial_grace || $is_end_grace) {
+                $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
+            } elseif ($minutesDifference > 90 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
