@@ -1531,8 +1531,6 @@ class RosterController extends Controller
                 $flight_id          = $staffSequence->flight_id;
                 $employee_id        = $staffSequence->employee_id;
                 $service_id         = $staffSequence->sla_id;
-                $is_initial_grace   = $staffSequence->is_initial_grace;
-                $is_end_grace       = $staffSequence->is_end_grace;
                 $departure_service  = $staffSequence->dep_service;
                 $arrival_service    = $staffSequence->arr_service;
                 $row                = $staffSequence->row;
@@ -1600,8 +1598,6 @@ class RosterController extends Controller
                             'airport_id'        => $airport_id,
                             'roster_type_id'    => 1,
                             'sla_id'            => $service_id ?? 0,
-                            'is_initial_grace'  => $is_initial_grace ?? 0,
-                            'is_end_grace'      => $is_end_grace ?? 0,
                             'is_active'         => 1,
                             'date'              => $formattedDate,
                             'time_in'           => $start ?? Null,

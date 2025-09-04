@@ -127,7 +127,6 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
-            ->orderBy('name')
             ->get();
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
@@ -1362,7 +1361,7 @@ class StaffWatchController extends Controller
         // dd($startDate,$endDate,$startDateOnly,$endDateOnly);
         $jsonData               = [];
         $airport_id             = $request->get('airport');
-
+        $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
         $newStart = $startDate->copy()->startOfDay(); // sets time to 00:00:00
         $newEnd   = $endDate->copy()->endOfDay();     // sets time to 23:59:59
         // dd($startDate,$newStart,$endDate,$newEnd);
@@ -1375,6 +1374,12 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
+
+            // dd($rosterSetting);
+
+
+
+
         // $roster_services = $this->addGracePeriodsToServices($roster_services);
             // Option 1: Duty-based grace (add to all rows)
     // $roster_services = $this->addGracePeriodsToServices(
@@ -1383,30 +1388,69 @@ class StaffWatchController extends Controller
     //     'start_of_duty', 
     //     30
     // );
-    
+    $reporting_type = $rosterSetting->reporting_type ?? null;
     // Option 2: SLA-based grace with service checks
-    // $serviceChecks = [[34, 30], [35, 45]]; // Service IDs 34 and 35
-    // $roster_services = $this->addGracePeriodsToServices(
-    //     $roster_services, 
-    //     $serviceChecks, 
-    //     'start_of_sla', 
-    //     30
-    // );
-    
-    // Option 3: Both start and end grace
-    
+    if($reporting_type == "by_sla"  ){
+        $originalData = $rosterSetting->reporting_slas;
+        $data = json_decode($originalData, true);
+
+        $serviceChecks = [];
+        foreach ($data as $key => $value) {
+            $serviceChecks[] = [$key, $value];
+        }
+        $roster_services = $this->addGracePeriodsToServices(
+            $roster_services, 
+            $serviceChecks, 
+            'start_of_sla', 
+        );
+    }else if($reporting_type == "all_slas"){
+        $originalData = $rosterSetting->reporting_minutes;
     $roster_services = $this->addGracePeriodsToServices(
         $roster_services, 
         [], 
         'start_of_duty', 
-        30
+        $originalData
     );
+    }
+    $release_type = $rosterSetting->release_type ?? null;
+
+    if($release_type == "by_sla"  ){
+        $originalData = $rosterSetting->release_slas;
+        $data = json_decode($originalData, true);
+
+        $serviceChecks = [];
+        foreach ($data as $key => $value) {
+            $serviceChecks[] = [$key, $value];
+        }
+        $roster_services = $this->addGracePeriodsToServices(
+            $roster_services, 
+            $serviceChecks, 
+            'end_of_sla', 
+        );
+    }else if($release_type == "all_slas"){
+        $originalData = $rosterSetting->release_minutes;
     $roster_services = $this->addGracePeriodsToServices(
-        $roster_services, // Use the already modified collection
+        $roster_services, 
         [], 
         'end_of_duty', 
-        30
+        $originalData
     );
+    }
+    
+    // Option 3: Both start and end grace
+    
+    // $roster_services = $this->addGracePeriodsToServices(
+    //     $roster_services, 
+    //     [], 
+    //     'start_of_duty', 
+    //     30
+    // );
+    // $roster_services = $this->addGracePeriodsToServices(
+    //     $roster_services, // Use the already modified collection
+    //     [], 
+    //     'end_of_duty', 
+    //     30
+    // );
         // dd($roster_services_with_grace);
         $AllEmployeeBreaks = $roster_services->whereNotNull('employee_id')->where('is_break', 1)->select('employee_id', 'sla_time_in', 'sla_time_out')->toArray();
         $groupedByEmployee = array_reduce($AllEmployeeBreaks, function ($result, $item) {
@@ -1856,87 +1900,117 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    private function addGracePeriodsToServices($services, $serviceChecks = [], $graceType = 'start_of_sla', $graceDuration = 30)
-{
-    $result = collect();
-    
-    // Group by row
-    $groupedByRow = $services->groupBy('row');
-    
-    foreach ($groupedByRow as $row => $rowServices) {
-        // Add original services
+    private function addGracePeriodsToServices($services, $serviceChecks = [], $graceType , $defaultGraceDuration = 0, $skipRows = [498])
+    {
+        $result = collect();
         
-        $result = $result->merge($rowServices);
+        // Group by row
+        $groupedByRow = $services->groupBy('row');
         
-        // Get first and last service for the row
-        $firstService = $rowServices->sortBy('sla_time_in')->first();
-        $lastService = $rowServices->sortByDesc('sla_time_out')->first();
-        if ($row == 498) {
-            continue;
-        }
-        // For duty-based grace (add to all rows)
-        if ($graceType === 'start_of_duty' || $graceType === 'end_of_duty') {
-            if ($graceType === 'start_of_duty' && $firstService) {
-                $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $graceDuration);
-                $result->push($initialGrace);
+        foreach ($groupedByRow as $row => $rowServices) {
+            // Add original services
+            $result = $result->merge($rowServices);
+            
+            // Skip grace periods for specified rows
+            if (in_array($row, $skipRows)) {
+                continue;
             }
             
-            if ($graceType === 'end_of_duty' && $lastService) {
-                $endGrace = $this->createGracePeriodObject($lastService, 'end', $graceDuration);
-                $result->push($endGrace);
-            }
-        } 
-        // For SLA-based grace (check services first)
-        else if ($graceType === 'start_of_sla' || $graceType === 'end_of_sla') {
-            // Check if first service matches any service checks
-            if ($graceType === 'start_of_sla' && $firstService && $this->shouldAddGraceForService($firstService, $serviceChecks)) {
-                $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $graceDuration);
-                $result->push($initialGrace);
-            }
+            // Get first and last service for the row
+            $firstService = $rowServices->sortBy('sla_time_in')->first();
+            $lastService = $rowServices->sortByDesc('sla_time_out')->first();
             
-            // Check if last service matches any service checks
-            if ($graceType === 'end_of_sla' && $lastService && $this->shouldAddGraceForService($lastService, $serviceChecks)) {
-                $endGrace = $this->createGracePeriodObject($lastService, 'end', $graceDuration);
-                $result->push($endGrace);
-            }
-        }
-    }
-    
-    // Sort by row and time
-    return $result->sortBy([
-        ['row', 'asc'],
-        ['sla_time_in', 'asc']
-    ]);
-}
+            // For duty-based grace (add to all rows)
+            if ($graceType === 'start_of_duty' || $graceType === 'end_of_duty') {
+                if ($graceType === 'start_of_duty' && $firstService) {
+                    $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $defaultGraceDuration);
+                    $result->push($initialGrace);
+                }
+                
+                if ($graceType === 'end_of_duty' && $lastService) {
+                    $endGrace = $this->createGracePeriodObject($lastService, 'end', $defaultGraceDuration);
+                    $result->push($endGrace);
+                }
+            } 
+            // For SLA-based grace (check services first)
+            else if ($graceType === 'start_of_sla' || $graceType === 'end_of_sla') {
+                // Check if first service matches any service checks
+                if ($graceType === 'start_of_sla' && $firstService) {
+                    $duration = $this->shouldAddGraceForService($firstService, $serviceChecks);
 
-/**
- * Check if service qualifies for grace period based on service checks
- */
-private function shouldAddGraceForService($service, $serviceChecks)
-{
-    // If no service checks provided, add grace for all services
-    if (empty($serviceChecks)) {
-        return true;
-    }
-    
-    // Load the relationship if not already loaded
-    if (!$service->relationLoaded('slaService')) {
-        $service->load('slaService.airlineSla');
-    }
-    
-    foreach ($serviceChecks as $check) {
-        $serviceId = $check[0];
-        $duration = $check[1];
-        
-        // Check if service has the matching service ID
-        if ($service->slaService && $service->slaService->airlineSla && 
-            $service->slaService->airlineSla->service_id == $serviceId) {
-            return true;
+                    if ($duration !== false) {
+                        $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $duration);
+                        $result->push($initialGrace);
+                    }
+                }
+                
+                // Check if last service matches any service checks
+                if ($graceType === 'end_of_sla' && $lastService) {
+                    $duration = $this->shouldAddGraceForService($lastService, $serviceChecks);
+                    if ($duration !== false) {
+                        $endGrace = $this->createGracePeriodObject($lastService, 'end', $duration);
+                        $result->push($endGrace);
+                    }
+                }
+            }
         }
+        
+        // Sort by row and time
+        return $result->sortBy([
+            ['row', 'asc'],
+            ['sla_time_in', 'asc']
+        ]);
     }
-    
-    return false;
-}
+    private function shouldAddGraceForService($service, $serviceChecks)
+    {
+        // If no service checks provided, add grace for all services with default duration
+        if (empty($serviceChecks)) {
+            return true; // Return true but you'll need to handle duration separately
+        }
+        
+        // Load the relationship if not already loaded
+        if (!$service->relationLoaded('slaService')) {
+            $service->load('slaService.airlineSla');
+        }
+        
+        foreach ($serviceChecks as $check) {
+            $serviceId = $check[0];
+            $duration = $check[1];
+            
+            // Check if service has the matching service ID
+            if ($service->slaService && $service->slaService->airlineSla && 
+                $service->slaService->airlineSla->service_id == $serviceId) {
+                return $duration; // Return the duration from the array
+            }
+        }
+        
+        return false;
+    }
+    private function getGraceDurationForService($service, $serviceChecks, $defaultDuration)
+    {
+        // If no service checks provided, use default duration for all services
+        if (empty($serviceChecks)) {
+            return $defaultDuration;
+        }
+        
+        // Load the relationship if not already loaded
+        if (!$service->relationLoaded('slaService')) {
+            $service->load('slaService.airlineSla');
+        }
+        
+        foreach ($serviceChecks as $check) {
+            $serviceId = $check[0];
+            $duration = $check[1];
+            
+            // Check if service has the matching service ID
+            if ($service->slaService && $service->slaService->airlineSla && 
+                $service->slaService->airlineSla->service_id == $serviceId) {
+                return $duration; // Return the duration from the array
+            }
+        }
+        
+        return false; // No match found
+    }
 
 /**
  * Create grace period object

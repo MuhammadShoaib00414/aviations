@@ -35,8 +35,6 @@ class StaffSequence extends Model
         'total_gap_minutes',
         'working_hours',
         'is_info',
-        'is_initial_grace',
-        'is_end_grace',
         'is_travel',
         'is_published',
         'terminal_name',
