@@ -86,7 +86,7 @@
                                         <th class="align-middle">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="sortableTableBody">
 
                                 </tbody>
                             </table>
@@ -104,6 +104,18 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
+        $(function () {
+    $("#sortableTableBody").sortable({
+        items: "tr", // allow all rows
+        cursor: "move",
+        update: function () {
+            // Recalculate numbering after reorder
+            $("#sortableTableBody tr").each(function (index) {
+                $(this).find("td:first").text(index + 1);
+            });
+        }
+    }).disableSelection();
+});
         $(document).ready(function() {
             formatselection();
 
@@ -183,10 +195,6 @@
                     ],
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
                     ajax: {
                         url: "/module-permission/" + employeeId,
                         type: 'GET',
