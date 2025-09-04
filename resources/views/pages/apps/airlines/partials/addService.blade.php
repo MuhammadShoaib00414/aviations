@@ -30,21 +30,28 @@
                             <label class="user-label" for="abbr">Abbrivation*</label>
                         </div>
                     </div>
-                    <div class="col-3">
+                    <div class="col-2">
                         <div class="input-group">
                             <input type="text" name="name" id="name" autocomplete="off" class="input rounded"
                                 value="" oninput="capitalizeInput(this)">
                             <label class="user-label" for="name">Name*</label>
                         </div>
                     </div>
-                    <div class="col d-flex align-items-center pt-2">
+                    <div class="col-2">
+                        <div class="input-group">
+                            <select  autocomplete="off" class="input rounded"
+                                value="" ></select>
+                            <label class="user-label" for="">Department</label>
+                        </div>
+                    </div>
+                    <div class="col d-flex align-items-center justify-content-between pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
-                        <div class="form-check form-check-inline h-20px ms-7 mt-1 text-nowrap">
+                        <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="yes" value="yes">
                                 <label class="form-check-label serviceLabel ms-n3" for="yes">Yes</label>
                             </div>
-                            <div class="form-check form-check-inline h-20px ms-5 mt-1 text-nowrap">
+                            <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
                                 <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="no" value="no">
                                 <label class="form-check-label serviceLabel ms-n3" for="no">No</label>

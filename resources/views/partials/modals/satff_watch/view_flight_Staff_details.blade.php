@@ -16,7 +16,7 @@
     }
 
     .shift {
-        background-color: #1fb935 !important;
+        background-color: rgb(193 245 172) !important;
     }
 
     .partially-available {

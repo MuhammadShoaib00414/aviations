@@ -1079,7 +1079,7 @@
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
-                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        // toastr.success("Success", `${response.message}`, 'Success');
                                         renderFlasher(
                                             'success', // Type (success/error/warning/info)
                                             'Success', // Title
