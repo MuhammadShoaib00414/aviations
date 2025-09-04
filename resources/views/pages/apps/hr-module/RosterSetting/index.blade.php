@@ -263,9 +263,9 @@
                     <input name="" value="" id="" class="input rounded h-25px">
                 </div>
                 <div class="col-lg-2 col-sm-6 mb-3 mt-4">
-                    <label class="fs-7 mb-1 ms-2" for="">Mandatory break After</label>
-                    <input name="" value="" id="" class="input rounded h-25px">
-                </div>
+                    <label class="fs-7 mb-1 ms-2" for="">Break Time (Mins)</label>
+                    <input name="break_time" type="number" value="" id="break_time" class="input rounded h-25px">
+                </div>
 
                 <div class="col-lg-4 col-sm-6 my-3">
                     <label class="fs-7 mb-0 ms-2" for="">Break Type</label><button
