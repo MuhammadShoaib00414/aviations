@@ -22,7 +22,15 @@ class RosterSetting extends Model
         'assigned_services',
         'break_type',
         'flight_group',
+        'reporting_type',
+        'reporting_minutes',
+        'reporting_slas',
+        'release_type',
+        'release_minutes',
+        'release_slas',
         'created_at',
         'updated_at'
     ];
+
+    
 }
