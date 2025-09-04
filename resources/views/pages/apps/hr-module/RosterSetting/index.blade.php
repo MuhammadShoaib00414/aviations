@@ -110,11 +110,11 @@
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Reporting Time Variance</label>
                     </div>
-                    <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_sla"
-                        name="reporting_time_variance" type="radio" value="by_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
                         <div id="reportingSlaContainerGroup">
                             <div class="d-flex align-items-center reporting-time-sla-container">
+                                <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_sla"
+                                    name="reporting_time_variance" type="radio" value="by_sla">
                                 <div class="w-100">
                                     <label class="fs-7 mb-0 ms-2" for="">Reporting time before start of
                                         SLA</label>
@@ -127,7 +127,7 @@
                                                     {{ $service->abbr }}</option>
                                             @endforeach
                                         </select>
-                                        <div class="d-flex">
+                                        <div class="d-flex ms-3">
                                             <input type="number" autocomplete="off" name="reporting_time_sla_time[]"
                                                 class="input rounded h-25px w-100px" placeholder="Duration (Min)">
                                             <button type="button"
@@ -155,7 +155,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex align-items-center mt-4">
+                        <div class="d-flex align-items-center my-4">
                             <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_duty"
                                 name="reporting_time_variance" type="radio" value="all_slas">
                             <div>
@@ -168,7 +168,7 @@
                         </div>
                         <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_default"
                             name="reporting_time_variance" type="radio" value="by_default">
-                        <label class="fs-7 mb-0 ms-2 d-block" for="">Default</label>
+                        <label class="fs-5 mt-n7 ms-n2 d-block" for="">Default</label>
                     </div>
                 </div>
             </div>
@@ -177,54 +177,56 @@
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Release Time Variance</label>
                     </div>
-                    <input class="h-25px me-3 release-time-variance" id="release_time_variance_sla"
-                        name="release_time_variance" type="radio" value="by_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
                         <div id="releaseSlaContainerGroup">
-                            <div class="w-100 release-time-sla-container">
-                                <label class="fs-7 mb-0 ms-2" for="">Release time before start of
-                                    SLA</label>
-                                <div class="d-flex align-items-center">
+                            <div class="d-flex align-items-center">
+                                <input class="h-25px me-3 release-time-variance" id="release_time_variance_sla"
+                                    name="release_time_variance" type="radio" value="by_sla">
+                                <div class="w-100 release-time-sla-container">
+                                    <label class="fs-7 mb-0 ms-2" for="">Release time before start of
+                                        SLA</label>
+                                    <div class="d-flex align-items-center">
 
-                                    <div class="d-flex">
-                                        <select class="input rounded h-25px me-3 release-time-sla"
-                                            name="release_time_sla[]">
-                                            <option value="">Select Service</option>
-                                            @foreach ($services as $service)
-                                                <option value="{{ $service->id }}">
-                                                    {{ $service->abbr }}</option>
-                                            @endforeach
-                                        </select>
                                         <div class="d-flex">
-                                            <input type="number" autocomplete="off"
-                                                class="input rounded h-25px w-100px" placeholder="Duration (Min)"
-                                                name="release_time_sla_time[]">
-                                            <button type="button"
-                                                class="button ms-1 border-0 bg-transparent add-release-time-sla-btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-                                            <button type="button"
-                                                class="button border-0 bg-transparent px-0 remove-release-time-sla-btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="iconMinus">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                                </svg>
-                                            </button>
+                                            <select class="input rounded h-25px me-3 release-time-sla"
+                                                name="release_time_sla[]">
+                                                <option value="">Select Service</option>
+                                                @foreach ($services as $service)
+                                                    <option value="{{ $service->id }}">
+                                                        {{ $service->abbr }}</option>
+                                                @endforeach
+                                            </select>
+                                            <div class="d-flex ms-3">
+                                                <input type="number" autocomplete="off"
+                                                    class="input rounded h-25px w-100px" placeholder="Duration (Min)"
+                                                    name="release_time_sla_time[]">
+                                                <button type="button"
+                                                    class="button ms-1 border-0 bg-transparent add-release-time-sla-btn">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                        class="icon">
+                                                        <path
+                                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                            stroke-width="1.5"></path>
+                                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                                    </svg>
+                                                </button>
+                                                <button type="button"
+                                                    class="button border-0 bg-transparent px-0 remove-release-time-sla-btn">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                        class="iconMinus">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="d-flex align-items-center mt-4">
+                        <div class="d-flex align-items-center my-4">
                             <input class="h-25px me-3 release-time-variance" id="release_time_variance_duty"
                                 name="release_time_variance" type="radio" value="all_slas">
                             <div>
@@ -237,7 +239,7 @@
                         </div>
                         <input class="h-25px me-3 release-time-variance" id="release_time_variance_default"
                             name="release_time_variance" type="radio" value="by_default">
-                        <label class="fs-7 mb-0 ms-2 d-block" for="">Default</label>
+                        <label class="fs-5 mt-n7 ms-n2 d-block" for="">Default</label>
                     </div>
                 </div>
             </div>
@@ -940,7 +942,7 @@
 
                                 entries.forEach(function(item) {
                                     const data = item;
-                                    
+
                                     const originalContainer = $(
                                         '.reporting-time-sla-container:first');
                                     const clonedContainer = originalContainer.clone(false);
@@ -977,7 +979,7 @@
                                 entries.forEach(function(item) {
                                     const data = item;
 
-                                  
+
                                     const originalContainer = $(
                                         '.release-time-sla-container:first');
                                     const clonedContainer = originalContainer.clone(false);
