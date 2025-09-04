@@ -116,10 +116,10 @@ class EmployeeAvailabilityService
                                 <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
                                 </a></span>",
             'className' => "not-available",
-            'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
+            'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
                 data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
-                data-rmks='-' data-airline='' class='row fw-flight-item' >
+                data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
                     <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                 </div>
@@ -128,7 +128,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$is_unassigned)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id,$is_unassigned)
     {
         $jsonData = [];
         $is_unassigned = true;
@@ -173,12 +173,17 @@ class EmployeeAvailabilityService
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
                                         data-location='{$airport_name}' 
+                                        data-employee_id='{$employee->id}'
                                         data-staff='{$employee_name}' 
+                                        data-name='{$employee_name}'
+                                        data-department_id='{$department_id}'
                                         data-leave='DAY OFF' 
                                         data-from='{$leave->start_date} 00:00:00' 
                                         data-to='{$leave->end_date} 23:59:00' 
                                         data-rmks='{$leave->leave_reason}' 
-                                        data-airline=''>
+                                        data-airline='' 
+                                        data-employee='1'
+                                        onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
@@ -233,11 +238,11 @@ class EmployeeAvailabilityService
                                 <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
                                 </a></span>",
                         'className' => "day_off",
-                        'content' => "<div id='employee-{$employee->id}' data-item='employee' 
+                        'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-item='employee' 
                                     data-location='{$airport_name}' data-department_id='{$department_id}' 
                                     data-name='{$employee_name}' data-leave='OFF DAY' 
                                     data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
-                                    data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                    data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
@@ -347,10 +352,10 @@ class EmployeeAvailabilityService
             ],
             "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
             'className' => "not-available",
-            'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
+            'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
                 data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
-                data-rmks='-' data-airline='' class='row fw-flight-item' >
+                data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
                     <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                 </div>
@@ -359,12 +364,13 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name)
+    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id)
     {
         $jsonData = [];
         $is_unassigned = true;
 
         foreach ($employee->leaves as $leave) {
+            $leaveTypeTitle = isset($leave->HRMleaveType) && isset($leave->HRMleaveType->title) ? $leave->HRMleaveType->title : "Leave";
             $leaveStart = Carbon::parse($leave->start_date);
             $leaveEnd   = Carbon::parse($leave->end_date);
 
@@ -394,15 +400,21 @@ class EmployeeAvailabilityService
                         . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
+                                        id='employee-{$employee->id}'
                                         data-location='{$airport_name}' 
+                                        data-employee_id='{$employee->id}'
                                         data-staff='{$employee_name}' 
+                                        data-name='{$employee_name}'
+                                        data-department_id='{$department_id}'
                                         data-leave='DAY OFF' 
                                         data-from='{$leave->start_date} 00:00:00' 
                                         data-to='{$leave->end_date} 23:59:00' 
                                         data-rmks='{$leave->leave_reason}' 
+                                        data-employee='1'
+                                        onclick='openModal(this)'
                                         data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>LEAVE</span>
+                                            <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
                                     </div>"
                 ];
