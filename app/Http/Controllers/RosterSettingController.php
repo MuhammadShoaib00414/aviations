@@ -36,7 +36,7 @@ class RosterSettingController extends Controller
 
     public function fetch(Request $request)
     {
-        $setting = RosterSetting::where('airport_id', $request->airport_id)->with(['gracePeriods', 'releasePeriods'])->first();
+        $setting = RosterSetting::where('airport_id', $request->airport_id)->first();
 
         return response()->json($setting);
     }
@@ -55,10 +55,10 @@ class RosterSettingController extends Controller
             'break_type' => 'nullable',
             'group_flight' => 'nullable',
             'allowed_overlapping' => 'nullable|in:yes,no',
-            'reporting_time_variance' => 'nullable|in:start_of_sla,start_of_duty',
-            'reporting_time_sla' => 'required_if:reporting_time_variance,start_of_sla|array',
-            'reporting_time_sla_time' => 'required_if:reporting_time_variance,start_of_sla|array',
-            'reporting_time_sla.*' => ['required_if:reporting_time_variance,start_of_sla', function ($attribute, $value, $fail) use ($request) {
+            'reporting_time_variance' => 'nullable|in:by_sla,all_slas,by_default',
+            'reporting_time_sla' => 'required_if:reporting_time_variance,by_sla|array',
+            'reporting_time_sla_time' => 'required_if:reporting_time_variance,by_sla|array',
+            'reporting_time_sla.*' => ['required_if:reporting_time_variance,by_sla', function ($attribute, $value, $fail) use ($request) {
                 $services = $request->reporting_time_sla;
                 // Remove null/empty values before checking duplicates
                 $filteredServices = array_filter($services, function ($val) {
@@ -71,13 +71,13 @@ class RosterSettingController extends Controller
                     $fail('Each service can only be selected once for SLA reporting time.');
                 }
             }],
-            'reporting_time_sla_time.*' => 'required_if:reporting_time_variance,start_of_sla',
-            'reporting_start_of_duty' => 'required_if:reporting_time_variance,start_of_duty',
+            'reporting_time_sla_time.*' => 'required_if:reporting_time_variance,by_sla',
+            'reporting_start_of_duty' => 'required_if:reporting_time_variance,all_slas',
 
-            'release_time_variance' => 'nullable|in:start_of_sla,start_of_duty',
-            'release_time_sla' => 'required_if:release_time_variance,start_of_sla|array',
-            'release_time_sla_time' => 'required_if:release_time_variance,start_of_sla|array',
-            'release_time_sla.*' => ['required_if:release_time_variance,start_of_sla', function ($attribute, $value, $fail) use ($request) {
+            'release_time_variance' => 'nullable|in:by_sla,all_slas,by_default',
+            'release_time_sla' => 'required_if:release_time_variance,by_sla|array',
+            'release_time_sla_time' => 'required_if:release_time_variance,by_sla|array',
+            'release_time_sla.*' => ['required_if:release_time_variance,by_sla', function ($attribute, $value, $fail) use ($request) {
                 $services = $request->release_time_sla;
                 // Remove null/empty values before checking duplicates
                 $filteredServices = array_filter($services, function ($val) {
@@ -90,8 +90,8 @@ class RosterSettingController extends Controller
                     $fail('Each service can only be selected once for SLA release time.');
                 }
             }],
-            'release_time_sla_time.*' => 'required_if:release_time_variance,start_of_sla',
-            'release_start_of_duty' => 'required_if:release_time_variance,start_of_duty',
+            'release_time_sla_time.*' => 'required_if:release_time_variance,by_sla',
+            'release_start_of_duty' => 'required_if:release_time_variance,all_slas',
         ], [
             'selected_handling_airports.required' => 'Please select at least one handling airport.',
             'allowed_gap.numeric' => 'Allowed gap must be a number.',
@@ -144,20 +144,51 @@ class RosterSettingController extends Controller
         ];
 
         if ($request->filled('reporting_time_variance')) {
-            $data['reporting_time_variance'] = $request->reporting_time_variance;
-            if ($request->input('reporting_time_variance') == 'start_of_duty') {
-                $data['start_of_duty_time'] = $request->reporting_start_of_duty;
-            } else {
-                $data['start_of_duty_time'] = 0;
+            $data['reporting_type'] = $request->reporting_time_variance;
+            if ($request->input('reporting_time_variance') == 'all_slas') {
+                $data['reporting_minutes'] = $request->reporting_start_of_duty;
+                $data['reporting_slas'] = null;
+            } else if ($request->input('reporting_time_variance') == 'by_sla') {
+                $data['reporting_minutes'] = 0;
+                $reportingSlasArray = [];
+                if (isset($request->reporting_time_sla)) {
+                    foreach ($request->reporting_time_sla as $index => $serviceId) {
+                        if (!empty($serviceId) && isset($request->reporting_time_sla_time[$index])) {
+                            $time = $request->reporting_time_sla_time[$index];
+                            $reportingSlasArray[$serviceId] = (int)$time;
+                        }
+                    }
+                }
+
+            
+                // $result ab [[34, 56], [10, 39]] hoga
+                $data['reporting_slas'] = !empty($reportingSlasArray) ? json_encode($reportingSlasArray) : null;
+            } else if ($request->input('reporting_time_variance') == 'by_default') {
+                $data['reporting_minutes'] = 0;
+                $data['reporting_slas'] = null;
             }
         }
 
         if ($request->filled('release_time_variance')) {
-            $data['release_time_variance'] = $request->release_time_variance;
-            if ($request->input('release_time_variance') == 'start_of_duty') {
-                $data['release_start_of_duty_time'] = $request->release_start_of_duty;
-            } else {
-                $data['release_start_of_duty_time'] = 0;
+            $data['release_type'] = $request->release_time_variance;
+            if ($request->input('release_time_variance') == 'all_slas') {
+                $data['release_minutes'] = $request->release_start_of_duty;
+                $data['release_slas'] = null;
+            } else if ($request->input('release_time_variance') == 'by_sla') {
+                $data['release_minutes'] = 0;
+                $releaseSlasArray = [];
+                if (isset($request->release_time_sla)) {
+                    foreach ($request->release_time_sla as $index => $serviceId) {
+                        if (!empty($serviceId) && isset($request->release_time_sla_time[$index])) {
+                            $time = $request->release_time_sla_time[$index];
+                            $releaseSlasArray[$serviceId] = (int)$time;
+                        }
+                    }
+                }
+                $data['release_slas'] = !empty($releaseSlasArray) ? json_encode($releaseSlasArray) : null;
+            } else if ($request->input('reporting_time_variance') == 'by_default') {
+                $data['release_minutes'] = 0;
+                $data['release_slas'] = null;
             }
         }
 
@@ -166,35 +197,8 @@ class RosterSettingController extends Controller
                 ['airport_id' => $airport],
                 $data
             );
-
-
-            ServiceGracePeriod::where(['roster_setting_id' => $RosterSetting->id, 'airport_id' => $airport])->delete();
-            ServiceReleasePeriod::where(['roster_setting_id' => $RosterSetting->id, 'airport_id' => $airport])->delete();
-
-            if (isset($request->reporting_time_sla)) {
-                foreach ($request->reporting_time_sla as $index => $serviceId) {
-                    ServiceGracePeriod::updateOrCreate([
-                        'roster_setting_id' => $RosterSetting->id,
-                        'airport_id' => $airport,
-                        'sla_id' => $serviceId,
-                    ], [
-                        'sla_time' => $request->reporting_time_sla_time[$index],
-                    ]);
-                }
-            }
-
-            if (isset($request->release_time_sla)) {
-                foreach ($request->release_time_sla as $index => $serviceId) {
-                    ServiceReleasePeriod::updateOrCreate([
-                        'roster_setting_id' => $RosterSetting->id,
-                        'airport_id' => $airport,
-                        'sla_id' => $serviceId,
-                    ], [
-                        'sla_time' => $request->release_time_sla_time[$index],
-                    ]);
-                }
-            }
         }
+
 
 
         Flasher::addSuccess('Roster settings updated');
