@@ -111,7 +111,7 @@
                         <label class="serviceHeading">Reporting Time Variance</label>
                     </div>
                     <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_sla"
-                        name="reporting_time_variance" type="radio" value="start_of_sla">
+                        name="reporting_time_variance" type="radio" value="by_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
                         <div id="reportingSlaContainerGroup">
                             <div class="d-flex align-items-center reporting-time-sla-container">
@@ -157,7 +157,7 @@
 
                         <div class="d-flex align-items-center mt-4">
                             <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_duty"
-                                name="reporting_time_variance" type="radio" value="start_of_duty">
+                                name="reporting_time_variance" type="radio" value="all_slas">
                             <div>
                                 <label class="fs-7 mb-0 ms-2 d-block" for="">Reporting time before start of
                                     duty</label>
@@ -166,6 +166,9 @@
                                     placeholder="Duration (Min)">
                             </div>
                         </div>
+                        <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_default"
+                            name="reporting_time_variance" type="radio" value="by_default">
+                        <label class="fs-7 mb-0 ms-2 d-block" for="">Default</label>
                     </div>
                 </div>
             </div>
@@ -175,7 +178,7 @@
                         <label class="serviceHeading">Release Time Variance</label>
                     </div>
                     <input class="h-25px me-3 release-time-variance" id="release_time_variance_sla"
-                        name="release_time_variance" type="radio" value="start_of_sla">
+                        name="release_time_variance" type="radio" value="by_sla">
                     <div class="col-lg-8 col-sm-6 my-3">
                         <div id="releaseSlaContainerGroup">
                             <div class="w-100 release-time-sla-container">
@@ -223,7 +226,7 @@
 
                         <div class="d-flex align-items-center mt-4">
                             <input class="h-25px me-3 release-time-variance" id="release_time_variance_duty"
-                                name="release_time_variance" type="radio" value="start_of_duty">
+                                name="release_time_variance" type="radio" value="all_slas">
                             <div>
                                 <label class="fs-7 mb-0 ms-2 d-block" for="">Release time after end of shift
                                     duty</label>
@@ -232,6 +235,9 @@
                                     placeholder="Duration (Min)">
                             </div>
                         </div>
+                        <input class="h-25px me-3 release-time-variance" id="release_time_variance_default"
+                            name="release_time_variance" type="radio" value="by_default">
+                        <label class="fs-7 mb-0 ms-2 d-block" for="">Default</label>
                     </div>
                 </div>
             </div>
@@ -493,7 +499,7 @@
 
                 function ReportingTimeInitialize(val = null) {
                     if (val != null) {
-                        if (val == 'start_of_sla') {
+                        if (val == 'by_sla') {
                             $('select[name="reporting_time_sla[]"]').each(function() {
                                 $(this).prop('disabled', false)
                             });
@@ -510,7 +516,7 @@
 
                             $('#reporting_start_of_duty').prop('readonly', true);
                             $('#reporting_start_of_duty').val('');
-                        } else if (val == 'start_of_duty') {
+                        } else if (val == 'all_slas') {
                             $('select[name="reporting_time_sla[]"]').each(function() {
                                 $(this).val('').trigger('change')
                                 $(this).prop('disabled', true)
@@ -529,6 +535,25 @@
                                 .remove();
 
                             $('#reporting_start_of_duty').removeAttr('readonly')
+                        } else {
+                            $('select[name="reporting_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                                $(this).prop('disabled', true)
+                            });
+                            $('input[name="reporting_time_sla_time[]"]').each(function() {
+                                $(this).val('')
+                                $(this).prop('readonly', true);
+                            });
+                            $('button.add-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('button.remove-reporting-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('#reportingSlaContainerGroup').children('.reporting-time-sla-container:not(:first)')
+                                .remove();
+
+                            $('#reporting_start_of_duty').prop('readonly', true);
                         }
                     }
 
@@ -558,7 +583,7 @@
                 $(document).on('change', '.reporting-time-variance', function() {
                     let val = $(this).val()
 
-                    if (val == 'start_of_sla') {
+                    if (val == 'by_sla') {
                         $('select[name="reporting_time_sla[]"]').each(function() {
                             $(this).prop('disabled', false)
                         });
@@ -575,7 +600,7 @@
 
                         $('#reporting_start_of_duty').prop('readonly', true);
                         $('#reporting_start_of_duty').val('');
-                    } else if (val == 'start_of_duty') {
+                    } else if (val == 'all_slas') {
                         $('select[name="reporting_time_sla[]"]').each(function() {
                             $(this).val('').trigger('change')
                             $(this).prop('disabled', true)
@@ -594,6 +619,25 @@
                             .remove();
 
                         $('#reporting_start_of_duty').removeAttr('readonly')
+                    } else {
+                        $('select[name="reporting_time_sla[]"]').each(function() {
+                            $(this).val('').trigger('change')
+                            $(this).prop('disabled', true)
+                        });
+                        $('input[name="reporting_time_sla_time[]"]').each(function() {
+                            $(this).val('')
+                            $(this).prop('readonly', true);
+                        });
+                        $('button.add-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('button.remove-reporting-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('#reportingSlaContainerGroup').children('.reporting-time-sla-container:not(:first)')
+                            .remove();
+
+                        $('#reporting_start_of_duty').prop('readonly', true);
                     }
 
                 })
@@ -650,7 +694,7 @@
 
                 function ReleaseTimeInitialize(val = null) {
                     if (val != null) {
-                        if (val == 'start_of_sla') {
+                        if (val == 'by_sla') {
                             $('select[name="release_time_sla[]"]').each(function() {
                                 $(this).prop('disabled', false)
                             });
@@ -667,7 +711,7 @@
 
                             $('#release_start_of_duty').prop('readonly', true);
                             $('#release_start_of_duty').val('');
-                        } else if (val == 'start_of_duty') {
+                        } else if (val == 'all_slas') {
                             $('select[name="release_time_sla[]"]').each(function() {
                                 $(this).val('').trigger('change')
                                 $(this).prop('disabled', true)
@@ -686,6 +730,25 @@
                                 .remove();
 
                             $('#release_start_of_duty').removeAttr('readonly')
+                        } else {
+                            $('select[name="release_time_sla[]"]').each(function() {
+                                $(this).val('').trigger('change')
+                                $(this).prop('disabled', true)
+                            });
+                            $('input[name="release_time_sla_time[]"]').each(function() {
+                                $(this).val('')
+                                $(this).prop('readonly', true);
+                            });
+                            $('button.add-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('button.remove-release-time-sla-btn').each(function() {
+                                $(this).prop('disabled', true)
+                            });
+                            $('#releaseSlaContainerGroup').children('.release-time-sla-container:not(:first)')
+                                .remove();
+
+                            $('#release_start_of_duty').prop('readonly', true);
                         }
                     }
 
@@ -714,7 +777,7 @@
 
                 $(document).on('change', '.release-time-variance', function() {
                     let val = $(this).val()
-                    if (val == 'start_of_sla') {
+                    if (val == 'by_sla') {
                         $('select[name="release_time_sla[]"]').each(function() {
                             $(this).prop('disabled', false)
                         });
@@ -731,7 +794,7 @@
 
                         $('#release_start_of_duty').prop('readonly', true);
                         $('#release_start_of_duty').val('');
-                    } else if (val == 'start_of_duty') {
+                    } else if (val == 'all_slas') {
                         $('select[name="release_time_sla[]"]').each(function() {
                             $(this).val('').trigger('change')
                             $(this).prop('disabled', true)
@@ -750,6 +813,25 @@
                             .remove();
 
                         $('#release_start_of_duty').removeAttr('readonly')
+                    } else {
+                        $('select[name="release_time_sla[]"]').each(function() {
+                            $(this).val('').trigger('change')
+                            $(this).prop('disabled', true)
+                        });
+                        $('input[name="release_time_sla_time[]"]').each(function() {
+                            $(this).val('')
+                            $(this).prop('readonly', true);
+                        });
+                        $('button.add-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('button.remove-release-time-sla-btn').each(function() {
+                            $(this).prop('disabled', true)
+                        });
+                        $('#releaseSlaContainerGroup').children('.release-time-sla-container:not(:first)')
+                            .remove();
+
+                        $('#release_start_of_duty').prop('readonly', true);
                     }
 
                 })
@@ -849,11 +931,16 @@
 
                             }
 
-                            if (response.reporting_time_variance == 'start_of_duty') {
-                                $('#reporting_start_of_duty').val(response.start_of_duty_time);
+                            if (response.reporting_type == 'all_slas') {
+                                $('#reporting_start_of_duty').val(response.reporting_minutes);
                                 $('#reporting_time_variance_duty').prop('checked', true)
-                            } else if (response.reporting_time_variance == 'start_of_sla') {
-                                response.grace_periods.forEach(function(item) {
+                            } else if (response.reporting_type == 'by_sla') {
+                                const dataObject = JSON.parse(response.reporting_slas);
+                                const entries = Object.entries(dataObject);
+
+                                entries.forEach(function(item) {
+                                    const data = item;
+                                    
                                     const originalContainer = $(
                                         '.reporting-time-sla-container:first');
                                     const clonedContainer = originalContainer.clone(false);
@@ -867,22 +954,30 @@
                                     reportingTimeSLASelect();
 
                                     clonedContainer.find('select[name="reporting_time_sla[]"]').val(
-                                        item.sla_id).trigger('change');
+                                        data[0]).trigger('change');
                                     clonedContainer.find('input[name="reporting_time_sla_time[]"]')
-                                        .val(item.sla_time);
+                                        .val(data[1]);
                                 });
                                 $('.reporting-time-sla-container:first').remove();
                                 $('#reporting_time_variance_sla').prop('checked', true)
+                            } else {
+                                $('#reporting_time_variance_default').prop('checked', true)
                             }
 
-                            ReportingTimeInitialize(response.reporting_time_variance)
+                            ReportingTimeInitialize(response.reporting_type)
 
 
-                            if (response.release_time_variance == 'start_of_duty') {
-                                $('#release_start_of_duty').val(response.release_start_of_duty_time);
+                            if (response.release_type == 'all_slas') {
+                                $('#release_start_of_duty').val(response.release_minutes);
                                 $('#release_time_variance_duty').prop('checked', true)
-                            } else if (response.release_time_variance == 'start_of_sla') {
-                                response.release_periods.forEach(function(item) {
+                            } else if (response.release_type == 'by_sla') {
+                                const dataObject = JSON.parse(response.release_slas);
+                                const entries = Object.entries(dataObject);
+
+                                entries.forEach(function(item) {
+                                    const data = item;
+
+                                  
                                     const originalContainer = $(
                                         '.release-time-sla-container:first');
                                     const clonedContainer = originalContainer.clone(false);
@@ -896,15 +991,18 @@
                                     releaseTimeSLASelect();
 
                                     clonedContainer.find('select[name="release_time_sla[]"]').val(
-                                        item.sla_id).trigger('change');
+                                        data[0]).trigger('change');
                                     clonedContainer.find('input[name="release_time_sla_time[]"]')
-                                        .val(item.sla_time);
+                                        .val(data[1]);
                                 });
                                 $('.release-time-sla-container:first').remove();
                                 $('#release_time_variance_sla').prop('checked', true)
+                            } else {
+                                $('#release_time_variance_default').prop('checked', true)
                             }
 
-                            ReleaseTimeInitialize(response.release_time_variance)
+
+                            ReleaseTimeInitialize(response.release_type)
 
 
                         },

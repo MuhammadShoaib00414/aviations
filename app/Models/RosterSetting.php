@@ -22,21 +22,15 @@ class RosterSetting extends Model
         'assigned_services',
         'break_type',
         'flight_group',
-        'reporting_time_variance',
-        'start_of_duty_time',
-        'release_time_variance',
-        'release_start_of_duty_time',
+        'reporting_type',
+        'reporting_minutes',
+        'reporting_slas',
+        'release_type',
+        'release_minutes',
+        'release_slas',
         'created_at',
         'updated_at'
     ];
 
-    public function gracePeriods()
-    {
-        return $this->hasMany(ServiceGracePeriod::class, 'roster_setting_id', 'id');
-    }
-
-    public function releasePeriods()
-    {
-        return $this->hasMany(ServiceReleasePeriod::class, 'roster_setting_id', 'id');
-    }
+    
 }
