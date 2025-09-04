@@ -57,16 +57,21 @@ class FlightCommModalResource extends JsonResource
 
         //Flight Comms
             $flight_comms_second_row = "";
+            $flight_comm_aircraft = "";
             $flight_comm_actual_pax = "";
+            $flight_com_capacity = "";
 
             if(!empty($this->aircraftType?->icao)) {
                 $flight_comms_second_row .= "{$this->aircraftType?->icao}";
+                $flight_comm_aircraft =  "{$this->aircraftType?->icao}";
             }
 
             $flight_comms_second_row .= ' | '.$this->aircraft?->name;
+            $flight_comm_aircraft    .= ' | '.$this->aircraft?->name;
 
             if(!empty($capacityString)) {
                 $flight_comms_second_row .= " | <span class='badge lightBlueBtn' style='font-size:12px!important'>CFG</span> {$capacityString}";
+                $flight_com_capacity     .= " | <span class='badge lightBlueBtn' style='font-size:12px!important'>CFG</span> {$capacityString}";
             }
 
             //Booked Pax Begin
@@ -415,6 +420,7 @@ class FlightCommModalResource extends JsonResource
 
                 if (!empty($actual_pax_string)) {
                     $flight_comm_actual_pax .= " | <span class='badge lightBlueBtn' style='font-size:12px!important'>ACT</span> {$actual_pax_string}";
+                    $flight_comms_second_row .= " | <span class='badge lightBlueBtn' style='font-size:12px!important'>ACT</span> {$actual_pax_string}";
                 }
             //Actual Pax End
         //Flight Comms
@@ -435,6 +441,8 @@ class FlightCommModalResource extends JsonResource
             'aircraft_aircraft_gate' => $aircraft_aircraft_gate,
             'flight_comms_second_row'   =>  $flight_comms_second_row,
             'flight_comms_actual_pax' =>  $flight_comm_actual_pax,
+            'flight_comm_aircraft'    =>  $flight_comm_aircraft,
+            'flight_com_capacity'     =>  $flight_com_capacity,
             'airline' => [
                 'id' => $this->airline?->id,
                 'name' => $this->airline?->name,

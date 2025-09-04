@@ -820,7 +820,7 @@
                 container.empty().html('<div id="loader2" class="text-center py-3">Loading info...</div>');
 
                 // Use optimized endpoint with caching
-                const infoResponse = await fetch(`api/flight-watch/optimized-flight-info?flightId=${flightId}`, {
+                const infoResponse = await fetch(`api/flight-watch/optimized-flight-info?flightId=${flightId}&userId=${user_id}`, {
                     method: "GET",
                     headers: {
                         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
