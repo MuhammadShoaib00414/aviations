@@ -4135,7 +4135,10 @@ if (!function_exists('LDSHandler')) {
         }
 
         $flight = Flight::find($message->flight_id);
-    //   dd($flight->id);
+        if (!$flight) {
+            \Log::info('Flight not found in LDS message ' . json_encode($message));
+            return true;
+        }
         $flight_sector_id = 0;
         $airline_iata = $parsed_LDS['airline_code'] ?? '';
         $flight_number = $parsed_LDS['flight'] ?? '';
@@ -4259,8 +4262,8 @@ if (!function_exists('LDSHandler')) {
         // updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
 
         // Update flight crew
-        // $flight->crew = $parsed_LDS['crew'] ?? null;
-        // $flight->save();
+        $flight->crew = $parsed_LDS['crew'] ?? null;
+        $flight->save();
 
         if ($flight) {
             // Handle Loadsheet record
