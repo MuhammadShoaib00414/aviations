@@ -7,16 +7,31 @@ use App\Models\Admin\DelayCodeGroup;
 use App\Models\Admin\Airline;
 use App\Models\Admin\DelayCode;
 use App\Models\Module;
+use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 
 class AdminDelayCodeController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
+
     public function index(Request $request)
     {
         $module = Module::where('name', 'Delay Codes')->first();
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
 
         SaveUserVisitActivity([
             'moduleId' =>  $module->id,
@@ -31,7 +46,7 @@ class AdminDelayCodeController extends Controller
 
 
 
-            $data = DelayCode::with(['delayCodeGroup', 'emailNotificationGroup'])
+            $data = DelayCode::whereIn('airline', $AuthEmployeeAirlineIds)->with(['delayCodeGroup', 'emailNotificationGroup'])
                 ->select('*')
                 ->get();
 
@@ -96,7 +111,7 @@ class AdminDelayCodeController extends Controller
         // return view('pages.apps.airlines.partials.airline.airline_delaycodes');
 
         $delayCodeGroups = DelayCodeGroup::all();
-        $airlines = Airline::orderBy('name', 'asc')->get();
+        $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc')->get();
         $emailNotificationGroups = EmailNotificationGroup::all();
 
         return view('pages.apps.delay_codes.delay_code', compact('delayCodeGroups', 'airlines', 'emailNotificationGroups'));

@@ -111,7 +111,7 @@
                                 ❌
                             @endif
                         </td>
-                        <td class="text-center align-middle">{{ $position->type }}</td>
+                        <td class="text-center align-middle">{{ ucwords($position->type) }}</td>
                         <td class="text-center align-middle">
                             <!-- Show All Leave Requests Logic Here -->
                         </td>
@@ -218,7 +218,7 @@
                                 <div class="col-sm-12 d-flex mt-7 mb-4">
                                     <label class="w-175px">Color</label>
                                     <div class="input-group w-75">
-                                        <input type="color" name="color" id="color" class="p-0">
+                                        <input type="color" name="color" id="color" class="p-0 border-0">
                                     </div>
                                 </div>
                             </div>
@@ -304,14 +304,14 @@
                                 <div class="col-sm-12 d-flex mt-7 mb-4">
                                     <label class="w-175px">Color</label>
                                     <div class="input-group w-75">
-                                        <input type="color" name="color" id="color" class="p-0">
+                                        <input type="color" name="color" id="color" class="p-0 border-0">
                                     </div>
                                 </div>
 
                             </div>
                             <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
-                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center mb-0 me-0">Save
                                     <i class="fa-save fa-solid"></i></button>
                             </div>
 

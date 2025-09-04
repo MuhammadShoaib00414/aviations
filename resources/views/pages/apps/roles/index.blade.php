@@ -85,12 +85,24 @@
 
                             <div class="btn-group btn-group-sm" role="group">
                                 @can('Roles & Permissions Edit')
-                                    <a href="{{ route('admin.roles.edit', $role->id) }}"><button
-                                            class="editBtn w-45px {{ stripos($role->name, 'admin') === false ? 'rounded-start' : 'rounded' }}">Edit</button></a>
+                                    @if ($role->role_level != 12)
+                                        @php
+                                            $canDelete =
+                                                auth()->user()->can('Roles & Permissions Delete') &&
+                                                $role->role_level != 12 &&
+                                                strpos($role->name, 'admin') === false;
+                                        @endphp
+
+                                        <a href="{{ route('admin.roles.edit', $role->id) }}">
+                                            <button class="editBtn w-45px {{ $canDelete ? 'rounded-start' : 'rounded' }}">
+                                                Edit
+                                            </button>
+                                        </a>
+                                    @endif
                                 @endcan
 
                                 @can('Roles & Permissions Delete')
-                                    @if (strpos($role->name, 'admin') === false)
+                                    @if ($role->role_level != 12 && strpos($role->name, 'admin') === false)
                                         <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
                                             class="d-inline">
                                             @csrf
@@ -99,8 +111,8 @@
                                         </form>
                                     @endif
                                 @endcan
-
                             </div>
+
                         </td>
                     </tr>
                 @endforeach

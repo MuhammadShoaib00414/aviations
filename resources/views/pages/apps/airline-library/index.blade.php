@@ -57,7 +57,7 @@
         <div>
             @can('Airline Detail Library Create')
                 <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                         data-target="#addaircraft">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                         Add Document
@@ -65,20 +65,20 @@
             @endcan
             @can('Airline Detail Library Folder View')
                 <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                         data-target="">
                         Folder Structure
                     </button></a>
             @endcan
             @can('Airline Library Read & Sign')
                 <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-toggle="modal"
                         data-target="">
                         Read & Sign
                     </button></a>
             @endcan
             @can('Airline Detail Library Folder Create')
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 me-2" data-bs-toggle="modal"
                     data-bs-target="#Create-Folder">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                     Create Folder
@@ -86,7 +86,7 @@
             @endcan
         </div>
         <div class="">
-            <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+            <img class="w-150px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">

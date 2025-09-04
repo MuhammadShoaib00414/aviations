@@ -109,7 +109,7 @@
         </div>
         <div class="col-lg-8 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 mx-2 w-125px" for="">Address</label>
-            <textarea class="input rounded ms-2" type="text" name="company_address" id="company_address">{{ old('company_address', $logo->company_address ?? '') }}</textarea>
+            <textarea class="input rounded ms-1" type="text" name="company_address" id="company_address">{{ old('company_address', $logo->company_address ?? '') }}</textarea>
         </div>
         <hr class="my-9">
     </div>
@@ -175,7 +175,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
 
     <script>
-       
+
 
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"

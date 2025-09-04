@@ -2,18 +2,27 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
+use App\Models\Module;
+use App\Models\HRM\Service;
+use App\Models\HRM\Employee;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-use App\Models\HRM\Service;
-use App\Models\Module;
-use Illuminate\Http\Request;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Services\EmployeePermissionService;
 
 class FlightStaffController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+    public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+    
     public function index(Request $request)
     {
         // Save User Page Visit Activity
@@ -53,13 +62,20 @@ class FlightStaffController extends Controller
         for ($i = 0; $i < 7; $i++) {
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
+        $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
 
-        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $airports = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $all_airport            = Airport::whereIn('id', $airports)->select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
         $departments            = DB::table('services_groups')->select('id', 'name')->orderby('name')->get();
+        // $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
-        $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
+        $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+        $airlines               = Airline::query()->whereIn('id', $airlines)->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
         $services               = Service::orderBy('name', 'asc')->get();
@@ -95,13 +111,18 @@ class FlightStaffController extends Controller
         for ($i = 0; $i < 7; $i++) {
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
+        $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
 
-        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $airports = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+        $all_airport            = Airport::whereIn('id', $airports)->select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
         $departments            = DB::table('departments')->select('id', 'abbr')->where('deleted_at', null)->orderby('abbr')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
-        $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
+        $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+        $airlines               = Airline::query()->whereIn('id', $airlines)->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 

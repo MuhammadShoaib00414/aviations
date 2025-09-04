@@ -306,7 +306,7 @@
                                     <input class=" input  rounded h-25px" id="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-7">
+                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " id="remarks"></textarea>

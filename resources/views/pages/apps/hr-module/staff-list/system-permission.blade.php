@@ -4,168 +4,207 @@
     {!! Flasher::render() !!}
 </div>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
-    <li class="nav-item-inner ms-3" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
-            href="#auth-airport" id="AuthAirportTabBtn">
-            {{ __('Authorized Airports') }}
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-3" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative" href="#auth-airline"
-            id="AuthAirlineTabBtn">
-            {{ __('Authorized Airlines') }}
-            <span class="underline"></span>
-        </a>
-    </li>
+    @can('Permissions System Access Authorized Airports View')
+        <li class="nav-item-inner ms-3" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
+                href="#auth-airport" id="AuthAirportTabBtn">
+                {{ __('Authorized Airports') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+    @can('Permissions System Access Authorized Airlines View')
+        <li class="nav-item-inner ms-3" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative" href="#auth-airline"
+                id="AuthAirlineTabBtn">
+                {{ __('Authorized Airlines') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
 
 </ul>
 <div class="tab-content">
-    <div class="tab-pane fade active show" id="auth-airport" role="tabpanel">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="card p-5">
-                    <div class="card-body p-0">
-                        <form id="AirportSelectionForm">
-                            <div class="row justify-content-center pb-3">
-                                <!-- Airport Dropdown -->
-                                <div class="col-lg-2 col-sm-6 mx-2  ">
-                                    <label class="ps-2">Airport</label>
-                                    <div class="airport-dropdown"></div>
-                                    <div class="d-flex airport-dropdown-hide">
-                                        <div class="input-group justify-content-center">
-                                            <select class="input rounded h-25px" id="permission-airport-select"
-                                                name="airport_id[]" data-close-on-select="false"
-                                                data-placeholder="Select Airport" data-allow-clear="true"
-                                                multiple="multiple">
-                                                <option value="select-all">Select All</option>
-                                                @foreach ($AllHandlingairports as $codes)
-                                                    <option value="{{ $codes->id }}"
-                                                        data-icao="{{ $codes->icao_code }}"
-                                                        data-iata="{{ $codes->iata_code }}">
-                                                        {{ $codes->iata_code }} | {{ $codes->icao_code }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
+    @can('Permissions System Access Authorized Airports View')
+        <div class="tab-pane fade active show" id="auth-airport" role="tabpanel">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card p-5">
+                        <div class="card-body p-0">
+                            @can('Permissions System Access Authorized Airports Create')
+                                <form id="AirportSelectionForm">
+                                    <div class="row justify-content-center pb-3">
+                                        <!-- Airport Dropdown -->
+                                        <div class="col-lg-2 col-sm-6 mx-2  ">
+                                            <label class="ps-2">Airport</label>
+                                            <div class="airport-dropdown"></div>
+                                            <div class="d-flex airport-dropdown-hide">
+                                                <div class="input-group justify-content-center">
+                                                    <select class="input rounded h-25px" id="permission-airport-select"
+                                                        name="airport_id[]" data-close-on-select="false"
+                                                        data-placeholder="Select Airport" data-allow-clear="true"
+                                                        multiple="multiple">
+                                                        <option value="select-all">Select All</option>
+                                                        @foreach ($AllHandlingairports as $codes)
+                                                            <option value="{{ $codes->id }}"
+                                                                data-icao="{{ $codes->icao_code }}"
+                                                                data-iata="{{ $codes->iata_code }}">
+                                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="col mt-5">
+
+                                            <button type="submit" id="submitSelection"
+                                                class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                                                Save
+                                                <i class="fa-save fa-solid"></i>
+                                            </button>
                                         </div>
                                     </div>
-                                </div>
+                                </form>
+                            @endcan
+                            <div class="col-sm-5 d-flex align-items-center ps-6">
+                                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                                    flight-for="Live" type="checkbox" id="selectAllAirportCheckbox" aria-label="Select All">
+                                <label class="fs-5 mt-n3 ms-3" for="selectAllAirportCheckbox">Select All</label>
+                                @can('Permissions System Access Authorized Airports Delete')
+                                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                                        id="deleteAllCheckedAuthAirport">Delete
+                                        selected Authorized Airport</button>
+                                @endcan
 
-                                <!-- Submit Button -->
-                                <div class="col mt-5">
-
-                                    <button type="submit" id="submitSelection"
-                                        class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
-                                        Save
-                                        <i class="fa-save fa-solid"></i>
-                                    </button>
-                                </div>
                             </div>
-                        </form>
-                        <div class="row">
-                            <div class="col-xl-12">
-                                <div class="data-tables table-responsive align-middle">
-                                    <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                                        id="AuthAirportTable">
-                                        <thead>
-                                            <tr>
-                                                <th class="align-middle">No</th>
-                                                <th class="align-middle">IATA</th>
-                                                <th class="align-middle">ICAO</th>
-                                                <th class="align-middle">Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                    </table>
 
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="data-tables table-responsive align-middle">
+                                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
+                                            id="AuthAirportTable">
+                                            <thead>
+                                                <tr>
+                                                    <th class="">Sel</th>
+                                                    <th class="align-middle">No</th>
+                                                    <th class="align-middle">IATA</th>
+                                                    <th class="align-middle">ICAO</th>
+                                                    <th class="align-middle">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                     </div>
 
                 </div>
-
             </div>
         </div>
-    </div>
-    <div class="tab-pane fade" id="auth-airline" role="tabpanel">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="card p-5">
-                    <div class="card-body p-0">
-                        <form id="AirlineSelectionForm">
-                            <div class="row justify-content-center pb-3">
-                                <!-- Airline Dropdown -->
-                                <div class="col-lg-2 col-sm-6 mx-2">
-                                    <label class="ps-2">Airline</label>
-                                    <div class="d-flex">
-                                        <div class="input-group justify-content-center">
-                                            <select autocomplete="off" class="input rounded" name="airline_id[]"
-                                                data-close-on-select="false" data-placeholder="Select Options"
-                                                data-allow-clear="true" id="permission-airline-select"
-                                                multiple="multiple">
-                                                <option value="select-all" class="airline-option">select all</option>
-                                                @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}" class="airline-option"
-                                                        data-icao="{{ $airline->icao }}"
-                                                        data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                                        <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
-                                                        |
-                                                        <span>{{ $airline->icao }}</span> | {{ $airline->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
+    @endcan
+    @can('Permissions System Access Authorized Airlines View')
+        <div class="tab-pane fade" id="auth-airline" role="tabpanel">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card p-5">
+                        <div class="card-body p-0">
+                            @can('Permissions System Access Authorized Airlines Create')
+                                <form id="AirlineSelectionForm">
+                                    <div class="row justify-content-center pb-3">
+                                        <!-- Airline Dropdown -->
+                                        <div class="col-lg-2 col-sm-6 mx-2">
+                                            <label class="ps-2">Airline</label>
+                                            <div class="d-flex">
+                                                <div class="input-group justify-content-center">
+                                                    <select autocomplete="off" class="input rounded" name="airline_id[]"
+                                                        data-close-on-select="false" data-placeholder="Select Options"
+                                                        data-allow-clear="true" id="permission-airline-select"
+                                                        multiple="multiple">
+                                                        <option value="select-all" class="airline-option">select all</option>
+                                                        @foreach ($allAirlines as $airline)
+                                                            <option value="{{ $airline->id }}" class="airline-option"
+                                                                data-icao="{{ $airline->icao }}"
+                                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
+                                                                |
+                                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
 
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Submit Button -->
+                                        <div class="col mt-5">
+
+                                            <button type="submit" id="submitSelection"
+                                                class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                                                Save
+                                                <i class="fa-save fa-solid"></i>
+                                            </button>
                                         </div>
                                     </div>
-                                </div>
-                                <!-- Submit Button -->
-                                <div class="col mt-5">
+                                </form>
+                            @endcan
+                            <div class="col-sm-5 d-flex align-items-center ps-6">
+                                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                                    flight-for="Live" type="checkbox" id="selectAllAirlineCheckbox"
+                                    aria-label="Select All">
+                                <label class="fs-5 mt-n3 ms-3" for="selectAllAirlineCheckbox">Select All</label>
+                                @can('Permissions System Access Authorized Airlines Delete')
+                                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                                        id="deleteAllCheckedAuthAirline">Delete
+                                        selected Authorized Airport</button>
+                                @endcan
 
-                                    <button type="submit" id="submitSelection"
-                                        class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
-                                        Save
-                                        <i class="fa-save fa-solid"></i>
-                                    </button>
-                                </div>
                             </div>
-                        </form>
 
 
 
 
-                        <div class="row">
-                            <div class="col-xl-12">
-                                <div class="data-tables table-responsive align-middle">
-                                    <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                                        id="AuthAirlineTable">
-                                        <thead>
-                                            <tr>
-                                                <th class="align-middle">No</th>
-                                                <th class="align-middle">Name</th>
-                                                <th class="align-middle">ICAO</th>
-                                                <th class="align-middle">IATA</th>
-                                                <th class="align-middle">Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="data-tables table-responsive align-middle">
+                                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
+                                            id="AuthAirlineTable">
+                                            <thead>
+                                                <tr>
+                                                    <th class="">Sel</th>
+                                                    <th class="align-middle">No</th>
+                                                    <th class="align-middle">Name</th>
+                                                    <th class="align-middle">ICAO</th>
+                                                    <th class="align-middle">IATA</th>
+                                                    <th class="align-middle">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
 
-                                        </tbody>
-                                    </table>
+                                            </tbody>
+                                        </table>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                     </div>
 
                 </div>
-
             </div>
         </div>
-    </div>
+    @endcan
+
 </div>
 
 @push('scripts')
@@ -239,9 +278,7 @@
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
+
                     ajax: {
                         url: "{{ route('hr.EmployeeAuthAirportData') }}",
                         data: {
@@ -250,6 +287,10 @@
                         type: 'GET',
                     },
                     columns: [{
+
+                            data: 'sel',
+                            name: 'sel'
+                        }, {
                             data: 'DT_RowIndex',
                             searchable: false,
                             sortable: true,
@@ -305,6 +346,9 @@
                         type: 'GET',
                     },
                     columns: [{
+                            data: 'sel',
+                            name: 'sel'
+                        }, {
                             data: 'DT_RowIndex',
                             searchable: false,
                             sortable: true,
@@ -333,11 +377,54 @@
                 });
             }
 
+            $('#selectAllAirportCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-airport-checkbox"]').prop('checked', isChecked);
+            });
+
+            $('#deleteAllCheckedAuthAirport').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-airport-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one airport to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected airports?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.DeleteMultipleEmployeeAuthAirport') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                AuthAirport();
+                                $('#selectAllAirportCheckbox').prop('checked', false)
+
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+                }
+            });
+
             $(document).on('click', '#AuthAirlineTabBtn', function() {
                 AuthAirline();
             });
 
-             $(document).on('click', '#AuthAirportTabBtn', function() {
+            $(document).on('click', '#AuthAirportTabBtn', function() {
                 AuthAirport();
             });
 
@@ -447,6 +534,49 @@
                         },
                         error: function() {
                             alert('Error deleting record!');
+                        }
+                    });
+                }
+            });
+
+            $('#selectAllAirlineCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-airline-checkbox"]').prop('checked', isChecked);
+            });
+
+            $('#deleteAllCheckedAuthAirline').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-airline-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one airline to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected airlines?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.DeleteMultipleEmployeeAuthAirline') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                AuthAirline();
+                                $('#selectAllAirlineCheckbox').prop('checked', false)
+
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
                         }
                     });
                 }

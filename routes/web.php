@@ -927,9 +927,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/save-employee-authorized-airport', [SystemAccessController::class, 'saveAuthAirport'])->name('SaveEmployeeAuthAirport');
             Route::get('/employee-authorized-airport-data', [SystemAccessController::class, 'EmployeeAuthAirportData'])->name('EmployeeAuthAirportData');
             Route::delete('/delete-employee-authorized-airport', [SystemAccessController::class, 'DeleteEmployeeAuthAirport'])->name('DeleteEmployeeAuthAirport');
+            Route::delete('/delete-multiple-employee-authorized-airport', [SystemAccessController::class, 'DeleteMultipleEmployeeAuthAirport'])->name('DeleteMultipleEmployeeAuthAirport');
             Route::post('/save-employee-authorized-airline', [SystemAccessController::class, 'saveAuthAirline'])->name('SaveEmployeeAuthAirline');
             Route::get('/employee-authorized-airline-data', [SystemAccessController::class, 'EmployeeAuthAirlineData'])->name('EmployeeAuthAirlineData');
             Route::delete('/delete-employee-authorized-airline', [SystemAccessController::class, 'DeleteEmployeeAuthAirline'])->name('DeleteEmployeeAuthAirline');
+            Route::delete('/delete-multiple-employee-authorized-airline', [SystemAccessController::class, 'DeleteMultipleEmployeeAuthAirline'])->name('DeleteMultipleEmployeeAuthAirline');
 
 
 
@@ -1435,6 +1437,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::resource('/admin/aircraft', AircraftController::class);
             Route::resource('/admin/aircraft-type', AircraftTypeController::class);
             Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
+            Route::post('/admin/aircraft-type/update-config', [AircraftTypeController::class, 'updateConfigValue']);
+
+
             //library-crud
             Route::get('/Library', [LibraryController::class, 'index'])->name('library.index_main');
             Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
@@ -1632,10 +1637,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
+            Route::get('flight-position-old', [FlightPositionController::class, 'index']);
 
-            Route::get('flight-position', [FlightPositionController::class, 'index']);
-            
-            Route::get('flight-position-new', [FlightPositionNewController::class, 'index']);
+            Route::get('flight-position', [FlightPositionNewController::class, 'index']);
+
+            Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
@@ -2670,6 +2676,16 @@ Route::get('test-scrape-flight-position', function () {
         return "Command executed successfully: " . Artisan::output();
     } catch (\Exception $e) {
         return "Error executing command: " . $e->getMessage();
+    }
+});
+
+// Test route for loadsheet processing command
+Route::get('test-loadsheet-process', function () {
+    try {
+        Artisan::call('loadsheet:process');
+        return "Loadsheet processing command executed successfully: " . Artisan::output();
+    } catch (\Exception $e) {
+        return "Error executing loadsheet processing command: " . $e->getMessage();
     }
 });
 

@@ -30,21 +30,28 @@
                             <label class="user-label" for="abbr">Abbrivation*</label>
                         </div>
                     </div>
-                    <div class="col-3">
+                    <div class="col-2">
                         <div class="input-group">
                             <input type="text" name="name" id="name" autocomplete="off" class="input rounded"
                                 value="" oninput="capitalizeInput(this)">
                             <label class="user-label" for="name">Name*</label>
                         </div>
                     </div>
-                    <div class="col d-flex align-items-center pt-2">
+                    <div class="col-2">
+                        <div class="input-group">
+                            <select  autocomplete="off" class="input rounded"
+                                value="" ></select>
+                            <label class="user-label" for="">Department</label>
+                        </div>
+                    </div>
+                    <div class="col d-flex align-items-center justify-content-between pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
-                        <div class="form-check form-check-inline h-20px ms-7 mt-1 text-nowrap">
+                        <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="yes" value="yes">
                                 <label class="form-check-label serviceLabel ms-n3" for="yes">Yes</label>
                             </div>
-                            <div class="form-check form-check-inline h-20px ms-5 mt-1 text-nowrap">
+                            <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
                                 <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="no" value="no">
                                 <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
@@ -92,7 +99,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" name="arr_report_time" id="arr_report_time" autocomplete="off"
-                                        min="0" class="input  rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        min="0" class="input  rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
                                         for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -127,7 +134,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="arr_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -187,7 +194,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" name="turn_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -221,7 +228,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="turn_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -282,7 +289,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
                                     <input type="number" min="0" name="dep_report_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -316,7 +323,7 @@
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
                                     <input type="number" min="0" name="dep_release_time" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                        class="rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">

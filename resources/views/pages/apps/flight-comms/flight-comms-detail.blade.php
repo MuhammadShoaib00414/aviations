@@ -108,7 +108,7 @@
 
 
 
-            <div class="col-lg-9 ps-5 d-flex">
+            <div class="col-lg-10 ps-5 d-flex">
                 <div class="w-100">
                     @php
                             $gate = $flight_details['flight']['gate'] ?? null;
@@ -117,7 +117,7 @@
                         <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
+                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comm_aircraft'] !!}</span>
                         <a class="gatePost ps-5">
                             @if ($gate)
                                 GATE: {{ $gate }}
@@ -141,12 +141,12 @@
             <div class="col">
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
-                        <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
                             FLT
                             {{ $inbound_pairing_flight->flight_info }}</a>
                     @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
                             FLT
                             {{ $outbound_pairing_flight->flight_info }}</a>
@@ -163,7 +163,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
-                        <span style="margin-left: 10px;"> {{  $std_show }}</span>
+                        <span class="ms-3 w-90px d-inline-flex"> {{  $std_show }}</span>
                     @endif
 
                     {{-- ==== Arrival STA Badge ==== --}}
@@ -171,18 +171,19 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STA
                         </div>
-                        <span style="margin-left: 10px;"> {{ $sta_show  }}</span>
+                        <span class="ms-3 w-90px d-inline-flex"> {{ $sta_show  }}</span>
                     @endif
 
                     {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
                     @if(!empty($time_label))
-                        <div class="badge h-20px ms-8 {{ $time_label_color }}" style="font-size:12px!important">
+                        <div class="badge h-20px ms-1 {{ $time_label_color }}" style="font-size:12px!important">
                             {{ $time_label }}
                         </div>
                     @endif
-                    <span style="margin-left: 10px;"> {{ $date_time }}</span>
+                    <span class="ms-3 w-100px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                    <span style="margin-left: 58px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                        <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_com_capacity'] !!}</span>
+                    <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>

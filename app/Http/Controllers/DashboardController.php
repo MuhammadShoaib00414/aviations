@@ -25,12 +25,21 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
 use App\Models\Admin\DelayCode;
 use App\Models\HRM\RosterServiceClient;
+use App\Services\EmployeePermissionService;
 use Spatie\Permission\Models\Role as ModelsRole;
 
 use Kreait\Firebase\Factory;
 
 class DashboardController extends Controller
 {
+    private EmployeePermissionService $employeePermissionService;
+
+    public function __construct()
+    {
+
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
+
     public function firebaseToken(Request $request)
     {
         $user = auth()->user();
@@ -56,6 +65,10 @@ class DashboardController extends Controller
     {
 
         addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
+
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
 
         $employee = Employee::where('user_id', \Auth::user()->id)->first();
 
@@ -92,7 +105,7 @@ class DashboardController extends Controller
 
 
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -185,13 +198,18 @@ class DashboardController extends Controller
 
     public function otpByStation(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         //        dd($request->all());
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 
         //       dd($startDate, $endDate);
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -220,6 +238,7 @@ class DashboardController extends Controller
         //     )
         //     ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
         $flightData = Flight::where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
@@ -294,10 +313,15 @@ class DashboardController extends Controller
     // On Time Performance
     public function onTimePerfermance(Request $request)
     {
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -326,6 +350,7 @@ class DashboardController extends Controller
         //     ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
         $flightData = Flight::where('status', 'Active')
             ->whereNotNull('airline_id')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNull('deleted_at')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
             ->where(function ($query) use ($handlingAirportIds) {
@@ -406,7 +431,12 @@ class DashboardController extends Controller
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 
-        $handlingAirports = Airport::where('handling_airport', 1)
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
+
+        $handlingAirports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
 
@@ -447,6 +477,7 @@ class DashboardController extends Controller
         //     })
         //     ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
         $flightData = Flight::where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
@@ -604,17 +635,22 @@ class DashboardController extends Controller
     public function fetchTotalFlights(Request $request)
     {
 
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+
         $startDate = Carbon::parse($request->start_date)->startOfDay();
         $endDate = Carbon::parse($request->end_date)->endOfDay();
 
 
         // Handling airports
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $handlingAirportIds = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->pluck('id')->toArray();
 
 
         $flights = Flight::with([
             'flightDelays',
         ])->where('status', 'Active')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
             ->whereBetween('flight_datetime', [$startDate, $endDate])

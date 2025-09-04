@@ -1,14 +1,6 @@
 <x-default-layout>
     @push('styles')
         <style>
-            .scroll-buttons {
-                position: fixed;
-                bottom: 10px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 1000;
-            }
-
             .select2-container .select2-selection--single .select2-selection__rendered {
                 margin-top: 2px !important;
                 padding-left: 3px !important;
@@ -114,7 +106,9 @@
                 <thead class="text-center">
                     <tr class="h-20px">
                         <th rowspan="2" class="px-1 align-middle">Id</th>
-                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="5">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="3">Aircraft Type</th>
+                        <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Performance Data</th>
+                        <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Count</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                         <th rowspan="2" class="px-5 align-middle">Body Type</th>
@@ -125,24 +119,22 @@
                         <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                         <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                        <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
+                        <th class="px-5 align-middle" nowrap="nowrap"> </th>
 
                     </tr>
                 </thead>
                 <tfoot>
-                <tr>
-                    <th colspan="5" style="text-align:right">Total</th>
-                    <th id="count-total"></th> <!-- This is where total will show -->
-                    <th colspan="10"></th>
-                </tr>
+                    <tr>
+                        <th colspan="5" style="text-align:right">Total</th>
+                        <th id="count-total"></th> <!-- This is where total will show -->
+                        <th colspan="10"></th>
+                    </tr>
                 </tfoot>
             </table>
         </div>
@@ -570,29 +562,57 @@
                             "data": "airline_icao",
                             "orderable": true,
                         },
+                        // {
+                        //     "data": "config_a",
+                        // },
+                        // {
+                        //     "data": "config_c",
+                        // },
+                        // {
+                        //     "data": "config_w",
+                        // },
+                        // {
+                        //     "data": "config_y",
+                        // },
                         {
                             "data": "config_a",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_a" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_c",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_c" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_w",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_w" data-id="${row.id}">${data}</span>`;
+                            }
                         },
                         {
                             "data": "config_y",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_y" data-id="${row.id}">${data}</span>`;
+                            }
                         },
+
                         {
                             data: 'body_type',
                         },
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var status = data === 1 ? 'Yes' : 'No';
-                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+                                var badgeClass = data === 1 ? 'badge-light-success' :
+                                    'badge-light-danger';
 
-                                return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                                return '<span class="flexiConfigEdit badge ' + badgeClass +
+                                    ' editable-flexi" data-id="' + row.id + '" data-value="' + data +
+                                    '">' + status + '</span>';
                             }
                         },
 
@@ -627,7 +647,9 @@
                         var api = this.api();
 
                         var total = api
-                            .column(5, { search: 'applied' })
+                            .column(5, {
+                                search: 'applied'
+                            })
                             .data()
                             .reduce(function(a, b) {
                                 return (parseInt(a) || 0) + (parseInt(b) || 0);
@@ -657,6 +679,55 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
+                // Edit Config Change
+                $('#aircraftTypeTable').on('click', '.editable-config', function() {
+                    var $span = $(this);
+                    var currentText = $span.text().trim();
+                    var currentValue = currentText.replace(/[^\d.-]/g, '');
+                    var column = $span.data('column');
+                    var id = $span.data('id');
+
+                    // Avoid multiple inputs
+                    if ($span.find('input').length) return;
+
+                    var $input = $(`
+                            <input type="text" class="input rounded w-40px px-2" value="${currentValue}">
+                        `);
+                    $span.html($input);
+                    $input.focus();
+
+                    $input.on('blur keydown', function(e) {
+                        if (e.type === 'blur' || e.key === 'Enter') {
+                            var newValue = $input.val().trim();
+
+                            // Ajax call to update the backend
+                            $.ajax({
+                                url: '/admin/aircraft-type/update-config',
+                                type: 'POST',
+                                data: {
+                                    _token: $('meta[name="csrf-token"]').attr('content'),
+                                    id: id,
+                                    column: column,
+                                    value: newValue
+                                },
+                                success: function(response) {
+                                    if (response.success) {
+                                        $('#flash-message-container').html(response
+                                        .flasher);
+                                        $('#aircraftTypeTable').DataTable().ajax.reload();
+                                    }
+
+                                },
+                                error: function(err) {
+                                    alert('Update failed');
+                                    $span.text(currentValue); // Revert on error
+                                }
+                            });
+                        }
+                    });
+                });
+
+
 
                 // Flex Config Change
 
@@ -672,7 +743,7 @@
                         data: {
                             id: recordId,
                             flexi_config: newValue,
-                             aircraftType: 'aircraft_type',
+                            aircraftType: 'aircraft_type',
                             _token: '{{ csrf_token() }}',
                         },
                         success: function(response) {

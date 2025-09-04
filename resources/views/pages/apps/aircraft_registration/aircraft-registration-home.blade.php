@@ -11,6 +11,7 @@
             font-size: 0.875rem;
             margin-top: 0.25rem;
         }
+
         .blueBtn {
             background-color: rgb(13, 100, 214);
             color: white;
@@ -19,6 +20,7 @@
             padding: 0.25rem 0.25rem 0.1rem 0.25rem;
             font-size: 0.75rem;
         }
+
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
@@ -75,14 +77,15 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                            <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
-                        Add Aircraft Registration
-                        </h5>
-                    </div>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <div class="d-flex align-items-center">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
+                                Add Aircraft Registration
+                            </h5>
+                        </div>
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -755,7 +758,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" >
+                        <h5 class="modal-title fs-6 text-white fw-ligh">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Bulk Change
                         </h5>
@@ -796,8 +799,8 @@
                             <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px">Owner Operator</label>
                                 <div class="input-group ms-6">
-                                    <select class="input rounded" id="owner_operator_ID"
-                                        data-control="select2" data-placeholder="Select Owner Operator">
+                                    <select class="input rounded" id="owner_operator_ID" data-control="select2"
+                                        data-placeholder="Select Owner Operator">
                                         <option value=""></option>
                                         @foreach ($other_operators as $airline)
                                             <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
@@ -1063,7 +1066,9 @@
                     serverSide: true,
                     searching: true,
                     deferRender: true,
-
+                    fixedColumns: {
+                        leftColumns: 5
+                    },
                     // Processing indicator settings
                     loadingRecords: "Loading...",
                     processing: true,
@@ -1088,13 +1093,13 @@
 
 
                     drawCallback: function(settings) {
-                        $('.editable-config, .editable-flexi, .airframeStatusEdit').off('click').on('click', function() {
-                            // Handle click events efficiently
-                        });
+                        $('.editable-config, .editable-flexi, .airframeStatusEdit').off('click').on('click',
+                            function() {
+                                // Handle click events efficiently
+                            });
                     },
 
-                    buttons: [
-                        {
+                    buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Aircraft-Registration",
                             filename: 'Aircraft-Registration_' + new Date().toISOString().slice(0, 10),
@@ -1116,15 +1121,15 @@
                         }
                     ],
 
-                    columns: [
-                        {
+                    columns: [{
                             data: null,
                             orderable: false,
                             searchable: false,
                             className: "text-center",
                             width: "30px",
                             render: function(data, type, row) {
-                                return '<input type="checkbox" class="row-select" data-id="' + row.id + '">';
+                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                    '">';
                             }
                         },
                         {
@@ -1141,6 +1146,16 @@
                             render: function(data, type, row) {
                                 return data || "-";
                             }
+                        },
+                        {
+                            data: 'iata',
+                            name: 'iata',
+                            width: "80px"
+                        },
+                        {
+                            data: 'icao',
+                            name: 'icao',
+                            width: "150px"
                         },
                         {
                             data: "mvt_name",
@@ -1167,16 +1182,6 @@
                             width: "150px"
                         },
                         {
-                            data: 'iata',
-                            name: 'iata',
-                            width: "80px"
-                        },
-                        {
-                            data: 'icao',
-                            name: 'icao',
-                            width: "150px"
-                        },
-                        {
                             data: "type_subfleet",
                             name: "type_subfleet",
                             className: "text-nowrap px-2",
@@ -1192,7 +1197,8 @@
                             width: "150px",
                             render: function(data, type, row) {
                                 if (!data || data === "-") return "-";
-                                return '<a target="_blank" href="{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="{{ url('/admin/airlines/list') }}/' +
+                                    row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
@@ -1212,7 +1218,8 @@
                             className: "text-nowrap px-2",
                             width: "60px",
                             render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_a">' + (data || '-') + '</span>';
+                                return '<span class="editable-config" contenteditable="true" data-id="' +
+                                    row.id + '" data-key="config_a">' + (data || '-') + '</span>';
                             }
                         },
                         {
@@ -1221,7 +1228,8 @@
                             className: "text-nowrap px-2",
                             width: "60px",
                             render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_c">' + (data || '-') + '</span>';
+                                return '<span class="editable-config" contenteditable="true" data-id="' +
+                                    row.id + '" data-key="config_c">' + (data || '-') + '</span>';
                             }
                         },
                         {
@@ -1230,7 +1238,8 @@
                             className: "text-nowrap px-2",
                             width: "60px",
                             render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_w">' + (data || '-') + '</span>';
+                                return '<span class="editable-config" contenteditable="true" data-id="' +
+                                    row.id + '" data-key="config_w">' + (data || '-') + '</span>';
                             }
                         },
                         {
@@ -1239,7 +1248,8 @@
                             className: "text-nowrap px-2",
                             width: "60px",
                             render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_y">' + (data || '-') + '</span>';
+                                return '<span class="editable-config" contenteditable="true" data-id="' +
+                                    row.id + '" data-key="config_y">' + (data || '-') + '</span>';
                             }
                         },
                         {
@@ -1247,10 +1257,13 @@
                             name: "flexi_config",
                             className: "text-nowrap px-2",
                             width: "100px",
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var status = data === 1 ? 'Yes' : 'No';
-                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
-                                return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                                var badgeClass = data === 1 ? 'badge-light-success' :
+                                    'badge-light-danger';
+                                return '<span class="flexiConfigEdit badge ' + badgeClass +
+                                    ' editable-flexi" data-id="' + row.id + '" data-value="' + data +
+                                    '">' + status + '</span>';
                             }
                         },
                         {
@@ -1308,10 +1321,13 @@
                             name: "airframe_status",
                             className: 'text-nowrap px-2',
                             width: "100px",
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var statusText = (data === 1) ? 'Active' : 'Inactive';
-                                var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
-                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" data-id="' + row.id + '" data-value="' + data + '" style="cursor:pointer;">' + statusText + '</span>';
+                                var badgeClass = (data === 1) ? 'badge-light-success' :
+                                    'badge-light-danger';
+                                return '<span class="badge ' + badgeClass +
+                                    ' airframeStatusEdit" data-id="' + row.id + '" data-value="' +
+                                    data + '" style="cursor:pointer;">' + statusText + '</span>';
                             }
                         },
                         {
@@ -1340,16 +1356,22 @@
                                 var view = @json(auth()->user()->can('Aircraft Registration View'));
 
                                 if (showFlight) {
-                                    actions += '<a href="/admin/aircraft_registration/show-flight/' + row.id + '" class="btn btn-sm btn-success me-1">Flight</a>';
+                                    actions += '<a href="/admin/aircraft_registration/show-flight/' +
+                                        row.id + '"><button class="greenBtn rounded-start">Flight</button></a>';
                                 }
                                 if (canEdit) {
-                                    actions += '<button class="btn btn-sm btn-primary me-1 editBtn" onclick="editAircraftreg(' + row.id + ')">Edit</button>';
+                                    actions +=
+                                        '<button class="editBtn w-55px editBtn" onclick="editAircraftreg(' +
+                                        row.id + ')">Edit</button>';
                                 }
                                 if (view) {
-                                    actions += '<button type="button" class="btn btn-sm btn-info me-1">View</button>';
+                                    actions +=
+                                        '<button type="button" class="blueBtn w-55px">View</button>';
                                 }
                                 if (canDelete) {
-                                    actions += '<button class="btn btn-sm btn-danger delAircraftBtn" data-id="' + row.id + '">Delete</button>';
+                                    actions +=
+                                        '<button class="removeBtn rounded-end w-55px delAircraftBtn" data-id="' +
+                                        row.id + '">Delete</button>';
                                 }
 
                                 return actions;
@@ -1361,7 +1383,7 @@
                     retrieve: false,
                     destroy: false,
 
-                       initComplete: function() {
+                    initComplete: function() {
                         const $tableWrapper = $('#kt_table_aircraft_registration').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
@@ -1761,7 +1783,7 @@
                     contentType: 'application/json',
                     success: function(response) {
                         if (response.success) {
-                         $("#editEmailGroupLabel").text("Add Aircraft Registration")
+                            $("#editEmailGroupLabel").text("Add Aircraft Registration")
                             $("#aircraftRegForm")[0].reset();
                             $('#airline_id').val(null).trigger('change');
                             $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
@@ -2185,8 +2207,7 @@
                     fixedColumns: {
                         leftColumns: 3,
                     },
-                    "columns": [
-                        {
+                    "columns": [{
                             "data": null,
                             "orderable": false,
                             "searchable": false,
@@ -2312,11 +2333,14 @@
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var status = data === 1 ? 'Yes' : 'No';
-                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+                                var badgeClass = data === 1 ? 'badge-light-success' :
+                                    'badge-light-danger';
 
-                                return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                                return '<span class="flexiConfigEdit  badge ' + badgeClass +
+                                    ' editable-flexi" data-id="' + row.id + '" data-value="' + data +
+                                    '">' + status + '</span>';
                             }
                         },
                         {
@@ -2357,9 +2381,10 @@
                         {
                             data: "airframe_status",
                             class: 'text-nowrap px-5',
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 var statusText = (data === 1) ? 'Active' : 'Inactive';
-                                var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
+                                var badgeClass = (data === 1) ? 'badge-light-success' :
+                                    'badge-light-danger';
 
                                 return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
                                     'data-id="' + row.id + '" data-value="' + data + '" ' +
@@ -2415,7 +2440,8 @@
 
                                 if (canDelete) {
                                     action += '<button id="' + deleteBtnId +
-                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
+                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row
+                                        .id +
                                         '">Remove</button>';
                                 }
 
@@ -2500,7 +2526,7 @@
             });
 
             // Cofiguration Change
-            $('#kt_table_aircraft_registration').on('blur', '.editable-config', function () {
+            $('#kt_table_aircraft_registration').on('blur', '.editable-config', function() {
                 let $this = $(this);
                 let newValue = $this.text().trim();
                 let aircraftId = $this.data('id');
@@ -2520,19 +2546,18 @@
                         key: fieldKey,
                         value: newValue
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $('#flash-message-container').html(response.flasher);
                         } else {
                             alert("Failed to delete records.");
                         }
                     },
-                    error: function () {
+                    error: function() {
                         toastr.error("Server error");
                     }
                 });
             });
-
         </script>
     @endpush
 </x-default-layout>

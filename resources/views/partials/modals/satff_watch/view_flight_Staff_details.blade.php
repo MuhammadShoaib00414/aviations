@@ -16,7 +16,7 @@
     }
 
     .shift {
-        background-color: #1fb935 !important;
+        background-color: rgb(193 245 172) !important;
     }
 
     .partially-available {
@@ -84,7 +84,7 @@
     }
 
     .fc .fc-daygrid-block-event .fc-event-title {
-        padding: 0.25rem 0rem;
+        padding: 0.15rem 0rem;
         width: 100% !important;
         text-align: center;
         font-weight: bold;
@@ -94,6 +94,7 @@
     .fc-direction-ltr .fc-daygrid-event.fc-event-end,
     .fc-direction-ltr .fc-daygrid-event.fc-event-start {
         margin: 0px !important;
+        height:11px;
     }
 
     .editSla {
@@ -217,7 +218,7 @@
                     <h5 class="mb-0">
                         {{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} -
                         {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
-                    <div class="{{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                    <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info'}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
                             <span class="IconCircle h-20px w-20px pt-0.5">
@@ -251,7 +252,7 @@
                         <span
                             class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? $rosterService->condition->abbr) }}</span>
+                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? $rosterService->condition->abbr ?? 'RT') }}</span>
                     </div>
                     @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
                     @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
@@ -435,7 +436,7 @@
                             if (item.day === formattedDate) {
                                 info.el.classList.add('duty-color');
                                 events.push({
-                                    title: `${@json($totaltime)}`,
+                                    title: `${item.duty_hours}`,
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',
@@ -582,6 +583,16 @@
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
+                                    start: formattedDate,
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
+                                });
+                            }
+                            if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
+                                events2.push({
+                                    title: `${item.duty_hours}`,
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',

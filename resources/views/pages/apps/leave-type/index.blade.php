@@ -134,7 +134,7 @@
                                             <div class="col-sm-12 d-flex mt-7 mb-4">
                                                 <label class="w-175px">Color</label>
                                                 <div class="input-group w-75">
-                                                    <input type="color" name="color" id="color" class="p-0"
+                                                    <input type="color" name="color" id="color" class="p-0 border-0"
                                                         value="{{ $leavetype->color }}">
                                                 </div>
                                             </div>
@@ -192,7 +192,7 @@
                             <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Color</label>
                                 <div class="input-group w-75">
-                                    <input type="color" name="color" id="color" class="p-0">
+                                    <input type="color" name="color" id="color" class="p-0 border-0">
                                 </div>
                             </div>
 

@@ -454,14 +454,52 @@ class AnnouncementController extends Controller
         $announcement->thumbnail = $ThumbnailImgName ?? null;
         $announcement->card_img = $CardImgName ?? null;
         $announcement->banner_img = $BannerImgName ?? null;
-        $announcement->departments_id = json_encode($request->department_id);
-        $announcement->position_id = json_encode($request->position_id);
-        $announcement->station_id = json_encode($request->station_id);
+        // $announcement->departments_id = json_encode($request->department_id);
+        // $announcement->position_id = json_encode($request->position_id);
+        // $announcement->station_id = json_encode($request->station_id);
         $announcement->announcement_date = $request->announcement_date;
         $announcement->end_date = $request->end_date;
         $announcement->created_by = auth()->user()->id;
         $announcement->created_by_time = now();
         $announcement->save();
+
+        $airportIds = $request->station_id;
+        if (is_array($airportIds)) {
+            $filteredIds = array_filter($airportIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->station_id = $jsonData;
+            $announcement->save();
+        }
+
+
+        $departmentIds = $request->department_id;
+        if (is_array($departmentIds)) {
+            $filteredIds = array_filter($departmentIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            // JSON mein convert karna
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->departments_id = $jsonData;
+            $announcement->save();
+        }
+
+        $positionIds = $request->position_id;
+        if (is_array($positionIds)) {
+            $filteredIds = array_filter($positionIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->position_id = $jsonData;
+            $announcement->save();
+        }
 
 
 
@@ -693,13 +731,51 @@ class AnnouncementController extends Controller
         $announcement->title = $request->title;
         $announcement->announcement = $request->announcement;
         $announcement->critical_announcement = $request->critical_announcement ?? 'no';
-        $announcement->departments_id = json_encode($request->department_id);
-        $announcement->position_id = json_encode($request->position_id);
-        $announcement->station_id = json_encode($request->station_id);
+        // $announcement->departments_id = json_encode($request->department_id);
+        // $announcement->position_id = json_encode($request->position_id);
+        // $announcement->station_id = json_encode($request->station_id);
         $announcement->end_date = $request->end_date;
         $announcement->announcement_date = $request->announcement_date;
         $announcement->updated_by = auth()->user()->id;
         $announcement->updated_by_time = now();
+
+        $airportIds = $request->station_id;
+        if (is_array($airportIds)) {
+            $filteredIds = array_filter($airportIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->station_id = $jsonData;
+            $announcement->save();
+        }
+
+
+        $departmentIds = $request->department_id;
+        if (is_array($departmentIds)) {
+            $filteredIds = array_filter($departmentIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            // JSON mein convert karna
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->departments_id = $jsonData;
+            $announcement->save();
+        }
+
+        $positionIds = $request->position_id;
+        if (is_array($positionIds)) {
+            $filteredIds = array_filter($positionIds, function ($value) {
+                return $value !== 'select-all';
+            });
+
+            $jsonData = json_encode(array_values($filteredIds));
+
+            $announcement->position_id = $jsonData;
+            $announcement->save();
+        }
 
         if ($request->hasFile('thumbnail')) {
             $oldThumbnailImage = $announcement->thumbnail;

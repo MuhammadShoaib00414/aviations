@@ -684,54 +684,84 @@
                     //     },
                     //     defaultContent: '',
                     // },
+{
+    data: 'document',
+    name: 'document',
+    class: 'text-center',
+    render: function (data, type, row) {
+        if (row.resource_name && data && data !== 'N/A') {
+            let buttons = `<div class="btn-group btn-group-sm" role="group">`;
 
-                    {
-                        data: 'document',
-                        name: 'document',
-                        class: 'text-center',
-                        render: function (data, type, row) {
-                            if (row.resource_name && data && data !== 'N/A') {
-                                let buttons = `<div class="btn-group btn-group-sm" role="group">`;
+            let canView   = @json(auth()->user()->can('Admin Error Attachment View'));
+            let canEdit   = @json(auth()->user()->can('Admin Error Attachment Edit'));
+            let canDelete = @json(auth()->user()->can('Admin Error Attachment Delete'));
 
-                                @can('Admin Error Attachment View')
-                                    buttons += `<button class="blueBtn rounded-start w-70px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>`;
-                                @endcan
+            // ---- View ----
+            if (canView) {
+                let viewClass = '';
+                if (!canDelete && !canEdit) {
+                    viewClass = 'rounded';
+                } else if (canEdit && !canDelete) {
+                    viewClass = 'rounded-start';
+                } else if (canEdit && canDelete) {
+                    viewClass = 'rounded-start';
+                }
+                buttons += `<button class="blueBtn w-70px viewDocument ${viewClass}"
+                                data-url="${data}" data-comment="${row.comment}">View</button>`;
+            }
 
-                                    @can('Admin Error Attachment Edit')
-                                    @can('Admin Error Attachment View')
-                                    buttons += `<button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>`;
-                                @else
-                                    buttons += `<button class="editBtn w-70px editDocument rounded-start" data-id="${row.id}">Edit</button>`;
-                                @endcan
-                                    @endcan
+            // ---- Edit ----
+            if (canEdit) {
+                let editClass = '';
+                if (!canView && !canDelete) {
+                    editClass = 'rounded';
+                } else if (canView && !canDelete) {
+                    editClass = 'rounded-end';
+                } else if (!canView && canDelete) {
+                    editClass = 'rounded-start';
+                }
+                buttons += `<button class="editBtn w-70px editDocument ${editClass}"
+                                data-id="${row.id}">Edit</button>`;
+            }
 
-                                    @can('Admin Error Attachment Delete')
-                                    @if(auth()->user()->can('Admin Error Attachment Edit') || auth()->user()->can('Admin Error Attachment View'))
-                                    buttons += `<button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>`;
-                                @else
-                                    buttons += `<button class="deleteBtn w-70px deleteDocument rounded" data-id="${row.id}">Delete</button>`;
-                                @endif
-                                    @endcan
+            // ---- Delete ----
+            if (canDelete) {
+                let deleteClass = '';
+                if (!canView && !canEdit) {
+                    deleteClass = 'rounded';
+                } else if (canView || canEdit) {
+                    deleteClass = 'rounded-end';
+                }
+                buttons += `<button class="deleteBtn w-70px deleteDocument ${deleteClass}"
+                                data-id="${row.id}">Delete</button>`;
+            }
 
-                                    buttons += `</div>`;
-                                return buttons;
-                            }
-                            else if (row.resource_name) {
-                                @can('Admin Error Attachment Edit')
-                                    return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                        </svg>Upload
-                                    </button>`;
-                                @endcan
-                                    return '';
-                            }
-                            else {
-                                return ''; // no employee resource_name
-                            }
-                        },
-                        defaultContent: '',
-                    },
+            buttons += `</div>`;
+            return buttons;
+        }
+        else if (row.resource_name) {
+            if (@json(auth()->user()->can('Admin Error Attachment Edit'))) {
+                return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                 class="h-20px">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 16.5v2.25A2.25 2.25 0 0 0
+                                       5.25 21h13.5A2.25 2.25 0 0 0
+                                       21 18.75V16.5m-13.5-9L12 3m0
+                                       0 4.5 4.5M12 3v13.5" />
+                            </svg>Upload
+                        </button>`;
+            }
+            return '';
+        }
+        else {
+            return ''; // no employee resource_name
+        }
+    },
+    defaultContent: '',
+},
+
 
                     {
                         data: 'type',
@@ -788,15 +818,15 @@
                             let buttons = `<div class="btn-group btn-group-sm" role="group">`;
 
                             @can('Admin Error Edit')
-                                buttons += `<button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>`;
+                                buttons += `<button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>`;
                             @endcan
 
                             @can('Admin Error Delete')
                             // agar edit allowed hai to rounded-end, warna single button
                             @can('Admin Error Edit')
-                                buttons += `<button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>`;
+                                buttons += `<button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>`;
                             @else
-                                buttons += `<button class="deleteBtn deleteasset rounded w-45px" data-id="${row.id}">Delete</button>`;
+                                buttons += `<button class="deleteBtn deleteasset rounded w-65px" data-id="${row.id}">Delete</button>`;
                             @endcan
                                 @endcan
 
