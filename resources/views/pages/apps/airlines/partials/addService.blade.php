@@ -39,8 +39,15 @@
                     </div>
                     <div class="col-2">
                         <div class="input-group">
-                            <select  autocomplete="off" class="input rounded"
-                                value="" ></select>
+                            <select autocomplete="off" id="department_id" class="input rounded" name="department_id">
+                                <option value="">Select Department</option>
+                                @if ($departments->isNotEmpty())
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">{{ ucwords($department->name) }}</option>
+                                    @endforeach
+
+                                @endif
+                            </select>
                             <label class="user-label" for="">Department</label>
                         </div>
                     </div>
@@ -49,20 +56,20 @@
                         <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="yes" value="yes">
-                                <label class="form-check-label serviceLabel ms-n3" for="yes">Yes</label>
-                            </div>
-                            <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
-                                <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
+                            <label class="form-check-label serviceLabel ms-n3" for="yes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline h-20px mx-1 mt-1 text-nowrap">
+                            <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="no" value="no">
-                                <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
-                            </div>
+                            <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
                         </div>
-                        <div class="col-2">
-                            <div class="input-group align-items-center">
-                                <label class="w-60px" for="color">Color*</label>
-                                <input type="color" name="color" id="color" value="">
-                            </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="input-group align-items-center">
+                            <label class="w-60px" for="color">Color*</label>
+                            <input type="color" name="color" id="color" value="">
                         </div>
+                    </div>
                     <div class="col-1 pe-0">
                         <button
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0 btnsla"
@@ -98,8 +105,9 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input type="number" name="arr_report_time" id="arr_report_time" autocomplete="off"
-                                        min="0" class="input  rounded-start rounded-0 h-25px w-60px ms-1">
+                                    <input type="number" name="arr_report_time" id="arr_report_time"
+                                        autocomplete="off" min="0"
+                                        class="input  rounded-start rounded-0 h-25px w-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
                                         for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -371,6 +379,11 @@
                     const formattedMinutes = minutes.toString().padStart(2, '0');
                     return `${formattedHours}:${formattedMinutes}`;
                 }
+
+                $('#department_id').select2({
+                    dropdownAutoWidth: true,
+
+                });
 
                 $('.getTimeButton').click(function() {
                     const utcTime = getCurrentUTCTime();

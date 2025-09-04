@@ -57,7 +57,7 @@
                     <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
                         class="input rounded h-25px">
                 </div>
-               
+
             </div>
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
@@ -259,8 +259,10 @@
                 </div>
                 <div class="col-lg-2 col-sm-6 mb-3 mt-4">
                     <label class="fs-7 mb-1 ms-2" for="">Break Time (Mins)</label>
-                    <input name="break_time" type="number" value="" id="break_time" class="input rounded h-25px">
-                </div>
+                    <input name="break_time" type="number" value="" id="break_time"
+                        class="input rounded h-25px">
+
+                </div>
 
                 <div class="col-lg-4 col-sm-6 my-3">
                     <label class="fs-7 mb-0 ms-2" for="">Break Type</label><button
@@ -361,12 +363,13 @@
                     <label class="fs-7 mb-0 ms-2 d-block" for="">Group SLA / Flight</label>
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="group_flight" name="group_flight" type="radio"
+                            <input class="h-25px" id="group_flight_yes" name="group_flight" type="radio"
                                 value="yes">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio" value="no">
+                            <input class="h-25px" id="group_flight_no" name="group_flight" type="radio"
+                                value="no">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
                         </div>
                     </div>
@@ -382,12 +385,17 @@
                 <div class="col-lg-3 col-sm-6 my-3">
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By Staff</label>
+                            <input class="h-25px" id="department_type_staff" name="department_type" value="by_staff"
+                                type="radio">
+                            <label for="department_type_staff"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                Staff</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By SLA</label>
+                            <input class="h-25px" id="department_type_sla" name="department_type" value="by_sla"
+                                type="radio">
+                            <label for="department_type_sla" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                SLA</label>
                         </div>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
@@ -402,12 +410,16 @@
                 <div class="col-lg-6 col-sm-6 my-3">
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">With Preffered Staff</label>
+                            <input class="h-25px" id="airline_type_with_staff" value="with_staff"
+                                name="airline_type" type="radio">
+                            <label for="airline_type_with_staff" class="form-check-label bg-transparent mt-2 ms-1 fs-5">With
+                                Preffered Staff</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without Preffered Staff</label>
+                            <input class="h-25px" id="airline_type_without_staff" value="without_staff"
+                                name="airline_type" type="radio">
+                            <label for="airline_type_without_staff" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without
+                                Preffered Staff</label>
                         </div>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
@@ -962,9 +974,9 @@
                             $('#break_type').val(response.break_type).trigger('change');
 
                             if (response.flight_group == 1) {
-                                $('#group_flight').prop('checked', true)
-                            } else {
-                                $('#group_flight').prop('checked', false)
+                                $('#group_flight_yes').prop('checked', true)
+                            } else if (response.flight_group == 0) {
+                                $('#group_flight_no').prop('checked', true)
 
                             }
 
@@ -1040,6 +1052,21 @@
 
 
                             ReleaseTimeInitialize(response.release_type)
+
+
+                            if (response.department_type == 'by_staff') {
+                                $('#department_type_staff').prop('checked', true)
+                            } else if (response.department_type == 'by_sla') {
+                                $('#department_type_sla').prop('checked', true)
+
+                            }
+
+                            if (response.airline_type == 'with_staff') {
+                                $('#airline_type_with_staff').prop('checked', true)
+                            } else if (response.airline_type == 'without_staff') {
+                                $('#airline_type_without_staff').prop('checked', true)
+
+                            }
 
 
                         },

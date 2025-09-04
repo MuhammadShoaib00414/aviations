@@ -92,6 +92,9 @@ class RosterSettingController extends Controller
             }],
             'release_time_sla_time.*' => 'required_if:release_time_variance,by_sla',
             'release_start_of_duty' => 'required_if:release_time_variance,all_slas',
+            'department_type' => 'nullable|in:by_staff,by_sla',
+            'airline_type' => 'nullable|in:with_staff,without_staff'
+
         ], [
             'selected_handling_airports.required' => 'Please select at least one handling airport.',
             'allowed_gap.numeric' => 'Allowed gap must be a number.',
@@ -140,7 +143,9 @@ class RosterSettingController extends Controller
             'single_line_services' => $request->single_line_service_id ? json_encode($request->single_line_service_id) : null,
             'assigned_services' => $request->assigned_service_id ?? null,
             'break_type' => $request->break_type ? $request->break_type : null,
-            'flight_group' =>  $request->group_flight ? true : false,
+            'flight_group' =>  $request->group_flight == "yes" ? true : false,
+            'department_type' => $request->department_type,
+            'airline_type' => $request->airline_type,
         ];
 
         if ($request->filled('reporting_time_variance')) {
@@ -160,7 +165,7 @@ class RosterSettingController extends Controller
                     }
                 }
 
-            
+
                 // $result ab [[34, 56], [10, 39]] hoga
                 $data['reporting_slas'] = !empty($reportingSlasArray) ? json_encode($reportingSlasArray) : null;
             } else if ($request->input('reporting_time_variance') == 'by_default') {
