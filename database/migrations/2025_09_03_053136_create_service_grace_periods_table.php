@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('service_grace_periods', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('roster_setting_id');
-            $table->unsignedBigInteger('airport_id');
-            $table->unsignedBigInteger('sla_id')->nullable();
-            $table->integer('sla_time')->nullable();
-            $table->timestamps();
-        });
+        // Schema::create('service_grace_periods', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->unsignedBigInteger('roster_setting_id');
+        //     $table->unsignedBigInteger('airport_id');
+        //     $table->unsignedBigInteger('sla_id')->nullable();
+        //     $table->integer('sla_time')->nullable();
+        //     $table->timestamps();
+        // });
     }
 
     /**

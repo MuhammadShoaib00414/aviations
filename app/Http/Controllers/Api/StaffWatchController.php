@@ -1439,10 +1439,27 @@ class StaffWatchController extends Controller
 
                 $isGracePeriod = isset($roster_service->is_grace_period) && $roster_service->is_grace_period;
                if ($isGracePeriod) {
-                $row_id = $roster_service->row;
-                $employee_name = 'Line ' . $roster_service->row;
-                $employee_link = '';
-                $line_type = 'item-line';
+                if($roster_service->employee_id){
+                    $row_id = $roster_service->employee_id;
+                    $employee         = Employee::where('id', $roster_service->employee_id)->first();
+                    $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
+                    $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+                    $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+                    if (!isset($encryptedMap[$roster_service->employee_id])) {
+                        $encryptedMap[$roster_service->employee_id] = Crypt::encrypt($roster_service->employee_id);
+                    }
+                    $encryptedEmployeeId = $encryptedMap[$roster_service->employee_id];
+                    $employee_link = "<a  target='_blank' href='" . route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab']) . "'>
+                                <i class='fa fa-user'></i>
+                                </a>";
+                    $line_type = 'item-employee';
+                }else{
+                    $row_id = $roster_service->row;
+                    $employee_name = 'Line ' . $roster_service->row;
+                    $employee_link = '';
+                    $line_type = 'item-line';
+                }
+
                 $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
                 $carbonDateOut        = Carbon::parse($roster_service->sla_time_out);
                 $flight_start         = Carbon::parse($carbonDateIn);
@@ -1473,7 +1490,7 @@ class StaffWatchController extends Controller
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
                 continue;
-               }else if (!$isGracePeriod && $roster_service->employee_id) {
+               }else if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
                         $i++;
                         $numb = $i;
@@ -1500,7 +1517,7 @@ class StaffWatchController extends Controller
                 }
                 else {
                     $department_id  = 0;
-                    $employee_name = 'Line ' . $roster_service->row;
+                    $employee_name  = 'Line ' . $roster_service->row;
                 }
 
                 $service              = $roster_service->slaService;
@@ -1949,7 +1966,7 @@ private function createGracePeriodObject($service, $type, $duration)
         'terminal_name' => $service->terminal_name,
         'is_grace_period' => true,
         'is_active' => true,
-        'employee_id' => null,
+        'employee_id' => $service->employee_id ?? null,
         'is_break' => false,
         'is_travel' => false,
         'is_info' => false

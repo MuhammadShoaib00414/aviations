@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('roster_setting', function (Blueprint $table) {
-            $table->enum('reporting_time_variance',['start_of_sla','start_of_duty'])->nullable()->after('flight_group');
-            $table->integer('start_of_duty_time')->nullable()->after('reporting_time_variance');
+            // $table->enum('reporting_time_variance',['start_of_sla','start_of_duty'])->nullable()->after('flight_group');
+            // $table->integer('start_of_duty_time')->nullable()->after('reporting_time_variance');
         });
     }
 

@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('roster_setting', function (Blueprint $table) {
-            $table->enum('release_time_variance', ['start_of_sla', 'start_of_duty'])->nullable()->after('start_of_duty_time');
-            $table->integer('release_start_of_duty_time')->nullable()->after('release_time_variance');
-        });
+        // Schema::table('roster_setting', function (Blueprint $table) {
+        //     $table->enum('release_time_variance', ['start_of_sla', 'start_of_duty'])->nullable()->after('start_of_duty_time');
+        //     $table->integer('release_start_of_duty_time')->nullable()->after('release_time_variance');
+        // });
     }
 
     /**
