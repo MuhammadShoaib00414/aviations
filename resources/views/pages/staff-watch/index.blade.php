@@ -483,6 +483,13 @@
             .blueShade4 {
                 background-color: #02435f
             }
+
+            .RT,
+    div.timeline-frame div.RT {
+        background: #e8c900 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

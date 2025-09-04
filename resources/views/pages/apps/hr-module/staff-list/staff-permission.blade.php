@@ -99,6 +99,9 @@
             transform: rotate(1turn)
         }
     }
+     #sortableTableBody tr {
+                cursor: move;
+            }
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
@@ -462,9 +465,9 @@
         //                             response.permissionsByModule.forEach(function(module, index) {
         //                                 tabNav += `
         //                                 <li class="nav-item-inner" role="presentation">
-        //                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}" 
-        //                                     id="tab-${module.permission_id}" 
-        //                                     data-bs-toggle="tab" 
+        //                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}"
+        //                                     id="tab-${module.permission_id}"
+        //                                     data-bs-toggle="tab"
         //                                     data-bs-target="#module-${module.permission_id}">
         //                                         ${module.name}
         //                                     </a>
@@ -472,7 +475,7 @@
         //                             });
 
         //                             tabContent += `
-        //                 <div class="tab-pane fade ${index === 0 ? 'show active' : ''}" id="module-${module.permission_id}" 
+        //                 <div class="tab-pane fade ${index === 0 ? 'show active' : ''}" id="module-${module.permission_id}"
         //                      role="tabpanel" aria-labelledby="tab-${module.permission_id}">
         //                     <div class="accordion" id="accordion-${module.permission_id}">
         //                          <input disabled type="checkbox"  value="${module.permission_id}" name="permissions[]"
@@ -575,7 +578,7 @@
         //     const isChecked = rolePermissions.includes(item.permission_id) ? 'checked' : '';
         //     return `
         // <div class="checkbox-containers align-items-center">
-        //     <input type="checkbox" class="h-15px w-15px" disabled 
+        //     <input type="checkbox" class="h-15px w-15px" disabled
         //            id="link-permission-${item.permission_id}"
         //            value="${item.permission_id}" name="permissions[]" ${isChecked}>
         //     <label class="mb-0 ms-2 h-15px" for="link-permission-${item.permission_id}">${item.name}</label>
@@ -612,12 +615,12 @@
                             // Tab navigation item
                             tabNav += `
                                 <li class="nav-item-inner" role="presentation">
-                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}" 
-                                    id="tab-${module.permission_id}" 
-                                    data-bs-toggle="tab" 
-                                    data-bs-target="#module-${module.permission_id}" 
-                                    type="button" role="tab" 
-                                    aria-controls="module-${module.permission_id}" 
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}"
+                                    id="tab-${module.permission_id}"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#module-${module.permission_id}"
+                                    type="button" role="tab"
+                                    aria-controls="module-${module.permission_id}"
                                     aria-selected="${index === 0 ? 'true' : 'false'}">
                                         ${module.name}
                                     </a>
@@ -625,17 +628,17 @@
 
                             // Tab content panel
                             tabContent += `
-                                    <div class="tab-pane fade ${index === 0 ? 'show active' : ''}" 
-                                        id="module-${module.permission_id}" 
-                                        role="tabpanel" 
+                                    <div class="tab-pane fade ${index === 0 ? 'show active' : ''}"
+                                        id="module-${module.permission_id}"
+                                        role="tabpanel"
                                         aria-labelledby="tab-${module.permission_id}">
-                                        
+
                                         <!-- Module Checkbox (Added as per old UI) -->
                                         <div class="d-flex align-items-center mb-3">
                                             <div class="checkbox-containers align-items-center h-15px">
-                                            <input disabled type="checkbox" value="${module.permission_id}" 
+                                            <input disabled type="checkbox" value="${module.permission_id}"
                                                 name="permissions[]"
-                                                class="disabled-checkbox h-15px w-15px me-2 module-checkbox" 
+                                                class="disabled-checkbox h-15px w-15px me-2 module-checkbox"
                                                 id="module-${module.permission_id}"
                                                 data-id="${module.permission_id}"
                                                 ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
@@ -644,7 +647,7 @@
                                                 ${module.name} Module Permissions
                                             </label>
                                         </div>
-                                        
+
                                         <div class="accordion" id="accordion-${module.permission_id}">
                                     `;
 
@@ -671,8 +674,8 @@
                                                 </div>
                                             </button>
                                         </h2>
-                                        
-                                        <div id="collapse-${subModule.permission_id}" 
+
+                                        <div id="collapse-${subModule.permission_id}"
                                             class="accordion-collapse collapse"
                                             aria-labelledby="heading-${subModule.permission_id}">
                                             <div class="accordion-body p-0">
@@ -905,7 +908,7 @@
                        ${response.role_has_permissions.includes(item.children.find(p => p.name === 'Create').permission_id) ? 'checked' : ''}>
                 ` : ''}
             </td>
-            
+
             <td class="checkbox-containers align-items-center h-25px text-center">
                 ${item.children?.find(p => p.name === 'View') ? `
                 <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} ${linkClass} ${itemType}-${item.permission_id}"
@@ -915,7 +918,7 @@
                        ${response.role_has_permissions.includes(item.children.find(p => p.name === 'View').permission_id) ? 'checked' : ''}>
                 ` : ''}
             </td>
-            
+
             <td class="checkbox-containers align-items-center h-25px text-center">
                 ${item.children?.find(p => p.name === 'Edit') ? `
                 <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} ${linkClass} ${itemType}-${item.permission_id}"
@@ -925,7 +928,7 @@
                        ${response.role_has_permissions.includes(item.children.find(p => p.name === 'Edit').permission_id) ? 'checked' : ''}>
                 ` : ''}
             </td>
-            
+
             <td class="checkbox-containers align-items-center h-25px text-center">
                 ${item.children?.find(p => p.name === 'Delete') ? `
                 <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} ${linkClass} ${itemType}-${item.permission_id}"
@@ -935,7 +938,7 @@
                        ${response.role_has_permissions.includes(item.children.find(p => p.name === 'Delete').permission_id) ? 'checked' : ''}>
                 ` : ''}
             </td>
-            
+
             <td class="checkbox-containers align-items-center h-25px text-center">
                 ${item.children?.find(p => p.name === 'Export') ? `
                 <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} ${linkClass} ${itemType}-${item.permission_id}"
