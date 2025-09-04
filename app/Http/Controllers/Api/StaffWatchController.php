@@ -149,7 +149,7 @@ class StaffWatchController extends Controller
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -280,7 +280,7 @@ class StaffWatchController extends Controller
 
                             $is_initial_grace = $roster_service_data->is_initial_grace ?? 0;
                             $is_end_grace  = $roster_service_data->is_end_grace ?? 0;
-                            if($is_initial_grace || $is_end_grace){
+                            if ($is_initial_grace || $is_end_grace) {
                                 $abbr = 'RT';
                             }
                             $grace = null;
@@ -468,13 +468,13 @@ class StaffWatchController extends Controller
         $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
         $is_end_grace = $grace['is_end_grace'] ?? 0;
-        
+
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
             if ($is_break || $is_travel) {
                 $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-            } 
+            }
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
             } elseif ($minutesDifference > 140 && $condition_name) {
@@ -513,8 +513,7 @@ class StaffWatchController extends Controller
             }
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
-            } 
-            elseif ($minutesDifference > 90 && $condition_name) {
+            } elseif ($minutesDifference > 90 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -1311,16 +1310,31 @@ class StaffWatchController extends Controller
         //     ->where('is_active', 1)
         //     ->get();
 
+
+
         $firstLastPerDay = RosterServiceClient::where('employee_id', $employee_id)
             ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
             ->selectRaw('
         DATE(time_in) as day,
         TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
-        TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out
-        ')
+        TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
+        SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
+        SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
+    ')
             ->groupBy(DB::raw('DATE(time_in)'))
-            ->get();
+            ->get()
+            ->map(function ($item) {
+                // Format duty hours
+                $totalMinutes = $item->total_minutes;
+                $hours = floor($totalMinutes / 60);
+                $minutes = $totalMinutes % 60;
+
+                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+                return $item;
+            });
+
+
 
         $currentDate = Carbon::now();
         $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
@@ -1337,10 +1351,21 @@ class StaffWatchController extends Controller
             ->selectRaw('
                  DATE(time_in) as day,
                  TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
-                 TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out
+                 TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
+                 SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
+                SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
                ')
             ->groupBy(DB::raw('DATE(time_in)'))
-            ->get();
+            ->get()
+             ->map(function ($item) {
+                // Format duty hours
+                $totalMinutes = $item->total_minutes;
+                $hours = floor($totalMinutes / 60);
+                $minutes = $totalMinutes % 60;
+
+                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+                return $item;
+            });
         $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
         return $data;
     }
@@ -1537,9 +1562,9 @@ class StaffWatchController extends Controller
                     $abbr = $roster_service->is_break ?? $roster_service->is_travel ? 'BREAK' : 'TRAVEL';
                     // $color = $roster_service->is_break ?? $roster_service->is_travel ? '#b52950' : '#b56a29';
                     // $abbr          = 'WOUT';
-                }else if($is_initial_grace || $is_end_grace){
+                } else if ($is_initial_grace || $is_end_grace) {
                     $abbr = 'RT';
-                }else {
+                } else {
                     $abbr = $service->abbr ?? '';
                     $color = $service->airlineSla->services->color ?? '';
                 }

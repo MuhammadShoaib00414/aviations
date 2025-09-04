@@ -84,7 +84,7 @@
     }
 
     .fc .fc-daygrid-block-event .fc-event-title {
-        padding: 0.25rem 0rem;
+        padding: 0.15rem 0rem;
         width: 100% !important;
         text-align: center;
         font-weight: bold;
@@ -94,6 +94,7 @@
     .fc-direction-ltr .fc-daygrid-event.fc-event-end,
     .fc-direction-ltr .fc-daygrid-event.fc-event-start {
         margin: 0px !important;
+        height:11px;
     }
 
     .editSla {
@@ -435,7 +436,7 @@
                             if (item.day === formattedDate) {
                                 info.el.classList.add('duty-color');
                                 events.push({
-                                    title: `${@json($totaltime)}`,
+                                    title: `${item.duty_hours}`,
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',
@@ -582,6 +583,16 @@
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
+                                    start: formattedDate,
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
+                                });
+                            }
+                            if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
+                                events2.push({
+                                    title: `${item.duty_hours}`,
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',
