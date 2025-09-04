@@ -2679,6 +2679,16 @@ Route::get('test-scrape-flight-position', function () {
     }
 });
 
+// Test route for loadsheet processing command
+Route::get('test-loadsheet-process', function () {
+    try {
+        Artisan::call('loadsheet:process');
+        return "Loadsheet processing command executed successfully: " . Artisan::output();
+    } catch (\Exception $e) {
+        return "Error executing loadsheet processing command: " . $e->getMessage();
+    }
+});
+
 // Route to trigger Globe ADSBExchange scraping
 Route::get('scrape-globe-data', function () {
     try {
