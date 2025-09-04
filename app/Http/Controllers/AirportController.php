@@ -1545,7 +1545,7 @@ class AirportController extends Controller
 
                     return $buttons ?: '-';
                 });
-            
+
 
             $rawCols = ['name', 'iata', 'icao', 'count', 'body_type', 'performance_data', 'action'];
 
@@ -1761,24 +1761,64 @@ class AirportController extends Controller
                     return $row->body_type ? $row->body_type : '';
                 });
 
+            $rawCols = ['id', 'aircraft_name', 'icao', 'actions'];
             if (empty($symbols)) {
                 $dataTables->addColumn('config_placeholder', fn() => '-');
             } else {
+                $dynamicConfigCols = []; // collect karne ke liye
+
                 foreach ($symbols as $item) {
                     $type = $item['type'];
                     $columnKey = $typeMap[$type] ?? null;
 
                     if ($columnKey) {
-                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
-                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                        $dynamicConfigCols[] = $columnKey; // later rawColumns mein add karenge
+
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey, $item) {
+                            $value = $row->$columnKey ?? '-';
+
+                            // If null, show "-" and disable editing
+//                            if ($value === null) {
+//                                return '<span class="config-edit" data-editable="false">-</span>';
+//                            }
+
+                            return '<span class="config-edit editable"
+                                data-id="' . $row->id . '"
+                                data-column="' . $columnKey . '"
+                                data-value="' . $value . '">'
+                                . e($value) .
+                                '</span>';
+
                         });
                     }
                 }
+
+                // merge base + dynamic config columns
+                $rawCols = array_merge($rawCols, $dynamicConfigCols);
             }
 
             return $dataTables
-                ->rawColumns(['id', 'aircraft_name', 'icao', 'actions'])
-                ->make();
+                ->rawColumns($rawCols) // ✅ ab <span> render hoga HTML
+                ->make(true);
+
+//            if (empty($symbols)) {
+//                $dataTables->addColumn('config_placeholder', fn() => '-');
+//            } else {
+//                foreach ($symbols as $item) {
+//                    $type = $item['type'];
+//                    $columnKey = $typeMap[$type] ?? null;
+//
+//                    if ($columnKey) {
+//                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+//                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+//                        });
+//                    }
+//                }
+//            }
+//
+//            return $dataTables
+//                ->rawColumns(['id', 'aircraft_name', 'icao', 'actions'])
+//                ->make();
         }
     }
 

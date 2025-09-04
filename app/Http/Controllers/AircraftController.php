@@ -82,7 +82,8 @@ class AircraftController extends Controller
                 'airline:id,name,iata,icao',
                 'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
                 'aircraft_type.sub_fleet:id,name',
-                'engine:id,name'
+                'engine:id,name',
+                'airline.setting.cabins:id,airline_setting_id,cabin_type,symbol',
             ])
                 ->select([
                     'id',
@@ -107,6 +108,7 @@ class AircraftController extends Controller
                     'stop_emails'
                 ])
                 ->whereNull('type');
+
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -160,6 +162,62 @@ class AircraftController extends Controller
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
+
+                ->addColumn('config_a', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+
+                    $firstCabins = $cabins->where('cabin_type', 'First class');
+
+                    if ($row->config_a === null || $firstCabins->isEmpty()) {
+                        return '-';
+                    }
+
+
+                    $symbols = $firstCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_a;
+                })
+                ->addColumn('config_c', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $businessCabins = $cabins->where('cabin_type', 'Business class');
+
+                    if ($row->config_c === null || $businessCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $businessCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_c;
+                })
+                ->addColumn('config_w', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $premiumCabins = $cabins->where('cabin_type', 'Premium economy');
+
+                    if ($row->config_w === null || $premiumCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $premiumCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_w;
+                })
+                ->addColumn('config_y', function ($row) {
+                    $cabins = optional($row->airline->setting)->cabins ?? collect();
+
+                    $economyCabins = $cabins->where('cabin_type', 'Economy class'); // 👈 lagta hai aapne galti se "Premium economy" likha tha
+
+                    if ($row->config_y === null || $economyCabins->isEmpty()) {
+                        return '-';
+                    }
+
+                    $symbols = $economyCabins->pluck('symbol')->implode('/');
+
+                    return $symbols . ' ' . $row->config_y;
+                })
+
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ? $row->body_type : '';
                 })
