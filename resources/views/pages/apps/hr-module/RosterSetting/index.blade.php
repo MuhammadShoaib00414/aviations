@@ -57,15 +57,7 @@
                     <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
                         class="input rounded h-25px">
                 </div>
-                <div class="col-2"></div>
-                <div class="col-lg-2 col-sm-6 my-3">
-                    <label class="fs-7 mb-0 ms-2 d-block" for="">Check Preffered Airline</label>
-                    <input class="form-check-input ms-2 mt-1" type="checkbox" id=" " name=" ">
-                </div>
-                <div class="col-lg-2 col-sm-6 my-3">
-                    <label class="fs-7 mb-0 ms-2 d-block" for="">Check Preffered Staff</label>
-                    <input class="form-check-input ms-2 mt-1" type="checkbox" id=" " name=" ">
-                </div>
+               
             </div>
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
@@ -376,6 +368,46 @@
                         <div class="d-flex">
                             <input class="h-25px" id="" name="" type="radio" value="no">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+                        </div>
+                    </div>
+                    {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
+                </div>
+            </div>
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Department Filter Criteria</label>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <div class="d-flex ms-2" style="gap:15px;">
+                        <div class="d-flex">
+                            <input class="h-25px" id="" name="" type="radio">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By Staff</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="h-25px" id="" name="" type="radio">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By SLA</label>
+                        </div>
+                    </div>
+                    {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
+                </div>
+            </div>
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Airline Filter Criteria</label>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-sm-6 my-3">
+                    <div class="d-flex ms-2" style="gap:15px;">
+                        <div class="d-flex">
+                            <input class="h-25px" id="" name="" type="radio">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">With Preffered Staff</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="h-25px" id="" name="" type="radio">
+                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without Preffered Staff</label>
                         </div>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
