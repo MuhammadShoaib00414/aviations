@@ -426,7 +426,53 @@
                 </div>
             </div>
         </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Terminal Setting</label>
+            </div>
+            <div class="row distance-row" data-id="">
 
+                <div class="col-lg-2 col-sm-6 my-3 d-flex align-items-center">
+                    <input class="mt-5" id="" name="" type="checkbox">
+                    <label class="fs-5 mb-0 mt-3 text-nowrap" for="">Apply Terminal settings</label>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">From</label>
+                    <select id="terminal_from" name="terminal_from[]" class="input rounded h-25px">
+                        <option value="T-1">T-1</option>
+                        <option value="T-2">T-2</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">To</label>
+                    <select id="terminal_to" name="terminal_to[]" class="input rounded h-25px">
+                        <option value="T-1">T-1</option>
+                        <option value="T-2">T-2</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Time (MIns)</label>
+                    <input type="number" name="distance[]" class="input rounded h-25px" value="">
+                </div>
+                <div class="col-1 mt-5 d-flex justify-content-center">
+                    <button type="button" class="button ms-1 border-0 bg-transparent add-reporting-time-sla-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
+                    </button>
+                    <button type="button" class="button border-0 bg-transparent px-0 remove-reporting-time-sla-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
     </form>
 
     @push('scripts')
