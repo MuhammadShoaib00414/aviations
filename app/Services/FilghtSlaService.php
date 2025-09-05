@@ -124,9 +124,9 @@ class FilghtSlaService
             )
             ->where('flights.status','!=', 'Removed')
             ->where('airline_sla_services.status', 'Active');
-            if($group_id){
-                $departure_flights = $departure_flights->where('airline_sla_services.group_id', $group_id);
-            }
+            // if($group_id){
+            //     $departure_flights = $departure_flights->where('airline_sla_services.group_id', $group_id);
+            // }
             $departure_flights = $departure_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.dep_staff_req', '>', 0)
@@ -196,9 +196,9 @@ class FilghtSlaService
                 }
             )
             ->where('airline_sla_services.status', 'Active');
-            if ($group_id) {
-                $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
-            }
+            // if ($group_id) {
+            //     $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
+            // }
             $arrival_flights = $arrival_flights->where('flights.status', '!=', 'Removed')
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.arrival_airport_id', $airportId_id)
@@ -272,9 +272,9 @@ class FilghtSlaService
             )
             ->where('airline_sla_services.status', 'Active')
             ->where('flights.status', '!=', 'Removed');
-            if ($group_id) {
-                $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
-            }
+            // if ($group_id) {
+            //     $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
+            // }
             $turnaround_flights = $turnaround_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.turn_staff_req', '>', 0)

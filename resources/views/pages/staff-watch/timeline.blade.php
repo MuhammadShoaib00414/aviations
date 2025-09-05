@@ -167,9 +167,10 @@
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
                         data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" class="group-option">{{ $department->name }}
-                            </option>
-                        @endforeach
+                        <option value="{{ $department->id }}" class="group-option">
+                            {{ $department->abbr }}
+                        </option>
+                    @endforeach
                     </select>
                     <label class="user-label">Department</label>
                 </div>
