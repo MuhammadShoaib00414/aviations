@@ -40,6 +40,7 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\HRM\Leave;
 
 class StaffWatchController extends Controller
 {
@@ -142,13 +143,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -320,7 +321,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -1141,9 +1142,9 @@ class StaffWatchController extends Controller
         $endOfMonth = Carbon::now()->endOfMonth();
 
         $actualMinuts = RosterServiceClient::where('employee_id', $employee_id)
-            ->whereBetween('actual_time_in', [$startOfMonth, $endOfMonth])
+            ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
-            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
+            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
         $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
@@ -1237,6 +1238,83 @@ class StaffWatchController extends Controller
 
         return $regularOffDays;
     }
+
+    private function getEmployeeAvailability($employee_id, $month)
+    {
+        $result = [];
+
+        $monthNo = $month->month;
+        $yearNo = $month->year;
+
+        // Get all dates in the month
+        $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $monthNo, $yearNo);
+
+        for ($day = 1; $day <= $daysInMonth; $day++) {
+            $date = sprintf('%04d-%02d-%02d', $yearNo, $monthNo, $day);
+            $dayOfWeek = date('l', strtotime($date));
+
+            $availability = [
+                'date' => $date,
+                'is_off' => 0,
+                'is_leave' => 0,
+                'leave_type' => null,
+                'is_not_available' => 0,
+                'is_partially_available' => 0,
+                'partially_not_available' => null
+            ];
+
+            // Check for leaves
+            $leave = Leave::where('employee_id', $employee_id)
+                ->where('status', 'Approved')
+                ->whereDate('start_date', '<=', $date)
+                ->whereDate('end_date', '>=', $date)
+                ->with(['HRMleaveType'])
+                ->first();
+            Log::info($leave?->HRMleaveType?->title);
+            if ($leave) {
+                $availability['is_leave'] = 1;
+                $availability['leave_type'] = $leave?->HRMleaveType?->title ? ucwords($leave?->HRMleaveType?->title) : 'On Leave';
+                $result[] = $availability;
+                continue;
+            }
+
+            // Check for not available (time_index = 2)
+            $notAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee_id)
+                ->where('time_index', 2)
+                ->whereDate('from_date_time', '<=', $date)
+                ->whereDate('to_date_time', '>=', $date)
+                ->first();
+
+            if ($notAvailable) {
+                $availability['is_not_available'] = 1;
+                $result[] = $availability;
+                continue;
+            }
+
+            // Check for partial availability (time_index = 0)
+            $partialAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee_id)
+                ->where('time_index', 0)
+                ->where('days', $dayOfWeek)
+                ->first();
+
+            if ($partialAvailable) {
+                $availability['is_partially_available'] = 1;
+                $availability['partially_not_available'] = json_encode([
+                    'from' => Carbon::parse($partialAvailable->from)->format('H:i'),
+                    'to' => Carbon::parse($partialAvailable->to)->format('H:i'),
+                ]);
+                $result[] = $availability;
+                continue;
+            }
+
+            $result[] = $availability;
+        }
+
+        return $result;
+    }
+
     public function getEmployeeShift(Request $request)
     {
         $validated = $request->validate([
@@ -1247,6 +1325,7 @@ class StaffWatchController extends Controller
         $endOfMonth   = Carbon::now()->endOfMonth();
 
         $currentMonthYear = Carbon::now()->format('Y-m');
+        $nextMonth = Carbon::now()->addMonth();
         $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
 
         $employeeOffDays = DB::table('employee_off_days')
@@ -1271,37 +1350,47 @@ class StaffWatchController extends Controller
         // $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays);
         // $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays);
 
-        $employee_service_transactions = DB::table('employee_service_transections')
-            ->where('employee_id', $employee_id)
-            ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
-            ->where(function ($query) {
-                $query->where('is_leave', '>', 0)
-                    ->orWhere('is_not_available', '>', 0)
-                    ->orWhere('is_partially_available', '>', 0);
-            })
-            ->get()
-            ->toArray();
+        // $employee_service_transactions = DB::table('employee_service_transections')
+        //     ->where('employee_id', $employee_id)
+        //     ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
+        //     ->where(function ($query) {
+        //         $query->where('is_leave', '>', 0)
+        //             ->orWhere('is_not_available', '>', 0)
+        //             ->orWhere('is_partially_available', '>', 0);
+        //     })
+        //     ->get()
+        //     ->toArray();
+
+        // Sab data ko ek array me merge karo
+        $employeeAvailability = $this->getEmployeeAvailability($employee_id, $startOfMonth);
+
+
+
+        // dd($employee_service_transactions);
 
         // 5. Merge regular off days with special transactions
         $employee_service_transactions = array_merge(
-            $employee_service_transactions,
+            $employeeAvailability,
             $currentMonthRegularOffDays
         );
 
-        $employee_service_transactions_next = DB::table('employee_service_transections')
-            ->where('employee_id', $employee_id)
-            ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
-            ->where(function ($query) {
-                $query->where('is_leave', '>', 0)
-                    ->orWhere('is_not_available', '>', 0)
-                    ->orWhere('is_partially_available', '>', 0);
-            })
-            ->get()
-            ->toArray();
+        // $employee_service_transactions_next = DB::table('employee_service_transections')
+        //     ->where('employee_id', $employee_id)
+        //     ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
+        //     ->where(function ($query) {
+        //         $query->where('is_leave', '>', 0)
+        //             ->orWhere('is_not_available', '>', 0)
+        //             ->orWhere('is_partially_available', '>', 0);
+        //     })
+        //     ->get()
+        //     ->toArray();
+
+        $employeeAvailabilityNext = $this->getEmployeeAvailability($employee_id, $nextMonth);
+
 
 
         $employee_service_transactions_next = array_merge(
-            $employee_service_transactions_next,
+            $employeeAvailabilityNext,
             $nextMonthRegularOffDays
         );
 
@@ -1363,7 +1452,7 @@ class StaffWatchController extends Controller
                ')
             ->groupBy(DB::raw('DATE(time_in)'))
             ->get()
-             ->map(function ($item) {
+            ->map(function ($item) {
                 // Format duty hours
                 $totalMinutes = $item->total_minutes;
                 $hours = floor($totalMinutes / 60);
@@ -1400,82 +1489,82 @@ class StaffWatchController extends Controller
             ->orderBy('row')
             ->get();
 
-            // dd($rosterSetting);
+        // dd($rosterSetting);
 
 
 
 
         // $roster_services = $this->addGracePeriodsToServices($roster_services);
-            // Option 1: Duty-based grace (add to all rows)
-    // $roster_services = $this->addGracePeriodsToServices(
-    //     $roster_services, 
-    //     [], 
-    //     'start_of_duty', 
-    //     30
-    // );
-    $reporting_type = $rosterSetting->reporting_type ?? null;
-    // Option 2: SLA-based grace with service checks
-    if($reporting_type == "by_sla"  ){
-        $originalData = $rosterSetting->reporting_slas;
-        $data = json_decode($originalData, true);
+        // Option 1: Duty-based grace (add to all rows)
+        // $roster_services = $this->addGracePeriodsToServices(
+        //     $roster_services, 
+        //     [], 
+        //     'start_of_duty', 
+        //     30
+        // );
+        $reporting_type = $rosterSetting->reporting_type ?? null;
+        // Option 2: SLA-based grace with service checks
+        if ($reporting_type == "by_sla") {
+            $originalData = $rosterSetting->reporting_slas;
+            $data = json_decode($originalData, true);
 
-        $serviceChecks = [];
-        foreach ($data as $key => $value) {
-            $serviceChecks[] = [$key, $value];
+            $serviceChecks = [];
+            foreach ($data as $key => $value) {
+                $serviceChecks[] = [$key, $value];
+            }
+            $roster_services = $this->addGracePeriodsToServices(
+                $roster_services,
+                $serviceChecks,
+                'start_of_sla',
+            );
+        } else if ($reporting_type == "all_slas") {
+            $originalData = $rosterSetting->reporting_minutes;
+            $roster_services = $this->addGracePeriodsToServices(
+                $roster_services,
+                [],
+                'start_of_duty',
+                $originalData
+            );
         }
-        $roster_services = $this->addGracePeriodsToServices(
-            $roster_services, 
-            $serviceChecks, 
-            'start_of_sla', 
-        );
-    }else if($reporting_type == "all_slas"){
-        $originalData = $rosterSetting->reporting_minutes;
-    $roster_services = $this->addGracePeriodsToServices(
-        $roster_services, 
-        [], 
-        'start_of_duty', 
-        $originalData
-    );
-    }
-    $release_type = $rosterSetting->release_type ?? null;
+        $release_type = $rosterSetting->release_type ?? null;
 
-    if($release_type == "by_sla"  ){
-        $originalData = $rosterSetting->release_slas;
-        $data = json_decode($originalData, true);
+        if ($release_type == "by_sla") {
+            $originalData = $rosterSetting->release_slas;
+            $data = json_decode($originalData, true);
 
-        $serviceChecks = [];
-        foreach ($data as $key => $value) {
-            $serviceChecks[] = [$key, $value];
+            $serviceChecks = [];
+            foreach ($data as $key => $value) {
+                $serviceChecks[] = [$key, $value];
+            }
+            $roster_services = $this->addGracePeriodsToServices(
+                $roster_services,
+                $serviceChecks,
+                'end_of_sla',
+            );
+        } else if ($release_type == "all_slas") {
+            $originalData = $rosterSetting->release_minutes;
+            $roster_services = $this->addGracePeriodsToServices(
+                $roster_services,
+                [],
+                'end_of_duty',
+                $originalData
+            );
         }
-        $roster_services = $this->addGracePeriodsToServices(
-            $roster_services, 
-            $serviceChecks, 
-            'end_of_sla', 
-        );
-    }else if($release_type == "all_slas"){
-        $originalData = $rosterSetting->release_minutes;
-    $roster_services = $this->addGracePeriodsToServices(
-        $roster_services, 
-        [], 
-        'end_of_duty', 
-        $originalData
-    );
-    }
-    
-    // Option 3: Both start and end grace
-    
-    // $roster_services = $this->addGracePeriodsToServices(
-    //     $roster_services, 
-    //     [], 
-    //     'start_of_duty', 
-    //     30
-    // );
-    // $roster_services = $this->addGracePeriodsToServices(
-    //     $roster_services, // Use the already modified collection
-    //     [], 
-    //     'end_of_duty', 
-    //     30
-    // );
+
+        // Option 3: Both start and end grace
+
+        // $roster_services = $this->addGracePeriodsToServices(
+        //     $roster_services, 
+        //     [], 
+        //     'start_of_duty', 
+        //     30
+        // );
+        // $roster_services = $this->addGracePeriodsToServices(
+        //     $roster_services, // Use the already modified collection
+        //     [], 
+        //     'end_of_duty', 
+        //     30
+        // );
         // dd($roster_services_with_grace);
         $AllEmployeeBreaks = $roster_services->whereNotNull('employee_id')->where('is_break', 1)->select('employee_id', 'sla_time_in', 'sla_time_out')->toArray();
         $groupedByEmployee = array_reduce($AllEmployeeBreaks, function ($result, $item) {
@@ -1507,59 +1596,59 @@ class StaffWatchController extends Controller
                 $iconClass = '';
 
                 $isGracePeriod = isset($roster_service->is_grace_period) && $roster_service->is_grace_period;
-               if ($isGracePeriod) {
-                if($roster_service->employee_id){
-                    $row_id = $roster_service->employee_id;
-                    $employee         = Employee::where('id', $roster_service->employee_id)->first();
-                    $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
-                    $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
-                    $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
-                    if (!isset($encryptedMap[$roster_service->employee_id])) {
-                        $encryptedMap[$roster_service->employee_id] = Crypt::encrypt($roster_service->employee_id);
-                    }
-                    $encryptedEmployeeId = $encryptedMap[$roster_service->employee_id];
-                    $employee_link = "<a  target='_blank' href='" . route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab']) . "'>
+                if ($isGracePeriod) {
+                    if ($roster_service->employee_id) {
+                        $row_id = $roster_service->employee_id;
+                        $employee         = Employee::where('id', $roster_service->employee_id)->first();
+                        $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
+                        $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+                        $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+                        if (!isset($encryptedMap[$roster_service->employee_id])) {
+                            $encryptedMap[$roster_service->employee_id] = Crypt::encrypt($roster_service->employee_id);
+                        }
+                        $encryptedEmployeeId = $encryptedMap[$roster_service->employee_id];
+                        $employee_link = "<a  target='_blank' href='" . route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>";
-                    $line_type = 'item-employee';
-                }else{
-                    $row_id = $roster_service->row;
-                    $employee_name = 'Line ' . $roster_service->row;
-                    $employee_link = '';
-                    $line_type = 'item-line';
-                }
+                        $line_type = 'item-employee';
+                    } else {
+                        $row_id = $roster_service->row;
+                        $employee_name = 'Line ' . $roster_service->row;
+                        $employee_link = '';
+                        $line_type = 'item-line';
+                    }
 
-                $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
-                $carbonDateOut        = Carbon::parse($roster_service->sla_time_out);
-                $flight_start         = Carbon::parse($carbonDateIn);
-                $flight_start         = Carbon::parse($flight_start)->addSeconds(45);
-                $flight_end           = Carbon::parse($carbonDateOut);
-                $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
-                [$flight_start, $flight_end] = $this->calculateAdjustedFlightTimes($roster_services, $roster_service);
-              
-                $abbr = 'RT';
-                $department_id  = 0;
-                $airline_id    = $roster_service?->airline_id ?? 0;
-                $flight_id = $roster_service->flight_id;
-                $context = 'context-menu-one';
-                $display  = $this->ExtraBars($abbr);
-                $isEmployee = 0;
-                
-                $group = "<span class='tooltip-wrapper' tabindex='0'>"
+                    $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
+                    $carbonDateOut        = Carbon::parse($roster_service->sla_time_out);
+                    $flight_start         = Carbon::parse($carbonDateIn);
+                    $flight_start         = Carbon::parse($flight_start)->addSeconds(45);
+                    $flight_end           = Carbon::parse($carbonDateOut);
+                    $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
+                    [$flight_start, $flight_end] = $this->calculateAdjustedFlightTimes($roster_services, $roster_service);
+
+                    $abbr = 'RT';
+                    $department_id  = 0;
+                    $airline_id    = $roster_service?->airline_id ?? 0;
+                    $flight_id = $roster_service->flight_id;
+                    $context = 'context-menu-one';
+                    $display  = $this->ExtraBars($abbr);
+                    $isEmployee = 0;
+
+                    $group = "<span class='tooltip-wrapper' tabindex='0'>"
                         . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
                         . "{$employee_link}"
                         . "<button data-id='{$row_id}' data-associate='{$line_type}' data-airport_id='{$roster_service->airport_id}' data-date='{$roster_service->date}' class='tooltip-trigger api-line-data-get'>i</button>"
                         . "</span>";
-                
-                $jsonData[] = [
-                    'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
-                    'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group"         => $group,
-                    'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
-                ];
-                continue;
-               }else if ($roster_service->employee_id) {
+
+                    $jsonData[] = [
+                        'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
+                        'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                        "group"         => $group,
+                        'className'  => $abbr,
+                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    ];
+                    continue;
+                } else if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
                         $i++;
                         $numb = $i;
@@ -1582,9 +1671,7 @@ class StaffWatchController extends Controller
                         $breakTimeOut = $groupedByEmployee[$roster_service->employee_id]['sla_time_out'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_out']) : 0;
                         $break_time = $breakTimeIn->diffInMinutes($breakTimeOut);
                     }
-
-                }
-                else {
+                } else {
                     $department_id  = 0;
                     $employee_name  = 'Line ' . $roster_service->row;
                 }
@@ -1925,38 +2012,38 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    private function addGracePeriodsToServices($services, $serviceChecks = [], $graceType , $defaultGraceDuration = 0, $skipRows = [498])
+    private function addGracePeriodsToServices($services, $serviceChecks = [], $graceType, $defaultGraceDuration = 0, $skipRows = [498])
     {
         $result = collect();
-        
+
         // Group by row
         $groupedByRow = $services->groupBy('row');
-        
+
         foreach ($groupedByRow as $row => $rowServices) {
             // Add original services
             $result = $result->merge($rowServices);
-            
+
             // Skip grace periods for specified rows
             if (in_array($row, $skipRows)) {
                 continue;
             }
-            
+
             // Get first and last service for the row
             $firstService = $rowServices->sortBy('sla_time_in')->first();
             $lastService = $rowServices->sortByDesc('sla_time_out')->first();
-            
+
             // For duty-based grace (add to all rows)
             if ($graceType === 'start_of_duty' || $graceType === 'end_of_duty') {
                 if ($graceType === 'start_of_duty' && $firstService) {
                     $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $defaultGraceDuration);
                     $result->push($initialGrace);
                 }
-                
+
                 if ($graceType === 'end_of_duty' && $lastService) {
                     $endGrace = $this->createGracePeriodObject($lastService, 'end', $defaultGraceDuration);
                     $result->push($endGrace);
                 }
-            } 
+            }
             // For SLA-based grace (check services first)
             else if ($graceType === 'start_of_sla' || $graceType === 'end_of_sla') {
                 // Check if first service matches any service checks
@@ -1968,7 +2055,7 @@ class StaffWatchController extends Controller
                         $result->push($initialGrace);
                     }
                 }
-                
+
                 // Check if last service matches any service checks
                 if ($graceType === 'end_of_sla' && $lastService) {
                     $duration = $this->shouldAddGraceForService($lastService, $serviceChecks);
@@ -1979,7 +2066,7 @@ class StaffWatchController extends Controller
                 }
             }
         }
-        
+
         // Sort by row and time
         return $result->sortBy([
             ['row', 'asc'],
@@ -1992,23 +2079,25 @@ class StaffWatchController extends Controller
         if (empty($serviceChecks)) {
             return true; // Return true but you'll need to handle duration separately
         }
-        
+
         // Load the relationship if not already loaded
         if (!$service->relationLoaded('slaService')) {
             $service->load('slaService.airlineSla');
         }
-        
+
         foreach ($serviceChecks as $check) {
             $serviceId = $check[0];
             $duration = $check[1];
-            
+
             // Check if service has the matching service ID
-            if ($service->slaService && $service->slaService->airlineSla && 
-                $service->slaService->airlineSla->service_id == $serviceId) {
+            if (
+                $service->slaService && $service->slaService->airlineSla &&
+                $service->slaService->airlineSla->service_id == $serviceId
+            ) {
                 return $duration; // Return the duration from the array
             }
         }
-        
+
         return false;
     }
     private function getGraceDurationForService($service, $serviceChecks, $defaultDuration)
@@ -2017,137 +2106,139 @@ class StaffWatchController extends Controller
         if (empty($serviceChecks)) {
             return $defaultDuration;
         }
-        
+
         // Load the relationship if not already loaded
         if (!$service->relationLoaded('slaService')) {
             $service->load('slaService.airlineSla');
         }
-        
+
         foreach ($serviceChecks as $check) {
             $serviceId = $check[0];
             $duration = $check[1];
-            
+
             // Check if service has the matching service ID
-            if ($service->slaService && $service->slaService->airlineSla && 
-                $service->slaService->airlineSla->service_id == $serviceId) {
+            if (
+                $service->slaService && $service->slaService->airlineSla &&
+                $service->slaService->airlineSla->service_id == $serviceId
+            ) {
                 return $duration; // Return the duration from the array
             }
         }
-        
+
         return false; // No match found
     }
 
-/**
- * Create grace period object
- */
-private function createGracePeriodObject($service, $type, $duration)
-{
-    $isInitial = $type === 'initial';
-    
-    if ($isInitial) {
-        $startTime = Carbon::parse($service->sla_time_in)->subMinutes($duration);
-        $endTime = Carbon::parse($service->sla_time_in)->subMinutes(1);
-    } else {
-        $startTime = Carbon::parse($service->sla_time_out)->addMinutes(1);
-        $endTime = Carbon::parse($service->sla_time_out)->addMinutes($duration);
+    /**
+     * Create grace period object
+     */
+    private function createGracePeriodObject($service, $type, $duration)
+    {
+        $isInitial = $type === 'initial';
+
+        if ($isInitial) {
+            $startTime = Carbon::parse($service->sla_time_in)->subMinutes($duration);
+            $endTime = Carbon::parse($service->sla_time_in)->subMinutes(1);
+        } else {
+            $startTime = Carbon::parse($service->sla_time_out)->addMinutes(1);
+            $endTime = Carbon::parse($service->sla_time_out)->addMinutes($duration);
+        }
+
+        return (object)[
+            'id' => 'grace_' . $service->row . '_' . $type . '_' . uniqid(),
+            'row' => $service->row,
+            'shift_id' => $service->shift_id,
+            'airport_id' => $service->airport_id,
+            'date' => $service->date,
+            'airline_id' => $service->airline_id,
+            'flight_no' => $service->flight_no,
+            'flight_id' => $service->flight_id,
+            'sla_time_in' => $startTime,
+            'sla_time_out' => $endTime,
+            'terminal_name' => $service->terminal_name,
+            'is_grace_period' => true,
+            'is_active' => true,
+            'employee_id' => $service->employee_id ?? null,
+            'is_break' => false,
+            'is_travel' => false,
+            'is_info' => false
+        ];
     }
-    
-    return (object)[
-        'id' => 'grace_' . $service->row . '_' . $type . '_' . uniqid(),
-        'row' => $service->row,
-        'shift_id' => $service->shift_id,
-        'airport_id' => $service->airport_id,
-        'date' => $service->date,
-        'airline_id' => $service->airline_id,
-        'flight_no' => $service->flight_no,
-        'flight_id' => $service->flight_id,
-        'sla_time_in' => $startTime,
-        'sla_time_out' => $endTime,
-        'terminal_name' => $service->terminal_name,
-        'is_grace_period' => true,
-        'is_active' => true,
-        'employee_id' => $service->employee_id ?? null,
-        'is_break' => false,
-        'is_travel' => false,
-        'is_info' => false
-    ];
-}
 
-//     private function addGracePeriodsToServices($services, $graceDuration = 30)
-// {
-//     $result = collect();
-    
-//     // Group by row
-//     $groupedByRow = $services->groupBy('row');
-    
-//     foreach ($groupedByRow as $row => $rowServices) {
-//         // Add original services
-//         $result = $result->merge($rowServices);
-        
-//         // Get first and last service for the row
-//         $firstService = $rowServices->sortBy('sla_time_in')->first();
-//         $lastService = $rowServices->sortByDesc('sla_time_out')->first();
-        
-//         // Add initial grace period
-//         if ($firstService) {
-//             $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $graceDuration);
-//             $result->push($initialGrace);
-//         }
-        
-//         // Add end grace period
-//         if ($lastService) {
-//             $endGrace = $this->createGracePeriodObject($lastService, 'end', $graceDuration);
-//             $result->push($endGrace);
-//         }
-//     }
-    
-//     // Sort by row and time
-//     return $result->sortBy([
-//         ['row', 'asc'],
-//         ['sla_time_in', 'asc']
-//     ]);
-// }
+    //     private function addGracePeriodsToServices($services, $graceDuration = 30)
+    // {
+    //     $result = collect();
 
-// /**
-//  * Create grace period object
-//  */
-// private function createGracePeriodObject($service, $type, $duration)
-// {
-//     $isInitial = $type === 'initial';
-    
-//     if ($isInitial) {
-//         $startTime = Carbon::parse($service->sla_time_in)->subMinutes($duration);
-//         $endTime = Carbon::parse($service->sla_time_in)->subMinutes(1);
-//     } else {
-//         $startTime = Carbon::parse($service->sla_time_out)->addMinutes(1);
-//         $endTime = Carbon::parse($service->sla_time_out)->addMinutes($duration);
-//     }
-    
-//     return (object)[
-//         'id' => 'grace_' . $service->row . '_' . $type . '_' . uniqid(),
-//         'row' => $service->row,
-//         'shift_id' => $service->shift_id,
-//         'airport_id' => $service->airport_id,
-//         'date' => $service->date,
-//         'airline_id' => $service->airline_id,
-//         'flight_no' => $service->flight_no,
-//         'flight_id' => $service->flight_id,
-//         'sla_time_in' => $startTime,
-//         'sla_time_out' => $endTime,
-//         'terminal_name' => $service->terminal_name,
-//         'is_grace_period' => true,
-//         // 'grace_type' => $type,
-//         // 'grace_duration' => $duration,
-//         // 'original_service_id' => $service->id,
-//         // 'description' => $isInitial ? "Initial Grace Period" : "End Grace Period",
-//         // Add other properties that might be needed for frontend
-//         'is_active' => true,
-//         'employee_id' => null,
-//         'is_break' => false,
-//         'is_travel' => false,
-//         'is_info' => false
-//     ];
-// }
+    //     // Group by row
+    //     $groupedByRow = $services->groupBy('row');
+
+    //     foreach ($groupedByRow as $row => $rowServices) {
+    //         // Add original services
+    //         $result = $result->merge($rowServices);
+
+    //         // Get first and last service for the row
+    //         $firstService = $rowServices->sortBy('sla_time_in')->first();
+    //         $lastService = $rowServices->sortByDesc('sla_time_out')->first();
+
+    //         // Add initial grace period
+    //         if ($firstService) {
+    //             $initialGrace = $this->createGracePeriodObject($firstService, 'initial', $graceDuration);
+    //             $result->push($initialGrace);
+    //         }
+
+    //         // Add end grace period
+    //         if ($lastService) {
+    //             $endGrace = $this->createGracePeriodObject($lastService, 'end', $graceDuration);
+    //             $result->push($endGrace);
+    //         }
+    //     }
+
+    //     // Sort by row and time
+    //     return $result->sortBy([
+    //         ['row', 'asc'],
+    //         ['sla_time_in', 'asc']
+    //     ]);
+    // }
+
+    // /**
+    //  * Create grace period object
+    //  */
+    // private function createGracePeriodObject($service, $type, $duration)
+    // {
+    //     $isInitial = $type === 'initial';
+
+    //     if ($isInitial) {
+    //         $startTime = Carbon::parse($service->sla_time_in)->subMinutes($duration);
+    //         $endTime = Carbon::parse($service->sla_time_in)->subMinutes(1);
+    //     } else {
+    //         $startTime = Carbon::parse($service->sla_time_out)->addMinutes(1);
+    //         $endTime = Carbon::parse($service->sla_time_out)->addMinutes($duration);
+    //     }
+
+    //     return (object)[
+    //         'id' => 'grace_' . $service->row . '_' . $type . '_' . uniqid(),
+    //         'row' => $service->row,
+    //         'shift_id' => $service->shift_id,
+    //         'airport_id' => $service->airport_id,
+    //         'date' => $service->date,
+    //         'airline_id' => $service->airline_id,
+    //         'flight_no' => $service->flight_no,
+    //         'flight_id' => $service->flight_id,
+    //         'sla_time_in' => $startTime,
+    //         'sla_time_out' => $endTime,
+    //         'terminal_name' => $service->terminal_name,
+    //         'is_grace_period' => true,
+    //         // 'grace_type' => $type,
+    //         // 'grace_duration' => $duration,
+    //         // 'original_service_id' => $service->id,
+    //         // 'description' => $isInitial ? "Initial Grace Period" : "End Grace Period",
+    //         // Add other properties that might be needed for frontend
+    //         'is_active' => true,
+    //         'employee_id' => null,
+    //         'is_break' => false,
+    //         'is_travel' => false,
+    //         'is_info' => false
+    //     ];
+    // }
 
     private function calculateAdjustedFlightTimes($roster_services, $roster_service)
     {
@@ -4806,14 +4897,27 @@ private function createGracePeriodObject($service, $type, $duration)
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
         $employeesQuery = Employee::where('airport_id', $airportId);
 
-        if (!is_null($department) && !empty($department)) {
+        $department_type = $rosterSetting->department_type;
+        $employeeSLAs    = null;
+        if (!is_null($department) && !empty($department) && $department_type == "by_staff") {
             $employeesQuery->whereIn('department_id', $department);
+            $employeesIds = $employeesQuery->pluck('id')->toArray();
+            $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)
+            ->whereIn('staff_id', $employeesIds)
+            ->get()
+            ->groupBy('airline_id')
+            ->map(function ($items) {
+                return $items->pluck('service_id')->unique()->values();
+            })
+            ->toArray();         
+        } else if (!is_null($department) && !empty($department) && $department_type == "by_sla") {
+            $employeeSLAs = Service::whereIn('department_id', $department)
+                ->pluck('id')
+                ->unique()
+                ->map(fn($id) => (string) $id) // 🔥 cast to string
+                ->toArray();
         }
-
-
-        $employeesIds = $employeesQuery->pluck('id')->toArray();
-        $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)->whereIn('staff_id', $employeesIds)->pluck('service_id')->unique()->toArray();
-
+        
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
         // $this->repackSlasFromTRC($airportId, $date, [37]);
@@ -6658,15 +6762,16 @@ private function createGracePeriodObject($service, $type, $duration)
             'department' => $department,
             'airline_id' => $airline_id
         ]);
-
+        
         $newRowStart = 1;
         $maxGapMinutes = $rosterSetting->allowed_gap ?? 0;
         $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0;
         $allowedOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0;
         $excludedServices = json_decode($rosterSetting->exclude_services, true) ?? [];
         $priorityServices = [34, 35, 39];
+        $department_type = $rosterSetting->department_type;
 
-        // Get all SLAs and group by flight number first
+        $department = is_array($department) ? $department : [];
         $slas = StaffSequence::where('airport_id', $airportId)
             ->whereNull('employee_id')
             ->when($airline_id, function ($query) use ($airline_id) {
@@ -6675,13 +6780,29 @@ private function createGracePeriodObject($service, $type, $duration)
             ->whereDate('date', $date)
             ->where('row', null)
             ->whereNotNull('sla_id')
-            ->with(['slaService.airlineSla', 'shift'])
+            ->with(['slaService.airlineSla'])
             ->orderBy('sla_time_in')
             ->get();
 
         $slas = $slas->filter(function ($sla) use ($excludedServices) {
             return !in_array($sla->slaService?->airlineSla?->service_id, $excludedServices);
         });
+
+        if($department && $department_type == "by_sla"){
+            $slas = $slas->filter(function ($sla) use ($department) {
+                return in_array($sla->slaService?->airlineSla?->service_id, $department);
+            });
+        }
+        if ($department && $department_type == "by_staff") {
+            $slas = $slas->filter(function ($sla) use ($department) {
+                $airlineId = $sla->airline_id;
+                $serviceId = $sla->slaService?->airlineSla?->service_id;
+        
+                // If this airline exists in $department AND the service_id is allowed
+                return isset($department[$airlineId]) && in_array($serviceId, $department[$airlineId]);
+            });
+        }
+
 
         // Group SLAs by flight number for priority processing
         $slasByFlight = $slas->groupBy('flight_no')->sortByDesc(function ($flightSlas) {
@@ -6718,25 +6839,25 @@ private function createGracePeriodObject($service, $type, $duration)
                             $sortedRow = collect($row)->sortBy('sla_time_in')->values();
                             $lastSla = $sortedRow->last();
 
-                            // Add detailed logging for gap calculation
-                            Log::info("🔍 Gap calculation details", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'row_sla_ids' => $sortedRow->pluck('id')->toArray(),
-                                'last_sla_id' => $lastSla->id,
-                                'last_sla_end_time' => $lastSla->sla_time_out,
-                                'new_sla_start_time' => $sla->sla_time_in
-                            ]);
+                            // // Add detailed logging for gap calculation
+                            // Log::info("🔍 Gap calculation details", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'row_sla_ids' => $sortedRow->pluck('id')->toArray(),
+                            //     'last_sla_id' => $lastSla->id,
+                            //     'last_sla_end_time' => $lastSla->sla_time_out,
+                            //     'new_sla_start_time' => $sla->sla_time_in
+                            // ]);
 
                             $gap = Carbon::parse($sla->sla_time_in)->diffInMinutes($lastSla->sla_time_out);
 
-                            Log::info("📏 Gap calculation result", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'gap_minutes' => $gap,
-                                'max_allowed_gap' => $maxGapMinutes,
-                                'gap_ok' => $gap <= $maxGapMinutes
-                            ]);
+                            // Log::info("📏 Gap calculation result", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'gap_minutes' => $gap,
+                            //     'max_allowed_gap' => $maxGapMinutes,
+                            //     'gap_ok' => $gap <= $maxGapMinutes
+                            // ]);
 
                             $earliest = Carbon::parse($sortedRow->first()->sla_time_in);
                             $latest = Carbon::parse($sortedRow->last()->sla_time_out);
@@ -6745,20 +6866,20 @@ private function createGracePeriodObject($service, $type, $duration)
                             $newEnd = max($latest, Carbon::parse($sla->sla_time_out));
                             $newDuration = $newStart->diffInMinutes($newEnd);
 
-                            // Add detailed logging for duration calculation
-                            Log::info("⏱️ Duration calculation details", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'current_earliest' => $earliest->format('H:i'),
-                                'current_latest' => $latest->format('H:i'),
-                                'new_sla_start' => Carbon::parse($sla->sla_time_in)->format('H:i'),
-                                'new_sla_end' => Carbon::parse($sla->sla_time_out)->format('H:i'),
-                                'proposed_earliest' => $newStart->format('H:i'),
-                                'proposed_latest' => $newEnd->format('H:i'),
-                                'new_duration_minutes' => $newDuration,
-                                'max_allowed_duration' => $maxRowDuration,
-                                'duration_ok' => $newDuration <= $maxRowDuration
-                            ]);
+                            // // Add detailed logging for duration calculation
+                            // Log::info("⏱️ Duration calculation details", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'current_earliest' => $earliest->format('H:i'),
+                            //     'current_latest' => $latest->format('H:i'),
+                            //     'new_sla_start' => Carbon::parse($sla->sla_time_in)->format('H:i'),
+                            //     'new_sla_end' => Carbon::parse($sla->sla_time_out)->format('H:i'),
+                            //     'proposed_earliest' => $newStart->format('H:i'),
+                            //     'proposed_latest' => $newEnd->format('H:i'),
+                            //     'new_duration_minutes' => $newDuration,
+                            //     'max_allowed_duration' => $maxRowDuration,
+                            //     'duration_ok' => $newDuration <= $maxRowDuration
+                            // ]);
 
                             $rowTerminals = collect($row)->pluck('terminal_name')->unique()->values();
                             $terminalGapOkay = true;
@@ -6790,15 +6911,15 @@ private function createGracePeriodObject($service, $type, $duration)
                             }
 
                             // Log all constraint results
-                            Log::info("📊 Constraint check results", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'gap_ok' => $gap <= $maxGapMinutes,
-                                'duration_ok' => $newDuration <= $maxRowDuration,
-                                'terminal_gap_ok' => $terminalGapOkay,
-                                'terminal_consistent' => $terminalConsistent,
-                                'all_constraints_ok' => ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent)
-                            ]);
+                            // Log::info("📊 Constraint check results", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'gap_ok' => $gap <= $maxGapMinutes,
+                            //     'duration_ok' => $newDuration <= $maxRowDuration,
+                            //     'terminal_gap_ok' => $terminalGapOkay,
+                            //     'terminal_consistent' => $terminalConsistent,
+                            //     'all_constraints_ok' => ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent)
+                            // ]);
 
                             if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
                                 $row[] = $sla;
@@ -6863,19 +6984,19 @@ private function createGracePeriodObject($service, $type, $duration)
                             $newDuration = $newStart->diffInMinutes($newEnd);
 
                             // Add detailed logging for duration calculation
-                            Log::info("⏱️ Duration calculation details", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'current_earliest' => $earliest->format('H:i'),
-                                'current_latest' => $latest->format('H:i'),
-                                'new_sla_start' => Carbon::parse($sla->sla_time_in)->format('H:i'),
-                                'new_sla_end' => Carbon::parse($sla->sla_time_out)->format('H:i'),
-                                'proposed_earliest' => $newStart->format('H:i'),
-                                'proposed_latest' => $newEnd->format('H:i'),
-                                'new_duration_minutes' => $newDuration,
-                                'max_allowed_duration' => $maxRowDuration,
-                                'duration_ok' => $newDuration <= $maxRowDuration
-                            ]);
+                            // Log::info("⏱️ Duration calculation details", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'current_earliest' => $earliest->format('H:i'),
+                            //     'current_latest' => $latest->format('H:i'),
+                            //     'new_sla_start' => Carbon::parse($sla->sla_time_in)->format('H:i'),
+                            //     'new_sla_end' => Carbon::parse($sla->sla_time_out)->format('H:i'),
+                            //     'proposed_earliest' => $newStart->format('H:i'),
+                            //     'proposed_latest' => $newEnd->format('H:i'),
+                            //     'new_duration_minutes' => $newDuration,
+                            //     'max_allowed_duration' => $maxRowDuration,
+                            //     'duration_ok' => $newDuration <= $maxRowDuration
+                            // ]);
 
                             $rowTerminals = collect($row)->pluck('terminal_name')->unique()->values();
                             $terminalGapOkay = true;
@@ -6906,16 +7027,16 @@ private function createGracePeriodObject($service, $type, $duration)
                                 }
                             }
 
-                            // Log all constraint results
-                            Log::info("📊 Constraint check results", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'gap_ok' => $gap <= $maxGapMinutes,
-                                'duration_ok' => $newDuration <= $maxRowDuration,
-                                'terminal_gap_ok' => $terminalGapOkay,
-                                'terminal_consistent' => $terminalConsistent,
-                                'all_constraints_ok' => ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent)
-                            ]);
+                            // // Log all constraint results
+                            // Log::info("📊 Constraint check results", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'gap_ok' => $gap <= $maxGapMinutes,
+                            //     'duration_ok' => $newDuration <= $maxRowDuration,
+                            //     'terminal_gap_ok' => $terminalGapOkay,
+                            //     'terminal_consistent' => $terminalConsistent,
+                            //     'all_constraints_ok' => ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent)
+                            // ]);
 
                             if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
                                 $row[] = $sla;
@@ -7046,21 +7167,49 @@ private function createGracePeriodObject($service, $type, $duration)
         //     $s->save();
         // }
 
-        // Handle excluded services
-        $excludedSlas = StaffSequence::where('airport_id', $airportId)
-            ->whereNull('employee_id')
-            ->when($airline_id, function ($query) use ($airline_id) {
-                $query->whereIn('airline_id', $airline_id);
-            })
-            ->whereDate('date', $date)
-            ->where('row', null)
-            ->whereNotNull('sla_id')
-            ->with(['slaService.airlineSla', 'shift'])
-            ->orderBy('sla_time_in')
-            ->get()
-            ->filter(function ($sla) use ($excludedServices) {
-                return in_array($sla->slaService?->airlineSla?->service_id, $excludedServices);
-            });
+        $allSlas = StaffSequence::where('airport_id', $airportId)
+        ->whereNull('employee_id')
+        ->when($airline_id, function ($query) use ($airline_id) {
+            $query->whereIn('airline_id', $airline_id);
+        })
+        ->whereDate('date', $date)
+        ->where('row', null)
+        ->whereNotNull('sla_id')
+        ->with(['slaService.airlineSla', 'shift'])
+        ->orderBy('sla_time_in')
+        ->get();
+    
+        $excludedSlas = $allSlas->filter(function ($sla) use ($department, $excludedServices, $department_type) {
+            $airlineId = $sla->airline_id;
+            $serviceId = $sla->slaService?->airlineSla?->service_id;
+        
+            if ($department && $department_type === "by_staff") {
+                // Exclude only if service exists in both department[airline_id] and excludedServices
+                return isset($department[$airlineId]) 
+                    && in_array($serviceId, $department[$airlineId]) 
+                    && in_array($serviceId, $excludedServices);
+            }
+        
+            if ($department && $department_type === "by_sla") {
+                // Old flat department array behavior
+                return in_array($serviceId, $department) && in_array($serviceId, $excludedServices);
+            }
+        
+            // No department filtering → just excluded services
+            return in_array($serviceId, $excludedServices);
+        });
+    // $excludedSlas = $allSlas->filter(function ($sla) use ($department, $excludedServices) {
+    //     $serviceId = $sla->slaService?->airlineSla?->service_id;
+    
+    //     if ($department) {
+    //         // intersection: only take services in BOTH arrays
+    //         return in_array($serviceId, $department) && in_array($serviceId, $excludedServices);
+    //     }
+    
+    //     // normal exclude when no department
+    //     return in_array($serviceId, $excludedServices);
+    // });
+
 
         foreach ($excludedSlas as $seq) {
             $seq->row = 498;
@@ -7212,7 +7361,7 @@ private function createGracePeriodObject($service, $type, $duration)
         // if ($flightGroup) {
         $this->fitLeftData($airportId, $date, $department, $rosterSetting);
         // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department,$rosterSetting);
         // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
@@ -8656,26 +8805,41 @@ private function createGracePeriodObject($service, $type, $duration)
             'statistics' => $overlapStats
         ]);
     }
-    public function optimizeFlightGroupingWithGaps($airportId, $date, $department)
+    public function optimizeFlightGroupingWithGaps($airportId, $date, $department, $rosterSetting)
     {
         $allowedOverlapMinutes = $rosterSetting->allowed_overlapping_minutes ?? 0;
         $maxAllowedGapMinutes = $rosterSetting->allowed_gap ?? 120;
+        $department_type = $rosterSetting->department_type;
 
         // Get all sequences for the date
         $allSequences = StaffSequence::with('slaService.airlineSla', 'flight.airline')
             ->whereNull('employee_id')
-            ->when($department, function ($query) use ($department) {
-                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                    $q->whereIn('service_id', $department);
+            ->when($department, function ($query) use ($department, $department_type) {
+                $query->whereHas('slaService.airlineSla', function ($q) use ($department, $department_type) {
+                    if ($department_type === "by_staff") {
+                        foreach ($department as $airlineId => $services) {
+                            $q->orWhere(function ($sub) use ($airlineId, $services) {
+                                $sub->where('airline_id', $airlineId)
+                                    ->whereIn('service_id', $services);
+                            });
+                        }
+                    } elseif ($department_type === "by_sla") {
+                        $q->whereIn('service_id', $department);
+                    }
                 });
             })
+            // ->when($department, function ($query) use ($department) {
+            //     $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
+            //         $q->whereIn('service_id', $department);
+            //     });
+            // })
             ->whereNotNull('sla_id')
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499])
+            ->whereNotIn('row', [498])
             ->orderBy('shift_id')
             ->orderBy('row')
             ->orderBy('sla_time_in')
@@ -10303,9 +10467,11 @@ private function createGracePeriodObject($service, $type, $duration)
         ]);
     }
 
-    public function assignLofoInRowGapsWithinShift($airportId, $date, $department)
+    public function assignLofoInRowGapsWithinShift($airportId, $date, $department, $rosterSetting)
     {
-        $lofoServiceId = 56;
+        $department_type = $rosterSetting->department_type;
+
+        $lofoServiceId = $rosterSetting->assigned_services;
         $maxDutyHours = 8.5;
         if ($department && in_array(75, $department)) {
             $lofoServiceId = 75;
@@ -10314,9 +10480,18 @@ private function createGracePeriodObject($service, $type, $duration)
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
             ->where('row', 498)
-            ->when($department, function ($query) use ($department) {
-                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                    $q->whereIn('service_id', $department);
+            ->when($department, function ($query) use ($department, $department_type) {
+                $query->whereHas('slaService.airlineSla', function ($q) use ($department, $department_type) {
+                    if ($department_type === "by_staff") {
+                        foreach ($department as $airlineId => $services) {
+                            $q->orWhere(function ($sub) use ($airlineId, $services) {
+                                $sub->where('airline_id', $airlineId)
+                                    ->whereIn('service_id', $services);
+                            });
+                        }
+                    } elseif ($department_type === "by_sla") {
+                        $q->whereIn('service_id', $department);
+                    }
                 });
             })
             ->whereHas('slaService.airlineSla', fn($q) => $q->where('service_id', $lofoServiceId))
@@ -10332,9 +10507,18 @@ private function createGracePeriodObject($service, $type, $duration)
         $rows = StaffSequence::with('slaService.airlineSla', 'shift')
             ->where('completed_row', false)
             ->whereNull('employee_id')
-            ->when($department, function ($query) use ($department) {
-                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                    $q->whereIn('service_id', $department);
+            ->when($department, function ($query) use ($department, $department_type) {
+                $query->whereHas('slaService.airlineSla', function ($q) use ($department, $department_type) {
+                    if ($department_type === "by_staff") {
+                        foreach ($department as $airlineId => $services) {
+                            $q->orWhere(function ($sub) use ($airlineId, $services) {
+                                $sub->where('airline_id', $airlineId)
+                                    ->whereIn('service_id', $services);
+                            });
+                        }
+                    } elseif ($department_type === "by_sla") {
+                        $q->whereIn('service_id', $department);
+                    }
                 });
             })
             ->whereNotNull('row')
@@ -10650,7 +10834,7 @@ private function createGracePeriodObject($service, $type, $duration)
             // Log::info("makingBreakTime: Started", ['airportId' => $airportId, 'date' => $date, 'department' => $department]);
 
             // 2. Fetch Data
-            $allSLAs = $this->fetchRelevantSLAs($airportId, $date, $department);
+            $allSLAs = $this->fetchRelevantSLAs($airportId, $date, $department, $rosterSetting);
             // Log::info("makingBreakTime: Fetched " . $allSLAs->count() . " SLAs.");
 
             if ($allSLAs->isEmpty()) {
@@ -10776,20 +10960,31 @@ private function createGracePeriodObject($service, $type, $duration)
     /**
      * Fetches the relevant SLAs from the database.
      */
-    private function fetchRelevantSLAs($airportId, $date, $department)
+    private function fetchRelevantSLAs($airportId, $date, $department, $rosterSetting)
     {
+        $department_type = $rosterSetting->department_type;
+
         return StaffSequence::with('slaService.airlineSla')
             ->whereNull('employee_id')
             ->where('completed_row', false)
-            ->when($department, function ($query) use ($department) {
-                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                    $q->whereIn('service_id', $department);
+            ->when($department, function ($query) use ($department, $department_type) {
+                $query->whereHas('slaService.airlineSla', function ($q) use ($department, $department_type) {
+                    if ($department_type === "by_staff") {
+                        foreach ($department as $airlineId => $services) {
+                            $q->orWhere(function ($sub) use ($airlineId, $services) {
+                                $sub->where('airline_id', $airlineId)
+                                    ->whereIn('service_id', $services);
+                            });
+                        }
+                    } elseif ($department_type === "by_sla") {
+                        $q->whereIn('service_id', $department);
+                    }
                 });
             })
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->whereNotIn('row', [498]) // Consider making this configurable
+            ->whereNotIn('row', [498]) 
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get();
@@ -11526,7 +11721,7 @@ private function createGracePeriodObject($service, $type, $duration)
         $dateObj = Carbon::parse($date);
 
         $employeeTypes = [
-            'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'full_time')
                 ->where('is_active', 1)
@@ -11538,7 +11733,11 @@ private function createGracePeriodObject($service, $type, $duration)
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11546,7 +11745,7 @@ private function createGracePeriodObject($service, $type, $duration)
                     );
                 }),
 
-            'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'part_time')
                 ->where('is_active', 1)
@@ -11558,7 +11757,11 @@ private function createGracePeriodObject($service, $type, $duration)
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11566,7 +11769,7 @@ private function createGracePeriodObject($service, $type, $duration)
                     );
                 }),
 
-            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
@@ -11578,7 +11781,11 @@ private function createGracePeriodObject($service, $type, $duration)
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11586,7 +11793,7 @@ private function createGracePeriodObject($service, $type, $duration)
                     );
                 }),
 
-            'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'student')
                 ->where('is_active', 1)
@@ -11598,7 +11805,11 @@ private function createGracePeriodObject($service, $type, $duration)
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
