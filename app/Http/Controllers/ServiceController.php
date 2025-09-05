@@ -282,7 +282,7 @@ class ServiceController extends Controller
             'abbr' => 'required',
             'name' => 'required',
             'color' => 'required',
-            'department_id' => 'required',
+            'department_id' => 'nullable',
             'include_all_stations' => 'nullable',
             'arrival_service' => 'nullable',
             'arr_staff_req' => 'nullable',
