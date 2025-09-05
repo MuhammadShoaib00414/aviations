@@ -96,28 +96,31 @@
                 </div> --}}
                 <div class="dragCard">
                     <div class="d-flex justify-content-end">
-                        <button type="submit" id=""
+                        <button type="button" id="prioritySaveBtn"
                             class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
                             Save
                             <i class="fa-save fa-solid"></i>
                         </button>
                     </div>
 
-                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="1">
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="first-priority"
+                        data-priority="1">
                         <p class="fw-bold">Priority 1</p>
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
                         </div>
                     </div>
 
-                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="2">
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="second-priority"
+                        data-priority="2">
                         <p class="fw-bold">Priority 2</p>
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
                         </div>
                     </div>
 
-                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="3">
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="third-priority"
+                        data-priority="3">
                         <p class="fw-bold">Priority 3</p>
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
@@ -126,82 +129,40 @@
 
                     <div class="row p-4 shadow-sm sortable-cards mt-4 general-cards" data-priority="general">
                         <p class="fw-bold">General</p>
+                        @if ($employeeAirlineAirport->isNotEmpty())
+                            @foreach ($employeeAirlineAirport as $item)
+                                <div class="col-lg-3 airline-card" data-id="{{ $item->id }}">
+                                    <div
+                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                        <div>
+                                            <div class="text-dark fw-semibold">
+                                                <div class="airline-option"
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                                                    <span
+                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span
+                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 d-flex gap-2">
+                                                <span
+                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                            </div>
+                                        </div>
+                                        <button data="{{ $item->id }}"
+                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                    </div>
+                                </div>
+                            @endforeach
 
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">BA | BAW | British Airways</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
+                        @endif
 
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">IB | IBE | Iberia</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
 
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">AI | AIC | Air India</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
 
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">TU | TAR | Tunisair</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">A3 | AEE | Aegean</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
-                        <div class="col-lg-3">
-                            <div
-                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                <div>
-                                    <div class="text-dark fw-semibold">VY | VLG | Vueling</div>
-                                    <div class="mt-2 d-flex gap-2">
-                                        <span class="badge oceanBg text-light">FRA</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
@@ -466,6 +427,50 @@
 
 
             });
+
+            $('#prioritySaveBtn').on('click', function() {
+                let firstPriorityData = [];
+                const firstPriority = $('#first-priority .airline-card');
+                firstPriority.each(function(index, element) {
+                    let id = $(this).data('id');
+                    firstPriorityData.push(id);
+                });
+
+                let secondPriorityData = [];
+                const secondPriority = $('#second-priority .airline-card');
+                secondPriority.each(function(index, element) {
+                    let id = $(this).data('id');
+                    secondPriorityData.push(id);
+                });
+
+                let thirdPriorityData = [];
+                const thirdPriority = $('#third-priority .airline-card');
+                thirdPriority.each(function(index, element) {
+                    let id = $(this).data('id');
+                    thirdPriorityData.push(id);
+                });
+
+                $.ajax({
+                    url: '/employee-priority/store',
+                    type: 'POST',
+                    data: {
+                        firstPriorityData: firstPriorityData,
+                        secondPriorityData: secondPriorityData,
+                        thirdPriorityData: thirdPriorityData,
+                        employeeId : {{ $employee->id }},
+                    },
+                    dataType: 'Json',
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+
+                    },
+                    error: function() {
+                        alert('Error Saved record!');
+                    }
+                });
+
+
+            })
 
         });
 

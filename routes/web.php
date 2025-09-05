@@ -958,6 +958,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('module-permission/{id}', [StaffController::class, 'getEmployeeAirlineAirports']);
             Route::get('/employee-airlines/delete/{id}', [StaffModulePermissionController::class, 'deleteEmployeeAirline']);
+            Route::post('/employee-priority/store', [StaffModulePermissionController::class, 'SavePriorityLevelData']);
 
             Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
 

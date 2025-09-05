@@ -3814,6 +3814,14 @@ class StaffController extends Controller
 
         $genders = Gender::where('deleted_at', null)->get();
 
+
+        $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->where('employee_id', $employee->id)
+            ->get();
+
+
         return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
             compact(
                 'positionName',
@@ -3856,7 +3864,8 @@ class StaffController extends Controller
                 'BidExist',
                 "services",
                 'AllHandlingairports',
-                'allAirlines'
+                'allAirlines',
+                'employeeAirlineAirport',
             )
             //
 

@@ -415,6 +415,50 @@ class StaffModulePermissionController extends Controller
         return response()->json(['airlines' => $airlines]);
     }
 
+    public function SavePriorityLevelData(Request $request)
+    {
+
+        // 
+        $staffAirports = StaffAirport::where('employee_id', $request->employeeId);
+        $staffAirportsCollection = $staffAirports->get();
+
+        if ($staffAirportsCollection->isEmpty()) {
+            Flasher::addError('Records Not Found');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'message' => 'Records Not Found.',
+            ]);
+        }
+
+        $staffAirports->update(['priority_level' => null]);
+
+        if (!empty($request->firstPriorityData)) {
+            StaffAirport::where('employee_id', $request->employeeId)
+                ->whereIn('id', $request->firstPriorityData)
+                ->update(['priority_level' => 1]);
+        }
+
+        if (!empty($request->secondPriorityData)) {
+            StaffAirport::where('employee_id', $request->employeeId)
+                ->whereIn('id', $request->secondPriorityData)
+                ->update(['priority_level' => 2]);
+        }
+
+        if (!empty($request->thirdPriorityData)) {
+            StaffAirport::where('employee_id', $request->employeeId)
+                ->whereIn('id', $request->thirdPriorityData)
+                ->update(['priority_level' => 3]);
+        }
+
+        Flasher::addSuccess('Priority levels updated');
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(),
+            'message' => 'Priority levels updated.',
+        ]);
+    }
+
 
 
     /**
