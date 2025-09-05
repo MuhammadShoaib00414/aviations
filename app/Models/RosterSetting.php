@@ -28,6 +28,8 @@ class RosterSetting extends Model
         'release_type',
         'release_minutes',
         'release_slas',
+        'department_type',
+        'airline_type',
         'created_at',
         'updated_at'
     ];

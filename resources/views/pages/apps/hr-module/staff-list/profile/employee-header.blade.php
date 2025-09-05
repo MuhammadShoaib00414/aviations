@@ -212,14 +212,13 @@
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center align-items-center flex-column">
-                           @php
-                               \Log::info($employee->gender);
-                               \Log::info($employee->gender == 'Female');
+                            @php
+                                \Log::info($employee->gender);
+                                \Log::info($employee->gender == 'Female');
                                 $profileImage = asset(
-                                    'uploads/avatar/' . (
-                                        $employee->user?->avatar
-                                            ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')
-                                    )
+                                    'uploads/avatar/' .
+                                        ($employee->user?->avatar ??
+                                            ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')),
                                 );
                             @endphp
 
@@ -611,14 +610,31 @@
             // Last segment check karo (service_tab)
             const lastSegment = pathSegments[pathSegments.length - 1];
 
-            if (lastSegment === 'service_tab') {
+            if (lastSegment == 'service_tab') {
                 setTimeout(() => {
                     const serviceTabButton = document.querySelector(
                         '.nav-link.top-button[href="#services"]');
                     if (serviceTabButton) {
                         serviceTabButton.click();
                     }
-                }, 2000);
+                }, 1000);
+            } else if (lastSegment == 'roster_tab') {
+
+                setTimeout(() => {
+                    const rosterTabButton = document.querySelector(
+                        '.nav-link.top-button[href="#rosters-hours"]');
+                    if (rosterTabButton) {
+                        rosterTabButton.click();
+                    }
+                    setTimeout(() => {
+                        const rosterMonthlyTabButton = document.querySelector(
+                            '.nav-link.top-button[href="#FourWeeks"]');
+                        if (rosterMonthlyTabButton) {
+                            rosterMonthlyTabButton.click();
+                        }
+                    }, 500)
+                }, 1000);
+
             }
         });
     </script>

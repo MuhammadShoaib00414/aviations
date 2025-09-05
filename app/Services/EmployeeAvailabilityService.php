@@ -131,7 +131,7 @@ class EmployeeAvailabilityService
     public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+        // $is_unassigned = true;
         $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
         $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
@@ -199,7 +199,8 @@ class EmployeeAvailabilityService
     public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+         
+        // $is_unassigned = true;
         $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
         $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
@@ -257,10 +258,10 @@ class EmployeeAvailabilityService
     }
 
     // NOT AVAILABLE EMPLOYEE
-    public function staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    public function staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+        // $is_unassigned = true;
 
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
@@ -364,10 +365,10 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id)
+    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+        // $is_unassigned = true;
 
         foreach ($employee->leaves as $leave) {
             $leaveTypeTitle = isset($leave->HRMleaveType) && isset($leave->HRMleaveType->title) ? $leave->HRMleaveType->title : "Leave";
@@ -425,10 +426,10 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    public function staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
     {
         $jsonData = [];
-        $is_unassigned = true;
+        // $is_unassigned = true;
 
         if ($employee->offDays && !empty($employee->offDays->off_days)) {
             $offDays = $employee->offDays->off_days;

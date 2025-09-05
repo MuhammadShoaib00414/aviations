@@ -265,6 +265,9 @@
         @php($totaltime = timeformate(addTimes($times), false))
         @php($totaltime = timeformate(addTimes($times), false))
     @endif
+
+    <a target="_blank" href="{{ route('hr.profile.user', ["id" => \Illuminate\Support\Facades\Crypt::encrypt($employee_id), "source" => 'roster_tab']) }}" class="submitButton w-150px" >Full Roster</a>
+
 </div>
 <div class="row">
     <div class="col-sm-12 mt-2">
@@ -399,7 +402,7 @@
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
-                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.textContent = item.leave_type;
                                     statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
@@ -408,10 +411,13 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_partially_available === 1) {
+                                    const data = JSON.parse(item.partially_not_available)
                                     info.el.classList.add(
                                         'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = `${data['from']} - ${data['to']}`;
+
                                 }
                             }
                         });
@@ -424,6 +430,7 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
+                                statusElement.textContent = ''
                                 info.el.classList.add('duty-color');
                                 events.push({
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
@@ -557,7 +564,7 @@
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
-                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.textContent = item.leave_type;
                                     statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
@@ -566,10 +573,13 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_partially_available === 1) {
+                                    const data = JSON.parse(item.partially_not_available)
+
                                     info.el.classList.add(
                                         'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = `${data['from']} - ${data['to']}`;
                                 }
                             }
                         });
@@ -579,6 +589,7 @@
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
+                                statusElement.textContent = ''
                                 info.el.classList.add('duty-color');
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
+use App\Models\Department;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserActivity;
@@ -269,7 +270,9 @@ class ServiceController extends Controller
 
     public function create()
     {
-        return view('pages.apps.airlines.partials.addService');
+
+        $departments = Department::orderBy('name', 'asc')->get();
+        return view('pages.apps.airlines.partials.addService', compact('departments'));
     }
 
     public function store(Request $request)
@@ -279,6 +282,7 @@ class ServiceController extends Controller
             'abbr' => 'required',
             'name' => 'required',
             'color' => 'required',
+            'department_id' => 'nullable',
             'include_all_stations' => 'nullable',
             'arrival_service' => 'nullable',
             'arr_staff_req' => 'nullable',
@@ -313,6 +317,7 @@ class ServiceController extends Controller
             'abbr' => $request->abbr,
             'name' => $request->name,
             'color' => $request->color,
+            'department_id' => $request->department_id,
             'include_all_stations' => ($request->input('include_all_stations') == "yes") ? 1 : 0,
             // 'effective_from' =>   !empty($request->effective_from)?$effective_from:null;
             // 'effective_to' =>   !empty($request->effective_to)?$effective_to:null;
@@ -345,11 +350,13 @@ class ServiceController extends Controller
         try {
             if ($id) {
                 $service = Service::findOrFail($id);
+                $oldDepartment = $service->department_id != null ? Department::find($service->department_id) : null;
 
                 $oldValues = [
                     'ABBR' => $service->abbr,
                     'Name' => $service->name,
                     'Color' => $service->color,
+                    'Department' => $oldDepartment != null ? $oldDepartment->name : '',
                     'INCLUDE_ALL_STATIONS' => $service->include_all_stations ? "True" : "False",
 
                     'DEPARTURE_SERVICE' => (bool)$service->departure_service,
@@ -371,10 +378,13 @@ class ServiceController extends Controller
                     'TURN_RELEASE_TIME' => $service->turn_release_time ? $service->turn_release_time . ' Minutes ' . $service->turn_release_type : ''
                 ];
 
+                $newDepartment = $request->filled('department_id')  ? Department::find($request->department_id) : null;
+
                 $newValues = [
                     'ABBR' => $request->abbr,
                     'Name' => $request->name,
                     'Color' => $request->color,
+                    'Department' => $newDepartment != null ? $newDepartment->name : '',
                     'INCLUDE_ALL_STATIONS' => ($request->input('include_all_stations') == "yes") ? "True" : "False",
 
                     'DEPARTURE_SERVICE' => (bool)$request->input('departure_service'),
@@ -443,12 +453,14 @@ class ServiceController extends Controller
                 //                $message = 'Service updated';
             } else {
                 Service::create($data);
+                $department = $request->filled('department_id')  ? Department::find($request->department_id) : null;
 
 
                 $CreatedValue = [
                     ['key' => 'ABBR', 'value' => $request->abbr],
                     ['key' => 'Name', 'value' => $request->name],
                     ['key' => 'Color', 'value' => $request->color],
+                    ['key' => 'Department', 'value' => $department ? $department->name : ''],
                     ['key' => 'INCLUDE_ALL_STATIONS', 'value' => ($request->input('include_all_stations') == 'yes') ? "True" : 'False'],
 
                     ['key' => 'DEPARTURE_SERVICE', 'value' => (bool) $request->input('departure_service')],
@@ -518,7 +530,9 @@ class ServiceController extends Controller
             return abort(404);
         }
 
-        return view('pages.apps.airlines.partials.editService', ['service' => $service]);
+        $departments = Department::orderBy('name', 'asc')->get();
+
+        return view('pages.apps.airlines.partials.editService', ['service' => $service, 'departments' => $departments]);
     }
 
     public function delete($id)

@@ -67,7 +67,7 @@ class FlightStaffController extends Controller
         $airports = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $all_airport            = Airport::whereIn('id', $airports)->select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
-        $departments            = DB::table('services_groups')->select('id', 'name')->orderby('name')->get();
+        $departments            = DB::table('departments')->select('id', 'abbr')->where('deleted_at', null)->orderby('abbr')->get();
         // $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
         
         $airports               = collect($all_airport)->filter(function ($airport) {
