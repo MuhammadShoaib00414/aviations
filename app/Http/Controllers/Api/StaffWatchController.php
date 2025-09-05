@@ -40,6 +40,7 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\HRM\Leave;
 
 class StaffWatchController extends Controller
 {
@@ -1141,9 +1142,9 @@ class StaffWatchController extends Controller
         $endOfMonth = Carbon::now()->endOfMonth();
 
         $actualMinuts = RosterServiceClient::where('employee_id', $employee_id)
-            ->whereBetween('actual_time_in', [$startOfMonth, $endOfMonth])
+            ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
-            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
+            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
         $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
@@ -1244,7 +1245,7 @@ class StaffWatchController extends Controller
 
         $monthNo = $month->month;
         $yearNo = $month->year;
-        
+
         // Get all dates in the month
         $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $monthNo, $yearNo);
 
@@ -1256,21 +1257,23 @@ class StaffWatchController extends Controller
                 'date' => $date,
                 'is_off' => 0,
                 'is_leave' => 0,
+                'leave_type' => null,
                 'is_not_available' => 0,
                 'is_partially_available' => 0,
                 'partially_not_available' => null
             ];
 
             // Check for leaves
-            $leave = DB::table('hrm_leaves')
-                ->where('employee_id', $employee_id)
+            $leave = Leave::where('employee_id', $employee_id)
                 ->where('status', 'Approved')
                 ->whereDate('start_date', '<=', $date)
                 ->whereDate('end_date', '>=', $date)
+                ->with(['HRMleaveType'])
                 ->first();
-
+                Log::info($leave?->HRMleaveType?->title);
             if ($leave) {
                 $availability['is_leave'] = 1;
+                $availability['leave_type'] = $leave?->HRMleaveType?->title ? ucwords($leave?->HRMleaveType?->title) : 'On Leave';
                 $result[] = $availability;
                 continue;
             }
