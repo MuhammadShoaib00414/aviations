@@ -11,13 +11,13 @@
 
                 @can('Permissions Airline/Airport Create')
                     <form id="selectionForm">
-                        <div class="row justify-content-center pb-3">
+                        <div class="row pb-3">
                             <!-- Airline Dropdown -->
                             <div class="col-lg-2 col-sm-6 mx-2">
                                 <label class="ps-2">Airline</label>
                                 <div class="d-flex">
                                     <div class="input-group justify-content-center">
-                                        <select autocomplete="off" class="input rounded"
+                                        <select autocomplete="off" class="input rounded h-30px"
                                             onchange="fetchAirportsByAirlines()" name="airline_id[]"
                                             data-close-on-select="false" data-placeholder="Select Options"
                                             data-allow-clear="true" id="airline-select" multiple="multiple">
@@ -42,7 +42,7 @@
                                 <div class="airport-dropdown"></div>
                                 <div class="d-flex airport-dropdown-hide">
                                     <div class="input-group justify-content-center">
-                                        <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
+                                        <select class="input rounded h-30px" id="airport-select" name="airport_id[]"
                                             onchange="fetchAirlinesByAirports()" data-close-on-select="false"
                                             data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
                                             <option value="select-all">Select All</option>
@@ -58,11 +58,11 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="col mt-5">
+                            <div class="col-1 mt-5">
 
                                 <button type="submit" id="submitSelection"
-                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
-                                    Save
+                                    class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                                    Map
                                     <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>
@@ -73,7 +73,7 @@
 
 
 
-                <div class="row">
+                {{-- <div class="row">
                     <div class="col-xl-12">
                         <div class="data-tables table-responsive align-middle">
                             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
@@ -93,29 +93,189 @@
 
                         </div>
                     </div>
+                </div> --}}
+                <div class="dragCard">
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" id=""
+                            class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                            Save
+                            <i class="fa-save fa-solid"></i>
+                        </button>
+                    </div>
+
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="1">
+                        <p class="fw-bold">Priority 1</p>
+                        <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
+                            priority
+                        </div>
+                    </div>
+
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="2">
+                        <p class="fw-bold">Priority 2</p>
+                        <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
+                            priority
+                        </div>
+                    </div>
+
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" data-priority="3">
+                        <p class="fw-bold">Priority 3</p>
+                        <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
+                            priority
+                        </div>
+                    </div>
+
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 general-cards" data-priority="general">
+                        <p class="fw-bold">General</p>
+
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">BA | BAW | British Airways</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">IB | IBE | Iberia</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">AI | AIC | Air India</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">TU | TAR | Tunisair</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">A3 | AEE | Aegean</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div
+                                class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                <div>
+                                    <div class="text-dark fw-semibold">VY | VLG | Vueling</div>
+                                    <div class="mt-2 d-flex gap-2">
+                                        <span class="badge oceanBg text-light">FRA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn">Delete</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </div>
-
     </div>
 </div>
 @push('scripts')
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        $(function () {
-    $("#sortableTableBody").sortable({
-        items: "tr", // allow all rows
-        cursor: "move",
-        update: function () {
-            // Recalculate numbering after reorder
-            $("#sortableTableBody tr").each(function (index) {
-                $(this).find("td:first").text(index + 1);
+        $(function() {
+            function toggleEmptyText(container) {
+                let $container = $(container);
+                let hasCards = $container.children(".col-lg-3, .col-lg-4").length > 0;
+                $container.find(".empty-text").toggle(!hasCards);
+            }
+
+            $(".sortable-cards").sortable({
+                connectWith: ".sortable-cards",
+                items: ".col-lg-3, .col-lg-4",
+                placeholder: "ui-sortable-placeholder",
+                tolerance: "pointer",
+
+                start: function(event, ui) {
+                    // save original parent so we know where to restore if drop is canceled
+                    ui.item.data("origin", ui.item.closest(".sortable-cards").data("priority"));
+
+                    let $parent = ui.item.closest(".sortable-cards");
+                    if ($parent.data("priority") === "general") {
+                        ui.placeholder.addClass("col-lg-3").removeClass("col-lg-4");
+                    } else {
+                        ui.placeholder.addClass("col-lg-4").removeClass("col-lg-3");
+                    }
+                },
+
+                receive: function(event, ui) {
+                    let $this = $(this);
+
+                    if ($this.data("priority") === "general") {
+                        ui.item.removeClass("col-lg-4").addClass("col-lg-3");
+                    } else {
+                        ui.item.removeClass("col-lg-3").addClass("col-lg-4");
+
+                        if ($this.children(".col-lg-4").length > 3) {
+                            $(ui.sender).sortable("cancel");
+
+                            // restore correct class based on original parent
+                            let origin = ui.item.data("origin");
+                            if (origin === "general") {
+                                ui.item.removeClass("col-lg-4").addClass("col-lg-3");
+                            } else {
+                                ui.item.removeClass("col-lg-3").addClass("col-lg-4");
+                            }
+
+                            alert("Each Priority can only hold 3 cards!");
+                        }
+                    }
+
+                    // update empty text
+                    toggleEmptyText(this);
+                    toggleEmptyText(ui.sender);
+                },
+
+                remove: function(event, ui) {
+                    toggleEmptyText(this);
+                }
+            }).disableSelection();
+
+            // initial empty-text setup
+            $(".sortable-cards").each(function() {
+                toggleEmptyText(this);
             });
-        }
-    }).disableSelection();
-});
+        });
+
         $(document).ready(function() {
             formatselection();
 
