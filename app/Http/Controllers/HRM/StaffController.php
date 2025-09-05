@@ -3814,10 +3814,42 @@ class StaffController extends Controller
 
         $genders = Gender::where('deleted_at', null)->get();
 
+        $ExcludeStaffAirportIds = [];
+
+        $employeeFirstPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->where('priority_level', 1)
+            ->where('employee_id', $employee->id)
+            ->get();
+
+        $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();   
+
+        $employeeSecondPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->where('priority_level', 2)
+            ->where('employee_id', $employee->id)
+            ->get();
+
+        $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();   
+
+
+        $employeeThirdPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->where('priority_level', 3)
+            ->where('employee_id', $employee->id)
+            ->get();
+
+        $employeeThirdPriorityAirlineAirportIds = $employeeThirdPriorityAirlineAirport->pluck('id')->toArray();   
+
+        $ExcludeStaffAirportIds = array_merge($employeeFirstPriorityAirlineAirportIds,$employeeSecondPriorityAirlineAirportIds,$employeeThirdPriorityAirlineAirportIds);
 
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->whereNotIn('id',$ExcludeStaffAirportIds)
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3866,6 +3898,9 @@ class StaffController extends Controller
                 'AllHandlingairports',
                 'allAirlines',
                 'employeeAirlineAirport',
+                'employeeFirstPriorityAirlineAirport',
+                'employeeSecondPriorityAirlineAirport',
+                'employeeThirdPriorityAirlineAirport',
             )
             //
 

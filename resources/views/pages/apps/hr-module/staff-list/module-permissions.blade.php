@@ -109,6 +109,36 @@
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
                         </div>
+                        @if ($employeeFirstPriorityAirlineAirport->isNotEmpty())
+                            @foreach ($employeeFirstPriorityAirlineAirport as $item)
+                                <div class="col-lg-4 airline-card" data-id="{{ $item->id }}">
+                                    <div
+                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                        <div>
+                                            <div class="text-dark fw-semibold">
+                                                <div class="airline-option"
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                                                    <span
+                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span
+                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 d-flex gap-2">
+                                                <span
+                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                            </div>
+                                        </div>
+                                        <button data-id="{{ $item->id }}"
+                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        @endif
                     </div>
 
                     <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="second-priority"
@@ -117,6 +147,36 @@
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
                         </div>
+                        @if ($employeeSecondPriorityAirlineAirport->isNotEmpty())
+                            @foreach ($employeeSecondPriorityAirlineAirport as $item)
+                                <div class="col-lg-4 airline-card" data-id="{{ $item->id }}">
+                                    <div
+                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                        <div>
+                                            <div class="text-dark fw-semibold">
+                                                <div class="airline-option"
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                                                    <span
+                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span
+                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 d-flex gap-2">
+                                                <span
+                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                            </div>
+                                        </div>
+                                        <button data-id="{{ $item->id }}"
+                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        @endif
                     </div>
 
                     <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="third-priority"
@@ -125,6 +185,36 @@
                         <div class="empty-text text-muted mb-7 text-center w-100">Drag and Drop airline to set the
                             priority
                         </div>
+                        @if ($employeeThirdPriorityAirlineAirport->isNotEmpty())
+                            @foreach ($employeeThirdPriorityAirlineAirport as $item)
+                                <div class="col-lg-4 airline-card" data-id="{{ $item->id }}">
+                                    <div
+                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                        <div>
+                                            <div class="text-dark fw-semibold">
+                                                <div class="airline-option"
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                                                    <span
+                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span
+                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 d-flex gap-2">
+                                                <span
+                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                            </div>
+                                        </div>
+                                        <button data-id="{{ $item->id }}"
+                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        @endif
                     </div>
 
                     <div class="row p-4 shadow-sm sortable-cards mt-4 general-cards" data-priority="general">
@@ -152,7 +242,7 @@
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
                                             </div>
                                         </div>
-                                        <button data="{{ $item->id }}"
+                                        <button data-id="{{ $item->id }}"
                                             class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
                                     </div>
                                 </div>
@@ -358,8 +448,8 @@
                         url: '/employee-airlines/delete/' + id,
                         type: 'GET',
                         success: function(response) {
-                            $('#modulePermissionTable').DataTable().ajax.reload();
                             $('#flash-message-container').html(response.flasher);
+                            window.location.href = "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
 
                         },
                         error: function() {
@@ -404,7 +494,7 @@
                                 $('#flash-message-container').html(flasherHtml);
                             });
 
-                            modulePermissionTable.ajax.reload();
+                            window.location.href = "{{ route('hr.profile.user', ["id" => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), "source" => 'permission_tab']) }}"
 
                             $('#airline-select').val(null).trigger(
                                 'change'); // Reset airline dropdown
@@ -457,7 +547,7 @@
                         firstPriorityData: firstPriorityData,
                         secondPriorityData: secondPriorityData,
                         thirdPriorityData: thirdPriorityData,
-                        employeeId : {{ $employee->id }},
+                        employeeId: {{ $employee->id }},
                     },
                     dataType: 'Json',
                     success: function(response) {
