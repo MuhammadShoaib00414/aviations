@@ -143,13 +143,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -321,7 +321,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -1270,7 +1270,7 @@ class StaffWatchController extends Controller
                 ->whereDate('end_date', '>=', $date)
                 ->with(['HRMleaveType'])
                 ->first();
-                Log::info($leave?->HRMleaveType?->title);
+            Log::info($leave?->HRMleaveType?->title);
             if ($leave) {
                 $availability['is_leave'] = 1;
                 $availability['leave_type'] = $leave?->HRMleaveType?->title ? ucwords($leave?->HRMleaveType?->title) : 'On Leave';
@@ -1302,8 +1302,8 @@ class StaffWatchController extends Controller
             if ($partialAvailable) {
                 $availability['is_partially_available'] = 1;
                 $availability['partially_not_available'] = json_encode([
-                    'from' => $partialAvailable->from,
-                    'to' => $partialAvailable->to,
+                    'from' => Carbon::parse($partialAvailable->from)->format('H:i'),
+                    'to' => Carbon::parse($partialAvailable->to)->format('H:i'),
                 ]);
                 $result[] = $availability;
                 continue;
@@ -11617,7 +11617,7 @@ class StaffWatchController extends Controller
         $dateObj = Carbon::parse($date);
 
         $employeeTypes = [
-            'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'full_time')
                 ->where('is_active', 1)
@@ -11629,7 +11629,11 @@ class StaffWatchController extends Controller
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11637,7 +11641,7 @@ class StaffWatchController extends Controller
                     );
                 }),
 
-            'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'part_time')
                 ->where('is_active', 1)
@@ -11649,7 +11653,11 @@ class StaffWatchController extends Controller
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11657,7 +11665,7 @@ class StaffWatchController extends Controller
                     );
                 }),
 
-            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
@@ -11669,7 +11677,11 @@ class StaffWatchController extends Controller
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
@@ -11677,7 +11689,7 @@ class StaffWatchController extends Controller
                     );
                 }),
 
-            'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+            'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'student')
                 ->where('is_active', 1)
@@ -11689,7 +11701,11 @@ class StaffWatchController extends Controller
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
-                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                            $startDate = \Carbon\Carbon::parse($leave->start_date);
+                            $endDate = \Carbon\Carbon::parse($leave->end_date);
+                            return $dateObj->between($startDate, $endDate);
+                        })->isNotEmpty()
                         // Not available check
                         || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                         // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
