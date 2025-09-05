@@ -159,7 +159,7 @@
                             <label class="w-100 text-center">To</label>
                         </div>
                         <div class="col-4">
-                            <label class="w-100 text-center">Distance</label>
+                            <label class="w-100 text-center">Time (Mins)</label>
                         </div>
                         <div class="col-2">
                             <label class="w-100 text-center">Add</label>

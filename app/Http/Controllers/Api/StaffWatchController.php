@@ -67,7 +67,6 @@ class StaffWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
-
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $timeline_range         = $request->get('timeline_range');
@@ -80,6 +79,7 @@ class StaffWatchController extends Controller
 
         $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
+        $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
 
         $flightSchedules        = FlightSequences::with(
             'departureAirport',
@@ -351,13 +351,23 @@ class StaffWatchController extends Controller
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
 
+
         // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
         // dd(Auth::user()->id,$authEmployeeId);
 
         // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
         // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
         // dd($sla_flights, $airlines,$authEmployeeId);
-
+        // $department_type = $rosterSetting->department_type;
+        if($group_id){
+        $SLAs = Service::whereIn('department_id', $group_id)
+        ->pluck('id')
+        ->unique()
+        ->map(fn($id) => (string) $id) // 🔥 cast to string
+        ->toArray();
+        $sla_flights = $sla_flights->whereIn('sla_id', $SLAs);
+    }
+        // dd($sla_flights);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
                 $display = 1;
