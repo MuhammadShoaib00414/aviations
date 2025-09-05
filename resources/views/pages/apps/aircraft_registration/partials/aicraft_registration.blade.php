@@ -124,10 +124,10 @@
                         <th nowrap="nowrap" class="px-5">Name</th>
                         <th nowrap="nowrap" class="px-5">IATA</th>
                         <th nowrap="nowrap" class="px-5">ICAO</th>
-                        <th nowrap="nowrap" class="px-5">F</th>
-                        <th nowrap="nowrap" class="px-5">C</th>
-                        <th nowrap="nowrap" class="px-5">W</th>
-                        <th nowrap="nowrap" class="px-5">Y</th>
+                        <th nowrap="nowrap" class="px-5"></th>
+                        <th nowrap="nowrap" class="px-5"></th>
+                        <th nowrap="nowrap" class="px-5"></th>
+                        <th nowrap="nowrap" class="px-5"></th>
                     </tr>
                 </thead>
 
