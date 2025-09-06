@@ -999,50 +999,66 @@
                                 .remove();
                             StartReleaseTimeInitialize();
 
-                             $('#MainTerminalContainer').children(
+                            $('#MainTerminalContainer').children(
                                     '.TerminalContainer:not(:first)')
                                 .remove();
 
 
                             $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
-                            $('#allowed_gap').val(response['setting'].allowed_gap);
-                            $('#minimum_duty_hours').val(response['setting'].minimum_duty_hours);
-                            $('#maximum_duty_hours').val(response['setting'].maximum_duty_hours);
-                            if (response['setting'].allowed_overlapping == 'yes') {
+                            $('#allowed_gap').val(response['setting']?.allowed_gap);
+                            $('#minimum_duty_hours').val(response['setting']?.minimum_duty_hours);
+                            $('#maximum_duty_hours').val(response['setting']?.maximum_duty_hours);
+                            if (response['setting']?.allowed_overlapping == 'yes') {
                                 $('#allowed_overlapping_yes').prop('checked', true);
-                            } else if (response['setting'].allowed_overlapping == 'no') {
+                            } else if (response['setting']?.allowed_overlapping == 'no') {
                                 $('#allowed_overlapping_no').prop('checked', true);
 
                             }
 
                             $('#allowed_overlapping_minutes').val(response['setting']
-                                .allowed_overlapping_minutes);
-                            $('#break_time').val(response['setting'].break_time);
+                                ?.allowed_overlapping_minutes);
+                            $('#break_time').val(response['setting']?.break_time);
 
-                            $('#exclude_service_id').val(JSON.parse(response['setting'].exclude_services))
-                                .trigger(
-                                    'change');
-                            $('#single_line_service_id').val(JSON.parse(response['setting']
-                                    .single_line_services))
-                                .trigger('change');
-                            $('#assigned_service_id').val(response['setting'].assigned_services).trigger(
-                                'change');
+                            if (response['setting']?.exclude_services) {
+                                $('#exclude_service_id').val(JSON.parse(response['setting']
+                                        ?.exclude_services))
+                                    .trigger(
+                                        'change');
+                            }
 
-                            $('#break_type').val(response['setting'].break_type).trigger('change');
+                            if (response['setting']
+                                ?.single_line_services) {
+                                $('#single_line_service_id').val(JSON.parse(response['setting']
+                                        ?.single_line_services))
+                                    .trigger('change');
+                            }
 
-                            if (response['setting'].flight_group == 1) {
+                            if (response['setting']?.assigned_services) {
+                                $('#assigned_service_id').val(response['setting'].assigned_services)
+                                    .trigger(
+                                        'change');
+
+                            }
+
+                            if (response['setting']?.break_type) {
+
+                                $('#break_type').val(response['setting'].break_type).trigger('change');
+                            }
+
+                            if (response['setting']?.flight_group == 1) {
                                 $('#group_flight_yes').prop('checked', true)
-                            } else if (response['setting'].flight_group == 0) {
+                            } else if (response['setting']?.flight_group == 0) {
                                 $('#group_flight_no').prop('checked', true)
 
                             }
 
-                            if (response['setting'].reporting_type == 'all_slas') {
-                                $('#reporting_start_of_duty').val(response['setting'].reporting_minutes);
+                            if (response['setting']?.reporting_type == 'all_slas') {
+                                $('#reporting_start_of_duty').val(response['setting']?.reporting_minutes);
                                 $('#reporting_time_variance_duty').prop('checked', true)
-                            } else if (response['setting'].reporting_type == 'by_sla') {
-                                const dataObject = JSON.parse(response['setting'].reporting_slas);
+                            } else if (response['setting']?.reporting_type == 'by_sla') {
+                                const dataObject = response['setting']?.reporting_slas ? JSON.parse(
+                                    response['setting']?.reporting_slas) : {};
                                 const entries = Object.entries(dataObject);
 
                                 entries.forEach(function(item) {
@@ -1071,14 +1087,15 @@
                                 $('#reporting_time_variance_default').prop('checked', true)
                             }
 
-                            ReportingTimeInitialize(response['setting'].reporting_type)
+                            ReportingTimeInitialize(response['setting']?.reporting_type)
 
 
-                            if (response['setting'].release_type == 'all_slas') {
-                                $('#release_start_of_duty').val(response['setting'].release_minutes);
+                            if (response['setting']?.release_type == 'all_slas') {
+                                $('#release_start_of_duty').val(response['setting']?.release_minutes);
                                 $('#release_time_variance_duty').prop('checked', true)
-                            } else if (response['setting'].release_type == 'by_sla') {
-                                const dataObject = JSON.parse(response['setting'].release_slas);
+                            } else if (response['setting']?.release_type == 'by_sla') {
+                                const dataObject = response['setting']?.release_slas ? JSON.parse(response[
+                                    'setting']?.release_slas) : {};
                                 const entries = Object.entries(dataObject);
 
                                 entries.forEach(function(item) {
@@ -1109,24 +1126,24 @@
                             }
 
 
-                            ReleaseTimeInitialize(response['setting'].release_type)
+                            ReleaseTimeInitialize(response['setting']?.release_type)
 
 
-                            if (response['setting'].department_type == 'by_staff') {
+                            if (response['setting']?.department_type == 'by_staff') {
                                 $('#department_type_staff').prop('checked', true)
-                            } else if (response['setting'].department_type == 'by_sla') {
+                            } else if (response['setting']?.department_type == 'by_sla') {
                                 $('#department_type_sla').prop('checked', true)
 
                             }
 
-                            if (response['setting'].airline_type == 'with_staff') {
+                            if (response['setting']?.airline_type == 'with_staff') {
                                 $('#airline_type_with_staff').prop('checked', true)
-                            } else if (response['setting'].airline_type == 'without_staff') {
+                            } else if (response['setting']?.airline_type == 'without_staff') {
                                 $('#airline_type_without_staff').prop('checked', true)
 
                             }
 
-                            if (response['setting'].terminal_setting == 1) {
+                            if (response['setting']?.terminal_setting == 1) {
                                 $('#terminal_setting').prop('checked', true)
                             } else {
                                 $('#terminal_setting').prop('checked', false)
@@ -1193,6 +1210,14 @@
                     fromSelect.empty();
                     toSelect.empty();
 
+                    fromSelect.append($('<option>', {
+                        value: "",
+                        text: "Select Terminal"
+                    }));
+                    toSelect.append($('<option>', {
+                        value: "",
+                        text: "Select Terminal"
+                    }));
                     airportTerminals.forEach(function(terminal) {
                         fromSelect.append($('<option>', {
                             value: terminal,

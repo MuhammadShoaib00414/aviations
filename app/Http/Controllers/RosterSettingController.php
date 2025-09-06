@@ -236,15 +236,16 @@ class RosterSettingController extends Controller
             );
 
             TerminalDistance::whereIn('airport_id', [$airport])->delete();
-
-            if (isset($request->terminal_from)) {
+            if (isset($request->terminal_from) && !empty($request->terminal_from)) {
                 foreach ($request->terminal_from as $index => $terminal) {
-                    TerminalDistance::create([
-                        'airport_id' => $airport,
-                        'terminal_from' => $terminal,
-                        'terminal_to' => $request->terminal_to[$index],
-                        'distance' => $request->time[$index],
-                    ]);
+                    if ($terminal) {
+                        TerminalDistance::create([
+                            'airport_id' => $airport,
+                            'terminal_from' => $terminal,
+                            'terminal_to' => $request->terminal_to[$index],
+                            'distance' => $request->time[$index],
+                        ]);
+                    }
                 }
             }
         }
