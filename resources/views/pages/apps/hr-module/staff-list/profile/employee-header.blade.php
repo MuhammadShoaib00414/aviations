@@ -636,6 +636,17 @@
                 }, 1000);
 
             }
+            else if (lastSegment == 'permission_tab') {
+
+                 setTimeout(() => {
+                    const serviceTabButton = document.querySelector(
+                        '.nav-link.top-button[href="#permission"]');
+                    if (serviceTabButton) {
+                        serviceTabButton.click();
+                    }
+                }, 1000);
+
+            }
         });
     </script>
 

@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
+use App\Models\AirportTerminal;
 use App\Models\RosterSetting;
 use App\Models\ServiceGracePeriod;
 use App\Models\ServiceReleasePeriod;
+use App\Models\TerminalDistance;
 use App\Services\EmployeePermissionService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -36,9 +38,16 @@ class RosterSettingController extends Controller
 
     public function fetch(Request $request)
     {
+
+        $airportTerminals = AirportTerminal::whereIn('airport_id', [$request->airport_id])->pluck('terminal_name')->toArray();
+        $airportTerminalData = TerminalDistance::whereIn('airport_id', [$request->airport_id])->get();
         $setting = RosterSetting::where('airport_id', $request->airport_id)->first();
 
-        return response()->json($setting);
+        return response()->json([
+            'setting' => $setting,
+            'airportTerminals' => $airportTerminals,
+            'airportTerminalData' => $airportTerminalData,
+        ]);
     }
 
     public function store(Request $request)
@@ -123,6 +132,27 @@ class RosterSettingController extends Controller
             'release_time_sla_time.required_if' => 'Please provide SLA release times for the selected services.',
             'release_time_sla_time.*.required_if' => 'The release time is required when release time variance is start of SLA.',
         ]);
+
+        $validation->after(function ($validator) use ($request) {
+            $terminalFrom = $request->terminal_from ?? [];
+            $terminalTo = $request->terminal_to ?? [];
+
+            foreach ($terminalFrom as $index => $from) {
+                $to = $terminalTo[$index] ?? null;
+
+                if ($from && $to && $from === $to) {
+                    $validator->errors()->add(
+                        "terminal_from.$index",
+                        "Terminal from and terminal to cannot be the same for row " . ($index + 1)
+                    );
+                    $validator->errors()->add(
+                        "terminal_to.$index",
+                        "Terminal from and terminal to cannot be the same for row " . ($index + 1)
+                    );
+                }
+            }
+        });
+
         if ($validation->fails()) {
             $firstErrorMessage = $validation->errors()->first();
             Flasher::addError($firstErrorMessage);
@@ -132,6 +162,7 @@ class RosterSettingController extends Controller
                 'errors' => $validation->errors(),
             ]);
         }
+
         $data = [
             'allowed_gap' => $request->allowed_gap,
             'break_time' => $request->break_time,
@@ -146,6 +177,7 @@ class RosterSettingController extends Controller
             'flight_group' =>  $request->group_flight == "yes" ? true : false,
             'department_type' => $request->department_type,
             'airline_type' => $request->airline_type,
+            'terminal_setting' => $request->terminal_setting == "yes" ? true : false,
         ];
 
         if ($request->filled('reporting_time_variance')) {
@@ -202,6 +234,19 @@ class RosterSettingController extends Controller
                 ['airport_id' => $airport],
                 $data
             );
+
+            TerminalDistance::whereIn('airport_id', [$airport])->delete();
+
+            if (isset($request->terminal_from)) {
+                foreach ($request->terminal_from as $index => $terminal) {
+                    TerminalDistance::create([
+                        'airport_id' => $airport,
+                        'terminal_from' => $terminal,
+                        'terminal_to' => $request->terminal_to[$index],
+                        'distance' => $request->time[$index],
+                    ]);
+                }
+            }
         }
 
 

@@ -30,9 +30,8 @@ class RosterSetting extends Model
         'release_slas',
         'department_type',
         'airline_type',
+        'terminal_setting',
         'created_at',
         'updated_at'
     ];
-
-    
 }
