@@ -2411,7 +2411,13 @@
                                 );
                                 // toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
-                            }
+                            }else {
+                                 renderFlasher(
+                                     'error',
+                                     'Failed',
+                                     `${response.message}`
+                                 );
+                             }
                             activeElementSidebar = null;
                             MOVED_CAN_CALL_API_SIDEBAR = false;
                         },
