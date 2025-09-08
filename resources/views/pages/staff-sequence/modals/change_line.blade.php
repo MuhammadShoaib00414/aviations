@@ -43,7 +43,12 @@
                                 var airlines    = '';
                                 var airport     = jQuery('#airport').val();
                                 customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", response.message, 'Success');
+                                renderFlasher(
+                                    'success', // Type (success/error/warning/info)
+                                    'Success', // Title
+                                    response.message // Message
+                                );
+                                // toastr.success("Success", response.message, 'Success');
                         },
                         error: function (xhr) {
                             $('#loader').hide();
