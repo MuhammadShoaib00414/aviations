@@ -4507,39 +4507,99 @@ class StaffWatchController extends Controller
     public function employeeLineDrag(Request $request)
     {
         $request->validate([
-            'employee_id'        => 'required',
-            'line_id'            => 'required',
-            'date'               => 'required',
-            'airport_id'         => 'required',
+            'employee_id' => 'required',
+            'line_id'     => 'required',
+            'date'        => 'required',
+            'airport_id'  => 'required',
         ]);
-        $startDate              = Carbon::parse($request->get('date'));
-        $endDate                = Carbon::parse($request->get('date'));
-        $airport_id             = $request->get('airport_id');
-        $row                    = $request->get('line_id');
-        $employee_id            = $request->get('employee_id');
-
+    
+        $startDate   = Carbon::parse($request->get('date'));
+        $endDate     = Carbon::parse($request->get('date'));
+        $airport_id  = $request->get('airport_id');
+        $row         = $request->get('line_id');
+        $employee_id = $request->get('employee_id');
+    
+        // Get all services in the line
         $lines = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->where('row', $row)
             ->whereBetween('date', [$startDate, $endDate])
             ->get();
-        foreach ($lines as $key => $line) {
-            $airline_id = $line->airline_id;
-            $serviceMatch = Employee::where('id', $employee_id)
-                ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $line) {
-                    $query->where('airport_id', $airport_id)
-                        ->where('airline_id', $airline_id)
-                        ->where('service_id', $line->slaService->airlineSla->service_id);
-                })
-                ->exists();
-            if ($serviceMatch) {
-                StaffSequence::where('id', $line->id)
-                    ->update(['employee_id' => $employee_id, 'row' => 0]);
-            }
+    
+        if ($lines->isEmpty()) {
+            return response()->json(['success' => false, 'message' => 'No services found for this line.']);
         }
-        return response()->json(['success' => true, 'message' => 'Services attached. ']);
+    
+        // Collect all service IDs for this line
+        $serviceIds = $lines->map(function ($line) {
+            return $line->slaService->airlineSla->service_id ?? null;
+        })->filter()->unique();
+    
+        $airline_id = $lines->first()->airline_id;
+    
+        // Check if employee is authorized for ALL required services
+        $authorizedCount = Employee::where('id', $employee_id)
+            ->where('is_active', 1)
+            ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $serviceIds) {
+                $query->where('airport_id', $airport_id)
+                    ->where('airline_id', $airline_id)
+                    ->whereIn('service_id', $serviceIds);
+            })
+            ->withCount(['staffAirlineServices as matched_services' => function ($query) use ($airport_id, $airline_id, $serviceIds) {
+                $query->where('airport_id', $airport_id)
+                    ->where('airline_id', $airline_id)
+                    ->whereIn('service_id', $serviceIds);
+            }])
+            ->first();
+    
+        if (!$authorizedCount || $authorizedCount->matched_services < $serviceIds->count()) {
+            return response()->json(['success' => false, 'message' => 'Employee not authorized for services in this line.']);
+        }
+    
+        // If authorized → assign employee to all line services
+        foreach ($lines as $line) {
+            $line->update(['employee_id' => $employee_id, 'row' => 0]);
+        }
+    
+        return response()->json(['success' => true, 'message' => 'Services attached successfully.']);
     }
+    // public function employeeLineDrag(Request $request)
+    // {
+    //     $request->validate([
+    //         'employee_id'        => 'required',
+    //         'line_id'            => 'required',
+    //         'date'               => 'required',
+    //         'airport_id'         => 'required',
+    //     ]);
+    //     $startDate              = Carbon::parse($request->get('date'));
+    //     $endDate                = Carbon::parse($request->get('date'));
+    //     $airport_id             = $request->get('airport_id');
+    //     $row                    = $request->get('line_id');
+    //     $employee_id            = $request->get('employee_id');
+
+    //     $lines = StaffSequence::where('is_active', 1)
+    //         ->where('airport_id', $airport_id)
+    //         ->where('row', $row)
+    //         ->whereBetween('date', [$startDate, $endDate])
+    //         ->get();
+
+    //     foreach ($lines as $key => $line) {
+    //         $airline_id = $line->airline_id;
+    //         $serviceMatch = Employee::where('id', $employee_id)
+    //             ->where('is_active', 1)
+    //             ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $line) {
+    //                 $query->where('airport_id', $airport_id)
+    //                     ->where('airline_id', $airline_id)
+    //                     ->where('service_id', $line->slaService->airlineSla->service_id);
+    //             })
+    //             ->exists();
+    //         if ($serviceMatch) {
+    //             StaffSequence::where('id', $line->id)
+    //                 ->update(['employee_id' => $employee_id, 'row' => 0]);
+    //         }
+    //     }
+    //     return response()->json(['success' => true, 'message' => 'Services attached. ']);
+    // }
 
     public function staffRemoveSla(Request $request)
     {
@@ -4605,11 +4665,19 @@ class StaffWatchController extends Controller
     // }
     public function sequenceServiceDrag(Request $request)
     {
+        if($request->staff_sequences == 0){
+            return response()->json([
+                'success' => false,
+                'message' => 'Please Drag Staff To Line',
+            ]);
+        }
+
         $request->validate([
             'employee_id'     => 'required',
             'staff_sequences' => 'required|exists:staff_sequences,id',
             'row'             => 'nullable|integer',
         ]);
+        dd($request->all());
 
         $employee_id        = $request->get('employee_id');
         $staff_sequences_id = $request->get('staff_sequences');
