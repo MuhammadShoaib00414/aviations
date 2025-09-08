@@ -167,10 +167,10 @@
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
                         data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
-                        <option value="{{ $department->id }}" class="group-option">
-                            {{ $department->abbr }}
-                        </option>
-                    @endforeach
+                            <option value="{{ $department->id }}" class="group-option">
+                                {{ $department->abbr }}
+                            </option>
+                        @endforeach
                     </select>
                     <label class="user-label">Department</label>
                 </div>
@@ -419,7 +419,12 @@
                         console.log(response);
                     },
                     error: function(error) {
-                        toastr.error("Error", "Service Doesnot Match ", 'Error');
+                        renderFlasher(
+                            'error',
+                            'Error',
+                            "Service Doesnot Match "
+                        );
+                        // toastr.error("Error", "Service Doesnot Match ", 'Error');
                     }
                 });
                 var currentDate = new Date($('.dateFilter').val());
@@ -637,7 +642,12 @@
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
                             .message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        renderFlasher(
+                            'error',
+                            'Error',
+                            errorMessage
+                        );
+                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             } else if (prefix == 'employee') {
@@ -679,7 +689,12 @@
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
                             .message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        renderFlasher(
+                            'error',
+                            'Error',
+                            errorMessage
+                        );
+                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             }
@@ -729,10 +744,20 @@
                                 success: function(response) {
                                     if (response.success) {
                                         console.log("done");
-                                        toastr.success("Success", `${response.message}`,
-                                            'Success');
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            `${response.message}`
+                                        );
+                                        // toastr.success("Success", `${response.message}`,
+                                        //     'Success');
                                     } else {
-                                        toastr.error(`${response.message}`);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            `${response.message}`
+                                        );
+                                        // toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -741,7 +766,12 @@
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
-                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        `${xhr.responseJSON.message}`
+                                    );
+                                    // toastr.error(`${xhr.responseJSON.message}`);
                                     resetStaffClipboard();
                                     $('#loader').hide();
                                 }
@@ -809,7 +839,12 @@
                             user_email: "{{ auth()->user()->email }}"
                         },
                         success: function(data) {
-                            toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
+                            renderFlasher(
+                                'success',
+                                'Success',
+                                "Manual  Entry Added !"
+                            );
+                            // toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
                             var startDate = timeline.start;
                             var day = startDate.getDate();
                             var month = startDate.toLocaleString('default', {
@@ -821,7 +856,12 @@
                         }
                     });
                 } else {
-                    toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        "Please provide Message!"
+                    );
+                    // toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
                 }
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');

@@ -113,6 +113,7 @@
         border-width: 0 !important;
         padding: 0 !important;
     }
+
     .RT,
     div.timeline-frame div.RT {
         background: #e8c900 !important;
@@ -571,8 +572,10 @@
                 <p class="mb-0">Do you want to bring the existing roster or make a new roster?</p>
             </div>
             <div class="modal-footer justify-content-end p-4">
-                <button type="button" class="submitButton w-150px" id="bringRosterBtn">Bring Existing Roster</button>
-                <button type="button" class="submitButton submitButton-green w-125px" id="freshRosterBtn">Make New Roster</button>
+                <button type="button" class="submitButton w-150px" id="bringRosterBtn">Bring Existing
+                    Roster</button>
+                <button type="button" class="submitButton submitButton-green w-125px" id="freshRosterBtn">Make New
+                    Roster</button>
             </div>
         </div>
     </div>
@@ -805,7 +808,12 @@
                             $('#loader').hide();
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr.responseJSON.message : "Failed to add draff ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
@@ -840,7 +848,12 @@
                             $('#loader').hide();
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr.responseJSON.message : "Failed to add draff ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
@@ -886,7 +899,12 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON
                                 .message ?
                                 xhr.responseJSON.message : "Failed to publish roster";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 });
@@ -960,7 +978,12 @@
                             $('#loader').hide();
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr.responseJSON.message : "Failed to add draff ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
@@ -973,7 +996,12 @@
                 let date = $('.dateFilter').val();
 
                 if (!airport_id) {
-                    toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        "Please select an airport first"
+                    );
+                    // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
                     return;
                 }
 
@@ -1012,7 +1040,12 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON
                                 .message ?
                                 xhr.responseJSON.message : "Failed to add draft";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 });
@@ -1113,7 +1146,12 @@
                             $('#loader').hide();
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr.responseJSON.message : "Failed to add draff ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
@@ -1149,7 +1187,12 @@
                             $('#loader').hide();
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr.responseJSON.message : "Failed to add draff ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            renderFlasher(
+                                'error',
+                                'Error',
+                                errorMessage
+                            );
+                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
@@ -1598,7 +1641,12 @@
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
                             .message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        renderFlasher(
+                            'error',
+                            'Error',
+                            errorMessage
+                        );
+                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             } else if (prefix == 1) {
@@ -1640,7 +1688,12 @@
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
                             .message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        renderFlasher(
+                            'error',
+                            'Error',
+                            errorMessage
+                        );
+                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             }
@@ -1686,7 +1739,12 @@
                             user_email: "{{ auth()->user()->email }}"
                         },
                         success: function(data) {
-                            toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
+                            renderFlasher(
+                                'success',
+                                'Success',
+                                "Manual  Entry Added !"
+                            );
+                            // toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
                             var startDate = timeline.start;
                             var day = startDate.getDate();
                             var month = startDate.toLocaleString('default', {
@@ -1698,7 +1756,12 @@
                         }
                     });
                 } else {
-                    toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        "Please provide Message!"
+                    );
+                    // toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
                 }
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');
@@ -2062,10 +2125,15 @@
                                                         $('#loader').hide();
                                                     },
                                                     error: function() {
-                                                        toastr.error(
-                                                            "Error",
-                                                            "Service Doesnot Match",
-                                                            'Error');
+                                                        renderFlasher(
+                                                            'error',
+                                                            'Error',
+                                                            "Service Doesnot Match"
+                                                        );
+                                                        // toastr.error(
+                                                        //     "Error",
+                                                        //     "Service Doesnot Match",
+                                                        //     'Error');
                                                         $('#loader').hide();
                                                         $("#btn_go_to_date")
                                                             .click();
@@ -2089,7 +2157,12 @@
                                     }
                                 },
                                 error: function() {
-                                    toastr.error("Error", "Service Doesnot Match", 'Error');
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        "Service Doesnot Match"
+                                    );
+                                    // toastr.error("Error", "Service Doesnot Match", 'Error');
                                     $('#loader').hide();
                                     $("#btn_go_to_date").click();
                                 }
@@ -2331,7 +2404,12 @@
                                 var group_id = jQuery('#group_id').val();
 
                                 customMethod(inputDate, airlines, airport, group_id);
-                                toastr.success("Success", `${response.message}`, 'Success');
+                                renderFlasher(
+                                    'success',
+                                    'Success',
+                                    `${response.message}`
+                                );
+                                // toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
                             }
                             activeElementSidebar = null;
@@ -2468,10 +2546,20 @@
                                 success: function(response) {
                                     if (response.success) {
                                         console.log("done");
-                                        toastr.success("Success", `${response.message}`,
-                                            'Success');
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            `${response.message}`
+                                        );
+                                        // toastr.success("Success", `${response.message}`,
+                                        //     'Success');
                                     } else {
-                                        toastr.error(`${response.message}`);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            `${response.message}`
+                                        );
+                                        // toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -2480,7 +2568,12 @@
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
-                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        `${xhr.responseJSON.message}`
+                                    );
+                                    // toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
                                     $('#loader').hide();
                                 }
@@ -2509,10 +2602,20 @@
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
-                                        toastr.success("Success", `${response.message}`,
-                                            'Success');
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            `${response.message}`
+                                        );
+                                        // toastr.success("Success", `${response.message}`,
+                                        //     'Success');
                                     } else {
-                                        toastr.error(`${response.message}`);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            `${response.message}`
+                                        );
+                                        // toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -2521,7 +2624,12 @@
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
-                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        `${xhr.responseJSON.message}`
+                                    );
+                                    // toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
                                     $('#loader').hide();
                                 }

@@ -134,6 +134,28 @@ class RosterSettingController extends Controller
         ]);
 
         $validation->after(function ($validator) use ($request) {
+            foreach ($request->terminal_from as $index => $terminalFrom) {
+                $terminalTo = $request->terminal_to[$index] ?? null;
+                $distance = $request->time[$index] ?? null;
+
+                if ($terminalFrom && (!$terminalTo || !$distance)) {
+                    $validator->errors()->add("terminal_to.$index", 'Terminal to and time are required when terminal from is provided');
+                    $validator->errors()->add("time.$index", 'Terminal to and time are required when terminal from is provided');
+                }
+
+                if ($terminalTo && (!$terminalFrom || !$distance)) {
+                    $validator->errors()->add("terminal_from.$index", 'Terminal from and time are required when terminal to is provided');
+                    $validator->errors()->add("time.$index", 'Terminal from and time are required when terminal to is provided');
+                }
+
+                if ($distance && (!$terminalFrom || !$terminalTo)) {
+                    $validator->errors()->add("terminal_from.$index", 'Terminal from and terminal to are required when time is provided');
+                    $validator->errors()->add("terminal_to.$index", 'Terminal from and terminal to are required when time is provided');
+                }
+            }
+        });
+
+        $validation->after(function ($validator) use ($request) {
             $terminalFrom = $request->terminal_from ?? [];
             $terminalTo = $request->terminal_to ?? [];
 
@@ -162,6 +184,7 @@ class RosterSettingController extends Controller
                 'errors' => $validation->errors(),
             ]);
         }
+
 
         $data = [
             'allowed_gap' => $request->allowed_gap,

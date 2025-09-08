@@ -379,7 +379,7 @@
 
             .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
                 height: 11px !important;
-                margin-top:0px !important;
+                margin-top: 0px !important;
             }
 
             .h-15 {
@@ -485,11 +485,11 @@
             }
 
             .RT,
-    div.timeline-frame div.RT {
-        background: #e8c900 !important;
-        border-width: 0 !important;
-        padding: 0 !important;
-    }
+            div.timeline-frame div.RT {
+                background: #e8c900 !important;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -560,13 +560,12 @@
     <!-- Add new flight modal End -->
     @push('scripts')
         <script>
+            var selectedStaffIds = []
+            var isStaffEmployeeBox = false;
 
-var selectedStaffIds = []
-var isStaffEmployeeBox = false;
-
-function resetStaffClipboard() {
-    console.log("resetStaffClipboard")
-}
+            function resetStaffClipboard() {
+                console.log("resetStaffClipboard")
+            }
 
             function extractFlightID(inputString) {
                 const regex = /flight-(\d+)/;
@@ -664,7 +663,7 @@ function resetStaffClipboard() {
                             $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
 
-                            console.log("Cut: element ID:", dataId, selectedStaffIds );
+                            console.log("Cut: element ID:", dataId, selectedStaffIds);
                         }
 
 
@@ -680,7 +679,7 @@ function resetStaffClipboard() {
                             console.log("API called with IDs:", selectedStaffIds);
                             $('#loader').hide();
 
-                            if(isStaffEmployeeBox) {
+                            if (isStaffEmployeeBox) {
 
                                 let fromItemPayLoad = {
                                     isStaffEmployeeBox: isStaffEmployeeBox,
@@ -693,14 +692,24 @@ function resetStaffClipboard() {
                                 };
 
                                 $.ajax({
-                                    url: "{{url('api/staff-service-box-to-box')}}",
+                                    url: "{{ url('api/staff-service-box-to-box') }}",
                                     method: 'POST',
                                     data: pastePayload,
                                     success: function(response) {
                                         if (response.success) {
-                                            toastr.success("Success", `${response.message}`, 'Success');
+                                            renderFlasher(
+                                                'success',
+                                                'Success',
+                                                `${response.message}`
+                                            );
+                                            // toastr.success("Success", `${response.message}`, 'Success');
                                         } else {
-                                            toastr.error(`${response.message}`);
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                `${response.message}`
+                                            );
+                                            // toastr.error(`${response.message}`);
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -709,7 +718,12 @@ function resetStaffClipboard() {
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
-                                        toastr.error(`${xhr.responseJSON.message}`);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            `${xhr.responseJSON.message}`
+                                        );
+                                        // toastr.error(`${xhr.responseJSON.message}`);
                                         resetStaffClipboard();
                                         $('#loader').hide();
                                     }
@@ -773,7 +787,12 @@ function resetStaffClipboard() {
                                         var errorMessage = xhr.responseJSON && xhr.responseJSON
                                             .message ? xhr.responseJSON.message :
                                             "Failed to add Flight No ";
-                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
@@ -807,18 +826,38 @@ function resetStaffClipboard() {
                                         var errorMessage = xhr.responseJSON && xhr.responseJSON
                                             .message ? xhr.responseJSON.message :
                                             "Failed to add Flight No ";
-                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
                         }
                     },
                     items: {
-                        "view": { name: "View SLAs", icon: "paste" },
-                        "new": { name: "Assign Staff", icon: "add" },
-                        "cut": { name: "Cut", icon: "add" },
-                        "clear": { name: "Clear", icon: "add" },
-                        "paste": { name: "Paste", icon: "add" }
+                        "view": {
+                            name: "View SLAs",
+                            icon: "paste"
+                        },
+                        "new": {
+                            name: "Assign Staff",
+                            icon: "add"
+                        },
+                        "cut": {
+                            name: "Cut",
+                            icon: "add"
+                        },
+                        "clear": {
+                            name: "Clear",
+                            icon: "add"
+                        },
+                        "paste": {
+                            name: "Paste",
+                            icon: "add"
+                        }
                     }
                 });
 
@@ -830,7 +869,7 @@ function resetStaffClipboard() {
                     callback: function(key, opt, e) {
 
 
-                         console.log("clicked key", key);
+                        console.log("clicked key", key);
 
                         let dataElem = opt.$trigger
                         let childElem = opt.$trigger
@@ -843,10 +882,10 @@ function resetStaffClipboard() {
 
                             let isEmployee = childElem?.attr('data-item') == "employee";
 
-                            console.log("Paste action ids", selectedStaffIds, dataElem, isEmployee );
+                            console.log("Paste action ids", selectedStaffIds, dataElem, isEmployee);
 
 
-                            if(isEmployee) {
+                            if (isEmployee) {
 
                                 let fromItemPayLoad = {
                                     selectedStaffIds: selectedStaffIds,
@@ -862,15 +901,26 @@ function resetStaffClipboard() {
                                 };
 
                                 $.ajax({
-                                    url: "{{url('api/staff-box-to-box')}}",
+                                    url: "{{ url('api/staff-box-to-box') }}",
                                     method: 'POST',
                                     data: pastePayload,
                                     success: function(response) {
                                         if (response.success) {
                                             console.log("done");
-                                            toastr.success("Success", `${response.message}`, 'Success');
+                                            renderFlasher(
+                                                'success',
+                                                'Success',
+                                                `${response.message}`
+                                            );
+                                            // toastr.success("Success", `${response.message}`,
+                                            //     'Success');
                                         } else {
-                                            toastr.error(`${response.message}`);
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                `${response.message}`
+                                            );
+                                            // toastr.error(`${response.message}`);
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -879,7 +929,12 @@ function resetStaffClipboard() {
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
-                                        toastr.error(`${xhr.responseJSON.message}`);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            `${xhr.responseJSON.message}`
+                                        );
+                                        // toastr.error(`${xhr.responseJSON.message}`);
                                         resetStaffClipboard();
                                         $('#loader').hide();
                                     }
@@ -946,15 +1001,26 @@ function resetStaffClipboard() {
                                         var errorMessage = xhr.responseJSON && xhr.responseJSON
                                             .message ? xhr.responseJSON.message :
                                             "Failed to add Flight No ";
-                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
                         }
                     },
                     items: {
-                        "new": { name: "Assign flight", icon: "add" },
-                        "paste": { name: "Paste", icon: "add" }
+                        "new": {
+                            name: "Assign flight",
+                            icon: "add"
+                        },
+                        "paste": {
+                            name: "Paste",
+                            icon: "add"
+                        }
 
                     }
                 });
@@ -1019,7 +1085,12 @@ function resetStaffClipboard() {
                                         var errorMessage = xhr.responseJSON && xhr.responseJSON
                                             .message ? xhr.responseJSON.message :
                                             "Failed to add Flight No ";
-                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
@@ -1042,10 +1113,10 @@ function resetStaffClipboard() {
                                     var airport = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
                                     renderFlasher(
-                                    'success', // Type (success/error/warning/info)
-                                    'Staff Watch', // Title
-                                    'staff unassigned from Service' // Message
-                                  );
+                                        'success', // Type (success/error/warning/info)
+                                        'Staff Watch', // Title
+                                        'staff unassigned from Service' // Message
+                                    );
                                 },
                                 error: function(xhr) {
                                     $('#loader').hide();
@@ -1093,7 +1164,12 @@ function resetStaffClipboard() {
                                         var errorMessage = xhr.responseJSON && xhr.responseJSON
                                             .message ? xhr.responseJSON.message :
                                             "Failed to add Flight No ";
-                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
