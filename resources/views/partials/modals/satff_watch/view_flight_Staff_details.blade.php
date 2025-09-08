@@ -1,4 +1,4 @@
-a<style>
+<style>
     .not-available {
         background-color: #f16b6d !important;
     }
@@ -234,7 +234,7 @@ a<style>
                                 @endif
                             </span>
                             @php(
-    $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $rosterService?->service?->flight?->airline_id)->first(),
+    $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $rosterService?->service?->flight?->airline_id)->first()
 )
                             @if ($airline)
                                 @php($airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $airport_id)->first())
