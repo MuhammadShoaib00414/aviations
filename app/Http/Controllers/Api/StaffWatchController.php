@@ -10051,7 +10051,7 @@ class StaffWatchController extends Controller
 
             $totalRowSpan = $rowStartTime->diffInMinutes($rowEndTime);
 
-            if ($totalRowSpan < 390) {
+            if ($totalRowSpan < 360) {
                 continue; // Skip if total row time span is less than 6 hours
             }
 
