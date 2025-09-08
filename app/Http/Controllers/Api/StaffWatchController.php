@@ -4519,7 +4519,6 @@ class StaffWatchController extends Controller
         $row         = $request->get('line_id');
         $employee_id = $request->get('employee_id');
     
-        // Get all services in the line
         $lines = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->where('row', $row)
@@ -4530,14 +4529,12 @@ class StaffWatchController extends Controller
             return response()->json(['success' => false, 'message' => 'No services found for this line.']);
         }
     
-        // Collect all service IDs for this line
         $serviceIds = $lines->map(function ($line) {
             return $line->slaService->airlineSla->service_id ?? null;
         })->filter()->unique();
     
         $airline_id = $lines->first()->airline_id;
     
-        // Check if employee is authorized for ALL required services
         $authorizedCount = Employee::where('id', $employee_id)
             ->where('is_active', 1)
             ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $serviceIds) {
@@ -4556,7 +4553,6 @@ class StaffWatchController extends Controller
             return response()->json(['success' => false, 'message' => 'Employee not authorized for services in this line.']);
         }
     
-        // If authorized → assign employee to all line services
         foreach ($lines as $line) {
             $line->update(['employee_id' => $employee_id, 'row' => 0]);
         }
