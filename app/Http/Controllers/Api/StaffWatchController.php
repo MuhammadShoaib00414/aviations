@@ -4677,7 +4677,6 @@ class StaffWatchController extends Controller
             'staff_sequences' => 'required|exists:staff_sequences,id',
             'row'             => 'nullable|integer',
         ]);
-        dd($request->all());
 
         $employee_id        = $request->get('employee_id');
         $staff_sequences_id = $request->get('staff_sequences');
@@ -5018,6 +5017,7 @@ class StaffWatchController extends Controller
         if($terminal_setting){
             $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
         }
+        $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
 
         // $this->updateTotalHoursByRow($airportId, $date);
         // $this->GraceperiodeSlaBar($airportId, $date);
@@ -7458,7 +7458,7 @@ class StaffWatchController extends Controller
         $this->assignLofoInRowGapsWithinShift($airportId, $date, $department, $rosterSetting);
         // }
 
-        $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
+        // $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
 
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -10051,7 +10051,7 @@ class StaffWatchController extends Controller
 
             $totalRowSpan = $rowStartTime->diffInMinutes($rowEndTime);
 
-            if ($totalRowSpan < 360) {
+            if ($totalRowSpan < 390) {
                 continue; // Skip if total row time span is less than 6 hours
             }
 
