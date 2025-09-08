@@ -2380,6 +2380,7 @@
                 } 
 
                 let flightNo = $(this).find('select[name="flight_number_id_ms"]').val();
+                let timezone = $(this).find('select[name="timezone_ms"]').val();
 
                 // flight number / airport check
                 if (!flightNo) {
@@ -2406,14 +2407,14 @@
                     let std  = $(this).find('input[name="std_ms[]"]').val();
                     let sta  = $(this).find('input[name="sta_ms[]"]').val();
 
+                    if (!from)  errorMsg += "Start Date, ";
+                    if (!to)    errorMsg += "End Date, ";
+                    
                     let period = $(this).find('select.period').val();
                     if (!period || period.length === 0) {
-                        errorMsg += "Period, ";
+                        errorMsg += "Days, ";
                     }
 
-                    if (!from)  errorMsg += "From, ";
-                    if (!to)    errorMsg += "To, ";
-                    {{-- if (!period) errorMsg += "Period, "; --}}
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
                     

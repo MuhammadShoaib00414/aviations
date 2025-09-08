@@ -260,7 +260,15 @@
                             <div class="text-danger" id="error_airline_id_ms"></div>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-2">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="timezone_ms">Time<span class="text-danger">*</span></label>
+                            <select class="fs-8 h-25px input rounded" id="timezone_ms" name="timezone_ms">
+                                <option selected value="utc">UTC</option>
+                                <option value="local">Local</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="flight_number_id_ms">Flight No.<span class="text-danger" >*</span></label>
                             <div class="d-flex">
                                 <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="flight_number_id_ms" name="flight_number_id_ms">
@@ -311,19 +319,19 @@
 
                     <div class="d-flex flex-wrap gap-2 mb-2 multiple-rows">
                         <div class="flex-fill" style="width:65px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="from_ms">From<span class="text-danger" >*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="from_ms">Start Date<span class="text-danger" >*</span></label>
                             <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="from_ms[]" id="from_ms" type="text" />  
                             <div class="text-danger" id="error_from_ms"></div>
                         </div>
 
                         <div class="flex-fill" style="width:65px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="to_ms">To<span class="text-danger" >*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="to_ms">End Date<span class="text-danger" >*</span></label>
                             <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="to_ms[]" id="to_ms" type="text" />  
                             <div class="text-danger" id="error_from_ms"></div>
                         </div>
 
                         <div class="flex-fill" style="width:50px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="period">Period<span class="text-danger">*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="period">Days<span class="text-danger">*</span></label>
                             <select autocomplete="off" class="input rounded period" name="period[0][]"
                                 data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="period" multiple="multiple" data-control="select2">
                                 <option value="select-all" >All</option>

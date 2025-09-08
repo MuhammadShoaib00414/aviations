@@ -1881,6 +1881,8 @@ private function calculateFlightInfo($schedule)
             $flight_number = null;
             $flight_number_id = $request->flight_number_id_ms;
 
+            $timeZone = $request->timezone_ms;
+
             $new_flight_number = $request->flight_number_ms ?? null;
             $arrival_airport_id = $request->arrival_airport_id_ms ?? null;
             $departure_airport_id = $request->departure_airport_id_ms ?? null;
@@ -1917,6 +1919,10 @@ private function calculateFlightInfo($schedule)
             $departure_airport_id = $flight_number->departure_airport_id ?? null;
             $arrival_airport_id   = $flight_number->arrival_airport_id ?? null;
 
+            $departureAirportTZ    =   $flight_number?->departureAirport?->tz_database_time_zone;
+            $arrivalAirportTZ      =   $flight_number?->arrivalAirport?->tz_database_time_zone;
+
+
             $from             = $request->from_ms;
             $to               = $request->to_ms;
             $period           = $request->period;
@@ -1949,12 +1955,28 @@ private function calculateFlightInfo($schedule)
                             $stdParse = Carbon::parse("$flight_datetime $std_time");
                             $staParse = Carbon::parse("$flight_datetime $sta_time");
 
+                            if($timeZone == "local"){
+                                if (!empty($departureAirportTZ)) {
+                                    $flightDateTime = convertTimezone($stdParse, $departureAirportTZ, "UTC");
+                                    $stdParse = Carbon::parse("$flightDateTime");
+                                    $flight_datetime = Carbon::parse($flightDateTime)->format("Y-m-d");
+                                    $flight_day = (int) Carbon::parse($flightDateTime)->format('d');
+                                }
+
+                                if (!empty($arrivalAirportTZ)) {
+                                    $flightDateTime = convertTimezone($staParse, $arrivalAirportTZ, "UTC");
+                                    $staParse = Carbon::parse("$flightDateTime");
+                                }
+                            }
+
                             if ($staParse->lessThan($stdParse)) {
                                 $staParse->addDay();
                             }
 
                             $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                             $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+                            
+                            $scheduled_departure_time.'=='.$scheduled_arrival_time;
 
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
                                 ->where('flight_day', $flight_day)
