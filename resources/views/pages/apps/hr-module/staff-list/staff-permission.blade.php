@@ -99,9 +99,31 @@
             transform: rotate(1turn)
         }
     }
-     #sortableTableBody tr {
-                cursor: move;
-            }
+
+    #sortableTableBody tr,
+    .card-item {
+        cursor: move;
+    }
+
+.ui-sortable-placeholder {
+    background: #f8f9fa;
+    border-radius: 8px;
+    min-height: 120px;
+    border: 2px dashed #0d6efd;
+    visibility: visible !important;
+}
+.priority-cards{
+    border: 2px dashed #606163;
+}
+.ui-sortable-placeholder.col-lg-3 {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+}
+.ui-sortable-placeholder.col-lg-4 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}

@@ -1212,44 +1212,68 @@
                             width: "80px",
 
                         },
+                        // {
+                        //     data: "config_a",
+                        //     name: "config_a",
+                        //     className: "text-nowrap px-2",
+                        //     width: "60px",
+                        //     render: function(data, type, row) {
+                        //         return '<span class="editable-config" contenteditable="true" data-id="' +
+                        //             row.id + '" data-key="config_a">' + (data || '-') + '</span>';
+                        //     }
+                        // },
+                        // {
+                        //     data: "config_c",
+                        //     name: "config_c",
+                        //     className: "text-nowrap px-2",
+                        //     width: "60px",
+                        //     render: function(data, type, row) {
+                        //         return '<span class="editable-config" contenteditable="true" data-id="' +
+                        //             row.id + '" data-key="config_c">' + (data || '-') + '</span>';
+                        //     }
+                        // },
+                        // {
+                        //     data: "config_w",
+                        //     name: "config_w",
+                        //     className: "text-nowrap px-2",
+                        //     width: "60px",
+                        //     render: function(data, type, row) {
+                        //         return '<span class="editable-config" contenteditable="true" data-id="' +
+                        //             row.id + '" data-key="config_w">' + (data || '-') + '</span>';
+                        //     }
+                        // },
+                        // {
+                        //     data: "config_y",
+                        //     name: "config_y",
+                        //     className: "text-nowrap px-2",
+                        //     width: "60px",
+                        //     render: function(data, type, row) {
+                        //         return '<span class="editable-config" contenteditable="true" data-id="' +
+                        //             row.id + '" data-key="config_y">' + (data || '-') + '</span>';
+                        //     }
+                        // },
                         {
-                            data: "config_a",
-                            name: "config_a",
-                            className: "text-nowrap px-2",
-                            width: "60px",
-                            render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' +
-                                    row.id + '" data-key="config_a">' + (data || '-') + '</span>';
+                            "data": "config_a",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_a" data-id="${row.id}">${data}</span>`;
                             }
                         },
                         {
-                            data: "config_c",
-                            name: "config_c",
-                            className: "text-nowrap px-2",
-                            width: "60px",
-                            render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' +
-                                    row.id + '" data-key="config_c">' + (data || '-') + '</span>';
+                            "data": "config_c",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_c" data-id="${row.id}">${data}</span>`;
                             }
                         },
                         {
-                            data: "config_w",
-                            name: "config_w",
-                            className: "text-nowrap px-2",
-                            width: "60px",
-                            render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' +
-                                    row.id + '" data-key="config_w">' + (data || '-') + '</span>';
+                            "data": "config_w",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_w" data-id="${row.id}">${data}</span>`;
                             }
                         },
                         {
-                            data: "config_y",
-                            name: "config_y",
-                            className: "text-nowrap px-2",
-                            width: "60px",
-                            render: function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' +
-                                    row.id + '" data-key="config_y">' + (data || '-') + '</span>';
+                            "data": "config_y",
+                            "render": function(data, type, row) {
+                                return `<span class="editable-config" data-column="config_y" data-id="${row.id}">${data}</span>`;
                             }
                         },
                         {
@@ -1423,6 +1447,53 @@
                     var searchText = $(this).val();
 
                     AT_REGtable.search(searchText).draw();
+                });
+
+                $('#kt_table_aircraft_registration').on('click', '.editable-config', function() {
+                    var $span = $(this);
+                    var currentText = $span.text().trim();
+                    var currentValue = currentText.replace(/[^\d.-]/g, '');
+                    var column = $span.data('column');
+                    var id = $span.data('id');
+
+                    // Avoid multiple inputs
+                    if ($span.find('input').length) return;
+
+                    var $input = $(`
+                            <input type="text" class="input rounded w-40px px-2" value="${currentValue}">
+                        `);
+                    $span.html($input);
+                    $input.focus();
+
+                    $input.on('blur keydown', function(e) {
+                        if (e.type === 'blur' || e.key === 'Enter') {
+                            var newValue = $input.val().trim();
+
+                            // Ajax call to update the backend
+                            $.ajax({
+                                url: '/admin/aircraft_registration/update-config',
+                                type: 'POST',
+                                data: {
+                                    _token: $('meta[name="csrf-token"]').attr('content'),
+                                    id: id,
+                                    key: column,
+                                    value: newValue
+                                },
+                                success: function(response) {
+                                    if (response.success) {
+                                        $('#flash-message-container').html(response
+                                            .flasher);
+                                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                                    }
+
+                                },
+                                error: function(err) {
+                                    alert('Update failed');
+                                    $span.text(currentValue); // Revert on error
+                                }
+                            });
+                        }
+                    });
                 });
 
 
@@ -2526,38 +2597,38 @@
             });
 
             // Cofiguration Change
-            $('#kt_table_aircraft_registration').on('blur', '.editable-config', function() {
-                let $this = $(this);
-                let newValue = $this.text().trim();
-                let aircraftId = $this.data('id');
-                let fieldKey = $this.data('key');
+            {{--$('#kt_table_aircraft_registration').on('blur', '.editable-config', function() {--}}
+            {{--    let $this = $(this);--}}
+            {{--    let newValue = $this.text().trim();--}}
+            {{--    let aircraftId = $this.data('id');--}}
+            {{--    let fieldKey = $this.data('key');--}}
 
-                if (newValue === "") {
-                    alert("Field cannot be empty.");
-                    return;
-                }
+            {{--    if (newValue === "") {--}}
+            {{--        alert("Field cannot be empty.");--}}
+            {{--        return;--}}
+            {{--    }--}}
 
-                $.ajax({
-                    url: `/admin/aircraft_registration/update-config`,
-                    type: "POST",
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        id: aircraftId,
-                        key: fieldKey,
-                        value: newValue
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#flash-message-container').html(response.flasher);
-                        } else {
-                            alert("Failed to delete records.");
-                        }
-                    },
-                    error: function() {
-                        toastr.error("Server error");
-                    }
-                });
-            });
+            {{--    $.ajax({--}}
+            {{--        url: `/admin/aircraft_registration/update-config`,--}}
+            {{--        type: "POST",--}}
+            {{--        data: {--}}
+            {{--            _token: '{{ csrf_token() }}',--}}
+            {{--            id: aircraftId,--}}
+            {{--            key: fieldKey,--}}
+            {{--            value: newValue--}}
+            {{--        },--}}
+            {{--        success: function(response) {--}}
+            {{--            if (response.success) {--}}
+            {{--                $('#flash-message-container').html(response.flasher);--}}
+            {{--            } else {--}}
+            {{--                alert("Failed to delete records.");--}}
+            {{--            }--}}
+            {{--        },--}}
+            {{--        error: function() {--}}
+            {{--            toastr.error("Server error");--}}
+            {{--        }--}}
+            {{--    });--}}
+            {{--});--}}
         </script>
     @endpush
 </x-default-layout>

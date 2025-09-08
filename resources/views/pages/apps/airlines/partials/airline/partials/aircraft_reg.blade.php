@@ -1279,6 +1279,56 @@
                 $('.copyToClipboardAircraftReg').on('click', function() {
                     aircraftRegTable.button('.buttons-copy').trigger();
                 });
+
+
+                $('#kt_table_handling_aircraft_registration').on('click', '.config-edit.editable', function () {
+                    var $this = $(this);
+                    var currentValue = $this.data('value');
+                    var column = $this.data('column');
+                    var rowId = $this.data('id');
+
+                    // Create inline input
+                    var $input = $('<input type="text" class="input rounded px-2" />')
+                        .val(currentValue)
+                        .css('width', '40px');
+
+                    $this.replaceWith($input);
+                    $input.focus();
+
+                    // Save on blur / enter
+                    $input.on('blur keypress', function (e) {
+                        if (e.type === 'blur' || e.which === 13) {
+                            var newValue = $input.val();
+
+                            if (newValue === '-') {
+                                // Do nothing, reset back
+                                $input.replaceWith('<span class="config-edit editable" data-id="'+rowId+'" data-column="'+column+'" data-value="'+currentValue+'">'+ currentValue +'</span>');
+                                return;
+                            }
+
+                            $.ajax({
+                                url: '/admin/aircraft_registration/update-config',
+                                method: 'POST',
+                                data: {
+                                    id: rowId,
+                                    key: column,
+                                    value: newValue,
+                                    _token: $('meta[name="csrf-token"]').attr('content')
+                                },
+                                success: function (response) {
+                                    if (response.success) {
+                                        $('#flash-message-container').html(response.flasher);
+                                        $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
+                                    }
+                                },
+                                error: function () {
+                                    alert('Update failed');
+                                }
+                            });
+                        }
+                    });
+                });
+
                 $(document).on("click", "#other_operator", function() {
                     loadOtherOperators();
                 });

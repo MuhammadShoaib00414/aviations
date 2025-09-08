@@ -57,7 +57,7 @@
                     <input type="number" value="" name="maximum_duty_hours" id="maximum_duty_hours"
                         class="input rounded h-25px">
                 </div>
-               
+
             </div>
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
@@ -259,8 +259,10 @@
                 </div>
                 <div class="col-lg-2 col-sm-6 mb-3 mt-4">
                     <label class="fs-7 mb-1 ms-2" for="">Break Time (Mins)</label>
-                    <input name="break_time" type="number" value="" id="break_time" class="input rounded h-25px">
-                </div>
+                    <input name="break_time" type="number" value="" id="break_time"
+                        class="input rounded h-25px">
+
+                </div>
 
                 <div class="col-lg-4 col-sm-6 my-3">
                     <label class="fs-7 mb-0 ms-2" for="">Break Type</label><button
@@ -361,12 +363,13 @@
                     <label class="fs-7 mb-0 ms-2 d-block" for="">Group SLA / Flight</label>
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="group_flight" name="group_flight" type="radio"
+                            <input class="h-25px" id="group_flight_yes" name="group_flight" type="radio"
                                 value="yes">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio" value="no">
+                            <input class="h-25px" id="group_flight_no" name="group_flight" type="radio"
+                                value="no">
                             <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
                         </div>
                     </div>
@@ -382,12 +385,17 @@
                 <div class="col-lg-3 col-sm-6 my-3">
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By Staff</label>
+                            <input class="h-25px" id="department_type_staff" name="department_type" value="by_staff"
+                                type="radio">
+                            <label for="department_type_staff"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                Staff</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By SLA</label>
+                            <input class="h-25px" id="department_type_sla" name="department_type" value="by_sla"
+                                type="radio">
+                            <label for="department_type_sla" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                SLA</label>
                         </div>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
@@ -402,19 +410,71 @@
                 <div class="col-lg-6 col-sm-6 my-3">
                     <div class="d-flex ms-2" style="gap:15px;">
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">With Preffered Staff</label>
+                            <input class="h-25px" id="airline_type_with_staff" value="with_staff"
+                                name="airline_type" type="radio">
+                            <label for="airline_type_with_staff"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">With
+                                Preffered Staff</label>
                         </div>
                         <div class="d-flex">
-                            <input class="h-25px" id="" name="" type="radio">
-                            <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without Preffered Staff</label>
+                            <input class="h-25px" id="airline_type_without_staff" value="without_staff"
+                                name="airline_type" type="radio">
+                            <label for="airline_type_without_staff"
+                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without
+                                Preffered Staff</label>
                         </div>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
                 </div>
             </div>
         </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Terminal Setting</label>
+            </div>
+            <div class="col-lg-2 col-sm-6 my-3 d-flex align-items-center">
+                <input class="mt-5" id="terminal_setting" name="terminal_setting" value="yes" type="checkbox">
+                <label class="fs-5 mb-0 mt-3 text-nowrap" for="">Apply Terminal settings</label>
+            </div>
+            <div id="MainTerminalContainer">
+                <div class="row distance-row TerminalContainer">
+                    <div class="col-lg-3 col-sm-6 my-3">
+                        <label class="fs-7 mb-0 ms-2" for="">From</label>
+                        <select id="terminal_from" name="terminal_from[]" class="input rounded h-25px">
 
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 my-3">
+                        <label class="fs-7 mb-0 ms-2" for="">To</label>
+                        <select id="terminal_to" name="terminal_to[]" class="input rounded h-25px">
+
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 my-3">
+                        <label class="fs-7 mb-0 ms-2" for="">Time (MIns)</label>
+                        <input type="number" name="time[]" class="input rounded h-25px" value="">
+                    </div>
+                    <div class="col-1 mt-5 d-flex justify-content-center">
+                        <button type="button" class="button ms-1 border-0 bg-transparent add-terminal-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                <path
+                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="button border-0 bg-transparent px-0 remove-terminal-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </form>
 
     @push('scripts')
@@ -906,6 +966,8 @@
                     fetchAirportRosterSetting(airportId);
                 });
 
+                let AirportTerminal = [];
+
                 function fetchAirportRosterSetting(airportId) {
 
                     $.ajax({
@@ -937,42 +999,66 @@
                                 .remove();
                             StartReleaseTimeInitialize();
 
+                            $('#MainTerminalContainer').children(
+                                    '.TerminalContainer:not(:first)')
+                                .remove();
+
 
                             $('#selected_handling_airports').val([airportId]).multiselect('reload');
 
-                            $('#allowed_gap').val(response.allowed_gap);
-                            $('#minimum_duty_hours').val(response.minimum_duty_hours);
-                            $('#maximum_duty_hours').val(response.maximum_duty_hours);
-                            if (response.allowed_overlapping == 'yes') {
+                            $('#allowed_gap').val(response['setting']?.allowed_gap);
+                            $('#minimum_duty_hours').val(response['setting']?.minimum_duty_hours);
+                            $('#maximum_duty_hours').val(response['setting']?.maximum_duty_hours);
+                            if (response['setting']?.allowed_overlapping == 'yes') {
                                 $('#allowed_overlapping_yes').prop('checked', true);
-                            } else if (response.allowed_overlapping == 'no') {
+                            } else if (response['setting']?.allowed_overlapping == 'no') {
                                 $('#allowed_overlapping_no').prop('checked', true);
 
                             }
 
-                            $('#allowed_overlapping_minutes').val(response.allowed_overlapping_minutes);
-                            $('#break_time').val(response.break_time);
+                            $('#allowed_overlapping_minutes').val(response['setting']
+                                ?.allowed_overlapping_minutes);
+                            $('#break_time').val(response['setting']?.break_time);
 
-                            $('#exclude_service_id').val(JSON.parse(response.exclude_services)).trigger(
-                                'change');
-                            $('#single_line_service_id').val(JSON.parse(response.single_line_services))
-                                .trigger('change');
-                            $('#assigned_service_id').val(response.assigned_services).trigger('change');
+                            if (response['setting']?.exclude_services) {
+                                $('#exclude_service_id').val(JSON.parse(response['setting']
+                                        ?.exclude_services))
+                                    .trigger(
+                                        'change');
+                            }
 
-                            $('#break_type').val(response.break_type).trigger('change');
+                            if (response['setting']
+                                ?.single_line_services) {
+                                $('#single_line_service_id').val(JSON.parse(response['setting']
+                                        ?.single_line_services))
+                                    .trigger('change');
+                            }
 
-                            if (response.flight_group == 1) {
-                                $('#group_flight').prop('checked', true)
-                            } else {
-                                $('#group_flight').prop('checked', false)
+                            if (response['setting']?.assigned_services) {
+                                $('#assigned_service_id').val(response['setting'].assigned_services)
+                                    .trigger(
+                                        'change');
 
                             }
 
-                            if (response.reporting_type == 'all_slas') {
-                                $('#reporting_start_of_duty').val(response.reporting_minutes);
+                            if (response['setting']?.break_type) {
+
+                                $('#break_type').val(response['setting'].break_type).trigger('change');
+                            }
+
+                            if (response['setting']?.flight_group == 1) {
+                                $('#group_flight_yes').prop('checked', true)
+                            } else if (response['setting']?.flight_group == 0) {
+                                $('#group_flight_no').prop('checked', true)
+
+                            }
+
+                            if (response['setting']?.reporting_type == 'all_slas') {
+                                $('#reporting_start_of_duty').val(response['setting']?.reporting_minutes);
                                 $('#reporting_time_variance_duty').prop('checked', true)
-                            } else if (response.reporting_type == 'by_sla') {
-                                const dataObject = JSON.parse(response.reporting_slas);
+                            } else if (response['setting']?.reporting_type == 'by_sla') {
+                                const dataObject = response['setting']?.reporting_slas ? JSON.parse(
+                                    response['setting']?.reporting_slas) : {};
                                 const entries = Object.entries(dataObject);
 
                                 entries.forEach(function(item) {
@@ -1001,14 +1087,15 @@
                                 $('#reporting_time_variance_default').prop('checked', true)
                             }
 
-                            ReportingTimeInitialize(response.reporting_type)
+                            ReportingTimeInitialize(response['setting']?.reporting_type)
 
 
-                            if (response.release_type == 'all_slas') {
-                                $('#release_start_of_duty').val(response.release_minutes);
+                            if (response['setting']?.release_type == 'all_slas') {
+                                $('#release_start_of_duty').val(response['setting']?.release_minutes);
                                 $('#release_time_variance_duty').prop('checked', true)
-                            } else if (response.release_type == 'by_sla') {
-                                const dataObject = JSON.parse(response.release_slas);
+                            } else if (response['setting']?.release_type == 'by_sla') {
+                                const dataObject = response['setting']?.release_slas ? JSON.parse(response[
+                                    'setting']?.release_slas) : {};
                                 const entries = Object.entries(dataObject);
 
                                 entries.forEach(function(item) {
@@ -1039,9 +1126,48 @@
                             }
 
 
-                            ReleaseTimeInitialize(response.release_type)
+                            ReleaseTimeInitialize(response['setting']?.release_type)
 
 
+                            if (response['setting']?.department_type == 'by_staff') {
+                                $('#department_type_staff').prop('checked', true)
+                            } else if (response['setting']?.department_type == 'by_sla') {
+                                $('#department_type_sla').prop('checked', true)
+
+                            }
+
+                            if (response['setting']?.airline_type == 'with_staff') {
+                                $('#airline_type_with_staff').prop('checked', true)
+                            } else if (response['setting']?.airline_type == 'without_staff') {
+                                $('#airline_type_without_staff').prop('checked', true)
+
+                            }
+
+                            if (response['setting']?.terminal_setting == 1) {
+                                $('#terminal_setting').prop('checked', true)
+                            } else {
+                                $('#terminal_setting').prop('checked', false)
+
+                            }
+
+
+                            populateTerminalDropdowns(response['airportTerminals'])
+                            console.log(response['airportTerminalData'])
+                            if (response['airportTerminalData'] && response[
+                                    'airportTerminalData'].length > 0) {
+                                response['airportTerminalData'].forEach(function(terminalData, index) {
+                                    if (index > 0) {
+                                        cloneTerminalContainer(terminalData, response[
+                                            'airportTerminals']);
+                                    } else {
+                                        updateTerminalContainer($('.TerminalContainer')
+                                            .first(), terminalData, response['airportTerminals']
+                                        );
+                                    }
+                                });
+                            }
+
+                            AirportTerminal = response['airportTerminals'];
                         },
                         error: function(xhr) {
                             console.error("Error fetching airport fields:", xhr.responseText);
@@ -1049,6 +1175,78 @@
                     });
 
                 }
+
+                function cloneTerminalContainer(terminalData = null, airportTerminals = null) {
+                    var originalContainer = $('.TerminalContainer:first');
+                    var newContainer = originalContainer.clone();
+
+                    newContainer.removeAttr('id');
+                    newContainer.find('select, input').each(function() {
+                        var name = $(this).attr('name');
+                        $(this).attr('name', name);
+                    });
+
+                    newContainer.find('input[type="number"]').val('');
+
+                    $('#MainTerminalContainer').append(newContainer);
+
+                    populateSingleContainerDropdowns(newContainer, airportTerminals);
+
+                    if (terminalData) {
+                        updateTerminalContainer(newContainer, terminalData);
+                    }
+                }
+
+                function populateTerminalDropdowns(airportTerminals) {
+                    $('.TerminalContainer').each(function() {
+                        populateSingleContainerDropdowns($(this), airportTerminals);
+                    });
+                }
+
+                function populateSingleContainerDropdowns(container, airportTerminals) {
+                    var fromSelect = container.find('select[name="terminal_from[]"]');
+                    var toSelect = container.find('select[name="terminal_to[]"]');
+
+                    fromSelect.empty();
+                    toSelect.empty();
+
+                    fromSelect.append($('<option>', {
+                        value: "",
+                        text: "Select Terminal"
+                    }));
+                    toSelect.append($('<option>', {
+                        value: "",
+                        text: "Select Terminal"
+                    }));
+                    airportTerminals.forEach(function(terminal) {
+                        fromSelect.append($('<option>', {
+                            value: terminal,
+                            text: terminal
+                        }));
+
+                        toSelect.append($('<option>', {
+                            value: terminal,
+                            text: terminal
+                        }));
+                    });
+                }
+
+                function updateTerminalContainer(container, data, airportTerminals) {
+                    container.find('select[name="terminal_from[]"]').val(data.terminal_from);
+                    container.find('select[name="terminal_to[]"]').val(data.terminal_to);
+                    container.find('input[name="time[]"]').val(data.distance);
+                }
+
+                $(document).on('click', '.add-terminal-btn', function() {
+                    cloneTerminalContainer(null, AirportTerminal);
+                });
+
+                $(document).on('click', '.remove-terminal-btn',
+                    function() {
+                        if ($('.TerminalContainer').length > 1) {
+                            $(this).closest('.TerminalContainer').remove();
+                        }
+                    });
 
 
                 $('#roster-setting-form').on('submit', function(e) {

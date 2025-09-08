@@ -1,4 +1,4 @@
-<style>
+a<style>
     .not-available {
         background-color: #f16b6d !important;
     }
@@ -94,7 +94,7 @@
     .fc-direction-ltr .fc-daygrid-event.fc-event-end,
     .fc-direction-ltr .fc-daygrid-event.fc-event-start {
         margin: 0px !important;
-        height:11px;
+        height: 11px;
     }
 
     .editSla {
@@ -104,7 +104,8 @@
     .addSla {
         cursor: pointer;
     }
-    .duty-color{
+
+    .duty-color {
         background-color: rgb(193 245 172) !important;
     }
 </style>
@@ -216,8 +217,8 @@
                     data-flight_id="{{ $rosterService->service->flight->id ?? ($rosterService->flight_id ?? '') }}"
                     data-airline_id="{{ $rosterService->service->flight->airline_id ?? '' }}">
                     <h5 class="mb-0">
-                        {{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} -
-                        {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
+                        {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
+                        {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
                     <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info'}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
@@ -232,27 +233,24 @@
                                     O
                                 @endif
                             </span>
-                            @php($airline = app\Models\Admin\Airline::with([
-                                    'airlineHandlingAirports.airlineAirportTerminals',
-                                ])->where('id',$rosterService?->service?->flight?->airline_id)->first())
+                            @php(
+    $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $rosterService?->service?->flight?->airline_id)->first(),
+)
                             @if ($airline)
-
-                            @php( $airlineHandlingAirport = $airline->airlineHandlingAirports
-                                    ->where('airport_id', $airport_id)
-                                    ->first())
-                            @php( $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
-                                    @php(  $firstTerminal = $assignedTerminals->last())
-                                    @php($terminal_id = $firstTerminal->airport_terminal_id)
-                                    @php( $terminal = \App\Models\AirportTerminal::find($terminal_id))
-                                    @php(  $terminal_name = $terminal ? $terminal->terminal_name : null)
-                        @endif
+                                @php($airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $airport_id)->first())
+                                @php($assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
+                                @php($firstTerminal = $assignedTerminals->last())
+                                @php($terminal_id = $firstTerminal->airport_terminal_id)
+                                @php($terminal = \App\Models\AirportTerminal::find($terminal_id))
+                                @php($terminal_name = $terminal ? $terminal->terminal_name : null)
+                            @endif
 
                             <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
                         </span>
                         <span
                             class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? $rosterService->condition->abbr ?? 'RT') }}</span>
+                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'RT')) }}</span>
                     </div>
                     @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
                     @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
@@ -265,6 +263,11 @@
         @php($totaltime = timeformate(addTimes($times), false))
         @php($totaltime = timeformate(addTimes($times), false))
     @endif
+
+    <a target="_blank"
+        href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee_id), 'source' => 'roster_tab']) }}"
+        class="submitButton w-150px">Full Roster</a>
+
 </div>
 <div class="row">
     <div class="col-sm-12 mt-2">
@@ -399,7 +402,7 @@
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
-                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.textContent = item.leave_type;
                                     statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
@@ -408,10 +411,15 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_partially_available === 1) {
+                                    const data = JSON.parse(item
+                                        .partially_not_available)
                                     info.el.classList.add(
                                         'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent =
+                                        `${data['from']} - ${data['to']}`;
+
                                 }
                             }
                         });
@@ -424,6 +432,7 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
+                                statusElement.textContent = ''
                                 info.el.classList.add('duty-color');
                                 events.push({
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
@@ -502,8 +511,13 @@
                                 var errorMessage = xhr.responseJSON && xhr
                                     .responseJSON.message ? xhr.responseJSON
                                     .message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage,
-                                    MESSAGE_ERROR);
+                                renderFlasher(
+                                    'error',
+                                    'Error',
+                                    errorMessage
+                                );
+                                // toastr.error("Error", errorMessage,
+                                //     MESSAGE_ERROR);
                             }
                         });
                     },
@@ -557,7 +571,7 @@
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
-                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.textContent = item.leave_type;
                                     statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
@@ -566,10 +580,15 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_partially_available === 1) {
+                                    const data = JSON.parse(item
+                                        .partially_not_available)
+
                                     info.el.classList.add(
                                         'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent =
+                                        `${data['from']} - ${data['to']}`;
                                 }
                             }
                         });
@@ -579,6 +598,7 @@
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
+                                statusElement.textContent = ''
                                 info.el.classList.add('duty-color');
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
@@ -607,7 +627,7 @@
                             calendar2.addEventSource(events2);
                         }
                     },
-                                        dateClick: function(info) {
+                    dateClick: function(info) {
 
                         $('#loader').show()
                         let department_id = @json($department_id);
@@ -656,8 +676,13 @@
                                 var errorMessage = xhr.responseJSON && xhr
                                     .responseJSON.message ? xhr.responseJSON
                                     .message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage,
-                                    MESSAGE_ERROR);
+                                renderFlasher(
+                                    'error',
+                                    'Error',
+                                    errorMessage
+                                );
+                                // toastr.error("Error", errorMessage,
+                                //     MESSAGE_ERROR);
                             }
                         });
                     },
@@ -673,7 +698,12 @@
             error: function(xhr, status, error) {
                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
                     .message : "Failed to add Flight No ";
-                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                renderFlasher(
+                    'error',
+                    'Error',
+                    errorMessage
+                );
+                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
             }
         });
 
@@ -716,7 +746,12 @@
                     $('#loader').hide();
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                         .responseJSON.message : "Failed to add Flight No ";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        errorMessage
+                    );
+                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
         }
@@ -763,7 +798,12 @@
                     $('#loader').hide();
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                         .responseJSON.message : "Failed to add Flight No ";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        errorMessage
+                    );
+                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
         });
@@ -789,7 +829,12 @@
                     $('#loader').hide();
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                         .responseJSON.message : "Failed to add Flight No ";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    renderFlasher(
+                        'error',
+                        'Error',
+                        errorMessage
+                    );
+                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
         });

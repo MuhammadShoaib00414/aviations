@@ -1,11 +1,10 @@
 <x-default-layout>
-
     @section('title')
         Edit Service
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
 
     @section('breadcrumbs')
     @endsection
@@ -37,10 +36,19 @@
                             <label class="user-label">Name*</label>
                         </div>
                     </div>
-                      <div class="col-2">
+                    <div class="col-2">
                         <div class="input-group">
-                            <select  autocomplete="off" class="input rounded"
-                                value="" ></select>
+                            <select autocomplete="off" id="department_id" class="input rounded" name="department_id">
+                                <option value="">Select Department</option>
+                                @if ($departments->isNotEmpty())
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}"
+                                            {{ $service->department_id == $department->id ? 'selected' : '' }}>
+                                            {{ ucwords($department->name) }}</option>
+                                    @endforeach
+
+                                @endif
+                            </select>
                             <label class="user-label" for="">Department</label>
                         </div>
                     </div>
@@ -56,19 +64,19 @@
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 0 ? 'checked' : '' }}
                                 id="no" value="no">
-                                <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
-                            </div>
+                            <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
                         </div>
-                        <div class="col-2">
-                            <div class="input-group align-items-center">
-                                <label class="w-60px" for="color">Color*</label>
-                                <input type="color" name="color" id="color" value="{{ $service->color }}">
-                            </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="input-group align-items-center">
+                            <label class="w-60px" for="color">Color*</label>
+                            <input type="color" name="color" id="color" value="{{ $service->color }}">
                         </div>
+                    </div>
                     <div class="col-1 pe-0">
                         <button
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0 btnsla"
-                        type="button">Save Changes<i class="fa-save fa-solid"></i></button>
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0 btnsla"
+                            type="button">Save Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
 
@@ -83,15 +91,13 @@
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                         name="arrival_service" id="arrival_service_yes"
                                         {{ $service->arrival_service == 1 ? 'checked' : '' }} value="1">
-                                    <label class="form-check-label serviceLabel"
-                                        for="arrival_service_yes">Yes</label>
+                                    <label class="form-check-label serviceLabel" for="arrival_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                         name="arrival_service" id="arrival_service_no"
                                         {{ $service->arrival_service == 0 ? 'checked' : '' }} value="0">
-                                    <label class="form-check-label serviceLabel"
-                                        for="arrival_service_no">No</label>
+                                    <label class="form-check-label serviceLabel" for="arrival_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -106,8 +112,9 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input type="number" name="arr_report_time" value="{{ $service->arr_report_time }}"
-                                        id="arr_report_time" autocomplete="off" min="0"
+                                    <input type="number" name="arr_report_time"
+                                        value="{{ $service->arr_report_time }}" id="arr_report_time"
+                                        autocomplete="off" min="0"
                                         class="input  rounded-start rounded-0 h-25px w-60px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
                                         for="arr_report_time">
@@ -297,7 +304,8 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" {{ $service->departure_service == 1 ? 'checked' : '' }}
+                                        name="departure_service"
+                                        {{ $service->departure_service == 1 ? 'checked' : '' }}
                                         id="departure_service_yes" value="1">
                                     <label class="form-check-label serviceLabel"
                                         for="departure_service_yes">Yes</label>
@@ -307,8 +315,7 @@
                                         name="departure_service"
                                         {{ $service->departure_service == 0 ? 'checked' : '' }}id="departure_service_no"
                                         value="0">
-                                    <label class="form-check-label serviceLabel"
-                                        for="departure_service_no">No</label>
+                                    <label class="form-check-label serviceLabel" for="departure_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -414,6 +421,12 @@
                 time_24hr: true,
             });
             $(document).ready(function() {
+
+                $('#department_id').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                
                 // Assuming you've passed the service data to the view and it's available in the $service variable
                 // var serviceData = {!! json_encode($service) !!};
 
