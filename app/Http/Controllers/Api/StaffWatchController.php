@@ -4012,7 +4012,7 @@ class StaffWatchController extends Controller
             ->groupBy('row')
             ->orderBy('row')
             ->get();
-        $employees = Employee::where('is_active', 1)->get();
+        $employees = Employee::where('is_active', 1)->where('airport_id',$airport_id)->get();
         return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id', 'employees', 'employee_id', 'airport_id', 'add_line'));
     }
 
