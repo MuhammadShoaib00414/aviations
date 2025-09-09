@@ -1627,11 +1627,12 @@ private function calculateFlightInfo($schedule)
         // }
         // $aircrafts  = $aircraftsQ->orderBy('name', 'asc')
         //     ->get();
-
+        $flight_types = \App\Models\Admin\Flighttype::all();
         $data   =   [
             "airline_id"        =>  $airline_id,
             "airlines"          =>  $airlines,
             "airports"          =>  $airports,
+            "flight_types"      =>  $flight_types,
             // "aircraft_types"    =>  $aircraftTypes,
             // "flight_numbers"    =>  $flight_numbers,
         ];
@@ -1641,7 +1642,6 @@ private function calculateFlightInfo($schedule)
 
     public function addFlightFromPopup(Request $request)
     {
-        // return $request->all();
         // Validation
         $validator = Validator::make($request->all(), [
             'airline_id_main' => ['required'],
@@ -1662,6 +1662,7 @@ private function calculateFlightInfo($schedule)
             if (!$airline) {
                 return ajax_form_response('Invalid airline.', false, 'error_exception');
             }
+            $timeZone = $request->timezone_mc;
 
             // --- Get / Create Flight Number ---
             $flight_number = null;
@@ -1700,6 +1701,9 @@ private function calculateFlightInfo($schedule)
                 return ajax_form_response("Flight number not created.", false, 'error_exception');
             }
 
+            $departureAirportTZ    =   $flight_number?->departureAirport?->tz_database_time_zone;
+            $arrivalAirportTZ      =   $flight_number?->arrivalAirport?->tz_database_time_zone;
+
             // --- Create Flights for Dates ---
             $departure_airport_id = $flight_number->departure_airport_id ?? null;
             $arrival_airport_id = $flight_number->arrival_airport_id ?? null;
@@ -1726,9 +1730,24 @@ private function calculateFlightInfo($schedule)
                 $stdParse = Carbon::parse("$flight_datetime $std_time");
                 $staParse = Carbon::parse("$flight_datetime $sta_time");
 
+                if($timeZone == "local"){
+                    if (!empty($departureAirportTZ)) {
+                        $flightDateTime = convertTimezone($stdParse, $departureAirportTZ, "UTC");
+                        $stdParse = Carbon::parse("$flightDateTime");
+                        $flight_datetime = Carbon::parse($flightDateTime)->format("Y-m-d");
+                        $flight_day = (int) Carbon::parse($flightDateTime)->format('d');
+                    }
+
+                    if (!empty($arrivalAirportTZ)) {
+                        $flightDateTime = convertTimezone($staParse, $arrivalAirportTZ, "UTC");
+                        $staParse = Carbon::parse("$flightDateTime");
+                    }
+                }
+
                 if ($staParse->lessThan($stdParse)) {
                     $staParse->addDay();
                 }
+
 
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
@@ -1757,7 +1776,7 @@ private function calculateFlightInfo($schedule)
                             'updated_at'               => now(),
                         ]);
 
-                        FlightSequences::where('flight_id',$flight_id)->update([
+                        $flightSequenceData = [
                             'airline_id'               => $airline->id,
                             'flight_date'              => $flight_datetime,
                             'flight_day'               => $flight_day,
@@ -1768,7 +1787,9 @@ private function calculateFlightInfo($schedule)
                             'departure_airport_id'     => $departure_airport_id,
                             'aircraft_type_id'         => $aircraftTypeId,
                             'aircraft_id'              => $aircraftId,
-                        ]);
+                        ];
+
+                        FlightSequences::where('flight_id',$flight_id)->update($flightSequenceData);
                         $updatedCount++;
                     }
                 } else {
