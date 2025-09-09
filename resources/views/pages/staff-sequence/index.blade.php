@@ -661,6 +661,10 @@
                             name: "View All SLA",
                             icon: "paste"
                         },
+                        "duplicate": {
+                            name: "Add Duplicate SLA",
+                            icon: "add"
+                        },
 
                         ...(isBreak ? {
                             "remove_break": {
@@ -741,6 +745,57 @@
                                             $("#viewStafffFormBody").html(data);
                                             $("#viewStaffModalMain").modal('show');
                                             $('#loader').hide();
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+
+                            if (key === "duplicate") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let airport_id = $('#airport').find(":selected").val();
+
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+                                    let airport_id = $('#airport').find(":selected").val()
+                                    
+                                    $.ajax({
+                                        url: "{{ url('api/add-duplicate-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
+                                            'airport_id': airport_id,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if(data.success){
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    "Duplicate SLA added"
+                                                );
+                                            }
+                                            else{
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+                                             
+
                                         },
                                         error: function(xhr, status, error) {
                                             $('#loader').hide();
