@@ -2663,12 +2663,12 @@ class StaffWatchController extends Controller
                             if ($roster_service_data->sla_id != null) {
                                 if ($roster_type == 'fresh') {
                                     $emp         = null;
-                                    $row         = null;
+                                    $rowNumber         = null;
                                 } else {
                                     $emp         = $roster_service_data->employee_id;
                                     // $row         = $roster_service_data->row;
-                                    $row         = null;
-                                }
+                                    // $rowNumber         = null;
+                                
                                 // if ($roster_services->isNotEmpty()) {
                                 //     dd($roster_services,$row);
                                 // }
@@ -2681,6 +2681,7 @@ class StaffWatchController extends Controller
                                 }
                                 $rowNumber = collect($empdetails)
                                 ->firstWhere('employee_id', $emp)['row'] ?? null;
+                            }
                                 $jsonDataEmp[] = [
                                     'date'                => $date,
                                     'employee_id'         => $emp,
