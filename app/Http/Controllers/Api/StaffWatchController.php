@@ -179,6 +179,7 @@ class StaffWatchController extends Controller
                     if ($roster_services) {
 
                         foreach ($roster_services as $roster_service) {
+
                             $terminals           = $roster_service;
                             $roster_service_data = $roster_service;
                             $roster_service      = $roster_service->rosterService;
@@ -849,12 +850,12 @@ class StaffWatchController extends Controller
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id)
                     ->whereNotNull('service_id');
             })
-            ->whereHas('staffAirports', function ($query) use ($airline_id, $airport_id) {
-                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id);
+            ->whereHas('staffAirports', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id);
             })
             ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
@@ -862,7 +863,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate', 'airport_id'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
 
     public function StaffPlanningFormPopup(Request $request)
@@ -1494,6 +1495,7 @@ class StaffWatchController extends Controller
             ->whereNotNull('row')
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
+            ->orderBy('sla_time_in')
             ->get();
 
         // dd($rosterSetting);
@@ -2597,7 +2599,6 @@ class StaffWatchController extends Controller
     }
     public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type = null, $rosterSetting = null)
     {
-
         $jsonDataEmp    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
 
@@ -2617,18 +2618,104 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->get();
 
-        $jsonDataEmp = $this->EmployeeJsonData($employees, $rosters, $group_id, $roster_type, $date, $airport_id);
+        foreach ($employees as $key => $employee) {
+            $roster_service = null;
 
+            // Roster Services
+            if ($rosters->count() > 0) {
+                foreach ($rosters as $roster) {
+                    $roster_services = RosterServiceClient::with('rosterService', 'rosterService.flight.aircraftType');
+                    if ($group_id) {
+                        $roster_services = $roster_services->where(function ($query) use ($group_id) {
+                            $query->whereHas('rosterService.slaService', function ($subQuery) use ($group_id) {
+                                $subQuery->where('group_id', $group_id);
+                            })
+                                ->orWhereHas('empService', function ($subQuery) use ($group_id) {
+                                    $subQuery->where('group_id', $group_id);
+                                });
+                        });
+                    }
+                    $roster_services = $roster_services->where(function ($query) use ($employee, $roster) {
+                        $query->where('employee_id', $employee->id)
+                            ->where('is_active', 1)
+                            ->where('roster_id', $roster->id)
+                            ->where('roster_type_id', '!=', 2);
+                    })
+                    ->get();
+                    if ($roster_services) {
+                        foreach ($roster_services as $roster_service) {
+                            $roster_service_data = $roster_service;
+                            $roster_service      = $roster_service->rosterService;
+                            $service             = $roster_service->slaService;
+                            $roster_flight       = $roster_service->flight;
+
+
+                            if ($roster_service_data->roster_type_id == 2) {
+                                $service         = $roster_service_data->empService;
+                                $roster_flight   = $roster_service_data->empflight;
+                            }
+
+
+
+                            $flight_info = $roster_flight->flight_info ?? '';
+                            if ($roster_service_data->sla_id != null) {
+                                if ($roster_type == 'fresh') {
+                                    $emp         = null;
+                                    $row         = null;
+                                } else {
+                                    $emp         = $roster_service_data->employee_id;
+                                    // $row         = $roster_service_data->row;
+                                    $row         = null;
+                                }
+                                // if ($roster_services->isNotEmpty()) {
+                                //     dd($roster_services,$row);
+                                // }
+                                // if (!in_array($emp, array_column($empdetails, 'employee_id'))) {
+                                //     $Currentrow++;
+                                //     $empdetails[] = [
+                                //         'employee_id' => $emp,
+                                //         'row'         => $Currentrow,
+                                //     ];
+                                // }
+                                // $rowNumber = collect($empdetails)
+                                // ->firstWhere('employee_id', $emp)['row'] ?? null;
+                                $jsonDataEmp[] = [
+                                    'date'                => $date,
+                                    'employee_id'         => $emp,
+                                    'row'                 => 0,
+                                    'sla_time_in'         => $roster_service_data->time_in,
+                                    'sla_time_out'        => $roster_service_data->time_out,
+                                    'sla_id'              => $roster_service_data->sla_id,
+                                    'airline_id'          => $roster_service_data->airline_id,
+                                    'flight_no'           => $flight_info,
+                                    'flight_id'           => $roster_service_data->flight_id,
+                                    'airport_id'          => $airport_id,
+                                    'dep_service'         => $roster_service_data->dep_service ?? 0,
+                                    'arr_service'         => $roster_service_data->arr_service ?? 0,
+                                    'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
+                                    'is_active'           => 1,
+                                    'created_at'          => now(),
+                                    'updated_at'          => now(),
+                                ];
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         $jsonData    = [];
         // if($roster_type == 'fresh'){
         StaffSequence::where('date', $date)->where('airport_id', $airport_id)->delete();
         // }
 
+
         if ($jsonDataEmp) {
             // dd($empdetails);
             StaffSequence::insert($jsonDataEmp);
             $this->generateBreaksForRows($airport_id, $date, null, 1, $rosterSetting);
+            $this->generateServicesRows($airport_id, $date, $rosterSetting);
+
             //  $this->updateTotalHoursByRow($airport_id, $date);
 
         }
@@ -2713,97 +2800,36 @@ class StaffWatchController extends Controller
             StaffSequence::insert($jsonData);
         }
     }
-    public function Employeejsondata($employees, $rosters, $group_id, $roster_type, $date, $airport_id){
-        $empdetails     = [];
-        $Currentrow     = 0;
-        foreach ($employees as $key => $employee) {
-            $roster_service = null;
 
-            // Roster Services
-            if ($rosters->count() > 0) {
-                foreach ($rosters as $roster) {
-                    $roster_services = RosterServiceClient::with('rosterService', 'rosterService.flight.aircraftType');
-                    if ($group_id) {
-                        $roster_services = $roster_services->where(function ($query) use ($group_id) {
-                            $query->whereHas('rosterService.slaService', function ($subQuery) use ($group_id) {
-                                $subQuery->where('group_id', $group_id);
-                            })
-                                ->orWhereHas('empService', function ($subQuery) use ($group_id) {
-                                    $subQuery->where('group_id', $group_id);
-                                });
-                        });
-                    }
-                    $roster_services = $roster_services->where(function ($query) use ($employee, $roster) {
-                        $query->where('employee_id', $employee->id)
-                            ->where('is_active', 1)
-                            ->where('roster_id', $roster->id)
-                            ->where('roster_type_id', '!=', 2);
-                    })
-                    ->get();
-                    if ($roster_services) {
-                        foreach ($roster_services as $roster_service) {
-                            $roster_service_data = $roster_service;
-                            $roster_service      = $roster_service->rosterService;
-                            $service             = $roster_service->slaService;
-                            $roster_flight       = $roster_service->flight;
-
-
-                            if ($roster_service_data->roster_type_id == 2) {
-                                $service         = $roster_service_data->empService;
-                                $roster_flight   = $roster_service_data->empflight;
-                            }
-
-
-
-                            $flight_info = $roster_flight->flight_info ?? '';
-                            if ($roster_service_data->sla_id != null) {
-                                if ($roster_type == 'fresh') {
-                                    $emp         = null;
-                                    $rowNumber         = null;
-                                } else {
-                                    $emp         = $roster_service_data->employee_id;
-                                    // $row         = $roster_service_data->row;
-                                    // $rowNumber         = null;
-                                
-                                // if ($roster_services->isNotEmpty()) {
-                                //     dd($roster_services,$row);
-                                // }
-                                if (!in_array($emp, array_column($empdetails, 'employee_id'))) {
-                                    $Currentrow++;
-                                    $empdetails[] = [
-                                        'employee_id' => $emp,
-                                        'row'         => $Currentrow,
-                                    ];
-                                }
-                                $rowNumber = collect($empdetails)
-                                ->firstWhere('employee_id', $emp)['row'] ?? null;
-                            }
-                                $jsonDataEmp[] = [
-                                    'date'                => $date,
-                                    'employee_id'         => $emp,
-                                    'row'                 => $rowNumber,
-                                    'sla_time_in'         => $roster_service_data->time_in,
-                                    'sla_time_out'        => $roster_service_data->time_out,
-                                    'sla_id'              => $roster_service_data->sla_id,
-                                    'airline_id'          => $roster_service_data->airline_id,
-                                    'flight_no'           => $flight_info,
-                                    'flight_id'           => $roster_service_data->flight_id,
-                                    'airport_id'          => $airport_id,
-                                    'dep_service'         => $roster_service_data->dep_service ?? 0,
-                                    'arr_service'         => $roster_service_data->arr_service ?? 0,
-                                    'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
-                                    'is_active'           => 1,
-                                    'created_at'          => now(),
-                                    'updated_at'          => now(),
-                                ];
-                            }
-                        }
-                    }
-                }
-            }
+    public function generateServicesRows($airport_id, $date, $rosterSetting)
+    {
+        $single_line_services = is_string($rosterSetting->single_line_services)
+            ? json_decode($rosterSetting->single_line_services, true)
+            : $rosterSetting->single_line_services;
+    
+        $slas = StaffSequence::where('airport_id', $airport_id)
+            ->whereDate('date', $date)
+            ->where('row', 0)
+            ->whereNotNull('sla_id')
+            ->with(['slaService.airlineSla'])
+            ->orderBy('sla_time_in')
+            ->get();
+    
+        $slas = $slas->filter(function ($sla) use ($single_line_services) {
+            return in_array($sla->slaService?->airlineSla?->service_id, $single_line_services);
+        });
+        $grouped = $slas->groupBy(fn($sla) => $sla->slaService?->airlineSla?->service_id);
+    
+        $rowCounter = 1;
+    
+        foreach ($grouped as $serviceId => $services) {
+            StaffSequence::whereIn('id', $services->pluck('id'))
+                ->update(['row' => $rowCounter]);
+            $rowCounter++;
         }
-        return $jsonDataEmp;
     }
+    
+    
 
     public function again($date, $airport_id, $rowCounter)
     {
@@ -4518,17 +4544,10 @@ class StaffWatchController extends Controller
         }
 
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting);
-        // $this->staffSequenceAutoAssign($airportId, $date, $department);
-        // $this->repackSlasFromTRC($airportId, $date, [37]);
-        // $this->updateShortRowsTo498($airportId, $date);
-        // $this->rowForEachSla($airportId, $date, $department);
-        // if (empty($department)) {
-        // Case 1: No department provided → Run twice
-        // 1st run: Normal (null department)
+
         $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting);
 
-        // 2nd run: Only for departments 75 and 36
-        // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
+        
         $singleLineSlas = $rosterSetting->single_line_services ?? 0;
         $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting);
         $assigned_services = $rosterSetting->assigned_services ?? 0;
@@ -4542,17 +4561,7 @@ class StaffWatchController extends Controller
         }
         $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
 
-        // $this->updateTotalHoursByRow($airportId, $date);
-        // $this->GraceperiodeSlaBar($airportId, $date);
-        // $this->EndGraceperiodeSlaBar($airportId, $date);
-        // $this->fitLeftData($airportId, $date, $department);
-        // $this->updateShortRowsTo498($airportId, $date);
-        // $this->rowForEachSla($airportId, $date, $department);
-        // } else {
-        //     // Case 2: Department provided → Normal single run
-        //     $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
-        // }
-        // }
+       
 
     }
 
@@ -6942,47 +6951,12 @@ class StaffWatchController extends Controller
             })
             ->whereNotNull('employee_id')
             ->exists();
-        // dd($request->all(),$formattedDate);
+            // dd($request->all(),$formattedDate);
         return response()->json([
             'exists' => $exists,
         ]);
     }
 
-    public function addDuplicateSLA(Request $request)
-    {
-
-        $request->validate([
-            'airport_id'        =>  'required|integer',
-            'staff_sequence_id' => 'required|integer',
-        ]);
-
-        $staff_sequence = StaffSequence::where('airport_id', $request->airport_id)
-            ->where('id', $request->staff_sequence_id)
-            ->first();
-
-        if ($staff_sequence == null) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Record Not Found',
-            ]);
-        }
-
-        $airportId = $staff_sequence->airport_id;
-        $date = $staff_sequence->date;
-
-        $duplicate = $staff_sequence->replicate();
-        $duplicate->save();
-
-
-        $this->updateTotalHoursByRow($airportId, $date);
-
-
-        return response()->json([
-            'status' => true,
-            'message' => 'SLA Duplicated Successfully',
-            'data' => $duplicate,
-        ]);
-    }
     public function nextAvailableRow($airportId, $date, $department, $airline_id)
     {
         $rowCount = StaffSequence::where('airport_id', $airportId)
@@ -9585,19 +9559,24 @@ class StaffWatchController extends Controller
     {
         $breakTime = $rosterSetting->break_time ?? 0;
 
-        $rows = StaffSequence::where('airport_id', $airportId)
+        $rows     = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row');
         if ($emp) {
-            $rows = $rows->whereNotNull('employee_id');
+            $rows = $rows->whereNotNull('employee_id')
+            ->orderBy('employee_id')
+            ->orderBy('sla_time_in')
+            ->whereNotIn('row', [498])
+            ->get()
+            ->groupBy(['employee_id']);
         } else {
-            $rows = $rows->whereNull('employee_id');
-        }
-        $rows     = $rows->whereNotIn('row', [498])
+            $rows = $rows->whereNull('employee_id')
             ->orderBy('row')
             ->orderBy('sla_time_in')
+            ->whereNotIn('row', [498])
             ->get()
             ->groupBy(['row']);
+        }
 
         foreach ($rows as $row => $slas) {
             // Skip entire row if any SLA has is_break = true
