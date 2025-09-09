@@ -996,69 +996,111 @@
                 let date = $('.dateFilter').val();
 
                 if (!airport_id) {
-                    renderFlasher(
-                        'error',
-                        'Error',
-                        "Please select an airport first"
-                    );
-                    // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+                    renderFlasher('error', 'Error', "Please select an airport first");
                     return;
                 }
 
-                $('#rosterConfirmModal').modal('show');
+                $('#loader').show();
 
-                $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
-                    let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+                // Step 1: Check if roster already exists
+                $.ajax({
+                    url: "{{ url('api/check-staff-sequence') }}",
+                    method: 'post',
+                    data: {
+                        'airport_id': airport_id,
+                        'group_id': group_id,
+                        'date': date,
+                        'airline_id': airline_id,
+                    },
+                    success: function(response) {
+                        $('#loader').hide();
 
-                    $('#rosterConfirmModal').modal('hide');
-                    $('#loader').show();
+                        if (response.exists) {
+                            // Step 2: If roster exists → show modal (ask user: bring or fresh)
+                            $('#rosterConfirmModal').modal('show');
 
-                    $.ajax({
-                        url: "{{ url('api/staff-sequence-auto-generate') }}",
-                        method: 'post',
-                        data: {
-                            'airport_id': airport_id,
-                            'group_id': group_id,
-                            'date': date,
-                            'flight_group': flight_group,
-                            'airline_id': airline_id,
-                            'roster_type': roster_type,
-                        },
-                        success: function(data) {
-                            var inputDate = $(".dateFilter").val();
-                            var airlines = '';
-                            var airport = jQuery('#airport').val();
-                            var group_id = jQuery('#group_id').val();
+                            $('#bringRosterBtn, #freshRosterBtn').off('click').on('click',
+                                function() {
+                                    let roster_type = ($(this).attr('id') ===
+                                        'bringRosterBtn') ? 'bring' : 'fresh';
 
-                            customMethod(inputDate, airlines, airport, group_id);
-                            renderFlasher('success', 'Success',
-                                `Staff Planning has been generated successfully`);
-                            $('#loader').hide();
-                        },
-                        error: function(xhr) {
-                            $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                .message ?
-                                xhr.responseJSON.message : "Failed to add draft";
-                            renderFlasher(
-                                'error',
-                                'Error',
-                                errorMessage
-                            );
-                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    $('#rosterConfirmModal').modal('hide');
+                                    generateRoster(airport_id, airline_id, group_id,
+                                        flight_group, date, roster_type);
+                                });
+                        } else {
+                            // Step 3: No roster → directly create fresh roster
+                            generateRoster(airport_id, airline_id, group_id, flight_group, date,
+                                'fresh');
                         }
-                    });
+                    },
+                    error: function(xhr) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON?.message ??
+                        "Failed to check roster";
+                        renderFlasher('error', 'Error', errorMessage);
+                    }
                 });
             });
+
+            // Separate function for generating roster
+            function generateRoster(airport_id, airline_id, group_id, flight_group, date, roster_type) {
+                $('#loader').show();
+
+                $.ajax({
+                    url: "{{ url('api/staff-sequence-auto-generate') }}",
+                    method: 'post',
+                    data: {
+                        'airport_id': airport_id,
+                        'group_id': group_id,
+                        'date': date,
+                        'flight_group': flight_group,
+                        'airline_id': airline_id,
+                        'roster_type': roster_type,
+                    },
+                    success: function(data) {
+                        var inputDate = $(".dateFilter").val();
+                        var airlines = '';
+                        var airport = jQuery('#airport').val();
+                        var group_id = jQuery('#group_id').val();
+
+                        customMethod(inputDate, airlines, airport, group_id);
+                        renderFlasher('success', 'Success',
+                            `Staff Planning has been generated successfully`);
+                        $('#loader').hide();
+                    },
+                    error: function(xhr) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON?.message ?? "Failed to add draft";
+                        renderFlasher('error', 'Error', errorMessage);
+                    }
+                });
+            }
             // jQuery('#autoGenerate').on('click', function() {
             //     let airport_id = $('#airport').find(":selected").val();
             //     let airline_id = $('#airline').val();
             //     let group_id = jQuery('#group_id').val();
             //     let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
-
             //     let date = $('.dateFilter').val();
-            //     if (airport_id) {
-            //         $('#loader').show()
+
+            //     if (!airport_id) {
+            //         renderFlasher(
+            //             'error',
+            //             'Error',
+            //             "Please select an airport first"
+            //         );
+            //         // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
+            //         return;
+            //     }
+
+            //     $('#rosterConfirmModal').modal('show');
+
+            //     $('#bringRosterBtn, #freshRosterBtn').off('click').on('click', function() {
+            //         let roster_type = ($(this).attr('id') === 'bringRosterBtn') ? 'bring' : 'fresh';
+
+            //         $('#rosterConfirmModal').modal('hide');
+            //         $('#loader').show();
+
             //         $.ajax({
             //             url: "{{ url('api/staff-sequence-auto-generate') }}",
             //             method: 'post',
@@ -1068,6 +1110,7 @@
             //                 'date': date,
             //                 'flight_group': flight_group,
             //                 'airline_id': airline_id,
+            //                 'roster_type': roster_type,
             //             },
             //             success: function(data) {
             //                 var inputDate = $(".dateFilter").val();
@@ -1076,22 +1119,25 @@
             //                 var group_id = jQuery('#group_id').val();
 
             //                 customMethod(inputDate, airlines, airport, group_id);
-            //                 renderFlasher(
-            //                     'success', // Type (success/error/warning/info)
-            //                     'Success', // Title
-            //                     `Staff Planning has been generated successfully` // Message
-            //                 );
+            //                 renderFlasher('success', 'Success',
+            //                     `Staff Planning has been generated successfully`);
             //                 $('#loader').hide();
             //             },
-            //             error: function(xhr, status, error) {
+            //             error: function(xhr) {
             //                 $('#loader').hide();
-            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-            //                     xhr.responseJSON.message : "Failed to add draff ";
-            //                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            //                 var errorMessage = xhr.responseJSON && xhr.responseJSON
+            //                     .message ?
+            //                     xhr.responseJSON.message : "Failed to add draft";
+            //                 renderFlasher(
+            //                     'error',
+            //                     'Error',
+            //                     errorMessage
+            //                 );
             //             }
             //         });
-            //     }
+            //     });
             // });
+
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
@@ -2411,13 +2457,13 @@
                                 );
                                 // toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
-                            }else {
-                                 renderFlasher(
-                                     'error',
-                                     'Failed',
-                                     `${response.message}`
-                                 );
-                             }
+                            } else {
+                                renderFlasher(
+                                    'error',
+                                    'Failed',
+                                    `${response.message}`
+                                );
+                            }
                             activeElementSidebar = null;
                             MOVED_CAN_CALL_API_SIDEBAR = false;
                         },

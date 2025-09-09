@@ -4520,7 +4520,6 @@ class StaffWatchController extends Controller
         $row         = $request->get('line_id');
         $employee_id = $request->get('employee_id');
 
-        // Get all services in the line
         $lines = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->where('row', $row)
@@ -4531,14 +4530,12 @@ class StaffWatchController extends Controller
             return response()->json(['success' => false, 'message' => 'No services found for this line.']);
         }
 
-        // Collect all service IDs for this line
         $serviceIds = $lines->map(function ($line) {
             return $line->slaService->airlineSla->service_id ?? null;
         })->filter()->unique();
 
         $airline_id = $lines->first()->airline_id;
 
-        // Check if employee is authorized for ALL required services
         $authorizedCount = Employee::where('id', $employee_id)
             ->where('is_active', 1)
             ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $serviceIds) {
@@ -4557,7 +4554,6 @@ class StaffWatchController extends Controller
             return response()->json(['success' => false, 'message' => 'Employee not authorized for services in this line.']);
         }
 
-        // If authorized → assign employee to all line services
         foreach ($lines as $line) {
             $line->update(['employee_id' => $employee_id, 'row' => 0]);
         }
@@ -7405,6 +7401,27 @@ class StaffWatchController extends Controller
 
     //     return $conflict;
     // }
+    public function checkStaffRoster(Request $request)
+    {
+        $request->validate([
+            'airport_id' => 'required|integer',
+            'date'       => 'required|date',
+        ]);
+        $formattedDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+
+        $exists = RosterServiceClient::where('airport_id', $request->airport_id)
+            ->whereDate('date', $formattedDate)
+            ->when($request->airline_id, function ($q) use ($request) {
+                $q->where('airline_id', $request->airline_id);
+            })
+            ->whereNotNull('employee_id')
+            ->exists();
+            // dd($request->all(),$formattedDate);
+        return response()->json([
+            'exists' => $exists,
+        ]);
+    }
+
     public function nextAvailableRow($airportId, $date, $department, $airline_id)
     {
         $rowCount = StaffSequence::where('airport_id', $airportId)
