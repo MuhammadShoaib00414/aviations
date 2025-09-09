@@ -850,12 +850,12 @@ class StaffWatchController extends Controller
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
                 $query->where('airline_id', $airline_id)
                     ->whereNotNull('service_id');
             })
-            ->whereHas('staffAirports', function ($query) use ($airline_id) {
-                $query->where('airline_id', $airline_id);
+            ->whereHas('staffAirports', function ($query) use ($airline_id, $airport_id) {
+                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id);
             })
             ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
@@ -863,7 +863,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate', 'airport_id'));
     }
 
     public function StaffPlanningFormPopup(Request $request)
@@ -7427,12 +7427,47 @@ class StaffWatchController extends Controller
             })
             ->whereNotNull('employee_id')
             ->exists();
-            // dd($request->all(),$formattedDate);
+        // dd($request->all(),$formattedDate);
         return response()->json([
             'exists' => $exists,
         ]);
     }
 
+    public function addDuplicateSLA(Request $request)
+    {
+
+        $request->validate([
+            'airport_id'        =>  'required|integer',
+            'staff_sequence_id' => 'required|integer',
+        ]);
+
+        $staff_sequence = StaffSequence::where('airport_id', $request->airport_id)
+            ->where('id', $request->staff_sequence_id)
+            ->first();
+
+        if ($staff_sequence == null) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Record Not Found',
+            ]);
+        }
+
+        $airportId = $staff_sequence->airport_id;
+        $date = $staff_sequence->date;
+
+        $duplicate = $staff_sequence->replicate();
+        $duplicate->save();
+
+
+        $this->updateTotalHoursByRow($airportId, $date);
+
+
+        return response()->json([
+            'status' => true,
+            'message' => 'SLA Duplicated Successfully',
+            'data' => $duplicate,
+        ]);
+    }
     public function nextAvailableRow($airportId, $date, $department, $airline_id)
     {
         $rowCount = StaffSequence::where('airport_id', $airportId)
