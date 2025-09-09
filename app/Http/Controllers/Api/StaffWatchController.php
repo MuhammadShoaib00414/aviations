@@ -2439,7 +2439,7 @@ class StaffWatchController extends Controller
             $totalHours  = round($totalMinutes / 60, 2);
             $hours = $this->formatDecimalHoursToTime($totalHours);
 
-            $breakDuration = null;
+            $breakDuration = 00;
             $breakStart = null;
             $breakEnd = null;
 
@@ -2453,6 +2453,17 @@ class StaffWatchController extends Controller
                 $breakDuration = $breakStart->diffInMinutes($breakEnd);
             }
 
+            list($workHours, $workMinutes) = explode(':', $workingHours);
+            $breakMinutes = (int)$breakDuration;
+
+            $totalMinutes = ($workHours * 60) + $workMinutes - $breakMinutes;
+
+            $resultHours = floor($totalMinutes / 60);
+            $resultMinutes = $totalMinutes % 60;
+
+            $resultTime = sprintf("%02d:%02d", $resultHours, $resultMinutes);
+
+
             return response()->json([
                 'status' => 'success',
                 'message' => 'Row total hours calculated',
@@ -2461,7 +2472,7 @@ class StaffWatchController extends Controller
                 'end_time' => $endTime,
                 'total_hours' => $hours,
                 'total_gap'   => $GapTime,
-                'working_hour'   => $workingHours,
+                'working_hour'   => $resultTime,
                 'break_start' => $breakStart ? $breakStart->format('H:i') : null,
                 'break_end'   => $breakEnd ? $breakEnd->format('H:i') : null,
                 'break_minutes' => $breakDuration !== null ? (string)$breakDuration : null,
