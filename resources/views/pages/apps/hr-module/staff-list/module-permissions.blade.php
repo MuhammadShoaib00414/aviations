@@ -62,7 +62,7 @@
 
                                 <button type="submit" id="submitSelection"
                                     class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
-                                    Map
+                                    Allocate
                                     <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>
@@ -117,12 +117,10 @@
                                         <div>
                                             <div class="text-dark fw-semibold">
                                                 <div class="airline-option"
-                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
-                                                    <span
-                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
+                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
                                                     <span>|</span>
-                                                    <span
-                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
                                                     <span>|</span>
                                                     <span>{{ $item?->airline?->name ?? '' }}</span>
                                                 </div>
@@ -133,7 +131,7 @@
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
-                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
                                     </div>
                                 </div>
                             @endforeach
@@ -155,12 +153,10 @@
                                         <div>
                                             <div class="text-dark fw-semibold">
                                                 <div class="airline-option"
-                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
-                                                    <span
-                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
+                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
                                                     <span>|</span>
-                                                    <span
-                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
                                                     <span>|</span>
                                                     <span>{{ $item?->airline?->name ?? '' }}</span>
                                                 </div>
@@ -171,7 +167,7 @@
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
-                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
                                     </div>
                                 </div>
                             @endforeach
@@ -193,12 +189,10 @@
                                         <div>
                                             <div class="text-dark fw-semibold">
                                                 <div class="airline-option"
-                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
-                                                    <span
-                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
+                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
                                                     <span>|</span>
-                                                    <span
-                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
                                                     <span>|</span>
                                                     <span>{{ $item?->airline?->name ?? '' }}</span>
                                                 </div>
@@ -209,7 +203,7 @@
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
-                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
                                     </div>
                                 </div>
                             @endforeach
@@ -227,12 +221,10 @@
                                         <div>
                                             <div class="text-dark fw-semibold">
                                                 <div class="airline-option"
-                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
-                                                    <span
-                                                        class="airline-option-iata">{{ $item?->airline?->iata ?? '' }}</span>
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
+                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
                                                     <span>|</span>
-                                                    <span
-                                                        class="airline-option-icao">{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
                                                     <span>|</span>
                                                     <span>{{ $item?->airline?->name ?? '' }}</span>
                                                 </div>
@@ -243,7 +235,7 @@
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
-                                            class="btn btn-outline-danger btn-sm rounded px-3 deleteBtn AirportDeleteBtn">Delete</button>
+                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
                                     </div>
                                 </div>
                             @endforeach
@@ -347,8 +339,8 @@
             } else {
                 var $option = $(
                     '<div class="airline-option">' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span >' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span >' + option.element.dataset.icao + '</span> | ' +
                     option.text.split('|')[2].trim() +
                     '</div>'
                 );
@@ -449,7 +441,8 @@
                         type: 'GET',
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
-                            window.location.href = "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
+                            window.location.href =
+                                "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
 
                         },
                         error: function() {
@@ -494,7 +487,8 @@
                                 $('#flash-message-container').html(flasherHtml);
                             });
 
-                            window.location.href = "{{ route('hr.profile.user', ["id" => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), "source" => 'permission_tab']) }}"
+                            window.location.href =
+                                "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
 
                             $('#airline-select').val(null).trigger(
                                 'change'); // Reset airline dropdown
