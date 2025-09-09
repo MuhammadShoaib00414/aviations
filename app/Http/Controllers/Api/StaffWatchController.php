@@ -124,7 +124,7 @@ class StaffWatchController extends Controller
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
-        $employees = Employee::with(['approvedLeaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
@@ -850,13 +850,12 @@ class StaffWatchController extends Controller
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id,$airport_id) {
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id)
-                    ->where('airport_id', $airport_id)
                     ->whereNotNull('service_id');
             })
-            ->whereHas('staffAirports', function ($query) use ($airline_id,$airport_id) {
-                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id);
+            ->whereHas('staffAirports', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id);
             })
             ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
@@ -864,7 +863,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate','airport_id'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
 
     public function StaffPlanningFormPopup(Request $request)
@@ -2601,7 +2600,7 @@ class StaffWatchController extends Controller
     {
 
         $jsonDataEmp    = [];
-
+        $empdetails     = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
 
         $rosters        = Roster::select('id', 'airport_id', 'status')->where('airport_id', $airport_id)
@@ -2619,6 +2618,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
             ->get();
+            $Currentrow = 0;
 
         foreach ($employees as $key => $employee) {
             $roster_service = null;
@@ -2643,8 +2643,7 @@ class StaffWatchController extends Controller
                             ->where('roster_id', $roster->id)
                             ->where('roster_type_id', '!=', 2);
                     })
-                        ->get();
-// dd($roster_services);
+                    ->get();
                     if ($roster_services) {
                         foreach ($roster_services as $roster_service) {
                             $roster_service_data = $roster_service;
@@ -2667,16 +2666,25 @@ class StaffWatchController extends Controller
                                     $row         = null;
                                 } else {
                                     $emp         = $roster_service_data->employee_id;
-                                    $row         = $roster_service_data->row;
+                                    // $row         = $roster_service_data->row;
+                                    $row         = null;
                                 }
                                 // if ($roster_services->isNotEmpty()) {
                                 //     dd($roster_services,$row);
                                 // }
-                                // $empdetails[]= [];
+                                if (!in_array($emp, array_column($empdetails, 'employee_id'))) {
+                                    $Currentrow++;
+                                    $empdetails[] = [
+                                        'employee_id' => $emp,
+                                        'row'         => $Currentrow,
+                                    ];
+                                }
+                                $rowNumber = collect($empdetails)
+                                ->firstWhere('employee_id', $emp)['row'] ?? null;
                                 $jsonDataEmp[] = [
                                     'date'                => $date,
                                     'employee_id'         => $emp,
-                                    'row'                 => $row,
+                                    'row'                 => $rowNumber,
                                     'sla_time_in'         => $roster_service_data->time_in,
                                     'sla_time_out'        => $roster_service_data->time_out,
                                     'sla_id'              => $roster_service_data->sla_id,
@@ -2704,6 +2712,7 @@ class StaffWatchController extends Controller
         // }
 
         if ($jsonDataEmp) {
+            // dd($empdetails);
             StaffSequence::insert($jsonDataEmp);
             $this->generateBreaksForRows($airport_id, $date, null, 1, $rosterSetting);
             //  $this->updateTotalHoursByRow($airport_id, $date);
