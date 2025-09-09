@@ -756,8 +756,8 @@
                         $('#wastageTime').text(response.total_gap + " mins");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.rest_period ? response.rest_period +
-                            " mins" : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
+                            " hrs" : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
