@@ -1642,6 +1642,7 @@ private function calculateFlightInfo($schedule)
 
     public function addFlightFromPopup(Request $request)
     {
+        // return $request->all();
         // Validation
         $validator = Validator::make($request->all(), [
             'airline_id_main' => ['required'],
@@ -1713,7 +1714,7 @@ private function calculateFlightInfo($schedule)
             $aircraft_type_id = $request->aircraft_type_id_main;
             $aircraft_id = $request->aircraft_id_main;
             $mc_flight_id = $request->mc_flight_id;
-
+            $svc_type_main =    $request->svc_type_main;
             $createdCount = 0;
             $updatedCount = 0;
 
@@ -1726,6 +1727,7 @@ private function calculateFlightInfo($schedule)
                 $sta_time = $sta[$k];
                 $aircraftTypeId = $aircraft_type_id[$k] ?? null;
                 $aircraftId     = $aircraft_id[$k] ?? null;
+                $flight_type_id = $svc_type_main[$k];
 
                 $stdParse = Carbon::parse("$flight_datetime $std_time");
                 $staParse = Carbon::parse("$flight_datetime $sta_time");
@@ -1748,7 +1750,6 @@ private function calculateFlightInfo($schedule)
                     $staParse->addDay();
                 }
 
-
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
                 if ($mc_flight_id[$k] > 0) {
@@ -1758,6 +1759,7 @@ private function calculateFlightInfo($schedule)
                         $flight->update([
                             'airline_id'               => $airline->id,
                             'master_id'                => $flight_number->id,
+                            'flight_type_id'            => $flight_type_id??null,
                             'flight_info'              => $flight_number->flight_info,
                             'flight_day'               => $flight_day,
                             'aircraft_type_id'         => $aircraftTypeId,

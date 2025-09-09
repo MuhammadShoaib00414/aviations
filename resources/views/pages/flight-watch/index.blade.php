@@ -1733,7 +1733,8 @@
                         url: "{{ route('flight-watch.addFlightFromPopup') }}",
                         data: form_fields,
                         success: function(data) {
-                            if (data.status == false) {
+                            console.log(data);
+                            {{-- if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     if (typeof renderFlasher === 'function') {
                                         renderFlasher('error', 'Failed', data.message);
@@ -1753,7 +1754,7 @@
                                 } else {
                                     toastr.success("", data.message, "");
                                 }
-                            }
+                            } --}}
 
                             $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                             $(".manualCreatedMainSubmitBtn").text('Submit');
