@@ -1745,7 +1745,7 @@ class StaffWatchController extends Controller
                         ->where('airport_id', $airport_id)
                         ->whereBetween('date', [$startDateOnly, $endDateOnly])
                         ->where('row', $roster_service->row)
-                        ->where('is_info', '!=', 1)
+                        // ->where('is_info', '!=', 1)
                         ->orderBy('sla_time_in')
                         ->get();
 
@@ -2168,7 +2168,7 @@ class StaffWatchController extends Controller
             'employee_id' => $service->employee_id ?? null,
             'is_break' => false,
             'is_travel' => false,
-            'is_info' => false
+            // 'is_info' => false
         ];
     }
 
@@ -2643,7 +2643,7 @@ class StaffWatchController extends Controller
                             ->where('roster_type_id', '!=', 2);
                     })
                         ->get();
-
+// dd($roster_services);
                     if ($roster_services) {
                         foreach ($roster_services as $roster_service) {
                             $roster_service_data = $roster_service;
@@ -2671,6 +2671,7 @@ class StaffWatchController extends Controller
                                 // if ($roster_services->isNotEmpty()) {
                                 //     dd($roster_services,$row);
                                 // }
+                                // $empdetails[]= [];
                                 $jsonDataEmp[] = [
                                     'date'                => $date,
                                     'employee_id'         => $emp,
@@ -4702,8 +4703,8 @@ class StaffWatchController extends Controller
                 'row'         => $rowAssigneIn ?? $staffSequence->row,
             ]);
 
-            $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
-            $this->updateTotalHoursByRow((string) $airport_id, $formattedDate);
+            // $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
+            // $this->updateTotalHoursByRow((string) $airport_id, $formattedDate);
 
 
             return response()->json([
@@ -4761,7 +4762,7 @@ class StaffWatchController extends Controller
             StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
 
             // Optional: Recalculate after reassigning
-            $this->updateTotalHoursByRow($airportId, $date);
+            // $this->updateTotalHoursByRow($airportId, $date);
             // $this->informationSlaBar($airportId, $date);
         }
 
@@ -7478,7 +7479,7 @@ class StaffWatchController extends Controller
         // $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
 
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
-        $this->updateTotalHoursByRow($airportId, $date);
+        // $this->updateTotalHoursByRow($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
@@ -8555,7 +8556,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->where('row', 498)
-            ->where('is_info', false)
+            // ->where('is_info', false)
             ->get();
 
         // Define service to row mappings
@@ -8623,7 +8624,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->where('row', 499)
-            ->where('is_info', false)
+            // ->where('is_info', false)
             ->get();
 
         // Define service to row mappings
@@ -12443,7 +12444,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', [498])
-            ->where('is_info', false)
+            // ->where('is_info', false)
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
@@ -12474,7 +12475,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', [498])
-            ->where('is_info', false)
+            // ->where('is_info', false)
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
@@ -12550,7 +12551,7 @@ class StaffWatchController extends Controller
                 'sla_time_in'       => $graceStartTime,
                 'sla_time_out'      => $graceEndTime,
                 'terminal_name'     => $sla->terminal_name,
-                'is_info'           => false,
+                // 'is_info'           => false,
                 'is_initial_grace'  => true,
                 'is_end_grace'      => false,
                 'is_active'         => true,
@@ -12567,7 +12568,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', [498])
-            ->where('is_info', false)
+            // ->where('is_info', false)
             ->orderBy('row')
             ->orderBy('sla_time_out')
             ->get()
@@ -12645,7 +12646,7 @@ class StaffWatchController extends Controller
                 'sla_time_in'       => $graceStartTime,
                 'sla_time_out'      => $graceEndTime,
                 'terminal_name'     => $sla->terminal_name,
-                'is_info'           => false,
+                // 'is_info'           => false,
                 'is_initial_grace'  => false,
                 'is_end_grace'      => true,
                 'is_active'         => true,
