@@ -1172,25 +1172,30 @@ class OTPNetworkController extends Controller
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
 
-                // if (!$actualTime || !$scheduledTime) {
-                //     $arrivalAirlineData[$airlineId]['other']++;
-                //     $arrivalAirlineData[$airlineId]['total_flights']++;
-                //     continue;
-                // }
+                 if (!$actualTime || !$scheduledTime) {
+//                     $arrivalAirlineData[$airlineId]['total_flights']++;
+//                     $arrivalAirlineData[$airlineId]['consolidated_15_min'] = $arrivalAirlineData[$airlineId]['within_15_min'] + $arrivalAirlineData[$airlineId]['on_time'];
+                     continue;
+                 }
 
+                if ($actualTime && $scheduledTime) {
 
-                $this->calculateAirlineTimeCategories(
-                    $actualTime,
-                    $scheduledTime,
-                    $arrivalAirlineData[$airlineId]['on_time'],
-                    $arrivalAirlineData[$airlineId]['within_15_min'],
-                    $arrivalAirlineData[$airlineId]['within_30_min'],
-                    $arrivalAirlineData[$airlineId]['within_60_min'],
-                    $arrivalAirlineData[$airlineId]['above_60_min']
-                );
+                    $this->calculateAirlineTimeCategories(
+                        $actualTime,
+                        $scheduledTime,
+                        $arrivalAirlineData[$airlineId]['on_time'],
+                        $arrivalAirlineData[$airlineId]['within_15_min'],
+                        $arrivalAirlineData[$airlineId]['within_30_min'],
+                        $arrivalAirlineData[$airlineId]['within_60_min'],
+                        $arrivalAirlineData[$airlineId]['above_60_min']
+                    );
 
-                $arrivalAirlineData[$airlineId]['total_flights']++;
-                $arrivalAirlineData[$airlineId]['consolidated_15_min'] = $arrivalAirlineData[$airlineId]['within_15_min'] + $arrivalAirlineData[$airlineId]['on_time'];
+                    $arrivalAirlineData[$airlineId]['total_flights']++;
+                    $arrivalAirlineData[$airlineId]['consolidated_15_min'] = $arrivalAirlineData[$airlineId]['within_15_min'] + $arrivalAirlineData[$airlineId]['on_time'];
+                }
+
+//                $arrivalAirlineData[$airlineId]['total_flights']++;
+//                $arrivalAirlineData[$airlineId]['consolidated_15_min'] = $arrivalAirlineData[$airlineId]['within_15_min'] + $arrivalAirlineData[$airlineId]['on_time'];
             }
         }
 
