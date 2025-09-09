@@ -62,7 +62,7 @@
 
                                 <button type="submit" id="submitSelection"
                                     class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
-                                    Map
+                                    Allocate
                                     <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>

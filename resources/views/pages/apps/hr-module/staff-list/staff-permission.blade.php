@@ -623,7 +623,7 @@
                 method: "POST",
                 data: {
                     _token: "{{ csrf_token() }}",
-                    role_id: role.id,
+                    role_id: role?.id,
                     employee_id: employee.id
                 },
                 success: function(response) {

@@ -124,7 +124,7 @@ class StaffWatchController extends Controller
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
+        $employees = Employee::with(['approvedLeaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
@@ -850,12 +850,13 @@ class StaffWatchController extends Controller
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id,$airport_id) {
                 $query->where('airline_id', $airline_id)
+                    ->where('airport_id', $airport_id)
                     ->whereNotNull('service_id');
             })
-            ->whereHas('staffAirports', function ($query) use ($airline_id) {
-                $query->where('airline_id', $airline_id);
+            ->whereHas('staffAirports', function ($query) use ($airline_id,$airport_id) {
+                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id);
             })
             ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
@@ -863,7 +864,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate','airport_id'));
     }
 
     public function StaffPlanningFormPopup(Request $request)
