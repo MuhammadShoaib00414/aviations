@@ -526,7 +526,21 @@ class FlightController extends Controller
             ? Carbon::parse($request->to_date)->endOfDay()
             : now()->endOfDay();
 
-        $query->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+         $type = $request->type;
+            if ($type === 'departure_airport_id') {
+                $query->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+            } elseif ($type === 'arrival_airport_id') {
+                $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+            } else {
+                $query->where(function ($q) use ($startDate, $endDate) {
+                    $q->whereBetween('scheduled_departure_time', [$startDate, $endDate])
+                    ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                });
+            }
+
+
+
+//        $query->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
     }
 
     private function formatMessages($messages)

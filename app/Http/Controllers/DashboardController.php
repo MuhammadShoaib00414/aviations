@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Safety;
 use App\Models\HRM\Leave;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Models\Admin\Flight;
 use App\Models\Announcement;
@@ -443,6 +444,7 @@ class DashboardController extends Controller
         $handlingAirportIds = $handlingAirports->keys()->toArray();
 
 
+
         // Fetch active flights within the date range
         // $flightData = Flight::where('status', 'Active')
         //     ->whereNotNull('airline_id')
@@ -502,12 +504,14 @@ class DashboardController extends Controller
                     });
             })
 
-            ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+            ->get(['id','flight_info','departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
         //        //OTP By Airline - Arrival
         $arrivalAirlineData = [];
 
         foreach ($flightData as $flight) {
+
+
             $airlineId = $flight->airline_id;
             $arrivalAirportId = $flight->arrival_airport_id;
 
@@ -523,10 +527,18 @@ class DashboardController extends Controller
             }
 
             if (in_array($arrivalAirportId, $handlingAirportIds)) {
+
+                    if (!$flight->ata || !$flight->sta) {
+//                        Log::info("Skipping flight ID: {$flight->id} {$flight->flight_info} because ATA/STA is null", [
+//                            'ata' => $flight->ata,
+//                            'sta' => $flight->sta,
+//                        ]);
+                        continue; // skip this flight
+
+                    }
+
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-
-
 
 
                 $this->calculateAirlineTimeCategories(
@@ -548,6 +560,14 @@ class DashboardController extends Controller
         $departureAirlineData = [];
 
         foreach ($flightData as $flight) {
+//            if (!$flight->atd || !$flight->std) {
+//                Log::info("Skipping flight ID: {$flight->id} {$flight->flight_info} because ATA/STA is null", [
+//                    'ata' => $flight->ata,
+//                    'sta' => $flight->sta,
+//                ]);
+//                continue; // skip this flight
+//
+//            }
             $airlineId = $flight->airline_id;
             $departureAirportId = $flight->departure_airport_id; // Fixed typo
 
@@ -564,6 +584,15 @@ class DashboardController extends Controller
             }
 
             if (in_array($departureAirportId, $handlingAirportIds)) {
+
+                if (!$flight->atd || !$flight->std) {
+//                Log::info("Skipping flight ID: {$flight->id} {$flight->flight_info} because ATA/STA is null", [
+//                    'ata' => $flight->ata,
+//                    'sta' => $flight->sta,
+//                ]);
+                     continue; // skip this flight
+
+               }
                 $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                 $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
 
