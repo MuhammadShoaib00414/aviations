@@ -370,7 +370,7 @@ class EmployeeAvailabilityService
         $jsonData = [];
         // $is_unassigned = true;
 
-        foreach ($employee->leaves as $leave) {
+        foreach ($employee->approvedLeaves as $leave) {
             $leaveTypeTitle = isset($leave->HRMleaveType) && isset($leave->HRMleaveType->title) ? $leave->HRMleaveType->title : "Leave";
             $leaveStart = Carbon::parse($leave->start_date);
             $leaveEnd   = Carbon::parse($leave->end_date);
