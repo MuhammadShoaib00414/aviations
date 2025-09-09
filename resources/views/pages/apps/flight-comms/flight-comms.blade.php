@@ -1587,17 +1587,26 @@
             var loadFlightsInterval;
 
             //DEPARTURE
+
             function initializeDeparureDataTable(data) {
                 depTotalRecords = data.length;
+
                 depFlightsTable = $('#allDeparturesFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [{
-                        data: 'timeline_item',
-                        name: 'timeline_item',
-                        orderable: false,
-                        searchable: true
-                    }],
+                    columns: [
+                        {
+                            data: 'timeline_item',
+                            name: 'timeline_item',
+                            orderable: false,
+                            searchable: true
+                        },
+                        {
+                            data: '_match',   // helper column
+                            visible: false,   // hidden
+                            defaultContent: 0 // agar data me na ho to 0 assign ho jaye
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
@@ -1605,9 +1614,7 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({
-                            filter: 'applied'
-                        }).data().length;
+                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
                         var displayMessage = filteredRecords == depTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${depTotalRecords} total Flights)`;
@@ -1617,24 +1624,60 @@
 
                 $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchDeparturesFlight').on('keyup', function() {
-                    depFlightsTable.search($(this).val()).draw();
+                // custom search + reorder
+                $('#searchDeparturesFlight').on('input', function () {
+                    let val = $(this).val().toLowerCase();
+
+                    // match flag update
+                    depFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        this.data(rowData);
+                    });
+
+                    // instant filter
+                    depFlightsTable.search(val);
+
+                    if (val) {
+                        depFlightsTable.order([[1, 'desc']]).draw(); // matched top
+                    } else {
+                        depFlightsTable.search('').order([]).draw(); // reset
+
+                    }
                 });
+
+
+
+
+
             }
+
+
+
             //DEPARTURE
 
             //ARRIVAL
+
+
             function initializeArrivalDataTable(data) {
                 arrTotalRecords = data.length;
+
                 arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [{
-                        data: 'timeline_item',
-                        name: 'timeline_item',
-                        orderable: false,
-                        searchable: true
-                    }],
+                    columns: [
+                        {
+                            data: 'timeline_item',
+                            name: 'timeline_item',
+                            orderable: false,
+                            searchable: true
+                        },
+                        {
+                            data: '_match',   // helper column
+                            visible: false,   // hidden
+                            defaultContent: 0
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
@@ -1642,9 +1685,7 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({
-                            filter: 'applied'
-                        }).data().length;
+                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
                         var displayMessage = filteredRecords == arrTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${arrTotalRecords} total Flights)`;
@@ -1654,24 +1695,52 @@
 
                 $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchArrivalsFlight').on('keyup', function() {
-                    arrFlightsTable.search($(this).val()).draw();
+                // custom search + reorder
+                $('#searchArrivalsFlight').on('input', function () {
+                    let val = $(this).val().toLowerCase();
+
+                    // match flag update
+                    arrFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        this.data(rowData);
+                    });
+
+                    // instant filter
+                    arrFlightsTable.search(val);
+
+                    if (val) {
+                        arrFlightsTable.order([[1, 'desc']]).draw(); // matched top
+                    } else {
+                        arrFlightsTable.search('').order([]).draw(); // reset
+                    }
                 });
             }
+
             //ARRIVAL
 
             //ALL
+
+
             function initializeAllDataTable(data) {
                 allTotalRecords = data.length;
+
                 allFlightsTable = $('#allFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [{
-                        data: 'timeline_item',
-                        name: 'timeline_item',
-                        orderable: false,
-                        searchable: true
-                    }],
+                    columns: [
+                        {
+                            data: 'timeline_item',
+                            name: 'timeline_item',
+                            orderable: false,
+                            searchable: true
+                        },
+                        {
+                            data: '_match',   // helper column
+                            visible: false,   // hidden
+                            defaultContent: 0
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
@@ -1679,9 +1748,7 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({
-                            filter: 'applied'
-                        }).data().length;
+                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
                         var displayMessage = filteredRecords == allTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${allTotalRecords} total Flights)`;
@@ -1691,10 +1758,28 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
-                    allFlightsTable.search($(this).val()).draw();
+                // custom search + reorder
+                $('#searchAllFlight').on('input', function () {
+                    let val = $(this).val().toLowerCase();
+
+                    // match flag update
+                    allFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        this.data(rowData);
+                    });
+
+                    // instant filter
+                    allFlightsTable.search(val);
+
+                    if (val) {
+                        allFlightsTable.order([[1, 'desc']]).draw(); // matched top
+                    } else {
+                        allFlightsTable.search('').order([]).draw(); // reset
+                    }
                 });
             }
+
             //ALL
 
             // MY FLIGHTS Tab
@@ -1708,7 +1793,17 @@
                     processing: true,
                     data: data,
                     columns: [
-                        { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                        {
+                            data: 'timeline_item',
+                            name: 'timeline_item',
+                            orderable: false,
+                            searchable: true
+                        },
+                        {
+                            data: '_match',       // helper column
+                            visible: false,       // hidden
+                            defaultContent: 0
+                        }
                     ],
                     paging: false,
                     info: false,
@@ -1724,10 +1819,30 @@
                     }
                 });
 
-                $('#searchMYFlight').on('keyup', function() {
-                    my_flightsFlightsTable.search($(this).val()).draw();
+                $('#my-total-flights').text(`Showing ${data.length} Flights`);
+
+                // custom search + reorder
+                $('#searchMYFlight').on('input', function () {
+                    let val = $(this).val().toLowerCase();
+
+                    // update match flag
+                    my_flightsFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        this.data(rowData);
+                    });
+
+                    // apply search instantly
+                    my_flightsFlightsTable.search(val);
+
+                    if (val) {
+                        my_flightsFlightsTable.order([[1, 'desc']]).draw(); // matched top
+                    } else {
+                        my_flightsFlightsTable.search('').order([]).draw(); // reset
+                    }
                 });
             }
+
 
             // Load or Reload DataTable
             function loadOrReloadMyFlights() {
