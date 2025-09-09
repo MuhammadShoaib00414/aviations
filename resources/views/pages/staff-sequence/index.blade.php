@@ -780,7 +780,7 @@
                                         success: function(data) {
                                             $('#loader').hide();
                                             resetSequenceClipboard();
-                                            if(data.success){
+                                            if(data.status == true){
                                                 renderFlasher(
                                                     'success',
                                                     'Success',

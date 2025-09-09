@@ -12273,20 +12273,25 @@ class StaffWatchController extends Controller
 
         // Available employees (not assigned)
         // $availableEmployees = $employees->whereNotIn('id', $assignedEmpIds);
-        $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
-            foreach ($slaWithAirlines as $service) {
-                if (
-                    $employee->staffAirlineServices
-                    ->where('airport_id', $airportId)
-                    // ->where('airline_id', $service['airline_id'])
-                    ->where('service_id', $service['service_id'])
-                    ->isNotEmpty()
-                ) {
-                    return true; // found at least one matching service
+        if ($slaWithAirlines->isNotEmpty()) {
+            $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
+                foreach ($slaWithAirlines as $service) {
+                    if (
+                        $employee->staffAirlineServices
+                        ->where('airport_id', $airportId)
+                        // ->where('airline_id', $service['airline_id'])
+                        ->where('service_id', $service['service_id'])
+                        ->isNotEmpty()
+                    ) {
+                        return true; // found at least one matching service
+                    }
                 }
-            }
-            return false;
-        });
+                return false;
+            });
+        } else {
+            $availableEmployees = $employees;
+        }
+
         // LEAVE Count
         // Count leave employees for this date
         $leaveCount = $employees->filter(function ($emp) use ($date) {
