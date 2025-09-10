@@ -312,7 +312,7 @@ class UserController extends Controller
     // Update User Profile  Data
     public function updateProfileData(Request $request)
     {
-        
+
         $validator = \Validator::make(
             $request->all(),
             [

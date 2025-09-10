@@ -188,6 +188,8 @@
                     {
                         data: 'aircraft'
                     },
+                    { data: 'last_updated_user' },
+                    { data: 'last_updated_date' },
                     {
                         data: 'actions'
                     },
