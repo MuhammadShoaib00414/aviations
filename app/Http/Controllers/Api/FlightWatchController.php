@@ -1820,7 +1820,8 @@ private function calculateFlightInfo($schedule)
                         'flight_info'              => $flight_number->flight_info,
                         'flight_day'               => $flight_day,
                         'aircraft_type_id'         => $aircraftTypeId,
-                            'aircraft_id'              => $aircraftId,
+                        'aircraft_id'              => $aircraftId,
+                        'flight_type_id'           => $flight_type_id??null,
                         'departure_airport_id'     => $departure_airport_id,
                         'arrival_airport_id'       => $arrival_airport_id,
                         'flight_datetime'          => $flight_datetime,
@@ -1889,6 +1890,7 @@ private function calculateFlightInfo($schedule)
 
     public function manualScheduleSubmit(Request $request)
     {
+        // return $request->all();
         DB::beginTransaction();
         try {
             $h_airports = Cache::remember('h_airports', 3600, function () {
@@ -1953,6 +1955,7 @@ private function calculateFlightInfo($schedule)
             $sta              = $request->sta_ms;
             $aircraft_type_id = $request->aircraft_type_id_ms;
             $aircraft_id      = $request->aircraft_id_ms;
+            $svc_type         = $request->svc_type_ms;
 
             $flightsToInsert = [];
             $flightsToUpdate = [];
@@ -1965,6 +1968,7 @@ private function calculateFlightInfo($schedule)
                     $sta_time       = $sta[$i];
                     $aircraftTypeId = $aircraft_type_id[$i] ?? null;
                     $aircraftId     = $aircraft_id[$i] ?? null;
+                    $flight_type_id       =   $svc_type[$i]??null;
 
                     $fromDate   = Carbon::createFromFormat('d-M-Y', $from[$i]);
                     $toDate     = Carbon::createFromFormat('d-M-Y', $to[$i]);
@@ -2022,6 +2026,7 @@ private function calculateFlightInfo($schedule)
                                     'flight_day'               => $flight_day,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
+                                    'flight_type_id'            =>  $flight_type_id,
                                     'departure_airport_id'     => $departure_airport_id,
                                     'arrival_airport_id'       => $arrival_airport_id,
                                     'flight_datetime'          => $flight_datetime,
@@ -2046,6 +2051,7 @@ private function calculateFlightInfo($schedule)
                                     'flight_day'               => $flight_day,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
+                                    'flight_type_id'            =>  $flight_type_id,
                                     'departure_airport_id'     => $departure_airport_id,
                                     'arrival_airport_id'       => $arrival_airport_id,
                                     'flight_datetime'          => $flight_datetime,
@@ -2481,6 +2487,7 @@ private function calculateFlightInfo($schedule)
                 'flight_datetime',
                 'master_id',
                 'flight_info',
+                'flight_type_id',
                 DB::raw("DATE_FORMAT(scheduled_departure_time, '%H:%i') as scheduled_departure_time"),
                 DB::raw("DATE_FORMAT(scheduled_arrival_time, '%H:%i') as scheduled_arrival_time"),
                 'aircraft_id',
