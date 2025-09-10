@@ -7576,7 +7576,7 @@ class StaffWatchController extends Controller
             if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
                 foreach ($sequences as $sequence) {
                     $sequence->row = $row;
-                    // $sequence->shift_id = $sequences[0]->shift_id;
+                    $sequence->shift_id = $sequences[0]->shift_id;
                     $sequence->save();
                     $finalAssignedCount++;
                 }
@@ -11560,7 +11560,47 @@ class StaffWatchController extends Controller
             );
         });
 
-        dd($shiftEmployee);
+        $data = [];
+        foreach ($shiftEmployee as $employee) {
+            $shift = $employee->shift ?? null;
+            if (!$shift) {
+                continue; 
+            }
+
+            $row = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->whereNotIn('row', [498])
+                ->max('row');
+            $row = $row ? $row + 1 : 1;
+            
+            $exists = StaffSequence::where('employee_id', $employee->id)
+                ->where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->where('shift_type', true)
+                ->exists();
+
+            if ($exists) {
+                continue;
+            }
+
+            $data[] = [
+                'employee_id' => $employee->id,
+                'shift_name'  => $shift->shift_name,
+                'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
+                'sla_time_out'=> Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                'airport_id'  => $airportId,
+                'date'        => $date,
+                'shift_type'  => true,
+                'row'         => $row,
+                'is_active'   => 1,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ];
+        }
+
+        if (!empty($data)) {
+            StaffSequence::insert($data);
+        }
     }
 
     public function assigningToEmployee(Request $request)
@@ -11597,12 +11637,12 @@ class StaffWatchController extends Controller
                 ->toArray();
         }
         $groupedRows = $rawRows->whereNull('employee_id')->groupBy('row');
-        $department = json_decode($rosterSetting->shift_department);
+
         $excludedServices = json_decode($rosterSetting->shift_department, true) ?? [];
 
-        $excludedDepartment = [10, 2];
+        $excludedDepartment = $excludedServices;
 
-        // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
+        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
 
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
