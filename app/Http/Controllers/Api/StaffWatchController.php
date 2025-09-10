@@ -11511,6 +11511,58 @@ class StaffWatchController extends Controller
         ]);
     }
 
+    public function ShiftEmployee($airportId, $date, $excludedDepartment, $group_id)
+    {
+       $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+       
+       $rawRows = StaffSequence::with(['slaService.airlineSla'])
+       ->where('airport_id', $airportId)
+       ->whereDate('date', $date)
+       ->whereNotNull('sla_id')
+       ->whereNotNull('row')
+       ->whereNotIn('row', [498])
+       ->get();
+
+        $assignedEmpIds = [];
+
+        if ($rawRows->contains(function ($row) {
+       return !is_null($row->employee_id);
+        })) {
+            $assignedEmpIds = RosterServiceClient::where('date', $date)
+                ->where('airport_id', $airportId)
+                ->whereNotNull('employee_id')
+                ->pluck('employee_id')
+                ->unique()
+                ->values()
+                ->toArray();
+        }
+        $dateObj = Carbon::parse($date);
+    
+       $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+        ->where('airport_id', $airportId)
+        ->where('is_active', 1)
+        ->whereIn('department_id', $excludedDepartment)
+        ->when($group_id, function ($query) use ($group_id) {
+            return $query->whereIn('department_id', $group_id);
+        })
+        ->whereNotIn('name', $excludedNames)
+        ->whereNotIn('id', $assignedEmpIds)
+        ->get()->filter(function ($employee) use ($dateObj) {
+            return !(
+                // Leave check
+                $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                    $startDate = \Carbon\Carbon::parse($leave->start_date);
+                    $endDate = \Carbon\Carbon::parse($leave->end_date);
+                    return $dateObj->between($startDate, $endDate);
+                })->isNotEmpty()
+                // Day off
+                || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+            );
+        });
+
+        dd($shiftEmployee);
+    }
+
     public function assigningToEmployee(Request $request)
     {
         $request->validate([
@@ -11518,8 +11570,10 @@ class StaffWatchController extends Controller
             'airport_id' => 'required|exists:airports,id',
         ]);
 
+        $group_id = $request->group_id;
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
+        $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
 
         $rawRows = StaffSequence::with(['slaService.airlineSla'])
             ->where('airport_id', $airportId)
@@ -11543,6 +11597,14 @@ class StaffWatchController extends Controller
                 ->toArray();
         }
         $groupedRows = $rawRows->whereNull('employee_id')->groupBy('row');
+        $department = json_decode($rosterSetting->shift_department);
+        $excludedServices = json_decode($rosterSetting->shift_department, true) ?? [];
+
+dd($excludedServices);
+        $excludedDepartment = [10, 2];
+
+        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
+
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
         $dateObj = Carbon::parse($date);
@@ -11552,6 +11614,7 @@ class StaffWatchController extends Controller
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'full_time')
                 ->where('is_active', 1)
+                ->whereNotIn('department_id', $excludedDepartment)
                 ->when($request->group_id, function ($query) use ($request) {
                     return $query->whereIn('department_id', $request->group_id);
                 })
@@ -11576,6 +11639,7 @@ class StaffWatchController extends Controller
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'part_time')
                 ->where('is_active', 1)
+                ->whereNotIn('department_id', $excludedDepartment)
                 ->when($request->group_id, function ($query) use ($request) {
                     return $query->whereIn('department_id', $request->group_id);
                 })
@@ -11600,6 +11664,7 @@ class StaffWatchController extends Controller
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
+                ->whereNotIn('department_id', $excludedDepartment)
                 ->when($request->group_id, function ($query) use ($request) {
                     return $query->whereIn('department_id', $request->group_id);
                 })
@@ -11624,6 +11689,7 @@ class StaffWatchController extends Controller
                 ->where('airport_id', $airportId)
                 ->where('work_type', 'student')
                 ->where('is_active', 1)
+                ->whereNotIn('department_id', $excludedDepartment)
                 ->when($request->group_id, function ($query) use ($request) {
                     return $query->whereIn('department_id', $request->group_id);
                 })
@@ -11651,7 +11717,6 @@ class StaffWatchController extends Controller
             $totalHours = $rowGroup->first()->total_hours;
             $assigned = false;
 
-            // Precompute required services for the row
             $requiredServices = $rowGroup->map(function ($sequence) {
                 return [
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
@@ -11660,7 +11725,7 @@ class StaffWatchController extends Controller
                     'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                 ];
             })->unique();
-            // Determine employee type priority
+            
             $typesToTry = $totalHours > 6
                 ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
                 : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
@@ -11692,49 +11757,49 @@ class StaffWatchController extends Controller
                     return is_null($employee->shift_id);
                 });
 
-                $data = $eligibleEmployees->filter(function ($employee) {
-                    return !is_null($employee->shift_id);
-                })
-                ->map(function ($employee) use ($date, $airportId) {
-                    $shift = $employee->shift;
+                // $data = $eligibleEmployees->filter(function ($employee) {
+                //     return !is_null($employee->shift_id);
+                // })
+                // ->map(function ($employee) use ($date, $airportId) {
+                //     $shift = $employee->shift;
                 
-                    $row = StaffSequence::where('airport_id', $airportId)
-                        ->whereDate('date', $date)
-                        ->whereNotIn('row', [498])
-                        ->max('row');
-                    $row = $row ? $row + 1 : 1;
+                //     $row = StaffSequence::where('airport_id', $airportId)
+                //         ->whereDate('date', $date)
+                //         ->whereNotIn('row', [498])
+                //         ->max('row');
+                //     $row = $row ? $row + 1 : 1;
                 
-                    // Check if already exists
-                    $exists = StaffSequence::where('employee_id', $employee->id)
-                        ->where('airport_id', $airportId)
-                        ->whereDate('date', $date)
-                        ->where('shift_type', true)
-                        ->exists();
+                //     // Check if already exists
+                //     $exists = StaffSequence::where('employee_id', $employee->id)
+                //         ->where('airport_id', $airportId)
+                //         ->whereDate('date', $date)
+                //         ->where('shift_type', true)
+                //         ->exists();
                 
-                    if ($exists) {
-                        return null; // skip, don’t insert duplicate
-                    }
+                //     if ($exists) {
+                //         return null; // skip, don’t insert duplicate
+                //     }
                 
-                    return [
-                        'employee_id' => $employee->id,
-                        'shift_name'  => $shift->shift_name,
-                        'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
-                        'sla_time_out'=> Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
-                        'airport_id'  => $airportId,
-                        'date'        => $date,
-                        'shift_type'  => true,
-                        'row'         => $row,
-                        'is_active'   => 1,
-                        'created_at'  => now(),
-                        'updated_at'  => now(),
-                    ];
-                })
-                ->filter()
-                ->toArray();
+                //     return [
+                //         'employee_id' => $employee->id,
+                //         'shift_name'  => $shift->shift_name,
+                //         'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
+                //         'sla_time_out'=> Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                //         'airport_id'  => $airportId,
+                //         'date'        => $date,
+                //         'shift_type'  => true,
+                //         'row'         => $row,
+                //         'is_active'   => 1,
+                //         'created_at'  => now(),
+                //         'updated_at'  => now(),
+                //     ];
+                // })
+                // ->filter()
+                // ->toArray();
                 
-                if (!empty($data)) {
-                    StaffSequence::insert($data);
-                }
+                // if (!empty($data)) {
+                //     StaffSequence::insert($data);
+                // }
 
                 $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
@@ -11840,12 +11905,7 @@ class StaffWatchController extends Controller
         ]);
     }
 
-    protected function ShiftEmployees($eligibleEmployees)
-    {
-        foreach ($eligibleEmployees as $employee) {
-            dd($employee);
-        }
-    }
+
 
     public function GetEmpDetails(Request $request)
     {
