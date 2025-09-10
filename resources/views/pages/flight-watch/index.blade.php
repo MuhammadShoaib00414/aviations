@@ -1616,12 +1616,14 @@
                 $("#auto_schedule_submit_btn").attr('disabled', true);
                 $("#auto_schedule_submit_btn").text('Wait...');
                 var auto_schedule = $("#auto_schedule_field").val();
+                var timezone_as = $("#timezone_as").val();
                 if(auto_schedule){
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('flight-watch.autoSchedule') }}",
                         data: {
                             auto_schedule: auto_schedule,
+                            timezone_as: timezone_as,
                         },
                         success: function(data) {
                             if (data.status == false) {
@@ -2434,8 +2436,7 @@
                         url: "{{ route('flight-watch.manualScheduleSubmit') }}",
                         data: formData,
                         success: function(data) {
-                            console.log(data);
-                            {{-- if (data.status == false) {
+                            if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     if (typeof renderFlasher === 'function') {
                                         renderFlasher('error', 'Error', data.message);
@@ -2455,7 +2456,7 @@
                                 $("#addNewFlightModalMain").modal('hide');
                                 var selected_date = $(".dateFilter").val();
                                 customMethod(selected_date)
-                            } --}}
+                            }
                             $(".manualScheduleSubmitBtn").removeAttr('disabled');
                             $(".manualScheduleSubmitBtn").text('Submit');
                         },
