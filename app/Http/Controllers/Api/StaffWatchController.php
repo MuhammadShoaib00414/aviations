@@ -11600,10 +11600,9 @@ class StaffWatchController extends Controller
         $department = json_decode($rosterSetting->shift_department);
         $excludedServices = json_decode($rosterSetting->shift_department, true) ?? [];
 
-dd($excludedServices);
         $excludedDepartment = [10, 2];
 
-        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
+        // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
 
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
