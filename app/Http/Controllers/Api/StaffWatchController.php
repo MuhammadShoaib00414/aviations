@@ -2386,6 +2386,8 @@ class StaffWatchController extends Controller
         $date        = $request->get('date');
         $row         = $request->get('row');
         $associate  = $request->get('associate');
+        $employeeLastDuty = null;
+        $periodDutyHours = 00;
         // dd($airportId,$date,$row,$employeeId);
         try {
             $query = StaffSequence::where('airport_id', $airportId)
@@ -2397,6 +2399,15 @@ class StaffWatchController extends Controller
                 $query->where('row', $row);
             } elseif ($associate === 'item-employee') {
                 $query->where('employee_id', $row);
+
+                $employeeLastDuty = RosterServiceClient::where('airport_id', $airportId)
+                    ->where('employee_id', $row)
+                    ->where('is_active', 1)
+                    ->whereNull('deleted_at')
+                    ->whereDate('date', "<", Carbon::parse($date))
+                    ->orderBy('date', 'desc')
+                    ->first();
+
             } else {
                 return response()->json([
                     'status' => 'success',
@@ -2414,6 +2425,9 @@ class StaffWatchController extends Controller
                     'data' => []
                 ]);
             }
+
+            
+
             $totalGapMinutes = $this->getRowGap($sequences);
             $GapTime = $this->formatMinutesToTime($totalGapMinutes);
             $totalWorkingHours = $this->calculateRowWorkingHoursFromCollection($sequences);
@@ -2435,9 +2449,15 @@ class StaffWatchController extends Controller
             $startTime = $validSequences->min('sla_time_in');
             $endTime   = $validSequences->max('sla_time_out');
 
+            if($employeeLastDuty != null){
+                $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours(Carbon::parse($startTime)) : 0;
+            }
+
+
             $totalMinutes = Carbon::parse($startTime)->floatDiffInMinutes(Carbon::parse($endTime));
             $totalHours  = round($totalMinutes / 60, 2);
             $hours = $this->formatDecimalHoursToTime($totalHours);
+            $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
 
             $breakDuration = 00;
             $breakStart = null;
@@ -2477,6 +2497,7 @@ class StaffWatchController extends Controller
                 'break_end'   => $breakEnd ? $breakEnd->format('H:i') : null,
                 'break_minutes' => $breakDuration !== null ? (string)$breakDuration : null,
                 'sequences_count' => $sequences->count(),
+                'periodDutyHours' => $periodDutyHours,
                 'sequences' => $sequences
             ]);
         } catch (\Exception $e) {
