@@ -1072,7 +1072,7 @@
                                         // toastr.success("Success",
                                         //     "Roster created successfully.", 'Success');
                                         renderFlasher(
-                                            'Success', // Type (success/error/warning/info)
+                                            'success', // Type (success/error/warning/info)
                                             'Staff Watch', // Title
                                             'Roster created successfully.' // Message
                                         );

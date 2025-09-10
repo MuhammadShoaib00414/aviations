@@ -89,7 +89,7 @@
                                     data-close-on-select="false" data-control="select2" data-close-on-select="true"
                                     data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                     @foreach ($filteredEmployees as $employee)
-                                        @if ($employee->staffAirlineServices()->where('service_id', $flight->airline_sla_service_id)->where('airline_id', $flights[0]->airline_id)->exists())
+                                        @if ($employee->staffAirlineServices()->where('service_id', $flight->airline_sla_service_id)->where('airline_id', $flights[0]->airline_id)->where('airport_id',$airport_id)->exists())
                                             <option value="{{ $employee->id }}"
                                                 data-department_id="{{ $employee->department_id ?? 0 }}">
                                                {{ $employee->airport->iata_code ?? ($employee->airport->icao_code ?? 'Unknown Airport') }} - {{ $employee->first_name ?? '' }} {{ $employee->last_name ?? '' }}
