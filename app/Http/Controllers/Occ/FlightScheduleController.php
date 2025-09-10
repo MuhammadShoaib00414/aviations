@@ -272,7 +272,8 @@ class FlightScheduleController extends Controller
                             $airline_icao   =   $first_three_characters;
                             $n_airline_code =   $airline_icao;
                         }
-                        $flt_no     =   ltrim($flt_no, $n_airline_code);;
+
+                        $flt_no     =   ltrim($flt_no, $n_airline_code);
                         if ($airline_code   !=   $n_airline_code) {
                             if (!empty($airline_iata)) {
                                 $airline = Airline::where('iata', $airline_iata)->first();
@@ -708,24 +709,24 @@ class FlightScheduleController extends Controller
                 })
                 ->addIndexColumn()
                 ->addColumn('actions', function ($row) {
-                    //                    $actions    =   '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                    //                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
-                    //
-                    //                            <button class="deleteBtn w-125px">Delete Flight</button>
-                    //                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
-                    //                        </div>';
+                    $actions    =   '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
 
-                    $actions = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
-                    if (auth()->user()->can('Single Flight Detail Edit')) {
-                        $actions .= ' <button class="blueBtn rounded-start w-125px editSchedule" data-id="' . $row->id . '">Edit Schedule</button>';
-                    }
-                    if (auth()->user()->can('Single Flight Detail Delete Delete')) {
-                        $actions .= '<button class="deleteBtn w-125px">Delete Flight</button>';
-                    }
-                    if (auth()->user()->can('Single Flight Detail Delete')) {
-                        $actions .= '<button class="editBtn rounded-end w-125px">Delete Schedule</button>';
-                    }
-                    $actions .= '</div>';
+                            <button class="deleteBtn w-125px">Delete Flight</button>
+                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
+                        </div>';
+
+//                    $actions = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
+//                    if (auth()->user()->can('Single Flight Detail Edit')) {
+//                        $actions .= ' <button class="blueBtn rounded-start w-125px editSchedule" data-id="' . $row->id . '">Edit Schedule</button>';
+//                    }
+//                    if (auth()->user()->can('Single Flight Detail Delete Delete')) {
+//                        $actions .= '<button class="deleteBtn w-125px">Delete Flight</button>';
+//                    }
+//                    if (auth()->user()->can('Single Flight Detail Delete')) {
+//                        $actions .= '<button class="editBtn rounded-end w-125px">Delete Schedule</button>';
+//                    }
+//                    $actions .= '</div>';
 
 
                     return $actions;
@@ -847,6 +848,12 @@ class FlightScheduleController extends Controller
                         $aircraft     =   $row->aircraft->name;
                     }
                     return $aircraft;
+                })
+                ->addColumn('last_updated_user', function($row) {
+                    return $row->updated_by; // adjust relation/field
+                })
+                ->addColumn('last_updated_date', function($row) {
+                    return $row->updated_at ? $row->updated_at->format('Y-m-d H:i') : '-';
                 })
                 ->rawColumns(['sel', 'flight_number', 'from_date', 'to_date', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'flight_count', 'origin', 'departure_time', 'destination', 'arrival_time', 'aircraft_type', 'aircraft', 'actions'])
                 ->make(true);

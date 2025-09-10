@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Crypt;
 class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -35,7 +35,7 @@ class EmployeeAvailabilityService
                             continue;
                         }
 
-                        $jsonData[] = $this->employeeNotAvailableJson(
+                        $jsonData[] = $this->notAvailableDataFormatting(
                             $employee,
                             $na_start,
                             $na_end,
@@ -45,7 +45,9 @@ class EmployeeAvailabilityService
                             $employee_weekly,
                             $employee_monthly,
                             $airport_name,
-                            $department_id
+                            $department_id,
+                            $startDate,
+                            $airport_id,
                         );
                         $is_unassigned = false;
                     }
@@ -71,7 +73,7 @@ class EmployeeAvailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->employeeNotAvailableJson(
+                $jsonData[] = $this->notAvailableDataFormatting(
                     $employee,
                     $na_start,
                     $na_end,
@@ -81,7 +83,9 @@ class EmployeeAvailabilityService
                     $employee_weekly,
                     $employee_monthly,
                     $airport_name,
-                    $department_id
+                    $department_id,
+                    $startDate,
+                    $airport_id,
                 );
                 $is_unassigned = false;
             }
@@ -90,7 +94,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id)
+    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id)
     {
         return [
             'start_date' => [
@@ -113,7 +117,7 @@ class EmployeeAvailabilityService
                 . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$startDate}' class='tooltip-trigger un-employee-modal'>i</button>
                                 </a></span>",
             'className' => "not-available",
             'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
@@ -128,7 +132,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id,$is_unassigned)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -168,7 +172,7 @@ class EmployeeAvailabilityService
                         . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$startDate}' class='tooltip-trigger un-employee-modal'>i</button>
                                 </a></span>",
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
@@ -196,10 +200,10 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
+    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
     {
         $jsonData = [];
-         
+
         // $is_unassigned = true;
         $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
         $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
@@ -236,7 +240,7 @@ class EmployeeAvailabilityService
                             . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button data-monthly-hour='{$employee_monthly}' class='tooltip-trigger un-employee-modal'>i</button>
+                                <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$startDate}' class='tooltip-trigger un-employee-modal'>i</button>
                                 </a></span>",
                         'className' => "day_off",
                         'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-item='employee' 
@@ -258,7 +262,7 @@ class EmployeeAvailabilityService
     }
 
     // NOT AVAILABLE EMPLOYEE
-    public function staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
+    public function staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -281,7 +285,7 @@ class EmployeeAvailabilityService
                             continue;
                         }
 
-                        $jsonData[] = $this->staffWatchemployeeNotAvailableJson(
+                        $jsonData[] = $this->staffWatchNotAvailableDataFormatting(
                             $employee,
                             $na_start,
                             $na_end,
@@ -315,7 +319,7 @@ class EmployeeAvailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->staffWatchemployeeNotAvailableJson(
+                $jsonData[] = $this->staffWatchNotAvailableDataFormatting(
                     $employee,
                     $na_start,
                     $na_end,
@@ -332,7 +336,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function staffWatchemployeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
+    private function staffWatchNotAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
     {
         return [
             'start_date' => [
@@ -365,12 +369,12 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name,$department_id,$is_unassigned)
+    public function staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;
 
-        foreach ($employee->leaves as $leave) {
+        foreach ($employee->approvedLeaves as $leave) {
             $leaveTypeTitle = isset($leave->HRMleaveType) && isset($leave->HRMleaveType->title) ? $leave->HRMleaveType->title : "Leave";
             $leaveStart = Carbon::parse($leave->start_date);
             $leaveEnd   = Carbon::parse($leave->end_date);
@@ -426,7 +430,7 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id,$is_unassigned)
+    public function staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;

@@ -312,6 +312,7 @@ class UserController extends Controller
     // Update User Profile  Data
     public function updateProfileData(Request $request)
     {
+
         $validator = \Validator::make(
             $request->all(),
             [
@@ -494,10 +495,9 @@ class UserController extends Controller
         ]);
 
         $employeeUser = User::find($employee->user_id);
-        if ($request->airports_id) {
-            $employeeUser->airport_id = $request->airports_id;
-            $employeeUser->save();
-        }
+        $employeeUser->airport_id = $request->airports_id;
+        $employeeUser->email = $request->demail;
+        $employeeUser->save();
 
 
 

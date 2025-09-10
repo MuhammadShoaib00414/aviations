@@ -1,4 +1,4 @@
-a<style>
+<style>
     .not-available {
         background-color: #f16b6d !important;
     }
@@ -263,11 +263,11 @@ a<style>
         @php($totaltime = timeformate(addTimes($times), false))
         @php($totaltime = timeformate(addTimes($times), false))
     @endif
-
-    <a target="_blank"
+<div class="col-12">
+    <a target="_blank" class="w-100px"
         href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee_id), 'source' => 'roster_tab']) }}"
-        class="submitButton w-150px">Full Roster</a>
-
+        ><button class="submitButton submitButton-info w-100px ms-0">Full Roster</button></a>
+</div>
 </div>
 <div class="row">
     <div class="col-sm-12 mt-2">

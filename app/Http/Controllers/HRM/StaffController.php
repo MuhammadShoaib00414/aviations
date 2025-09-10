@@ -1506,6 +1506,18 @@ class StaffController extends Controller
             return redirect()->back()->withInput()->with('error', $messages->first());
         }
 
+        $PositionById  = Position::find($request['designation_id']);
+        $role = null;
+        if ($PositionById != null) {
+            $role = Role::find($PositionById->role_id);
+        } else {
+            $role = Role::where('name', 'User')->first();
+        }
+
+        if ($role == null) {
+            return redirect()->back()->with('error', 'No role is allocated with selected position');
+        }
+
         $objUser = User::find(\Auth::user()->id);
 
         $total_employee = $objUser->countEmployees();
@@ -1632,13 +1644,7 @@ class StaffController extends Controller
 
         // Assigned Role And Permission Here
 
-        $PositionById  = Position::find($request['designation_id']);
-        $role = null;
-        if ($PositionById != null) {
-            $role = Role::find($PositionById->role_id);
-        } else {
-            $role = Role::where('name', 'User')->first();
-        }
+
 
         $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
         $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
@@ -3816,40 +3822,40 @@ class StaffController extends Controller
 
         $ExcludeStaffAirportIds = [];
 
-        $employeeFirstPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 1)
             ->where('employee_id', $employee->id)
             ->get();
 
-        $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();   
+        $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();
 
-        $employeeSecondPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 2)
             ->where('employee_id', $employee->id)
             ->get();
 
-        $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();   
+        $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();
 
 
-        $employeeThirdPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 3)
             ->where('employee_id', $employee->id)
             ->get();
 
-        $employeeThirdPriorityAirlineAirportIds = $employeeThirdPriorityAirlineAirport->pluck('id')->toArray();   
+        $employeeThirdPriorityAirlineAirportIds = $employeeThirdPriorityAirlineAirport->pluck('id')->toArray();
 
-        $ExcludeStaffAirportIds = array_merge($employeeFirstPriorityAirlineAirportIds,$employeeSecondPriorityAirlineAirportIds,$employeeThirdPriorityAirlineAirportIds);
+        $ExcludeStaffAirportIds = array_merge($employeeFirstPriorityAirlineAirportIds, $employeeSecondPriorityAirlineAirportIds, $employeeThirdPriorityAirlineAirportIds);
 
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereNotIn('id',$ExcludeStaffAirportIds)
+            ->whereNotIn('id', $ExcludeStaffAirportIds)
             ->where('employee_id', $employee->id)
             ->get();
 

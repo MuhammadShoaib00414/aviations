@@ -188,25 +188,24 @@
                                 <path d="M12 16V8" stroke-width="1.5"></path>
                             </svg>
                         </a>
-                        {{-- <div class="d-flex">
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" id="addMoreManualFCDate">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon " style="width: 23px; height: 23px;" >
-                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div> --}}
                     </div>
 
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="flex-grow-1 text-center">
+                                <select class="fs-8 h-25px input rounded timezone-sb" id="timezone_mc" name="timezone_mc">
+                                    <option selected value="utc">UTC</option>
+                                    <option value="local">Local</option>
+                                </select>
+                            </div>
 
-                    <div class="col-md-12"  style="text-align: right;">
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn float-end me-0">
-                            <span class="indicator-label ">Save</span>
-                            <i class="fa-save fa-solid"></i>
-                        </button>
+                            <div>
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn float-end me-0">
+                                    <span class="indicator-label ">Save</span>
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="col-md-12">
@@ -260,6 +259,8 @@
                             <div class="text-danger" id="error_airline_id_ms"></div>
                         </div>
 
+                        
+
                         <div class="col-md-6">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="flight_number_id_ms">Flight No.<span class="text-danger" >*</span></label>
                             <div class="d-flex">
@@ -311,19 +312,19 @@
 
                     <div class="d-flex flex-wrap gap-2 mb-2 multiple-rows">
                         <div class="flex-fill" style="width:65px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="from_ms">From<span class="text-danger" >*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="from_ms">Start Date<span class="text-danger" >*</span></label>
                             <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="from_ms[]" id="from_ms" type="text" />  
                             <div class="text-danger" id="error_from_ms"></div>
                         </div>
 
                         <div class="flex-fill" style="width:65px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="to_ms">To<span class="text-danger" >*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="to_ms">End Date<span class="text-danger" >*</span></label>
                             <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="" name="to_ms[]" id="to_ms" type="text" />  
                             <div class="text-danger" id="error_from_ms"></div>
                         </div>
 
                         <div class="flex-fill" style="width:50px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="period">Period<span class="text-danger">*</span></label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="period">Days<span class="text-danger">*</span></label>
                             <select autocomplete="off" class="input rounded period" name="period[0][]"
                                 data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="period" multiple="multiple" data-control="select2">
                                 <option value="select-all" >All</option>
@@ -366,8 +367,8 @@
                         </div>
 
                         <div class="flex-fill" style="width:65px!important">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="svc_type_main">SVC Type</label>
-                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="svc_type_main" name="svc_type_main[]">
+                            <label class="w-175px fw-semibold table-heading-conf mb-0" for="svc_type_ms">SVC Type</label>
+                            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="svc_type_ms" name="svc_type_ms[]">
                                 <option value="">Select</option>
                             </select>
                         </div>
@@ -382,12 +383,25 @@
                     </div>
 
 
-                    <div class="col-md-12"  style="text-align: right;">
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualScheduleSubmitBtn float-end me-0">
-                            <span class="indicator-label ">Save</span>
-                            <i class="fa-save fa-solid"></i>
-                        </button>
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="flex-grow-1 text-center">
+                                <select class="fs-8 h-25px input rounded timezone-sb" id="timezone_ms" name="timezone_ms">
+                                    <option selected value="utc">UTC</option>
+                                    <option value="local">Local</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <button type="submit" 
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualScheduleSubmitBtn">
+                                    <span class="indicator-label">Save</span>
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
+
 
                 </div>
             </form>

@@ -108,6 +108,7 @@
     font-size: 11px !important;}
     .modal-dialog.modal-width-1000.modal-lg{max-width: 1000px !important;;margin:auto;margin-top:25px;}
     .w-72px{width: 72px;}
+    .timezone-sb{width:80px;}
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -1117,6 +1118,30 @@
                                 });
                             //Airports 
 
+                            //Flight Type
+                                var svc_type_main = $("#svc_type_main");
+                                svc_type_main.empty();
+                                svc_type_main.append(
+                                    $("<option>", { value: "", text: "Select" })
+                                );
+
+                                var svc_type_ms = $("#svc_type_ms");
+                                svc_type_ms.empty();
+                                svc_type_ms.append(
+                                    $("<option>", { value: "", text: "Select" })
+                                );
+
+                                $.each(selectors[0].flight_types, function(index, flight_type) {
+                                    svc_type_main.append(
+                                        $("<option>", { value: flight_type.id, text: flight_type.code })
+                                    );
+
+                                    svc_type_ms.append(
+                                        $("<option>", { value: flight_type.id, text: flight_type.code })
+                                    );
+                                });
+                            //Flight Type
+
                         }).fail(function(xhr) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load data";
                             if (typeof renderFlasher === "function") {
@@ -1126,38 +1151,6 @@
                             }
                         });
 
-                        {{-- $.ajax({
-                            url: "{{url('api/flight-watch/add-new-form-popup')}}",
-                            method: 'GET',
-                            data: {
-                                'flight_id': flightid
-                            },
-                            success: function(data) {
-                                $("#addNewFlightFormBody").html(data);
-                                $("#addNewFlightModalMain").modal('show');
-
-                                $('#manualCreatedFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
-
-                                $('#manualScheduleFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
-
-
-                                $('.dmyDatepicker').datetimepicker({
-                                    format:'d-M-Y',
-                                    timepicker:false
-                                });
-                                initDateTimePicker();
-
-                                initTimePicker();
-                            },
-                            error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                if (typeof renderFlasher === 'function') {
-                                    renderFlasher('error', 'Error', errorMessage);
-                                } else {
-                                    toastr.error("", errorMessage, "");
-                                }
-                            }
-                        }); --}}
                     } else if(key === "edit") {
                         let flightid = extractFlightID(opt.$trigger[0].id);
                         $.ajax({
@@ -1693,6 +1686,7 @@
                 } 
 
                 let flightNo = $(this).find('select[name="flight_number_id_main"]').val();
+                let timezone = $(this).find('select[name="timezone_mc"]').val();
 
                 // flight number / airport check
                 if (!flightNo) {
@@ -1717,7 +1711,6 @@
                     let std  = $(this).find('input[name="std_main[]"]').val();
                     let sta  = $(this).find('input[name="sta_main[]"]').val();
 
-                  
 
                     if (!flight_datetime)  errorMsg += "Date, ";
                     if (!std)   errorMsg += "STD, ";
@@ -1740,7 +1733,8 @@
                         url: "{{ route('flight-watch.addFlightFromPopup') }}",
                         data: form_fields,
                         success: function(data) {
-                            if (data.status == false) {
+                            console.log(data);
+                            {{-- if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     if (typeof renderFlasher === 'function') {
                                         renderFlasher('error', 'Failed', data.message);
@@ -1760,7 +1754,7 @@
                                 } else {
                                     toastr.success("", data.message, "");
                                 }
-                            }
+                            } --}}
 
                             $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                             $(".manualCreatedMainSubmitBtn").text('Submit');
@@ -2380,6 +2374,7 @@
                 } 
 
                 let flightNo = $(this).find('select[name="flight_number_id_ms"]').val();
+                let timezone = $(this).find('select[name="timezone_ms"]').val();
 
                 // flight number / airport check
                 if (!flightNo) {
@@ -2406,14 +2401,14 @@
                     let std  = $(this).find('input[name="std_ms[]"]').val();
                     let sta  = $(this).find('input[name="sta_ms[]"]').val();
 
+                    if (!from)  errorMsg += "Start Date, ";
+                    if (!to)    errorMsg += "End Date, ";
+                    
                     let period = $(this).find('select.period').val();
                     if (!period || period.length === 0) {
-                        errorMsg += "Period, ";
+                        errorMsg += "Days, ";
                     }
 
-                    if (!from)  errorMsg += "From, ";
-                    if (!to)    errorMsg += "To, ";
-                    {{-- if (!period) errorMsg += "Period, "; --}}
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
                     
