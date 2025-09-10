@@ -1454,397 +1454,420 @@
 
             $.contextMenu({
                 selector: '.context-menu-three',
-                callback: function(key, opt, e) {
+                build: function($triggerElement, e) {
+                    let isTraining = $triggerElement.attr('data-is_training') === "1";
+                    const items = {
+                        "view": {
+                            name: "View All SLA",
+                            icon: "paste"
+                        },
 
-                    let dataEleme = opt.$trigger
-                    let employeeId = opt.$trigger.attr('data-employee_id');
-                    let sequencesId = opt.$trigger.attr('data-staff_sequences');
-                    let isTraining = opt.$trigger.attr('data-is_training') === "1";
+                        ...(!isTraining ? {
+                            "duplicate": {
+                                name: "Add Duplicate SLA",
+                                icon: "add"
+                            },
+                        } : {}),
 
-                    let isServiceBox = opt.$trigger.attr('associate') === "item-line";
-                    if (isServiceBox) {
-                        isLineServiceBox = true;
-                    } else {
-                        isLineServiceBox = false;
-                    }
+                        ...(!isTraining ? {
+                            "training": {
+                                name: "Add Training SLA",
+                                icon: "add"
+                            },
+                        } : {}),
 
-                    if (key === "cut") {
-
-                        isSidebarItem = false;
-
-                        selectedIds.push(sequencesId);
-                        $(dataEleme).addClass("copied");
-                        console.log("options", opt.$trigger, selectedIds)
-                    }
-
-                    if (key === "clear") {
-                        let newArr = selectedIds.filter(item => item !== sequencesId);
-                        selectedIds = newArr;
-                        $(dataEleme).removeClass("copied");
-                    }
-
-
-                    if (key === "paste") {
-                        $('#loader').hide();
-
-                        let payload = {
-                            employee_id: employeeId,
-                            sequences_ids: selectedIds
+                        "remove": {
+                            name: "Remove Duty",
+                            icon: "delete"
+                        },
+                        "assign-line": {
+                            name: "Assign Line",
+                            icon: "add"
+                        },
+                        "sla-detail": {
+                            name: "Details",
+                            icon: "add"
+                        },
+                        "cut": {
+                            name: "Cut",
+                            icon: "copy"
+                        },
+                        "clear": {
+                            name: "Clear",
+                            icon: "copy"
+                        },
+                        "paste": {
+                            name: "Paste",
+                            icon: "copy"
                         }
-
-                        $.ajax({
-                            type: "POST",
-                            url: "{{ url('api/sequence-service-multi-assign') }}",
-                            data: payload,
-                            success: function(response) {
-                                if (response.success) {
-                                    // toastr.success("Success", `${response.message}`, 'Success');
-                                    renderFlasher(
-                                        'success', // Type (success/error/warning/info)
-                                        'Success', // Title
-                                        `${response.message}` // Message
-                                    );
-                                } else {
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        `${response.message}`
-                                    );
-                                    // toastr.error(`${response.message}`);
-                                }
-                                resetSequenceClipboard();
-                                $('#loader').hide();
-                            },
-                            error: function(error) {
-                                console.error("Error:", error);
-                                resetSequenceClipboard();
-                                $('#loader').hide();
-                            }
-                        });
-
                     }
 
+                    return {
+                        callback: function(key, opt, e) {
 
-                    if (key === "assign-line") {
-                        $("#viewModal").modal('show');
-                        $('#loader').show()
-                        let staff_sequences_id = $(this).attr('data-staff_sequences');
-                        let row = $(this).attr('id');
-                        let employee_id = $(this).attr('data-employee_id');
-                        let add_line = $(this).attr('data-add_line');
-                        let date = $('.dateFilter').val();
-                        let airport_id = $('#airport').find(":selected").val();
-                        let airport_name = $('#airport').find(":selected").text();
-                        $.ajax({
-                            url: "{{ url('api/staff-sequence/change-row') }}",
-                            method: 'GET',
-                            data: {
-                                'staff_sequences_id': staff_sequences_id,
-                                'row': row,
-                                'employee_id': employee_id,
-                                'date': date,
-                                'airport_id': airport_id,
-                                'add_line': add_line,
-                            },
-                            success: function(data) {
-                                $("#viewModal").addClass('Width60');
-                                $("#viewModalBody").html(data);
-                                $('select[data-control="select2"]').each(function() {
-                                    $(this).select2({
-                                        dropdownParent: $('.viewModal'),
-                                        closeOnSelect: $(this).data(
-                                            'close-on-select') === true,
-                                        placeholder: $(this).data('placeholder'),
-                                        allowClear: $(this).data('allow-clear') === true
-                                    });
+                            let dataEleme = opt.$trigger
+                            let employeeId = opt.$trigger.attr('data-employee_id');
+                            let sequencesId = opt.$trigger.attr('data-staff_sequences');
+
+
+                            let isServiceBox = opt.$trigger.attr('associate') === "item-line";
+                            if (isServiceBox) {
+                                isLineServiceBox = true;
+                            } else {
+                                isLineServiceBox = false;
+                            }
+
+                            if (key === "cut") {
+
+                                isSidebarItem = false;
+
+                                selectedIds.push(sequencesId);
+                                $(dataEleme).addClass("copied");
+                                console.log("options", opt.$trigger, selectedIds)
+                            }
+
+                            if (key === "clear") {
+                                let newArr = selectedIds.filter(item => item !== sequencesId);
+                                selectedIds = newArr;
+                                $(dataEleme).removeClass("copied");
+                            }
+
+
+                            if (key === "paste") {
+                                $('#loader').hide();
+
+                                let payload = {
+                                    employee_id: employeeId,
+                                    sequences_ids: selectedIds
+                                }
+
+                                $.ajax({
+                                    type: "POST",
+                                    url: "{{ url('api/sequence-service-multi-assign') }}",
+                                    data: payload,
+                                    success: function(response) {
+                                        if (response.success) {
+                                            // toastr.success("Success", `${response.message}`, 'Success');
+                                            renderFlasher(
+                                                'success', // Type (success/error/warning/info)
+                                                'Success', // Title
+                                                `${response.message}` // Message
+                                            );
+                                        } else {
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                `${response.message}`
+                                            );
+                                            // toastr.error(`${response.message}`);
+                                        }
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(error) {
+                                        console.error("Error:", error);
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    }
                                 });
-                                $("#viewModal").modal('show');
-                                $('#loader').hide();
-                            },
-                            error: function(xhr, status, error) {
-                                $('#loader').hide();
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                renderFlasher(
-                                    'error',
-                                    'Error',
-                                    errorMessage
-                                );
-                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+
                             }
-                        });
-                    }
-                    if (key === "sla-detail") {
-                        $("#viewModal").modal('show');
-                        $('#loader').show()
-                        // let staff_sequences_id = $(this).attr('data-staff_sequences');
-                        // let row = $(this).attr('id');
-                        let employee_id = $(this).attr('data-employee_id');
-                        // let add_line = $(this).attr('data-add_line');
-                        // let date = $('.dateFilter').val();
-                        // let airport_id = $('#airport').find(":selected").val();
-                        // let airport_name = $('#airport').find(":selected").text();
-                        $.ajax({
-                            url: "{{ url('api/staff-sequence/sla-details') }}",
-                            method: 'GET',
-                            data: {
-                                // 'staff_sequences_id': staff_sequences_id,
-                                // 'row': row,
-                                'employee_id': employee_id,
-                                // 'date': date,
-                                // 'airport_id': airport_id,
-                                // 'add_line': add_line,
-                            },
-                            success: function(data) {
-                                //  $("#viewModal").addClass('Width60');
-                                $("#viewModalBody").html(data);
-                                // $('select[data-control="select2"]').each(function () {
-                                //     $(this).select2({
-                                //         dropdownParent: $('.viewModal'),
-                                //         closeOnSelect: $(this).data('close-on-select') === true,
-                                //         placeholder: $(this).data('placeholder'),
-                                //         allowClear: $(this).data('allow-clear') === true
-                                //     });
-                                // });
+
+
+                            if (key === "assign-line") {
                                 $("#viewModal").modal('show');
-                                $('#loader').hide();
-                            },
-                            error: function(xhr, status, error) {
-                                $('#loader').hide();
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                renderFlasher(
-                                    'error',
-                                    'Error',
-                                    errorMessage
-                                );
-                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                            }
-                        });
-                    }
-                    if (key === "view") {
-                        let airline_id = $(this).attr('data-airline_id');
-                        let airport_id = $('#airport').find(":selected").val();
-
-                        if (airline_id) {
-                            $('#loader').show();
-                            let airport_id = $('#airport').find(":selected").val()
-                            let airport_name = $('#airport').find(":selected").text();
-                            $.ajax({
-                                url: "{{ url('api/staff-watch/view-flight-details') }}",
-                                method: 'GET',
-                                data: {
-                                    'airline_id': airline_id,
-                                    'airport_id': airport_id,
-                                    'airport_name': airport_name
-                                },
-                                success: function(data) {
-                                    $("#viewStaffModalMain").addClass('Width60');
-                                    $("#viewStaffModalMain").removeClass('Width900');
-                                    $("#viewStafffFormBody").html(data);
-                                    $("#viewStaffModalMain").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function(xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                        .message ? xhr.responseJSON.message :
-                                        "Failed to add Flight No ";
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        errorMessage
-                                    );
-                                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-                    }
-                    if (key === "duplicate") {
-                        let staff_sequence_id = $(this).attr('data-staff_sequences');
-
-                        if (staff_sequence_id) {
-                            $('#loader').show();
-                            let airport_id = $('#airport').find(":selected").val()
-
-                            $.ajax({
-                                url: "{{ url('api/add-duplicate-sla') }}",
-                                method: 'POST',
-                                data: {
-                                    'staff_sequence_id': staff_sequence_id,
-                                },
-                                success: function(data) {
-                                    $('#loader').hide();
-                                    resetSequenceClipboard();
-                                    if (data.status == true) {
-                                        renderFlasher(
-                                            'success',
-                                            'Success',
-                                            data.message
-                                        );
-                                    } else {
+                                $('#loader').show()
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let employee_id = $(this).attr('data-employee_id');
+                                let add_line = $(this).attr('data-add_line');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/change-row') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'employee_id': employee_id,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                        'add_line': add_line,
+                                    },
+                                    success: function(data) {
+                                        $("#viewModal").addClass('Width60');
+                                        $("#viewModalBody").html(data);
+                                        $('select[data-control="select2"]').each(function() {
+                                            $(this).select2({
+                                                dropdownParent: $('.viewModal'),
+                                                closeOnSelect: $(this).data(
+                                                    'close-on-select') === true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                        'allow-clear') ===
+                                                    true
+                                            });
+                                        });
+                                        $("#viewModal").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ?
+                                            xhr
+                                            .responseJSON.message : "Failed to add Flight No ";
                                         renderFlasher(
                                             'error',
                                             'Error',
-                                            data.message
+                                            errorMessage
                                         );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
-
-
-                                },
-                                error: function(xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                        .message ? xhr.responseJSON.message :
-                                        "Failed to add Flight No ";
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        errorMessage
-                                    );
-                                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-                    }
-                    if (key === "training") {
-                        let staff_sequence_id = $(this).attr('data-staff_sequences');
-                        if (staff_sequence_id) {
-                            $('#loader').show();
-                            let airport_id = $('#airport').find(":selected").val()
-
-                            $.ajax({
-                                url: "{{ url('api/add-duplicate-sla') }}",
-                                method: 'POST',
-                                data: {
-                                    'staff_sequence_id': staff_sequence_id,
-                                    'is_training': 1,
-                                },
-                                success: function(data) {
-                                    $('#loader').hide();
-                                    resetSequenceClipboard();
-                                    if (data.status == true) {
-                                        renderFlasher(
-                                            'success',
-                                            'Success',
-                                            data.message
-
-                                        );
-                                    } else {
+                                });
+                            }
+                            if (key === "sla-detail") {
+                                $("#viewModal").modal('show');
+                                $('#loader').show()
+                                // let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                // let row = $(this).attr('id');
+                                let employee_id = $(this).attr('data-employee_id');
+                                // let add_line = $(this).attr('data-add_line');
+                                // let date = $('.dateFilter').val();
+                                // let airport_id = $('#airport').find(":selected").val();
+                                // let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/sla-details') }}",
+                                    method: 'GET',
+                                    data: {
+                                        // 'staff_sequences_id': staff_sequences_id,
+                                        // 'row': row,
+                                        'employee_id': employee_id,
+                                        // 'date': date,
+                                        // 'airport_id': airport_id,
+                                        // 'add_line': add_line,
+                                    },
+                                    success: function(data) {
+                                        //  $("#viewModal").addClass('Width60');
+                                        $("#viewModalBody").html(data);
+                                        // $('select[data-control="select2"]').each(function () {
+                                        //     $(this).select2({
+                                        //         dropdownParent: $('.viewModal'),
+                                        //         closeOnSelect: $(this).data('close-on-select') === true,
+                                        //         placeholder: $(this).data('placeholder'),
+                                        //         allowClear: $(this).data('allow-clear') === true
+                                        //     });
+                                        // });
+                                        $("#viewModal").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ?
+                                            xhr
+                                            .responseJSON.message : "Failed to add Flight No ";
                                         renderFlasher(
                                             'error',
                                             'Error',
-                                            data.message
+                                            errorMessage
                                         );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
-
-
-                                },
-                                error: function(xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                        .message ? xhr.responseJSON.message :
-                                        "Failed to add Flight No ";
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        errorMessage
-                                    );
-                                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-                    }
-                    if (key === "remove") {
-                        // $("#viewModal").modal('show');
-                        $('#loader').show()
-                        // console.log('5645');
-                        let staff_sequences_id = $(this).attr('data-staff_sequences');
-                        let row = $(this).attr('id');
-                        let employee_id = $(this).attr('data-employee_id');
-                        // let add_line = $(this).attr('data-add_line');
-                        let date = $('.dateFilter').val();
-                        let airport_id = $('#airport').find(":selected").val();
-                        let airport_name = $('#airport').find(":selected").text();
-                        $.ajax({
-                            url: "{{ url('api/remove-staffRemoveSla') }}",
-                            method: 'POST',
-                            data: {
-                                'staff_sequences_id': staff_sequences_id,
-                                'row': row,
-                                'employee_id': employee_id,
-                                'date': date,
-                                'airport_id': airport_id,
-                            },
-                            success: function(data) {
-                                $('#loader').hide();
-                                var inputDate = $(".dateFilter").val();
-                                var airlines = jQuery('#airline').val();
-                                var airport = jQuery('#airport').val();
-                                customMethod(inputDate, airlines, airport);
-                                renderFlasher(
-                                    'success', // Type (success/error/warning/info)
-                                    'Staff Planning', // Title
-                                    'staff unassigned from Service' // Message
-                                );
-                            },
-                            error: function(xhr, status, error) {
-                                $('#loader').hide();
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                renderFlasher(
-                                    'error',
-                                    'Error',
-                                    errorMessage
-                                );
-                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                });
                             }
-                        });
+                            if (key === "view") {
+                                let airline_id = $(this).attr('data-airline_id');
+                                let airport_id = $('#airport').find(":selected").val();
+
+                                if (airline_id) {
+                                    $('#loader').show();
+                                    let airport_id = $('#airport').find(":selected").val()
+                                    let airport_name = $('#airport').find(":selected").text();
+                                    $.ajax({
+                                        url: "{{ url('api/staff-watch/view-flight-details') }}",
+                                        method: 'GET',
+                                        data: {
+                                            'airline_id': airline_id,
+                                            'airport_id': airport_id,
+                                            'airport_name': airport_name
+                                        },
+                                        success: function(data) {
+                                            $("#viewStaffModalMain").addClass('Width60');
+                                            $("#viewStaffModalMain").removeClass('Width900');
+                                            $("#viewStafffFormBody").html(data);
+                                            $("#viewStaffModalMain").modal('show');
+                                            $('#loader').hide();
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+                            if (key === "duplicate") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+                                    let airport_id = $('#airport').find(":selected").val()
+
+                                    $.ajax({
+                                        url: "{{ url('api/add-duplicate-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if (data.status == true) {
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    data.message
+                                                );
+                                            } else {
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+
+
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+                            if (key === "training") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+                                    let airport_id = $('#airport').find(":selected").val()
+
+                                    $.ajax({
+                                        url: "{{ url('api/add-duplicate-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
+                                            'is_training': 1,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if (data.status == true) {
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    data.message
+
+                                                );
+                                            } else {
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+
+
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+                            if (key === "remove") {
+                                // $("#viewModal").modal('show');
+                                $('#loader').show()
+                                // console.log('5645');
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let employee_id = $(this).attr('data-employee_id');
+                                // let add_line = $(this).attr('data-add_line');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/remove-staffRemoveSla') }}",
+                                    method: 'POST',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'employee_id': employee_id,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        $('#loader').hide();
+                                        var inputDate = $(".dateFilter").val();
+                                        var airlines = jQuery('#airline').val();
+                                        var airport = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        renderFlasher(
+                                            'success', // Type (success/error/warning/info)
+                                            'Staff Planning', // Title
+                                            'staff unassigned from Service' // Message
+                                        );
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ?
+                                            xhr
+                                            .responseJSON.message : "Failed to add Flight No ";
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                        },
+                        items: items
                     }
-                },
-                items: {
-                    "view": {
-                        name: "View All SLA",
-                        icon: "paste"
-                    },
 
-                    "duplicate": {
-                        name: "Add Duplicate SLA",
-                        icon: "add"
-                    },
-
-
-
-                    "training": {
-                        name: "Add Training SLA",
-                        icon: "add"
-                    },
-
-                    "remove": {
-                        name: "Remove Duty",
-                        icon: "delete"
-                    },
-                    "assign-line": {
-                        name: "Assign Line",
-                        icon: "add"
-                    },
-                    "sla-detail": {
-                        name: "Details",
-                        icon: "add"
-                    },
-                    "cut": {
-                        name: "Cut",
-                        icon: "copy"
-                    },
-                    "clear": {
-                        name: "Clear",
-                        icon: "copy"
-                    },
-                    "paste": {
-                        name: "Paste",
-                        icon: "copy"
-                    }
                 }
+
+
+
+
             });
 
             $('.context-menu-three').on('click', function(e) {
