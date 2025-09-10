@@ -6261,6 +6261,7 @@ private function calculateFlightInfo($schedule)
 
         DB::beginTransaction();
         try {
+            $timezone_as    =   $request->timezone_as;
             $auto_schedule = $request->auto_schedule;
             $lines = explode("\n", $auto_schedule);
 
@@ -6291,11 +6292,14 @@ private function calculateFlightInfo($schedule)
                 if (count($columns) === 0 || empty($columns["l_start_date"]) || empty($columns["l_end_date"])) {
                     continue;
                 }
-
                 // Cache airline lookup
                 $airlineKey = $columns["l_airline_code"];
-
-                $deletedAirline = Airline::select('id')->where('iata', $airlineKey)->orWhere('icao', $airlineKey)->onlyTrashed()->first();
+                $deletedAirline = Airline::onlyTrashed()
+                    ->where(function ($query) use ($airlineKey) {
+                        $query->where('iata', $airlineKey)
+                              ->orWhere('icao', $airlineKey);
+                    })
+                    ->first();
                 if ($deletedAirline) {
                     continue;
                 }
@@ -6355,7 +6359,6 @@ private function calculateFlightInfo($schedule)
                 }
                 /*$isExclusion = str_starts_with($columns["l_operation_days"], 'X');
                 $dayList = $isExclusion ? str_split(substr($columns["l_operation_days"], 1)) : str_split($columns["l_operation_days"]);*/
-
                 foreach ($period as $date) {
                     $dayOfWeek = $date->dayOfWeekIso;
 
@@ -6365,8 +6368,8 @@ private function calculateFlightInfo($schedule)
                     ) {
                         $flightDate = $date->format('Y-m-d');
 
-                        $scheduled_departure_time = $this->dateTimeToUtc($columns["l_std_local"], $flightDate, $departure_airport);
-                        $scheduled_arrival_time = $this->dateTimeToUtc($columns["l_sta_local"], $flightDate, $arrival_airport);
+                        $scheduled_departure_time = $this->dateTimeToUtc($timezone_as,$columns["l_std_local"], $flightDate, $departure_airport);
+                        $scheduled_arrival_time = $this->dateTimeToUtc($timezone_as,$columns["l_sta_local"], $flightDate, $arrival_airport);
 
                         $sdt = Carbon::parse($scheduled_departure_time);
                         $flightDate = $sdt->format("Y-m-d");
@@ -6602,7 +6605,7 @@ private function calculateFlightInfo($schedule)
         }
     }
 
-    public function dateTimeToUtc($time, $date, $airport)
+    public function dateTimeToUtc($timezone_as,$time, $date, $airport)
     {
         $addDay = false;
 
@@ -6623,7 +6626,7 @@ private function calculateFlightInfo($schedule)
         }
 
         // Convert to UTC if timezone exists
-        if ($airport && isset($airport->tz_database_time_zone)) {
+        if ($airport && isset($airport->tz_database_time_zone) && $timezone_as == 'local') {
             $localDateTime = convertTimezone($localDateTime, $airport->tz_database_time_zone, "UTC");
             $localDateTime = Carbon::parse($localDateTime);
         }
