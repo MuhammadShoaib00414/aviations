@@ -484,11 +484,12 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0, $grace)
+    public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0, $grace , $is_training = 0)
     {
         $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
         $is_end_grace = $grace['is_end_grace'] ?? 0;
+        $isTraining = $is_training ? '-T' : '';
 
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
@@ -550,7 +551,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 pb-1 pt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
-                                <span class='ms-2'>{$abbr}</span>
+                                <span class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
@@ -562,7 +563,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 pb-1 pt-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
-                                <span class='ms-2'>{$abbr}</span>
+                                <span class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                                 
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
@@ -572,7 +573,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 
                             </div>
-                                <span  class='ms-2'>{$abbr}</span>
+                                <span  class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                                 
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
@@ -584,7 +585,7 @@ class StaffWatchController extends Controller
                             </div>
                                 
                                  <div class='d-flex justify-content-between px-2'>
-                                    <span >{$abbr} </span>
+                                    <span >{$abbr}{$isTraining} </span>
                                     <span >{$aircraft_type_name}</span>
                                 </div>
                             </span>";
@@ -1735,6 +1736,7 @@ class StaffWatchController extends Controller
 
                 $terminal_name = $roster_terminal ?? '';
                 $is_break      = $roster_service->is_break ?? 0;
+                $is_training = $roster_service->is_training ?? 0;
                 $is_travel     = $roster_service->is_travel ?? 0;
                 $shift_type    = $roster_service->shift_type ?? 0;
 
@@ -1768,7 +1770,7 @@ class StaffWatchController extends Controller
                 }
                 if (isset($flight_info) && $flight_info != '') {
                     $staff_sequence = true;
-                    $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace);
+                    $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace,$is_training ?? 0);
                 } elseif($shift_type){
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
                 }else {
@@ -7086,7 +7088,7 @@ class StaffWatchController extends Controller
             $duplicate->is_training = $request->filled('is_training') ? true : false;
             $duplicate->save();
 
-            $message = $request->filled('is_training') ? 'Training SLA added' : 'Duplicate SLA added';
+            $message = $request->filled('is_training') ? 'Training SLA added' : 'New SLA added';
 
             return response()->json(['status' => true, 'message' => $message, 'data' => $duplicate]);
         } catch (\Throwable $th) {

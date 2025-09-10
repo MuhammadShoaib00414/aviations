@@ -664,7 +664,7 @@
                         },
                         ...(!isTraining ? {
                             "duplicate": {
-                                name: "Add Duplicate SLA",
+                                name: "Add New SLA",
                                 icon: "add"
                             },
                         } : {}),
@@ -1464,7 +1464,7 @@
 
                         ...(!isTraining ? {
                             "duplicate": {
-                                name: "Add Duplicate SLA",
+                                name: "Add New SLA",
                                 icon: "add"
                             },
                         } : {}),
