@@ -31,6 +31,7 @@ class Flight extends Model
     protected $fillable = [
         'temp_flight_schedule_id',
         'master_id',
+        'flight_type_id',
         'flight_info',
         'flight_number_id',
         'flight_day',

@@ -568,12 +568,12 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/upload-flight-schedule', [FlightScheduleController::class, 'uploadFlightSchedule'])->name('occ.uploadFlightSchedule')->middleware('can:Upload Schedule Create');
             Route::post('/upload-flight-schedule', [FlightScheduleController::class, 'submitUploadFlightSchedule'])->name('occ.submitUploadFlightSchedule')->middleware('can:Upload Schedule Create');
             Route::post('/upload-flight-schedule/create', [FlightScheduleController::class, 'storeUploadFlightSchedule'])->name('occ.storeUploadFlightSchedule');
-            Route::get('/single-flight/{id}', [FlightScheduleController::class, 'singleFlight'])->name('occ.singleFlight')->middleware('can:Single Flight View');
-            Route::get('/single-flight-details/{id}', [FlightScheduleController::class, 'sinlgeFlightDetails'])->name('occ.sinlgeFlightDetails')->middleware('can:Single Flight Detail View');
-            Route::get('/single-flight-detail/edit/{id}', [FlightScheduleController::class, 'sinlgeFlightDetailEdit'])->name('occ.sinlgeFlightDetailEdit')->middleware('can:Single Flight Detail Edit');
-            Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate')->middleware('can:Single Flight Detail Edit');
-            Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
-            Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
+            Route::get('/single-flight/{id}', [FlightScheduleController::class, 'singleFlight'])->name('occ.singleFlight');//->middleware('can:Single Flight View');
+            Route::get('/single-flight-details/{id}', [FlightScheduleController::class, 'sinlgeFlightDetails'])->name('occ.sinlgeFlightDetails');//->middleware('can:Single Flight Detail View');
+            Route::get('/single-flight-detail/edit/{id}', [FlightScheduleController::class, 'sinlgeFlightDetailEdit'])->name('occ.sinlgeFlightDetailEdit');//->middleware('can:Single Flight Detail Edit');
+            Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate');//->middleware('can:Single Flight Detail Edit');
+            Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule');//->middleware('can:Single Flight Detail Create');
+            Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule');//->middleware('can:Create Schedule Create');
             Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
             // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
             Route::get('/pts-report', [PtsReportController::class, 'index'])->name('occ.PTS-report');
