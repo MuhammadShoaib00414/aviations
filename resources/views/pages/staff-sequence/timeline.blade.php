@@ -600,7 +600,7 @@
 
             <div class="modal-body">
                 <ul class="list-group">
-                    <li class="list-group-item"><strong>Rest Period:</strong> <span id="restPeriod"></span></li>
+                    <li class="list-group-item"><strong>Rest Period:</strong> <span id="UnEmpRestPeriod"></span></li>
                 </ul>
             </div>
         </div>
@@ -731,6 +731,7 @@
                 );
                 return $option;
             }
+
             $(document).on('click', '.api-line-data-get', function() {
                 let row = $(this).data('id');
                 let airport_id = $(this).data('airport_id');
@@ -761,6 +762,36 @@
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
+                    },
+                    error: function(xhr) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            });
+
+            $(document).on('click', '.un-employee-modal', function() {
+                let id = $(this).data('id');
+                let airport_id = $(this).data('airport_id');
+                let date = $(this).data('date');
+
+                $.ajax({
+                    url: '/api/staff-sequence-get-unassigned-employee-row-data',
+                    method: 'GET',
+                    data: {
+                        id: id,
+                        airport_id: airport_id,
+                        date: date,
+                    },
+                    success: function(response) {
+                        console.log(response);
+
+                        // ✅ Fill modal data dynamically
+                       
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
+                            " hrs" : "");
+
+                        // ✅ Show modal
+                        $('#UnEmployeeModal').modal('show');
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
@@ -2751,13 +2782,13 @@
                 $('#singleLineModal').modal('show');
             })
 
-            $(document).on('click', '.un-employee-modal', function() {
+            // $(document).on('click', '.un-employee-modal', function() {
 
 
 
 
-                $('#UnEmployeeModal').modal('show');
-            })
+            //     $('#UnEmployeeModal').modal('show');
+            // })
         });
 
 
