@@ -600,21 +600,24 @@ class OTPNetworkController extends Controller
                 if (in_array($departureAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                     $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-                    // if (!$actualTime || !$scheduledTime) {
-                    //     $airportData[$departureAirportId]['other']++;
-                    //     $airportData[$departureAirportId]['total_flights']++;
-                    //     continue;
-                    // }
-                    $this->calculateTimeCategories(
-                        $actualTime,
-                        $scheduledTime,
-                        $airportData[$departureAirportId]['on_time'],
-                        $airportData[$departureAirportId]['within_15_mins'],
-                        $airportData[$departureAirportId]['within_30_mins'],
-                        $airportData[$departureAirportId]['within_60_mins'],
-                        $airportData[$departureAirportId]['above_60_mins']
-                    );
-                    $airportData[$departureAirportId]['total_flights']++;
+                     if (!$actualTime || !$scheduledTime) {
+//                         $airportData[$departureAirportId]['other']++;
+//                         $airportData[$departureAirportId]['total_flights']++;
+                         continue;
+                     }
+
+                    if ($actualTime && $scheduledTime) {
+                        $this->calculateTimeCategories(
+                            $actualTime,
+                            $scheduledTime,
+                            $airportData[$departureAirportId]['on_time'],
+                            $airportData[$departureAirportId]['within_15_mins'],
+                            $airportData[$departureAirportId]['within_30_mins'],
+                            $airportData[$departureAirportId]['within_60_mins'],
+                            $airportData[$departureAirportId]['above_60_mins']
+                        );
+                       $airportData[$departureAirportId]['total_flights']++;
+                    }
                 }
             }
 
@@ -622,21 +625,24 @@ class OTPNetworkController extends Controller
                 if (in_array($arrivalAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                     $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-                    // if (!$actualTime || !$scheduledTime) {
-                    //     $airportData[$arrivalAirportId]['other']++;
-                    //     $airportData[$arrivalAirportId]['total_flights']++;
-                    //     continue;
-                    // }
-                    $this->calculateTimeCategories(
-                        $actualTime,
-                        $scheduledTime,
-                        $airportData[$arrivalAirportId]['on_time'],
-                        $airportData[$arrivalAirportId]['within_15_mins'],
-                        $airportData[$arrivalAirportId]['within_30_mins'],
-                        $airportData[$arrivalAirportId]['within_60_mins'],
-                        $airportData[$arrivalAirportId]['above_60_mins']
-                    );
-                    $airportData[$arrivalAirportId]['total_flights']++;
+                     if (!$actualTime || !$scheduledTime) {
+//                         $airportData[$arrivalAirportId]['other']++;
+//                         $airportData[$arrivalAirportId]['total_flights']++;
+                         continue;
+                     }
+
+                    if ($actualTime && $scheduledTime) {
+                        $this->calculateTimeCategories(
+                            $actualTime,
+                            $scheduledTime,
+                            $airportData[$arrivalAirportId]['on_time'],
+                            $airportData[$arrivalAirportId]['within_15_mins'],
+                            $airportData[$arrivalAirportId]['within_30_mins'],
+                            $airportData[$arrivalAirportId]['within_60_mins'],
+                            $airportData[$arrivalAirportId]['above_60_mins']
+                        );
+                        $airportData[$arrivalAirportId]['total_flights']++;
+                    }
                 }
             }
         }
@@ -795,23 +801,7 @@ class OTPNetworkController extends Controller
                             });
                     });
             });
-        // $flights = Flight::query()
-        //     ->with([
-        //         'flightNumber:id,flight_number',
-        //         'departureAirport:id,iata_code',
-        //         'arrivalAirport:id,iata_code',
-        //         'aircraft.aircraftType:id,icao',
-        //         // 'aircraft',
-        //         'flightDelays',
-        //         'airline:id,name,picture',
-        //         'chat_ssr',
-        //         'flight_comm_ckin',
-        //         // 'hrm_emp',
-        //         'flightSequence:id,paired_id,flight_id',
-        //         'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-        //     ]);
 
-        // $flights->whereIn('departure_airport_id', $handlingAirportIds);
 
 
 
