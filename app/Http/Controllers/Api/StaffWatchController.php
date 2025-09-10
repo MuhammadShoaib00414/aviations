@@ -2539,14 +2539,12 @@ class StaffWatchController extends Controller
             $now = Carbon::now();
             if ($employeeLastDuty != null) {
 
-                if(Carbon::parse($date)->format('Y-m-d') == $now->format('Y-m-d')){
+                if (Carbon::parse($date)->format('Y-m-d') == $now->format('Y-m-d')) {
                     $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($now) : 0;
-                }
-                else{
+                } else {
                     $startTimeOfRequestDate = Carbon::parse($date)->startOfDay();
                     $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($startTimeOfRequestDate) : 0;
                 }
-                
             }
             $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
             return response()->json([
@@ -7077,6 +7075,42 @@ class StaffWatchController extends Controller
         // dd($request->all(),$formattedDate);
         return response()->json([
             'exists' => $exists,
+        ]);
+    }
+
+    public function addDuplicateSLA(Request $request)
+    {
+
+        $request->validate([
+            'airport_id'        =>  'required|integer',
+            'staff_sequence_id' => 'required|integer',
+        ]);
+
+        $staff_sequence = StaffSequence::where('airport_id', $request->airport_id)
+            ->where('id', $request->staff_sequence_id)
+            ->first();
+
+        if ($staff_sequence == null) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Record Not Found',
+            ]);
+        }
+
+        $airportId = $staff_sequence->airport_id;
+        $date = $staff_sequence->date;
+
+        $duplicate = $staff_sequence->replicate();
+        $duplicate->save();
+
+
+        $this->updateTotalHoursByRow($airportId, $date);
+
+
+        return response()->json([
+            'status' => true,
+            'message' => 'SLA Duplicated Successfully',
+            'data' => $duplicate,
         ]);
     }
 
