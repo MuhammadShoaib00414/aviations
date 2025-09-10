@@ -7576,7 +7576,7 @@ class StaffWatchController extends Controller
             if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
                 foreach ($sequences as $sequence) {
                     $sequence->row = $row;
-                    $sequence->shift_id = $sequences[0]->shift_id;
+                    // $sequence->shift_id = $sequences[0]->shift_id;
                     $sequence->save();
                     $finalAssignedCount++;
                 }

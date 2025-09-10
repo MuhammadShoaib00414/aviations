@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\AirportTerminal;
+use App\Models\Department;
 use App\Models\RosterSetting;
 use App\Models\ServiceGracePeriod;
 use App\Models\ServiceReleasePeriod;
@@ -30,10 +31,11 @@ class RosterSettingController extends Controller
 
         $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
         $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
-
+        
         $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         $services = Service::orderBy('abbr', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports'));
+        $departments = Department::orderBy('name', 'asc')->get();
+        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments'));
     }
 
     public function fetch(Request $request)
@@ -195,8 +197,10 @@ class RosterSettingController extends Controller
             'allowed_overlapping_minutes' => $request->allowed_overlapping == 'yes' ? $request->allowed_overlapping_minutes : 0,
             'exclude_services' => $request->exclude_service_id ? json_encode($request->exclude_service_id) : null,
             'single_line_services' => $request->single_line_service_id ? json_encode($request->single_line_service_id) : null,
+            'shift_department' => $request->shift_department ? json_encode($request->shift_department) : null,
             'assigned_services' => $request->assigned_service_id ?? null,
             'break_type' => $request->break_type ? $request->break_type : null,
+            'min_duty_before_break' => $request->min_duty_before_break ?? 0,
             'flight_group' =>  $request->group_flight == "yes" ? true : false,
             'department_type' => $request->department_type,
             'airline_type' => $request->airline_type,
