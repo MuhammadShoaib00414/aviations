@@ -665,6 +665,10 @@
                             name: "Add Duplicate SLA",
                             icon: "add"
                         },
+                        "training": {
+                            name: "Add Training SLA",
+                            icon: "add"
+                        },
 
                         ...(isBreak ? {
                             "remove_break": {
@@ -764,7 +768,6 @@
 
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
-                                let airport_id = $('#airport').find(":selected").val();
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
@@ -775,7 +778,6 @@
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
-                                            'airport_id': airport_id,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -784,7 +786,56 @@
                                                 renderFlasher(
                                                     'success',
                                                     'Success',
-                                                    "Duplicate SLA added"
+                                                    data.message
+                                                );
+                                            }
+                                            else{
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+                                             
+
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+                            if (key === "training") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+                                    let airport_id = $('#airport').find(":selected").val()
+                                    
+                                    $.ajax({
+                                        url: "{{ url('api/add-duplicate-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
+                                            'is_training' : 1,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if(data.status == true){
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    data.message
+                                                    
                                                 );
                                             }
                                             else{

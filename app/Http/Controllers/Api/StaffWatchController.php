@@ -143,13 +143,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -321,7 +321,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -7082,36 +7082,25 @@ class StaffWatchController extends Controller
     {
 
         $request->validate([
-            'airport_id'        =>  'required|integer',
-            'staff_sequence_id' => 'required|integer',
+            'staff_sequence_id' => 'required|integer|exists:staff_sequences,id',
+            'is_training' => 'nullable|integer',
         ]);
 
-        $staff_sequence = StaffSequence::where('airport_id', $request->airport_id)
-            ->where('id', $request->staff_sequence_id)
-            ->first();
+        try {
+            $staff_sequence = StaffSequence::where('id', $request->staff_sequence_id)
+                ->first();
 
-        if ($staff_sequence == null) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Record Not Found',
-            ]);
+            $duplicate = $staff_sequence->replicate();
+            $duplicate->is_training = $request->filled('is_training') ? true : false;
+            $duplicate->save();
+
+            $message = $request->filled('is_training') ? 'Training SLA added' : 'Duplicate SLA added';
+
+            return response()->json(['status' => true, 'message' => $message, 'data' => $duplicate]);
+
+        } catch (\Throwable $th) {
+            return response()->json(['status' => false, 'message' => 'error', 'data' => []]);
         }
-
-        $airportId = $staff_sequence->airport_id;
-        $date = $staff_sequence->date;
-
-        $duplicate = $staff_sequence->replicate();
-        $duplicate->save();
-
-
-        $this->updateTotalHoursByRow($airportId, $date);
-
-
-        return response()->json([
-            'status' => true,
-            'message' => 'SLA Duplicated Successfully',
-            'data' => $duplicate,
-        ]);
     }
 
     public function nextAvailableRow($airportId, $date, $department, $airline_id)
