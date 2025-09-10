@@ -1506,6 +1506,14 @@ class StaffController extends Controller
             return redirect()->back()->withInput()->with('error', $messages->first());
         }
 
+        $PositionById  = Position::find($request['designation_id']);
+        $role = null;
+        if ($PositionById != null) {
+            $role = Role::find($PositionById->role_id);
+        } else {
+            $role = Role::where('name', 'User')->first();
+        }
+        
         $objUser = User::find(\Auth::user()->id);
 
         $total_employee = $objUser->countEmployees();
@@ -1632,13 +1640,7 @@ class StaffController extends Controller
 
         // Assigned Role And Permission Here
 
-        $PositionById  = Position::find($request['designation_id']);
-        $role = null;
-        if ($PositionById != null) {
-            $role = Role::find($PositionById->role_id);
-        } else {
-            $role = Role::where('name', 'User')->first();
-        }
+        
 
         $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
         $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
