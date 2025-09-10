@@ -123,7 +123,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -158,7 +158,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -194,7 +194,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -230,7 +230,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->where('airline_id', $item?->airline_id)->where('airport_id', $item?->airport_id)->where('deleted_at',null)->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"

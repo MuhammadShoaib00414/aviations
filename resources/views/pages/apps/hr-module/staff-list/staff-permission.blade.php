@@ -132,23 +132,22 @@
     <div class="plane-animation"></div>
 </div>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
-    @can('Permissions General View')
-        <li class="nav-item-inner ms-1" role="presentation">
+    @can('Permissions Airline/Airport View')
+        <li class="nav-item-inner ms-3" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
-                href="#generalTab" id="">
-                {{ __('General') }}
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
+                href="#modules-permissions" id="ModulePermissionTabBtn">
+                {{ __('Authorized SLAs') }}
                 <span class="underline"></span>
             </a>
         </li>
     @endcan
-
-    @can('Permissions Airline/Airport View')
-        <li class="nav-item-inner ms-3" role="presentation">
+    @can('Permissions General View')
+        <li class="nav-item-inner ms-1" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
-                href="#modules-permissions" id="ModulePermissionTabBtn">
-                {{ __('Authorized SLAs') }}
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative "
+                href="#generalTab" id="generalTabBTN">
+                {{ __('General') }}
                 <span class="underline"></span>
             </a>
         </li>
@@ -168,8 +167,13 @@
 </ul>
 
 <div class="tab-content">
+    @can('Permissions Airline/Airport View')
+        <div class="tab-pane fade active show" id="modules-permissions" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.module-permissions')
+        </div>
+    @endcan
     @can('Permissions General View')
-        <div class="tab-pane fade active show" id="generalTab" aria-labelledby="assetTab">
+        <div class="tab-pane fade " id="generalTab" aria-labelledby="assetTab">
             <div class="card-body pe-3 ps-4 py-2">
                 @can('Permissions General Edit')
                     <div class="d-flex justify-content-end">
@@ -208,11 +212,7 @@
             </div>
         </div>
     @endcan
-    @can('Permissions Airline/Airport View')
-        <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
-            @include('pages.apps.hr-module.staff-list.module-permissions')
-        </div>
-    @endcan
+    
 
     @can('Permissions System Access View')
         <div class="tab-pane fade" id="system-permissions" role="tabpanel">
@@ -446,7 +446,7 @@
         // Permission Tab Button Here
 
         let isPermissionFetch = false;
-        $(document).on("click", "#PermissionTabBtn", function() {
+        $(document).on("click", "#generalTabBTN", function() {
             if (!isPermissionFetch) {
                 fetchPermission()
                 isPermissionFetch = true

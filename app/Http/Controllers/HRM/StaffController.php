@@ -3822,7 +3822,7 @@ class StaffController extends Controller
 
         $ExcludeStaffAirportIds = [];
 
-        $employeeFirstPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 1)
@@ -3831,7 +3831,7 @@ class StaffController extends Controller
 
         $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();
 
-        $employeeSecondPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 2)
@@ -3841,7 +3841,7 @@ class StaffController extends Controller
         $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();
 
 
-        $employeeThirdPriorityAirlineAirport = StaffAirport::with('airport', 'airline')
+        $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 3)
