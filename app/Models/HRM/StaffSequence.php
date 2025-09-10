@@ -39,7 +39,8 @@ class StaffSequence extends Model
         'airport_id',
         'roster_type_id',
         'loop_count',
-        'shift_id',
+        'shift_name',
+        'shift_type',
         'user_id',
         'user_ip',
         'is_active',
@@ -47,10 +48,10 @@ class StaffSequence extends Model
         'updated_at'
     ];
 
-    public function shift()
-    {
-        return $this->belongsTo(Shift::class);
-    }
+    // public function shift()
+    // {
+    //     return $this->belongsTo(Shift::class);
+    // }
     
     public function slaService()
     {
