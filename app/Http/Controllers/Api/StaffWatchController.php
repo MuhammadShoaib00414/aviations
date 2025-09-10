@@ -1499,7 +1499,6 @@ class StaffWatchController extends Controller
             ->whereNotNull('row')
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
-            ->orderBy('sla_time_in')
             ->get();
 
         // dd($rosterSetting);
@@ -11572,7 +11571,7 @@ class StaffWatchController extends Controller
                 ->whereNotIn('row', [498])
                 ->max('row');
             $row = $row ? $row + 1 : 1;
-            
+
             $exists = StaffSequence::where('employee_id', $employee->id)
                 ->where('airport_id', $airportId)
                 ->whereDate('date', $date)

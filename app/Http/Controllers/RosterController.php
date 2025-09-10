@@ -1544,7 +1544,7 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel) {
+                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel && !$staffSequence->shift_type) {
 
                     if ($roster) {
                         $airline_ids = json_decode($roster['airline_id'], true);
