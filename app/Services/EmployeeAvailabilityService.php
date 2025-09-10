@@ -35,7 +35,7 @@ class EmployeeAvailabilityService
                             continue;
                         }
 
-                        $jsonData[] = $this->employeeNotAvailableJson(
+                        $jsonData[] = $this->notAvailableDataFormatting(
                             $employee,
                             $na_start,
                             $na_end,
@@ -73,7 +73,7 @@ class EmployeeAvailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->employeeNotAvailableJson(
+                $jsonData[] = $this->notAvailableDataFormatting(
                     $employee,
                     $na_start,
                     $na_end,
@@ -94,7 +94,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id)
+    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id)
     {
         return [
             'start_date' => [
@@ -262,7 +262,7 @@ class EmployeeAvailabilityService
     }
 
     // NOT AVAILABLE EMPLOYEE
-    public function staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
+    public function staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -285,7 +285,7 @@ class EmployeeAvailabilityService
                             continue;
                         }
 
-                        $jsonData[] = $this->staffWatchemployeeNotAvailableJson(
+                        $jsonData[] = $this->staffWatchNotAvailableDataFormatting(
                             $employee,
                             $na_start,
                             $na_end,
@@ -319,7 +319,7 @@ class EmployeeAvailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->staffWatchemployeeNotAvailableJson(
+                $jsonData[] = $this->staffWatchNotAvailableDataFormatting(
                     $employee,
                     $na_start,
                     $na_end,
@@ -336,7 +336,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function staffWatchemployeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
+    private function staffWatchNotAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
     {
         return [
             'start_date' => [
@@ -369,7 +369,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
+    public function staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -430,7 +430,7 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
+    public function staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned)
     {
         $jsonData = [];
         // $is_unassigned = true;
