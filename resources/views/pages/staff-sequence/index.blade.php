@@ -655,20 +655,27 @@
                 build: function($triggerElement, e) {
                     const isBreak = $triggerElement.attr('data-is_break') === "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
+                    const isTraining = $triggerElement.attr('data-is_training') === "1";
 
                     const items = {
                         "view": {
                             name: "View All SLA",
                             icon: "paste"
                         },
-                        "duplicate": {
-                            name: "Add Duplicate SLA",
-                            icon: "add"
-                        },
-                        "training": {
-                            name: "Add Training SLA",
-                            icon: "add"
-                        },
+                        ...(!isTraining ? {
+                            "duplicate": {
+                                name: "Add Duplicate SLA",
+                                icon: "add"
+                            },
+                        } : {}),
+
+                        ...(!isTraining ? {
+                            "training": {
+                                name: "Add Training SLA",
+                                icon: "add"
+                            },
+                        } : {}),
+
 
                         ...(isBreak ? {
                             "remove_break": {
@@ -772,7 +779,7 @@
                                 if (staff_sequence_id) {
                                     $('#loader').show();
                                     let airport_id = $('#airport').find(":selected").val()
-                                    
+
                                     $.ajax({
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
@@ -782,21 +789,20 @@
                                         success: function(data) {
                                             $('#loader').hide();
                                             resetSequenceClipboard();
-                                            if(data.status == true){
+                                            if (data.status == true) {
                                                 renderFlasher(
                                                     'success',
                                                     'Success',
                                                     data.message
                                                 );
-                                            }
-                                            else{
+                                            } else {
                                                 renderFlasher(
                                                     'error',
                                                     'Error',
                                                     data.message
                                                 );
                                             }
-                                             
+
 
                                         },
                                         error: function(xhr, status, error) {
@@ -819,33 +825,32 @@
                                 if (staff_sequence_id) {
                                     $('#loader').show();
                                     let airport_id = $('#airport').find(":selected").val()
-                                    
+
                                     $.ajax({
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
-                                            'is_training' : 1,
+                                            'is_training': 1,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
                                             resetSequenceClipboard();
-                                            if(data.status == true){
+                                            if (data.status == true) {
                                                 renderFlasher(
                                                     'success',
                                                     'Success',
                                                     data.message
-                                                    
+
                                                 );
-                                            }
-                                            else{
+                                            } else {
                                                 renderFlasher(
                                                     'error',
                                                     'Error',
                                                     data.message
                                                 );
                                             }
-                                             
+
 
                                         },
                                         error: function(xhr, status, error) {
@@ -1454,6 +1459,7 @@
                     let dataEleme = opt.$trigger
                     let employeeId = opt.$trigger.attr('data-employee_id');
                     let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                    const isTraining = opt.$trigger.attr('data-is_training') === "1";
 
                     let isServiceBox = opt.$trigger.attr('associate') === "item-line";
                     if (isServiceBox) {
@@ -1654,6 +1660,101 @@
                             });
                         }
                     }
+                    if (key === "duplicate") {
+                        let staff_sequence_id = $(this).attr('data-staff_sequences');
+
+                        if (staff_sequence_id) {
+                            $('#loader').show();
+                            let airport_id = $('#airport').find(":selected").val()
+
+                            $.ajax({
+                                url: "{{ url('api/add-duplicate-sla') }}",
+                                method: 'POST',
+                                data: {
+                                    'staff_sequence_id': staff_sequence_id,
+                                },
+                                success: function(data) {
+                                    $('#loader').hide();
+                                    resetSequenceClipboard();
+                                    if (data.status == true) {
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
+                                    } else {
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            data.message
+                                        );
+                                    }
+
+
+                                },
+                                error: function(xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                        .message ? xhr.responseJSON.message :
+                                        "Failed to add Flight No ";
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        errorMessage
+                                    );
+                                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                    }
+                    if (key === "training") {
+                        let staff_sequence_id = $(this).attr('data-staff_sequences');
+                        if (staff_sequence_id) {
+                            $('#loader').show();
+                            let airport_id = $('#airport').find(":selected").val()
+
+                            $.ajax({
+                                url: "{{ url('api/add-duplicate-sla') }}",
+                                method: 'POST',
+                                data: {
+                                    'staff_sequence_id': staff_sequence_id,
+                                    'is_training': 1,
+                                },
+                                success: function(data) {
+                                    $('#loader').hide();
+                                    resetSequenceClipboard();
+                                    if (data.status == true) {
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+
+                                        );
+                                    } else {
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            data.message
+                                        );
+                                    }
+
+
+                                },
+                                error: function(xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                        .message ? xhr.responseJSON.message :
+                                        "Failed to add Flight No ";
+                                    renderFlasher(
+                                        'error',
+                                        'Error',
+                                        errorMessage
+                                    );
+                                    // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                    }
                     if (key === "remove") {
                         // $("#viewModal").modal('show');
                         $('#loader').show()
@@ -1706,6 +1807,19 @@
                         name: "View All SLA",
                         icon: "paste"
                     },
+
+                    "duplicate": {
+                        name: "Add Duplicate SLA",
+                        icon: "add"
+                    },
+
+
+
+                    "training": {
+                        name: "Add Training SLA",
+                        icon: "add"
+                    },
+
                     "remove": {
                         name: "Remove Duty",
                         icon: "delete"

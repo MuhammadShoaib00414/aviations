@@ -850,12 +850,12 @@ class StaffWatchController extends Controller
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
-                $query->where('airline_id', $airline_id)
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)
                     ->whereNotNull('service_id');
             })
-            ->whereHas('staffAirports', function ($query) use ($airline_id) {
-                $query->where('airline_id', $airline_id);
+            ->whereHas('staffAirports', function ($query) use ($airline_id, $airport_id) {
+                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id);
             })
             ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
@@ -863,7 +863,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate', 'airport_id'));
     }
 
     public function StaffPlanningFormPopup(Request $request)
@@ -1654,7 +1654,7 @@ class StaffWatchController extends Controller
                         'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                         "group"         => $group,
                         'className'  => $abbr,
-                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                     ];
                     continue;
                 } else if ($roster_service->employee_id) {
@@ -1851,7 +1851,7 @@ class StaffWatchController extends Controller
                     // ",
 
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -7097,7 +7097,6 @@ class StaffWatchController extends Controller
             $message = $request->filled('is_training') ? 'Training SLA added' : 'Duplicate SLA added';
 
             return response()->json(['status' => true, 'message' => $message, 'data' => $duplicate]);
-
         } catch (\Throwable $th) {
             return response()->json(['status' => false, 'message' => 'error', 'data' => []]);
         }
