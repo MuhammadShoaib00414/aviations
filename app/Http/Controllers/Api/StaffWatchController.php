@@ -1947,7 +1947,8 @@ class StaffWatchController extends Controller
                     $employee_name,
                     $airport_name,
                     $department_id,
-                    $is_unassigned
+                    $is_unassigned,
+                    $airport_id,
                 );
                 $jsonData = array_merge($jsonData, $offDayData);
             }
@@ -1961,7 +1962,8 @@ class StaffWatchController extends Controller
                     $employee_name,
                     $airport_name,
                     $department_id,
-                    $is_unassigned
+                    $is_unassigned,
+                    $airport_id,
                 );
                 $jsonData = array_merge($jsonData, $leaveData);
             }
@@ -1975,7 +1977,8 @@ class StaffWatchController extends Controller
                     $employee_name,
                     $airport_name,
                     $department_id,
-                    $is_unassigned
+                    $is_unassigned,
+                    $airport_id,
                 );
 
                 $jsonData = array_merge($jsonData, $naData);
@@ -1994,7 +1997,7 @@ class StaffWatchController extends Controller
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
-                                <button  class='tooltip-trigger un-employee-modal'>i</button>
+                                <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$newStart}'  class='tooltip-trigger un-employee-modal'>i</button>
                                
                             </span>
                             ",
@@ -2407,7 +2410,6 @@ class StaffWatchController extends Controller
                     ->whereDate('date', "<", Carbon::parse($date))
                     ->orderBy('date', 'desc')
                     ->first();
-
             } else {
                 return response()->json([
                     'status' => 'success',
@@ -2426,7 +2428,7 @@ class StaffWatchController extends Controller
                 ]);
             }
 
-            
+
 
             $totalGapMinutes = $this->getRowGap($sequences);
             $GapTime = $this->formatMinutesToTime($totalGapMinutes);
@@ -2449,7 +2451,7 @@ class StaffWatchController extends Controller
             $startTime = $validSequences->min('sla_time_in');
             $endTime   = $validSequences->max('sla_time_out');
 
-            if($employeeLastDuty != null){
+            if ($employeeLastDuty != null) {
                 $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours(Carbon::parse($startTime)) : 0;
             }
 
@@ -2502,6 +2504,58 @@ class StaffWatchController extends Controller
             ]);
         } catch (\Exception $e) {
             Log::error("❌ Error in getRowTotalHours", [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Error calculating total hours: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function getUnassignedEmployeeRowData(Request $request)
+    {
+        $airportId   = $request->get('airport_id');
+        $date        = $request->get('date');
+        $id         = $request->get('id');
+        $employeeLastDuty = null;
+        $periodDutyHours = 00;
+
+
+
+        try {
+
+
+            $employeeLastDuty = RosterServiceClient::where('airport_id', $airportId)
+                ->where('employee_id', $id)
+                ->where('is_active', 1)
+                ->whereNull('deleted_at')
+                ->whereDate('date', "<", Carbon::parse($date))
+                ->orderBy('date', 'desc')
+                ->first();
+
+            $now = Carbon::now();
+            if ($employeeLastDuty != null) {
+
+                if (Carbon::parse($date)->format('Y-m-d') == $now->format('Y-m-d')) {
+                    $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($now) : 0;
+                } else {
+                    $startTimeOfRequestDate = Carbon::parse($date)->startOfDay();
+                    $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($startTimeOfRequestDate) : 0;
+                }
+            }
+            $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Employee Rest Period Hours calculated',
+                'id' => $id,
+                'current_time' => $now,
+                'periodDutyHours' => $periodDutyHours,
+            ]);
+        } catch (\Exception $e) {
+            Log::error("❌ Error in getRestPeriodHours", [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
@@ -7022,6 +7076,42 @@ class StaffWatchController extends Controller
         // dd($request->all(),$formattedDate);
         return response()->json([
             'exists' => $exists,
+        ]);
+    }
+
+    public function addDuplicateSLA(Request $request)
+    {
+
+        $request->validate([
+            'airport_id'        =>  'required|integer',
+            'staff_sequence_id' => 'required|integer',
+        ]);
+
+        $staff_sequence = StaffSequence::where('airport_id', $request->airport_id)
+            ->where('id', $request->staff_sequence_id)
+            ->first();
+
+        if ($staff_sequence == null) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Record Not Found',
+            ]);
+        }
+
+        $airportId = $staff_sequence->airport_id;
+        $date = $staff_sequence->date;
+
+        $duplicate = $staff_sequence->replicate();
+        $duplicate->save();
+
+
+        $this->updateTotalHoursByRow($airportId, $date);
+
+
+        return response()->json([
+            'status' => true,
+            'message' => 'SLA Duplicated Successfully',
+            'data' => $duplicate,
         ]);
     }
 
