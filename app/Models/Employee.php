@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\HRM\Airport;
+use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -42,6 +43,7 @@ class Employee extends Model
         'salary',
         'created_by',
         'work_type',
+        'shift_id',
         'personal_mobile',
         'designated_approver',
         'mobile_company',
@@ -293,6 +295,11 @@ class Employee extends Model
     public function designation()
     {
         return $this->hasOne('App\Models\Designation', 'id', 'designation_id');
+    }
+
+    public function AuthorizedSLA()
+    {
+        return $this->hasMany(StaffAirlineSla::class, 'staff_id', 'id');
     }
 
     public function position()

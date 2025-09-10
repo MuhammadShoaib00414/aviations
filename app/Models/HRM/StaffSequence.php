@@ -28,21 +28,19 @@ class StaffSequence extends Model
         'condition_id',
         'sla_id',
         'airline_id',
-        'loop_count',
         'flight_id',
         'flight_no',
         'is_break',
-        'total_gap_minutes',
-        'working_hours',
-        'is_info',
         'is_travel',
         'is_published',
+        'is_training',
         'terminal_name',
         'department_id',
-        'total_hours',
         'airport_id',
         'roster_type_id',
-        'shift_id',
+        'loop_count',
+        'shift_name',
+        'shift_type',
         'user_id',
         'user_ip',
         'is_active',
@@ -50,10 +48,10 @@ class StaffSequence extends Model
         'updated_at'
     ];
 
-    public function shift()
-    {
-        return $this->belongsTo(Shift::class);
-    }
+    // public function shift()
+    // {
+    //     return $this->belongsTo(Shift::class);
+    // }
     
     public function slaService()
     {

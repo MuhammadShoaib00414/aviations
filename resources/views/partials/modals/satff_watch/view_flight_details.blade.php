@@ -138,12 +138,12 @@
                                     if ($row->arr_release_type == 'Before Arrival') {
                                         $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
                                         $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                                        $arr_duration = $arr_report_time - $arr_release_time;
+                                        $arr_duration = abs($arr_report_time - $arr_release_time);
                                         echo formatMinutes($arr_duration);
                                     } elseif ($row->arr_release_type == 'After Arrival') {
                                         $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
                                         $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                                        $arr_duration = $arr_report_time + $arr_release_time;
+                                        $arr_duration = abs($arr_report_time - $arr_release_time);
                                         echo formatMinutes($arr_duration);
                                     }
                                 }
@@ -151,7 +151,7 @@
                                     if ($row->dep_release_type == 'Before Departure') {
                                         $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
                                         $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
-                                        $dep_duration = $dep_report_time - $dep_release_time;
+                                        $dep_duration = abs($dep_report_time - $dep_release_time);
                                         echo formatMinutes($dep_duration);
                                     } elseif ($row->dep_release_type == 'After Departure') {
                                         $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;

@@ -29,6 +29,16 @@ class SlaDurationService
             ];
         }
 
+        if ($slas->min('sla_time_in') == null || $slas->max('sla_time_out') == null) {
+            return [
+                'success' => true,
+                'totalDuration' => 0,
+                'details' => [
+                    'message' => 'SLA times are incomplete, cannot calculate duration'
+                ]
+            ];
+        }
+
         $earliest = Carbon::parse($slas->min('sla_time_in'));
         $latest = Carbon::parse($slas->max('sla_time_out'));
 
