@@ -102,7 +102,37 @@
                             <i class="fa-save fa-solid"></i>
                         </button>
                     </div>
-
+                    <div class="row p-4 shadow-sm sortable-cards mt-4 general-cards" data-priority="general">
+                        <p class="fw-bold">General</p>
+                        @if ($employeeAirlineAirport->isNotEmpty())
+                            @foreach ($employeeAirlineAirport as $item)
+                                <div class="col-lg-3 airline-card" data-id="{{ $item->id }}">
+                                    <div
+                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
+                                        <div>
+                                            <div class="text-dark fw-semibold">
+                                                <div class="airline-option"
+                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
+                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
+                                                    <span>|</span>
+                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 d-flex gap-2">
+                                                <span
+                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
+                                            </div>
+                                        </div>
+                                        <button data-id="{{ $item->id }}"
+                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
                     <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="first-priority"
                         data-priority="1">
                         <p class="fw-bold">Priority 1</p>
@@ -128,6 +158,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -138,7 +169,6 @@
 
                         @endif
                     </div>
-
                     <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="second-priority"
                         data-priority="2">
                         <p class="fw-bold">Priority 2</p>
@@ -164,6 +194,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -174,7 +205,6 @@
 
                         @endif
                     </div>
-
                     <div class="row p-4 shadow-sm sortable-cards mt-4 priority-cards" id="third-priority"
                         data-priority="3">
                         <p class="fw-bold">Priority 3</p>
@@ -200,6 +230,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
+                                                <span class="badge bg-primary-active text-light">SLA: 3</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -209,42 +240,6 @@
                             @endforeach
 
                         @endif
-                    </div>
-
-                    <div class="row p-4 shadow-sm sortable-cards mt-4 general-cards" data-priority="general">
-                        <p class="fw-bold">General</p>
-                        @if ($employeeAirlineAirport->isNotEmpty())
-                            @foreach ($employeeAirlineAirport as $item)
-                                <div class="col-lg-3 airline-card" data-id="{{ $item->id }}">
-                                    <div
-                                        class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
-                                        <div>
-                                            <div class="text-dark fw-semibold">
-                                                <div class="airline-option"
-                                                    style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;text-wrap:nowrap">
-                                                    <span>{{ $item?->airline?->iata ?? '' }}</span>
-                                                    <span>|</span>
-                                                    <span>{{ $item?->airline?->icao ?? '' }}</span>
-                                                    <span>|</span>
-                                                    <span>{{ $item?->airline?->name ?? '' }}</span>
-                                                </div>
-                                            </div>
-                                            <div class="mt-2 d-flex gap-2">
-                                                <span
-                                                    class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                            </div>
-                                        </div>
-                                        <button data-id="{{ $item->id }}"
-                                            class="btn btn-outline-danger btn-sm rounded px-2 deleteBtn AirportDeleteBtn">Delete</button>
-                                    </div>
-                                </div>
-                            @endforeach
-
-                        @endif
-
-
-
-
                     </div>
                 </div>
             </div>
