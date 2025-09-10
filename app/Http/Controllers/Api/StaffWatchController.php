@@ -1657,7 +1657,8 @@ class StaffWatchController extends Controller
                         'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                         "group"         => $group,
                         'className'  => $abbr,
-                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                        // 'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                     ];
                     continue;
                 } else if ($roster_service->employee_id) {
@@ -11642,6 +11643,7 @@ class StaffWatchController extends Controller
         $excludedDepartment = $excludedServices;
 
         $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
+
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
         $dateObj = Carbon::parse($date);
