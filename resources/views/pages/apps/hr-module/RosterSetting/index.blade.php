@@ -255,7 +255,8 @@
                 </div> --}}
                 <div class="col-lg-3 col-sm-6 mb-3 mt-4">
                     <label class="fs-7 mb-1 ms-2" for="">Min duty time to allocate break</label>
-                    <input name="" value="" id="" class="input rounded h-25px">
+                    <input type="number" name="min_duty_before_break" value="" id="min_duty_before_break"
+                        class="input rounded h-25px">
                 </div>
                 <div class="col-lg-2 col-sm-6 mb-3 mt-4">
                     <label class="fs-7 mb-1 ms-2" for="">Break Time (Mins)</label>
@@ -397,6 +398,20 @@
                             <label for="department_type_sla" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
                                 SLA</label>
                         </div>
+
+                    </div>
+                    <div class="">
+                        <label class="fs-7 mb-0 ms-2" for="">Shift Department</label>
+                        <select autocomplete="off" class="input rounded h-25px" id="shift_department"
+                            name="shift_department[]" data-allow-clear="true" data-close-on-select="false"
+                            data-placeholder="Select Department" multiple="multiple">
+                            <option value="select-all">Select all</option>
+                            @foreach ($departments as $department)
+                                <option value="{{ $department->id }}">
+                                    {{ $department->name }}</option>
+                            @endforeach
+
+                        </select>
                     </div>
                     {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
                 </div>
@@ -536,6 +551,7 @@
 
                 MultiSelect2('#exclude_service_id')
                 MultiSelect2('#single_line_service_id')
+                MultiSelect2('#shift_department')
 
                 setTimeout(() => {
                     $('#exclude_service_id').trigger('change')
@@ -982,6 +998,8 @@
                                 'change');
                             $('#single_line_service_id').val('')
                                 .trigger('change');
+                            $('#shift_department').val('')
+                                .trigger('change');
                             $('#assigned_service_id').val('').trigger('change');
                             $('select[name="reporting_time_sla[]"]').each(function() {
                                 $(this).val('').trigger('change')
@@ -1019,6 +1037,7 @@
                             $('#allowed_overlapping_minutes').val(response['setting']
                                 ?.allowed_overlapping_minutes);
                             $('#break_time').val(response['setting']?.break_time);
+                            $('#min_duty_before_break').val(response['setting']?.min_duty_before_break);
 
                             if (response['setting']?.exclude_services) {
                                 $('#exclude_service_id').val(JSON.parse(response['setting']
@@ -1031,6 +1050,13 @@
                                 ?.single_line_services) {
                                 $('#single_line_service_id').val(JSON.parse(response['setting']
                                         ?.single_line_services))
+                                    .trigger('change');
+                            }
+
+                            if (response['setting']
+                                ?.shift_department) {
+                                $('#shift_department').val(JSON.parse(response['setting']
+                                        ?.shift_department))
                                     .trigger('change');
                             }
 

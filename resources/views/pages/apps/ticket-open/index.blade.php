@@ -25,23 +25,25 @@
                 </div>
 
                 <!-- Image Upload Box -->
+
                 <div class="col-12">
                     <label for="fileInput" class="form-label mb-1">Attachment</label>
 
                     <div id="dropzone"
-                        class="border border-2 border-dashed rounded p-4 text-center position-relative"
-                        onclick="document.getElementById('fileInput').click()">
+                         class="border border-2 border-dashed rounded p-4 text-center position-relative">
 
                         <p class="mb-3 text-muted">Paste (Ctrl+V) or Drag & Drop images here</p>
 
                         <!-- Browse Button -->
-                        <button type="button" class="submitButton w-150px h-35px my-0 pt-0"
-                            onclick="document.getElementById('fileInput').click()">
+                        <button type="button" class="submitButton w-150px h-35px my-0 pt-0">
                             <i class="bi bi-folder2-open me-1"></i> Browse Files
                         </button>
 
                         <!-- Hidden Input -->
                         <input type="file" id="fileInput" class="d-none" multiple accept="image/*">
+
+                        <!-- Preview Container -->
+                        <div id="preview" class="mt-2 d-flex flex-wrap"></div>
                     </div>
                 </div>
 
@@ -50,8 +52,8 @@
                     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
 
-                <!-- Preview Images -->
-                <div id="preview" class="grid grid-cols-4 gap-2 mt-2"></div>
+{{--                <!-- Preview Images -->--}}
+{{--                <div id="preview" class="grid grid-cols-4 gap-2 mt-2"></div>--}}
 
 
             </div>
@@ -246,16 +248,17 @@
 </script>
 
 <script>
+
     document.addEventListener("DOMContentLoaded", () => {
         const dropzone = document.getElementById("dropzone");
         const fileInput = document.getElementById("fileInput");
         const preview = document.getElementById("preview");
-        const comment = document.getElementById("comment");
         const submitBtn = document.getElementById("submitBtn");
+        const comment = document.getElementById("comment");
 
         let images = [];
 
-        // Drag & Drop
+        // ---------------- Drag & Drop ----------------
         dropzone.addEventListener("dragover", e => {
             e.preventDefault();
             dropzone.classList.add("bg-blue-50");
@@ -271,17 +274,34 @@
             handleFiles(e.dataTransfer.files);
         });
 
-        // Paste
+        // ---------------- Paste ----------------
         document.addEventListener("paste", e => {
             if (e.clipboardData.files.length > 0) {
                 handleFiles(e.clipboardData.files);
             }
         });
 
-        // File selection
-        dropzone.addEventListener("click", () => fileInput.click());
-        fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+        // ---------------- Browse Button ----------------
+        const browseBtn = dropzone.querySelector(".submitButton");
+        browseBtn.addEventListener("click", e => {
+            e.stopPropagation(); // prevent dropzone click
+            fileInput.click();
+        });
 
+        // ---------------- Dropzone Click ----------------
+        dropzone.addEventListener("click", e => {
+            if (e.target === dropzone) {
+                fileInput.click();
+            }
+        });
+
+        // ---------------- File Input Change ----------------
+        fileInput.addEventListener("change", () => {
+            handleFiles(fileInput.files);
+            fileInput.value = ""; // reset to allow same file selection
+        });
+
+        // ---------------- Handle Files ----------------
         function handleFiles(filesList) {
             for (let file of filesList) {
                 if (file.type.startsWith("image/")) {
@@ -291,6 +311,7 @@
             renderPreviews();
         }
 
+        // ---------------- Render Previews ----------------
         function renderPreviews() {
             preview.innerHTML = "";
             images.forEach((file, index) => {
@@ -330,7 +351,7 @@
 
                     removeBtn.addEventListener("click", () => {
                         images.splice(index, 1);
-                        renderPreviews(); // re-render so indexes stay correct
+                        renderPreviews();
                     });
 
                     wrapper.appendChild(img);
@@ -341,52 +362,51 @@
             });
         }
 
-        // Submit Ticket
-        $('#submitBtn').on('click', function(e) {
-            e.preventDefault(); // form submit ko rok do
+        // ---------------- Submit Ticket ----------------
+            $('#submitBtn').on('click', function(e) {
+                e.preventDefault(); // form submit ko rok do
 
-            var formData = new FormData();
-            formData.append("comment", $('#comment').val());
-            formData.append("type", "Error");
+                var formData = new FormData();
+                formData.append("comment", $('#comment').val());
+                formData.append("type", "Error");
 
-            // images array ko append karo
-            images.forEach(function(img) {
-                formData.append('images[]', img);
-            });
+                // images array ko append karo
+                images.forEach(function(img) {
+                    formData.append('images[]', img);
+                });
 
-            $.ajax({
-                url: '/tickets/store',
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: formData,
-                processData: false, // FormData ke liye false
-                contentType: false, // FormData ke liye false
-                success: function(data) {
-                    if (data.success) {
-                        // Flasher inject
-                        $('#flash-message-container').html(data.flasher);
+                $.ajax({
+                    url: '/tickets/store',
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: formData,
+                    processData: false, // FormData ke liye false
+                    contentType: false, // FormData ke liye false
+                    success: function(data) {
+                        if (data.success) {
+                            // Flasher inject
+                            $('#flash-message-container').html(data.flasher);
 
-                        // Clear form & preview
-                        $('#comment').val('');
-                        images = [];
-                        renderPreviews();
+                            // Clear form & preview
+                            $('#comment').val('');
+                            images = [];
+                            renderPreviews();
 
-                        // DataTable reload
-                        $('#ticketTable').DataTable().ajax
-                            .reload();
+                            // DataTable reload
+                            $('#ticketTable').DataTable().ajax
+                                .reload();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                        // Optionally flasher error show kar sakte ho
+                        if (xhr.responseJSON && xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
                     }
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                    // Optionally flasher error show kar sakte ho
-                    if (xhr.responseJSON && xhr.responseJSON.flasher) {
-                        $('#flash-message-container').html(xhr.responseJSON.flasher);
-                    }
-                }
+                });
             });
-        });
-
     });
 </script>

@@ -1459,7 +1459,7 @@
                     let dataEleme = opt.$trigger
                     let employeeId = opt.$trigger.attr('data-employee_id');
                     let sequencesId = opt.$trigger.attr('data-staff_sequences');
-                    const isTraining = opt.$trigger.attr('data-is_training') === "1";
+                    let isTraining = opt.$trigger.attr('data-is_training') === "1";
 
                     let isServiceBox = opt.$trigger.attr('associate') === "item-line";
                     if (isServiceBox) {
