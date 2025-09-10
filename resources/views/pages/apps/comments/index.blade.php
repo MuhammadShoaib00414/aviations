@@ -184,10 +184,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                     <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Comment
-                    </h5>
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                            Add New Comment
+                        </h5>
+                    </div>
                     <button type="button"
                             class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
@@ -205,7 +207,7 @@
                                            value="" name="modules">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <input type="hidden" id="commentId" name="id" value="">
                                 <!-- Hidden ID field -->
                                 <label class="w-175px">Comment</label>
@@ -214,7 +216,7 @@
                                               name="comment"></textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Assigned By</label>
                                 <div class="input-group">
                                     <select class="input rounded" name="assigned_by" id="">
@@ -223,7 +225,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Resource</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" name="resource">
@@ -240,7 +242,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Assign Date</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off"
@@ -248,14 +250,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Deadline</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off"
                                            class="input rounded datetimepicker" value="" name="deadline_date">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                 <label class="w-175px">Document</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded h-25px"
@@ -264,7 +266,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit" id="btnsubmit"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                             Save
@@ -278,9 +280,18 @@
     <div id="uploadDocumentModal" class="modal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                     <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadDocumentForm" enctype="multipart/form-data">
@@ -288,13 +299,12 @@
                         <input type="hidden" name="document_id" id="uploadDocumentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="form-control" name="document" id="documentFile" required>
+                            <input type="file" class="input rounded h-25px" name="document" id="documentFile" required>
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="uploadDocumentButton">Upload</button>
+                <div class="modal-footer py-4">
+                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
