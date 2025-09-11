@@ -442,12 +442,18 @@
                                 // Extract all text content
                                 let text = div.textContent || div.innerText || '';
 
+                                // Debug: Log the raw HTML and text for EC flights
+                                if (text.includes('EC')) {
+                                    // console.log('Raw HTML for EC flight:', data);
+                                    // console.log('Extracted text for EC flight:', text);
+                                }
+
                                 // Extract specific flight-related information
                                 let flightInfo = '';
 
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fw-bold, img[alt], .text-dark');
+                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
                                 airlineCodes.forEach(function(element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
@@ -462,6 +468,10 @@
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
+
+                                // Also get all text content from the entire div to ensure we don't miss anything
+                                let allText = div.textContent || div.innerText || '';
+                                flightInfo += ' ' + allText;
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
@@ -480,7 +490,19 @@
                                     .trim()
                                     .toUpperCase(); // Convert to uppercase for case-insensitive search
 
-                                return searchText;
+                                // Remove duplicate text that might have been added multiple times
+                                let words = searchText.split(' ');
+                                let uniqueWords = [...new Set(words)];
+                                searchText = uniqueWords.join(' ');
+
+                                // Debug logging to help troubleshoot search issues
+                                if (searchText.includes('EC')) {
+                                    // console.log('EC flight found in search text:', searchText);
+                                    // console.log('Original HTML data:', data);
+                                }
+
+                                // Ensure we return a clean searchable text
+                                return searchText || '';
                             }
                             return data;
                         }
@@ -490,7 +512,7 @@
                     searching: true,
                     order: [],
                     search: {
-                        smart: true,
+                        smart: false,
                         regex: false,
                         caseInsensitive: true
                     },
@@ -536,12 +558,18 @@
                                 // Extract all text content
                                 let text = div.textContent || div.innerText || '';
 
+                                // Debug: Log the raw HTML and text for EC flights
+                                if (text.includes('EC')) {
+                                    // console.log('Raw HTML for EC flight:', data);
+                                    // console.log('Extracted text for EC flight:', text);
+                                }
+
                                 // Extract specific flight-related information
                                 let flightInfo = '';
 
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fw-bold, img[alt], .text-dark');
+                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
                                 airlineCodes.forEach(function(element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
@@ -556,6 +584,10 @@
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
+
+                                // Also get all text content from the entire div to ensure we don't miss anything
+                                let allText = div.textContent || div.innerText || '';
+                                flightInfo += ' ' + allText;
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
@@ -574,7 +606,19 @@
                                     .trim()
                                     .toUpperCase(); // Convert to uppercase for case-insensitive search
 
-                                return searchText;
+                                // Remove duplicate text that might have been added multiple times
+                                let words = searchText.split(' ');
+                                let uniqueWords = [...new Set(words)];
+                                searchText = uniqueWords.join(' ');
+
+                                // Debug logging to help troubleshoot search issues
+                                if (searchText.includes('EC')) {
+                                    // console.log('EC flight found in search text:', searchText);
+                                    // console.log('Original HTML data:', data);
+                                }
+
+                                // Ensure we return a clean searchable text
+                                return searchText || '';
                             }
                             return data;
                         }
@@ -584,7 +628,7 @@
                     searching: true,
                     order: [],
                     search: {
-                        smart: true,
+                        smart: false,
                         regex: false,
                         caseInsensitive: true
                     },
@@ -775,6 +819,8 @@
                 depFlightsTable.clear();
                 depFlightsTable.rows.add(data.departure_flights);
                 var searchValue = $("#searchAllFlights").val();
+                console.log('updateDataTable - searchValue:', searchValue);
+                
                 depFlightsTable.search(searchValue).draw();
 
                 arrTotalRecords = data.arrival_flights.length;
@@ -855,12 +901,57 @@
                 // Handle search input
                 $searchInput.on('keyup', function() {
                     const searchValue = $(this).val();
+                    
+                    // Debug logging
+                    console.log('Searching for:', searchValue);
 
-                    // Apply search to all tables
-                    if (depFlightsTable) depFlightsTable.search(searchValue).draw();
-                    if (arrFlightsTable) arrFlightsTable.search(searchValue).draw();
-                    if (allFlightsTable) allFlightsTable.search(searchValue).draw();
-                    if (cancelledFlightsTable) cancelledFlightsTable.search(searchValue).draw();
+                    // Test search with a simple approach first
+                    if (searchValue === 'EC') {
+                        console.log('Testing EC search...');
+                        
+                        // Check what's in the tables
+                        if (depFlightsTable) {
+                            let depData = depFlightsTable.data().toArray();
+                            console.log('Departure table data:', depData);
+                            let ecFlights = depData.filter(row => row.timeline_item && row.timeline_item.includes('EC'));
+                            console.log('EC flights in departure table:', ecFlights);
+                            
+                            // Test the search function directly
+                            depFlightsTable.search('EC').draw();
+                            let visibleRows = depFlightsTable.rows({filter: 'applied'}).count();
+                            console.log('Direct EC search on departure table, visible rows:', visibleRows);
+                        }
+                        
+                        if (arrFlightsTable) {
+                            let arrData = arrFlightsTable.data().toArray();
+                            console.log('Arrival table data:', arrData);
+                            let ecFlights = arrData.filter(row => row.timeline_item && row.timeline_item.includes('EC'));
+                            console.log('EC flights in arrival table:', ecFlights);
+                            
+                            // Test the search function directly
+                            arrFlightsTable.search('EC').draw();
+                            let visibleRows = arrFlightsTable.rows({filter: 'applied'}).count();
+                            console.log('Direct EC search on arrival table, visible rows:', visibleRows);
+                        }
+                    }
+
+                    // Apply search to all tables using simple text search
+                    if (depFlightsTable) {
+                        depFlightsTable.search(searchValue).draw();
+                        console.log('Departure table search applied for:', searchValue, 'visible rows:', depFlightsTable.rows({filter: 'applied'}).count());
+                    }
+                    if (arrFlightsTable) {
+                        arrFlightsTable.search(searchValue).draw();
+                        console.log('Arrival table search applied for:', searchValue, 'visible rows:', arrFlightsTable.rows({filter: 'applied'}).count());
+                    }
+                    if (allFlightsTable) {
+                        allFlightsTable.search(searchValue).draw();
+                        console.log('All flights table search applied for:', searchValue, 'visible rows:', allFlightsTable.rows({filter: 'applied'}).count());
+                    }
+                    if (cancelledFlightsTable) {
+                        cancelledFlightsTable.search(searchValue).draw();
+                        console.log('Cancelled flights table search applied for:', searchValue, 'visible rows:', cancelledFlightsTable.rows({filter: 'applied'}).count());
+                    }
                 });
 
                 // ESC closes search
@@ -1077,7 +1168,7 @@
 
                 // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
-                    airport_id = '2738';
+                    airport_id = 'all';
                 }
 
                 // Show loading indicator for map
@@ -1090,7 +1181,7 @@
                     method: 'GET',
                     data: {
                         date: date,
-                        // airport_id: airport_id
+                        airport_id: airport_id
                     },
                     success: function(response) {
                         if (response.success && response.data) {
@@ -1385,12 +1476,23 @@
                         const todayDate = moment.utc().format('YYYY-MM-DD HH:mm:ss');
                         const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
 
+                        // console.log('dateParam', dateParam);
+                        // console.log('today', today);
+                        // console.log('todayDate', todayDate);
+                        // console.log('parsedDate', parsedDate);
+
                         if (parsedDate.isValid()) {
                             const formattedDate = parsedDate.format('DD-MMM-YYYY');
 
+                            // console.log('formattedDate', formattedDate);
+
                             if (formattedDate === today && point.flight_departure_time <= todayDate && point
                                 .flight_arrival_time >= todayDate) {
+                                // console.log('adding to map');
                                 markerGroup.addTo(map);
+                            } else {
+                               
+                                // console.log('not adding to map');
                             }
 
                         } else {
