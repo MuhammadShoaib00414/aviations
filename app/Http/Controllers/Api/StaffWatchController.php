@@ -1813,7 +1813,7 @@ class StaffWatchController extends Controller
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
                 $flight_id = $roster_service->flight_id;
-                if ($roster_service->row == 498) {
+                if ($roster_service->row == 498 && $roster_service->employee_id== null) {
                     $employee_name = $abbr;
                 }
                 // $group = `"<span class='tooltip-wrapper' tabindex='0'>
@@ -1823,7 +1823,7 @@ class StaffWatchController extends Controller
 
                 //             </span> 
                 //             "`;
-                if ($roster_service->row == 498) {
+                if ($roster_service->row ==  498 && $roster_service->employee_id == null) {
                     $group = "<span class='tooltip-wrapper' tabindex='0'>"
                         . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
                         . "{$employee_link}"
@@ -2390,8 +2390,8 @@ class StaffWatchController extends Controller
         try {
             $query = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
-                ->whereNotNull('row')
-                ->whereNotIn('row', [498]);
+                ->whereNotNull('row');
+                // ->whereNotIn('row', [498]);
 
             if ($associate === 'item-line') {
                 $query->where('row', $row);
