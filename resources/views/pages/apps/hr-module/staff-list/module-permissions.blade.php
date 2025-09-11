@@ -56,12 +56,10 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- Submit Button -->
-                            <div class="col-1 mt-5">
-
+                            <div class="col mt-5">
                                 <button type="submit" id="submitSelection"
-                                    class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                                    class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px me-0">
                                     Allocate
                                     <i class="fa-save fa-solid"></i>
                                 </button>
@@ -106,7 +104,7 @@
                         <p class="fw-bold">General</p>
                         @if ($employeeAirlineAirport->isNotEmpty())
                             @foreach ($employeeAirlineAirport as $item)
-                                <div class="col-lg-3 airline-card" data-id="{{ $item->id }}">
+                                <div class="col-lg-4 airline-card" data-id="{{ $item->id }}">
                                     <div
                                         class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
                                         <div>
@@ -254,52 +252,34 @@
         $(function() {
             function toggleEmptyText(container) {
                 let $container = $(container);
-                let hasCards = $container.children(".col-lg-3, .col-lg-4").length > 0;
+                let hasCards = $container.children(".col-lg-4").length > 0;
                 $container.find(".empty-text").toggle(!hasCards);
             }
 
             $(".sortable-cards").sortable({
                 connectWith: ".sortable-cards",
-                items: ".col-lg-3, .col-lg-4",
+                items: ".col-lg-4",
                 placeholder: "ui-sortable-placeholder",
                 tolerance: "pointer",
 
                 start: function(event, ui) {
-                    // save original parent so we know where to restore if drop is canceled
                     ui.item.data("origin", ui.item.closest(".sortable-cards").data("priority"));
-
-                    let $parent = ui.item.closest(".sortable-cards");
-                    if ($parent.data("priority") === "general") {
-                        ui.placeholder.addClass("col-lg-3").removeClass("col-lg-4");
-                    } else {
-                        ui.placeholder.addClass("col-lg-4").removeClass("col-lg-3");
-                    }
+                    ui.placeholder.addClass("col-lg-4"); // always col-lg-4
                 },
 
                 receive: function(event, ui) {
                     let $this = $(this);
 
-                    if ($this.data("priority") === "general") {
-                        ui.item.removeClass("col-lg-4").addClass("col-lg-3");
-                    } else {
-                        ui.item.removeClass("col-lg-3").addClass("col-lg-4");
+                    // always keep col-lg-4
+                    ui.item.removeClass("col-lg-3").addClass("col-lg-4");
 
-                        if ($this.children(".col-lg-4").length > 3) {
-                            $(ui.sender).sortable("cancel");
-
-                            // restore correct class based on original parent
-                            let origin = ui.item.data("origin");
-                            if (origin === "general") {
-                                ui.item.removeClass("col-lg-4").addClass("col-lg-3");
-                            } else {
-                                ui.item.removeClass("col-lg-3").addClass("col-lg-4");
-                            }
-
-                            alert("Each Priority can only hold 3 cards!");
-                        }
+                    // restrict each priority to 3 cards max
+                    if ($this.data("priority") !== "general" && $this.children(".col-lg-4").length >
+                        3) {
+                        $(ui.sender).sortable("cancel");
+                        alert("Each Priority can only hold 3 cards!");
                     }
 
-                    // update empty text
                     toggleEmptyText(this);
                     toggleEmptyText(ui.sender);
                 },
@@ -309,7 +289,6 @@
                 }
             }).disableSelection();
 
-            // initial empty-text setup
             $(".sortable-cards").each(function() {
                 toggleEmptyText(this);
             });
