@@ -1823,18 +1823,18 @@ class StaffWatchController extends Controller
 
                 //             </span> 
                 //             "`;
-                if ($roster_service->row == 498) {
-                    $group = "<span class='tooltip-wrapper' tabindex='0'>"
-                        . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
-                        . "{$employee_link}"
-                        . "</span>";
-                } else {
+                // if ($roster_service->row == 498) {
+                //     $group = "<span class='tooltip-wrapper' tabindex='0'>"
+                //         . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
+                //         . "{$employee_link}"
+                //         . "</span>";
+                // } else {
                     $group = "<span class='tooltip-wrapper' tabindex='0'>"
                         . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
                         . "{$employee_link}"
                         . "<button data-id='{$row_id}' data-associate='{$line_type}' data-airport_id='{$roster_service->airport_id}' data-date='{$roster_service->date}' class='tooltip-trigger api-line-data-get'>i</button>"
                         . "</span>";
-                }
+                // }
 
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
