@@ -2390,8 +2390,8 @@ class StaffWatchController extends Controller
         try {
             $query = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
-                ->whereNotNull('row')
-                ->whereNotIn('row', [498]);
+                ->whereNotNull('row');
+                // ->whereNotIn('row', [498]);
 
             if ($associate === 'item-line') {
                 $query->where('row', $row);
