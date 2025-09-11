@@ -1624,35 +1624,37 @@
 
                 $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                // custom search + reorder
-                $('#searchDeparturesFlight').on('input', function () {
-                    let val = $(this).val().toLowerCase();
 
-                    // match flag update
+                // Custom filter box
+                $('#searchDeparturesFlight').on('input', function () {
+                    let val = $(this).val().toLowerCase().trim();
+
+                    // split input into words by space
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+
                     depFlightsTable.rows().every(function () {
                         let rowData = this.data();
-                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+
+                        // check if ALL words exist as whole words
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+
+                        rowData._match = isMatch ? 1 : 0;
                         this.data(rowData);
                     });
 
-                    // instant filter
-                    depFlightsTable.search(val);
 
-                    if (val) {
-                        depFlightsTable.order([[1, 'desc']]).draw(); // matched top
-                    } else {
-                        depFlightsTable.search('').order([]).draw(); // reset
-
-                    }
+                    depFlightsTable
+                        .column(1)
+                        .search("1")
+                        .draw();
                 });
 
 
-
-
-
             }
-
-
 
             //DEPARTURE
 
@@ -1697,24 +1699,32 @@
 
                 // custom search + reorder
                 $('#searchArrivalsFlight').on('input', function () {
-                    let val = $(this).val().toLowerCase();
+                    let val = $(this).val().toLowerCase().trim();
 
-                    // match flag update
+                    // split input into words by space
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+
                     arrFlightsTable.rows().every(function () {
                         let rowData = this.data();
-                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+
+                        // check if ALL words exist as whole words
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+
+                        rowData._match = isMatch ? 1 : 0;
                         this.data(rowData);
                     });
 
-                    // instant filter
-                    arrFlightsTable.search(val);
 
-                    if (val) {
-                        arrFlightsTable.order([[1, 'desc']]).draw(); // matched top
-                    } else {
-                        arrFlightsTable.search('').order([]).draw(); // reset
-                    }
+                    arrFlightsTable
+                        .column(1)
+                        .search("1")
+                        .draw();
                 });
+
             }
 
             //ARRIVAL
@@ -1758,26 +1768,34 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                // custom search + reorder
+                // custom search
                 $('#searchAllFlight').on('input', function () {
-                    let val = $(this).val().toLowerCase();
+                    let val = $(this).val().toLowerCase().trim();
 
-                    // match flag update
+                    // split input into words by space
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+
                     allFlightsTable.rows().every(function () {
                         let rowData = this.data();
-                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+
+                        // check if ALL words exist as whole words
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+
+                        rowData._match = isMatch ? 1 : 0;
                         this.data(rowData);
                     });
 
-                    // instant filter
-                    allFlightsTable.search(val);
 
-                    if (val) {
-                        allFlightsTable.order([[1, 'desc']]).draw(); // matched top
-                    } else {
-                        allFlightsTable.search('').order([]).draw(); // reset
-                    }
+                    allFlightsTable
+                        .column(1)
+                        .search("1")
+                        .draw();
                 });
+
             }
 
             //ALL
@@ -1821,26 +1839,34 @@
 
                 $('#my-total-flights').text(`Showing ${data.length} Flights`);
 
-                // custom search + reorder
+                // custom search
                 $('#searchMYFlight').on('input', function () {
-                    let val = $(this).val().toLowerCase();
+                    let val = $(this).val().toLowerCase().trim();
 
-                    // update match flag
+                    // split input into words by space
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+
                     my_flightsFlightsTable.rows().every(function () {
                         let rowData = this.data();
-                        rowData._match = val && rowData.timeline_item.toLowerCase().includes(val) ? 1 : 0;
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+
+                        // check if ALL words exist as whole words
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+
+                        rowData._match = isMatch ? 1 : 0;
                         this.data(rowData);
                     });
 
-                    // apply search instantly
-                    my_flightsFlightsTable.search(val);
 
-                    if (val) {
-                        my_flightsFlightsTable.order([[1, 'desc']]).draw(); // matched top
-                    } else {
-                        my_flightsFlightsTable.search('').order([]).draw(); // reset
-                    }
+                    my_flightsFlightsTable
+                        .column(1)
+                        .search("1")
+                        .draw();
                 });
+
             }
 
 
