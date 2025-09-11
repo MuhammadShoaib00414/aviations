@@ -24,7 +24,7 @@
                                             <option value="select-all" class="airline-option">select all</option>
                                             @foreach ($airlines as $airline)
                                                 <option value="{{ $airline->id }}" class="airline-option"
-                                                    data-icao="{{ $airline->icao }}"
+                                                    data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}"
                                                     data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                                     <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
                                                     <span>{{ $airline->icao }}</span> | {{ $airline->name }}
@@ -56,12 +56,10 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- Submit Button -->
-                            <div class="col-1 mt-5">
-
+                            <div class="col mt-5">
                                 <button type="submit" id="submitSelection"
-                                    class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
+                                    class="submitButton py-3 mt-2 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px me-0">
                                     Allocate
                                     <i class="fa-save fa-solid"></i>
                                 </button>
@@ -106,7 +104,7 @@
                         <p class="fw-bold">General</p>
                         @if ($employeeAirlineAirport->isNotEmpty())
                             @foreach ($employeeAirlineAirport as $item)
-                                <div class="col-lg-3 airline-card" data-id="{{ $item->id }}">
+                                <div class="col-lg-4 airline-card" data-id="{{ $item->id }}">
                                     <div
                                         class="card-item p-3 mb-3 bg-white shadow-sm rounded-3 d-flex justify-content-between align-items-center border border-light hover-card">
                                         <div>
@@ -123,7 +121,8 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                {{-- <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span> --}}
+                                                <span class="badge bg-primary-active text-light">SLA:
+                                                    {{ $employeePermissionService->getAuthorizedSLA($item->employee_id, $item->airline_id, $item->airport_id)->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -158,7 +157,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                {{-- <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span> --}}
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $employeePermissionService->getAuthorizedSLA($item->employee_id, $item->airline_id, $item->airport_id)->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -194,7 +193,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                {{-- <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->count() ?? 0 }}</span> --}}
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $employeePermissionService->getAuthorizedSLA($item->employee_id, $item->airline_id, $item->airport_id)->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -230,7 +229,7 @@
                                             <div class="mt-2 d-flex gap-2">
                                                 <span
                                                     class="badge oceanBg text-light">{{ $item?->airport?->iata_code ?? '' }}</span>
-                                                {{-- <span class="badge bg-primary-active text-light">SLA: {{ $item?->employee->AuthorizedSLA?->where('airline_id', $item?->airline_id)->where('airport_id', $item?->airport_id)->where('deleted_at',null)->count() ?? 0 }}</span> --}}
+                                                <span class="badge bg-primary-active text-light">SLA: {{ $employeePermissionService->getAuthorizedSLA($item->employee_id, $item->airline_id, $item->airport_id)->count() ?? 0 }}</span>
                                             </div>
                                         </div>
                                         <button data-id="{{ $item->id }}"
@@ -253,52 +252,34 @@
         $(function() {
             function toggleEmptyText(container) {
                 let $container = $(container);
-                let hasCards = $container.children(".col-lg-3, .col-lg-4").length > 0;
+                let hasCards = $container.children(".col-lg-4").length > 0;
                 $container.find(".empty-text").toggle(!hasCards);
             }
 
             $(".sortable-cards").sortable({
                 connectWith: ".sortable-cards",
-                items: ".col-lg-3, .col-lg-4",
+                items: ".col-lg-4",
                 placeholder: "ui-sortable-placeholder",
                 tolerance: "pointer",
 
                 start: function(event, ui) {
-                    // save original parent so we know where to restore if drop is canceled
                     ui.item.data("origin", ui.item.closest(".sortable-cards").data("priority"));
-
-                    let $parent = ui.item.closest(".sortable-cards");
-                    if ($parent.data("priority") === "general") {
-                        ui.placeholder.addClass("col-lg-3").removeClass("col-lg-4");
-                    } else {
-                        ui.placeholder.addClass("col-lg-4").removeClass("col-lg-3");
-                    }
+                    ui.placeholder.addClass("col-lg-4"); // always col-lg-4
                 },
 
                 receive: function(event, ui) {
                     let $this = $(this);
 
-                    if ($this.data("priority") === "general") {
-                        ui.item.removeClass("col-lg-4").addClass("col-lg-3");
-                    } else {
-                        ui.item.removeClass("col-lg-3").addClass("col-lg-4");
+                    // always keep col-lg-4
+                    ui.item.removeClass("col-lg-3").addClass("col-lg-4");
 
-                        if ($this.children(".col-lg-4").length > 3) {
-                            $(ui.sender).sortable("cancel");
-
-                            // restore correct class based on original parent
-                            let origin = ui.item.data("origin");
-                            if (origin === "general") {
-                                ui.item.removeClass("col-lg-4").addClass("col-lg-3");
-                            } else {
-                                ui.item.removeClass("col-lg-3").addClass("col-lg-4");
-                            }
-
-                            alert("Each Priority can only hold 3 cards!");
-                        }
+                    // restrict each priority to 3 cards max
+                    if ($this.data("priority") !== "general" && $this.children(".col-lg-4").length >
+                        3) {
+                        $(ui.sender).sortable("cancel");
+                        alert("Each Priority can only hold 3 cards!");
                     }
 
-                    // update empty text
                     toggleEmptyText(this);
                     toggleEmptyText(ui.sender);
                 },
@@ -308,7 +289,6 @@
                 }
             }).disableSelection();
 
-            // initial empty-text setup
             $(".sortable-cards").each(function() {
                 toggleEmptyText(this);
             });
@@ -316,54 +296,68 @@
 
         $(document).ready(function() {
             formatselection();
+            formatAirlineSelection();
 
         });
-        $('#airline-select').select2({
 
-            dropdownAutoWidth: true,
-            templateResult: formatAirlineOption,
-            templateSelection: formatAirlineOption,
-        });
+        setTimeout(() => {
+            $('#airline-select').val(@json($airlines->pluck('id')->toArray()));
+            setTimeout(() => {
+                $('#airline-select').trigger('change');
+            }, 500)
+        }, 1000);
 
-        function formatAirlineOption(option) {
-            if (!option.id) {
-                return option.text;
+        function formatAirlineSelection() {
+            $('#airline-select').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption,
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.element.dataset.name +
+                        '</div>'
+                    );
+                }
+                return $option;
             }
-            if (option.text === "select all") {
-                var $option = $('<div class="airline-option">Select All</div>');
-            } else {
-                var $option = $(
-                    '<div class="airline-option">' +
-                    '<span >' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    '<span >' + option.element.dataset.icao + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
-                );
-            }
-            return $option;
+
+
+            $('#airline-select').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $('#airline-select').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+                $select.find('option[value="select-all"]').prop('selected', allSelected);
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
         }
 
-        $('#airline-select').on('select2:select', function(e) {
-            const selectedValue = e.params.data.id;
-            const $select = $(this);
-            if (selectedValue === "select-all") {
-                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected', true);
-                $select.trigger('change');
-                $select.select2("close");
-            }
-        });
-
-        $('#airline-select').on('change', function() {
-            const $select = $(this);
-            const numSelected = $select.select2('data').length;
-            const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-            $select.find('option[value="select-all"]').prop('selected', allSelected);
-            if (numSelected > 0) {
-                $select.next('span.select2').find('ul').html(function() {
-                    return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                });
-            }
-        });
 
 
 
@@ -556,7 +550,8 @@
         function fetchAirportsByAirlines() {
             // console.log('fetchAirportsByAirlines() - START');
             const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
-            const airportDropdownContainer = $('.airport-dropdown'); // Target container
+            const airportDropdownContainer = $('.airport-dropdown');
+            let airportIds = []; // Target container
 
             $('.airport-dropdown-hide').addClass('d-none');
 
@@ -601,6 +596,7 @@
                                             data-iata="${airport.iata_code || ''}">
                                             ${airport.iata_code || ''} | ${airport.icao_code}
                                      </option>`);
+                            airportIds.push(airport.id);
                         });
                     } else {
                         console.warn('No airports found for the selected airline(s).');
@@ -612,6 +608,12 @@
                     airportDropdownContainer.append(dropdown);
 
                     formatselection();
+                    setTimeout(() => {
+                        $('#airport-select').val(airportIds);
+                        setTimeout(() => {
+                            $('#airport-select').trigger('change');
+                        }, 500)
+                    }, 1000);
                     console.log('Dropdown populated and Select2 initialized.');
                 },
                 error: function(xhr, status, error) {
@@ -712,7 +714,7 @@
 
                     airlineDropdown.empty(); // Clear old options
                     airlineDropdown.append(
-                        '<option value="select-all" class="airline-option">Select All</option>'
+                        '<option value="select-all" class="airline-option">select all</option>'
                     ); // Add "Select All"
 
                     if (response.airlines && response.airlines.length > 0) {
@@ -720,6 +722,7 @@
                         response.airlines.forEach(airline => {
                             airlineDropdown.append(`<option value="${airline.id}" class="airline-option"
                                                 data-icao="${airline.icao}"
+                                                data-name="${airline.name}"
                                                 data-iata="${airline.iata || ''}">
                                                 ${airline.iata || ''} | ${airline.icao} | ${airline.name}
                                             </option>`);
@@ -729,7 +732,7 @@
                     }
 
                     // **Reinitialize Select2** after modifying dropdown
-                    airlineDropdown.select2();
+                    formatAirlineSelection()
                 },
                 error: function(xhr, status, error) {
                     console.error('Error fetching airlines:', error);

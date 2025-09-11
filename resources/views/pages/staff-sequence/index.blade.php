@@ -1375,63 +1375,63 @@
 
                     }
 
-                    if (key === "delete") {
-                        let row = $(this).attr('data-id');
-                        let date = $('.dateFilter').val();
-                        let airport_id = $('#airport').find(":selected").val();
-                        $.ajax({
-                            url: "{{ url('api/staff-sequence/delete-row') }}",
-                            method: 'GET',
-                            data: {
-                                'row': row,
-                                'date': date,
-                                'airport_id': airport_id,
-                            },
-                            success: function(data) {
-                                if (data.success) {
-                                    var inputDate = $(".dateFilter").val();
-                                    var airlines = '';
-                                    var airport = jQuery('#airport').val();
-                                    customMethod(inputDate, airlines, airport);
-                                    $('#loader').hide();
-                                    renderFlasher(
-                                        'success',
-                                        'Success',
-                                        "Row Delete successfully."
-                                    );
-                                    // toastr.success("Success", "Row Delete successfully.", 'Success');
-                                    resetSequenceClipboard();
-                                } else {
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        "Not Allowed To Delete."
-                                    );
-                                    // toastr.error("Error", "Not Allowed To Delete.", 'Error');
-                                    resetSequenceClipboard();
+                    // if (key === "delete") {
+                    //     let row = $(this).attr('data-id');
+                    //     let date = $('.dateFilter').val();
+                    //     let airport_id = $('#airport').find(":selected").val();
+                    //     $.ajax({
+                    //         url: "{{ url('api/staff-sequence/delete-row') }}",
+                    //         method: 'GET',
+                    //         data: {
+                    //             'row': row,
+                    //             'date': date,
+                    //             'airport_id': airport_id,
+                    //         },
+                    //         success: function(data) {
+                    //             if (data.success) {
+                    //                 var inputDate = $(".dateFilter").val();
+                    //                 var airlines = '';
+                    //                 var airport = jQuery('#airport').val();
+                    //                 customMethod(inputDate, airlines, airport);
+                    //                 $('#loader').hide();
+                    //                 renderFlasher(
+                    //                     'success',
+                    //                     'Success',
+                    //                     "Row Delete successfully."
+                    //                 );
+                    //                 // toastr.success("Success", "Row Delete successfully.", 'Success');
+                    //                 resetSequenceClipboard();
+                    //             } else {
+                    //                 renderFlasher(
+                    //                     'error',
+                    //                     'Error',
+                    //                     "Not Allowed To Delete."
+                    //                 );
+                    //                 // toastr.error("Error", "Not Allowed To Delete.", 'Error');
+                    //                 resetSequenceClipboard();
 
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                $('#loader').hide();
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                renderFlasher(
-                                    'error',
-                                    'Error',
-                                    errorMessage
-                                );
-                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                resetSequenceClipboard();
-                            }
-                        });
-                    }
+                    //             }
+                    //         },
+                    //         error: function(xhr, status, error) {
+                    //             $('#loader').hide();
+                    //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                    //                 .responseJSON.message : "Failed to add Flight No ";
+                    //             renderFlasher(
+                    //                 'error',
+                    //                 'Error',
+                    //                 errorMessage
+                    //             );
+                    //             // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    //             resetSequenceClipboard();
+                    //         }
+                    //     });
+                    // }
                 },
                 items: {
-                    "delete": {
-                        name: "Delete Row",
-                        icon: "add"
-                    },
+                    // "delete": {
+                    //     name: "Delete Row",
+                    //     icon: "add"
+                    // },
                     "cut": {
                         name: "Cut",
                         icon: "paste"

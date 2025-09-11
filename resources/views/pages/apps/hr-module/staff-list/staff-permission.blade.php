@@ -133,7 +133,7 @@
 </div>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
     @can('Permissions Airline/Airport View')
-        <li class="nav-item-inner ms-3" role="presentation">
+        <li class="nav-item-inner ms-1" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
                 href="#modules-permissions" id="ModulePermissionTabBtn">
@@ -143,7 +143,7 @@
         </li>
     @endcan
     @can('Permissions General View')
-        <li class="nav-item-inner ms-1" role="presentation">
+        <li class="nav-item-inner ms-3" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative "
                 href="#generalTab" id="generalTabBTN">
