@@ -170,15 +170,15 @@ class StaffWatchController extends Controller
                                 ->orWhereHas('empService', function ($subQuery) use ($group_id) {
                                     $subQuery->where('group_id', $group_id);
                                 });
-                        })->when(!empty($airline_ids), function ($query) use ($airline_ids) {
-                            return $query->whereIn('airline_id', $airline_ids);
                         });
                     }
                     $roster_services = $roster_services->where(function ($query) use ($employee, $roster) {
                         $query->where('employee_id', $employee->id)
                             ->where('is_active', 1)
                             ->where('roster_id', $roster->id);
-                    })
+                    })->when(!empty($airline_ids), function ($query) use ($airline_ids) {
+                            return $query->whereIn('airline_id', $airline_ids);
+                        })
                         ->get();
 
                     if ($roster_services) {
