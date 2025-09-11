@@ -1,9 +1,5 @@
 <x-default-layout>
     <style>
-        .input-group {
-            position: relative;
-        }
-
         #name-error {
             position: absolute;
             top: 100%;
@@ -11,16 +7,6 @@
             font-size: 0.875rem;
             margin-top: 0.25rem;
         }
-
-        .blueBtn {
-            background-color: rgb(13, 100, 214);
-            color: white;
-            border: none;
-            -webkit-appearance: button;
-            padding: 0.25rem 0.25rem 0.1rem 0.25rem;
-            font-size: 0.75rem;
-        }
-
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
@@ -1381,16 +1367,20 @@
 
                                 if (showFlight) {
                                     actions += '<a href="/admin/aircraft_registration/show-flight/' +
-                                        row.id + '"><button class="greenBtn rounded-start">Flight</button></a>';
+                                        row.id +
+                                        '"><button class="greenBtn rounded-start">Flight</button></a>';
                                 }
                                 if (canEdit) {
                                     actions +=
-                                        '<button class="editBtn w-55px editBtn" onclick="editAircraftreg(' +
-                                        row.id + ')">Edit</button>';
+                                        '<button class="editBtn w-55px" onclick="editAircraftreg(' + row
+                                        .id + ')">Edit</button>';
                                 }
                                 if (view) {
-                                    actions +=
-                                        '<button type="button" class="blueBtn w-55px">View</button>';
+                                    // add rounded-end only if delete button is not shown
+                                    var viewClass = canDelete ? 'blueBtn w-55px' :
+                                        'blueBtn w-55px rounded-end';
+                                    actions += '<button type="button" class="' + viewClass +
+                                        '">View</button>';
                                 }
                                 if (canDelete) {
                                     actions +=
@@ -1401,6 +1391,7 @@
                                 return actions;
                             }
                         }
+
                     ],
 
                     stateSave: false,
@@ -1483,7 +1474,8 @@
                                     if (response.success) {
                                         $('#flash-message-container').html(response
                                             .flasher);
-                                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                                        $('#kt_table_aircraft_registration').DataTable()
+                                            .ajax.reload();
                                     }
 
                                 },
@@ -2597,38 +2589,38 @@
             });
 
             // Cofiguration Change
-            {{--$('#kt_table_aircraft_registration').on('blur', '.editable-config', function() {--}}
-            {{--    let $this = $(this);--}}
-            {{--    let newValue = $this.text().trim();--}}
-            {{--    let aircraftId = $this.data('id');--}}
-            {{--    let fieldKey = $this.data('key');--}}
+            {{-- $('#kt_table_aircraft_registration').on('blur', '.editable-config', function() { --}}
+            {{--    let $this = $(this); --}}
+            {{--    let newValue = $this.text().trim(); --}}
+            {{--    let aircraftId = $this.data('id'); --}}
+            {{--    let fieldKey = $this.data('key'); --}}
 
-            {{--    if (newValue === "") {--}}
-            {{--        alert("Field cannot be empty.");--}}
-            {{--        return;--}}
-            {{--    }--}}
+            {{--    if (newValue === "") { --}}
+            {{--        alert("Field cannot be empty."); --}}
+            {{--        return; --}}
+            {{--    } --}}
 
-            {{--    $.ajax({--}}
-            {{--        url: `/admin/aircraft_registration/update-config`,--}}
-            {{--        type: "POST",--}}
-            {{--        data: {--}}
-            {{--            _token: '{{ csrf_token() }}',--}}
-            {{--            id: aircraftId,--}}
-            {{--            key: fieldKey,--}}
-            {{--            value: newValue--}}
-            {{--        },--}}
-            {{--        success: function(response) {--}}
-            {{--            if (response.success) {--}}
-            {{--                $('#flash-message-container').html(response.flasher);--}}
-            {{--            } else {--}}
-            {{--                alert("Failed to delete records.");--}}
-            {{--            }--}}
-            {{--        },--}}
-            {{--        error: function() {--}}
-            {{--            toastr.error("Server error");--}}
-            {{--        }--}}
-            {{--    });--}}
-            {{--});--}}
+            {{--    $.ajax({ --}}
+            {{--        url: `/admin/aircraft_registration/update-config`, --}}
+            {{--        type: "POST", --}}
+            {{--        data: { --}}
+            {{--            _token: '{{ csrf_token() }}', --}}
+            {{--            id: aircraftId, --}}
+            {{--            key: fieldKey, --}}
+            {{--            value: newValue --}}
+            {{--        }, --}}
+            {{--        success: function(response) { --}}
+            {{--            if (response.success) { --}}
+            {{--                $('#flash-message-container').html(response.flasher); --}}
+            {{--            } else { --}}
+            {{--                alert("Failed to delete records."); --}}
+            {{--            } --}}
+            {{--        }, --}}
+            {{--        error: function() { --}}
+            {{--            toastr.error("Server error"); --}}
+            {{--        } --}}
+            {{--    }); --}}
+            {{-- }); --}}
         </script>
     @endpush
 </x-default-layout>
