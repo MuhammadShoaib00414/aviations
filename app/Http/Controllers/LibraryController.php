@@ -149,15 +149,28 @@ class LibraryController extends Controller
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.editLibrary', $row->id);
 
-                    $action = '';
+                    $buttons = [];
+
                     if (auth()->user()->can('Library List Edit')) {
-                        $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                        $buttons[] = '<button class="editBtn w-45px" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
                     }
                     if (auth()->user()->can('Library List Delete')) {
-                        $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $buttons[] = '<button class="deleteBtn w-45px" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
-                    return $action;
+
+                    // Apply rounded classes
+                    if (count($buttons) === 1) {
+                        // Only one button → full rounded
+                        $buttons[0] = str_replace('class="', 'class="rounded ', $buttons[0]);
+                    } elseif (count($buttons) > 1) {
+                        // Multiple buttons → first rounded-start, last rounded-end
+                        $buttons[0] = str_replace('class="', 'class="rounded-start ', $buttons[0]);
+                        $buttons[count($buttons) - 1] = str_replace('class="', 'class="rounded-end ', $buttons[count($buttons) - 1]);
+                    }
+
+                    return implode('', $buttons);
                 })
+
                 ->rawColumns(['actions', 'name'])
                 ->make(true);
         }

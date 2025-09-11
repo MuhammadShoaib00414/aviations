@@ -96,9 +96,9 @@ class LDSMessageParser
                 } elseif (preg_match('/TOTAL\s+TRAFFIC\s+LOAD\s+(\d+)/', $line, $matches)) {
                     $data['total_traffic_load'] = (int) $matches[1];
                 } elseif (preg_match('/DRY OPERATING WEIGHT\s+(\d+)/', $line, $matches)) {
-                    $data['dry_operating_weight'] = (int) $matches[1];
+                    $data['dow'] = (int) $matches[1];
                 } elseif (preg_match('/DRY\s+OPERATING\s+WEIGHT\s+(\d+)/', $line, $matches)) {
-                    $data['dry_operating_weight'] = (int) $matches[1];
+                    $data['dow'] = (int) $matches[1];
                 } elseif (preg_match('/ZERO FUEL WEIGHT ACTUAL\s+(\d+)/', $line, $matches)) {
                     $data['zero_fuel_weight_actual'] = (int) $matches[1];
                 } elseif (preg_match('/TAKE OFF WEIGHT\s+ACTUAL\s+(\d+)/', $line, $matches)) {
@@ -656,7 +656,7 @@ class LDSMessageParser
                     '/UNDERLOAD BEFORE LMC\s+(\d+)/' => 'smlaa_underload_before_lmc',
                     '/TAXI FUEL\s+(\d+)\s+TAXI WGT\s+(\d+)\s+MAX\s+(\d+)/' => ['smlaa_taxi_fuel', 'smlaa_taxi_wgt', 'smlaa_max'],
                     '/PAX\/(\d+)\/(\d+)\.JMP\/(\d+)\.CRW\/(\d+)\.PAD\/(\d+)\/(\d+)/' => ['smlaa_pax', 'smlaa_jmp', 'smlaa_crw', 'smlaa_pad'],
-                    '/SI DOW (\d+)/' => 'smlaa_si_dow',
+                    '/SI DOW (\d+)/' => 'dow',
                     '/DOI (\d+\.\d+)/' => 'smlaa_doi',
                     '/DLW (\d+)\s+DLI (\d+\.\d+)\s+MACDL (\d+\.\d+)/' => ['smlaa_dlw', 'smlaa_dli', 'smlaa_macdl'],
                     '/ATH POTABLE WATER\s+(\d+)\s+([\d\.]+-)/' => 'smlaa_ath_potable_water',

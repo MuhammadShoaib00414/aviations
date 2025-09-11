@@ -1072,8 +1072,7 @@
                             <tr>
                                 <th colspan="7"
                                     class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    Zone
-                                    Seating
+                                    Zone Seating  
                                 </th>
                             </tr>
                             <tr>
