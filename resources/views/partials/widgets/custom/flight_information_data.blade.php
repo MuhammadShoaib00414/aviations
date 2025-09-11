@@ -3568,354 +3568,287 @@
                 </div>
             </div>
             <div class="col-lg-3 col-sm-12 px-lg-0">
-                <table class=" inline-table mt-4 min-h-150px" style="width:110%">
+            @php
+                // Flags for showing columns
+                $show_oa = !empty($flight_details['flight']['zone_seating']['oa']);
+                $show_ob = !empty($flight_details['flight']['zone_seating']['ob']);
+                $show_oc = !empty($flight_details['flight']['zone_seating']['oc']);
+                $show_od = !empty($flight_details['flight']['zone_seating']['od']);
+                $show_oe = !empty($flight_details['flight']['zone_seating']['oe']);
+            @endphp
+
+                <table class="inline-table mt-4 min-h-150px" style="width:110%">
                     <thead>
                         <tr>
-                            <th colspan="7"
-                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                            <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                                 Zone Seating
                             </th>
                         </tr>
-                        <tr>
-                            <th></th>
-                        </tr>
+                        <tr><th></th></tr>
                         <tr class="fs-8 fw-normal text-center">
                             <td class="border-0"></td>
-                            <td class="border-0">OA</td>
-                            <td class="border-0">OB</td>
-                            <td class="border-0">OC</td>
-                            <td class="border-0">OD</td>
-                            <td class="border-0">OE</td>
+                            @if($show_oa)<td class="border-0">OA</td>@endif
+                            @if($show_ob)<td class="border-0">OB</td>@endif
+                            @if($show_oc)<td class="border-0">OC</td>@endif
+                            @if($show_od)<td class="border-0">OD</td>@endif
+                            @if($show_oe)<td class="border-0">OE</td>@endif
                             <td class="border-0">Total</td>
                         </tr>
                     </thead>
+
                     <tbody>
+                        {{-- Row 1 --}}
                         <tr>
-                            @php
-                                $zone_seating_row1_total = 0;
-                            @endphp
+                            @php $zone_seating_row1_total = 0; @endphp
                             <td class="fs-9 text-dark text-nowrap">
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
+
+                            {{-- OA --}}
+                            @if($show_oa)
+                                <td class="border-0 text-center">
+                                    <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                        value="{{ $flight_details['flight']['zone_seating']['oa'] }}" id="oa">
+                                    @php
+                                        $zone_seating_row1_total += is_numeric($flight_details['flight']['zone_seating']['oa'])
+                                            ? $flight_details['flight']['zone_seating']['oa'] : 0;
+                                    @endphp
+                                </td>
+                            @endif
+
+                            {{-- OB --}}
+                            @if($show_ob)
+                                <td class="border-0 text-center">
+                                    <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                        value="{{ $flight_details['flight']['zone_seating']['ob'] }}" id="ob">
+                                    @php
+                                        $zone_seating_row1_total += is_numeric($flight_details['flight']['zone_seating']['ob'])
+                                            ? $flight_details['flight']['zone_seating']['ob'] : 0;
+                                    @endphp
+                                </td>
+                            @endif
+
+                            {{-- OC --}}
+                            @if($show_oc)
+                                <td class="border-0 text-center">
+                                    <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                        value="{{ $flight_details['flight']['zone_seating']['oc'] }}" id="oc">
+                                    @php
+                                        $zone_seating_row1_total += is_numeric($flight_details['flight']['zone_seating']['oc'])
+                                            ? $flight_details['flight']['zone_seating']['oc'] : 0;
+                                    @endphp
+                                </td>
+                            @endif
+
+                            {{-- OD --}}
+                            @if($show_od)
+                                <td class="border-0 text-center">
+                                    <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                        value="{{ $flight_details['flight']['zone_seating']['od'] }}" id="od">
+                                    @php
+                                        $zone_seating_row1_total += is_numeric($flight_details['flight']['zone_seating']['od'])
+                                            ? $flight_details['flight']['zone_seating']['od'] : 0;
+                                    @endphp
+                                </td>
+                            @endif
+
+                            {{-- OE --}}
+                            @if($show_oe)
+                                <td class="border-0 text-center">
+                                    <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                        value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe">
+                                    @php
+                                        $zone_seating_row1_total += is_numeric($flight_details['flight']['zone_seating']['oe'])
+                                            ? $flight_details['flight']['zone_seating']['oe'] : 0;
+                                    @endphp
+                                </td>
+                            @endif
+
+                            {{-- Total --}}
                             <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['zone_seating']['oa'] }}" id="oa">
-                                @php
-                                    $zone_seating_row1_total += is_numeric(
-                                        $flight_details['flight']['zone_seating']['oa'],
-                                    )
-                                        ? $flight_details['flight']['zone_seating']['oa']
-                                        : 0;
-                                @endphp
-                            </td>
-                            <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['zone_seating']['ob'] }}" id="ob">
-                                @php
-                                    $zone_seating_row1_total += is_numeric(
-                                        $flight_details['flight']['zone_seating']['ob'],
-                                    )
-                                        ? $flight_details['flight']['zone_seating']['ob']
-                                        : 0;
-                                @endphp
-                            </td>
-                            <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['zone_seating']['oc'] }}" id="oc">
-                                @php
-                                    $zone_seating_row1_total += is_numeric(
-                                        $flight_details['flight']['zone_seating']['oc'],
-                                    )
-                                        ? $flight_details['flight']['zone_seating']['oc']
-                                        : 0;
-                                @endphp
-                            </td>
-                            <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['zone_seating']['od'] }}" id="od">
-                                @php
-                                    $zone_seating_row1_total += is_numeric(
-                                        $flight_details['flight']['zone_seating']['od'],
-                                    )
-                                        ? $flight_details['flight']['zone_seating']['od']
-                                        : 0;
-                                @endphp
-                            </td>
-                            <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe">
-                                @php
-                                    $zone_seating_row1_total += is_numeric(
-                                        $flight_details['flight']['zone_seating']['oe'],
-                                    )
-                                        ? $flight_details['flight']['zone_seating']['oe']
-                                        : 0;
-                                @endphp
-                            </td>
-                            <td class="border-0 text-center">
-
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $zone_seating_row1_total == 0 ? '-' : $zone_seating_row1_total }}"
-                                    id=" ">
-
+                                <input type="text" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                    value="{{ $zone_seating_row1_total == 0 ? '-' : $zone_seating_row1_total }}">
                             </td>
                         </tr>
+
+                        {{-- Row 2 (sector_ldm) --}}
                         <tr>
-                            @php
-                                $zone_seating_row2_total = 0;
-                            @endphp
+                            @php $zone_seating_row2_total = 0; @endphp
+
+                            {{-- Airport column --}}
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="fs-9 text-dark text-nowrap">
                                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $item->arrivalAirport->iata_code }}
                                     </td>
                                 @endforeach
-                            @else
-                                <td class="fs-9 text-dark text-nowrap text-center d-none">
-
-                                </td>
                             @endif
 
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            {{-- OA --}}
+                            @if($show_oa)
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="{{ $item->oa }}"
-                                            autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="oa_sector">
+                                        <input type="text" value="{{ $item->oa }}" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
-                                    @php
-                                        $zone_seating_row2_total += is_numeric($item->oa) ? $item->oa : 0;
-                                    @endphp
+                                    @php $zone_seating_row2_total += is_numeric($item->oa) ? $item->oa : 0; @endphp
                                 @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
-                                </td>
                             @endif
 
-
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            {{-- OB --}}
+                            @if($show_ob)
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="{{ $item->ob }}"
-                                            autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="ob_sector">
+                                        <input type="text" value="{{ $item->ob }}" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
-                                    @php
-                                        $zone_seating_row2_total += is_numeric($item->ob) ? $item->ob : 0;
-                                    @endphp
+                                    @php $zone_seating_row2_total += is_numeric($item->ob) ? $item->ob : 0; @endphp
                                 @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
-                                </td>
                             @endif
 
-
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            {{-- OC --}}
+                            @if($show_oc)
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="{{ $item->oc }}"
-                                            autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="oc_sector">
+                                        <input type="text" value="{{ $item->oc }}" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
-                                    @php
-                                        $zone_seating_row2_total += is_numeric($item->oc) ? $item->oc : 0;
-                                    @endphp
+                                    @php $zone_seating_row2_total += is_numeric($item->oc) ? $item->oc : 0; @endphp
                                 @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
-                                </td>
                             @endif
 
-
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            {{-- OD --}}
+                            @if($show_od)
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="{{ $item->od }}"
-                                            autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="od_sector">
+                                        <input type="text" value="{{ $item->od }}" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
-                                    @php
-                                        $zone_seating_row2_total += is_numeric($item->od) ? $item->od : 0;
-                                    @endphp
+                                    @php $zone_seating_row2_total += is_numeric($item->od) ? $item->od : 0; @endphp
                                 @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
-                                </td>
                             @endif
 
-
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            {{-- OE --}}
+                            @if($show_oe)
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="{{ $item->oe }}"
-                                            autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="oe_sector">
+                                        <input type="text" value="{{ $item->oe }}" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
-                                    @php
-                                        $zone_seating_row2_total += is_numeric($item->oe) ? $item->oe : 0;
-                                    @endphp
+                                    @php $zone_seating_row2_total += is_numeric($item->oe) ? $item->oe : 0; @endphp
                                 @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
-                                </td>
                             @endif
-                            @if ($flight_details['flight']['sector_ldm'] != '[]')
-                                @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                    <td class="border-0 text-center">
-                                        <input type="text" name="text" value=" " autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                            id="{{ $zone_seating_row2_total == 0 ? '-' : $zone_seating_row2_total }}">
-                                    </td>
-                                @endforeach
-                            @else
-                                <td class="border-0 text-center d-none">
-                                    <input type="text" name="text" value="-" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        disabled>
+
+                            @if($show_oe)
+                                {{-- Total --}}
+                                <td class="border-0 text-center">
+                                    p
+                                    <input type="text" 
+                                        value="{{ $zone_seating_row2_total == 0 ? '-' : $zone_seating_row2_total }}" 
+                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                 </td>
                             @endif
 
                         </tr>
+
+                        {{-- Totals Row --}}
                         <tr>
-                            @php
-                                $zone_seating_total = 0;
-                            @endphp
+                            @php $zone_seating_total = 0; @endphp
                             <td class="fs-9 text-dark">Total</td>
-                            <td class="border-0 text-center">
-                                @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['oa']) ? $item['oa'] : 0;
+
+                            {{-- OA total --}}
+                            @if($show_oa)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['oa']) ? $item['oa'] : 0;
+                                            }
                                         }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['zone_seating']['oa'])
-                                        ? $flight_details['flight']['zone_seating']['oa']
-                                        : 0;
-                                    $zone_seating_total += $total_value;
-                                @endphp
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                            </td>
-                            <td class="border-0 text-center">
-                                @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['ob']) ? $item['ob'] : 0;
+                                        $total_value += is_numeric($flight_details['flight']['zone_seating']['oa'])
+                                            ? $flight_details['flight']['zone_seating']['oa'] : 0;
+                                        $zone_seating_total += $total_value;
+                                    @endphp
+                                    <input type="text" value="{{ $total_value == 0 ? '-' : $total_value }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
+                                </td>
+                            @endif
+
+                            {{-- OB total --}}
+                            @if($show_ob)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['ob']) ? $item['ob'] : 0;
+                                            }
                                         }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['zone_seating']['ob'])
-                                        ? $flight_details['flight']['zone_seating']['ob']
-                                        : 0;
-                                    $zone_seating_total += $total_value;
-                                @endphp
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                            </td>
-                            <td class="border-0 text-center">
-                                @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['oc']) ? $item['oc'] : 0;
+                                        $total_value += is_numeric($flight_details['flight']['zone_seating']['ob'])
+                                            ? $flight_details['flight']['zone_seating']['ob'] : 0;
+                                        $zone_seating_total += $total_value;
+                                    @endphp
+                                    <input type="text" value="{{ $total_value == 0 ? '-' : $total_value }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
+                                </td>
+                            @endif
+
+                            {{-- OC total --}}
+                            @if($show_oc)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['oc']) ? $item['oc'] : 0;
+                                            }
                                         }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['zone_seating']['oc'])
-                                        ? $flight_details['flight']['zone_seating']['oc']
-                                        : 0;
-                                    $zone_seating_total += $total_value;
-                                @endphp
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                            </td>
-                            <td class="border-0 text-center">
-                                @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['od']) ? $item['od'] : 0;
+                                        $total_value += is_numeric($flight_details['flight']['zone_seating']['oc'])
+                                            ? $flight_details['flight']['zone_seating']['oc'] : 0;
+                                        $zone_seating_total += $total_value;
+                                    @endphp
+                                    <input type="text" value="{{ $total_value == 0 ? '-' : $total_value }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
+                                </td>
+                            @endif
+
+                            {{-- OD total --}}
+                            @if($show_od)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['od']) ? $item['od'] : 0;
+                                            }
                                         }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['zone_seating']['od'])
-                                        ? $flight_details['flight']['zone_seating']['od']
-                                        : 0;
-                                    $zone_seating_total += $total_value;
-                                @endphp
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                            </td>
-                            <td class="border-0 text-center">
-                                @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['oe']) ? $item['oe'] : 0;
+                                        $total_value += is_numeric($flight_details['flight']['zone_seating']['od'])
+                                            ? $flight_details['flight']['zone_seating']['od'] : 0;
+                                        $zone_seating_total += $total_value;
+                                    @endphp
+                                    <input type="text" value="{{ $total_value == 0 ? '-' : $total_value }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
+                                </td>
+                            @endif
+
+                            {{-- OE total --}}
+                            @if($show_oe)
+                                <td class="border-0 text-center">
+                                    @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['oe']) ? $item['oe'] : 0;
+                                            }
                                         }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['zone_seating']['oe'])
-                                        ? $flight_details['flight']['zone_seating']['oe']
-                                        : 0;
-                                    $zone_seating_total += $total_value;
-                                @endphp
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}">
-                            </td>
+                                        $total_value += is_numeric($flight_details['flight']['zone_seating']['oe'])
+                                            ? $flight_details['flight']['zone_seating']['oe'] : 0;
+                                        $zone_seating_total += $total_value;
+                                    @endphp
+                                    <input type="text" value="{{ $total_value == 0 ? '-' : $total_value }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
+                                </td>
+                            @endif
+
+                            {{-- Final Total --}}
                             <td class="border-0 text-center">
-                                {{-- @php
-                            $total_value = 0;
-                            if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                    $total_value += is_numeric($item[' ']) ? $item[' '] : 0;
-                                }
-                            }
-                            $total_value += is_numeric($flight_details['flight']['zone_seating'][' '])
-                                ? $flight_details['flight']['zone_seating'][' ']
-                                : 0;
-                        @endphp --}}
-                                <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $zone_seating_total == 0 ? '-' : $zone_seating_total }}">
+                                <input type="text" value="{{ $zone_seating_total == 0 ? '-' : $zone_seating_total }}" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px">
                             </td>
                         </tr>
                     </tbody>
                 </table>
+
             </div>
 
             <div class="col-lg-4 col-sm-12 ">

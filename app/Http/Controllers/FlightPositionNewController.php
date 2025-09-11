@@ -138,6 +138,7 @@ class FlightPositionNewController extends Controller
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date);
         
+            
         // If airport_id is provided and not 'all', filter by specific airport
         if (!empty($airportId) && $airportId !== 'all') {
           

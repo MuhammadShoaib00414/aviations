@@ -70,12 +70,13 @@ class StaffWatchController extends Controller
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $timeline_range         = $request->get('timeline_range');
-        $airline_id             = $request->get('airline');
+        $airline_ids             = $request->get('airline');
         $airport_id             = $request->get('airport');
         $group_id               = $request->get('group_id');
         $jsonData               = [];
         $flights                = [];
         $response               = [];
+
 
         $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
@@ -92,6 +93,8 @@ class StaffWatchController extends Controller
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
+            })->when(!empty($airline_ids), function ($query) use ($airline_ids) {
+                return $query->whereIn('airline_id', $airline_ids);
             });
         if ($airport_id) {
             $flightSchedules    = $flightSchedules->where(function ($query) use ($airport_id) {
@@ -173,7 +176,9 @@ class StaffWatchController extends Controller
                         $query->where('employee_id', $employee->id)
                             ->where('is_active', 1)
                             ->where('roster_id', $roster->id);
-                    })
+                    })->when(!empty($airline_ids), function ($query) use ($airline_ids) {
+                            return $query->whereIn('airline_id', $airline_ids);
+                        })
                         ->get();
 
                     if ($roster_services) {
@@ -349,7 +354,8 @@ class StaffWatchController extends Controller
         }
 
 
-        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id);
+        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id, $airline_ids);
+        // dd($sla_flights->pluck('airline_id')->toArray());
 
 
         // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
@@ -472,19 +478,19 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function ExtraBars($abbr , $displayStdSta = 0)
+    public function ExtraBars($abbr, $displayStdSta = 0)
     {
-        if($displayStdSta){
-        $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";    
-        }else{
-        $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span><span></span>";
+        if ($displayStdSta) {
+            $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
+        } else {
+            $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span><span></span>";
         }
 
         $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
         return $display;
     }
-    public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0, $grace , $is_training = 0)
+    public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0, $grace, $is_training = 0)
     {
         $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
@@ -1488,6 +1494,7 @@ class StaffWatchController extends Controller
         // dd($startDate,$endDate,$startDateOnly,$endDateOnly);
         $jsonData               = [];
         $airport_id             = $request->get('airport');
+        $airline_id             = $request->get('airline');
         $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
         $newStart = $startDate->copy()->startOfDay(); // sets time to 00:00:00
         $newEnd   = $endDate->copy()->endOfDay();     // sets time to 23:59:59
@@ -1497,6 +1504,9 @@ class StaffWatchController extends Controller
         $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
         $roster_services = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
+            ->when(!empty($airline_id) , function ($query) use ($airline_id) {
+                return $query->whereIn('airline_id',$airline_id);
+            })
             ->whereNotNull('row')
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
@@ -1746,16 +1756,16 @@ class StaffWatchController extends Controller
                     $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                 }
                 $infoData = null;
-                if($shift_type){
+                if ($shift_type) {
                     $abbr = $roster_service->shift_name;
                     $displayStdSta  = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                 }
 
-                    $infoData = [
-                        'time_in' => $carbonDateIn,
-                        'time_out' => $carbonDateOut,
-                    ];
-            
+                $infoData = [
+                    'time_in' => $carbonDateIn,
+                    'time_out' => $carbonDateOut,
+                ];
+
 
                 $employee_link = '';
 
@@ -1769,10 +1779,10 @@ class StaffWatchController extends Controller
                 }
                 if (isset($flight_info) && $flight_info != '') {
                     $staff_sequence = true;
-                    $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace,$is_training ?? 0);
-                } elseif($shift_type){
+                    $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
+                } elseif ($shift_type) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
-                }else {
+                } else {
                     $abbr    = 'bg-none';
                     $display = '';
                 }
@@ -1813,7 +1823,7 @@ class StaffWatchController extends Controller
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
                 $flight_id = $roster_service->flight_id;
-                if ($roster_service->row == 498) {
+                if ($roster_service->row == 498 && $roster_service->employee_id == null) {
                     $employee_name = $abbr;
                 }
                 // $group = `"<span class='tooltip-wrapper' tabindex='0'>
@@ -1823,7 +1833,7 @@ class StaffWatchController extends Controller
 
                 //             </span> 
                 //             "`;
-                if ($roster_service->row == 498) {
+                if ($roster_service->row ==  498 && $roster_service->employee_id == null) {
                     $group = "<span class='tooltip-wrapper' tabindex='0'>"
                         . "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}'>{$employee_name}</span>"
                         . "{$employee_link}"
@@ -2390,8 +2400,8 @@ class StaffWatchController extends Controller
         try {
             $query = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
-                ->whereNotNull('row')
-                ->whereNotIn('row', [498]);
+                ->whereNotNull('row');
+            // ->whereNotIn('row', [498]);
 
             if ($associate === 'item-line') {
                 $query->where('row', $row);
@@ -2678,7 +2688,7 @@ class StaffWatchController extends Controller
 
         return sprintf('%02d:%02d', $hours, $minutes);
     }
-    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type = null, $rosterSetting = null)
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id, $roster_type = null, $rosterSetting = null,$airline_id = [])
     {
         $jsonDataEmp    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
@@ -2802,7 +2812,7 @@ class StaffWatchController extends Controller
             //  $this->updateTotalHoursByRow($airport_id, $date);
 
         }
-        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
+        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id,$airline_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
                 $display = 1;
@@ -4663,7 +4673,7 @@ class StaffWatchController extends Controller
                 ->toArray();
         }
 
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting);
+        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting,$airline_id);
 
         $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting);
 
@@ -7578,7 +7588,7 @@ class StaffWatchController extends Controller
             if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
                 foreach ($sequences as $sequence) {
                     $sequence->row = $row;
-                    $sequence->shift_id = $sequences[0]->shift_id;
+                    // $sequence->shift_id = $sequences[0]->shift_id;
                     $sequence->save();
                     $finalAssignedCount++;
                 }
@@ -11515,20 +11525,20 @@ class StaffWatchController extends Controller
 
     public function ShiftEmployee($airportId, $date, $excludedDepartment, $group_id)
     {
-       $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
-       
-       $rawRows = StaffSequence::with(['slaService.airlineSla'])
-       ->where('airport_id', $airportId)
-       ->whereDate('date', $date)
-       ->whereNotNull('sla_id')
-       ->whereNotNull('row')
-       ->whereNotIn('row', [498])
-       ->get();
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        $rawRows = StaffSequence::with(['slaService.airlineSla'])
+            ->where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotNull('sla_id')
+            ->whereNotNull('row')
+            ->whereNotIn('row', [498])
+            ->get();
 
         $assignedEmpIds = [];
 
         if ($rawRows->contains(function ($row) {
-       return !is_null($row->employee_id);
+            return !is_null($row->employee_id);
         })) {
             $assignedEmpIds = RosterServiceClient::where('date', $date)
                 ->where('airport_id', $airportId)
@@ -11539,34 +11549,34 @@ class StaffWatchController extends Controller
                 ->toArray();
         }
         $dateObj = Carbon::parse($date);
-    
-       $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
-        ->where('airport_id', $airportId)
-        ->where('is_active', 1)
-        ->whereIn('department_id', $excludedDepartment)
-        ->when($group_id, function ($query) use ($group_id) {
-            return $query->whereIn('department_id', $group_id);
-        })
-        ->whereNotIn('name', $excludedNames)
-        ->whereNotIn('id', $assignedEmpIds)
-        ->get()->filter(function ($employee) use ($dateObj) {
-            return !(
-                // Leave check
-                $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
-                    $startDate = \Carbon\Carbon::parse($leave->start_date);
-                    $endDate = \Carbon\Carbon::parse($leave->end_date);
-                    return $dateObj->between($startDate, $endDate);
-                })->isNotEmpty()
-                // Day off
-                || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
-            );
-        });
+
+        $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+            ->where('airport_id', $airportId)
+            ->where('is_active', 1)
+            ->whereIn('department_id', $excludedDepartment)
+            ->when($group_id, function ($query) use ($group_id) {
+                return $query->whereIn('department_id', $group_id);
+            })
+            ->whereNotIn('name', $excludedNames)
+            ->whereNotIn('id', $assignedEmpIds)
+            ->get()->filter(function ($employee) use ($dateObj) {
+                return !(
+                    // Leave check
+                    $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                        $startDate = \Carbon\Carbon::parse($leave->start_date);
+                        $endDate = \Carbon\Carbon::parse($leave->end_date);
+                        return $dateObj->between($startDate, $endDate);
+                    })->isNotEmpty()
+                    // Day off
+                    || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                );
+            });
 
         $data = [];
         foreach ($shiftEmployee as $employee) {
             $shift = $employee->shift ?? null;
             if (!$shift) {
-                continue; 
+                continue;
             }
 
             $row = StaffSequence::where('airport_id', $airportId)
@@ -11589,7 +11599,7 @@ class StaffWatchController extends Controller
                 'employee_id' => $employee->id,
                 'shift_name'  => $shift->shift_name,
                 'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
-                'sla_time_out'=> Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                'sla_time_out' => Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
                 'airport_id'  => $airportId,
                 'date'        => $date,
                 'shift_type'  => true,
@@ -11766,14 +11776,14 @@ class StaffWatchController extends Controller
                     'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                 ];
             })->unique();
-            
+
             $typesToTry = $totalHours > 6
                 ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
                 : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
             foreach ($typesToTry as $type) {
                 $eligibleEmployees = $employeeTypes[$type];
-       
-                    $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
+
+                $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
                     foreach ($employee->notAvailable as $na) {
                         if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
                             if (
@@ -11803,24 +11813,24 @@ class StaffWatchController extends Controller
                 // })
                 // ->map(function ($employee) use ($date, $airportId) {
                 //     $shift = $employee->shift;
-                
+
                 //     $row = StaffSequence::where('airport_id', $airportId)
                 //         ->whereDate('date', $date)
                 //         ->whereNotIn('row', [498])
                 //         ->max('row');
                 //     $row = $row ? $row + 1 : 1;
-                
+
                 //     // Check if already exists
                 //     $exists = StaffSequence::where('employee_id', $employee->id)
                 //         ->where('airport_id', $airportId)
                 //         ->whereDate('date', $date)
                 //         ->where('shift_type', true)
                 //         ->exists();
-                
+
                 //     if ($exists) {
                 //         return null; // skip, don’t insert duplicate
                 //     }
-                
+
                 //     return [
                 //         'employee_id' => $employee->id,
                 //         'shift_name'  => $shift->shift_name,
@@ -11837,7 +11847,7 @@ class StaffWatchController extends Controller
                 // })
                 // ->filter()
                 // ->toArray();
-                
+
                 // if (!empty($data)) {
                 //     StaffSequence::insert($data);
                 // }

@@ -183,6 +183,7 @@
                             }
 
                             function navigateToDate(date) {
+                                // Update URL without page reload
                                 let currentUrl = window.location.href;
                                 let url = new URL(currentUrl);
                                 const flight_id = url.searchParams.get('flight_id');
@@ -194,7 +195,11 @@
                                     url.searchParams.set('flight_id', flight_id);
                                 }
 
-                                window.location.href = url.toString();
+                                // Update URL in browser without reload
+                                window.history.pushState({}, '', url.toString());
+
+                                // Load map data for the new date
+                                loadMapDataForDate(date);
                             }
                         });
                     </script>
@@ -294,6 +299,7 @@
                         }
 
                         function navigateToDate(date) {
+                            // Update URL without page reload
                             let currentUrl = window.location.href;
                             let url = new URL(currentUrl);
                             const flight_id = url.searchParams.get('flight_id');
@@ -305,7 +311,11 @@
                                 url.searchParams.set('flight_id', flight_id);
                             }
 
-                            window.location.href = url.toString();
+                            // Update URL in browser without reload
+                            window.history.pushState({}, '', url.toString());
+
+                            // Load map data for the new date
+                            loadMapDataForDate(date);
                         }
                     });
                 </script>
@@ -1161,6 +1171,50 @@
                 });
             }
 
+            // Function to load map data for a specific date via AJAX
+            function loadMapDataForDate(date) {
+                var airport_id = getQueryParam('airport_id');
+
+                // If no airport_id is set, default to FRA (2738)
+                if (!airport_id) {
+                    airport_id = 'all';
+                }
+
+                // Show loading indicator for map
+                $('#loader').show();
+
+                $.ajax({
+                    url: "{{ url('map-data') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        airport_id: airport_id
+                    },
+                    success: function(response) {
+                        if (response.success && response.data) {
+                            // Clear existing map data completely
+                            clearMapData();
+
+                            // Update flight data
+                            flightData = response.data;
+
+                            // Add aircraft markers and trajectories to map
+                            addAircraftMarkersToMap();
+
+                            // Update aircraft positions
+                            updateAircraftPositions();
+
+                            // Hide loader
+                            hideLoader();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading map data for date:', error);
+                        hideLoader();
+                    }
+                });
+            }
+
             // Function to load map data via AJAX
             function loadMapData() {
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
@@ -1790,6 +1844,10 @@
             $('.dateFilter').datetimepicker({
                 format: 'd-M-Y',
                 timepicker: false,
+                onSelectDate: function(ct) {
+                    const formattedDate = moment(ct).format('DD-MMM-YYYY');
+                    navigateToDate(formattedDate);
+                }
             });
 
             //Today UTC Time

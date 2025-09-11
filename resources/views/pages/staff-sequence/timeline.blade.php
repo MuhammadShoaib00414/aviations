@@ -822,7 +822,7 @@
                             `;
                             $('#empDetailsModal .list-group').html(list);
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -917,7 +917,7 @@
                             $('#loader').hide();
 
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -992,7 +992,7 @@
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -1091,7 +1091,7 @@
                     },
                     success: function(data) {
                         var inputDate = $(".dateFilter").val();
-                        var airlines = '';
+                        var airlines = jQuery('#airline').val();
                         var airport = jQuery('#airport').val();
                         var group_id = jQuery('#group_id').val();
 
@@ -1207,7 +1207,7 @@
                                 $('#unassignedModal').modal('show');
                             }
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -1253,7 +1253,7 @@
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
