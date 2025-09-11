@@ -1813,7 +1813,7 @@ class StaffWatchController extends Controller
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
                 $flight_id = $roster_service->flight_id;
-                if ($roster_service->row == 498) {
+                if ($roster_service->row == 498 && $roster_service->employee_id== null) {
                     $employee_name = $abbr;
                 }
                 // $group = `"<span class='tooltip-wrapper' tabindex='0'>
