@@ -779,8 +779,8 @@
                                 <label class="w-150px">Owner Operator</label>
                                 <div class="input-group ms-6">
 
-                                    <select class="input rounded" id="owner_operator_ID"
-                                        data-control="select2" data-placeholder="Select Owner Operator">
+                                    <select class="input rounded" id="owner_operator_ID" data-control="select2"
+                                        data-placeholder="Select Owner Operator">
                                         <option value=""></option>
                                         @foreach ($other_operators as $airline)
                                             <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
@@ -1228,20 +1228,22 @@
                                 }
 
                                 if (view) {
-                                    action +=
-                                        '<button type="button" class="blueBtn w-55px">View</button>';
+                                    // if no delete permission, then view should have rounded-end
+                                    var viewClass = canDelete ? 'blueBtn w-55px' :
+                                        'blueBtn w-55px rounded-end';
+                                    action += '<button type="button" class="' + viewClass +
+                                        '">View</button>';
                                 }
 
                                 if (canDelete) {
                                     action += '<button type="button" id="' + deleteBtnId +
                                         '" class="removeBtn aircraftDelBtn rounded-end w-55px" data-id="' +
-                                        row.id +
-                                        '">Remove</button>';
+                                        row.id + '">Remove</button>';
                                 }
 
                                 return action;
-
                             }
+
                         }
 
                         // { data: 'actions' },
@@ -1281,7 +1283,7 @@
                 });
 
 
-                $('#kt_table_handling_aircraft_registration').on('click', '.config-edit.editable', function () {
+                $('#kt_table_handling_aircraft_registration').on('click', '.config-edit.editable', function() {
                     var $this = $(this);
                     var currentValue = $this.data('value');
                     var column = $this.data('column');
@@ -1296,13 +1298,15 @@
                     $input.focus();
 
                     // Save on blur / enter
-                    $input.on('blur keypress', function (e) {
+                    $input.on('blur keypress', function(e) {
                         if (e.type === 'blur' || e.which === 13) {
                             var newValue = $input.val();
 
                             if (newValue === '-') {
                                 // Do nothing, reset back
-                                $input.replaceWith('<span class="config-edit editable" data-id="'+rowId+'" data-column="'+column+'" data-value="'+currentValue+'">'+ currentValue +'</span>');
+                                $input.replaceWith('<span class="config-edit editable" data-id="' +
+                                    rowId + '" data-column="' + column + '" data-value="' +
+                                    currentValue + '">' + currentValue + '</span>');
                                 return;
                             }
 
@@ -1315,13 +1319,15 @@
                                     value: newValue,
                                     _token: $('meta[name="csrf-token"]').attr('content')
                                 },
-                                success: function (response) {
+                                success: function(response) {
                                     if (response.success) {
-                                        $('#flash-message-container').html(response.flasher);
-                                        $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
+                                        $('#flash-message-container').html(response
+                                        .flasher);
+                                        $('#kt_table_handling_aircraft_registration')
+                                            .DataTable().ajax.reload();
                                     }
                                 },
-                                error: function () {
+                                error: function() {
                                     alert('Update failed');
                                 }
                             });

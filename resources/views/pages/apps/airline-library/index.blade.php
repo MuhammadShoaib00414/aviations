@@ -661,56 +661,73 @@
                             render: function(data, type, row, meta) {
                                 if (data === null) {
                                     let ButtonHTML = `@can('Airline Library Attachments Create')
-                                            <button class="rounded uploadBtn w-90px"
-                                                    data-id="${row.id}"
-                                                    id="uploadButton"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#uploadModal">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke-width="1.5"
-                                                    stroke="currentColor"
-                                                    class="h-20px">
-                                                    <path stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                                </svg>
-                                                Upload
-                                            </button>
-                                            @endcan`;
-
-                                    return ButtonHTML ? ButtonHTML : '';
-
-
+                <button class="rounded uploadBtn w-90px"
+                        data-id="${row.id}"
+                        id="uploadButton"
+                        data-bs-toggle="modal"
+                        data-bs-target="#uploadModal">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke-width="1.5"
+                         stroke="currentColor"
+                         class="h-20px">
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                    </svg>
+                    Upload
+                </button>
+            @endcan`;
+                                    return ButtonHTML || '';
                                 } else {
                                     var viewUrl = data ? data : '';
                                     var downloadUrl =
                                         '{{ route('admin.documents.download', ':libraryId') }}';
                                     downloadUrl = downloadUrl.replace(':libraryId', row.id);
-                                    return `<div class="btn-group" role="group">
-                                        @can('Airline Library Attachments View')
-                                            <button data-name="${row.name}" data-url="${viewUrl}" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>
-                                            <a href="{{ asset('storage/attachment/') }}/${viewUrl}" download>
-                                                <button class="downloadBtn w-90px">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                                                    </svg>
-                                                    Download
-                                                </button>
-                                            </a>
-                                        @endcan
-                                        @can('Airline Library Attachments Delete')
-                                            <button type="button" class="rounded-end deleteBtn w-65px" data-id="${row.id}" onclick="destroy_document(${row.id})">Delete</button>
-                                        @endcan
-                                    </div>`;
+
+                                    let buttons = [];
+
+                                    @can('Airline Library Attachments View')
+                                        buttons.push(
+                                            `<button data-name="${row.name}" data-url="${viewUrl}" 
+                             class="LibraryDocumentViewBtn blueBtn w-65px">View</button>`
+                                        );
+                                        buttons.push(
+                                            `<a href="{{ asset('storage/attachment/') }}/${viewUrl}" download>
+                        <button class="downloadBtn w-90px">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" 
+                                 stroke-width="1.5" stroke="currentColor" class="h-20px">
+                                <path stroke-linecap="round" stroke-linejoin="round" 
+                                      d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                            </svg>
+                            Download
+                        </button>
+                    </a>`
+                                        );
+                                    @endcan
+
+                                    @can('Airline Library Attachments Delete')
+                                        buttons.push(
+                                            `<button type="button" class="deleteBtn w-65px" 
+                             data-id="${row.id}" onclick="destroy_document(${row.id})">Delete</button>`
+                                        );
+                                    @endcan
+
+                                    // Apply rounded rules
+                                    if (buttons.length === 1) {
+                                        buttons[0] = buttons[0].replace('class="', 'class="rounded ');
+                                    } else if (buttons.length > 1) {
+                                        buttons[0] = buttons[0].replace('class="',
+                                            'class="rounded-start ');
+                                        buttons[buttons.length - 1] = buttons[buttons.length - 1]
+                                            .replace('class="', 'class="rounded-end ');
+                                    }
+
+                                    return `<div class="btn-group" role="group">${buttons.join('')}</div>`;
                                 }
                             }
                         },
-
-
-
-
                         {
                             data: 'actions',
                             name: 'actions',
