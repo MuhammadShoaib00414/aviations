@@ -10,10 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class FilghtSlaService
 {
-    public function __construct()
-    {
-        
-    }
+    public function __construct() {}
 
     public function getTurnPaired($flight_info, $startDate, $endDate)
     {
@@ -21,16 +18,16 @@ class FilghtSlaService
 
             $flight_info = DB::table('flight_numbers')->where('flight_numbers.id', function ($query) use ($flight_info) {
                 $query->select('paired_id')
-                ->from('flight_numbers')
-                ->where('flight_info', $flight_info)
+                    ->from('flight_numbers')
+                    ->where('flight_info', $flight_info)
                     ->limit(1);
             })->value('flight_info');
         }
 
         $turn_paired = DB::table('flight_numbers')
-        ->join('flights', function ($join) {
-            $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
-        })
+            ->join('flights', function ($join) {
+                $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
+            })
             ->join('airline_sla', 'airline_sla.airline_id', '=', 'flights.airline_id')
             ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->select(
@@ -51,14 +48,14 @@ class FilghtSlaService
             $turn_paired = $turn_paired->where('flight_numbers.flight_info', $flight_info);
         }
         $turn_paired = $turn_paired->where('airline_sla_services.turnaround_service', 1)
-        ->where('airline_sla_services.turn_staff_req', '>', 0)
-        ->where('airline_sla_services.status', 'Active')
+            ->where('airline_sla_services.turn_staff_req', '>', 0)
+            ->where('airline_sla_services.status', 'Active')
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->first();
         return $turn_paired;
     }
 
-    public function getSlaTimeLine($airportId_id, $startDate, $endDate , $group_id)
+    public function getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id, $airline_id)
     {
         $rosterDate = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterEndDate = $rosterDate->addDay();
@@ -101,7 +98,8 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name', 'services.color'
+                'aircraft_types.icao as aircraft_type_name',
+                'services.color'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -119,24 +117,24 @@ class FilghtSlaService
                 ),
                 function ($join) {
                     $join->on('available_staff.flight_id', '=', 'flights.id')
-                    ->on('available_staff.service_id', '=', 'airline_sla_services.id');
+                        ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
-            ->where('flights.status','!=', 'Removed')
+            ->where('flights.status', '!=', 'Removed')
             ->where('airline_sla_services.status', 'Active');
-            // if($group_id){
-            //     $departure_flights = $departure_flights->where('airline_sla_services.group_id', $group_id);
-            // }
-            $departure_flights = $departure_flights->where('airline_sla.airport_id', $airportId_id)
+        // if($group_id){
+        //     $departure_flights = $departure_flights->where('airline_sla_services.group_id', $group_id);
+        // }
+        $departure_flights = $departure_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.dep_staff_req', '>', 0)
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
-                ->from('roster_services')
-                ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
-                ->where('roster_service_employee.is_active', 1)
-                ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
+                    ->from('roster_services')
+                    ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+                    ->where('roster_service_employee.is_active', 1)
+                    ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) + COALESCE(airline_sla_services.turn_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
             });
@@ -174,7 +172,8 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name', 'services.color'
+                'aircraft_types.icao as aircraft_type_name',
+                'services.color'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -192,24 +191,24 @@ class FilghtSlaService
                 ),
                 function ($join) {
                     $join->on('available_staff.flight_id', '=', 'flights.id')
-                    ->on('available_staff.service_id', '=', 'airline_sla_services.id');
+                        ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
             ->where('airline_sla_services.status', 'Active');
-            // if ($group_id) {
-            //     $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
-            // }
-            $arrival_flights = $arrival_flights->where('flights.status', '!=', 'Removed')
+        // if ($group_id) {
+        //     $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
+        // }
+        $arrival_flights = $arrival_flights->where('flights.status', '!=', 'Removed')
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.arrival_airport_id', $airportId_id)
             ->where('airline_sla_services.arr_staff_req', '>', 0)
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
-                ->from('roster_services')
-                ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
-                ->where('roster_service_employee.is_active', 1)
-                ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
+                    ->from('roster_services')
+                    ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+                    ->where('roster_service_employee.is_active', 1)
+                    ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) + COALESCE(airline_sla_services.turn_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
             });
@@ -248,8 +247,9 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name', 'services.color'
-                
+                'aircraft_types.icao as aircraft_type_name',
+                'services.color'
+
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -267,29 +267,31 @@ class FilghtSlaService
                 ),
                 function ($join) {
                     $join->on('available_staff.flight_id', '=', 'flights.id')
-                    ->on('available_staff.service_id', '=', 'airline_sla_services.id');
+                        ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
             ->where('airline_sla_services.status', 'Active')
             ->where('flights.status', '!=', 'Removed');
-            // if ($group_id) {
-            //     $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
-            // }
-            $turnaround_flights = $turnaround_flights->where('airline_sla.airport_id', $airportId_id)
+        // if ($group_id) {
+        //     $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
+        // }
+        $turnaround_flights = $turnaround_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.turn_staff_req', '>', 0)
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
-                ->from('roster_services')
-                ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
-                ->where('roster_service_employee.is_active', 1)
-                ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
+                    ->from('roster_services')
+                    ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+                    ->where('roster_service_employee.is_active', 1)
+                    ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) + COALESCE(airline_sla_services.turn_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
             });
 
-        $sla_flights = $departure_flights->unionAll($arrival_flights)->unionAll($turnaround_flights)->get();
+        $sla_flights = $departure_flights->unionAll($arrival_flights)->unionAll($turnaround_flights)->get()->when(!empty($airline_id), function ($query) use ($airline_id) {
+            return $query->whereIn('airline_id', $airline_id);
+        });
         return $sla_flights;
     }
 }
