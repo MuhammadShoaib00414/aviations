@@ -1009,6 +1009,9 @@
                     $('.airport-link').removeClass('fw-bold text-primary');
                     $(this).addClass('fw-bold text-primary');
 
+                    // Show loader for airport switching
+                    $('#loader').show();
+
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
                         clearInterval(loadFlightsInterval);
@@ -1023,6 +1026,11 @@
 
                     // Reload map data with the selected airport
                     loadMapData();
+
+                    // Hide loader after a short delay to allow data to load
+                    setTimeout(function() {
+                        hideLoader();
+                    }, 1000);
                 });
 
                 // Reset button functionality
@@ -3094,37 +3102,8 @@ display:none !important
                         }).addTo(map);
                     });
             }
-            // Handle airport link clicks
-            document.querySelectorAll('.airport-link').forEach(function(link) {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-
-                    const airportId = this.getAttribute('data-airport-id');
-
-                    // Update active state
-                    document.querySelectorAll('.airport-link').forEach(function(l) {
-                        l.classList.remove('fw-bold', 'text-primary');
-                        l.classList.add('text-light');
-                    });
-
-                    this.classList.remove('text-light');
-                    this.classList.add('fw-bold', 'text-primary');
-
-                    // Reload page with airport filter
-                    const url = new URL(window.location);
-                    if (airportId === 'all') {
-                        url.searchParams.delete('airport_id');
-
-                    } else {
-                        url.searchParams.set('airport_id', airportId);
-                    }
-
-                    var airportName = $(link).text();
-                    $('.selected-airport').text(airportName);
-
-                    window.location.href = url.toString();
-                });
-            });
+            // Airport link clicks are handled by the jQuery handler above (lines 987-1026)
+            // This duplicate handler has been removed to prevent conflicts
 
             // Add fullscreen toggle functionality
             document.addEventListener('DOMContentLoaded', function() {
