@@ -4676,6 +4676,7 @@ class StaffWatchController extends Controller
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting,$airline_id);
 
         $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting);
+        
 
 
         $singleLineSlas = $rosterSetting->single_line_services ?? 0;
@@ -4690,6 +4691,11 @@ class StaffWatchController extends Controller
             $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
         }
         $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
+
+        $excludedDepartment = json_decode($rosterSetting->shift_department, true) ?? [];
+        $excludedDepartment = $excludedDepartment;
+
+        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
     }
 
     public function rearrangeRowsSequentially($airportId, $date, $department = null)
@@ -11650,11 +11656,10 @@ class StaffWatchController extends Controller
         }
         $groupedRows = $rawRows->whereNull('employee_id')->groupBy('row');
 
+        
         $excludedServices = json_decode($rosterSetting->shift_department, true) ?? [];
-
         $excludedDepartment = $excludedServices;
-
-        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
+        // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $group_id);
 
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];

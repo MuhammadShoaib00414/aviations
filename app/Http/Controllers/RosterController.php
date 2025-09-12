@@ -90,7 +90,10 @@ class RosterController extends Controller
         $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
 
-        $listData = RosterServiceClient::where('roster_service_employee.airport_id', $request->airport)->whereIn('roster_service_employee.airline_id', $AuthEmployeeAirlineIds)
+        $listData = RosterServiceClient::where('roster_service_employee.airport_id', $request->airport)->where(function ($query) use ($AuthEmployeeAirlineIds) {
+            $query->whereIn('roster_service_employee.airline_id', $AuthEmployeeAirlineIds)
+                ->orWhereNull('roster_service_employee.airline_id');
+        })
             ->with(['shift', 'airline'])
             ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
@@ -582,7 +585,10 @@ class RosterController extends Controller
                 'airlineSlaService',
                 'createdByUser',
                 'updatedByUser'
-            ])->where('is_active', 1)->whereIn('airport_id', $AuthEmployeeAirportIds)->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ])->where('is_active', 1)->whereIn('airport_id', $AuthEmployeeAirportIds)->where(function ($query) use ($AuthEmployeeAirlineIds) {
+                $query->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                    ->orWhereNull('airline_id');
+            })
 
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
@@ -1343,7 +1349,7 @@ class RosterController extends Controller
                 ->whereDate('to', $date)
                 ->where('airport_id', $airport_id)
                 ->first();
-                // dd($request->all(),$roster);
+            // dd($request->all(),$roster);
 
             if ($roster) {
                 $airline_ids = json_decode($roster['airline_id'], true);
