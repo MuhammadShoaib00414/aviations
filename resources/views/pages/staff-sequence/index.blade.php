@@ -775,16 +775,23 @@
 
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val();
+                                let rowId = $(this).attr('id');
+                                let airport_id = $('#airport').find(":selected").val();
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
-                                    let airport_id = $('#airport').find(":selected").val()
+                                    
 
                                     $.ajax({
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
+                                            'after_row' : rowId,
+                                            'date' : date,
+                                            'airport_id' : airport_id,
+                                            'isNew' : 1,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1718,6 +1725,9 @@
                             }
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val();
+                                let rowId = $(this).attr('id');
+                                let airport_id = $('#airport').find(":selected").val();
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
@@ -1727,7 +1737,12 @@
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
-                                            'staff_sequence_id': staff_sequence_id,
+                                           'staff_sequence_id': staff_sequence_id,
+                                           'after_row' : rowId,
+                                           'date' : date,
+                                           'airport_id' : airport_id,
+                                           'isNew' : 1,
+                                            
                                         },
                                         success: function(data) {
                                             $('#loader').hide();

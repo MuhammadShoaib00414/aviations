@@ -3753,19 +3753,8 @@ class StaffWatchController extends Controller
             $after_row  = $request->get('after_row');
             $airport_id = $request->get('airport_id');
             $date       = Carbon::parse($request->get('date'));
-            $lines      = StaffSequence::where('row', '>', $after_row)
-                ->where('airport_id', $airport_id)
-                ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484, 483, 482])
-                ->where('date', $date)
-                ->get();
 
-            $lines->map(function ($lines) use ($after_row) {
-                if ($lines) {
-                    $lines->row = $lines->row + 1;
-                    $lines->save();
-                }
-            });
-            $this->addEmptyRow($date, $airport_id, $after_row + 1);
+            $this->addNewRow($date, $airport_id, $after_row);
 
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Updated ']);
@@ -3773,6 +3762,25 @@ class StaffWatchController extends Controller
             DB::rollback();
             return response()->json(['error' => false, 'message' => 'something went wrong. ']);
         }
+    }
+
+    private function addNewRow($date, $airport_id, $after_row)
+    {
+        $lines      = StaffSequence::where('row', '>', $after_row)
+            ->where('airport_id', $airport_id)
+            ->whereNotIn('row', [498])
+            ->where('date', $date)
+            ->get();
+
+        $lines->map(function ($lines) use ($after_row) {
+            if ($lines) {
+                $lines->row = $lines->row + 1;
+                $lines->save();
+            }
+        });
+        $newRow =  $this->addEmptyRow($date, $airport_id, $after_row + 1);
+
+        return $newRow;
     }
 
     public function addTerminalGap(Request $request)
@@ -4180,6 +4188,8 @@ class StaffWatchController extends Controller
         ];
         if ($jsonData) {
             StaffSequence::insert($jsonData);
+
+            return $jsonData;
         }
     }
 
@@ -7105,14 +7115,26 @@ class StaffWatchController extends Controller
 
         $request->validate([
             'staff_sequence_id' => 'required|integer|exists:staff_sequences,id',
+            'airport_id' => 'nullable|integer',
+            'after_row' => 'nullable|integer',
+            'isNew' => 'nullable|integer',
             'is_training' => 'nullable|integer',
         ]);
+
+        $date = Carbon::parse($request->get('date'));
+        $airport_id = $request->airport_id;
+        $after_row = $request->after_row;
 
         try {
             $staff_sequence = StaffSequence::where('id', $request->staff_sequence_id)
                 ->first();
 
             $duplicate = $staff_sequence->replicate();
+            if ($request->filled('isNew')) {
+                $data = $this->addNewRow($date, $airport_id, $after_row);
+                $duplicate->row = $data['row'];
+            }
+            $duplicate->employee_id = null;
             $duplicate->is_training = $request->filled('is_training') ? true : false;
             $duplicate->save();
 
@@ -7120,7 +7142,7 @@ class StaffWatchController extends Controller
 
             return response()->json(['status' => true, 'message' => $message, 'data' => $duplicate]);
         } catch (\Throwable $th) {
-            return response()->json(['status' => false, 'message' => 'error', 'data' => []]);
+            return response()->json(['status' => false, 'message' => 'error', 'data' => $th]);
         }
     }
 
