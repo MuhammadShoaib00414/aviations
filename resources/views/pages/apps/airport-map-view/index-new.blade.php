@@ -1888,6 +1888,12 @@
 
                     currentlySelectedFlightId = null;
                     
+                    // Hide the currently selected flight marker
+                    const currentGroup = markersForMap[flight_id];
+                    if (currentGroup && map.hasLayer(currentGroup)) {
+                        map.removeLayer(currentGroup);
+                    }
+                    
                     // Show all originally visible aircraft markers again
                     originallyVisibleMarkers.forEach(id => {
                         if (id !== flight_id) { // Don't add the current flight again
