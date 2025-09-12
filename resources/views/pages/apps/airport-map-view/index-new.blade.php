@@ -1116,7 +1116,8 @@
                     $('.flight-content').addClass('loading');
                 }
 
-                var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                // var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                var date = getQueryParam('date') || "{{ date('d-M-Y') }}";
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
 
@@ -1206,6 +1207,8 @@
 
                             // Hide loader
                             hideLoader();
+                             // ADD THIS: Load flight communications data for the new date
+                             loadFlights(true);
                         }
                     },
                     error: function(xhr, status, error) {
@@ -1257,6 +1260,9 @@
                             if (firstLoad === 0) {
                                 firstLoad = 1;
                                 hideLoader();
+
+                                // ADD THIS: Load flight communications data for the new date
+                                loadFlights(true);
                             }
                         }
                     },
