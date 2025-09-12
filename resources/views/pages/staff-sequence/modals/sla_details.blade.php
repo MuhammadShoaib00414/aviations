@@ -48,6 +48,22 @@
     .unchecked_data {
         display: none;
     }
+    .sla-modal-checkbox-container input:disabled:checked {
+        display: none;
+    }
+
+    .sla-modal-checkbox-container:has(> input:disabled:checked)::before {
+        width: 15px;
+        height: 15px;
+        display: inline-block;
+        color: white;
+        line-height: 15px;
+        position: relative;
+        content: "✔";
+        text-align: center;
+        background: green;
+        border-radius: 3px;
+    }
 </style>
 <h3>{{ $userDetail->first_name }} {{ $userDetail->last_name }}</h3>
 <div class="data-table table-responsive align-middle"  id="service_table_view">
@@ -82,24 +98,24 @@
                                     <img src="{{ $image_path }}" alt="{{ $airline->name }}"style="max-width: 80px; max-height: 35px;" />
                                 </td>
                                 <td>
-                                    <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
+                                    <a href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}" target="_blank">{{ $airline->name ?? '' }}</a>
                                 </td>
                                 <td class="text-center">
-                                    <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
+                                    <a href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}" target="_blank">{{ $airline->iata ?? '' }}</a>
                                 </td>
                                 <td class="text-center">
-                                    <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
+                                    <a href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}" target="_blank">{{ $airline->icao ?? '' }}</a>
                                 </td>
                                 <td>
                                     <div class="d-flex">
-                                        <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> |{{ $airport->icao_code }}
+                                        <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> | {{ $airport->icao_code }}
                                     </div>
                                 </td>
 
                                 @foreach ($services as $service)
                                     @php
                                         $isServiceAssigned = $airline->airlineSlas->contains('service_id', $service->id);
-                                        $isChecked = $userDetail->user->staffAirlineServices
+                                        $isChecked = $userDetail->staffAirlineServices
                                             ->where('service_id', $service->id)
                                             ->where('airline_id', $airline->id)
                                             ->where('airport_id', $airport->id)
@@ -111,7 +127,7 @@
                                             ->where('service_id', $service->id)
                                             ->first();
                                     @endphp
-                                    <td class="text-center">
+                                    <td class="text-center sla-modal-checkbox-container">
                                         @if ($filteredServicedata?->airport_id == $airport->id)
                                             <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ !$isChecked ? 'unchecked_data' : '' }}"
                                                 data-airline-id="{{ $airline->id }}"
@@ -119,7 +135,7 @@
                                                 data-airport-id="{{ $airport->id }}"
                                                 data-user-id="{{ $userDetail->user->id }}"
                                                 type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
-                                                style="border-radius: 3px !important;" />
+                                                style="border-radius: 3px !important;" disabled/>
                                         @endif
                                     </td>
                                 @endforeach

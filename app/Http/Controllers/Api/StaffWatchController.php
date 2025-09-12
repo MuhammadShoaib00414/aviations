@@ -4205,7 +4205,7 @@ class StaffWatchController extends Controller
         $staffAssignments = StaffAirport::where('employee_id', $employee_id)->get();
         $staffairlineIds  = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
         $airlines         = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
-        $services         = Service::distinct('abbr')->orderBy('position')->get();
+        $services         = Service::distinct('abbr')->orderBy('abbr')->get();
 
         return view('pages.staff-sequence.modals.sla_details', compact('userDetail', 'services', 'employee_id', 'staffairlineIds', 'airlines'));
     }
