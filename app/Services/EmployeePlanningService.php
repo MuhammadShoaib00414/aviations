@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\HRM\Leave;
 use App\Models\HRM\StaffSequence;
+use App\Models\StaffPlanningEvent;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -11,14 +12,46 @@ class EmployeePlanningService
 {
 
 
-    public function GetSequences($employee_id, $date)
+    public function GetSequences($employee_id, $date, $airport_id)
     {
         $sequences = StaffSequence::where('employee_id', $employee_id)
-            ->with('airlineSla.services', 'flight')
+            ->where('airport_id', $airport_id)
             ->whereDate('date', $date)
-            ->where('is_published', 0)
+            ->with('slaService', 'flight')
             ->where('is_active', 1)
+            ->orderBy('sla_time_in')
             ->get();
+
+
+        
+
+
+        $events = StaffPlanningEvent::select(
+                'staff_planning_events.id as event_id',
+                'staff_planning_events.row',
+                'staff_planning_events.airport_id',
+                'staff_planning_events.date',
+                'staff_planning_events.abbr',
+                'staff_planning_events.type',
+                'staff_planning_events.sla_time_in',
+                'staff_planning_events.sla_time_out',
+                DB::raw('(
+                    SELECT employee_id 
+                    FROM staff_sequences 
+                    WHERE staff_sequences.row = staff_planning_events.row
+                      AND staff_sequences.airport_id = staff_planning_events.airport_id
+                      AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
+                      AND staff_sequences.employee_id IS NOT NULL
+                    LIMIT 1
+                ) as employee_id')
+            )
+            ->where('staff_planning_events.airport_id', $airport_id)
+            ->where('staff_planning_events.row', $sequences->first()->row)
+            ->whereBetween('staff_planning_events.date', [$date, $date])
+            ->orderBy('staff_planning_events.sla_time_in')
+            ->get();
+
+        $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
 
         return $sequences;
     }
@@ -131,7 +164,8 @@ class EmployeePlanningService
         return $result;
     }
 
-    public function GetCalendarData($employee_id){
+    public function GetCalendarData($employee_id)
+    {
         $startOfMonth = Carbon::now()->startOfMonth();
         $endOfMonth   = Carbon::now()->endOfMonth();
 
@@ -162,13 +196,13 @@ class EmployeePlanningService
 
 
 
-        
+
         $employee_service_transactions = array_merge(
             $employeeAvailability,
             $currentMonthRegularOffDays
         );
 
-        
+
         $employeeAvailabilityNext = $this->getAvailabilityAndLeave($employee_id, $nextMonth);
 
 
@@ -178,7 +212,7 @@ class EmployeePlanningService
             $nextMonthRegularOffDays
         );
 
-       
+
 
 
         $firstLastPerDay = StaffSequence::where('employee_id', $employee_id)
@@ -209,7 +243,7 @@ class EmployeePlanningService
         $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
         $endOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->endOfMonth();
 
-       
+
 
         $firstLastPerDayNextMont = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfNextMonth, $endOfNextMonth])
@@ -234,5 +268,16 @@ class EmployeePlanningService
             });
         $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
         return $data;
+    }
+
+    public function findNextSla($collection, $current)
+    {
+        return $collection
+            ->where('row', $current->row)
+            ->where('date', $current->date)
+            ->where('id', '!=', $current->id)
+            ->filter(fn($s) => Carbon::parse($s->sla_time_in)->gte(Carbon::parse($current->sla_time_in)))
+            ->sortBy('sla_time_in')
+            ->first();
     }
 }

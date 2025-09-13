@@ -212,14 +212,55 @@
     @if ($sequences->isNotEmpty())
         @php($times = [])
         @foreach ($sequences as $sequence)
+        
+        @if ($sequence->is_break)
             <div class="col-lg-3 col-sm-6 mt-3 text-center">
-                <div class="addSla"
-                    data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
                     data-airline_id="{{ $sequence->airline_id ?? '' }}">
                     <h5 class="mb-0">
                         {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
                         {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                    <div class="{{ $sequence?->airlineSla?->services?->abbr ?? $sequence?->airlineSla?->services?->abbr ?? 'bg-info'}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                    <div class="BREAK px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                        <span>Break</span>
+                    </div>
+                </div>
+            </div>
+        @elseif ($sequence->is_travel)
+           @php($NextTerminal = $employeePlanningService->findNextSla($sequences,$sequence)?->terminal_name)
+            <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                    <h5 class="mb-0">
+                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                    <div class="TRAVEL px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                        <span>{{ $sequence->terminal_name }}-{{ $NextTerminal }}</span>
+                    </div>
+                </div>
+            </div>    
+        @elseif ($sequence->shift_type)
+          <div class="col-lg-3 col-sm-6 mt-3 text-center">
+            <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                    <h5 class="mb-0">
+                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                    <div style="background-color: #38c6d5" class="px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                        <span>Office Duty</span>
+                    </div>
+                </div>
+            </div>    
+        @else
+            <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                    <h5 class="mb-0">
+                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                    <div class="{{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
                             <span class="IconCircle h-20px w-20px pt-0.5">
@@ -250,7 +291,7 @@
                         <span
                             class="px-1">{{ $sequence?->flight?->flight_info ?? ($sequence?->flight?->flight_info ?? '') }}
                             -
-                            {{ $sequence?->airlineSla?->services?->abbr ?? ($sequence?->airlineSla?->services?->abbr ??  'RT') }}</span>
+                            {{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'RT') }}</span>
                     </div>
                     @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
                     @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
@@ -259,15 +300,11 @@
                     @php($times[] = $timeDiff)
                 </div>
             </div>
+        @endif
         @endforeach
         @php($totaltime = timeformate(addTimes($times), false))
         @php($totaltime = timeformate(addTimes($times), false))
     @endif
-<div class="col-12">
-    <a target="_blank" class="w-100px"
-        href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee_id), 'source' => 'roster_tab']) }}"
-        ><button class="submitButton submitButton-info w-100px ms-0">Full Roster</button></a>
-</div>
 </div>
 <div class="row">
     <div class="col-sm-12 mt-2">

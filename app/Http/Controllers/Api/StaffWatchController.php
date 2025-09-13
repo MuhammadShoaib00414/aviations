@@ -42,7 +42,6 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Models\HRM\Leave;
 use App\Services\EmployeePlanningService;
 
 class StaffWatchController extends Controller
@@ -1227,7 +1226,6 @@ class StaffWatchController extends Controller
 
         $actualMinuts = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfMonth, $endOfMonth])
-            ->where('is_published', 0)
             ->where('is_break', 0)
             ->where('is_travel', 0)
             ->where('is_active', 1)
@@ -1238,9 +1236,10 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
 
-        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date);
+        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date,$airport_id);
+        $employeePlanningService =  $this->employeePlanningService;
         // dd($sequences);
-        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','sequences'));
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','sequences','employeePlanningService'));
     }
 
     public function getPlanningEmployeeShift(Request $request){
