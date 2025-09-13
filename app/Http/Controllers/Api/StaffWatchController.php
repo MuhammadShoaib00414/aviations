@@ -41,6 +41,7 @@ use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Models\HRM\Leave;
+use App\Services\EmployeePlanningService;
 
 class StaffWatchController extends Controller
 {
@@ -55,6 +56,7 @@ class StaffWatchController extends Controller
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
     private EmployeePermissionService $employeePermissionService;
+    private EmployeePlanningService $employeePlanningService;
 
     public function __construct(FirebaseService $firebaseService)
     {
@@ -63,6 +65,7 @@ class StaffWatchController extends Controller
         $this->firebaseService = $firebaseService;
         $this->rosterSetting = RosterSetting::first();
         $this->employeePermissionService =  new EmployeePermissionService();
+        $this->employeePlanningService = new EmployeePlanningService();
     }
 
     public function getTimelineData(Request $request)
@@ -1183,6 +1186,72 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
         return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));
+    }
+
+    public function viewPlanningStaffDetails(Request $request)
+    {
+
+        $validated = $request->validate([
+            'employee_id'   => 'required',
+            'employee_name' => 'required',
+            'department_id' => 'required',
+            'date'          => 'required',
+            'airport_id'    => 'required|exists:airports,id',
+        ]);
+
+        $employee_id   = $validated['employee_id'];
+        $department_id = $validated['department_id'];
+        $employee_name = $validated['employee_name'];
+        $airport_id    = $validated['airport_id'];
+        $date          = $validated['date'];
+        $airport_name  = $request->airport_name;
+
+        if (Carbon::hasFormat($date, 'd-M-Y')) {
+            $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 00:00:00';
+            $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 23:59:59';
+        } else {
+            $startDate  = $date . ' 00:00:00';
+            $endDate    = $date . ' 23:59:59';
+        }
+        $date         = Carbon::parse($date)->format('Y-m-d');
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+            ->whereDate('rosters.from', $date)
+            ->whereDate('rosters.to', $date)
+            ->select('rosters.id')
+            ->first();
+
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $actualMinuts = StaffSequence::where('employee_id', $employee_id)
+            ->whereBetween('date', [$startOfMonth, $endOfMonth])
+            ->where('is_published', 0)
+            ->where('is_break', 0)
+            ->where('is_travel', 0)
+            ->where('is_active', 1)
+            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) AS total_difference_in_minutes'))
+            ->value('total_difference_in_minutes');
+        $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
+        $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
+            return $service->airline ? $service->airline->id : null;
+        });
+
+        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date);
+        // dd($sequences);
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','sequences'));
+    }
+
+    public function getPlanningEmployeeShift(Request $request){
+
+        $validated = $request->validate([
+            'employee_id' => 'required'
+        ]);
+
+        $employee_id  = $validated['employee_id'];
+
+        $data = $this->employeePlanningService->GetCalendarData($employee_id);
+
+        return $data;
     }
 
     public function getAirlineDetails(Request $request)
@@ -2592,7 +2661,7 @@ class StaffWatchController extends Controller
 
         for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
             $currentEnd = !empty($rowSequences[$i]->sla_time_out) && !is_null($rowSequences[$i]->sla_time_out)
-                ? Carbon::parse($rowSequences[$i]->sla_time_out)  
+                ? Carbon::parse($rowSequences[$i]->sla_time_out)
                 : null;
 
             $nextStart = !empty($rowSequences[$i + 1]->sla_time_in) && !is_null($rowSequences[$i]->sla_time_in)
