@@ -1280,6 +1280,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
             Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
             Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
+            Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
+            Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
 
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');

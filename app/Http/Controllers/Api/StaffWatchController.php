@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Order;
 use Carbon\CarbonPeriod;
 use App\Models\Admin\Sla;
+use App\Models\HRM\Leave;
 use App\Models\HRM\Shift;
 use App\Models\HRM\Roster;
 use App\Models\HRM\Service;
@@ -21,14 +22,16 @@ use Illuminate\Support\Carbon;
 use App\Models\TerminalDistance;
 use App\Models\HRM\StaffSequence;
 use App\Services\FirebaseService;
+use App\Models\RosterServiceEvent;
+use App\Models\StaffPlanningEvent;
 use App\Services\FilghtSlaService;
 use App\Traits\FlightCalculations;
 use Illuminate\Support\Facades\DB;
+
+
 use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
-
-
 use App\Services\SlaDurationService;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\FlightSequences;
@@ -40,7 +43,7 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Models\HRM\Leave;
+use App\Services\EmployeePlanningService;
 
 class StaffWatchController extends Controller
 {
@@ -55,6 +58,7 @@ class StaffWatchController extends Controller
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
     private EmployeePermissionService $employeePermissionService;
+    private EmployeePlanningService $employeePlanningService;
 
     public function __construct(FirebaseService $firebaseService)
     {
@@ -63,6 +67,7 @@ class StaffWatchController extends Controller
         $this->firebaseService = $firebaseService;
         $this->rosterSetting = RosterSetting::first();
         $this->employeePermissionService =  new EmployeePermissionService();
+        $this->employeePlanningService = new EmployeePlanningService();
     }
 
     public function getTimelineData(Request $request)
@@ -193,10 +198,71 @@ class StaffWatchController extends Controller
                         return $query->whereIn('airline_id', $airline_ids);
                     })
                         ->get();
-
+                    $rosterEvents = RosterServiceEvent::select(
+                        'roster_service_events.id as event_id',
+                        'roster_service_events.roster_id',
+                        'roster_service_events.employee_id',
+                        'roster_service_events.abbr',
+                        'roster_service_events.type',
+                        'roster_service_events.sla_time_in',
+                        'roster_service_events.sla_time_out',
+                        'roster_service_events.time_in',
+                        'roster_service_events.time_out',
+                        'roster_service_events.terminal_name',
+                        DB::raw('(
+                                SELECT employee_id 
+                                 FROM roster_service_employee
+                                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                                   AND roster_service_employee.employee_id IS NOT NULL
+                                 LIMIT 1
+                              ) as linked_employee_id')
+                    )
+                        ->where('roster_service_events.roster_id', $roster->id)
+                        ->where('roster_service_events.employee_id', $employee->id)
+                        ->get();
+                    $roster_services = $roster_services->concat($rosterEvents)->sortBy('row')->values();
+                    log::info($roster_services);
+                    // dd($roster_services);
                     if ($roster_services) {
 
                         foreach ($roster_services as $roster_service) {
+                            if($roster_service->type){
+                                $roster_service_data = $roster_service;
+                                $abbr = $roster_service_data->abbr;
+
+                                if ($roster_service_data->time_in && $roster_service_data->time_out) {
+                                    $carbonDateIn        =  Carbon::parse($roster_service_data->time_in);
+                                    $carbonDateOut       =  Carbon::parse($roster_service_data->time_out);
+                                } else {
+                                    $carbonDateIn        =  Carbon::parse($roster_service_data->sla_time_in);
+                                    $carbonDateOut       =  Carbon::parse($roster_service_data->sla_time_out);
+                                }
+                                $flight_start        = Carbon::parse($carbonDateIn);
+                                $flight_end          = Carbon::parse($carbonDateOut);
+                                if ($timeline_range == 24) {
+                                    $flight_start        = Carbon::parse($flight_start)->addMinutes(20);
+                                    $flight_end          = Carbon::parse($flight_end)->subMinutes(20);
+                                } else {
+                                    $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
+                                    $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
+                                }
+                                $display = $this->EventsSlaBars($abbr);
+                                $jsonData[] = [
+                                    'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
+                                    'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                                    "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                                    'className' => $abbr,
+                                    'content' => "<div id='employee-{$employee->id}' 
+                                        data-departureTime='{$flight_start}'  
+                                        data-arrivalTime='{$flight_end}' 
+                                        data-item='employee'
+                                        data-name='{$employee_name}' 
+                                        data-roster_service_client_id='{$roster_service_data->id}' 
+                                        class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
+                                ];
+                                $is_unassigned = false;
+                                continue;
+                            }
 
                             $terminals           = $roster_service;
                             $roster_service_data = $roster_service;
@@ -242,6 +308,9 @@ class StaffWatchController extends Controller
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
+                                    $flight_service_type = 0;
+                                }else{
+                                    $abbr = "<b>Office Duty</b>";
                                     $flight_service_type = 0;
                                 }
                             }
@@ -446,7 +515,6 @@ class StaffWatchController extends Controller
                                 'airlineHandlingAirports.airlineAirportTerminals',
                             ])->first();
 
-
                         // Get the handling airport for this airline at this airport
                         $airlineHandlingAirport = $airline->airlineHandlingAirports
                             ->where('airport_id', $airport_id)
@@ -615,7 +683,13 @@ class StaffWatchController extends Controller
 
         return $display;
     }
+    public function EventsSlaBars($abbr)
+    {
+        $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>"; 
+        $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
+        return $display;
+    }
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0)
     {
 
@@ -1185,6 +1259,72 @@ class StaffWatchController extends Controller
         return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));
     }
 
+    public function viewPlanningStaffDetails(Request $request)
+    {
+
+        $validated = $request->validate([
+            'employee_id'   => 'required',
+            'employee_name' => 'required',
+            'department_id' => 'required',
+            'date'          => 'required',
+            'airport_id'    => 'required|exists:airports,id',
+        ]);
+
+        $employee_id   = $validated['employee_id'];
+        $department_id = $validated['department_id'];
+        $employee_name = $validated['employee_name'];
+        $airport_id    = $validated['airport_id'];
+        $date          = $validated['date'];
+        $airport_name  = $request->airport_name;
+
+        if (Carbon::hasFormat($date, 'd-M-Y')) {
+            $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 00:00:00';
+            $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 23:59:59';
+        } else {
+            $startDate  = $date . ' 00:00:00';
+            $endDate    = $date . ' 23:59:59';
+        }
+        $date         = Carbon::parse($date)->format('Y-m-d');
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+            ->whereDate('rosters.from', $date)
+            ->whereDate('rosters.to', $date)
+            ->select('rosters.id')
+            ->first();
+
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $actualMinuts = StaffSequence::where('employee_id', $employee_id)
+            ->whereBetween('date', [$startOfMonth, $endOfMonth])
+            ->where('is_break', 0)
+            ->where('is_travel', 0)
+            ->where('is_active', 1)
+            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) AS total_difference_in_minutes'))
+            ->value('total_difference_in_minutes');
+        $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
+        $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
+            return $service->airline ? $service->airline->id : null;
+        });
+
+        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date,$airport_id);
+        $employeePlanningService =  $this->employeePlanningService;
+        // dd($sequences);
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','sequences','employeePlanningService'));
+    }
+
+    public function getPlanningEmployeeShift(Request $request){
+
+        $validated = $request->validate([
+            'employee_id' => 'required'
+        ]);
+
+        $employee_id  = $validated['employee_id'];
+
+        $data = $this->employeePlanningService->GetCalendarData($employee_id);
+
+        return $data;
+    }
+
     public function getAirlineDetails(Request $request)
     {
         $validated = $request->validate([
@@ -1499,7 +1639,6 @@ class StaffWatchController extends Controller
 
     public function getSequenceTimelineData(Request $request)
     {
-
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $startDateOnly          = Carbon::parse($request->get('start_date'))->toDateString();
@@ -1515,7 +1654,7 @@ class StaffWatchController extends Controller
 
         $start_datetime         = [(string)$newStart->year, $newStart->month - 1, (string)$newStart->day, (string)$newStart->hour, $newStart->minute, 0];
         $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
-        $roster_services = StaffSequence::where('is_active', 1)
+        $sequences = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->when(!empty($airline_id), function ($query) use ($airline_id) {
                 return $query->whereIn('airline_id', $airline_id);
@@ -1524,8 +1663,36 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
+        $events = StaffPlanningEvent::select(
+                'staff_planning_events.id as event_id',
+                'staff_planning_events.row',
+                'staff_planning_events.airport_id',
+                'staff_planning_events.date',
+                'staff_planning_events.abbr',
+                'staff_planning_events.type',
+                'staff_planning_events.sla_time_in',
+                'staff_planning_events.sla_time_out',
+                DB::raw('(
+                    SELECT employee_id 
+                    FROM staff_sequences 
+                    WHERE staff_sequences.row = staff_planning_events.row
+                      AND staff_sequences.airport_id = staff_planning_events.airport_id
+                      AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
+                      AND staff_sequences.employee_id IS NOT NULL
+                    LIMIT 1
+                ) as employee_id')
+            )
+            ->where('staff_planning_events.airport_id', $airport_id)
+            ->whereBetween('staff_planning_events.date', [$startDateOnly, $endDateOnly])
+            ->orderBy('staff_planning_events.row')
+            ->get();
 
-        // dd($rosterSetting);
+        $roster_services = $sequences->concat($events)->sortBy('row')->values();
+
+        // $roster_services = $sequences->merge($events)->sortBy(function ($item) {
+        //     return $item->row;
+        // })->values();
+        // dd($roster_services);
 
 
 
@@ -1538,54 +1705,54 @@ class StaffWatchController extends Controller
         //     'start_of_duty', 
         //     30
         // );
-        $reporting_type = $rosterSetting->reporting_type ?? null;
+        // $reporting_type = $rosterSetting->reporting_type ?? null;
         // Option 2: SLA-based grace with service checks
-        if ($reporting_type == "by_sla") {
-            $originalData = $rosterSetting->reporting_slas;
-            $data = json_decode($originalData, true);
+        // if ($reporting_type == "by_sla") {
+        //     $originalData = $rosterSetting->reporting_slas;
+        //     $data = json_decode($originalData, true);
 
-            $serviceChecks = [];
-            foreach ($data as $key => $value) {
-                $serviceChecks[] = [$key, $value];
-            }
-            $roster_services = $this->addGracePeriodsToServices(
-                $roster_services,
-                $serviceChecks,
-                'start_of_sla',
-            );
-        } else if ($reporting_type == "all_slas") {
-            $originalData = $rosterSetting->reporting_minutes;
-            $roster_services = $this->addGracePeriodsToServices(
-                $roster_services,
-                [],
-                'start_of_duty',
-                $originalData
-            );
-        }
-        $release_type = $rosterSetting->release_type ?? null;
+        //     $serviceChecks = [];
+        //     foreach ($data as $key => $value) {
+        //         $serviceChecks[] = [$key, $value];
+        //     }
+        //     $roster_services = $this->addGracePeriodsToServices(
+        //         $roster_services,
+        //         $serviceChecks,
+        //         'start_of_sla',
+        //     );
+        // } else if ($reporting_type == "all_slas") {
+        //     $originalData = $rosterSetting->reporting_minutes;
+        //     $roster_services = $this->addGracePeriodsToServices(
+        //         $roster_services,
+        //         [],
+        //         'start_of_duty',
+        //         $originalData
+        //     );
+        // }
+        // $release_type = $rosterSetting->release_type ?? null;
 
-        if ($release_type == "by_sla") {
-            $originalData = $rosterSetting->release_slas;
-            $data = json_decode($originalData, true);
+        // if ($release_type == "by_sla") {
+        //     $originalData = $rosterSetting->release_slas;
+        //     $data = json_decode($originalData, true);
 
-            $serviceChecks = [];
-            foreach ($data as $key => $value) {
-                $serviceChecks[] = [$key, $value];
-            }
-            $roster_services = $this->addGracePeriodsToServices(
-                $roster_services,
-                $serviceChecks,
-                'end_of_sla',
-            );
-        } else if ($release_type == "all_slas") {
-            $originalData = $rosterSetting->release_minutes;
-            $roster_services = $this->addGracePeriodsToServices(
-                $roster_services,
-                [],
-                'end_of_duty',
-                $originalData
-            );
-        }
+        //     $serviceChecks = [];
+        //     foreach ($data as $key => $value) {
+        //         $serviceChecks[] = [$key, $value];
+        //     }
+        //     $roster_services = $this->addGracePeriodsToServices(
+        //         $roster_services,
+        //         $serviceChecks,
+        //         'end_of_sla',
+        //     );
+        // } else if ($release_type == "all_slas") {
+        //     $originalData = $rosterSetting->release_minutes;
+        //     $roster_services = $this->addGracePeriodsToServices(
+        //         $roster_services,
+        //         [],
+        //         'end_of_duty',
+        //         $originalData
+        //     );
+        // }
 
         // Option 3: Both start and end grace
 
@@ -1630,9 +1797,9 @@ class StaffWatchController extends Controller
                 $tooltipIconDetail = '';
                 $dataAttr = '';
                 $iconClass = '';
-
-                $isGracePeriod = isset($roster_service->is_grace_period) && $roster_service->is_grace_period;
-                if ($isGracePeriod) {
+                $isGracePeriod = isset($roster_service->type) && $roster_service->type == 'reporting_period';
+                $isReleasePeriod = isset($roster_service->type) && $roster_service->type == 'Release_period';
+                if ($isGracePeriod || $isReleasePeriod) {
                     if ($roster_service->employee_id) {
                         $row_id = $roster_service->employee_id;
                         $employee         = Employee::where('id', $roster_service->employee_id)->first();
@@ -2042,6 +2209,7 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
+
     private function addGracePeriodsToServices($services, $serviceChecks = [], $graceType, $defaultGraceDuration = 0, $skipRows = [498])
     {
         $result = collect();
@@ -2592,7 +2760,7 @@ class StaffWatchController extends Controller
 
         for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
             $currentEnd = !empty($rowSequences[$i]->sla_time_out) && !is_null($rowSequences[$i]->sla_time_out)
-                ? Carbon::parse($rowSequences[$i]->sla_time_out)  
+                ? Carbon::parse($rowSequences[$i]->sla_time_out)
                 : null;
 
             $nextStart = !empty($rowSequences[$i + 1]->sla_time_in) && !is_null($rowSequences[$i]->sla_time_in)
@@ -2927,7 +3095,7 @@ class StaffWatchController extends Controller
             });
 
         // Group by service_id
-        $groupedByService = $slas->groupBy(fn($sla) => $sla->slaService?->airlineSla?->service_id);
+        $groupedByService = $slas->groupBy('employee_id');
 
         // Find the current max row so we don’t overwrite existing rows
         $maxRow = StaffSequence::where('airport_id', $airport_id)
@@ -2941,7 +3109,6 @@ class StaffWatchController extends Controller
             // Assign the same row to all SLAs of this service
             StaffSequence::whereIn('id', $serviceSlas->pluck('id'))
                 ->update(['row' => $rowCounter]);
-
             $rowCounter++;
         }
     }
@@ -4407,8 +4574,9 @@ class StaffWatchController extends Controller
                 'employee_id' => $employee_id,
                 'row'         => $rowAssigneIn ?? $staffSequence->row,
             ]);
-
-            // $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
+            $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
+            $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
+            $this->GraceperiodeSlaBar($airport_id, $formattedDate, $rosterSetting);
             // $this->updateTotalHoursByRow((string) $airport_id, $formattedDate);
 
 
@@ -4463,11 +4631,11 @@ class StaffWatchController extends Controller
         if ($data) {
             $date = $data->date;
             $airportId = $data->airport_id;
+            $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
 
             StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
 
-            // Optional: Recalculate after reassigning
-            // $this->updateTotalHoursByRow($airportId, $date);
+            $this->GraceperiodeSlaBar($airportId, $date, $rosterSetting);
             // $this->informationSlaBar($airportId, $date);
         }
 
@@ -4709,7 +4877,7 @@ class StaffWatchController extends Controller
         $this->leftdataFitToSecurityServices($airportId, $date, $department, $rosterSetting);
 
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
-        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
+        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs, $roster_type);
         if ($terminal_setting) {
             $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
         }
@@ -4717,11 +4885,12 @@ class StaffWatchController extends Controller
 
         $excludedDepartment = json_decode($rosterSetting->shift_department, true) ?? [];
         $excludedDepartment = $excludedDepartment;
-
+        $this->GraceperiodeSlaBar($airportId, $date, $rosterSetting);
+        // $this->EndGraceperiodeSlaBar($airportId, $date);
         $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
     }
 
-    public function rearrangeRowsSequentially($airportId, $date, $department = null)
+    public function rearrangeRowsSequentially($airportId, $date, $department = null , $roster_type)
     {
         try {
             Log::info("🔧 Starting rearrangeRowsSequentially", [
@@ -4734,6 +4903,7 @@ class StaffWatchController extends Controller
             $rows = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
                 ->whereNotNull('row')
+                ->whereNull('employee_id')
                 ->where('row', '!=', 498)
                 ->when($department, function ($query) use ($department) {
                     $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
@@ -4744,6 +4914,7 @@ class StaffWatchController extends Controller
                 ->orderBy('sla_time_in')
                 ->get()
                 ->groupBy('row');
+
 
             Log::info("📊 Current row distribution", [
                 'total_rows' => $rows->count(),
@@ -4758,8 +4929,15 @@ class StaffWatchController extends Controller
                     'message' => 'No rows found to rearrange'
                 ]);
             }
-
-            $currentRowNumber = 1;
+            if($roster_type == 'bring'){
+                $maxRow = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->whereNotIn('row', [498])
+                ->max('row') ?? 0;
+                $currentRowNumber = $maxRow + 1;
+            }else{
+                $currentRowNumber = 1;
+            }
             $reassignmentLog = [];
             $rowsToUpdate = [];
 
@@ -11613,44 +11791,65 @@ class StaffWatchController extends Controller
                 );
             });
 
+        $shifts = Shift::where('status', 'active')->get();
+        if ($shifts->isEmpty()) return;
+        $shiftCount = $shifts->count();
+        $row = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', [498])
+            ->max('row');
         $data = [];
-        foreach ($shiftEmployee as $employee) {
+        foreach ($shiftEmployee as $index => $employee) {
             $shift = $employee->shift ?? null;
+            if ($shift) {
+                // $row = StaffSequence::where('airport_id', $airportId)
+                //     ->whereDate('date', $date)
+                //     ->whereNotIn('row', [498])
+                //     ->max('row');
+                // $row = $row ? $row + 1 : 1;
+                $row++;
+                $exists = StaffSequence::where('employee_id', $employee->id)
+                    ->where('airport_id', $airportId)
+                    ->whereDate('date', $date)
+                    ->where('shift_type', true)
+                    ->exists();
+
+                if ($exists) {
+                    continue;
+                }
+
+                $data[] = [
+                    'employee_id' => $employee->id,
+                    'shift_name'  => $shift->shift_name,
+                    'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
+                    'sla_time_out' => Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                    'airport_id'  => $airportId,
+                    'date'        => $date,
+                    'shift_type'  => true,
+                    'row'         => $row,
+                    'is_active'   => 1,
+                    'created_at'  => now(),
+                    'updated_at'  => now(),
+                ];
+            }
             if (!$shift) {
-                continue;
+                $shift = $shifts[$index % $shiftCount];
+                $row++;
+                $data[] = [
+                    'employee_id' => $employee->id,
+                    'shift_name'  => $shift->shift_name,
+                    'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
+                    'sla_time_out' => Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                    'airport_id'  => $airportId,
+                    'date'        => $date,
+                    'shift_type'  => true,
+                    'row'         => $row,
+                    'is_active'   => 1,
+                    'created_at'  => now(),
+                    'updated_at'  => now(),
+                ];
             }
-
-            $row = StaffSequence::where('airport_id', $airportId)
-                ->whereDate('date', $date)
-                ->whereNotIn('row', [498])
-                ->max('row');
-            $row = $row ? $row + 1 : 1;
-
-            $exists = StaffSequence::where('employee_id', $employee->id)
-                ->where('airport_id', $airportId)
-                ->whereDate('date', $date)
-                ->where('shift_type', true)
-                ->exists();
-
-            if ($exists) {
-                continue;
-            }
-
-            $data[] = [
-                'employee_id' => $employee->id,
-                'shift_name'  => $shift->shift_name,
-                'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
-                'sla_time_out' => Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
-                'airport_id'  => $airportId,
-                'date'        => $date,
-                'shift_type'  => true,
-                'row'         => $row,
-                'is_active'   => 1,
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ];
         }
-
         if (!empty($data)) {
             StaffSequence::insert($data);
         }
@@ -12316,14 +12515,57 @@ class StaffWatchController extends Controller
         }
     }
 
-    public function GraceperiodeSlaBar($airportId, $date, $serviceChecks = [[34, 30]], $graceType = 'start_of_sla', $graceDuration = 20)
+    public function GraceperiodeSlaBar($airportId, $date, $rosterSetting)
+    {
+        StaffPlanningEvent::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->delete();
+        $reportType        = $rosterSetting->reporting_type;
+        $reportSla         = $rosterSetting->reporting_slas;
+        $releaseType       = $rosterSetting->release_type;
+        $releaseSlas       = $rosterSetting->release_slas;
+        $release_minutes   = $rosterSetting->release_minutes;
+        $reporting_minutes = $rosterSetting->reporting_minutes;
+        //Reporting Time Code
+        if ($reportType == "by_sla") {
+            $originalData = $reportSla;
+            $data = json_decode($originalData, true);
+            $serviceChecks = [];
+            foreach ($data as $key => $value) {
+                $serviceChecks[] = [$key, $value];
+            }
+            $this->GraceReportingTimeSlaBar($airportId, $date, $serviceChecks, 'start_of_sla');
+        } else if ($reportType == "all_slas") {
+            $originalData = $rosterSetting->reporting_minutes;
+            $this->GraceReportingTimeSlaBar($airportId, $date, [], 'start_of_duty', $reporting_minutes);
+        }
+        //Release Time Code
+        if ($releaseType == "by_sla") {
+            $originalData = $releaseSlas;
+            $data = json_decode($originalData, true);
+            $serviceChecks = [];
+            foreach ($data as $key => $value) {
+                $serviceChecks[] = [$key, $value];
+            }
+            $this->GraceReleaseTimeSlaBar($airportId, $date, $serviceChecks, 'end_of_sla');
+        } else if ($releaseType == "all_slas") {
+            $originalData = $rosterSetting->reporting_minutes;
+            $this->GraceReleaseTimeSlaBar($airportId, $date, [], 'end_of_duty', $release_minutes);
+        }
+        // dd($reportType);
+
+        // $this->GraceReportingTimeSlaBar($airportId, $date, $serviceChecks);
+        // $this->GraceReleaseTimeSlaBar($airportId, $date);
+    }
+
+    public function GraceReportingTimeSlaBar($airportId, $date, $serviceChecks, $graceType = 'start_of_sla', $graceDuration = 0)
     {
         $rows = StaffSequence::with(['slaService.airlineSla'])
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
+            ->whereNot('shift_type', 1)
             ->whereNotIn('row', [498])
-            // ->where('is_info', false)
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
@@ -12372,51 +12614,39 @@ class StaffWatchController extends Controller
      */
     private function createGracePeriod($sla, $row, $duration, $airportId, $date)
     {
-
         $graceEndTime = Carbon::parse($sla->sla_time_in);
         $graceStartTime = $graceEndTime->copy()->subMinutes($duration);
-        // Check if grace period already exists
-        $existingGrace = StaffSequence::where([
-            'row'        => $row,
-            // 'shift_id'   => $sla->shift_id,
-            'airport_id' => $airportId,
-            'date'       => $date,
-            'is_initial_grace' => true,
-        ])->first();
+        // // Check if grace period already exists
+        // $existingGrace = StaffSequence::where([
+        //     'row'        => $row,
+        //     'airport_id' => $airportId,
+        //     'date'       => $date,
+        //     'is_initial_grace' => true,
+        // ])->first();
 
-        StaffSequence::updateOrCreate(
+        StaffPlanningEvent::updateOrCreate(
             [
                 'row'        => $row,
-                // 'shift_id'   => $sla->shift_id,
                 'airport_id' => $airportId,
                 'date'       => $date,
-                'is_initial_grace' => true,
+                'type'       => 'reporting_period',
             ],
             [
-                'airline_id'        => $sla->airline_id,
-                'flight_no'         => $sla->flight_no,
-                'flight_id'         => $sla->flight_id,
                 'sla_time_in'       => $graceStartTime,
                 'sla_time_out'      => $graceEndTime,
-                'terminal_name'     => $sla->terminal_name,
-                // 'is_info'           => false,
-                'is_initial_grace'  => true,
-                'is_end_grace'      => false,
-                'is_active'         => true,
-                'loop_count'        => 1,
-                'sla_service_id'    => null,
+                'abbr'              => 'RT',
             ]
         );
     }
 
-    public function EndGraceperiodeSlaBar($airportId, $date, $serviceChecks = [[35, 30]], $graceType = 'end_of_sla', $graceDuration = 20)
+    public function GraceReleaseTimeSlaBar($airportId, $date, $serviceChecks, $graceType = 'end_of_sla', $graceDuration = 0)
     {
         $rows = StaffSequence::with(['slaService.airlineSla'])
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
+            ->whereNot('shift_type', 1)
             ->whereNotIn('row', [498])
-            // ->where('is_info', false)
             ->orderBy('row')
             ->orderBy('sla_time_out')
             ->get()
@@ -12465,41 +12695,26 @@ class StaffWatchController extends Controller
      */
     private function createEndGracePeriod($sla, $row, $duration, $airportId, $date)
     {
-        // Calculate end grace period times (duration minutes after last SLA)
         $graceStartTime = Carbon::parse($sla->sla_time_out);
         $graceEndTime = $graceStartTime->copy()->addMinutes($duration);
-
-        // Check if end grace period already exists
-        $existingGrace = StaffSequence::where([
-            'row'        => $row,
-            // 'shift_id'   => $sla->shift_id,
-            'airport_id' => $airportId,
-            'date'       => $date,
-            'is_end_grace' => true,
-        ])->first();
+        // $existingGrace = StaffSequence::where([
+        //     'row'        => $row,
+        //     'airport_id' => $airportId,
+        //     'date'       => $date,
+        // ])->first();
 
         // Create or update the end grace period bar
-        StaffSequence::updateOrCreate(
+        StaffPlanningEvent::updateOrCreate(
             [
                 'row'        => $row,
-                // 'shift_id'   => $sla->shift_id,
                 'airport_id' => $airportId,
                 'date'       => $date,
-                'is_end_grace' => true,
+                'type'       => 'Release_period',
             ],
             [
-                'airline_id'        => $sla->airline_id,
-                'flight_no'         => $sla->flight_no,
-                'flight_id'         => $sla->flight_id,
                 'sla_time_in'       => $graceStartTime,
                 'sla_time_out'      => $graceEndTime,
-                'terminal_name'     => $sla->terminal_name,
-                // 'is_info'           => false,
-                'is_initial_grace'  => false,
-                'is_end_grace'      => true,
-                'is_active'         => true,
-                'loop_count'        => 1,
-                'sla_service_id'    => null,
+                'abbr'              => 'RT',
             ]
         );
     }
