@@ -45,14 +45,19 @@ class ImportFlightScheduleDetail extends Model
         return $this->belongsTo(FlightNumber::class, 'flight_number_id');
     }
 
+    public function FlightNumber(): BelongsTo
+    {
+        return $this->belongsTo(FlightNumber::class, 'flight_number_id')->select('id','flight_info','departure_airport_id','arrival_airport_id');
+    }
+
     public function Origin(): BelongsTo
     {
-        return $this->belongsTo(Airport::class, 'origin_airport_id')->select(['id', 'iata_code','iata_code']);
+        return $this->belongsTo(Airport::class, 'origin_airport_id')->select(['id', 'iata_code','iata_code','tz_database_time_zone']);
     }
 
     public function Destination(): BelongsTo
     {
-        return $this->belongsTo(Airport::class, 'destination_airport_id')->select(['id', 'iata_code','iata_code']);
+        return $this->belongsTo(Airport::class, 'destination_airport_id')->select(['id', 'iata_code','iata_code','tz_database_time_zone']);
     }
 
     public function TempFlightSchedules(): HasMany
