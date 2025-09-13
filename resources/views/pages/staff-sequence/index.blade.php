@@ -1280,8 +1280,8 @@
                             let fromItemPayLoad = {
                                 isLineItem: isLineItem,
                                 isSidebarItem: isSidebarItem,
-                                employee_id: dataId,
-                                line_id: selectedIds[(selectedIds.length - 1)]
+                                employee_id: selectedIds[(selectedIds.length - 1)],
+                                line_id: dataId
                             }
 
                             let payload = {
