@@ -22,13 +22,14 @@ use Illuminate\Support\Carbon;
 use App\Models\TerminalDistance;
 use App\Models\HRM\StaffSequence;
 use App\Services\FirebaseService;
+use App\Models\RosterServiceEvent;
 use App\Models\StaffPlanningEvent;
 use App\Services\FilghtSlaService;
 use App\Traits\FlightCalculations;
 use Illuminate\Support\Facades\DB;
+
+
 use App\Models\HRM\StaffAirlineSla;
-
-
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Services\SlaDurationService;
@@ -181,10 +182,71 @@ class StaffWatchController extends Controller
                         return $query->whereIn('airline_id', $airline_ids);
                     })
                         ->get();
-
+                    $rosterEvents = RosterServiceEvent::select(
+                        'roster_service_events.id as event_id',
+                        'roster_service_events.roster_id',
+                        'roster_service_events.employee_id',
+                        'roster_service_events.abbr',
+                        'roster_service_events.type',
+                        'roster_service_events.sla_time_in',
+                        'roster_service_events.sla_time_out',
+                        'roster_service_events.time_in',
+                        'roster_service_events.time_out',
+                        'roster_service_events.terminal_name',
+                        DB::raw('(
+                                SELECT employee_id 
+                                 FROM roster_service_employee
+                                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                                   AND roster_service_employee.employee_id IS NOT NULL
+                                 LIMIT 1
+                              ) as linked_employee_id')
+                    )
+                        ->where('roster_service_events.roster_id', $roster->id)
+                        ->where('roster_service_events.employee_id', $employee->id)
+                        ->get();
+                    $roster_services = $roster_services->concat($rosterEvents)->sortBy('row')->values();
+                    log::info($roster_services);
+                    // dd($roster_services);
                     if ($roster_services) {
 
                         foreach ($roster_services as $roster_service) {
+                            if($roster_service->type){
+                                $roster_service_data = $roster_service;
+                                $abbr = $roster_service_data->abbr;
+
+                                if ($roster_service_data->time_in && $roster_service_data->time_out) {
+                                    $carbonDateIn        =  Carbon::parse($roster_service_data->time_in);
+                                    $carbonDateOut       =  Carbon::parse($roster_service_data->time_out);
+                                } else {
+                                    $carbonDateIn        =  Carbon::parse($roster_service_data->sla_time_in);
+                                    $carbonDateOut       =  Carbon::parse($roster_service_data->sla_time_out);
+                                }
+                                $flight_start        = Carbon::parse($carbonDateIn);
+                                $flight_end          = Carbon::parse($carbonDateOut);
+                                if ($timeline_range == 24) {
+                                    $flight_start        = Carbon::parse($flight_start)->addMinutes(20);
+                                    $flight_end          = Carbon::parse($flight_end)->subMinutes(20);
+                                } else {
+                                    $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
+                                    $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
+                                }
+                                $display = $this->EventsSlaBars($abbr);
+                                $jsonData[] = [
+                                    'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
+                                    'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                                    "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                                    'className' => $abbr,
+                                    'content' => "<div id='employee-{$employee->id}' 
+                                        data-departureTime='{$flight_start}'  
+                                        data-arrivalTime='{$flight_end}' 
+                                        data-item='employee'
+                                        data-name='{$employee_name}' 
+                                        data-roster_service_client_id='{$roster_service_data->id}' 
+                                        class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
+                                ];
+                                $is_unassigned = false;
+                                continue;
+                            }
 
                             $terminals           = $roster_service;
                             $roster_service_data = $roster_service;
@@ -434,7 +496,6 @@ class StaffWatchController extends Controller
                                 'airlineHandlingAirports.airlineAirportTerminals',
                             ])->first();
 
-
                         // Get the handling airport for this airline at this airport
                         $airlineHandlingAirport = $airline->airlineHandlingAirports
                             ->where('airport_id', $airport_id)
@@ -603,7 +664,13 @@ class StaffWatchController extends Controller
 
         return $display;
     }
+    public function EventsSlaBars($abbr)
+    {
+        $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>"; 
+        $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
+        return $display;
+    }
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0)
     {
 
@@ -1511,8 +1578,15 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
-            $events = StaffPlanningEvent::select(
-                'staff_planning_events.*',
+        $events = StaffPlanningEvent::select(
+                'staff_planning_events.id as event_id',
+                'staff_planning_events.row',
+                'staff_planning_events.airport_id',
+                'staff_planning_events.date',
+                'staff_planning_events.abbr',
+                'staff_planning_events.type',
+                'staff_planning_events.sla_time_in',
+                'staff_planning_events.sla_time_out',
                 DB::raw('(
                     SELECT employee_id 
                     FROM staff_sequences 
@@ -1527,11 +1601,12 @@ class StaffWatchController extends Controller
             ->whereBetween('staff_planning_events.date', [$startDateOnly, $endDateOnly])
             ->orderBy('staff_planning_events.row')
             ->get();
-            
 
-            $roster_services = $sequences->merge($events)->sortBy(function ($item) {
-                return $item->row;
-            })->values();
+        $roster_services = $sequences->concat($events)->sortBy('row')->values();
+
+        // $roster_services = $sequences->merge($events)->sortBy(function ($item) {
+        //     return $item->row;
+        // })->values();
         // dd($roster_services);
 
 
@@ -12328,8 +12403,8 @@ class StaffWatchController extends Controller
     public function GraceperiodeSlaBar($airportId, $date, $rosterSetting)
     {
         StaffPlanningEvent::where('airport_id', $airportId)
-        ->whereDate('date', $date)
-        ->delete();
+            ->whereDate('date', $date)
+            ->delete();
         $reportType        = $rosterSetting->reporting_type;
         $reportSla         = $rosterSetting->reporting_slas;
         $releaseType       = $rosterSetting->release_type;
@@ -12347,7 +12422,7 @@ class StaffWatchController extends Controller
             $this->GraceReportingTimeSlaBar($airportId, $date, $serviceChecks, 'start_of_sla');
         } else if ($reportType == "all_slas") {
             $originalData = $rosterSetting->reporting_minutes;
-            $this->GraceReportingTimeSlaBar($airportId,$date, [], 'start_of_duty', $reporting_minutes);
+            $this->GraceReportingTimeSlaBar($airportId, $date, [], 'start_of_duty', $reporting_minutes);
         }
         //Release Time Code
         if ($releaseType == "by_sla") {
@@ -12374,6 +12449,7 @@ class StaffWatchController extends Controller
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
+            ->whereNot('shift_type', 1)
             ->whereNotIn('row', [498])
             ->orderBy('row')
             ->orderBy('sla_time_in')
@@ -12448,12 +12524,13 @@ class StaffWatchController extends Controller
         );
     }
 
-    public function GraceReleaseTimeSlaBar($airportId, $date, $serviceChecks , $graceType = 'end_of_sla', $graceDuration = 0)
+    public function GraceReleaseTimeSlaBar($airportId, $date, $serviceChecks, $graceType = 'end_of_sla', $graceDuration = 0)
     {
         $rows = StaffSequence::with(['slaService.airlineSla'])
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
+            ->whereNot('shift_type', 1)
             ->whereNotIn('row', [498])
             ->orderBy('row')
             ->orderBy('sla_time_out')
