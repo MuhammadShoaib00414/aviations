@@ -239,8 +239,6 @@
 
             $(document).on('click', '.activeSchedule', function() {
                 if (confirm("Are you sure?")) {
-
-
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('occ.flightScheduleChangeStatus') }}",
@@ -249,16 +247,18 @@
                             'status': 'Active',
                         },
                         success: function(data) {
-                            if (data.status == false) {
+                            console.log(data);
+                            {{-- if (data.status == false) {
                                 toastr.error(data.message);
                             } else {
                                 toastr.success(data.message);
                                 Operatortables.ajax.reload();
-                            }
+                            } --}}
                         }
                     });
                 }
             });
+
         });
     </script>
 @endpush
