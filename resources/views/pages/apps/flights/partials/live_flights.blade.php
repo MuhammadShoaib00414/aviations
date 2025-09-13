@@ -171,9 +171,15 @@
                 fixedColumns: {
                     leftColumns: 4,
                 },
-                {{-- dom: 'lfrtip', --}}
-                dom: '<"top d-flex justify-content-between align-items-center" <"d-flex align-items-center gap-2" f> <"text-center w-50" i> <"text-end" l>> rt <"bottom d-flex justify-content-between align-items-center" ilp><"clear">',
+                info: true,
+                 dom: 'lfrtip',
+                // dom: '<"top d-flex justify-content-between align-items-center" <"d-flex align-items-center gap-2" f> <"text-center w-50" i> <"text-end" l>> rt <"bottom d-flex justify-content-between align-items-center" ilp><"clear">',
                 fixedHeader: true,
+                language: {
+                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                    infoEmpty: "No Flights Available",
+                    infoFiltered: "(filtered from _MAX_ total flights)"
+                },
 
                 buttons: [
                     {
@@ -203,7 +209,7 @@
                         data: 'sel',
                         class: 'py-1',
                         searchable: false,
-                        sortable: false
+                        orderable: false
                     },
                     {
                         data: 'DT_RowIndex',
@@ -214,6 +220,7 @@
                     {
                         data: 'flight_info', // must be the raw flight number
                         class: 'py-1 text-start text-nowrap',
+                        orderable: true,
                         render: function(data, type, row) {
                             if (!data) return '-';
                             return `<a href="/flight-tracker-history/${row.id}" target="_blank">${data}</a>`;

@@ -869,7 +869,7 @@
 
         function initializeDataTable() {
             dataTable = $('#BillingReportTable').DataTable({
-                dom: 'frtip',
+
                 initComplete: function() {
                     const $tableWrapper = $('#BillingReportTable').closest(
                         '.dataTables_wrapper');
@@ -922,6 +922,12 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                info: true,
+                language: {
+                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                    infoEmpty: "No Flights Available",
+                    infoFiltered: "(filtered from _MAX_ total flights)"
+                },
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
