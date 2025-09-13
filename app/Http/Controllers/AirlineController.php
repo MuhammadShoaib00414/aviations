@@ -5223,8 +5223,32 @@ class AirlineController extends Controller
 
         return view('pages.apps.airlines.partials.list', compact('airline'));
     }
+    public function AirlineView(Request $request)
+    {
+        $airlines = Airline::all();
+        return view('pages.apps.airlines.partials.airline.airline_view', compact('airlines'));
+    }
+    public function AirlineFilter($letter = null)
+    {
+        // Treat 'all' as null
+        $letter = ($letter === 'all') ? null : $letter;
 
+        // Fetch airlines
+        $airlines = $letter
+            ? Airline::where('name', 'LIKE', $letter . '%')->orderBy('name')->get() // filtered & ordered
+            : Airline::orderBy('name')->get(); // all airlines in alphabetical order
 
+        $data = [
+            'airlines' => $airlines,
+            'letter'   => $letter, // null for 'All'
+        ];
+
+        if (request()->ajax()) {
+            return view('pages.apps.airlines.partials.airline.airline_list', $data);
+        }
+
+        return view('pages.apps.airlines.index', $data);
+    }
     public function list(Request $request, $id)
     {
         $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;

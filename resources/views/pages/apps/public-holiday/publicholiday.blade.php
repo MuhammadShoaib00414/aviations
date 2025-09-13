@@ -156,27 +156,54 @@
                             $newUpdatedAt = $updatedAtObject->format('Y-m-d');
                         @endphp --}}
 
-                        <td>{{ $data->created_by_time ? \Carbon\Carbon::parse($data->created_by_time)->format('Y-m-d') : '' }}</td>
-                        <td>{{ $data->updated_by_time ? \Carbon\Carbon::parse($data->updated_by_time)->format('Y-m-d') : '' }}</td>
+                        <td>{{ $data->created_by_time ? \Carbon\Carbon::parse($data->created_by_time)->format('Y-m-d') : '' }}
+                        </td>
+                        <td>{{ $data->updated_by_time ? \Carbon\Carbon::parse($data->updated_by_time)->format('Y-m-d') : '' }}
+                        </td>
 
                         <td class="text-center">
+                            @php
+                                $buttons = [];
+
+                                // Edit button
+                                if (auth()->user()->can('Public Holiday Edit')) {
+                                    $buttons[] =
+                                        '<button type="button" class="editBtn w-45px" data-bs-toggle="modal" data-bs-target="#editpublicholiday' .
+                                        $data->id .
+                                        '">Edit</button>';
+                                }
+
+                                // Delete button
+                                if (auth()->user()->can('Public Holiday Delete')) {
+                                    $buttons[] =
+                                        '<form action="' .
+                                        route('hr.public-holiday.destroy', $data->id) .
+                                        '" method="POST" onsubmit="return confirm(\'Are you sure you want to delete public holiday \\\'' .
+                                        $data->name .
+                                        '\\\'?\');" style="display:inline;">
+                ' .
+                                        csrf_field() .
+                                        method_field('DELETE') .
+                                        '
+                <button type="submit" class="deleteBtn w-45px">Delete</button>
+            </form>';
+                                }
+
+                                // Apply rounded classes dynamically
+                                $count = count($buttons);
+                                if ($count === 1) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                                } elseif ($count === 2) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                                    $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                                }
+                            @endphp
+
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                @can('Public Holiday Edit')
-                                    <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
-                                @endcan
-                                @can('Public Holiday Delete')
-                                    {{-- <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
-                                        data-bs-target="#confirmDelete{{ $data->id }}">Delete</button> --}}
-                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST"
-                                        onsubmit="return confirm('Are you sure you want to delete public holiday \'{{ $data->name }}\'?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
-                                    </form>
-                                @endcan
+                                {!! implode('', $buttons) !!}
                             </div>
                         </td>
+
 
                     </tr>
                     <!-- Edit leave type modal -->
@@ -212,7 +239,8 @@
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="abbr" autocomplete="off"
-                                                        class="input rounded PublicABBR" value="{{ old('abbr', $data->abbr) }}">
+                                                        class="input rounded PublicABBR"
+                                                        value="{{ old('abbr', $data->abbr) }}">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
@@ -594,14 +622,14 @@
                     fixedColumns: {
                         leftColumns: 3
                     },
-                      drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(0, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        }
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv4').on('click', function() {

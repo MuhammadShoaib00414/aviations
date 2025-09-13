@@ -117,25 +117,49 @@
                         </td>
                         <td class="text-center align-middle">{{ $position->updated_at->format('Y-m-d H:i') }}</td>
                         <td class="text-center align-middle">
-                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                @can('Department Position Edit')
-                                    <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
-                                        data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
-                                @endcan
-                                @can('Department Position Delete')
-                                    <form method="POST"
-                                        action="{{ route('hr.department-positions.destroy', $position->id) }}"
-                                        onsubmit="return confirm('Are you sure you want to delete department {{ $position->name }}?');"
-                                        style="display:inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit"
-                                            class="deleteBtn deleteBtns rounded-end w-45px">Delete</button>
-                                    </form>
-                                @endcan
+                            @php
+                                $buttons = [];
 
+                                if (auth()->user()->can('Department Position Edit')) {
+                                    $buttons[] =
+                                        '<button type="button" class="editBtn w-45px" data-bs-toggle="modal"
+                data-bs-target="#editPositionModal" data-id="' .
+                                        $position->id .
+                                        '">Edit</button>';
+                                }
+
+                                if (auth()->user()->can('Department Position Delete')) {
+                                    $buttons[] =
+                                        '<form method="POST" action="' .
+                                        route('hr.department-positions.destroy', $position->id) .
+                                        '"
+                onsubmit="return confirm(\'Are you sure you want to delete department ' .
+                                        $position->name .
+                                        '?\');"
+                style="display:inline;">
+                ' .
+                                        csrf_field() .
+                                        method_field('DELETE') .
+                                        '
+                <button type="submit" class="deleteBtn deleteBtns w-45px">Delete</button>
+            </form>';
+                                }
+
+                                $count = count($buttons);
+
+                                if ($count === 1) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                                } elseif ($count === 2) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                                    $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                                }
+                            @endphp
+
+                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                {!! implode('', $buttons) !!}
                             </div>
                         </td>
+
                     </tr>
                 @endforeach
             </tbody>
