@@ -642,6 +642,11 @@
 <!-- FullCalendar JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.min.js"
+        integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 @push('scripts')
     <script type="text/javascript">
         function guidGenerator() {
@@ -672,11 +677,27 @@
             });
 
             var utcMoment = moment.utc();
+let start =  moment();
+        let end = moment();
+            $(".dateFilter").daterangepicker({
+            format : 'Y-m-d',
+            startDate: start,
+            // endDate: end,
+            ranges: {
+                "Today": [moment(), moment()],
+                "Yesterday": [moment().subtract(1, "days"), moment().subtract(1, "days")],
+                "Last 7 Days": [moment().subtract(6, "days"), moment()],
+                "Last 30 Days": [moment().subtract(29, "days"), moment()],
+                "This Month": [moment().startOf("month"), moment().endOf("month")],
+                "Last Month": [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf(
+                    "month")]
+            }
+        });
 
-            $('.dateFilter').datetimepicker({
-                format: 'd-M-Y',
-                timepicker: false
-            });
+            // $('.dateFilter').datetimepicker({
+            //     format: 'd-M-Y',
+            //     timepicker: false
+            // });
 
             var inputDate = $(".dateFilter").val();
 
@@ -1366,6 +1387,7 @@
         }
 
         function formatDateString(inputDate) {
+            console.log(inputDate);
             const date = new Date(inputDate);
             if (isNaN(date)) {
                 throw new Error('Invalid date');
