@@ -2447,11 +2447,11 @@ class StaffWatchController extends Controller
             }
 
 
-
             $totalGapMinutes = $this->getRowGap($sequences);
             $GapTime = $this->formatMinutesToTime($totalGapMinutes);
             $totalWorkingHours = $this->calculateRowWorkingHoursFromCollection($sequences);
             $workingHours = $this->formatDecimalHoursToTime($totalWorkingHours);
+            // dd($GapTime ,$workingHours);
             // Filter valid time sequences
             $validSequences = $sequences->filter(function ($seq) {
                 return !empty($seq->sla_time_in) && !empty($seq->sla_time_out);
@@ -2591,11 +2591,11 @@ class StaffWatchController extends Controller
         $totalGapMinutes = 0;
 
         for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
-            $currentEnd = !empty($rowSequences[$i]->sla_time_out)
-                ? Carbon::parse($rowSequences[$i]->sla_time_out)
+            $currentEnd = !empty($rowSequences[$i]->sla_time_out) && !is_null($rowSequences[$i]->sla_time_out)
+                ? Carbon::parse($rowSequences[$i]->sla_time_out)  
                 : null;
 
-            $nextStart = !empty($rowSequences[$i + 1]->sla_time_in)
+            $nextStart = !empty($rowSequences[$i + 1]->sla_time_in) && !is_null($rowSequences[$i]->sla_time_in)
                 ? Carbon::parse($rowSequences[$i + 1]->sla_time_in)
                 : null;
 
@@ -2619,7 +2619,7 @@ class StaffWatchController extends Controller
         $intervals = [];
 
         foreach ($rowSequences as $seq) {
-            if (empty($seq->sla_time_in) || empty($seq->sla_time_out)) {
+            if (is_null($seq->sla_time_in)  || is_null($seq->sla_time_out)) {
                 continue;
             }
             $intervals[] = [Carbon::parse($seq->sla_time_in), Carbon::parse($seq->sla_time_out)];
