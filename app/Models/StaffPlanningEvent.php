@@ -15,11 +15,14 @@ class StaffPlanningEvent extends Model
         'row',
         'abbr',
         'type',
+        'date',
+        'airport_id',
         'sla_time_in',
         'sla_time_out',
     ];
 
     protected $casts = [
+        // 'date'         => 'date:Y-m-d',
         'sla_time_in'  => 'datetime',
         'sla_time_out' => 'datetime',
     ];

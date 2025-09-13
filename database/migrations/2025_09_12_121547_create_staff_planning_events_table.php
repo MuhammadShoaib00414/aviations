@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('staff_planning_events', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('row')->nullable();
+            $table->unsignedBigInteger('airport_id')->nullable();
+            $table->date('date')->nullable();
             
             $table->string('abbr', 50)->nullable();   // short code like "BR" / "TG"
             $table->string('type', 50)->nullable();   // break / terminal/grace / etc
