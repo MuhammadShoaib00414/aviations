@@ -10,11 +10,12 @@ use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Airport;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
+use App\Models\Admin\FlightSequences;
 // use App\Models\Admin\FlightSchedule;
 use App\Models\ImportFlightSchedule;
 use App\Models\ImportFlightScheduleDetail;
 use App\Models\TempFlightSchedule;
-
+use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\FlightScheduleImport;
 use App\Services\EmployeePermissionService;
@@ -109,293 +110,321 @@ class FlightScheduleController extends Controller
         return view('pages.apps.flight-schedule.Flight-Schedule',compact('AuthEmployeeAirlineIds'));
     }
 
-   /*public function flightScheduleChangeStatus(Request $request)
-   {
-       $msg    =   "";
-       $reply  =   0;
-       $data   =   [];
-       DB::beginTransaction();
-       try {
-           $flight_datetime_array = [];
-           $import_flight_schedule_details = ImportFlightScheduleDetail::where('import_flight_schedule_id', $request->id)->get();
-           if (isset($import_flight_schedule_details) && count($import_flight_schedule_details) > 0) {
-               foreach ($import_flight_schedule_details as $key => $import_flight_schedule_detail) {
-
-                   $temp_flight_schedules = TempFlightSchedule::where('import_flight_schedule_detail_id', $import_flight_schedule_detail->id)->get();
-
-                   if (isset($temp_flight_schedules) && count($temp_flight_schedules) > 0) {
-                       foreach ($temp_flight_schedules as $key => $temp_flight_schedule) {
-
-                           $flightExist    =   Flight::where([
-                               'airline_id'        =>  $temp_flight_schedule->airline_id,
-                               'master_id'         =>  $temp_flight_schedule->flight_number_id,
-                           ])
-                               ->whereDate('scheduled_departure_time', '>=', $temp_flight_schedule->departure_date)
-                               ->whereDate('scheduled_arrival_time', '<=', $temp_flight_schedule->arrival_date)
-                               ->first();
-
-                           $scheduled_departure_time   =   $temp_flight_schedule->departure_date . ' ' . $temp_flight_schedule->departure_time;
-
-                           $scheduled_arrival_time     =   $temp_flight_schedule->arrival_date . ' ' . $temp_flight_schedule->arrival_time;
-
-                           $date = Carbon::parse($temp_flight_schedule->departure_date);
-                           $flight_day    =   $date->day;
-
-                           if (!empty($flightExist)) {
-                               $flightExist->update([
-                                   'temp_flight_schedule_id'   =>  $temp_flight_schedule->id,
-                                   'aircraft_type_id'          =>  $temp_flight_schedule->aircraft_type_id,
-                                   'aircraft_id'               =>  $temp_flight_schedule->aircraft_id,
-                                   'flight_day'                =>  $flight_day,
-                                   'flight_datetime'           =>  $temp_flight_schedule->flight_datetime,
-                                   'departure_date'            =>  $temp_flight_schedule->departure_date,
-                                   'arrival_date'              =>  $temp_flight_schedule->arrival_date,
-                                   'scheduled_departure_time'  =>  $scheduled_departure_time,
-                                   'scheduled_arrival_time'    =>  $scheduled_arrival_time,
-                                   'updated_by_id'             =>  auth()->user()->id,
-                               ]);
-                           } else {
-                               $fs_data = [
-                                   'temp_flight_schedule_id'   =>  $temp_flight_schedule->id,
-                                   'master_id'          =>  $temp_flight_schedule->flight_number_id,
-                                   'flight_info'               =>  !empty($temp_flight_schedule->flightNumber) ? $temp_flight_schedule->flightNumber->flight_info : '',
-                                   'aircraft_type_id'          =>  $temp_flight_schedule->aircraft_type_id,
-                                   'aircraft_id'               =>  $temp_flight_schedule->aircraft_id,
-                                   'airline_id'                =>  $temp_flight_schedule->airline_id,
-                                   'departure_airport_id'      =>  $temp_flight_schedule->origin_airport_id,
-                                   'arrival_airport_id'        =>  $temp_flight_schedule->destination_airport_id,
-                                   'flight_day'                =>  $flight_day,
-                                   'flight_datetime'           =>  $temp_flight_schedule->flight_datetime,
-                                   'departure_date'            =>  $temp_flight_schedule->departure_date,
-                                   'std'                       =>  $scheduled_departure_time,
-                                   'sta'                       =>  $scheduled_arrival_time,
-                                   'scrapper_failed'           =>  4,
-                                   'arrival_date'              =>  $temp_flight_schedule->arrival_date,
-                                   'scheduled_departure_time'  =>  $scheduled_departure_time,
-                                   'scheduled_arrival_time'    =>  $scheduled_arrival_time,
-                                   'status'                    =>  'active',
-                                   'create_type'               =>  'Upload',
-                                   'created_by_id'             =>  auth()->user()->id,
-                               ];
-                               Flight::create($fs_data);
-                           }
-                           $flight_date = Carbon::parse($temp_flight_schedule->flight_datetime)->format('Y-m-d');
-                           if (!in_array($flight_date, $flight_datetime_array)) {
-                               $flight_datetime_array[] = $flight_date;
-                           }
-                       }
-                   }
-               }
-               if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
-                   foreach ($flight_datetime_array as $key => $flight_datetime) {
-                       flightSequenceByFlightNumber($flight_datetime);
-                   }
-               }
-               ImportFlightSchedule::where('id', $request->id)->update(['status' => 'Approved']);
-
-               $reply  =   1;
-               $msg    =   "Status change";
-           } else {
-               $msg    =   "No flight found.";
-           }
-       } catch (\Exception $e) {
-           DB::rollback();
-           return ajax_form_response($e->getMessage(), false, 'error_exception');
-       }
-
-       if ($reply == 1) {
-           DB::commit();
-           return ajax_form_response($data, true, $msg);
-       } else {
-           DB::rollback();
-           return ajax_form_response($msg, false, 'error_exception');
-       }
-   }*/
-
-   /*public function flightScheduleChangeStatus(Request $request)
-   {
-       $msg    = "";
-       $reply  = 0;
-       $data   = [];
-
-
-       DB::beginTransaction();
-       try {
-
-           $importDetails = ImportFlightScheduleDetail::with([
-               'tempFlightSchedules.flightNumber'
-           ])->where('import_flight_schedule_id', $request->id)->get();
-
-
-
-           if ($importDetails->isNotEmpty()) {
-               foreach ($importDetails as $detail) {
-
-                   foreach ($detail->tempFlightSchedules as $temp) {
-                       $scheduled_departure_time = "{$temp->departure_date} {$temp->departure_time}";
-                       $scheduled_arrival_time   = "{$temp->arrival_date} {$temp->arrival_time}";
-                       $flight_day               = Carbon::parse($temp->departure_date)->day;
-
-
-
-                       $flightExist = Flight::where('airline_id', $temp->airline_id)
-                           ->where('master_id', $temp->flight_number_id)
-                           ->whereDate('scheduled_departure_time', '>=', $temp->departure_date)
-                           ->whereDate('scheduled_arrival_time', '<=', $temp->arrival_date)
-                           ->first();
-
-                       if ($flightExist) {
-                           $flightExist->update([
-                               'temp_flight_schedule_id'   => $temp->id,
-                               'aircraft_type_id'          => $temp->aircraft_type_id,
-                               'aircraft_id'               => $temp->aircraft_id,
-                               'flight_day'                => $flight_day,
-                               'flight_datetime'           => $temp->flight_datetime,
-                               'departure_date'            => $temp->departure_date,
-                               'arrival_date'              => $temp->arrival_date,
-                               'scheduled_departure_time'  => $scheduled_departure_time,
-                               'scheduled_arrival_time'    => $scheduled_arrival_time,
-                               'updated_by_id'             => auth()->id(),
-                           ]);
-                       } else {
-                           Flight::create([
-                               'temp_flight_schedule_id'   => $temp->id,
-                               'master_id'                 => $temp->flight_number_id,
-                               'flight_info'               => optional($temp->flightNumber)->flight_info ?? '',
-                               'aircraft_type_id'          => $temp->aircraft_type_id,
-                               'aircraft_id'               => $temp->aircraft_id,
-                               'airline_id'                => $temp->airline_id,
-                               'departure_airport_id'      => $temp->origin_airport_id,
-                               'arrival_airport_id'        => $temp->destination_airport_id,
-                               'flight_day'                => $flight_day,
-                               'flight_datetime'           => $temp->flight_datetime,
-                               'departure_date'            => $temp->departure_date,
-                               'arrival_date'              => $temp->arrival_date,
-                               'std'                       => $scheduled_departure_time,
-                               'sta'                       => $scheduled_arrival_time,
-                               'scrapper_failed'           => 4,
-                               'scheduled_departure_time'  => $scheduled_departure_time,
-                               'scheduled_arrival_time'    => $scheduled_arrival_time,
-                               'status'                    => 'active',
-                               'create_type'               => 'Upload',
-                               'created_by_id'             => auth()->id(),
-                           ]);
-                       }
-
-
-                   }
-               }
-
-
-               ImportFlightSchedule::where('id', $request->id)->update(['status' => 'Approved']);
-
-               $reply = 1;
-               $msg   = "Status change";
-           } else {
-               $msg = "No flight found.";
-           }
-       } catch (\Exception $e) {
-           DB::rollBack();
-           return ajax_form_response($e->getMessage(), false, 'error_exception');
-       }
-
-       if ($reply === 1) {
-           DB::commit();
-           return ajax_form_response($data, true, $msg);
-       } else {
-           DB::rollBack();
-           return ajax_form_response($msg, false, 'error_exception');
-       }
-   }*/
-
+   
     public function flightScheduleChangeStatus(Request $request)
     {
-        return "Work remaining";
         $msg    = "";
         $reply  = 0;
         $data   = [];
 
-        // Flight dates array safe
         $flight_datetime_array = [];
 
         DB::beginTransaction();
         try {
-            // Eager load temp schedules and flight numbers
-            $importDetails = ImportFlightScheduleDetail::with([
-                'tempFlightSchedules.flightNumber'
-            ])->where('import_flight_schedule_id', $request->id)->get();
-            if ($importDetails->isNotEmpty()) {
+            $ifs = ImportFlightSchedule::where('id',$request->id)->first();
+            if (!empty($ifs)) {
+                $h_airports = Cache::remember('h_airports', 3600, function () {
+                    return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+                });
 
-                foreach ($importDetails as $detail) {
-                    foreach ($detail->tempFlightSchedules as $temp) {
-                        $scheduled_departure_time = "{$temp->departure_date} {$temp->departure_time}";
-                        $scheduled_arrival_time   = "{$temp->arrival_date} {$temp->arrival_time}";
-                        $flight_day               = Carbon::parse($temp->departure_date)->day;
+                $ifsDetails =  ImportFlightScheduleDetail::with('FlightNumber','Origin','Destination')->where('import_flight_schedule_id',$request->id)->get();
+                if (count($ifsDetails) > 0) {
+                    $flightsToInsert = [];
+                    $flightsToUpdate = [];
+                    $sequencesToInsert = [];
 
-                        // Check existing flight
-                        $flightExist = Flight::where('airline_id', $temp->airline_id)
-                            ->where('master_id', $temp->flight_number_id)
-                            ->whereDate('scheduled_departure_time', '>=', $temp->departure_date)
-                            ->whereDate('scheduled_arrival_time', '<=', $temp->arrival_date)
+                    foreach ($ifsDetails as $key => $ifsd) {
+                        $periodDays = explode(',', $ifsd->schedule_days);
+                        $periodSchedules = CarbonPeriod::create($ifsd->from_date, $ifsd->to_date);
+
+                        $departure_airport_id = $ifsd->origin_airport_id ?? null;
+                        $arrival_airport_id   = $ifsd->destination_airport_id ?? null;
+
+                        $departureAirportTZ = $ifsd->Origin?->tz_database_time_zone;
+                        $arrivalAirportTZ = $ifsd->Destination?->tz_database_time_zone;
+
+                        foreach ($periodSchedules as $date) {
+                            if (in_array($date->format('N'), $periodDays)) {
+                                $flight_datetime = $date->format('Y-m-d');
+                                $flight_day = $date->day;
+                                $stdParse = Carbon::parse("$flight_datetime $ifsd->departure_time");
+                                $staParse = Carbon::parse("$flight_datetime $ifsd->arrival_time");
+
+                                if($ifs->time_zone == "local"){
+                                    if (!empty($departureAirportTZ)) {
+                                        $flightDateTime = convertTimezone($stdParse, $departureAirportTZ, "UTC");
+                                        $stdParse = Carbon::parse("$flightDateTime");
+                                        $flight_datetime = Carbon::parse($flightDateTime)->format("Y-m-d");
+                                        $flight_day = (int) Carbon::parse($flightDateTime)->format('d');
+                                    }
+
+                                    if (!empty($arrivalAirportTZ)) {
+                                        $flightDateTime = convertTimezone($staParse, $arrivalAirportTZ, "UTC");
+                                        $staParse = Carbon::parse("$flightDateTime");
+                                    }
+                                }
+
+                                if ($staParse->lessThan($stdParse)) {
+                                    $staParse->addDay();
+                                }
+
+                                $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
+                                $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+                                
+                                $flightExist = Flight::where('flight_info', $ifsd?->FlightNumber?->flight_info)
+                                    ->where('flight_day', $flight_day)
+                                    ->whereDate('flight_datetime', $flight_datetime)
+                                    ->where(function ($q) use ($departure_airport_id) {
+                                        $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
+                                          ->orWhereNull('departure_airport_id');
+                                    })
+                                    ->where(function ($q) use ($arrival_airport_id) {
+                                        $q->whereIn('arrival_airport_id', [$arrival_airport_id, 0])
+                                          ->orWhereNull('arrival_airport_id');
+                                    })
+                                    ->first();
+
+                                if (!$flightExist) {
+                                    $flightsToInsert[] = [
+                                        'airline_id'               =>   $ifsd->airline_id,
+                                        'master_id'                =>   $ifsd->flight_number_id,
+                                        'flight_info'              =>   $ifsd?->FlightNumber?->flight_info,
+                                        'flight_day'               =>   $flight_day,
+                                        'aircraft_type_id'         =>   $ifsd->aircraft_type_id,
+                                        'aircraft_id'              =>   $ifsd->aircraft_id,
+                                        // 'flight_type_id'           =>   $flight_type_id,
+                                        'departure_airport_id'     =>   $departure_airport_id,
+                                        'arrival_airport_id'       =>   $arrival_airport_id,
+                                        'flight_datetime'          =>   $flight_datetime,
+                                        'scheduled_departure_time' =>   $scheduled_departure_time,
+                                        'scheduled_arrival_time'   =>   $scheduled_arrival_time,
+                                        'departure_date'           =>   $stdParse->toDateString(),
+                                        'arrival_date'             =>   $staParse->toDateString(),
+                                        'std'                      =>   $scheduled_departure_time,
+                                        'sta'                      =>   $scheduled_arrival_time,
+                                        'create_type'              =>   'Upload',
+                                        'creation_source'          =>   'Upload Schedule',
+                                        'created_by_email'         => 2,
+                                        'created_at'               => now(),
+                                        'updated_at'               => now(),
+                                    ];
+                                } else {
+                                    $flightsToUpdate[] = [
+                                        'id'                       => $flightExist->id,
+                                        'airline_id'               => $ifsd->airline_id,
+                                        'master_id'                => $ifsd->flight_number_id,
+                                        'flight_info'              => $ifsd?->FlightNumber?->flight_info,
+                                        'flight_day'               => $flight_day,
+                                        'aircraft_type_id'         => $ifsd->aircraft_type_id,
+                                        'aircraft_id'              => $ifsd->aircraft_id,
+                                        // 'flight_type_id'            =>  $flight_type_id,
+                                        'departure_airport_id'     => $departure_airport_id,
+                                        'arrival_airport_id'       => $arrival_airport_id,
+                                        'flight_datetime'          => $flight_datetime,
+                                        'scheduled_departure_time' => $scheduled_departure_time,
+                                        'scheduled_arrival_time'   => $scheduled_arrival_time,
+                                        'departure_date'           => $stdParse->toDateString(),
+                                        'arrival_date'             => $staParse->toDateString(),
+                                        'std'                      => $scheduled_departure_time,
+                                        'sta'                      => $scheduled_arrival_time,
+                                        'create_type'              => 'Upload',
+                                        'creation_source'          => 'Upload Schedule',
+                                        'created_by_email'         => 3,
+                                        'updated_at'               => now(),
+                                    ];
+
+                                }
+
+                            }
+                        }
+                    }
+                    // return (count($flightsToInsert)+count($flightsToUpdate));
+                }
+
+
+                $createdCount = 0;
+                $updatedCount = 0;
+                // ✅ bulk insert flights
+                if (!empty($flightsToInsert)) {
+                    Flight::insert($flightsToInsert);
+                    $createdCount = count($flightsToInsert);
+
+                    // nayi flights ke IDs nikalni hongi sequences banane ke liye
+                    $newFlights = Flight::whereIn('flight_info', array_column($flightsToInsert, 'flight_info'))
+                        ->whereIn('flight_datetime', array_column($flightsToInsert, 'flight_datetime'))
+                        ->whereIn('flight_day', array_column($flightsToInsert, 'flight_day'))
+                        ->whereIn('create_type', array_column($flightsToInsert, 'create_type'))
+                        ->get();
+
+                    foreach ($newFlights as $flightCreate) {
+                        $h_airport = in_array($flightCreate->departure_airport_id, $h_airports)
+                            ? $flightCreate->departure_airport_id
+                            : (in_array($flightCreate->arrival_airport_id, $h_airports) ? $flightCreate->arrival_airport_id : 0);
+
+                        $flightSequence = FlightSequences::where('airline_id', $flightCreate->airline_id)
+                            ->where('scheduled_arrival_time', '<', $flightCreate->scheduled_departure_time)
+                            ->where(function ($q) use ($h_airport) {
+                                $q->where('departure_airport_id', $h_airport)
+                                  ->orWhere('arrival_airport_id', $h_airport);
+                            })
+                            ->orderByDesc('scheduled_arrival_time')
                             ->first();
 
-                        if ($flightExist) {
-                            $flightExist->update([
-                                'temp_flight_schedule_id'   => $temp->id,
-                                'aircraft_type_id'          => $temp->aircraft_type_id,
-                                'aircraft_id'               => $temp->aircraft_id,
-                                'flight_day'                => $flight_day,
-                                'flight_datetime'           => $temp->flight_datetime,
-                                'departure_date'            => $temp->departure_date,
-                                'arrival_date'              => $temp->arrival_date,
-                                'scheduled_departure_time'  => $scheduled_departure_time,
-                                'scheduled_arrival_time'    => $scheduled_arrival_time,
-                                'updated_by_id'             => auth()->id(),
-                            ]);
-                        } else {
-                            Flight::create([
-                                'temp_flight_schedule_id'   => $temp->id,
-                                'master_id'                 => $temp->flight_number_id,
-                                'flight_info'               => optional($temp->flightNumber)->flight_info ?? '',
-                                'aircraft_type_id'          => $temp->aircraft_type_id,
-                                'aircraft_id'               => $temp->aircraft_id,
-                                'airline_id'                => $temp->airline_id,
-                                'departure_airport_id'      => $temp->origin_airport_id,
-                                'arrival_airport_id'        => $temp->destination_airport_id,
-                                'flight_day'                => $flight_day,
-                                'flight_datetime'           => $temp->flight_datetime,
-                                'departure_date'            => $temp->departure_date,
-                                'arrival_date'              => $temp->arrival_date,
-                                'std'                       => $scheduled_departure_time,
-                                'sta'                       => $scheduled_arrival_time,
-                                'scrapper_failed'           => 4,
-                                'scheduled_departure_time'  => $scheduled_departure_time,
-                                'scheduled_arrival_time'    => $scheduled_arrival_time,
-                                'status'                    => 'active',
-                                'create_type'               => 'Upload',
-                                'created_by_id'             => auth()->id(),
-                            ]);
-                        }
-
-                        // ✅ Safe flight date collection
-                        $flight_date = Carbon::parse($temp->flight_datetime)->format('Y-m-d');
-                        $flight_datetime_array[$flight_date] = true;
-
-
+                        $sequencesToInsert[] = [
+                            'flight_id'                => $flightCreate->id,
+                            'airline_id'               => $flightCreate->airline_id,
+                            'flight_date'              => $flightCreate->flight_datetime,
+                            'flight_day'               => $flightCreate->flight_day,
+                            'flight_info'              => $flightCreate->flight_info,
+                            'scheduled_departure_time' => $flightCreate->scheduled_departure_time,
+                            'scheduled_arrival_time'   => $flightCreate->scheduled_arrival_time,
+                            'arrival_airport_id'       => $flightCreate->arrival_airport_id,
+                            'departure_airport_id'     => $flightCreate->departure_airport_id,
+                            'aircraft_type_id'         => $flightCreate->aircraft_type_id,
+                            'aircraft_id'              => $flightCreate->aircraft_id,
+                            'row'                      => $flightSequence->row ?? 0,
+                            'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
+                            'created_at'               => now(),
+                            'updated_at'               => now(),
+                        ];
                     }
                 }
 
-                // Run sequence for unique dates
-                // foreach (array_keys($flight_datetime_array) as $flight_date) {
-                //     flightSequenceByFlightNumber($flight_date);
-                // }
+                // ✅ bulk insert/update FlightSequences (duplicate na ho)
+                if (!empty($sequencesToInsert)) {
+                    FlightSequences::upsert(
+                        $sequencesToInsert,
+                        ['flight_id'], // ensure duplicate na bane same flight ke liye
+                        [
+                            'airline_id', 'flight_date', 'flight_day', 'flight_info',
+                            'scheduled_departure_time', 'scheduled_arrival_time',
+                            'arrival_airport_id', 'departure_airport_id',
+                            'aircraft_type_id', 'aircraft_id', 'row', 'column', 'updated_at'
+                        ]
+                    );
+                }
 
-                ImportFlightSchedule::where('id', $request->id)->update(['status' => 'Approved']);
+                // ✅ bulk update flights
+                if (!empty($flightsToUpdate)) {
+                    Flight::upsert(
+                        $flightsToUpdate,
+                        ['id'],
+                        [
+                            'aircraft_type_id', 'aircraft_id', 'departure_airport_id', 'arrival_airport_id',
+                            'flight_datetime', 'scheduled_departure_time', 'scheduled_arrival_time',
+                            'departure_date', 'arrival_date', 'std', 'sta', 'created_by_email','updated_at'
+                        ]
+                    );
+                    $updatedCount = count($flightsToUpdate);
 
-                $reply = 1;
-                $msg   = "Status change";
-            } else {
-                $msg = "No flight found.";
+                    // ✅ Separate arrays for update and insert
+                    $sequencesToUpdate = [];
+                    $sequencesToInsert = [];
+
+                    foreach ($flightsToUpdate as $flightSeqToUpdate) {
+                        $flightSeq = FlightSequences::where('flight_id', $flightSeqToUpdate['id'])->first();
+
+                        if (!empty($flightSeq)) {
+                            // ✅ Existing sequence - prepare for update
+                            $sequencesToUpdate[] = [
+                                'id'                       => $flightSeq->id,
+                                'airline_id'               => $flightSeqToUpdate['airline_id'],
+                                'flight_date'              => $flightSeqToUpdate['flight_datetime'],
+                                'flight_day'               => $flightSeqToUpdate['flight_day'],
+                                'flight_info'              => $flightSeqToUpdate['flight_info'],
+                                'scheduled_departure_time' => $flightSeqToUpdate['scheduled_departure_time'],
+                                'scheduled_arrival_time'   => $flightSeqToUpdate['scheduled_arrival_time'],
+                                'arrival_airport_id'       => $flightSeqToUpdate['arrival_airport_id'],
+                                'departure_airport_id'     => $flightSeqToUpdate['departure_airport_id'],
+                                'aircraft_type_id'         => $flightSeqToUpdate['aircraft_type_id'],
+                                'aircraft_id'              => $flightSeqToUpdate['aircraft_id'],
+                                'row'                      => $flightSeq->row, // Existing row preserve
+                                'column'                   => $flightSeq->column, // Existing column preserve
+                                'updated_at'               => now(),
+                            ];
+                        } else {
+                            // ✅ New sequence - prepare for insert
+                            $h_airport = in_array($flightSeqToUpdate['departure_airport_id'], $h_airports)
+                                ? $flightSeqToUpdate['departure_airport_id']
+                                : (in_array($flightSeqToUpdate['arrival_airport_id'], $h_airports) ? $flightSeqToUpdate['arrival_airport_id'] : 0);
+
+                            $flightSequence = FlightSequences::where('airline_id', $flightSeqToUpdate['airline_id'])
+                                ->where('scheduled_arrival_time', '<', $flightSeqToUpdate['scheduled_departure_time'])
+                                ->where(function ($q) use ($h_airport) {
+                                    $q->where('departure_airport_id', $h_airport)
+                                      ->orWhere('arrival_airport_id', $h_airport);
+                                })
+                                ->orderByDesc('scheduled_arrival_time')
+                                ->first();
+
+                            $sequencesToInsert[] = [
+                                'flight_id'                => $flightSeqToUpdate['id'],
+                                'airline_id'               => $flightSeqToUpdate['airline_id'],
+                                'flight_date'              => $flightSeqToUpdate['flight_datetime'],
+                                'flight_day'               => $flightSeqToUpdate['flight_day'],
+                                'flight_info'              => $flightSeqToUpdate['flight_info'],
+                                'scheduled_departure_time' => $flightSeqToUpdate['scheduled_departure_time'],
+                                'scheduled_arrival_time'   => $flightSeqToUpdate['scheduled_arrival_time'],
+                                'arrival_airport_id'       => $flightSeqToUpdate['arrival_airport_id'],
+                                'departure_airport_id'     => $flightSeqToUpdate['departure_airport_id'],
+                                'aircraft_type_id'         => $flightSeqToUpdate['aircraft_type_id'],
+                                'aircraft_id'              => $flightSeqToUpdate['aircraft_id'],
+                                'row'                      => $flightSequence->row ?? 0,
+                                'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
+                                'created_at'               => now(),
+                                'updated_at'               => now(),
+                            ];
+                        }
+                    }
+                    
+                    // ✅ Bulk insert new sequences
+                    if (!empty($sequencesToInsert)) {
+                        FlightSequences::insert($sequencesToInsert);
+                    }
+
+                    // ✅ Alternative: More efficient bulk update using upsert with IDs
+                    if (!empty($sequencesToUpdate)) {
+                        FlightSequences::upsert(
+                            $sequencesToUpdate,
+                            ['id'], // Use ID for existing records
+                            [
+                                'airline_id', 'flight_date', 'flight_day', 'flight_info',
+                                'scheduled_departure_time', 'scheduled_arrival_time',
+                                'arrival_airport_id', 'departure_airport_id',
+                                'aircraft_type_id', 'aircraft_id', 'updated_at'
+                                // Note: row and column excluded to preserve existing values
+                            ]
+                        );
+                    }
+
+                    // ✅ Bulk update existing sequences
+                    /*if (!empty($sequencesToUpdate)) {
+                        foreach ($sequencesToUpdate as $seqUpdate) {
+                            FlightSequences::where('id', $seqUpdate['id'])->update([
+                                'airline_id'               => $seqUpdate['airline_id'],
+                                'flight_date'              => $seqUpdate['flight_date'],
+                                'flight_day'               => $seqUpdate['flight_day'],
+                                'flight_info'              => $seqUpdate['flight_info'],
+                                'scheduled_departure_time' => $seqUpdate['scheduled_departure_time'],
+                                'scheduled_arrival_time'   => $seqUpdate['scheduled_arrival_time'],
+                                'arrival_airport_id'       => $seqUpdate['arrival_airport_id'],
+                                'departure_airport_id'     => $seqUpdate['departure_airport_id'],
+                                'aircraft_type_id'         => $seqUpdate['aircraft_type_id'],
+                                'aircraft_id'              => $seqUpdate['aircraft_id'],
+                                'updated_at'               => $seqUpdate['updated_at'],
+                            ]);
+                        }
+                    }*/
+
+
+                }
+
+                if ($createdCount > 0 || $updatedCount > 0) {
+                    $ifs->update(['status' => 'Approved']);
+                    DB::commit();
+                    return ajax_form_response([], true, "Flight Created Total: {$createdCount}, Updated Total: {$updatedCount}");
+                }
+
             }
         } catch (\Exception $e) {
             DB::rollBack();
@@ -784,27 +813,29 @@ class FlightScheduleController extends Controller
     }
 
     private function calculateFlightCount($from_date, $to_date, $schedule_days) {
-        if (empty($schedule_days)) return 0;
+        if (empty($schedule_days)) {
+            return 0;
+        }
 
-        // Laravel/Carbon dayOfWeek mapping: 0=Sunday,1=Monday,...6=Saturday
-        $daysMap = ['1'=>1,'2'=>2,'3'=>3,'4'=>4,'5'=>5,'6'=>6,'7'=>0];
-
-        // Split comma-separated days, trim spaces, map to Carbon weekdays
-        $allowedWeekdays = collect(explode(',', $schedule_days))
-            ->map(fn($d) => $daysMap[trim($d)] ?? null)
+        // Split comma-separated days and trim spaces
+        $periodDays = collect(explode(',', $schedule_days))
+            ->map(fn($d) => trim($d))
             ->filter()
             ->toArray();
+
         $count = 0;
         $period = CarbonPeriod::create($from_date, $to_date);
 
         foreach ($period as $date) {
-            if (in_array($date->dayOfWeek, $allowedWeekdays)) {
+            // format('N'): 1=Monday ... 7=Sunday
+            if (in_array($date->format('N'), $periodDays)) {
                 $count++;
             }
         }
 
         return $count;
     }
+
 
     /**
      * Helper: get or create airline and cache result.

@@ -247,13 +247,13 @@
                             'status': 'Active',
                         },
                         success: function(data) {
-                            console.log(data);
-                            {{-- if (data.status == false) {
+                            if (data.status == false) {
                                 toastr.error(data.message);
                             } else {
                                 toastr.success(data.message);
                                 Operatortables.ajax.reload();
-                            } --}}
+                                loadActiveFlightSchedules();
+                            }
                         }
                     });
                 }
