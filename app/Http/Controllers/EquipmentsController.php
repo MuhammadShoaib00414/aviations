@@ -120,20 +120,39 @@ class EquipmentsController extends Controller
             return [
                 'id' => $equipmentTypes->id,
                 'name' => $equipmentTypes->name,
-                'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $equipmentTypes->created_date ? Carbon::parse($equipmentTypes->created_date)->format('Y m d H:i') : 'N/A',
-                'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $equipmentTypes->updated_date ? Carbon::parse($equipmentTypes->updated_date)->format('Y m d H:i') : 'N/A',
-                'actions' => '
-                    <div class="btn-group btn-group-sm">' .
-                    (auth()->user()->can('Equipment Type Edit') ?
-                        '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $equipmentTypes->id . '">Edit</button>'
-                        : '') .
-                    (auth()->user()->can('Equipment Type Delete') ?
-                        '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $equipmentTypes->id . '">Delete</button>'
-                        : '') .
-                    '</div>
-                ',
+                'created_by' => $CreatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>'
+                    : 'N/A',
+                'created_date' => $equipmentTypes->created_date
+                    ? Carbon::parse($equipmentTypes->created_date)->format('Y m d H:i')
+                    : 'N/A',
+                'updated_by' => $UpdatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>'
+                    : 'N/A',
+                'updated_date' => $equipmentTypes->updated_date
+                    ? Carbon::parse($equipmentTypes->updated_date)->format('Y m d H:i')
+                    : 'N/A',
+                'actions' => (function () use ($equipmentTypes) {
+                    $buttons = [];
+
+                    if (auth()->user()->can('Equipment Type Edit')) {
+                        $buttons[] = '<button class="editBtn w-45px edit-btn" data-id="' . $equipmentTypes->id . '">Edit</button>';
+                    }
+
+                    if (auth()->user()->can('Equipment Type Delete')) {
+                        $buttons[] = '<button class="deleteBtn w-45px delete-btn" data-id="' . $equipmentTypes->id . '">Delete</button>';
+                    }
+
+                    // Apply rounded classes
+                    if (count($buttons) === 1) {
+                        $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                    } elseif (count($buttons) === 2) {
+                        $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                        $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                    }
+
+                    return '<div class="btn-group btn-group-sm">' . implode('', $buttons) . '</div>';
+                })(),
             ];
         });
 
@@ -1881,18 +1900,34 @@ class EquipmentsController extends Controller
                 return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
             ->addColumn('action', function ($row) {
+                $buttons = [];
+
+                // Mark Hours
                 if (auth()->user()->can('Asset Management Authorized Equipment Edit')) {
-                    return '<div class="btn-group btn-group-sm" role="group">
-                    <button class="editBtn eq-model rounded-start w-80px"
-                        data-bs-target="#markHour"  data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>
-                    <a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
-                        <button class="blueBtn rounded-end">History</button>
-                    </a>
-                 </div>';
-                } else {
-                    return '';
+                    $buttons[] = '<button class="editBtn eq-model w-80px"
+            data-bs-target="#markHour" data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>';
                 }
+
+                // History (always visible in your example, adjust if permission-based)
+                $buttons[] = '<a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
+        <button class="blueBtn">History</button>
+    </a>';
+
+                // Apply rounded classes
+                if (count($buttons) === 1) {
+                    $buttons[0] = str_replace('">', ' rounded">', $buttons[0]);
+                } elseif (count($buttons) === 2) {
+                    $buttons[0] = str_replace('">', ' rounded-start">', $buttons[0]);
+                    $buttons[1] = str_replace('">', ' rounded-end">', $buttons[1]);
+                } elseif (count($buttons) > 2) {
+                    $buttons[0] = str_replace('">', ' rounded-start">', $buttons[0]);
+                    $buttons[count($buttons) - 1] = str_replace('">', ' rounded-end">', $buttons[count($buttons) - 1]);
+                    // middle buttons stay square
+                }
+
+                return '<div class="btn-group btn-group-sm" role="group">' . implode('', $buttons) . '</div>';
             })
+
             ->rawColumns(['action', 'attachment'])
             ->make(true);
     }

@@ -455,21 +455,31 @@ class AttendaceController extends Controller
                             <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
                         </button>';
             })
-            ->addColumn('action', function ($row) {
+        ->addColumn('action', function ($row) {
 
-                $button = '<div class="btn-group btn-group-sm" role="group">';
+    $buttons = [];
 
-                if (auth()->user()->can('Rosters / Hours Attendance Edit')) {
-                    $button .= '<button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>';
-                }
-                if (auth()->user()->can('Rosters / Hours Attendance Delete')) {
+    // Edit button
+    if (auth()->user()->can('Rosters / Hours Attendance Edit')) {
+        $buttons[] = '<button class="editBtn editAttendanceBtn w-45px" data-id="' . $row->id . '">Edit</button>';
+    }
 
-                    $button .= '<button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>';
-                }
+    // Delete button
+    if (auth()->user()->can('Rosters / Hours Attendance Delete')) {
+        $buttons[] = '<button class="deleteBtn delAttendanceBtn w-45px" data-id="' . $row->id . '">Delete</button>';
+    }
 
-                $button .= '</div>';
-                return $button;
-            })
+    // Apply rounded classes dynamically
+    if (count($buttons) === 1) {
+        $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+    } elseif (count($buttons) === 2) {
+        $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+        $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+    }
+
+    return '<div class="btn-group btn-group-sm" role="group">' . implode('', $buttons) . '</div>';
+})
+
             ->rawColumns(['attendance_info', 'action']);
 
         $result = $result->with([
