@@ -606,21 +606,37 @@
                             {
                                 data: null,
                                 render: function(data, type, row) {
-                                    let buttons = '';
+                                    let buttons = [];
 
+                                    // Edit button
                                     @can('Query Edit')
-                                        buttons +=
-                                            `<button class="editBtn editQueryModel rounded-start w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                        buttons.push(
+                                            `<button class="editBtn editQueryModel w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`
+                                            );
                                     @endcan
 
+                                    // Delete button
                                     @can('Query Delete')
-                                        buttons +=
-                                            `<button class="deleteBtn delQueryData rounded-end w-45px" data-id="${row.id}">Delete</button>`;
+                                        buttons.push(
+                                            `<button class="deleteBtn delQueryData w-45px" data-id="${row.id}">Delete</button>`
+                                            );
                                     @endcan
 
-                                    return `<div class="btn-group btn-group-sm">${buttons}</div>`;
+                                    // Apply rounded classes dynamically
+                                    if (buttons.length === 1) {
+                                        buttons[0] = buttons[0].replace('w-45px',
+                                            'w-45px rounded');
+                                    } else if (buttons.length === 2) {
+                                        buttons[0] = buttons[0].replace('w-45px',
+                                            'w-45px rounded-start');
+                                        buttons[1] = buttons[1].replace('w-45px',
+                                            'w-45px rounded-end');
+                                    }
+
+                                    return `<div class="btn-group btn-group-sm">${buttons.join('')}</div>`;
                                 }
                             }
+
                         ],
                         drawCallback: function(settings) {
                             var table = this.api();

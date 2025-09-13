@@ -176,19 +176,39 @@ class AssetsController extends Controller
             return [
                 'id' => $assettype->id,
                 'name' => $assettype->name,
-                'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $assettype->created_date ? Carbon::parse($assettype->created_date)->format('Y m d H:i') : 'N/A',
-                'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $assettype->updated_date ? Carbon::parse($assettype->updated_date)->format('Y m d H:i')  : 'N/A',
-                'actions' => '
-                        <div class="btn-group btn-group-sm">' .
-                    (auth()->user()->can('Asset Type Edit') ?
-                        '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $assettype->id . '">Edit</button>'
-                        : '') .
-                    (auth()->user()->can('Asset Type Delete') ?
-                        '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $assettype->id . '">Delete</button>'
-                        : '') .
-                    '</div>',
+                'created_by' => $CreatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>'
+                    : 'N/A',
+                'created_date' => $assettype->created_date
+                    ? Carbon::parse($assettype->created_date)->format('Y m d H:i')
+                    : 'N/A',
+                'updated_by' => $UpdatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>'
+                    : 'N/A',
+                'updated_date' => $assettype->updated_date
+                    ? Carbon::parse($assettype->updated_date)->format('Y m d H:i')
+                    : 'N/A',
+                'actions' => (function () use ($assettype) {
+                    $buttons = [];
+
+                    if (auth()->user()->can('Asset Type Edit')) {
+                        $buttons[] = '<button class="editBtn w-45px edit-btn" data-id="' . $assettype->id . '">Edit</button>';
+                    }
+
+                    if (auth()->user()->can('Asset Type Delete')) {
+                        $buttons[] = '<button class="deleteBtn w-45px delete-btn" data-id="' . $assettype->id . '">Delete</button>';
+                    }
+
+                    // Apply rounded classes
+                    if (count($buttons) === 1) {
+                        $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                    } elseif (count($buttons) === 2) {
+                        $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                        $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                    }
+
+                    return '<div class="btn-group btn-group-sm">' . implode('', $buttons) . '</div>';
+                })(),
             ];
         });
 

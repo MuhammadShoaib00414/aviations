@@ -81,14 +81,16 @@
 
                             {{ $empName ?? '' }}
                         </td>
-                        <td>{{ $attendance->created_by_time ? \Carbon\Carbon::parse($attendance->created_by_time)->format('Y-m-d H:i') : '' }}</td>
+                        <td>{{ $attendance->created_by_time ? \Carbon\Carbon::parse($attendance->created_by_time)->format('Y-m-d H:i') : '' }}
+                        </td>
                         <td>
                             @php
                                 $emp = \App\Models\HRM\Employee::where('user_id', $attendance->updated_by)->first();
                                 $empName = $emp ? $emp->name : '';
                             @endphp
                             {{ $empName }}</td>
-                        <td>{{ $attendance->updated_by_time ? \Carbon\Carbon::parse($attendance->updated_by_time)->format('Y-m-d H:i') : '' }}</td>
+                        <td>{{ $attendance->updated_by_time ? \Carbon\Carbon::parse($attendance->updated_by_time)->format('Y-m-d H:i') : '' }}
+                        </td>
                         <td class="text-center">
                             <button class="attendance-info-btn outline-0 border-0 bg-transparent"
                                 data-id="{{ $attendance->id }}">
@@ -96,18 +98,39 @@
                             </button>
                         </td>
                         <td class="text-center">
-                            <div class="btn-group btn-group-sm" role="group">
-                                @can('Attendance Edit')
-                                    <button class="editBtn editAttendanceBtn rounded-start w-45px"
-                                        data-id="{{ $attendance->id }}">Edit</button>
-                                @endcan
-                                @can('Attendance Delete')
-                                    <button class="deleteBtn delAttendanceBtn rounded-end w-45px"
-                                        data-id="{{ $attendance->id }}">Delete</button>
-                                @endcan
+                            @php
+                                $buttons = [];
 
+                                if (auth()->user()->can('Attendance Edit')) {
+                                    $buttons[] =
+                                        '<button class="editBtn editAttendanceBtn w-45px" data-id="' .
+                                        $attendance->id .
+                                        '">Edit</button>';
+                                }
+
+                                if (auth()->user()->can('Attendance Delete')) {
+                                    $buttons[] =
+                                        '<button class="deleteBtn delAttendanceBtn w-45px" data-id="' .
+                                        $attendance->id .
+                                        '">Delete</button>';
+                                }
+
+                                $count = count($buttons);
+
+                                if ($count === 1) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                                } elseif ($count === 2) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                                    $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                                }
+                            @endphp
+
+                            <div class="btn-group btn-group-sm" role="group">
+                                {!! implode('', $buttons) !!}
                             </div>
                         </td>
+
+
                     </tr>
                 @endforeach
 

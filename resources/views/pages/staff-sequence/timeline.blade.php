@@ -752,9 +752,9 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours + " hrs");
-                        $('#workingHour').text(response.working_hour + " hrs");
-                        $('#wastageTime').text(response.total_gap + " mins");
+                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
+                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
                         $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
@@ -1736,7 +1736,7 @@
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
                 $.ajax({
-                    url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                    url: "{{ url('api/view-staff-details') }}",
                     method: 'GET',
                     data: {
                         'employee_id': employee_id,
