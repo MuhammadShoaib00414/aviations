@@ -1581,7 +1581,7 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel && !$staffSequence->shift_type) {
+                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel) {
 
                     if ($roster) {
                         $airline_ids = json_decode($roster['airline_id'], true);
@@ -1598,7 +1598,7 @@ class RosterController extends Controller
                             'airport_license' => 1,
                             'airline_license' => 1,
                             'status' => 1,
-                            'type' => 1,
+                            'type' => !$staffSequence->shift_type ? 1 : 2,
                             'created_at' => now(),
                             'updated_at' => now(),
                         ]);
@@ -1610,11 +1610,11 @@ class RosterController extends Controller
                     if ($employee_id && is_null($type)) {
 
                         $rosterService = RosterService::updateOrCreate(
-                            ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
+                            ['roster_id' => $roster->id, 'flight_id' => $flight_id ?? -1, 'service_id' => $service_id ??-1],
                             [
                                 'roster_id' => $roster->id,
-                                'flight_id' => $flight_id,
-                                'service_id' => $service_id ?? 0,
+                                'flight_id' => $flight_id ?? -1,
+                                'service_id' => $service_id ?? -1,
                                 'created_at' => now(),
                                 'updated_at' => now(),
                             ]
@@ -1633,7 +1633,7 @@ class RosterController extends Controller
                             'airline_id'        => $airline_id,
                             'flight_id'         => $flight_id,
                             'airport_id'        => $airport_id,
-                            'roster_type_id'    => 1,
+                            'roster_type_id'    => !$staffSequence->shift_type ? 1 : 2,
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
                             'date'              => $formattedDate,

@@ -293,6 +293,9 @@ class StaffWatchController extends Controller
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
                                     $flight_service_type = 0;
+                                }else{
+                                    $abbr = "<b>Office Duty</b>";
+                                    $flight_service_type = 0;
                                 }
                             }
                             if ($roster_service_data->dep_service > 0) {
@@ -3010,7 +3013,7 @@ class StaffWatchController extends Controller
             });
 
         // Group by service_id
-        $groupedByService = $slas->groupBy(fn($sla) => $sla->slaService?->airlineSla?->service_id);
+        $groupedByService = $slas->groupBy('employee_id');
 
         // Find the current max row so we don’t overwrite existing rows
         $maxRow = StaffSequence::where('airport_id', $airport_id)
@@ -3024,7 +3027,6 @@ class StaffWatchController extends Controller
             // Assign the same row to all SLAs of this service
             StaffSequence::whereIn('id', $serviceSlas->pluck('id'))
                 ->update(['row' => $rowCounter]);
-
             $rowCounter++;
         }
     }
@@ -4783,7 +4785,7 @@ class StaffWatchController extends Controller
         $this->leftdataFitToSecurityServices($airportId, $date, $department, $rosterSetting);
 
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
-        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
+        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs, $roster_type);
         if ($terminal_setting) {
             $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
         }
@@ -4796,7 +4798,7 @@ class StaffWatchController extends Controller
         $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
     }
 
-    public function rearrangeRowsSequentially($airportId, $date, $department = null)
+    public function rearrangeRowsSequentially($airportId, $date, $department = null , $roster_type)
     {
         try {
             Log::info("🔧 Starting rearrangeRowsSequentially", [
@@ -4809,6 +4811,7 @@ class StaffWatchController extends Controller
             $rows = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
                 ->whereNotNull('row')
+                ->whereNull('employee_id')
                 ->where('row', '!=', 498)
                 ->when($department, function ($query) use ($department) {
                     $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
@@ -4819,6 +4822,7 @@ class StaffWatchController extends Controller
                 ->orderBy('sla_time_in')
                 ->get()
                 ->groupBy('row');
+
 
             Log::info("📊 Current row distribution", [
                 'total_rows' => $rows->count(),
@@ -4833,8 +4837,15 @@ class StaffWatchController extends Controller
                     'message' => 'No rows found to rearrange'
                 ]);
             }
-
-            $currentRowNumber = 1;
+            if($roster_type == 'bring'){
+                $maxRow = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->whereNotIn('row', [498])
+                ->max('row') ?? 0;
+                $currentRowNumber = $maxRow + 1;
+            }else{
+                $currentRowNumber = 1;
+            }
             $reassignmentLog = [];
             $rowsToUpdate = [];
 
