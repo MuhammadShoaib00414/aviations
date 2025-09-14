@@ -82,9 +82,6 @@ class StaffWatchController extends Controller
         $flights                = [];
         $response               = [];
 
-        // dd($startDate->toDateString()); 
-        // dd(Carbon::parse($startDate)->endOfDay());
-
         $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
         $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
@@ -152,31 +149,6 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
             ->get();
-        // // Sort employees by their earliest RosterServiceClient time_in (first SLA employee at top)
-        // $employees = $employees->sort(function($a, $b) use ($rosterIds) {
-        //     // Get earliest time_in for $a
-        //     $aTime = RosterServiceClient::whereIn('roster_id', $rosterIds)
-        //         ->where('employee_id', $a->id)
-        //         ->where('is_active', 1)
-        //         ->whereNull('deleted_at')
-        //         ->orderBy('time_in', 'asc')
-        //         ->value('time_in');
-        //     // Get earliest time_in for $b
-        //     $bTime = RosterServiceClient::whereIn('roster_id', $rosterIds)
-        //         ->where('employee_id', $b->id)
-        //         ->where('is_active', 1)
-        //         ->whereNull('deleted_at')
-        //         ->orderBy('time_in', 'asc')
-        //         ->value('time_in');
-        //     // If both have no time_in, keep original order
-        //     if (!$aTime && !$bTime) return 0;
-        //     // If only $a has time_in, $a comes first
-        //     if ($aTime && !$bTime) return -1;
-        //     // If only $b has time_in, $b comes first
-        //     if (!$aTime && $bTime) return 1;
-        //     // Otherwise, compare time_in
-        //     return strcmp($aTime, $bTime);
-        // })->values();
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
@@ -247,8 +219,7 @@ class StaffWatchController extends Controller
                         ->where('roster_service_events.employee_id', $employee->id)
                         ->get();
                     $roster_services = $roster_services->concat($rosterEvents)->sortBy('row')->values();
-                    // log::info($roster_services);
-                    // dd($roster_services);
+
                     if ($roster_services) {
 
                         foreach ($roster_services as $roster_service) {
@@ -273,7 +244,6 @@ class StaffWatchController extends Controller
                                     $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
                                 }
                                 $display = $this->EventsSlaBars($abbr);
-                                // dd($timein);
                                 $jsonData[] = [
                                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                     'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -333,7 +303,6 @@ class StaffWatchController extends Controller
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
-                                // dd($roster_service_data);
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
@@ -466,20 +435,8 @@ class StaffWatchController extends Controller
             }
         }
 
-
-        // dd($jsonData);
-
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id, $airline_ids);
-        // dd($sla_flights->pluck('airline_id')->toArray());
 
-
-        // $authEmployeeId = optional(Auth::user()?->employee()?->first())->id ?? null;
-        // dd(Auth::user()->id,$authEmployeeId);
-
-        // $airlines = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
-        // $sla_flights = $sla_flights->whereIn('airline_id', $airlines);
-        // dd($sla_flights, $airlines,$authEmployeeId);
-        // $department_type = $rosterSetting->department_type;
         if ($group_id) {
             $SLAs = Service::whereIn('department_id', $group_id)
                 ->pluck('id')
@@ -488,7 +445,6 @@ class StaffWatchController extends Controller
                 ->toArray();
             $sla_flights = $sla_flights->whereIn('sla_id', $SLAs);
         }
-        // dd($sla_flights);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
                 $display = 1;
