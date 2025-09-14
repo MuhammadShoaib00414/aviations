@@ -42,13 +42,12 @@ class EmployeePlanningService
                 ) as employee_id')
         )
             ->where('staff_planning_events.airport_id', $airport_id);
-            if(isset($sequences)){
-
-            $events= $events->where('staff_planning_events.row', $sequences->first()->row);
+            if(!empty($sequences)){
+                $events= $events->where('staff_planning_events.row', $sequences->first()->row);
             }
-        $events=$events->whereBetween('staff_planning_events.date', [$date, $date])
-            ->orderBy('staff_planning_events.sla_time_in')
-            ->get();
+            $events = $events->whereBetween('staff_planning_events.date', [$date, $date])
+                    ->orderBy('staff_planning_events.sla_time_in')
+                    ->get();
 
         $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
 
