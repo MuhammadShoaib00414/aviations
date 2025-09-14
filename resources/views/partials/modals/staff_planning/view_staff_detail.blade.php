@@ -272,7 +272,7 @@
                 </div>
                 @php($totaltime = timeformate(addTimes($times), false))
                 @php($totaltime = timeformate(addTimes($times), false))
-            @elseif (isset($sequence->type) && $sequence->type == 'reporting_period')
+            @elseif (isset($sequence->type) && $sequence->type == 'reporting_period' && $sequence->flight_id)
                 <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div>
                         <h5 class="mb-0">
@@ -288,7 +288,7 @@
                         <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>
-            @elseif (isset($sequence->type) && $sequence->type == 'Release_period')
+            @elseif (isset($sequence->type) && $sequence->type == 'Release_period' && $sequence->flight_id)
                 @php($PerviousTerminal = $employeePlanningService->findPreviousSla($sequences, $sequence)?->terminal_name)
                 <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div>
