@@ -7308,20 +7308,32 @@ class StaffWatchController extends Controller
         try {
             $staff_sequence = StaffSequence::where('id', $request->staff_sequence_id)
                 ->first();
+
             $duplicate = $staff_sequence->replicate();
+            // dd($staff_sequence->replicate());
+
             if ($request->filled('isNew')) {
                 if($after_row != 498){
+                    $newData = $duplicate->toArray();
                     $data = $this->addNewRow($date, $airport_id, $after_row);
-                    $duplicate->employee_id = null;
+                    $newData['row'] = $data['row'];
+                    $newData['employee_id'] = null;
+                    StaffSequence::where('row',$data['row'])->update($newData);
                     $duplicate->row = $data['row'];
                 }
                 else{
                     $duplicate->employee_id = null;
                     $duplicate->row = 498;
+                    $duplicate->save();
+
                 }
             }
-            $duplicate->is_training = $request->filled('is_training') ? true : false;
-            $duplicate->save();
+
+            if($request->filled('is_training')){
+                $duplicate->is_training = $request->filled('is_training') ? true : false;
+                $duplicate->save();
+            }
+            
 
             if($request->filled('isNew')){
                 $this->GraceperiodeSlaBar($airport_id, $date, $rosterSetting);
