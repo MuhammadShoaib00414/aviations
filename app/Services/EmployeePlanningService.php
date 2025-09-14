@@ -22,10 +22,6 @@ class EmployeePlanningService
             ->orderBy('sla_time_in')
             ->get();
 
-
-
-dd($sequences);
-
         $events = StaffPlanningEvent::select(
             'staff_planning_events.id as event_id',
             'staff_planning_events.row',
@@ -46,7 +42,7 @@ dd($sequences);
                 ) as employee_id')
         )
             ->where('staff_planning_events.airport_id', $airport_id);
-            if(isset($sequences->first()->row)){
+            if(isset($sequences)){
 
             $events= $events->where('staff_planning_events.row', $sequences->first()->row);
             }
