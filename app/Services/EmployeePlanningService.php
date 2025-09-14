@@ -24,7 +24,7 @@ class EmployeePlanningService
 
 
 
-
+dd($sequences);
 
         $events = StaffPlanningEvent::select(
             'staff_planning_events.id as event_id',
@@ -46,7 +46,7 @@ class EmployeePlanningService
                 ) as employee_id')
         )
             ->where('staff_planning_events.airport_id', $airport_id);
-            if($sequences->first()->row){
+            if(isset($sequences->first()->row)){
 
             $events= $events->where('staff_planning_events.row', $sequences->first()->row);
             }
