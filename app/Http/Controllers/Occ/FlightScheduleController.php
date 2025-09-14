@@ -75,7 +75,7 @@ class FlightScheduleController extends Controller
                     if (isset($row->UpdatedBy) && !empty($row->UpdatedBy)) {
                         $user = $row->UpdatedBy->name ?? '-';
                     } else {
-                        // $user = $row->CreatedBy->name??'-';
+                        $user = $row->CreatedBy->name??'-';
                     }
                     return $user;
                 })
@@ -116,8 +116,8 @@ class FlightScheduleController extends Controller
         $msg    = "";
         $reply  = 0;
         $data   = [];
-
         $flight_datetime_array = [];
+        $user_id = auth()->user()->id??null;
 
         DB::beginTransaction();
         try {
@@ -126,12 +126,14 @@ class FlightScheduleController extends Controller
                 $h_airports = Cache::remember('h_airports', 3600, function () {
                     return Airport::where('handling_airport', 1)->pluck('id')->toArray();
                 });
+               
+                $flightsToInsert    =   [];
+                $flightsToUpdate    =   [];
+                $sequencesToInsert  =   [];
+                $crawlerHistoryInsert       =   [];
 
                 $ifsDetails =  ImportFlightScheduleDetail::with('FlightNumber','Origin','Destination')->where('import_flight_schedule_id',$request->id)->get();
                 if (count($ifsDetails) > 0) {
-                    $flightsToInsert = [];
-                    $flightsToUpdate = [];
-                    $sequencesToInsert = [];
 
                     foreach ($ifsDetails as $key => $ifsd) {
                         $periodDays = explode(',', $ifsd->schedule_days);
@@ -202,6 +204,7 @@ class FlightScheduleController extends Controller
                                         'arrival_date'             =>   $staParse->toDateString(),
                                         'std'                      =>   $scheduled_departure_time,
                                         'sta'                      =>   $scheduled_arrival_time,
+                                        'created_by_id'            =>   $user_id,
                                         'create_type'              =>   'Upload',
                                         'creation_source'          =>   'Upload Schedule',
                                         'created_by_email'         => 2,
@@ -209,14 +212,24 @@ class FlightScheduleController extends Controller
                                         'updated_at'               => now(),
                                     ];
                                 } else {
+                                    $aircraft_type_id   =   $flightExist->aircraft_type_id;
+                                    if (!empty($ifsd->aircraft_type_id)) {
+                                        $aircraft_type_id   =   $ifsd->aircraft_type_id;
+                                    }
+
+                                    $aircraft_id   =   $flightExist->aircraft_id;
+                                    if (!empty($ifsd->aircraft_id)) {
+                                        $aircraft_id   =   $ifsd->aircraft_id;
+                                    }
+
                                     $flightsToUpdate[] = [
                                         'id'                       => $flightExist->id,
                                         'airline_id'               => $ifsd->airline_id,
                                         'master_id'                => $ifsd->flight_number_id,
                                         'flight_info'              => $ifsd?->FlightNumber?->flight_info,
                                         'flight_day'               => $flight_day,
-                                        'aircraft_type_id'         => $ifsd->aircraft_type_id,
-                                        'aircraft_id'              => $ifsd->aircraft_id,
+                                        'aircraft_type_id'         => $aircraft_type_id,
+                                        'aircraft_id'              => $aircraft_id,
                                         // 'flight_type_id'            =>  $flight_type_id,
                                         'departure_airport_id'     => $departure_airport_id,
                                         'arrival_airport_id'       => $arrival_airport_id,
@@ -227,12 +240,69 @@ class FlightScheduleController extends Controller
                                         'arrival_date'             => $staParse->toDateString(),
                                         'std'                      => $scheduled_departure_time,
                                         'sta'                      => $scheduled_arrival_time,
+                                        'status'                   => 'Active',
+                                        'updated_by_id'            => $user_id,
                                         'create_type'              => 'Upload',
                                         'creation_source'          => 'Upload Schedule',
                                         'created_by_email'         => 3,
                                         'updated_at'               => now(),
                                     ];
 
+                                    //Crawler History
+                                        $history_data   =   [];
+
+                                        if (!empty($departure_airport_id) && $flightExist->departure_airport_id != $departure_airport_id) {
+                                            $history_data['old_departure_airport_id'] =   $flightExist->departure_airport_id;
+                                            $history_data['departure_airport_id']     =   $departure_airport_id;
+                                        }
+
+                                        if (!empty($arrival_airport_id) && $flightExist->arrival_airport_id != $arrival_airport_id) {
+                                            $history_data['old_arrival_airport_id'] =   $flightExist->arrival_airport_id;
+                                            $history_data['arrival_airport_id']     =   $arrival_airport_id;
+                                        }
+
+                                        if ($flightExist->std != $scheduled_departure_time) {
+                                            $history_data['old_std'] =   $flightExist->std;
+                                            $history_data['std']     =   $scheduled_departure_time;
+                                        }
+
+                                        if ($flightExist->sta != $scheduled_arrival_time) {
+                                            $history_data['old_sta'] =   $flightExist->sta;
+                                            $history_data['sta']     =   $scheduled_arrival_time;
+                                        }
+
+                                        if ($flightExist->scheduled_departure_time != $scheduled_departure_time) {
+                                            $history_data['old_scheduled_departure_time'] =   $flightExist->scheduled_departure_time;
+                                            $history_data['scheduled_departure_time']     =   $scheduled_departure_time;
+                                        }
+
+                                        if ($flightExist->scheduled_arrival_time != $scheduled_arrival_time) {
+                                            $history_data['old_scheduled_arrival_time'] =   $flightExist->scheduled_arrival_time;
+                                            $history_data['scheduled_arrival_time']     =   $scheduled_arrival_time;
+                                        }
+
+                                        if (!empty($aircraft_type_id) && $flightExist->aircraft_type_id != $aircraft_type_id) {
+                                            $history_data['old_aircraft_type_id'] =   $flightExist->aircraft_type_id;
+                                            $history_data['aircraft_type_id']     =   $aircraft_type_id;
+                                        }
+
+                                        if (!empty($aircraft_id) && $flightExist->aircraft_id != $aircraft_id) {
+                                            $history_data['old_aircraft_id'] =   $flightExist->aircraft_id;
+                                            $history_data['aircraft_id']     =   $aircraft_id;
+                                        }
+
+                                        if ($flightExist->status != "Active") {
+                                            $history_data['old_status'] =   $flightExist->status;
+                                            $history_data['status']     =   "Active";
+                                        }
+                                        if (count($history_data) > 0) {
+                                            $history_data['flight_id'] = $flightExist->id;
+                                            $history_data['created_at'] = now();
+                                            $history_data['updated_at'] = now();
+                                            $history_data['function_name'] = "flightScheduleChangeStatus";
+                                            $crawlerHistoryInsert[] =   $history_data;
+                                        }
+                                    //Crawler History
                                 }
 
                             }
@@ -241,9 +311,9 @@ class FlightScheduleController extends Controller
                     // return (count($flightsToInsert)+count($flightsToUpdate));
                 }
 
-
                 $createdCount = 0;
                 $updatedCount = 0;
+
                 // ✅ bulk insert flights
                 if (!empty($flightsToInsert)) {
                     Flight::insert($flightsToInsert);
@@ -312,7 +382,7 @@ class FlightScheduleController extends Controller
                         [
                             'aircraft_type_id', 'aircraft_id', 'departure_airport_id', 'arrival_airport_id',
                             'flight_datetime', 'scheduled_departure_time', 'scheduled_arrival_time',
-                            'departure_date', 'arrival_date', 'std', 'sta', 'created_by_email','updated_at'
+                            'departure_date', 'arrival_date', 'std', 'sta','status','updated_by_id','created_by_email','updated_at'
                         ]
                     );
                     $updatedCount = count($flightsToUpdate);
@@ -415,11 +485,12 @@ class FlightScheduleController extends Controller
                             ]);
                         }
                     }*/
-
-
                 }
 
                 if ($createdCount > 0 || $updatedCount > 0) {
+                    foreach ($crawlerHistoryInsert as $row) {
+                        \App\Models\Admin\CrawlerHistory::create($row);
+                    }
                     $ifs->update(['status' => 'Approved']);
                     DB::commit();
                     return ajax_form_response([], true, "Flight Created Total: {$createdCount}, Updated Total: {$updatedCount}");
@@ -527,7 +598,6 @@ class FlightScheduleController extends Controller
                 }
                 
                 $ifs_total_flights = 0;
-
                 // Create import_flight_schedule for this airline
                 $importFlightSchedule = ImportFlightSchedule::create([
                     'airline_id'    => $airline->id,
@@ -562,6 +632,12 @@ class FlightScheduleController extends Controller
                             throw new \Exception("Destination Airport not found: {$destCode}");
                         }
                     // --- DESTINATION ---
+                    // --- SKIP NOT HANDLING ---
+                        $isValid = airlineHandlingAirport($airline->id, $originAirport->id, $destinationAirport->id);
+                            if (!$isValid) {
+                                continue;
+                            } 
+                    // --- SKIP NOT HANDLING ---
 
                     // --- FLIGHT NUMBER / FLIGHT INFO ---
                         $flt_no = trim($row['flt_no']);
@@ -756,7 +832,7 @@ class FlightScheduleController extends Controller
 
                     $detailsBatch[] = $detailRow;
                 } // end foreach flightRows
-
+                
                 // Insert batch (if any)
                 if (!empty($detailsBatch)) {
                     // chunk inserts to avoid huge query if file very big
@@ -808,6 +884,7 @@ class FlightScheduleController extends Controller
             return redirect()->route('occ.flightSchedule')->with('success', $msg);
         } else {
             $errMsg = !empty($errors) ? implode(' | ', $errors) : 'No data imported';
+            // dd($errMsg);
             return redirect()->back()->with('error', $errMsg)->withInput();
         }
     }
