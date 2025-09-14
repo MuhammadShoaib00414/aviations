@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\EmployeeAuthorizedAirline;
 use App\Models\EmployeeAuthorizedAirport;
 use App\Models\HRM\Employee;
+use App\Models\HRM\StaffAirlineSla;
 
 class EmployeePermissionService
 {
@@ -37,5 +38,13 @@ class EmployeePermissionService
             return [];
         }
         return [];
+    }
+
+    public function getAuthorizedSLA($employeeId, $airlineId, $airport)
+    {
+
+        $AuthorizedSLAs = StaffAirlineSla::where('staff_id', $employeeId)->where('airline_id', $airlineId)->where('airport_id', $airport)->where('deleted_at', null)->get();
+
+        return $AuthorizedSLAs;
     }
 }

@@ -136,20 +136,25 @@ class AirlineLibraryController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.edit-airline-library', $row->id);
-
-                    $buttons = '';
-
+                    $buttons = [];
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Detail Library Edit')) {
-                        $buttons .= '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                        $buttons[] = '<button class="editBtn w-45px" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
                     }
-
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Detail Library Delete')) {
-                        $buttons .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $buttons[] = '<button class="deleteBtn w-45px" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
-
-                    return $buttons;
+                    // Apply rounded rules
+                    if (count($buttons) === 1) {
+                        // Only one button → full rounded
+                        $buttons[0] = str_replace('class="', 'class="rounded ', $buttons[0]);
+                    } elseif (count($buttons) > 1) {
+                        // Multiple → first rounded-start, last rounded-end
+                        $buttons[0] = str_replace('class="', 'class="rounded-start ', $buttons[0]);
+                        $buttons[count($buttons) - 1] = str_replace('class="', 'class="rounded-end ', $buttons[count($buttons) - 1]);
+                    }
+                    return implode('', $buttons);
                 })
                 ->rawColumns(['actions'])
                 ->make(true);
@@ -845,7 +850,7 @@ class AirlineLibraryController extends Controller
             $employees = Employee::whereIn('user_id', $readAndSign)->pluck('name')->toArray();
         }
 
-        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id',$AuthEmployeeAirportIds)->pluck('location_id')->toArray();
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->whereIn('location_id', $AuthEmployeeAirportIds)->pluck('location_id')->toArray();
         $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
 
         $createdBy = $library->created_by_user;

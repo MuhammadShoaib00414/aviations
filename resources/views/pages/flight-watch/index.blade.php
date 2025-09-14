@@ -1616,12 +1616,14 @@
                 $("#auto_schedule_submit_btn").attr('disabled', true);
                 $("#auto_schedule_submit_btn").text('Wait...');
                 var auto_schedule = $("#auto_schedule_field").val();
+                var timezone_as = $("#timezone_as").val();
                 if(auto_schedule){
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('flight-watch.autoSchedule') }}",
                         data: {
                             auto_schedule: auto_schedule,
+                            timezone_as: timezone_as,
                         },
                         success: function(data) {
                             if (data.status == false) {
@@ -1733,8 +1735,7 @@
                         url: "{{ route('flight-watch.addFlightFromPopup') }}",
                         data: form_fields,
                         success: function(data) {
-                            console.log(data);
-                            {{-- if (data.status == false) {
+                            if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     if (typeof renderFlasher === 'function') {
                                         renderFlasher('error', 'Failed', data.message);
@@ -1754,7 +1755,7 @@
                                 } else {
                                     toastr.success("", data.message, "");
                                 }
-                            } --}}
+                            }
 
                             $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                             $(".manualCreatedMainSubmitBtn").text('Submit');
@@ -1944,6 +1945,13 @@
                                     self.closest(".mc-multiple-rows")
                                         .find('select[name="aircraft_id_main[]"]')
                                         .val(response.aircraft_id)
+                                        .trigger("change");
+                                }
+
+                                if(response.flight_type_id > 0){
+                                    self.closest(".mc-multiple-rows")
+                                        .find('select[name="svc_type_main[]"]')
+                                        .val(response.flight_type_id)
                                         .trigger("change");
                                 }
                             } else {
@@ -2397,7 +2405,6 @@
 
                     let from = $(this).find('input[name="from_ms[]"]').val();
                     let to   = $(this).find('input[name="to_ms[]"]').val();
-                    {{-- let period = $(this).find('select[name="period[]"]').val(); --}}
                     let std  = $(this).find('input[name="std_ms[]"]').val();
                     let sta  = $(this).find('input[name="sta_ms[]"]').val();
 

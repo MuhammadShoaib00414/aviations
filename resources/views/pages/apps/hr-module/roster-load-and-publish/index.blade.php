@@ -208,25 +208,68 @@
                                 <td>{{ $roster['published_date'] }}</td>
                                 <td class="text-center ">
                                     <div class="btn-group btn-group-sm">
+                                        @php
+                                            $buttons = [];
+                                        @endphp
+
                                         @if ($roster['status'] == 0)
-                                            <!-- Draft roster - show Publish button -->
-                                            <button class="editBtn rounded publish-btn"
-                                                data-id="{{ $roster['encrypted_id'] }}">Publish</button>
-                                            <button
-                                                class="submitButton-orange w-60px align-items-center custom-padding text-white">Draft</button>
+                                            <!-- Draft roster -->
+                                            @php
+                                                $buttons[] =
+                                                    '<button class="editBtn rounded publish-btn" data-id="' .
+                                                    $roster['encrypted_id'] .
+                                                    '">Publish</button>';
+                                                $buttons[] =
+                                                    '<button class="submitButton-orange w-60px align-items-center custom-padding text-white">Draft</button>';
+                                            @endphp
                                         @else
-                                            <!-- Published roster - show View and Delete buttons -->
+                                            <!-- Published roster -->
                                             @can('Load And Publish View')
-                                                <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
-                                                    target="_blank"><button
-                                                        class="greenBtn w-50px rounded-start">View</button></a>
+                                                @php
+                                                    $buttons[] =
+                                                        '<a href="' .
+                                                        url('roster-load-and-publish?key=' . $roster['encrypted_id']) .
+                                                        '" target="_blank">
+                    <button class="greenBtn w-50px text-center">View</button>
+                </a>';
+                                                @endphp
                                             @endcan
+
                                             @can('Load And Publish Delete')
-                                                <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
-                                                    data-id="{{ $roster['encrypted_id'] }}">Delete</button>
+                                                @php
+                                                    $buttons[] =
+                                                        '<button class="deleteBtn w-50px custom-padding delete-btn" data-id="' .
+                                                        $roster['encrypted_id'] .
+                                                        '">Delete</button>';
+                                                @endphp
                                             @endcan
                                         @endif
+
+                                        @php
+                                            // Apply rounded classes dynamically
+                                            $count = count($buttons);
+                                            if ($count === 1) {
+                                                $buttons[0] = str_replace('w-50px', 'w-50px rounded', $buttons[0]);
+                                                $buttons[0] = str_replace('w-60px', 'w-60px rounded', $buttons[0]);
+                                            } elseif ($count === 2) {
+                                                $buttons[0] = str_replace(
+                                                    'w-50px',
+                                                    'w-50px rounded-start',
+                                                    $buttons[0],
+                                                );
+                                                $buttons[0] = str_replace(
+                                                    'w-60px',
+                                                    'w-60px rounded-start',
+                                                    $buttons[0],
+                                                );
+                                                $buttons[1] = str_replace('w-50px', 'w-50px rounded-end', $buttons[1]);
+                                                $buttons[1] = str_replace('w-60px', 'w-60px rounded-end', $buttons[1]);
+                                            }
+                                        @endphp
+
+                                        {!! implode('', $buttons) !!}
                                     </div>
+
                                 </td>
                             </tr>
                         @endforeach

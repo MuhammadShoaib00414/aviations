@@ -3859,6 +3859,8 @@ class StaffController extends Controller
             ->where('employee_id', $employee->id)
             ->get();
 
+        $employeePermissionService = $this->employeePermissionService;
+
 
         return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
             compact(
@@ -3907,6 +3909,7 @@ class StaffController extends Controller
                 'employeeFirstPriorityAirlineAirport',
                 'employeeSecondPriorityAirlineAirport',
                 'employeeThirdPriorityAirlineAirport',
+                'employeePermissionService',
             )
             //
 

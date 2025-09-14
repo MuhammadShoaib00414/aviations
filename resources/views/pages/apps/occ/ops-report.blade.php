@@ -351,7 +351,7 @@
                     <th rowspan="2" class="px-4 align-middle">ATA</th>
                     <th rowspan="2" class="px-4 align-middle">TDN</th>
                     <th rowspan="2" class="px-4 align-middle">DEP</th>
-                    
+
                 </tr>
                 <tr>
                     <th class="px-4 align-middle">Code</th>
@@ -800,6 +800,12 @@ ${year}
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                info: true,
+                language: {
+                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                    infoEmpty: "No Flights Available",
+                    infoFiltered: "(filtered from _MAX_ total flights)"
+                },
                 fixedHeader: true,
                 scrollX: true, // Enable horizontal scrolling
                 fixedColumns: {
@@ -918,7 +924,7 @@ ${year}
                         data: 'dep',
                         name: 'dep'
                     },
-                    
+
                 ],
                 order: [
                     [0, 'desc']

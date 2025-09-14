@@ -775,16 +775,23 @@
 
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val();
+                                let rowId = $(this).attr('id');
+                                let airport_id = $('#airport').find(":selected").val();
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
-                                    let airport_id = $('#airport').find(":selected").val()
+                                    
 
                                     $.ajax({
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
+                                            'after_row' : rowId,
+                                            'date' : date,
+                                            'airport_id' : airport_id,
+                                            'isNew' : 1,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1273,8 +1280,8 @@
                             let fromItemPayLoad = {
                                 isLineItem: isLineItem,
                                 isSidebarItem: isSidebarItem,
-                                employee_id: dataId,
-                                line_id: selectedIds[(selectedIds.length - 1)]
+                                employee_id: selectedIds[(selectedIds.length - 1)],
+                                line_id: dataId
                             }
 
                             let payload = {
@@ -1375,63 +1382,63 @@
 
                     }
 
-                    if (key === "delete") {
-                        let row = $(this).attr('data-id');
-                        let date = $('.dateFilter').val();
-                        let airport_id = $('#airport').find(":selected").val();
-                        $.ajax({
-                            url: "{{ url('api/staff-sequence/delete-row') }}",
-                            method: 'GET',
-                            data: {
-                                'row': row,
-                                'date': date,
-                                'airport_id': airport_id,
-                            },
-                            success: function(data) {
-                                if (data.success) {
-                                    var inputDate = $(".dateFilter").val();
-                                    var airlines = '';
-                                    var airport = jQuery('#airport').val();
-                                    customMethod(inputDate, airlines, airport);
-                                    $('#loader').hide();
-                                    renderFlasher(
-                                        'success',
-                                        'Success',
-                                        "Row Delete successfully."
-                                    );
-                                    // toastr.success("Success", "Row Delete successfully.", 'Success');
-                                    resetSequenceClipboard();
-                                } else {
-                                    renderFlasher(
-                                        'error',
-                                        'Error',
-                                        "Not Allowed To Delete."
-                                    );
-                                    // toastr.error("Error", "Not Allowed To Delete.", 'Error');
-                                    resetSequenceClipboard();
+                    // if (key === "delete") {
+                    //     let row = $(this).attr('data-id');
+                    //     let date = $('.dateFilter').val();
+                    //     let airport_id = $('#airport').find(":selected").val();
+                    //     $.ajax({
+                    //         url: "{{ url('api/staff-sequence/delete-row') }}",
+                    //         method: 'GET',
+                    //         data: {
+                    //             'row': row,
+                    //             'date': date,
+                    //             'airport_id': airport_id,
+                    //         },
+                    //         success: function(data) {
+                    //             if (data.success) {
+                    //                 var inputDate = $(".dateFilter").val();
+                    //                 var airlines = '';
+                    //                 var airport = jQuery('#airport').val();
+                    //                 customMethod(inputDate, airlines, airport);
+                    //                 $('#loader').hide();
+                    //                 renderFlasher(
+                    //                     'success',
+                    //                     'Success',
+                    //                     "Row Delete successfully."
+                    //                 );
+                    //                 // toastr.success("Success", "Row Delete successfully.", 'Success');
+                    //                 resetSequenceClipboard();
+                    //             } else {
+                    //                 renderFlasher(
+                    //                     'error',
+                    //                     'Error',
+                    //                     "Not Allowed To Delete."
+                    //                 );
+                    //                 // toastr.error("Error", "Not Allowed To Delete.", 'Error');
+                    //                 resetSequenceClipboard();
 
-                                }
-                            },
-                            error: function(xhr, status, error) {
-                                $('#loader').hide();
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to add Flight No ";
-                                renderFlasher(
-                                    'error',
-                                    'Error',
-                                    errorMessage
-                                );
-                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                resetSequenceClipboard();
-                            }
-                        });
-                    }
+                    //             }
+                    //         },
+                    //         error: function(xhr, status, error) {
+                    //             $('#loader').hide();
+                    //             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                    //                 .responseJSON.message : "Failed to add Flight No ";
+                    //             renderFlasher(
+                    //                 'error',
+                    //                 'Error',
+                    //                 errorMessage
+                    //             );
+                    //             // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    //             resetSequenceClipboard();
+                    //         }
+                    //     });
+                    // }
                 },
                 items: {
-                    "delete": {
-                        name: "Delete Row",
-                        icon: "add"
-                    },
+                    // "delete": {
+                    //     name: "Delete Row",
+                    //     icon: "add"
+                    // },
                     "cut": {
                         name: "Cut",
                         icon: "paste"
@@ -1718,6 +1725,9 @@
                             }
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val();
+                                let rowId = $(this).attr('id');
+                                let airport_id = $('#airport').find(":selected").val();
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
@@ -1727,7 +1737,12 @@
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
-                                            'staff_sequence_id': staff_sequence_id,
+                                           'staff_sequence_id': staff_sequence_id,
+                                           'after_row' : rowId,
+                                           'date' : date,
+                                           'airport_id' : airport_id,
+                                           'isNew' : 1,
+                                            
                                         },
                                         success: function(data) {
                                             $('#loader').hide();

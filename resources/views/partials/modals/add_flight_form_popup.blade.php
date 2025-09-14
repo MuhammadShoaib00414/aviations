@@ -230,12 +230,21 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <div class="col-sm-12" style="text-align: right;">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center float-end me-0" id="auto_schedule_submit_btn">
-                                    <span class="indicator-label">Submit</span>
-                                    <i class="fa-save fa-solid"></i>
-                                </button>
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="flex-grow-1 text-center">
+                                    <select class="fs-8 h-25px input rounded timezone-sb" id="timezone_as" name="timezone_as">
+                                        <option selected value="local">Local</option>
+                                        <option value="utc">UTC</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center float-end me-0" id="auto_schedule_submit_btn">
+                                        <span class="indicator-label">Submit</span>
+                                        <i class="fa-save fa-solid"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </form>

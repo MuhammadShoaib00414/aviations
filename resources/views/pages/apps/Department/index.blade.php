@@ -257,46 +257,109 @@
 
                                         </td>
                                         <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sx" role="group"
-                                                aria-label="Basic example">
+                                      @php
+    // Collect all buttons that will be rendered
+    $buttons = [];
 
-                                                @can('Department Organization View')
-                                                    <a target="_blank"
-                                                        href="{{ url('organisation-hierarchy?department_id=' . $department->id) }}">
-                                                        <button type="button"
-                                                            class="blueBtn h-25px rounded-start">Organisation</button>
-                                                    </a>
-                                                @endcan
-                                                @can('Department Edit')
-                                                    <button type="button" class="editBtn depEditBtn h-25px w-65px"
-                                                        data-id="{{ $department->id }}">Edit</button>
-                                                @endcan
-                                                @if ($department->sub_department)
-                                                    <button type="button" class="bg-primary-active text-white border-0"
-                                                        data-bs-toggle="modal" data-bs-target="#subDepartment"
-                                                        data-department-id="{{ $department->id }}">Sub-Department</button>
-                                                @endif
-                                                @can('Department Position View')
-                                                    <a href="{{ url('positions-department/' . $department->id) }}">
-                                                        <button type="button"
-                                                            class="greenBtn h-25px w-65px">Positions</button>
-                                                    </a>
-                                                @endcan
-                                                @can('Department Delete')
-                                                    <form method="POST"
-                                                        action="{{ route('admin.departments.destroy', $department->id) }}"
-                                                        onsubmit="return confirm('Are you sure you want to delete department {{ $department->name }}?');"
-                                                        style="display:inline;">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit"
-                                                            class="deleteBtn h-25px rounded-end w-65px">Delete</button>
-                                                    </form>
-                                                @endcan
+    if(auth()->user()->can('Department Organization View')) {
+        $buttons[] = [
+            'type' => 'link',
+            'href' => url('organisation-hierarchy?department_id=' . $department->id),
+            'label' => 'Organisation',
+            'class' => 'blueBtn h-25px'
+        ];
+    }
 
-                                            </div>
-                                        </td>
+    if(auth()->user()->can('Department Edit')) {
+        $buttons[] = [
+            'type' => 'button',
+            'label' => 'Edit',
+            'class' => 'editBtn depEditBtn h-25px w-65px',
+            'attributes' => ['data-id' => $department->id]
+        ];
+    }
+
+    if($department->sub_department) {
+        $buttons[] = [
+            'type' => 'button',
+            'label' => 'Sub-Department',
+            'class' => 'bg-primary-active text-white border-0',
+            'attributes' => [
+                'data-bs-toggle' => 'modal',
+                'data-bs-target' => '#subDepartment',
+                'data-department-id' => $department->id
+            ]
+        ];
+    }
+
+    if(auth()->user()->can('Department Position View')) {
+        $buttons[] = [
+            'type' => 'link',
+            'href' => url('positions-department/' . $department->id),
+            'label' => 'Positions',
+            'class' => 'greenBtn h-25px w-65px'
+        ];
+    }
+
+    if(auth()->user()->can('Department Delete')) {
+        $buttons[] = [
+            'type' => 'form',
+            'action' => route('admin.departments.destroy', $department->id),
+            'label' => 'Delete',
+            'class' => 'deleteBtn h-25px w-65px',
+            'method' => 'DELETE',
+            'confirm' => "Are you sure you want to delete department {$department->name}?"
+        ];
+    }
+@endphp
+
+<td class="text-center">
+    <div class="btn-group btn-group-sx" role="group">
+        @foreach($buttons as $index => $btn)
+            @php
+                // Determine rounding class
+                $count = count($buttons);
+                if($count === 1){
+                    $roundClass = 'rounded';
+                } elseif($index === 0){
+                    $roundClass = 'rounded-start';
+                } elseif($index === $count - 1){
+                    $roundClass = 'rounded-end';
+                } else {
+                    $roundClass = '';
+                }
+
+                $btnClass = trim($btn['class'] . ' ' . $roundClass);
+            @endphp
+
+            @if($btn['type'] === 'link')
+                <a @if(isset($btn['href'])) href="{{ $btn['href'] }}" @endif target="_blank">
+                    <button type="button" class="{{ $btnClass }}">
+                        {{ $btn['label'] }}
+                    </button>
+                </a>
+            @elseif($btn['type'] === 'button')
+                <button type="button" class="{{ $btnClass }}"
+                    @if(isset($btn['attributes']))
+                        @foreach($btn['attributes'] as $attr => $val)
+                            {{ $attr }}="{{ $val }}"
+                        @endforeach
+                    @endif
+                >
+                    {{ $btn['label'] }}
+                </button>
+            @elseif($btn['type'] === 'form')
+                <form method="POST" action="{{ $btn['action'] }}" style="display:inline;"
+                      onsubmit="return confirm('{{ $btn['confirm'] }}');">
+                    @csrf
+                    @method($btn['method'] ?? 'POST')
+                    <button type="submit" class="{{ $btnClass }}">{{ $btn['label'] }}</button>
+                </form>
+            @endif
+        @endforeach
+    </div>
+</td>
+
                                         <form
                                             action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
                                             method="POST">

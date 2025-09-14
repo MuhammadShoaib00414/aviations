@@ -70,26 +70,46 @@
                             <div class="h-25px w-25px" style="background-color: {{ $leavetype->color }};"></div>
                         </td>
                         <td class="Action text-center">
-                            <span>
-                                <div class="btn-group btn-group-sx">
-                                    @can('Leave Type Edit')
-                                        <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
-                                            data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                    @endcan
+                            @php
+                                $buttons = [];
 
-                                    @can('Leave Type Delete')
-                                        <form action="{{ route('hr.leave-type-delete', $leavetype->id) }}" method="POST"
-                                            class="d-inline"
-                                            onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
-                                            @csrf
-                                            @method('GET')
-                                            <button type="submit" class="deleteBtn rounded-end">Delete</button>
-                                        </form>
-                                    @endcan
+                                if (auth()->user()->can('Leave Type Edit')) {
+                                    $buttons[] =
+                                        '<button type="button" class="editBtn w-45px" data-bs-toggle="modal" data-bs-target="#editLeaveType' .
+                                        $leavetype->id .
+                                        '">Edit</button>';
+                                }
 
-                                </div>
-                            </span>
+                                if (auth()->user()->can('Leave Type Delete')) {
+                                    $buttons[] =
+                                        '<form action="' .
+                                        route('hr.leave-type-delete', $leavetype->id) .
+                                        '" method="POST" class="d-inline" onsubmit="return confirm(\'Are you sure you want to delete leave type: ' .
+                                        $leavetype->title .
+                                        '?\');">
+                ' .
+                                        csrf_field() .
+                                        method_field('GET') .
+                                        '
+                <button type="submit" class="deleteBtn w-45px">Delete</button>
+            </form>';
+                                }
+
+                                $count = count($buttons);
+
+                                if ($count === 1) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                                } elseif ($count === 2) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                                    $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                                }
+                            @endphp
+
+                            <div class="btn-group btn-group-sx">
+                                {!! implode('', $buttons) !!}
+                            </div>
                         </td>
+
                     </tr>
 
 
@@ -134,8 +154,8 @@
                                             <div class="col-sm-12 d-flex mt-7 mb-4">
                                                 <label class="w-175px">Color</label>
                                                 <div class="input-group w-75">
-                                                    <input type="color" name="color" id="color" class="p-0 border-0"
-                                                        value="{{ $leavetype->color }}">
+                                                    <input type="color" name="color" id="color"
+                                                        class="p-0 border-0" value="{{ $leavetype->color }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -201,7 +221,8 @@
 
                     <div class="modal-footer py-4">
                         <button type="submit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i class="fa-save fa-solid"></i></button>
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i
+                                class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
@@ -268,14 +289,14 @@
                     ],
                     fixedHeader: true,
                     scrollX: true, // Enable horizontal scrolling
-                      drawCallback: function(settings) {
-                            var table = this.api();
-                            table.column(0, {
-                                order: 'applied'
-                            }).nodes().each(function(cell, i) {
-                                cell.innerHTML = i + 1;
-                            });
-                        }
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
 
                 // Export to CSV

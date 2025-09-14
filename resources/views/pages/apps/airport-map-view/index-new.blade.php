@@ -183,6 +183,7 @@
                             }
 
                             function navigateToDate(date) {
+                                // Update URL without page reload
                                 let currentUrl = window.location.href;
                                 let url = new URL(currentUrl);
                                 const flight_id = url.searchParams.get('flight_id');
@@ -194,7 +195,11 @@
                                     url.searchParams.set('flight_id', flight_id);
                                 }
 
-                                window.location.href = url.toString();
+                                // Update URL in browser without reload
+                                window.history.pushState({}, '', url.toString());
+
+                                // Load map data for the new date
+                                loadMapDataForDate(date);
                             }
                         });
                     </script>
@@ -294,6 +299,7 @@
                         }
 
                         function navigateToDate(date) {
+                            // Update URL without page reload
                             let currentUrl = window.location.href;
                             let url = new URL(currentUrl);
                             const flight_id = url.searchParams.get('flight_id');
@@ -305,7 +311,11 @@
                                 url.searchParams.set('flight_id', flight_id);
                             }
 
-                            window.location.href = url.toString();
+                            // Update URL in browser without reload
+                            window.history.pushState({}, '', url.toString());
+
+                            // Load map data for the new date
+                            loadMapDataForDate(date);
                         }
                     });
                 </script>
@@ -429,6 +439,10 @@
                         name: 'timeline_item',
                         orderable: false,
                         searchable: true
+                    }, {
+                        data: '_match',   // helper column
+                        visible: false,   // hidden
+                        defaultContent: 0
                     }],
                     columnDefs: [{
                         targets: 0,
@@ -442,12 +456,18 @@
                                 // Extract all text content
                                 let text = div.textContent || div.innerText || '';
 
+                                // Debug: Log the raw HTML and text for EC flights
+                                if (text.includes('EC')) {
+                                    // console.log('Raw HTML for EC flight:', data);
+                                    // console.log('Extracted text for EC flight:', text);
+                                }
+
                                 // Extract specific flight-related information
                                 let flightInfo = '';
 
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fw-bold, img[alt], .text-dark');
+                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
                                 airlineCodes.forEach(function(element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
@@ -462,6 +482,10 @@
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
+
+                                // Also get all text content from the entire div to ensure we don't miss anything
+                                let allText = div.textContent || div.innerText || '';
+                                flightInfo += ' ' + allText;
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
@@ -480,7 +504,19 @@
                                     .trim()
                                     .toUpperCase(); // Convert to uppercase for case-insensitive search
 
-                                return searchText;
+                                // Remove duplicate text that might have been added multiple times
+                                let words = searchText.split(' ');
+                                let uniqueWords = [...new Set(words)];
+                                searchText = uniqueWords.join(' ');
+
+                                // Debug logging to help troubleshoot search issues
+                                if (searchText.includes('EC')) {
+                                    // console.log('EC flight found in search text:', searchText);
+                                    // console.log('Original HTML data:', data);
+                                }
+
+                                // Ensure we return a clean searchable text
+                                return searchText || '';
                             }
                             return data;
                         }
@@ -490,7 +526,7 @@
                     searching: true,
                     order: [],
                     search: {
-                        smart: true,
+                        smart: false,
                         regex: false,
                         caseInsensitive: true
                     },
@@ -523,6 +559,10 @@
                         name: 'timeline_item',
                         orderable: false,
                         searchable: true
+                    }, {
+                        data: '_match',   // helper column
+                        visible: false,   // hidden
+                        defaultContent: 0
                     }],
                     columnDefs: [{
                         targets: 0,
@@ -536,12 +576,18 @@
                                 // Extract all text content
                                 let text = div.textContent || div.innerText || '';
 
+                                // Debug: Log the raw HTML and text for EC flights
+                                if (text.includes('EC')) {
+                                    // console.log('Raw HTML for EC flight:', data);
+                                    // console.log('Extracted text for EC flight:', text);
+                                }
+
                                 // Extract specific flight-related information
                                 let flightInfo = '';
 
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fw-bold, img[alt], .text-dark');
+                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
                                 airlineCodes.forEach(function(element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
@@ -556,6 +602,10 @@
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
+
+                                // Also get all text content from the entire div to ensure we don't miss anything
+                                let allText = div.textContent || div.innerText || '';
+                                flightInfo += ' ' + allText;
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
@@ -574,7 +624,19 @@
                                     .trim()
                                     .toUpperCase(); // Convert to uppercase for case-insensitive search
 
-                                return searchText;
+                                // Remove duplicate text that might have been added multiple times
+                                let words = searchText.split(' ');
+                                let uniqueWords = [...new Set(words)];
+                                searchText = uniqueWords.join(' ');
+
+                                // Debug logging to help troubleshoot search issues
+                                if (searchText.includes('EC')) {
+                                    // console.log('EC flight found in search text:', searchText);
+                                    // console.log('Original HTML data:', data);
+                                }
+
+                                // Ensure we return a clean searchable text
+                                return searchText || '';
                             }
                             return data;
                         }
@@ -584,7 +646,7 @@
                     searching: true,
                     order: [],
                     search: {
-                        smart: true,
+                        smart: false,
                         regex: false,
                         caseInsensitive: true
                     },
@@ -615,6 +677,10 @@
                         name: 'timeline_item',
                         orderable: false,
                         searchable: true
+                    }, {
+                        data: '_match',   // helper column
+                        visible: false,   // hidden
+                        defaultContent: 0
                     }],
                     columnDefs: [{
                         targets: 0, // timeline_item column
@@ -655,6 +721,10 @@
                         name: 'timeline_item',
                         orderable: false,
                         searchable: true
+                    }, {
+                        data: '_match',   // helper column
+                        visible: false,   // hidden
+                        defaultContent: 0
                     }],
                     columnDefs: [{
                         targets: 0, // timeline_item column
@@ -775,22 +845,95 @@
                 depFlightsTable.clear();
                 depFlightsTable.rows.add(data.departure_flights);
                 var searchValue = $("#searchAllFlights").val();
-                depFlightsTable.search(searchValue).draw();
+                
+                // Apply Flight Comms search pattern if there's a search value
+                if (searchValue) {
+                    let val = searchValue.toLowerCase().trim();
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+                    
+                    depFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+                        rowData._match = isMatch ? 1 : 0;
+                        this.data(rowData);
+                    });
+                    depFlightsTable.column(1).search("1").draw();
+                } else {
+                    depFlightsTable.column(1).search('').draw();
+                }
 
                 arrTotalRecords = data.arrival_flights.length;
                 arrFlightsTable.clear();
                 arrFlightsTable.rows.add(data.arrival_flights);
-                arrFlightsTable.search(searchValue).draw();
+                
+                if (searchValue) {
+                    let val = searchValue.toLowerCase().trim();
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+                    
+                    arrFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+                        rowData._match = isMatch ? 1 : 0;
+                        this.data(rowData);
+                    });
+                    arrFlightsTable.column(1).search("1").draw();
+                } else {
+                    arrFlightsTable.column(1).search('').draw();
+                }
 
                 allTotalRecords = data.all_flights.length;
                 allFlightsTable.clear();
                 allFlightsTable.rows.add(data.all_flights);
-                allFlightsTable.search(searchValue).draw();
+                
+                if (searchValue) {
+                    let val = searchValue.toLowerCase().trim();
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+                    
+                    allFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+                        rowData._match = isMatch ? 1 : 0;
+                        this.data(rowData);
+                    });
+                    allFlightsTable.column(1).search("1").draw();
+                } else {
+                    allFlightsTable.column(1).search('').draw();
+                }
 
                 cancelledTotalRecords = data.cancelled_flights.length;
                 cancelledFlightsTable.clear();
                 cancelledFlightsTable.rows.add(data.cancelled_flights);
-                cancelledFlightsTable.search(searchValue).draw();
+                
+                if (searchValue) {
+                    let val = searchValue.toLowerCase().trim();
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+                    
+                    cancelledFlightsTable.rows().every(function () {
+                        let rowData = this.data();
+                        let cellText = (rowData.timeline_item || '').toLowerCase();
+                        let isMatch = words.length === 0 || words.every(word => {
+                            let regex = new RegExp("\\b" + word + "\\b", "i");
+                            return regex.test(cellText);
+                        });
+                        rowData._match = isMatch ? 1 : 0;
+                        this.data(rowData);
+                    });
+                    cancelledFlightsTable.column(1).search("1").draw();
+                } else {
+                    cancelledFlightsTable.column(1).search('').draw();
+                }
             }
 
             $(document).ready(function() {
@@ -818,10 +961,18 @@
                         // Clear search when closing
                         $searchInput.val('');
                         // Reset all tables
-                        if (depFlightsTable) depFlightsTable.search('').draw();
-                        if (arrFlightsTable) arrFlightsTable.search('').draw();
-                        if (allFlightsTable) allFlightsTable.search('').draw();
-                        if (cancelledFlightsTable) cancelledFlightsTable.search('').draw();
+                        if (depFlightsTable) {
+                            depFlightsTable.column(1).search('').draw();
+                        }
+                        if (arrFlightsTable) {
+                            arrFlightsTable.column(1).search('').draw();
+                        }
+                        if (allFlightsTable) {
+                            allFlightsTable.column(1).search('').draw();
+                        }
+                        if (cancelledFlightsTable) {
+                            cancelledFlightsTable.column(1).search('').draw();
+                        }
                     } else {
                         $searchContainer.removeClass('d-none');
                         // Focus the search input
@@ -852,15 +1003,82 @@
                     e.stopPropagation();
                 });
 
-                // Handle search input
-                $searchInput.on('keyup', function() {
-                    const searchValue = $(this).val();
-
-                    // Apply search to all tables
-                    if (depFlightsTable) depFlightsTable.search(searchValue).draw();
-                    if (arrFlightsTable) arrFlightsTable.search(searchValue).draw();
-                    if (allFlightsTable) allFlightsTable.search(searchValue).draw();
-                    if (cancelledFlightsTable) cancelledFlightsTable.search(searchValue).draw();
+                // Flight Comms search pattern - efficient word-based matching
+                $searchInput.on('input', function() {
+                    let val = $(this).val().toLowerCase().trim();
+                    
+                    // Split input into words by space
+                    let words = val.split(/\s+/).filter(w => w.length > 0);
+                    
+                    // Apply search to all tables using Flight Comms pattern
+                    if (depFlightsTable) {
+                        depFlightsTable.rows().every(function () {
+                            let rowData = this.data();
+                            let cellText = (rowData.timeline_item || '').toLowerCase();
+                            
+                            // Check if ALL words exist as whole words
+                            let isMatch = words.length === 0 || words.every(word => {
+                                let regex = new RegExp("\\b" + word + "\\b", "i");
+                                return regex.test(cellText);
+                            });
+                            
+                            rowData._match = isMatch ? 1 : 0;
+                            this.data(rowData);
+                        });
+                        
+                        depFlightsTable.column(1).search("1").draw();
+                    }
+                    
+                    if (arrFlightsTable) {
+                        arrFlightsTable.rows().every(function () {
+                            let rowData = this.data();
+                            let cellText = (rowData.timeline_item || '').toLowerCase();
+                            
+                            let isMatch = words.length === 0 || words.every(word => {
+                                let regex = new RegExp("\\b" + word + "\\b", "i");
+                                return regex.test(cellText);
+                            });
+                            
+                            rowData._match = isMatch ? 1 : 0;
+                            this.data(rowData);
+                        });
+                        
+                        arrFlightsTable.column(1).search("1").draw();
+                    }
+                    
+                    if (allFlightsTable) {
+                        allFlightsTable.rows().every(function () {
+                            let rowData = this.data();
+                            let cellText = (rowData.timeline_item || '').toLowerCase();
+                            
+                            let isMatch = words.length === 0 || words.every(word => {
+                                let regex = new RegExp("\\b" + word + "\\b", "i");
+                                return regex.test(cellText);
+                            });
+                            
+                            rowData._match = isMatch ? 1 : 0;
+                            this.data(rowData);
+                        });
+                        
+                        allFlightsTable.column(1).search("1").draw();
+                    }
+                    
+                    if (cancelledFlightsTable) {
+                        cancelledFlightsTable.rows().every(function () {
+                            let rowData = this.data();
+                            let cellText = (rowData.timeline_item || '').toLowerCase();
+                            
+                            let isMatch = words.length === 0 || words.every(word => {
+                                let regex = new RegExp("\\b" + word + "\\b", "i");
+                                return regex.test(cellText);
+                            });
+                            
+                            rowData._match = isMatch ? 1 : 0;
+                            this.data(rowData);
+                        });
+                        
+                        cancelledFlightsTable.column(1).search("1").draw();
+                    }
                 });
 
                 // ESC closes search
@@ -870,10 +1088,18 @@
                         // Clear search when closing
                         $searchInput.val('');
                         // Reset all tables
-                        if (depFlightsTable) depFlightsTable.search('').draw();
-                        if (arrFlightsTable) arrFlightsTable.search('').draw();
-                        if (allFlightsTable) allFlightsTable.search('').draw();
-                        if (cancelledFlightsTable) cancelledFlightsTable.search('').draw();
+                        if (depFlightsTable) {
+                            depFlightsTable.column(1).search('').draw();
+                        }
+                        if (arrFlightsTable) {
+                            arrFlightsTable.column(1).search('').draw();
+                        }
+                        if (allFlightsTable) {
+                            allFlightsTable.column(1).search('').draw();
+                        }
+                        if (cancelledFlightsTable) {
+                            cancelledFlightsTable.column(1).search('').draw();
+                        }
                     }
                 });
 
@@ -908,6 +1134,9 @@
                     $('.airport-link').removeClass('fw-bold text-primary');
                     $(this).addClass('fw-bold text-primary');
 
+                    // Show loader for airport switching
+                    $('#loader').show();
+
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
                         clearInterval(loadFlightsInterval);
@@ -922,6 +1151,11 @@
 
                     // Reload map data with the selected airport
                     loadMapData();
+
+                    // Hide loader after a short delay to allow data to load
+                    setTimeout(function() {
+                        hideLoader();
+                    }, 1000);
                 });
 
                 // Reset button functionality
@@ -1004,7 +1238,7 @@
                 }
                 loadMapDataInterval = setInterval(function() {
                     loadMapData();
-                }, 30000); // 30 seconds
+                }, 300000); // 30 seconds
             }
 
             function loadFlights(updateOnly = false) {
@@ -1015,7 +1249,8 @@
                     $('.flight-content').addClass('loading');
                 }
 
-                var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                // var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                var date = getQueryParam('date') || "{{ date('d-M-Y') }}";
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
 
@@ -1070,6 +1305,52 @@
                 });
             }
 
+            // Function to load map data for a specific date via AJAX
+            function loadMapDataForDate(date) {
+                var airport_id = getQueryParam('airport_id');
+
+                // If no airport_id is set, default to FRA (2738)
+                if (!airport_id) {
+                    airport_id = 'all';
+                }
+
+                // Show loading indicator for map
+                $('#loader').show();
+
+                $.ajax({
+                    url: "{{ url('map-data') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        airport_id: airport_id
+                    },
+                    success: function(response) {
+                        if (response.success && response.data) {
+                            // Clear existing map data completely
+                            clearMapData();
+
+                            // Update flight data
+                            flightData = response.data;
+
+                            // Add aircraft markers and trajectories to map
+                            addAircraftMarkersToMap();
+
+                            // Update aircraft positions
+                            updateAircraftPositions();
+
+                            // Hide loader
+                            hideLoader();
+                             // ADD THIS: Load flight communications data for the new date
+                             loadFlights(true);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading map data for date:', error);
+                        hideLoader();
+                    }
+                });
+            }
+
             // Function to load map data via AJAX
             function loadMapData() {
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
@@ -1077,7 +1358,7 @@
 
                 // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
-                    airport_id = '2738';
+                    airport_id = 'all';
                 }
 
                 // Show loading indicator for map
@@ -1090,7 +1371,7 @@
                     method: 'GET',
                     data: {
                         date: date,
-                        // airport_id: airport_id
+                        airport_id: airport_id
                     },
                     success: function(response) {
                         if (response.success && response.data) {
@@ -1112,6 +1393,9 @@
                             if (firstLoad === 0) {
                                 firstLoad = 1;
                                 hideLoader();
+
+                                // ADD THIS: Load flight communications data for the new date
+                                loadFlights(true);
                             }
                         }
                     },
@@ -1385,12 +1669,23 @@
                         const todayDate = moment.utc().format('YYYY-MM-DD HH:mm:ss');
                         const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
 
+                        // console.log('dateParam', dateParam);
+                        // console.log('today', today);
+                        // console.log('todayDate', todayDate);
+                        // console.log('parsedDate', parsedDate);
+
                         if (parsedDate.isValid()) {
                             const formattedDate = parsedDate.format('DD-MMM-YYYY');
 
+                            // console.log('formattedDate', formattedDate);
+
                             if (formattedDate === today && point.flight_departure_time <= todayDate && point
                                 .flight_arrival_time >= todayDate) {
+                                // console.log('adding to map');
                                 markerGroup.addTo(map);
+                            } else {
+                                // markerGroup.addTo(map);
+                                // console.log('not adding to map');
                             }
 
                         } else {
@@ -1688,6 +1983,10 @@
             $('.dateFilter').datetimepicker({
                 format: 'd-M-Y',
                 timepicker: false,
+                onSelectDate: function(ct) {
+                    const formattedDate = moment(ct).format('DD-MMM-YYYY');
+                    navigateToDate(formattedDate);
+                }
             });
 
             //Today UTC Time
@@ -1721,6 +2020,12 @@
                     window.history.replaceState(null, null, url);
 
                     currentlySelectedFlightId = null;
+                    
+                    // Hide the currently selected flight marker
+                    const currentGroup = markersForMap[flight_id];
+                    if (currentGroup && map.hasLayer(currentGroup)) {
+                        map.removeLayer(currentGroup);
+                    }
                     
                     // Show all originally visible aircraft markers again
                     originallyVisibleMarkers.forEach(id => {
@@ -2922,37 +3227,8 @@ display:none !important
                         }).addTo(map);
                     });
             }
-            // Handle airport link clicks
-            document.querySelectorAll('.airport-link').forEach(function(link) {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-
-                    const airportId = this.getAttribute('data-airport-id');
-
-                    // Update active state
-                    document.querySelectorAll('.airport-link').forEach(function(l) {
-                        l.classList.remove('fw-bold', 'text-primary');
-                        l.classList.add('text-light');
-                    });
-
-                    this.classList.remove('text-light');
-                    this.classList.add('fw-bold', 'text-primary');
-
-                    // Reload page with airport filter
-                    const url = new URL(window.location);
-                    if (airportId === 'all') {
-                        url.searchParams.delete('airport_id');
-
-                    } else {
-                        url.searchParams.set('airport_id', airportId);
-                    }
-
-                    var airportName = $(link).text();
-                    $('.selected-airport').text(airportName);
-
-                    window.location.href = url.toString();
-                });
-            });
+            // Airport link clicks are handled by the jQuery handler above (lines 987-1026)
+            // This duplicate handler has been removed to prevent conflicts
 
             // Add fullscreen toggle functionality
             document.addEventListener('DOMContentLoaded', function() {

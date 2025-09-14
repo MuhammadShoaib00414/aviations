@@ -452,13 +452,19 @@ table.dataTable thead tr > .dtfc-fixed-left {
     padding: calc(0.5rem + -1px) calc(0.55rem + 1px);
     height: 30px;
 }
-#handlingairport a,
-#tabstaffloc a {
+#handlingairport td a,
+#tabstaffloc td a {
     color: black;
 }
-#handlingairport a:hover,
-#tabstaffloc a:hover {
+#handlingairport td a:hover,
+#tabstaffloc td a:hover {
     color: rgb(255, 0, 0);
+}
+.page-item.active > .page-link {
+    background-color: #0077b6;
+}
+.page-item .page-link {
+    border-radius: 0.25rem !important;
 }
 .serviceHeading {
     font-weight: bold;
@@ -1499,6 +1505,6 @@ div.dataTables_wrapper .bottom .dataTables_length {
 .StaffListTab .tableStandard td {
     padding: 3px 8px !important;
 }
- #ticketTable_wrapper .dataTables_length {
-            padding-right: 0.75rem !important;
-        }
+#ticketTable_wrapper .dataTables_length {
+    padding-right: 0.75rem !important;
+}

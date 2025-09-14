@@ -213,8 +213,10 @@
         @php($times = [])
         @foreach ($rosterServices as $rosterService)
             <div class="col-lg-3 col-sm-6 mt-3 text-center">
-                <div class="addSla"
-                    data-flight_id="{{ $rosterService->service->flight->id ?? ($rosterService->flight_id ?? '') }}"
+                @php($flightId = $rosterService->service->flight->id ?? ($rosterService->flight_id ?? null))
+                @php($addSlaClass = (!isset($rosterService->type) && !empty($flightId)) ? 'addSla' : '')
+                <div class="{{ $addSlaClass }}"
+                    data-flight_id="{{ $flightId ?? '' }}"
                     data-airline_id="{{ $rosterService->service->flight->airline_id ?? '' }}">
                     <h5 class="mb-0">
                         {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
@@ -222,20 +224,29 @@
                     <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info'}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
+                            @if(!isset($rosterService->type))
                             <span class="IconCircle h-20px w-20px pt-0.5">
-                                @if ($rosterService->dep_service > 0)
+                                @if (isset($rosterService->dep_service) && $rosterService->dep_service > 0)
                                     D
-                                @elseif($rosterService->arr_service > 0)
+                                @elseif(isset($rosterService->arr_service) && $rosterService->arr_service > 0)
                                     A
-                                @elseif($rosterService->turn_around_service > 0)
+                                @elseif(isset($rosterService->turn_around_service) && $rosterService->turn_around_service > 0)
                                     T
                                 @else
                                     O
                                 @endif
                             </span>
-                            @php(
-    $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $rosterService?->service?->flight?->airline_id)->first()
-)
+                        @else
+                            <span class="h-20px pt-0.5">
+                                @if(isset($rosterService->type) && $rosterService->type == 'reporting_period')
+                                    Reporting Time
+                                @else
+                                    Release Time
+                                @endif
+                            </span>
+                        @endif
+                            @if (!isset($rosterService->type))
+                            @php($airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $rosterService?->service?->flight?->airline_id)->first())
                             @if ($airline)
                                 @php($airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $airport_id)->first())
                                 @php($assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
@@ -244,13 +255,22 @@
                                 @php($terminal = \App\Models\AirportTerminal::find($terminal_id))
                                 @php($terminal_name = $terminal ? $terminal->terminal_name : null)
                             @endif
-
                             <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
+                            @endif
+                        
                         </span>
-                        <span
-                            class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
+                        @if (!isset($rosterService->type))
+                        @if (!isset($rosterService->condition->abbr))
+                        <span class="px-1">Office Duty</span>
+                        @else
+                        <span class="px-1">
+                            {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'RT')) }}</span>
+                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'Office Duty')) }}
+                        </span>
+                        @endif
+                        @endif
+
                     </div>
                     @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
                     @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)

@@ -66,6 +66,14 @@
         border-width: 0 !important;
     }
 
+    
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: pink !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -752,9 +760,9 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours + " hrs");
-                        $('#workingHour').text(response.working_hour + " hrs");
-                        $('#wastageTime').text(response.total_gap + " mins");
+                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
+                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
                         $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
@@ -822,7 +830,7 @@
                             `;
                             $('#empDetailsModal .list-group').html(list);
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -917,7 +925,7 @@
                             $('#loader').hide();
 
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -992,7 +1000,7 @@
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -1091,7 +1099,7 @@
                     },
                     success: function(data) {
                         var inputDate = $(".dateFilter").val();
-                        var airlines = '';
+                        var airlines = jQuery('#airline').val();
                         var airport = jQuery('#airport').val();
                         var group_id = jQuery('#group_id').val();
 
@@ -1207,7 +1215,7 @@
                                 $('#unassignedModal').modal('show');
                             }
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -1253,7 +1261,7 @@
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                            var airlines = '';
+                            var airlines = jQuery('#airline').val();
                             var airport = jQuery('#airport').val();
                             var group_id = jQuery('#group_id').val();
 
@@ -1677,8 +1685,7 @@
         function openModal(element) {
             let prefix = $(element).attr('data-employee');
             if (prefix == 0) {
-                $("#viewModal").modal('show');
-                $('#loader').show()
+
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
@@ -1688,6 +1695,11 @@
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
+                if (flight_id === null || flight_id === undefined || flight_id === "" || flight_id === "null") {
+                    return;
+                }
+                $("#viewModal").modal('show');
+                $('#loader').show()
                 $.ajax({
                     url: "{{ url('api/staff-sequence/staff-planning-form-popup') }}",
                     method: 'GET',
@@ -1736,7 +1748,7 @@
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
                 $.ajax({
-                    url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                    url: "{{ url('api/view-staff-details') }}",
                     method: 'GET',
                     data: {
                         'employee_id': employee_id,
