@@ -273,7 +273,7 @@
                 @php($totaltime = timeformate(addTimes($times), false))
                 @php($totaltime = timeformate(addTimes($times), false))
             @elseif (isset($sequence->type) && $sequence->type == 'reporting_period')
-                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                {{-- <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div>
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
@@ -287,10 +287,10 @@
                         @php($timeDiff = timeDiff($timeIn, $timeOut))
                         <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
-                </div>
+                </div> --}}
             @elseif (isset($sequence->type) && $sequence->type == 'Release_period')
                 @php($PerviousTerminal = $employeePlanningService->findPreviousSla($sequences, $sequence)?->terminal_name)
-                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                {{-- <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div>
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
@@ -305,7 +305,7 @@
                         @php($timeDiff = timeDiff($timeIn, $timeOut))
                         <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
-                </div>
+                </div> --}}
             @else
                 <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
