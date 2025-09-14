@@ -4944,19 +4944,19 @@ links.Timeline.prototype.getGroup = function (groupName) {
         };
         groups.push(groupObj);
         // sort the groups
-        // if (this.options.groupsOrder == true) {
-        //     groups = groups.sort(function (a, b) {
-        //         if (a.content > b.content) {
-        //             return 1;
-        //         }
-        //         if (a.content < b.content) {
-        //             return -1;
-        //         }
-        //         return 0;
-        //     });
-        // } else if (typeof(this.options.groupsOrder) == "function") {
-        //     groups = groups.sort(this.options.groupsOrder)
-        // }
+        if (this.options.groupsOrder == true) {
+            groups = groups.sort(function (a, b) {
+                if (a.content > b.content) {
+                    return 1;
+                }
+                if (a.content < b.content) {
+                    return -1;
+                }
+                return 0;
+            });
+        } else if (typeof(this.options.groupsOrder) == "function") {
+            groups = groups.sort(this.options.groupsOrder)
+        }
 
         // rebuilt the groupIndexes
         for (var i = 0, iMax = groups.length; i < iMax; i++) {
