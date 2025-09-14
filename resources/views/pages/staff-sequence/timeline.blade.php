@@ -66,6 +66,14 @@
         border-width: 0 !important;
     }
 
+    
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: pink !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -1677,8 +1685,7 @@
         function openModal(element) {
             let prefix = $(element).attr('data-employee');
             if (prefix == 0) {
-                $("#viewModal").modal('show');
-                $('#loader').show()
+
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
@@ -1688,6 +1695,11 @@
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
+                if (flight_id === null || flight_id === undefined || flight_id === "" || flight_id === "null") {
+                    return;
+                }
+                $("#viewModal").modal('show');
+                $('#loader').show()
                 $.ajax({
                     url: "{{ url('api/staff-sequence/staff-planning-form-popup') }}",
                     method: 'GET',

@@ -108,6 +108,10 @@
     .duty-color {
         background-color: rgb(193 245 172) !important;
     }
+    .trainingSLA{
+        background-color: pink !important;
+
+    }
 </style>
 @php
     if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
@@ -212,95 +216,144 @@
     @if ($sequences->isNotEmpty())
         @php($times = [])
         @foreach ($sequences as $sequence)
-        
-        @if ($sequence->is_break)
-            <div class="col-lg-3 col-sm-6 mt-3 text-center">
-                <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
-                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
-                    <h5 class="mb-0">
-                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
-                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                    <div class="BREAK px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
-                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
-                        <span>Break</span>
+            @if ($sequence->is_break)
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                        data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div class="BREAK px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
+                            <span>Break</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>
-            </div>
-        @elseif ($sequence->is_travel)
-           @php($NextTerminal = $employeePlanningService->findNextSla($sequences,$sequence)?->terminal_name)
-            <div class="col-lg-3 col-sm-6 mt-3 text-center">
-                <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
-                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
-                    <h5 class="mb-0">
-                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
-                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                    <div class="TRAVEL px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
-                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
-                        <span>{{ $sequence->terminal_name }}-{{ $NextTerminal }}</span>
+            @elseif ($sequence->is_travel)
+                @php($NextTerminal = $employeePlanningService->findNextSla($sequences, $sequence)?->terminal_name)
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                        data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div class="TRAVEL px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
+                            <span>{{ $sequence->terminal_name }}-{{ $NextTerminal ?? '' }}</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>
-            </div>    
-        @elseif ($sequence->shift_type)
-          <div class="col-lg-3 col-sm-6 mt-3 text-center">
-            <div  data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
-                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
-                    <h5 class="mb-0">
-                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
-                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                    <div style="background-color: #38c6d5" class="px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
-                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
-                        <span>Office Duty</span>
+            @elseif ($sequence->shift_type)
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                        data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div style="background-color: #38c6d5"
+                            class="px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                            <span>Office Duty</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        @php($times[] = $timeDiff)
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>
-            </div>    
-        @else
-            <div class="col-lg-3 col-sm-6 mt-3 text-center">
-                <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
-                    data-airline_id="{{ $sequence->airline_id ?? '' }}">
-                    <h5 class="mb-0">
-                        {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
-                        {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                    <div class="{{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
-                        style="min-width: max-content;padding:0.25rem 0.5rem !important">
-                        <span class="d-flex">
-                            <span class="IconCircle h-20px w-20px pt-0.5">
-                                @if ($sequence->dep_service > 0)
-                                    D
-                                @elseif($sequence->arr_service > 0)
-                                    A
-                                @elseif($sequence->turn_around_service > 0)
-                                    T
-                                @else
-                                    O
+                @php($totaltime = timeformate(addTimes($times), false))
+                @php($totaltime = timeformate(addTimes($times), false))
+            @elseif (isset($sequence->type) && $sequence->type == 'reporting_period')
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div>
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div class="bg-info px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
+                            <span>Reporting Time</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                    </div>
+                </div>
+            @elseif (isset($sequence->type) && $sequence->type == 'Release_period')
+                @php($PerviousTerminal = $employeePlanningService->findPreviousSla($sequences, $sequence)?->terminal_name)
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div>
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div class="bg-info px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
+                            <span>{{ $PerviousTerminal ?? "" }}</span>
+                            <span>Release Time</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                    </div>
+                </div>
+            @else
+                <div class="col-lg-3 col-sm-6 mt-3 text-center">
+                    <div data-flight_id="{{ $sequence->flight_id ?? ($sequence->flight_id ?? '') }}"
+                        data-airline_id="{{ $sequence->airline_id ?? '' }}">
+                        <h5 class="mb-0">
+                            {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
+                            {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
+                        <div class="{{ !$sequence->is_training ? ($sequence?->slaService?->abbr ?? 'bg-info') : 'trainingSLA' }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                            style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                            <span class="d-flex">
+                                <span class="IconCircle h-20px w-20px pt-0.5">
+                                    @if ($sequence->dep_service > 0)
+                                        D
+                                    @elseif($sequence->arr_service > 0)
+                                        A
+                                    @elseif($sequence->turn_around_service > 0)
+                                        T
+                                    @else
+                                        O
+                                    @endif
+                                </span>
+                                @php(
+    $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $sequence?->airline_id)->first()
+)
+                                @if ($airline)
+                                    @php($airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $airport_id)->first())
+                                    @php($assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
+                                    @php($firstTerminal = $assignedTerminals->last())
+                                    @php($terminal_id = $firstTerminal->airport_terminal_id)
+                                    @php($terminal = \App\Models\AirportTerminal::find($terminal_id))
+                                    @php($terminal_name = $terminal ? $terminal->terminal_name : null)
                                 @endif
-                            </span>
-                            @php(
-                                $airline = app\Models\Admin\Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $sequence?->airline_id)->first()
-                            )
-                            @if ($airline)
-                                @php($airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $airport_id)->first())
-                                @php($assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
-                                @php($firstTerminal = $assignedTerminals->last())
-                                @php($terminal_id = $firstTerminal->airport_terminal_id)
-                                @php($terminal = \App\Models\AirportTerminal::find($terminal_id))
-                                @php($terminal_name = $terminal ? $terminal->terminal_name : null)
-                            @endif
 
-                            <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
-                        </span>
-                        <span
-                            class="px-1">{{ $sequence?->flight?->flight_info ?? ($sequence?->flight?->flight_info ?? '') }}
-                            -
-                            {{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'RT') }}</span>
+                                <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
+                            </span>
+                            <span
+                                class="px-1">{{ $sequence?->flight?->flight_info ?? ($sequence?->flight?->flight_info ?? '') }}
+                                -
+                                {{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'RT') }}{{ $sequence->is_training ? '-T' : '' }}</span>
+                        </div>
+                        @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
+                        @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
+                        @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                        @php($times[] = $timeDiff)
                     </div>
-                    @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
-                    @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
-                    @php($timeDiff = timeDiff($timeIn, $timeOut))
-                    <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
-                    @php($times[] = $timeDiff)
                 </div>
-            </div>
-        @endif
+            @endif
         @endforeach
         @php($totaltime = timeformate(addTimes($times), false))
         @php($totaltime = timeformate(addTimes($times), false))

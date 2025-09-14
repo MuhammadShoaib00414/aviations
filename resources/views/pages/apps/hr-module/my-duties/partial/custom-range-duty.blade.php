@@ -128,7 +128,7 @@
                             if ($condition) {
                                 $condition_name = $condition->abbr;
                             } else {
-                                $condition_name = '-';
+                                $condition_name = 'Office Duty';
                             }
                             $cardClass = '';
                             $Color = '';
