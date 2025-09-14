@@ -255,6 +255,7 @@ class StaffWatchController extends Controller
                                     'content' => "<div id='employee-{$employee->id}' 
                                         data-departureTime='{$flight_start}'  
                                         data-arrivalTime='{$flight_end}' 
+                                        data-department_id='{$department_id}'
                                         data-item='employee'
                                         data-name='{$employee_name}' 
                                         data-roster_service_client_id='{$roster_service_data->id}' 
