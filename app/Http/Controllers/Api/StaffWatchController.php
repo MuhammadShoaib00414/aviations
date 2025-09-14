@@ -82,6 +82,8 @@ class StaffWatchController extends Controller
         $flights                = [];
         $response               = [];
 
+        // dd($startDate->toDateString()); 
+        // dd(Carbon::parse($startDate)->endOfDay());
 
         $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
@@ -150,10 +152,36 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
             ->get();
+        // // Sort employees by their earliest RosterServiceClient time_in (first SLA employee at top)
+        // $employees = $employees->sort(function($a, $b) use ($rosterIds) {
+        //     // Get earliest time_in for $a
+        //     $aTime = RosterServiceClient::whereIn('roster_id', $rosterIds)
+        //         ->where('employee_id', $a->id)
+        //         ->where('is_active', 1)
+        //         ->whereNull('deleted_at')
+        //         ->orderBy('time_in', 'asc')
+        //         ->value('time_in');
+        //     // Get earliest time_in for $b
+        //     $bTime = RosterServiceClient::whereIn('roster_id', $rosterIds)
+        //         ->where('employee_id', $b->id)
+        //         ->where('is_active', 1)
+        //         ->whereNull('deleted_at')
+        //         ->orderBy('time_in', 'asc')
+        //         ->value('time_in');
+        //     // If both have no time_in, keep original order
+        //     if (!$aTime && !$bTime) return 0;
+        //     // If only $a has time_in, $a comes first
+        //     if ($aTime && !$bTime) return -1;
+        //     // If only $b has time_in, $b comes first
+        //     if (!$aTime && $bTime) return 1;
+        //     // Otherwise, compare time_in
+        //     return strcmp($aTime, $bTime);
+        // })->values();
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
         $lastEmpId = null;
+
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
             $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
@@ -173,8 +201,6 @@ class StaffWatchController extends Controller
                 [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
-
-
 
             // Roster Services
             if ($rosters->count() > 0) {
@@ -221,7 +247,7 @@ class StaffWatchController extends Controller
                         ->where('roster_service_events.employee_id', $employee->id)
                         ->get();
                     $roster_services = $roster_services->concat($rosterEvents)->sortBy('row')->values();
-                    log::info($roster_services);
+                    // log::info($roster_services);
                     // dd($roster_services);
                     if ($roster_services) {
 
@@ -247,11 +273,13 @@ class StaffWatchController extends Controller
                                     $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
                                 }
                                 $display = $this->EventsSlaBars($abbr);
+                                // dd($timein);
                                 $jsonData[] = [
                                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                     'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                     "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                     'className' => $abbr,
+                                    'time_in'   => $roster_service_data->time_in ?? $roster_service_data->sla_time_in,
                                     'content' => "<div id='employee-{$employee->id}' 
                                         data-departureTime='{$flight_start}'  
                                         data-arrivalTime='{$flight_end}' 
@@ -382,6 +410,8 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                 'className' => $abbr,
+                                'time_in'   => $roster_service_data->time_in ?? $roster_service_data->sla_time_in,
+
                                 // 'content' => "<div id='employee-{$employee->id}'
                                 //  data-item='employee' data-airline_id='{$airline_id}'
                                 //   data-department_id='{$department_id}'
@@ -436,6 +466,8 @@ class StaffWatchController extends Controller
             }
         }
 
+
+        // dd($jsonData);
 
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id, $airline_ids);
         // dd($sla_flights->pluck('airline_id')->toArray());
@@ -541,7 +573,7 @@ class StaffWatchController extends Controller
                             'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
                             'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                             "group"         => "<a data-pos='2' data-item='sla' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
-
+                            'time_in'       => Carbon::parse($startDate)->endOfDay(),
                             'className'     => $sla_flight->abbr,
 
                             'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
@@ -551,7 +583,25 @@ class StaffWatchController extends Controller
                 }
             }
         }
+        $sortedJsonData = [];
+        $unassignedItems = [];
 
+        foreach ($jsonData as $item) {
+           if (isset($item['time_in']) && $item['time_in'] !== null) {
+                if ($item['time_in'] instanceof \Illuminate\Support\Carbon) {
+                    $item['time_in'] = $item['time_in']->toDateTimeString();
+                }
+                $sortedJsonData[] = $item;
+            } else {
+                $unassignedItems[] = $item;
+            }
+        }
+        
+        usort($sortedJsonData, function($a, $b) {
+            return strcmp($a['time_in'], $b['time_in']);
+        });
+
+        $jsonData = array_merge($sortedJsonData, $unassignedItems);
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
