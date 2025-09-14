@@ -22,7 +22,7 @@ class EmployeePlanningService
             ->orderBy('sla_time_in')
             ->get();
         if ($sequences && $sequences->isNotEmpty()) {
-            dd($sequences);
+          
         $events = StaffPlanningEvent::select(
             'staff_planning_events.id as event_id',
             'staff_planning_events.row',
