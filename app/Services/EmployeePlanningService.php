@@ -23,19 +23,19 @@ class EmployeePlanningService
             ->get();
 
 
-        
+
 
 
         $events = StaffPlanningEvent::select(
-                'staff_planning_events.id as event_id',
-                'staff_planning_events.row',
-                'staff_planning_events.airport_id',
-                'staff_planning_events.date',
-                'staff_planning_events.abbr',
-                'staff_planning_events.type',
-                'staff_planning_events.sla_time_in',
-                'staff_planning_events.sla_time_out',
-                DB::raw('(
+            'staff_planning_events.id as event_id',
+            'staff_planning_events.row',
+            'staff_planning_events.airport_id',
+            'staff_planning_events.date',
+            'staff_planning_events.abbr',
+            'staff_planning_events.type',
+            'staff_planning_events.sla_time_in',
+            'staff_planning_events.sla_time_out',
+            DB::raw('(
                     SELECT employee_id 
                     FROM staff_sequences 
                     WHERE staff_sequences.row = staff_planning_events.row
@@ -44,7 +44,7 @@ class EmployeePlanningService
                       AND staff_sequences.employee_id IS NOT NULL
                     LIMIT 1
                 ) as employee_id')
-            )
+        )
             ->where('staff_planning_events.airport_id', $airport_id)
             ->where('staff_planning_events.row', $sequences->first()->row)
             ->whereBetween('staff_planning_events.date', [$date, $date])
@@ -218,6 +218,8 @@ class EmployeePlanningService
         $firstLastPerDay = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
+            ->where('is_break', 0)
+            ->where('is_travel', 0)
             ->selectRaw('
                 DATE(sla_time_in) as day,
                 TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_time_in,
@@ -248,6 +250,8 @@ class EmployeePlanningService
         $firstLastPerDayNextMont = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfNextMonth, $endOfNextMonth])
             ->where('is_active', 1)
+            ->where('is_break', 0)
+            ->where('is_travel', 0)
             ->selectRaw('
                  DATE(sla_time_in) as day,
                  TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_sla_time_in,
@@ -278,6 +282,17 @@ class EmployeePlanningService
             ->where('id', '!=', $current->id)
             ->filter(fn($s) => Carbon::parse($s->sla_time_in)->gte(Carbon::parse($current->sla_time_in)))
             ->sortBy('sla_time_in')
+            ->first();
+    }
+
+    function findPreviousSla($collection, $current)
+    {
+        return $collection
+            ->where('row', $current->row)
+            ->where('date', $current->date)
+            ->where('id', '!=', $current->id)
+            ->filter(fn($s) => Carbon::parse($s->sla_time_out)->lte(Carbon::parse($current->sla_time_out)))
+            ->sortByDesc('sla_time_out')
             ->first();
     }
 }
