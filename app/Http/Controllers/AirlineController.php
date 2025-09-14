@@ -6427,4 +6427,47 @@ public function AirlineDetail($id)
             'message' => 'No image found to delete.',
         ]);
     }
+
+    //Get Airline Data From Master DB
+
+//    public function importMasterData(Request $request)
+//    {
+//         $iata = 'BA';
+//         $icao = 'BAW';
+//
+//         $airline = Airline::where('iata', $iata)->where('icao', $icao)->first();
+//
+//
+//    }
+
+    public function importMasterData(Request $request)
+    {
+//        $iata = $request->input('iata'); // e.g. BA
+//        $icao = $request->input('icao'); // e.g. BAW
+
+        $iata = 'BA';
+        $icao = 'BAW';
+
+        $airline = Airline::with(['aircraftTypes', 'aircraft'])
+            ->where('iata', $iata)
+            ->where('icao', $icao)
+            ->first();
+
+        if (!$airline) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Airline not found',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => true,
+            'data' => [
+                'airline' => $airline,
+                'aircraft_types' => $airline->aircraftTypes,
+                'aircrafts' => $airline->aircrafts,
+            ]
+        ]);
+    }
+
 }

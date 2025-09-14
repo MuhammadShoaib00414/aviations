@@ -2003,7 +2003,6 @@ private function calculateFlightInfo($schedule)
                             $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                             $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
                             
-                            $scheduled_departure_time.'=='.$scheduled_arrival_time;
 
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
                                 ->where('flight_day', $flight_day)
@@ -2083,8 +2082,10 @@ private function calculateFlightInfo($schedule)
 
                 // nayi flights ke IDs nikalni hongi sequences banane ke liye
                 $newFlights = Flight::whereIn('flight_info', array_column($flightsToInsert, 'flight_info'))
-                    ->whereIn('flight_datetime', array_column($flightsToInsert, 'flight_datetime'))
-                    ->get();
+                        ->whereIn('flight_datetime', array_column($flightsToInsert, 'flight_datetime'))
+                        ->whereIn('flight_day', array_column($flightsToInsert, 'flight_day'))
+                        ->whereIn('create_type', array_column($flightsToInsert, 'create_type'))
+                        ->get();
 
                 foreach ($newFlights as $flightCreate) {
                     $h_airport = in_array($flightCreate->departure_airport_id, $h_airports)
@@ -2232,7 +2233,7 @@ private function calculateFlightInfo($schedule)
                 }
 
                 // ✅ Alternative: More efficient bulk update using upsert with IDs
-                if (!empty($sequencesToUpdate)) {
+                /*if (!empty($sequencesToUpdate)) {
                     FlightSequences::upsert(
                         $sequencesToUpdate,
                         ['id'], // Use ID for existing records
@@ -2244,7 +2245,7 @@ private function calculateFlightInfo($schedule)
                             // Note: row and column excluded to preserve existing values
                         ]
                     );
-                }
+                }*/
 
             }
 

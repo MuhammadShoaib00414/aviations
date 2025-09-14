@@ -447,6 +447,7 @@ Route::post('password/reset', [PasswordResetLinkController::class, 'submitResetF
 
 
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
+Route::get('airline-master-data', [AirlineController::class, 'importMasterData']);
 
 Route::middleware(['authenticate.both'])->group(function () {
     Route::post('firebase-token', [DashboardController::class, 'firebaseToken']);
