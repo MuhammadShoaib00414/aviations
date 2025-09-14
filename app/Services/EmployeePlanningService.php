@@ -21,7 +21,7 @@ class EmployeePlanningService
             ->where('is_active', 1)
             ->orderBy('sla_time_in')
             ->get();
-
+        if (!empty($sequences)) {
         $events = StaffPlanningEvent::select(
             'staff_planning_events.id as event_id',
             'staff_planning_events.row',
@@ -50,7 +50,9 @@ class EmployeePlanningService
                     ->orderBy('staff_planning_events.sla_time_in')
                     ->get();
 
+                    
         $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
+        }
 dd($sequences);
         return $sequences;
     }
