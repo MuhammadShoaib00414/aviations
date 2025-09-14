@@ -194,7 +194,7 @@ class FlightScheduleController extends Controller
                                         'flight_day'               =>   $flight_day,
                                         'aircraft_type_id'         =>   $ifsd->aircraft_type_id,
                                         'aircraft_id'              =>   $ifsd->aircraft_id,
-                                        // 'flight_type_id'           =>   $flight_type_id,
+                                        'flight_type_id'           =>   $ifsd->flight_type_id,
                                         'departure_airport_id'     =>   $departure_airport_id,
                                         'arrival_airport_id'       =>   $arrival_airport_id,
                                         'flight_datetime'          =>   $flight_datetime,
@@ -222,6 +222,11 @@ class FlightScheduleController extends Controller
                                         $aircraft_id   =   $ifsd->aircraft_id;
                                     }
 
+                                    $flight_type_id     =   $flightExist->flight_type_id;
+                                    if (!empty($ifsd->flight_type_id)) {
+                                        $flight_type_id     =   $ifsd->flight_type_id;
+                                    }
+
                                     $flightsToUpdate[] = [
                                         'id'                       => $flightExist->id,
                                         'airline_id'               => $ifsd->airline_id,
@@ -230,7 +235,7 @@ class FlightScheduleController extends Controller
                                         'flight_day'               => $flight_day,
                                         'aircraft_type_id'         => $aircraft_type_id,
                                         'aircraft_id'              => $aircraft_id,
-                                        // 'flight_type_id'            =>  $flight_type_id,
+                                        'flight_type_id'            =>  $flight_type_id,
                                         'departure_airport_id'     => $departure_airport_id,
                                         'arrival_airport_id'       => $arrival_airport_id,
                                         'flight_datetime'          => $flight_datetime,
@@ -566,6 +571,7 @@ class FlightScheduleController extends Controller
         // helper caches
         $airlineCache = [];
         $airportCache = [];
+        $svcTypeCache = [];
         $aircraftTypeCache = []; // key: airlineId .'|'. (icao|iata)
         $masterAircraftCache = []; // key: ac_type
         $flightNumberCache = []; // key: airlineId.'|'.$flight_info.'|'.$originId.'|'.$destId
@@ -611,6 +617,15 @@ class FlightScheduleController extends Controller
                 $detailTimestampsNow = now();
 
                 foreach ($flightRows as $row) {
+                    // --- FLIGHT TYPE ---
+                        $flight_type_id = null;
+                        if (!empty($row['svc_type'])) {
+                            $svc_type = trim($row['svc_type']);
+                            $getFlightType = $this->getFlightType($svc_type, $svcTypeCache);
+                            $flight_type_id = $getFlightType?->id;
+                        }
+                    // --- FLIGHT TYPE ---
+
                     // --- ORIGIN ---
                         if (empty($row['origin'])) {
                             throw new \Exception("Origin Airport is required for flight: {$row['flt_no']}");
@@ -632,6 +647,7 @@ class FlightScheduleController extends Controller
                             throw new \Exception("Destination Airport not found: {$destCode}");
                         }
                     // --- DESTINATION ---
+
                     // --- SKIP NOT HANDLING ---
                         $isValid = airlineHandlingAirport($airline->id, $originAirport->id, $destinationAirport->id);
                             if (!$isValid) {
@@ -810,6 +826,8 @@ class FlightScheduleController extends Controller
                             'import_flight_schedule_id' => $importFlightSchedule->id,
                             'airline_id'                => $airline->id,
                             'flight_number_id'          => $flightNumber?->id ?? null,
+                            'flight_info'               => $flightNumber?->flight_info,
+                            'flight_type_id'            => $flight_type_id??null,
                             'from_date'                 => $from_date,
                             'to_date'                   => $to_date,
                             'schedule_days'             => $schedule_days,
@@ -829,7 +847,6 @@ class FlightScheduleController extends Controller
                             'updated_at'                => $detailTimestampsNow,
                         ];
                     // --- BUILD DETAIL ROW ---
-
                     $detailsBatch[] = $detailRow;
                 } // end foreach flightRows
                 
@@ -913,6 +930,19 @@ class FlightScheduleController extends Controller
         return $count;
     }
 
+    /**
+     * Helper: get Flight Type and cache result.
+     */
+    private function getFlightType(string $code, array &$cache)
+    {
+        $code = trim($code);
+        if (empty($code)) return null;
+        if (isset($cache[$code])) return $cache[$code];
+
+        $flightType = \App\Models\Admin\Flighttype::where('code', $code)->first();
+        $cache[$code] = $flightType;
+        return $flightType;
+    }
 
     /**
      * Helper: get or create airline and cache result.
@@ -1116,10 +1146,10 @@ class FlightScheduleController extends Controller
     public function sinlgeFlightDetails(Request $request, $id)
     {
         $import_flight_schedule     =   ImportFlightSchedule::where('id', $id)->first();
-        $import_flight_schedule_details = ImportFlightScheduleDetail::where('import_flight_schedule_id', $id)->get();
+        // $import_flight_schedule_details = ImportFlightScheduleDetail::where('import_flight_schedule_id', $id)->get();
 
         if ($request->ajax()) {
-            $query = ImportFlightScheduleDetail::where('import_flight_schedule_id', $id);
+            $query = ImportFlightScheduleDetail::with('Origin','Destination','aircraft','AircraftType')->where('import_flight_schedule_id', $id);
 
             return DataTables::of($query)
                 ->addColumn('sel', function ($row) {
@@ -1150,13 +1180,13 @@ class FlightScheduleController extends Controller
                     return $actions;
                 })
                 ->addColumn('flight_number', function ($row) {
-                    $flight_number    =   "";
+                    /*$flight_number    =   "";
                     if (!empty($row->Flight)) {
                         $flight_number  =   $row->Flight->flight_info;
                     } else {
                         $flight_number  =   "-";
-                    }
-                    return $flight_number;
+                    }*/
+                    return $row->flight_info;
                 })
                 ->addColumn('from_date', function ($row) {
                     $from_date    =   $row->from_date;
@@ -1255,15 +1285,18 @@ class FlightScheduleController extends Controller
                 })
                 ->addColumn('aircraft_type', function ($row) {
                     $aircraft_type     =   "-";
-                    if (isset($row->aircraftType) && !empty($row->aircraftType)) {
-                        $aircraft_type     =   $row->aircraftType->iata_name;
+                    if (isset($row->AircraftType) && !empty($row->AircraftType)) {
+                        $aircraft_type     =   $row->AircraftType->icao;
+                        if (empty($aircraft_type)) {
+                            $aircraft_type     =   $row->AircraftType->iata_name;
+                        }
                     }
                     return $aircraft_type;
                 })
                 ->addColumn('aircraft', function ($row) {
                     $aircraft     =   "-";
                     if (isset($row->aircraft) && !empty($row->aircraft)) {
-                        $aircraft     =   $row->aircraft->name;
+                        $aircraft     =   $row->aircraft->icao_code;
                     }
                     return $aircraft;
                 })
@@ -1280,7 +1313,7 @@ class FlightScheduleController extends Controller
         $data   =   [
             // 'week_days' =>  $week_days,
             'import_flight_schedule'    =>  $import_flight_schedule,
-            'import_flight_schedule_details'    =>  $import_flight_schedule_details
+            // 'import_flight_schedule_details'    =>  $import_flight_schedule_details
         ];
         return view('pages.apps.flight-schedule.sinlgeFlightDetails', $data);
     }
