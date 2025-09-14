@@ -42,8 +42,8 @@ class EmployeePlanningService
                 ) as employee_id')
         )
             ->where('staff_planning_events.airport_id', $airport_id);
-            if($sequences){
-                dd($sequences);
+          
+            if ($sequences && $sequences->first() && !empty($sequences->first()->row)) {
                 $events= $events->where('staff_planning_events.row', $sequences->first()->row);
             }
             $events = $events->whereBetween('staff_planning_events.date', [$date, $date])
