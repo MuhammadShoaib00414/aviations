@@ -66,6 +66,14 @@
         border-width: 0 !important;
     }
 
+    
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: pink !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;

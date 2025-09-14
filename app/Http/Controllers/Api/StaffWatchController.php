@@ -2035,7 +2035,7 @@ class StaffWatchController extends Controller
                     // <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>  
                     // ",
 
-                    'className'  => $abbr,
+                    'className'  => !$roster_service->is_training ? $abbr : "trainingSLA",
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
@@ -7302,19 +7302,31 @@ class StaffWatchController extends Controller
         $date = Carbon::parse($request->get('date'));
         $airport_id = $request->airport_id;
         $after_row = $request->after_row;
+        $rosterSetting = RosterSetting::where('airport_id',$airport_id)->first();
 
         try {
             $staff_sequence = StaffSequence::where('id', $request->staff_sequence_id)
                 ->first();
-
             $duplicate = $staff_sequence->replicate();
             if ($request->filled('isNew')) {
-                $data = $this->addNewRow($date, $airport_id, $after_row);
-                $duplicate->row = $data['row'];
+                if($after_row != 498){
+                    $data = $this->addNewRow($date, $airport_id, $after_row);
+                    $duplicate->employee_id = null;
+                    $duplicate->row = $data['row'];
+                }
+                else{
+                    $duplicate->employee_id = null;
+                    $duplicate->row = 498;
+                }
             }
-            $duplicate->employee_id = null;
             $duplicate->is_training = $request->filled('is_training') ? true : false;
             $duplicate->save();
+
+            if($request->filled('isNew')){
+                $this->GraceperiodeSlaBar($airport_id, $date, $rosterSetting);
+            }
+
+            
 
             $message = $request->filled('is_training') ? 'Training SLA added' : 'New SLA added';
 

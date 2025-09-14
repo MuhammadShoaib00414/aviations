@@ -108,6 +108,10 @@
     .duty-color {
         background-color: rgb(193 245 172) !important;
     }
+    .trainingSLA{
+        background-color: pink !important;
+
+    }
 </style>
 @php
     if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
@@ -309,7 +313,7 @@
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                        <div class="{{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                        <div class="{{ !$sequence->is_training ? ($sequence?->slaService?->abbr ?? 'bg-info') : 'trainingSLA' }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                             style="min-width: max-content;padding:0.25rem 0.5rem !important">
                             <span class="d-flex">
                                 <span class="IconCircle h-20px w-20px pt-0.5">
@@ -340,7 +344,7 @@
                             <span
                                 class="px-1">{{ $sequence?->flight?->flight_info ?? ($sequence?->flight?->flight_info ?? '') }}
                                 -
-                                {{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'RT') }}</span>
+                                {{ $sequence?->slaService?->abbr ?? ($sequence?->slaService?->abbr ?? 'RT') }}{{ $sequence->is_training ? '-T' : '' }}</span>
                         </div>
                         @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
                         @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
