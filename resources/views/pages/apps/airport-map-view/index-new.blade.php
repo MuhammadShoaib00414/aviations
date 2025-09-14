@@ -1238,7 +1238,7 @@
                 }
                 loadMapDataInterval = setInterval(function() {
                     loadMapData();
-                }, 30000); // 30 seconds
+                }, 300000); // 30 seconds
             }
 
             function loadFlights(updateOnly = false) {
@@ -1684,7 +1684,7 @@
                                 // console.log('adding to map');
                                 markerGroup.addTo(map);
                             } else {
-                               
+                                // markerGroup.addTo(map);
                                 // console.log('not adding to map');
                             }
 
