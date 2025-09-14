@@ -54,7 +54,6 @@ class EmployeePlanningService
                     
         $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
         }
-dd($sequences);
         return $sequences;
     }
 
