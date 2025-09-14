@@ -259,17 +259,13 @@
                             @endif
                         
                         </span>
-                        @if (!isset($rosterService->type))
-                        @if (!isset($rosterService->condition->abbr))
-                        <span class="px-1">Office Duty</span>
-                        @else
                         <span class="px-1">
                             {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
+                               @if (!isset($rosterService->type))
                             {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'Office Duty')) }}
+                             @endif
                         </span>
-                        @endif
-                        @endif
 
                     </div>
                     @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
