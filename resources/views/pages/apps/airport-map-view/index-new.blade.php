@@ -1525,6 +1525,8 @@
                         }
 
                         const flightId = point.flight_position.flight_id;
+                        const flightName = point.flight_position.flight;
+
 
                         // Create flight roadmap if waypoints exist
                         if (point.flight_trajectory && point.flight_trajectory.waypoints && point
@@ -1711,6 +1713,9 @@
                                 const minsToArr = arrTime.diff(currentTime, 'minutes');
 
                                 console.log(`Flight ID: ${flightId || 'N/A'}`);
+                                console.log(`Flight Name: ${flightName || 'N/A'}`); 
+                               
+
                                 console.log(`Minutes since departure: ${minsFromDep}, Minutes until arrival: ${minsToArr}`);
                                 console.log(`Current time: ${currentTime.format('HH:mm')}`);
                                 console.log(`Show after: ${depTime.format('HH:mm')}, Hide after: ${oneHourAfterDep.format('HH:mm')}`);
