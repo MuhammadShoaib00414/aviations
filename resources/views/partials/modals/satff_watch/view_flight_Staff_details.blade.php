@@ -262,7 +262,9 @@
                         <span class="px-1">
                             {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
+                               @if (!isset($rosterService->type))
                             {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'Office Duty')) }}
+                             @endif
                         </span>
 
                     </div>
