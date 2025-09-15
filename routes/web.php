@@ -141,27 +141,7 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 })->middleware('auth');
 
 
-Route::get('/test-timezone', function () {
-    $timezone = config('app.timezone'); // Laravel app timezone
-    $dtz = new \DateTimeZone($timezone);
-    $location = $dtz->getLocation(); // returns country_code etc.
-    
-    // Get country name from country code
-    $countryCode = $location['country_code'] ?? null;
-    $countryName = null;
-    if ($countryCode) {
-        $countries = locale_get_display_region('-' . $countryCode, 'en');
-        $countryName = $countries !== false ? trim($countries, '-') : null;
-    }
 
-    return response()->json([
-        'server_timezone' => $timezone,
-        'current_time'    => now()->toDateTimeString(),
-        'country_code'    => $countryCode,
-        'country_name'    => $countryName,
-        'timezone_offset' => (new DateTime())->format('P'), // e.g., +05:30
-    ]);
-});
 
 Route::get('/testing/{date}', function ($date) {
     // $startDate = Carbon::now()->format('Y-m-d');
