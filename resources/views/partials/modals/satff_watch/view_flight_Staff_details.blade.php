@@ -1,6 +1,6 @@
 <style>
     .not-available {
-        background-color: #f16b6d !important;
+        background-color: #ffc700 !important;
     }
 
     .emp-leave {
@@ -107,6 +107,7 @@
 
     .duty-color {
         background-color: rgb(193 245 172) !important;
+        cursor: pointer;
     }
 </style>
 @php
@@ -221,7 +222,7 @@
                     <h5 class="mb-0">
                         {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
                         {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
-                    <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info'}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                       <div class="{{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex {{ (isset($rosterService->type) && in_array($rosterService->type, ['reporting_period', 'release_time'])) ? 'justify-content-center' : 'justify-content-between' }}  align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
                             @if(!isset($rosterService->type))
@@ -257,7 +258,7 @@
                             @endif
                             <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
                             @endif
-                        
+
                         </span>
                         <span class="px-1">
                             {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
@@ -282,7 +283,7 @@
 <div class="col-12">
     <a target="_blank" class="w-100px"
         href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee_id), 'source' => 'roster_tab']) }}"
-        ><button class="submitButton submitButton-info w-100px ms-0">Full Roster</button></a>
+        ><button class="submitButton submitButton-info w-100px me-0 float-end">Full Roster</button></a>
 </div>
 </div>
 <div class="row">
