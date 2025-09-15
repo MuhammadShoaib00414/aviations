@@ -2755,7 +2755,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
 })->name('scrape.flight.position');
 
 // Test route for callsign functionality
-Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
+Route::get('/test-flight-info/{callsign?}', function ($callsign = 'DAL123') {
     try {
         $curl = curl_init();
         curl_setopt_array($curl, [
