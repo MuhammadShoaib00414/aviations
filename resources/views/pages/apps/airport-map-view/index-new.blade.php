@@ -1704,35 +1704,53 @@
                                 const arrTime = moment(point.flight_arrival_time);
                                 const currentTime = moment(todayDate);
 
-                                // Calculate time windows
-                                const oneHourAfterDep = moment(depTime).add(1, 'hour');
-                                const oneHourBeforeArr = moment(arrTime).subtract(1, 'hour');
+                                // Calculate flight duration in minutes
+                                const flightDuration = arrTime.diff(depTime, 'minutes');
+                                const fiveHoursInMinutes = 5 * 60; // 5 hours in minutes
+
+                                // Calculate tracking windows based on flight duration
+                                const twoHours = 2 * 60; // 2 hours in minutes
+                                const stopTrackingTime = moment(depTime).add(2, 'hours');
+                                const resumeTrackingTime = moment(arrTime).subtract(2, 'hours');
 
                                 // Calculate minutes for logging
                                 const minsFromDep = currentTime.diff(depTime, 'minutes');
                                 const minsToArr = arrTime.diff(currentTime, 'minutes');
 
                                 console.log(`Flight ID: ${flightId || 'N/A'}`);
-                                console.log(`Flight Name: ${flightName || 'N/A'}`); 
-                               
-
+                                console.log(`Flight Name: ${flightName || 'N/A'}`);
+                                console.log(`Flight Duration: ${flightDuration} minutes (${Math.round(flightDuration/60)} hours)`);
                                 console.log(`Minutes since departure: ${minsFromDep}, Minutes until arrival: ${minsToArr}`);
                                 console.log(`Current time: ${currentTime.format('HH:mm')}`);
-                                console.log(`Show after: ${depTime.format('HH:mm')}, Hide after: ${oneHourAfterDep.format('HH:mm')}`);
-                                console.log(`Show before: ${arrTime.format('HH:mm')}, Show from: ${oneHourBeforeArr.format('HH:mm')}`);
 
-                                // Show if within first hour after departure OR last hour before arrival
-                                if (
-                                    (currentTime.isSameOrAfter(depTime) && currentTime.isBefore(oneHourAfterDep)) ||
-                                    (currentTime.isSameOrAfter(oneHourBeforeArr) && currentTime.isSameOrBefore(arrTime))
-                                ) {
-                                    console.log('→ Showing flight: Within 1h window of departure/arrival');
-                                    markerGroup.addTo(map);
+                                if (flightDuration > fiveHoursInMinutes) {
+                                    // Long flight (>5h): show during first 2h after departure OR last 2h before arrival
+                                    console.log(`Long flight detected (>5h)`);
+                                    console.log(`Stop tracking at: ${stopTrackingTime.format('HH:mm')}`);
+                                    console.log(`Resume tracking at: ${resumeTrackingTime.format('HH:mm')}`);
+
+                                    if (
+                                        (currentTime.isSameOrAfter(depTime) && currentTime.isBefore(stopTrackingTime)) ||
+                                        (currentTime.isSameOrAfter(resumeTrackingTime) && currentTime.isSameOrBefore(arrTime))
+                                    ) {
+                                        console.log('→ Showing flight: Within 2h window of departure/arrival');
+                                        markerGroup.addTo(map);
+                                    } else {
+                                        console.log('→ Not showing flight: Outside 2h window of departure/arrival');
+                                    }
                                 } else {
-                                    console.log('→ Not showing flight: Outside 1h window of departure/arrival');
+                                    // Short flight (≤5h): show throughout the entire flight
+                                    console.log('Short flight detected (≤5h)');
+                                    if (currentTime.isSameOrAfter(depTime) && currentTime.isSameOrBefore(arrTime)) {
+                                        console.log('→ Showing flight: Within flight duration window');
+                                        markerGroup.addTo(map);
+                                    } else {
+                                        console.log('→ Not showing flight: Outside flight duration window');
+                                    }
                                 }
 
                             } else {
+                                
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
