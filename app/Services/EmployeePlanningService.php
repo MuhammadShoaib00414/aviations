@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Admin\Airline;
+use App\Models\AirportTerminal;
 use App\Models\HRM\Leave;
 use App\Models\HRM\StaffSequence;
 use App\Models\StaffPlanningEvent;
@@ -240,6 +242,33 @@ class EmployeePlanningService
             });
 
 
+        // $firstLastPerDay = DB::table('staff_sequences as ss')
+        //     ->join('staff_planning_events as spe', function ($join) {
+        //         $join->on(DB::raw('DATE(ss.sla_time_in)'), '=', DB::raw('DATE(spe.date)'))
+        //             ->on('ss.row', '=', 'spe.row')
+        //             ->on('ss.airport_id', '=', 'spe.airport_id');
+        //     })
+        //     ->where('ss.employee_id', $employee_id)
+        //     ->whereBetween('ss.date', [$startOfMonth, $endOfMonth])
+        //     ->where('ss.is_active', 1)
+        //     ->where('ss.is_break', 0)
+        //     ->where('ss.is_travel', 0)
+        //     ->select(
+        //         DB::raw('DATE(ss.sla_time_in) as day'),
+        //         DB::raw('MIN(spe.sla_time_in) as reporting_time'),
+        //         DB::raw('MAX(spe.sla_time_out) as releasing_time'),
+        //         DB::raw('SUM(TIMESTAMPDIFF(MINUTE, spe.sla_time_in, spe.sla_time_out)) as total_minutes')
+        //     )
+        //     ->groupBy(DB::raw('DATE(ss.sla_time_in)'))
+        //     ->orderBy('reporting_time')
+        //     ->get()
+        //     ->map(function ($item) {
+        //         $hours = floor($item->total_minutes / 60);
+        //         $minutes = $item->total_minutes % 60;
+        //         $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+        //         return $item;
+        //     });
+
 
         $currentDate = Carbon::now();
         $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
@@ -285,14 +314,25 @@ class EmployeePlanningService
             ->first();
     }
 
-    function findPreviousSla($collection, $current)
+    function findPreviousSLATerminal($collection, $current)
     {
-        return $collection
-            ->where('row', $current->row)
+        $data =
+            $collection->where('row', $current->row)
             ->where('date', $current->date)
             ->where('id', '!=', $current->id)
             ->filter(fn($s) => Carbon::parse($s->sla_time_out)->lte(Carbon::parse($current->sla_time_out)))
             ->sortByDesc('sla_time_out')
             ->first();
+
+        $airline = Airline::with(['airlineHandlingAirports.airlineAirportTerminals'])->where('id', $data?->airline_id)->first();
+
+        $airlineHandlingAirport = $airline->airlineHandlingAirports->where('airport_id', $data->airport_id)->first();
+        $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+        $firstTerminal = $assignedTerminals->last();
+        $terminal_id = $firstTerminal->airport_terminal_id;
+        $terminal = AirportTerminal::find($terminal_id);
+        $terminal_name = $terminal ? $terminal->terminal_name : null;
+
+        return $terminal_name;
     }
 }

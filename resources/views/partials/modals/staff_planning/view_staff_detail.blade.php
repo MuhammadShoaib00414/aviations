@@ -285,11 +285,11 @@
                         @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
                         @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
                         @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        @php($times[] = $timeDiff)
                         <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>
             @elseif (isset($sequence->type) && $sequence->type == 'Release_period')
-                @php($PerviousTerminal = $employeePlanningService->findPreviousSla($sequences, $sequence)?->terminal_name)
                 <div class="col-lg-3 col-sm-6 mt-3 text-center">
                     <div>
                         <h5 class="mb-0">
@@ -297,12 +297,12 @@
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
                         <div class="bg-info px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                             style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
-                            <span>{{ $PerviousTerminal ?? "" }}</span>
                             <span>Release Time</span>
                         </div>
                         @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
                         @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
                         @php($timeDiff = timeDiff($timeIn, $timeOut))
+                        @php($times[] = $timeDiff)
                         <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                     </div>
                 </div>

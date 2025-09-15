@@ -226,7 +226,7 @@ class StaffWatchController extends Controller
                     if ($roster_services) {
 
                         foreach ($roster_services as $roster_service) {
-                            if($roster_service->type){
+                            if ($roster_service->type) {
                                 $roster_service_data = $roster_service;
                                 $abbr = $roster_service_data->abbr;
 
@@ -309,7 +309,7 @@ class StaffWatchController extends Controller
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
                                     $flight_service_type = 0;
-                                }else{
+                                } else {
                                     $abbr = "<b>Office Duty</b>";
                                     $flight_service_type = 0;
                                 }
@@ -685,7 +685,7 @@ class StaffWatchController extends Controller
     }
     public function EventsSlaBars($abbr)
     {
-        $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>"; 
+        $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>";
         $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
         return $display;
@@ -1306,13 +1306,14 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
 
-        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date,$airport_id);
+        $sequences = $this->employeePlanningService->GetSequences($employee_id, $date, $airport_id);
         $employeePlanningService =  $this->employeePlanningService;
         // dd($sequences);
-        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','sequences','employeePlanningService'));
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService'));
     }
 
-    public function getPlanningEmployeeShift(Request $request){
+    public function getPlanningEmployeeShift(Request $request)
+    {
 
         $validated = $request->validate([
             'employee_id' => 'required'
@@ -1664,15 +1665,15 @@ class StaffWatchController extends Controller
             ->orderBy('row')
             ->get();
         $events = StaffPlanningEvent::select(
-                'staff_planning_events.id as event_id',
-                'staff_planning_events.row',
-                'staff_planning_events.airport_id',
-                'staff_planning_events.date',
-                'staff_planning_events.abbr',
-                'staff_planning_events.type',
-                'staff_planning_events.sla_time_in',
-                'staff_planning_events.sla_time_out',
-                DB::raw('(
+            'staff_planning_events.id as event_id',
+            'staff_planning_events.row',
+            'staff_planning_events.airport_id',
+            'staff_planning_events.date',
+            'staff_planning_events.abbr',
+            'staff_planning_events.type',
+            'staff_planning_events.sla_time_in',
+            'staff_planning_events.sla_time_out',
+            DB::raw('(
                     SELECT employee_id 
                     FROM staff_sequences 
                     WHERE staff_sequences.row = staff_planning_events.row
@@ -1681,7 +1682,7 @@ class StaffWatchController extends Controller
                       AND staff_sequences.employee_id IS NOT NULL
                     LIMIT 1
                 ) as employee_id')
-            )
+        )
             ->where('staff_planning_events.airport_id', $airport_id)
             ->whereBetween('staff_planning_events.date', [$startDateOnly, $endDateOnly])
             ->orderBy('staff_planning_events.row')
@@ -4354,9 +4355,9 @@ class StaffWatchController extends Controller
             'updated_at'          => now(),
         ];
         if ($jsonData) {
-            StaffSequence::insert($jsonData);
+            return StaffSequence::create($jsonData);
 
-            return $jsonData;
+          
         }
     }
 
@@ -4890,7 +4891,7 @@ class StaffWatchController extends Controller
         $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
     }
 
-    public function rearrangeRowsSequentially($airportId, $date, $department = null , $roster_type)
+    public function rearrangeRowsSequentially($airportId, $date, $department = null, $roster_type)
     {
         try {
             Log::info("🔧 Starting rearrangeRowsSequentially", [
@@ -4929,13 +4930,13 @@ class StaffWatchController extends Controller
                     'message' => 'No rows found to rearrange'
                 ]);
             }
-            if($roster_type == 'bring'){
+            if ($roster_type == 'bring') {
                 $maxRow = StaffSequence::where('airport_id', $airportId)
-                ->whereDate('date', $date)
-                ->whereNotIn('row', [498])
-                ->max('row') ?? 0;
+                    ->whereDate('date', $date)
+                    ->whereNotIn('row', [498])
+                    ->max('row') ?? 0;
                 $currentRowNumber = $maxRow + 1;
-            }else{
+            } else {
                 $currentRowNumber = 1;
             }
             $reassignmentLog = [];
@@ -7302,7 +7303,7 @@ class StaffWatchController extends Controller
         $date = Carbon::parse($request->get('date'));
         $airport_id = $request->airport_id;
         $after_row = $request->after_row;
-        $rosterSetting = RosterSetting::where('airport_id',$airport_id)->first();
+        $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
 
         try {
             $staff_sequence = StaffSequence::where('id', $request->staff_sequence_id)
@@ -7312,33 +7313,31 @@ class StaffWatchController extends Controller
             // dd($staff_sequence->replicate());
 
             if ($request->filled('isNew')) {
-                if($after_row != 498){
+                if ($after_row != 498) {
                     $newData = $duplicate->toArray();
                     $data = $this->addNewRow($date, $airport_id, $after_row);
                     $newData['row'] = $data['row'];
                     $newData['employee_id'] = null;
-                    StaffSequence::where('row',$data['row'])->update($newData);
+                    StaffSequence::where('id',$data->id)->where('row', $data->row)->update($newData);
                     $duplicate->row = $data['row'];
-                }
-                else{
+                } else {
                     $duplicate->employee_id = null;
                     $duplicate->row = 498;
                     $duplicate->save();
-
                 }
             }
 
-            if($request->filled('is_training')){
+            if ($request->filled('is_training')) {
                 $duplicate->is_training = $request->filled('is_training') ? true : false;
                 $duplicate->save();
             }
-            
 
-            if($request->filled('isNew')){
+
+            if ($request->filled('isNew')) {
                 $this->GraceperiodeSlaBar($airport_id, $date, $rosterSetting);
             }
 
-            
+
 
             $message = $request->filled('is_training') ? 'Training SLA added' : 'New SLA added';
 
