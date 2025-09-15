@@ -5249,6 +5249,22 @@ class AirlineController extends Controller
 
         return view('pages.apps.airlines.index', $data);
     }
+public function AirlineDetail($id)
+{
+    $airline = Airline::findOrFail($id);
+
+    // Get all aircraft types for this airline
+    $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
+        ->whereNotNull('name') // Exclude records where name is NULL
+        ->get();
+
+    return view(
+        'pages.apps.airlines.partials.airline.airline_detail',
+        compact('airline', 'aircraft_types')
+    );
+}
+
+
     public function list(Request $request, $id)
     {
         $authEmployeeId = FacadesAuth::user()?->employee()?->first()?->id ?? null;
