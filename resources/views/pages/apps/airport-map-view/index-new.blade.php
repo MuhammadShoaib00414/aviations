@@ -1313,8 +1313,9 @@
                     airport_id = 'all';
                 }
 
-                // Show loading indicator for map
+                // Show loading indicator for map with immediate feedback
                 $('#loader').show();
+                console.log('Loading flight data for date: ' + date + ' at airport: ' + airport_id);
 
                 $.ajax({
                     url: "{{ url('map-data') }}",
@@ -1323,7 +1324,15 @@
                         date: date,
                         airport_id: airport_id
                     },
+                    timeout: 30000, // 30 second timeout
+                    cache: true, // Allow browser caching for performance
+                    beforeSend: function() {
+                        // Show progress immediately
+                        $('body').addClass('loading-map-data');
+                    },
                     success: function (response) {
+                        console.log('Map data loaded for date ' + date, response.cached ? '(from cache)' : '(fresh data)');
+                        
                         if (response.success && response.data) {
                             // Clear existing map data completely
                             clearMapData();
@@ -1331,7 +1340,7 @@
                             // Update flight data
                             flightData = response.data;
 
-                            // Add aircraft markers and trajectories to map
+                            // Add aircraft markers and trajectories to map IMMEDIATELY
                             addAircraftMarkersToMap();
 
                             // Update aircraft positions
@@ -1339,13 +1348,24 @@
 
                             // Hide loader
                             hideLoader();
-                            // ADD THIS: Load flight communications data for the new date
+                            $('body').removeClass('loading-map-data');
+                            
+                            // Load flight communications data for the new date
                             loadFlights(true);
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
+                        
+                        // Show user-friendly error message
+                        if (xhr.status === 0) {
+                            console.log('Request was cancelled or timed out');
+                        } else {
+                            console.log('Server error: ' + xhr.status + ' - ' + error);
+                        }
+                        
                         hideLoader();
+                        $('body').removeClass('loading-map-data');
                     }
                 });
             }
@@ -1360,11 +1380,14 @@
                     airport_id = 'all';
                 }
 
-                // Show loading indicator for map
+                // Show loading indicator for map with immediate feedback
                 if (firstLoad === 0) {
                     $('#loader').show();
+                    // Show immediate message to user about loading
+                    console.log('Loading flight data for ' + date + ' at airport: ' + airport_id);
                 }
 
+                // Start the AJAX request with optimized settings
                 $.ajax({
                     url: "{{ url('map-data') }}",
                     method: 'GET',
@@ -1372,7 +1395,17 @@
                         date: date,
                         airport_id: airport_id
                     },
+                    timeout: 30000, // 30 second timeout
+                    cache: true, // Allow browser caching for performance
+                    beforeSend: function() {
+                        // Show progress immediately
+                        if (firstLoad === 0) {
+                            $('body').addClass('loading-map-data');
+                        }
+                    },
                     success: function (response) {
+                        console.log('Map data loaded successfully', response.cached ? '(from cache)' : '(fresh data)');
+                        
                         if (response.success && response.data) {
                             // Clear existing map data completely
                             clearMapData();
@@ -1380,7 +1413,7 @@
                             // Update flight data
                             flightData = response.data;
 
-                            // Add aircraft markers and trajectories to map
+                            // Add aircraft markers and trajectories to map IMMEDIATELY
                             addAircraftMarkersToMap();
 
                             // Update aircraft positions if this is a refresh
@@ -1392,19 +1425,28 @@
                             if (firstLoad === 0) {
                                 firstLoad = 1;
                                 hideLoader();
+                                $('body').removeClass('loading-map-data');
 
-                                // ADD THIS: Load flight communications data for the new date
+                                // Load flight communications data for the new date
                                 loadFlights(true);
                             }
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data:', error);
+                        
+                        // Show user-friendly error message
+                        if (xhr.status === 0) {
+                            console.log('Request was cancelled or timed out');
+                        } else {
+                            console.log('Server error: ' + xhr.status + ' - ' + error);
+                        }
 
                         // Hide loader on error as well
                         if (firstLoad === 0) {
                             firstLoad = 1;
                             hideLoader();
+                            $('body').removeClass('loading-map-data');
                         }
                     }
                 });
@@ -1751,6 +1793,9 @@
 
                             } else {
                                 
+                                const currentTime = moment(todayDate);
+                                console.log(`Current time: ${currentTime.format('HH:mm')}`);
+
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
@@ -2939,6 +2984,24 @@
 
             var style = document.createElement('style');
             style.textContent = `
+                /* Loading state styles for better UX */
+                body.loading-map-data {
+                    cursor: wait !important;
+                }
+                
+                body.loading-map-data * {
+                    pointer-events: none !important;
+                }
+                
+                body.loading-map-data #loader {
+                    z-index: 999999 !important;
+                }
+
+                /* Loading indicator improvements */
+                #loader {
+                    transition: opacity 0.3s ease;
+                }
+                
                 /* Aircraft positioning */
               
                 /* Badge styling */
