@@ -1100,6 +1100,9 @@
                                 $.get('/get-flash-message', function(flasherHtml) {
                                     $('#flash-message-container').html(flasherHtml);
                                 });
+                                $('#toggle_airports').prop('checked', false);
+                                $('#selected_handling_airports').prop('disabled', true).multiselect(
+                                    'reload');
                             }
                             $('.save-changes').prop('disabled', false);
                         },
