@@ -1327,8 +1327,10 @@
                     timeout: 30000, // 30 second timeout
                     cache: true, // Allow browser caching for performance
                     beforeSend: function() {
-                        // Show progress immediately
-                        $('body').addClass('loading-map-data');
+                        // Show progress immediately only on first load
+                        if (firstLoad === 0) {
+                            $('body').addClass('loading-map-data');
+                        }
                     },
                     success: function (response) {
                         console.log('Map data loaded for date ' + date, response.cached ? '(from cache)' : '(fresh data)');
@@ -1398,7 +1400,7 @@
                     timeout: 30000, // 30 second timeout
                     cache: true, // Allow browser caching for performance
                     beforeSend: function() {
-                        // Show progress immediately
+                        // Show progress immediately only on first load
                         if (firstLoad === 0) {
                             $('body').addClass('loading-map-data');
                         }
@@ -1450,6 +1452,15 @@
                         }
                     }
                 });
+            }
+
+            // Function to ensure loading state is properly cleaned up
+            function ensureLoadingStateCleanup() {
+                // Remove any lingering loading classes
+                $('body').removeClass('loading-map-data');
+                $('.flight-content').removeClass('loading');
+                $('#arrivals-loading-spinner').removeClass('show');
+                $('#departures-loading-spinner').removeClass('show');
             }
 
             // Function to clear existing map data
@@ -1793,8 +1804,8 @@
 
                             } else {
                                 
-                                const currentTime = moment(todayDate);
-                                console.log(`Current time: ${currentTime.format('HH:mm')}`);
+                                // const currentTime = moment(todayDate);
+                                // console.log(`Current time: ${currentTime.format('HH:mm')}`);
 
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
@@ -2957,8 +2968,16 @@
             // Simple initialization
             // Map is ready for use
 
+            // Ensure loading state is clean before starting
+            ensureLoadingStateCleanup();
+
             // Load initial map data after map is fully initialized
             loadMapData();
+
+            // Safety timeout to ensure loading state is cleared
+            setTimeout(function() {
+                ensureLoadingStateCleanup();
+            }, 10000); // 10 seconds timeout
 
             // Add layer control for airports
             const overlayMaps = {
@@ -2989,12 +3008,14 @@
                     cursor: wait !important;
                 }
                 
-                body.loading-map-data * {
+                /* Only disable pointer events on map container, not everything */
+                body.loading-map-data #map {
                     pointer-events: none !important;
                 }
                 
                 body.loading-map-data #loader {
                     z-index: 999999 !important;
+                    pointer-events: auto !important;
                 }
 
                 /* Loading indicator improvements */
