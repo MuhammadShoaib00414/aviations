@@ -114,6 +114,82 @@ class FlightPositionNewController extends Controller
     /**
      * Get map data for AJAX requests
      */
+    public function CurrentgetMapData(Request $request)
+    {
+        $dateParam = $request->date;
+        $airportId = $request->airport_id;
+        $today = Carbon::today()->toDateString();
+
+        if (empty($dateParam) || Carbon::parse($dateParam)->toDateString() === $today) {
+            $now = Carbon::now();
+        } else {
+            $now = Carbon::parse($dateParam);
+        }
+
+        $date = $now->toDateString();
+        $currentDateTime = $now->toDateTimeString();
+        
+        // Generate cache key based on date, airport and current time (rounded to 5 minutes for efficiency)
+        $timeKey = $now->format('Y-m-d-H') . '-' . (intval($now->format('i') / 5) * 5);
+        $cacheKey = "current_map_data_{$date}_{$timeKey}_" . ($airportId ?: 'all');
+        
+        // Try to get cached data first (cache for 2 minutes for real-time data)
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData !== null) {
+            return response()->json([
+                'success' => true,
+                'data' => $cachedData,
+                'cached' => true
+            ]);
+        }
+        
+        // Cache handling airports for 24 hours since this rarely changes
+        $h_airports = Cache::remember('h_airports_static', 86400, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+        
+        // Build flights query with time filtering for currently active flights
+        $query = DB::table('flights')
+            ->whereDate('scheduled_departure_time', $date)
+            ->whereDate('scheduled_arrival_time', $date);
+        
+        // Filter flights that are currently active (departure time <= now <= arrival time)
+        // Only apply this filter if we're looking at today's data
+        if (Carbon::parse($dateParam ?: $today)->toDateString() === $today) {
+            $query->where('scheduled_departure_time', '<=', $currentDateTime)
+                  ->where('scheduled_arrival_time', '>=', $currentDateTime);
+        }
+            
+        // If airport_id is provided and not 'all', filter by specific airport
+        if (!empty($airportId) && $airportId !== 'all') {
+            $query->where(function ($q) use ($airportId) {
+                $q->where('departure_airport_id', $airportId)
+                  ->orWhere('arrival_airport_id', $airportId);
+            });
+        } else {
+            // Default behavior: filter by handling airports
+            $query->where(function ($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+        }
+        
+        $flights_id = $query->pluck('id')->toArray();
+
+        $timelineData = $this->getTimelineData($request, $flights_id);
+        $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
+        
+        // Cache the result for 2 minutes (120 seconds) for real-time updates
+        Cache::put($cacheKey, $loginLocations, 120);
+        
+        return response()->json([
+            'success' => true,
+            'data' => $loginLocations,
+            'cached' => false,
+            'flights_count' => count($flights_id),
+            'filter_applied' => Carbon::parse($dateParam ?: $today)->toDateString() === $today ? 'current_flights_only' : 'all_day_flights'
+        ]);
+    }
     public function getMapData(Request $request)
     {
         $dateParam = $request->date;
