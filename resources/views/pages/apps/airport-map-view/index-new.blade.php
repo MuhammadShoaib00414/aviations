@@ -1372,7 +1372,7 @@
 
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
-               // $('#loader').show();
+                $('#loader').show();
                 console.log('Test-1');
                 // }
                  // Clear existing map data completely
@@ -1391,7 +1391,7 @@
                             // Update flight data
                             flightData = response.data;
                             // Add aircraft markers and trajectories to map
-                            addAircraftMarkersToMap();
+                           // addAircraftMarkersToMap();
 
                             // Update aircraft positions if this is a refresh
                             // if (firstLoad > 0) {
@@ -1513,7 +1513,6 @@
 
             // Function to add aircraft markers and trajectories to map
             function addAircraftMarkersToMap() {
-                 $('#loader').show();
                 // Check if we have flight data
                 if (!flightData || flightData.length === 0) {
                     return;
@@ -1776,7 +1775,6 @@
                         }
                     }
                 });
-                hideLoader();
             }
 
             function createMarkerWithLabel(point, iconColor, index) {
