@@ -543,7 +543,7 @@ class StaffWatchController extends Controller
         $unassignedItems = [];
 
         foreach ($jsonData as $item) {
-           if (isset($item['time_in']) && $item['time_in'] !== null) {
+            if (isset($item['time_in']) && $item['time_in'] !== null) {
                 if ($item['time_in'] instanceof \Illuminate\Support\Carbon) {
                     $item['time_in'] = $item['time_in']->toDateTimeString();
                 }
@@ -552,8 +552,8 @@ class StaffWatchController extends Controller
                 $unassignedItems[] = $item;
             }
         }
-        
-        usort($sortedJsonData, function($a, $b) {
+
+        usort($sortedJsonData, function ($a, $b) {
             return strcmp($a['time_in'], $b['time_in']);
         });
 
@@ -2604,6 +2604,17 @@ class StaffWatchController extends Controller
                     ->whereDate('date', '<', Carbon::parse($date))
                     ->orderBy('time_out', 'desc')
                     ->first();
+
+                $latestRecord = null;
+
+                if ($employeeLastDuty) {
+                    $rosterEvents = RosterServiceEvent::where('roster_id', $employeeLastDuty->roster_id)
+                        ->where('employee_id', $row)
+                        ->get();
+
+                    $combined = $rosterEvents->push($employeeLastDuty);
+                    $latestRecord = $combined->sortByDesc('time_out')->first();
+                }
             } else {
                 return response()->json([
                     'status' => 'success',
@@ -2612,7 +2623,39 @@ class StaffWatchController extends Controller
                 ]);
             }
 
+
             $sequences = $query->orderBy('sla_time_in')->get();
+
+            $events = StaffPlanningEvent::select(
+                'staff_planning_events.id as event_id',
+                'staff_planning_events.row',
+                'staff_planning_events.airport_id',
+                'staff_planning_events.date',
+                'staff_planning_events.abbr',
+                'staff_planning_events.type',
+                'staff_planning_events.sla_time_in',
+                'staff_planning_events.sla_time_out',
+                DB::raw('(
+                    SELECT employee_id 
+                    FROM staff_sequences 
+                    WHERE staff_sequences.row = staff_planning_events.row
+                      AND staff_sequences.airport_id = staff_planning_events.airport_id
+                      AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
+                      AND staff_sequences.employee_id IS NOT NULL
+                    LIMIT 1
+                ) as employee_id')
+            )
+                ->where('staff_planning_events.airport_id', $airportId);
+
+            if ($sequences && $sequences->first() && !empty($sequences->first()->row)) {
+                $events = $events->where('staff_planning_events.row', $sequences->first()->row);
+            }
+
+            $events = $events->whereBetween('staff_planning_events.date', [$date, $date])
+                ->orderBy('staff_planning_events.sla_time_in')
+                ->get();
+
+            $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
 
             if ($sequences->isEmpty()) {
                 return response()->json([
@@ -2645,8 +2688,8 @@ class StaffWatchController extends Controller
             $startTime = $validSequences->min('sla_time_in');
             $endTime   = $validSequences->max('sla_time_out');
 
-            if ($employeeLastDuty != null) {
-                $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours(Carbon::parse($startTime)) : 0;
+            if ($latestRecord != null) {
+                $periodDutyHours = $latestRecord->time_out != null ? Carbon::parse($latestRecord->time_out)->floatDiffInHours(Carbon::parse($startTime)) : 0;
             }
 
 
@@ -2726,18 +2769,29 @@ class StaffWatchController extends Controller
                 ->where('employee_id', $id)
                 ->where('is_active', 1)
                 ->whereNull('deleted_at')
-                ->whereDate('date', "<", Carbon::parse($date))
-                ->orderBy('date', 'desc')
+                ->whereDate('date', '<', Carbon::parse($date))
+                ->orderBy('time_out', 'desc')
                 ->first();
 
+            $latestRecord = null;
+
+            if ($employeeLastDuty) {
+                $rosterEvents = RosterServiceEvent::where('roster_id', $employeeLastDuty->roster_id)
+                    ->where('employee_id', $id)
+                    ->get();
+
+                $combined = $rosterEvents->push($employeeLastDuty);
+                $latestRecord = $combined->sortByDesc('time_out')->first();
+            }
+
             $now = Carbon::now();
-            if ($employeeLastDuty != null) {
+            if ($latestRecord != null) {
 
                 if (Carbon::parse($date)->format('Y-m-d') == $now->format('Y-m-d')) {
-                    $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($now) : 0;
+                    $periodDutyHours = $latestRecord->time_out != null ? Carbon::parse($latestRecord->time_out)->floatDiffInHours($now) : 0;
                 } else {
                     $startTimeOfRequestDate = Carbon::parse($date)->startOfDay();
-                    $periodDutyHours = $employeeLastDuty->time_out != null ? Carbon::parse($employeeLastDuty->time_out)->floatDiffInHours($startTimeOfRequestDate) : 0;
+                    $periodDutyHours = $latestRecord->time_out != null ? Carbon::parse($latestRecord->time_out)->floatDiffInHours($startTimeOfRequestDate) : 0;
                 }
             }
             $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
@@ -4363,8 +4417,6 @@ class StaffWatchController extends Controller
         ];
         if ($jsonData) {
             return StaffSequence::create($jsonData);
-
-          
         }
     }
 
@@ -7325,7 +7377,7 @@ class StaffWatchController extends Controller
                     $data = $this->addNewRow($date, $airport_id, $after_row);
                     $newData['row'] = $data['row'];
                     $newData['employee_id'] = null;
-                    StaffSequence::where('id',$data->id)->where('row', $data->row)->update($newData);
+                    StaffSequence::where('id', $data->id)->where('row', $data->row)->update($newData);
                     $duplicate->row = $data['row'];
                 } else {
                     $duplicate->employee_id = null;
