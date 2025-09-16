@@ -1341,7 +1341,7 @@
 
                 // Show loading indicator for map
                 const loader = $('#loader');
-                loader.show();
+               // loader.show();
                  // Clear existing map data completely
                  clearMapData();
 
