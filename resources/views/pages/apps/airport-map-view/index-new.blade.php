@@ -1403,7 +1403,7 @@
                                 firstLoad = 1;
                                 // ADD THIS: Load flight communications data for the new date
                                 //loadFlights(true);
-                                hideLoader();
+                              //  hideLoader();
                             // }
                         }
                     },
