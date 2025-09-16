@@ -1269,7 +1269,7 @@
                     airport_id = '2738';
                 }
                      $('#loader').show();
-                     console.log('ssss')
+                  
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1352,7 +1352,7 @@
                             // // Update aircraft positions
                             // updateAircraftPositions();
                             addAircraftMarkersToMap().then(() => {
-                                console.log("Another task running...");
+                                console.log("Another task running...1");
                                 updateAircraftPositions();
                                 hideLoader();
                             });
@@ -1408,7 +1408,7 @@
                             // Add aircraft markers and trajectories to map
                             // addAircraftMarkersToMap();
                             addAircraftMarkersToMap().then(() => {
-                                console.log("Another task running...");
+                                console.log("Another task running...2");
                                 updateAircraftPositions();
                                 hideLoader();
                             });
