@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    Flight Schedule
+    Flight Schedule Deteils
     @endsection
     <div class="row">
         <div class="col-md-1">
