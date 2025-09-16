@@ -40,6 +40,8 @@ use App\Models\AirportTerminal;
 use App\Models\Module;
 use App\Services\EmployeePermissionService;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
+use Illuminate\Support\Facades\Http;
+
 
 class AirlineController extends Controller
 {
@@ -4940,11 +4942,21 @@ class AirlineController extends Controller
             return redirect()->back()->withInput();
         }
 
+        $response = Http::get("http://127.0.0.1:8000/api/v1/pull-airline-master-data", [
+            'iata' => $request->iata,
+            'icao' => $request->icao,
+        ]);
+        dd($response);
+        if ($response->failed()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Unable to fetch data from master domain'
+            ], 500);
+        }
 
 
 
-
-        $airline = Airline::withTrashed()
+        /*$airline = Airline::withTrashed()
             ->where('icao', $request->icao)
             ->where('iata', $request->iata)
             ->first();
@@ -4971,7 +4983,7 @@ class AirlineController extends Controller
                     'name' =>  $request->icao . ' - ' . $request->iata,
                 ]
             );
-        }
+        }*/
         return redirect()->route('admin.airlines.index')->with('success', 'Airline created.');
     }
 
@@ -6450,29 +6462,14 @@ public function AirlineDetail($id)
         ]);
     }
 
-    //Get Airline Data From Master DB
-
-    //    public function importMasterData(Request $request)
-    //    {
-    //         $iata = 'BA';
-    //         $icao = 'BAW';
-    //
-    //         $airline = Airline::where('iata', $iata)->where('icao', $icao)->first();
-    //
-    //
-    //    }
-
-    public function importMasterData(Request $request)
+    public function pullAirlineMasterData(Request $request)
     {
-        //        $iata = $request->input('iata'); // e.g. BA
-        //        $icao = $request->input('icao'); // e.g. BAW
-
-        $iata = 'BA';
-        $icao = 'BAW';
+       $iata = $request->input('iata'); // e.g. BA
+       $icao = $request->input('icao'); // e.g. BAW
 
         $airline = Airline::with(['aircraftTypes', 'aircraft'])
             ->where('iata', $iata)
-            ->where('icao', $icao)
+            ->orWhere('icao', $icao)
             ->first();
 
         if (!$airline) {
