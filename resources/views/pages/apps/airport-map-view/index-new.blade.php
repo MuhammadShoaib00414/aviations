@@ -1257,7 +1257,7 @@
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-                loader.show();
+                $('#loader').show();
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1288,7 +1288,7 @@
                             firstLoad = 1;
                          //   hideLoader();
                         }
-                        loader.hide();
+                          hideLoader();
                     },
                     error: function () {
                         // Hide loaders on error
