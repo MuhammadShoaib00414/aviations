@@ -1341,7 +1341,7 @@
                             updateAircraftPositions();
 
                             // Load flight communications data for the new date
-                            loadFlights(true);
+                          
                         }
                         // Always hide loader when request completes
                         loader.hide();
@@ -1356,6 +1356,7 @@
                         loader.hide();
                     }
                 });
+                  loadFlights(true);
             }
 
             // Function to load map data via AJAX
@@ -1400,7 +1401,7 @@
                             // if (firstLoad === 0) {
                                 firstLoad = 1;
                                 // ADD THIS: Load flight communications data for the new date
-                                loadFlights(true);
+                            
                                 hideLoader();
                             // }
                         }
@@ -1415,6 +1416,7 @@
                         }
                     }
                 });
+                    loadFlights(true);
             }
 
             // Function to clear existing map data
