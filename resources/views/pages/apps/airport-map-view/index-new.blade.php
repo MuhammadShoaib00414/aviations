@@ -1416,7 +1416,7 @@
                         }
                     }
                 });
-                    loadFlights(true);
+                
             }
 
             // Function to clear existing map data
