@@ -4629,27 +4629,37 @@ class StaffWatchController extends Controller
             ->where('airport_id', (string)$airport_id)
             ->value('row');
 
-        if ($serviceMatch) {
-            $staffSequence->update([
-                'employee_id' => $employee_id,
-                'row'         => $rowAssigneIn ?? $staffSequence->row,
-            ]);
-            $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
-            $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
-            $this->GraceperiodeSlaBar($airport_id, $formattedDate, $rosterSetting);
-            // $this->updateTotalHoursByRow((string) $airport_id, $formattedDate);
-
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Services attached and row updated.',
-            ]);
-        } else {
-            return response()->json([
+            if($staffSequence->is_training == 0 && $serviceMatch){
+                return $this->assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date);
+            }
+            elseif($staffSequence->is_training == 1){
+               return $this->assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date);
+            }
+            else{
+                return response()->json([
                 'success' => false,
                 'message' => 'Services Not attached',
             ]);
-        }
+            }
+
+            
+    }
+
+    private function assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date){
+        $staffSequence->update([
+            'employee_id' => $employee_id,
+            'row'         => $rowAssigneIn ?? $staffSequence->row,
+        ]);
+        $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
+        $formattedDate = \Carbon\Carbon::createFromFormat('d-M-Y', $date)->toDateString();
+        $this->GraceperiodeSlaBar($airport_id, $formattedDate, $rosterSetting);
+        // $this->updateTotalHoursByRow((string) $airport_id, $formattedDate);
+
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Services attached and row updated.',
+        ]);
     }
 
     public function sequenceServiceDragLine(Request $request, SlaDurationService $slaDurationService)
