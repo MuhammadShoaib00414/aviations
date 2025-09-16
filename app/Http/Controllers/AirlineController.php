@@ -20,6 +20,7 @@ use App\Models\Admin\Service;
 use App\Models\Admin\Aircraft;
 use App\Models\AirlineContact;
 use App\Models\Admin\Flighttype;
+use App\Models\Admin\Flight;
 use App\Models\Admin\AircraftClass;
 use App\Models\Admin\OtherOperator;
 use App\Models\ClientConfiguration;
@@ -5253,17 +5254,38 @@ public function AirlineDetail($id)
 {
     $airline = Airline::findOrFail($id);
 
-    // Get all aircraft types for this airline
-    $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
-        ->whereNotNull('name') // Exclude records where name is NULL
+    // Get all aircraft types for this airline with aircraft count
+    $aircraft_types = AircraftType::where('airline_id', $id)
+        ->whereNotNull('name')
+        ->addSelect([
+            'count' => function ($q) use ($id) {
+                $q->selectRaw('COUNT(*)')
+                    ->from('aircraft')
+                    ->where('airline_id', $id)
+                    ->whereNull('deleted_at')
+                    ->whereIn('aircraft_type_id', function ($sub) {
+                        $sub->select('id')
+                            ->from('aircraft_types as at2')
+                            ->whereColumn('at2.parent', 'aircraft_types.id')
+                            ->orWhereColumn('at2.id', 'aircraft_types.id');
+                    });
+            }
+        ])
+        ->get();
+
+    // Get today's flights for this airline
+    $today = now()->toDateString();
+    $flights = Flight::with(['departureAirport', 'arrivalAirport'])
+        ->where('airline_id', $id)
+        ->whereDate('departure_date', $today)   // assuming column is departure_date
+        ->orderBy('departure_date')
         ->get();
 
     return view(
         'pages.apps.airlines.partials.airline.airline_detail',
-        compact('airline', 'aircraft_types')
+        compact('airline', 'aircraft_types', 'flights')
     );
 }
-
 
     public function list(Request $request, $id)
     {
@@ -6184,8 +6206,8 @@ public function AirlineDetail($id)
 
             $employees = Employee::where('deleted_at', null)->with([
                 'user',
-                'staffAirports' => function ($query) use ($airline_id, $isEdit,$AuthEmployeeAirportIds) {
-                    $query->whereIn('airport_id',$AuthEmployeeAirportIds)->with([
+                'staffAirports' => function ($query) use ($airline_id, $isEdit, $AuthEmployeeAirportIds) {
+                    $query->whereIn('airport_id', $AuthEmployeeAirportIds)->with([
                         'airport:id,iata_code,icao_code',
                         'staffAirlineSlas' => function ($q) use ($airline_id) {
                             $q->where('airline_id', $airline_id);
@@ -6430,20 +6452,20 @@ public function AirlineDetail($id)
 
     //Get Airline Data From Master DB
 
-//    public function importMasterData(Request $request)
-//    {
-//         $iata = 'BA';
-//         $icao = 'BAW';
-//
-//         $airline = Airline::where('iata', $iata)->where('icao', $icao)->first();
-//
-//
-//    }
+    //    public function importMasterData(Request $request)
+    //    {
+    //         $iata = 'BA';
+    //         $icao = 'BAW';
+    //
+    //         $airline = Airline::where('iata', $iata)->where('icao', $icao)->first();
+    //
+    //
+    //    }
 
     public function importMasterData(Request $request)
     {
-//        $iata = $request->input('iata'); // e.g. BA
-//        $icao = $request->input('icao'); // e.g. BAW
+        //        $iata = $request->input('iata'); // e.g. BA
+        //        $icao = $request->input('icao'); // e.g. BAW
 
         $iata = 'BA';
         $icao = 'BAW';
@@ -6469,5 +6491,4 @@ public function AirlineDetail($id)
             ]
         ]);
     }
-
 }
