@@ -1251,7 +1251,7 @@
             }
 
             function loadFlights(updateOnly = false) {
-                $('#loader').show();
+           
                 if (!updateOnly) {
                     // Show minimal loading indicators
                     $('#arrivals-loading-spinner').addClass('show');
@@ -1268,7 +1268,8 @@
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-                
+                     $('#loader').show();
+                     console.log('ssss')
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
