@@ -2601,8 +2601,8 @@ class StaffWatchController extends Controller
                     ->where('employee_id', $row)
                     ->where('is_active', 1)
                     ->whereNull('deleted_at')
-                    ->whereDate('date', "<", Carbon::parse($date))
-                    ->orderBy('date', 'desc')
+                    ->whereDate('date', '<', Carbon::parse($date))
+                    ->orderBy('time_out', 'desc')
                     ->first();
             } else {
                 return response()->json([

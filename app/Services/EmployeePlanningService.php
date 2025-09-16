@@ -247,7 +247,6 @@ class EmployeePlanningService
             ->whereBetween('date', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
             ->where('is_break', 0)
-            ->where('is_travel', 0)
             ->get();
 
         $FirstMonthEventsQuery = StaffPlanningEvent::select(
@@ -322,7 +321,6 @@ class EmployeePlanningService
             ->whereBetween('date', [$startOfNextMonth, $endOfNextMonth])
             ->where('is_active', 1)
             ->where('is_break', 0)
-            ->where('is_travel', 0)
             ->get();
 
         $SecondMonthEventsQuery = StaffPlanningEvent::select(
