@@ -1411,7 +1411,8 @@
                             addAircraftMarkersToMap().then(() => {
                                 console.log("Another task running...2");
                                 updateAircraftPositions();
-                                hideLoader();
+                                // hideLoader();
+                                 $('#loader').hide();
                             });
 
                             // Update aircraft positions if this is a refresh
