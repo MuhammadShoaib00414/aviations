@@ -1385,7 +1385,7 @@
                 if (!airport_id) {
                     airport_id = 'all';
                 }
-
+                $('#loader').show();
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
                 //$('#loader').show();
