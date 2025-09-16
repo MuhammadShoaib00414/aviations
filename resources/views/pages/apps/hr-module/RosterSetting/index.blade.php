@@ -1024,7 +1024,7 @@
                     } else {
                         $('#first_week').val('')
                         $('#first_week').prop('readonly', true)
-                        $('#first_week').val('')
+                        $('#second_week').val('')
                         $('#second_week').prop('readonly', true)
 
                         $('#default_day').prop('readonly', false)
@@ -1041,7 +1041,7 @@
                     } else {
                         $('#first_week').val('')
                         $('#first_week').prop('readonly', true)
-                        $('#first_week').val('')
+                        $('#second_week').val('')
                         $('#second_week').prop('readonly', true)
 
                         $('#default_day').prop('readonly', false)
