@@ -1286,7 +1286,7 @@
                         // Hide main loader only after initial data load (not on updates)
                         if (!updateOnly && firstLoad === 0) {
                             firstLoad = 1;
-                            hideLoader();
+                         //   hideLoader();
                         }
                     },
                     error: function () {
@@ -1316,6 +1316,8 @@
                 // Show loading indicator for map
                 const loader = $('#loader');
                 loader.show();
+                 // Clear existing map data completely
+                 clearMapData();
 
                 $.ajax({
                     url: "{{ url('map-data') }}",
@@ -1326,8 +1328,7 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-                            // Clear existing map data completely
-                            clearMapData();
+                           
 
                             // Update flight data
                             flightData = response.data;
@@ -1367,9 +1368,12 @@
                 }
 
                 // Show loading indicator for map
-                if (firstLoad === 0) {
-                    $('#loader').show();
-                }
+                // if (firstLoad === 0) {
+                $('#loader').show();
+                console.log('Test-1');
+                // }
+                 // Clear existing map data completely
+                clearMapData();
 
                 $.ajax({
                     url: "{{ url('map-data') }}",
@@ -1380,28 +1384,24 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-                            // Clear existing map data completely
-                            clearMapData();
-
+                           
                             // Update flight data
                             flightData = response.data;
-
                             // Add aircraft markers and trajectories to map
                             addAircraftMarkersToMap();
 
                             // Update aircraft positions if this is a refresh
-                            if (firstLoad > 0) {
-                                updateAircraftPositions();
-                            }
+                            // if (firstLoad > 0) {
+                              updateAircraftPositions();
+                            // }
 
                             // Hide loader after initial load
-                            if (firstLoad === 0) {
+                            // if (firstLoad === 0) {
                                 firstLoad = 1;
-                                hideLoader();
-
                                 // ADD THIS: Load flight communications data for the new date
                                 loadFlights(true);
-                            }
+                                hideLoader();
+                            // }
                         }
                     },
                     error: function (xhr, status, error) {
