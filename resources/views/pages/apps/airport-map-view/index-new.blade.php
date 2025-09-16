@@ -1150,7 +1150,7 @@
 
                     // Reload map data with the selected airport
                     // loadMapData();
-                    $('#loader').show();
+                  //  $('#loader').show();
                     loadMapData().then(() => {
                       //console.log("Another task running...");
                       // hideLoader();
