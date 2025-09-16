@@ -24,17 +24,17 @@ class EmployeePlanningService
             ->orderBy('sla_time_in')
             ->get();
         if ($sequences && $sequences->isNotEmpty()) {
-          
-        $events = StaffPlanningEvent::select(
-            'staff_planning_events.id as event_id',
-            'staff_planning_events.row',
-            'staff_planning_events.airport_id',
-            'staff_planning_events.date',
-            'staff_planning_events.abbr',
-            'staff_planning_events.type',
-            'staff_planning_events.sla_time_in',
-            'staff_planning_events.sla_time_out',
-            DB::raw('(
+
+            $events = StaffPlanningEvent::select(
+                'staff_planning_events.id as event_id',
+                'staff_planning_events.row',
+                'staff_planning_events.airport_id',
+                'staff_planning_events.date',
+                'staff_planning_events.abbr',
+                'staff_planning_events.type',
+                'staff_planning_events.sla_time_in',
+                'staff_planning_events.sla_time_out',
+                DB::raw('(
                     SELECT employee_id 
                     FROM staff_sequences 
                     WHERE staff_sequences.row = staff_planning_events.row
@@ -43,18 +43,18 @@ class EmployeePlanningService
                       AND staff_sequences.employee_id IS NOT NULL
                     LIMIT 1
                 ) as employee_id')
-        )
-            ->where('staff_planning_events.airport_id', $airport_id);
-          
+            )
+                ->where('staff_planning_events.airport_id', $airport_id);
+
             if ($sequences && $sequences->first() && !empty($sequences->first()->row)) {
-                $events= $events->where('staff_planning_events.row', $sequences->first()->row);
+                $events = $events->where('staff_planning_events.row', $sequences->first()->row);
             }
             $events = $events->whereBetween('staff_planning_events.date', [$date, $date])
-                    ->orderBy('staff_planning_events.sla_time_in')
-                    ->get();
+                ->orderBy('staff_planning_events.sla_time_in')
+                ->get();
 
-                    
-        $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
+
+            $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
         }
         return $sequences;
     }
@@ -218,57 +218,99 @@ class EmployeePlanningService
 
 
 
-        $firstLastPerDay = StaffSequence::where('employee_id', $employee_id)
+        // $firstLastPerDay = StaffSequence::where('employee_id', $employee_id)
+        //     ->whereBetween('date', [$startOfMonth, $endOfMonth])
+        //     ->where('is_active', 1)
+        //     ->where('is_break', 0)
+        //     ->where('is_travel', 0)
+        //     ->selectRaw('
+        //         DATE(sla_time_in) as day,
+        //         TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_time_in,
+        //         TIME_FORMAT(MAX(sla_time_out), "%H:%i") as last_sla_time_out,
+        //         SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, sla_time_in, sla_time_out))) as total_duty_time,
+        //         SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) as total_minutes
+        //     ')
+        //     ->groupBy(DB::raw('DATE(sla_time_in)'))
+        //     ->get()
+        //     ->map(function ($item) {
+        //         // Format duty hours
+        //         $totalMinutes = $item->total_minutes;
+        //         $hours = floor($totalMinutes / 60);
+        //         $minutes = $totalMinutes % 60;
+
+        //         $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+        //         return $item;
+        //     });
+
+
+        $FirstMonthStaffSequences = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
             ->where('is_break', 0)
             ->where('is_travel', 0)
-            ->selectRaw('
-                DATE(sla_time_in) as day,
-                TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_time_in,
-                TIME_FORMAT(MAX(sla_time_out), "%H:%i") as last_sla_time_out,
-                SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, sla_time_in, sla_time_out))) as total_duty_time,
-                SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) as total_minutes
-            ')
-            ->groupBy(DB::raw('DATE(sla_time_in)'))
-            ->get()
-            ->map(function ($item) {
-                // Format duty hours
-                $totalMinutes = $item->total_minutes;
-                $hours = floor($totalMinutes / 60);
-                $minutes = $totalMinutes % 60;
+            ->get();
 
-                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
-                return $item;
+        $FirstMonthEventsQuery = StaffPlanningEvent::select(
+            'staff_planning_events.id as event_id',
+            'staff_planning_events.row',
+            'staff_planning_events.airport_id',
+            'staff_planning_events.date',
+            'staff_planning_events.sla_time_in',
+            'staff_planning_events.sla_time_out',
+            DB::raw('(
+        SELECT employee_id 
+        FROM staff_sequences 
+        WHERE staff_sequences.row = staff_planning_events.row
+          AND staff_sequences.airport_id = staff_planning_events.airport_id
+          AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
+          AND staff_sequences.employee_id IS NOT NULL
+        LIMIT 1
+    ) as employee_id')
+        )
+            ->whereBetween('staff_planning_events.date', [$startOfMonth, $endOfMonth]);
+
+        if ($FirstMonthStaffSequences->isNotEmpty() && $FirstMonthStaffSequences->first()->airport_id) {
+            $FirstMonthEventsQuery->where('staff_planning_events.airport_id', $FirstMonthStaffSequences->first()->airport_id);
+        }
+
+        $FirstMonthEvents = $FirstMonthEventsQuery->orderBy('staff_planning_events.sla_time_in')->get();
+
+        $FirstMonthMergedData = $FirstMonthStaffSequences->concat($FirstMonthEvents)->where('employee_id', $employee_id);
+
+        $FirstMonthGroupedData = $FirstMonthMergedData->groupBy(function ($item) {
+            return $item->sla_time_in ? date('Y-m-d', strtotime($item->sla_time_in)) : ($item->date ? date('Y-m-d', strtotime($item->date)) : null);
+        });
+
+        $FirstLastPerDay = $FirstMonthGroupedData->map(function ($dayItems, $day) {
+            $validItems = $dayItems->filter(function ($item) {
+                return !empty($item->sla_time_in) && !empty($item->sla_time_out);
             });
 
+            if ($validItems->isEmpty()) {
+                return null;
+            }
 
-        // $firstLastPerDay = DB::table('staff_sequences as ss')
-        //     ->join('staff_planning_events as spe', function ($join) {
-        //         $join->on(DB::raw('DATE(ss.sla_time_in)'), '=', DB::raw('DATE(spe.date)'))
-        //             ->on('ss.row', '=', 'spe.row')
-        //             ->on('ss.airport_id', '=', 'spe.airport_id');
-        //     })
-        //     ->where('ss.employee_id', $employee_id)
-        //     ->whereBetween('ss.date', [$startOfMonth, $endOfMonth])
-        //     ->where('ss.is_active', 1)
-        //     ->where('ss.is_break', 0)
-        //     ->where('ss.is_travel', 0)
-        //     ->select(
-        //         DB::raw('DATE(ss.sla_time_in) as day'),
-        //         DB::raw('MIN(spe.sla_time_in) as reporting_time'),
-        //         DB::raw('MAX(spe.sla_time_out) as releasing_time'),
-        //         DB::raw('SUM(TIMESTAMPDIFF(MINUTE, spe.sla_time_in, spe.sla_time_out)) as total_minutes')
-        //     )
-        //     ->groupBy(DB::raw('DATE(ss.sla_time_in)'))
-        //     ->orderBy('reporting_time')
-        //     ->get()
-        //     ->map(function ($item) {
-        //         $hours = floor($item->total_minutes / 60);
-        //         $minutes = $item->total_minutes % 60;
-        //         $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
-        //         return $item;
-        //     });
+            $firstTimeIn = $validItems->min('sla_time_in');
+            $lastTimeOut = $validItems->max('sla_time_out');
+
+            $totalSeconds = $validItems->sum(function ($item) {
+                return strtotime($item->sla_time_out) - strtotime($item->sla_time_in);
+            });
+
+            $totalMinutes = floor($totalSeconds / 60);
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+
+            return [
+                'day' => $day,
+                'first_sla_time_in' => date('H:i', strtotime($firstTimeIn)),
+                'last_sla_time_out' => date('H:i', strtotime($lastTimeOut)),
+                'total_duty_time' => gmdate('H:i:s', $totalSeconds),
+                'total_minutes' => $totalMinutes,
+                'duty_hours' => ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '')
+            ];
+        })->filter()->values();
+
 
 
         $currentDate = Carbon::now();
@@ -276,31 +318,102 @@ class EmployeePlanningService
         $endOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->endOfMonth();
 
 
-
-        $firstLastPerDayNextMont = StaffSequence::where('employee_id', $employee_id)
+        $SecondMonthStaffSequences = StaffSequence::where('employee_id', $employee_id)
             ->whereBetween('date', [$startOfNextMonth, $endOfNextMonth])
             ->where('is_active', 1)
             ->where('is_break', 0)
             ->where('is_travel', 0)
-            ->selectRaw('
-                 DATE(sla_time_in) as day,
-                 TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_sla_time_in,
-                 TIME_FORMAT(MAX(sla_time_out), "%H:%i") as last_sla_sla_time_out,
-                 SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, sla_time_in, sla_time_out))) as total_duty_time,
-                SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) as total_minutes
-               ')
-            ->groupBy(DB::raw('DATE(sla_time_in)'))
-            ->get()
-            ->map(function ($item) {
-                // Format duty hours
-                $totalMinutes = $item->total_minutes;
-                $hours = floor($totalMinutes / 60);
-                $minutes = $totalMinutes % 60;
+            ->get();
 
-                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
-                return $item;
+        $SecondMonthEventsQuery = StaffPlanningEvent::select(
+            'staff_planning_events.id as event_id',
+            'staff_planning_events.row',
+            'staff_planning_events.airport_id',
+            'staff_planning_events.date',
+            'staff_planning_events.sla_time_in',
+            'staff_planning_events.sla_time_out',
+            DB::raw('(
+        SELECT employee_id 
+        FROM staff_sequences 
+        WHERE staff_sequences.row = staff_planning_events.row
+          AND staff_sequences.airport_id = staff_planning_events.airport_id
+          AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
+          AND staff_sequences.employee_id IS NOT NULL
+        LIMIT 1
+    ) as employee_id')
+        )
+            ->whereBetween('staff_planning_events.date', [$startOfNextMonth, $endOfNextMonth]);
+
+        if ($SecondMonthStaffSequences->isNotEmpty() && $SecondMonthStaffSequences->first()->airport_id) {
+            $SecondMonthEventsQuery->where('staff_planning_events.airport_id', $SecondMonthStaffSequences->first()->airport_id);
+        }
+
+        $SecondMonthEvents = $SecondMonthEventsQuery->orderBy('staff_planning_events.sla_time_in')->get();
+
+        $SecondMonthMergedData = $SecondMonthStaffSequences->concat($SecondMonthEvents)->where('employee_id', $employee_id);
+
+        $SecondMonthGroupedData = $SecondMonthMergedData->groupBy(function ($item) {
+            return $item->sla_time_in ? date('Y-m-d', strtotime($item->sla_time_in)) : ($item->date ? date('Y-m-d', strtotime($item->date)) : null);
+        });
+
+        $firstLastPerDayNextMont = $SecondMonthGroupedData->map(function ($dayItems, $day) {
+            $validItems = $dayItems->filter(function ($item) {
+                return !empty($item->sla_time_in) && !empty($item->sla_time_out);
             });
-        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
+
+            if ($validItems->isEmpty()) {
+                return null;
+            }
+
+            $firstTimeIn = $validItems->min('sla_time_in');
+            $lastTimeOut = $validItems->max('sla_time_out');
+
+            $totalSeconds = $validItems->sum(function ($item) {
+                return strtotime($item->sla_time_out) - strtotime($item->sla_time_in);
+            });
+
+            $totalMinutes = floor($totalSeconds / 60);
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+
+            return [
+                'day' => $day,
+                'first_sla_time_in' => date('H:i', strtotime($firstTimeIn)),
+                'last_sla_time_out' => date('H:i', strtotime($lastTimeOut)),
+                'total_duty_time' => gmdate('H:i:s', $totalSeconds),
+                'total_minutes' => $totalMinutes,
+                'duty_hours' => ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '')
+            ];
+        })->filter()->values();
+
+
+
+        // $firstLastPerDayNextMont = StaffSequence::where('employee_id', $employee_id)
+        //     ->whereBetween('date', [$startOfNextMonth, $endOfNextMonth])
+        //     ->where('is_active', 1)
+        //     ->where('is_break', 0)
+        //     ->where('is_travel', 0)
+        //     ->selectRaw('
+        //          DATE(sla_time_in) as day,
+        //          TIME_FORMAT(MIN(sla_time_in), "%H:%i") as first_sla_sla_time_in,
+        //          TIME_FORMAT(MAX(sla_time_out), "%H:%i") as last_sla_sla_time_out,
+        //          SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, sla_time_in, sla_time_out))) as total_duty_time,
+        //         SUM(TIMESTAMPDIFF(MINUTE, sla_time_in, sla_time_out)) as total_minutes
+        //        ')
+        //     ->groupBy(DB::raw('DATE(sla_time_in)'))
+        //     ->get()
+        //     ->map(function ($item) {
+        //         // Format duty hours
+        //         $totalMinutes = $item->total_minutes;
+        //         $hours = floor($totalMinutes / 60);
+        //         $minutes = $totalMinutes % 60;
+
+        //         $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+        //         return $item;
+        //     });
+
+
+        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $FirstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
         return $data;
     }
 

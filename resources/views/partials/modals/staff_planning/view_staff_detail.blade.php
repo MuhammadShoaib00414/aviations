@@ -729,7 +729,7 @@
                         let employee_name = @json($employee_name);
                         let employee_id = @json($employee_id);
                         $.ajax({
-                            url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                            url: "{{ url('api/view-staff-details') }}",
                             method: 'GET',
                             data: {
                                 'employee_id': employee_id,
