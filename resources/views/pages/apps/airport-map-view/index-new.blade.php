@@ -199,7 +199,7 @@
                                 window.history.pushState({}, '', url.toString());
 
                                 // Load map data for the new date
-                                loadMapDataForDate(date);
+                                loadMapDataForDate(date).then(() => {});
                             }
                         });
                     </script>
@@ -314,7 +314,7 @@
                             window.history.pushState({}, '', url.toString());
 
                             // Load map data for the new date
-                            loadMapDataForDate(date);
+                            loadMapDataForDate(date).then(() => {});
                         }
                     });
                 </script>
@@ -1293,7 +1293,7 @@
             }
 
             // Function to load map data for a specific date via AJAX
-            function loadMapDataForDate(date) {
+            async function loadMapDataForDate(date) {
                 var airport_id = getQueryParam('airport_id');
 
                 // If no airport_id is set, default to FRA (2738)
@@ -1303,7 +1303,7 @@
 
                 // Show loading indicator for map
                 const loader = $('#loader');
-               // loader.show();
+                loader.show();
                  // Clear existing map data completely
                  clearMapData();
 
@@ -1320,23 +1320,12 @@
 
                             // Update flight data
                             flightData = response.data;
-
-                            // Add aircraft markers and trajectories to map
-                            // addAircraftMarkersToMap();
-
-                            // // Update aircraft positions
-                            // updateAircraftPositions();
                             addAircraftMarkersToMap().then(() => {
                                 console.log("Another task running...1");
                                 updateAircraftPositions();
-                              // hideLoader();
+                               hideLoader();
                             });
-
-                            // Load flight communications data for the new date
-                          
                         }
-                        // Always hide loader when request completes
-                       // loader.hide();
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
