@@ -1386,6 +1386,7 @@
                     airport_id = 'all';
                 }
                 $('#loader').show();
+                 console.log("start Another task running...2");
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
                 //$('#loader').show();
