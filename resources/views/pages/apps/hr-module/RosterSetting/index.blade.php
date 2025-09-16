@@ -256,10 +256,10 @@
             <div class="row">
 
                 {{-- <div class="col-lg-3 col-sm-6 my-3">
-    <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
-    <input name="" id="" class="input rounded h-25px">
-</div> --}}
-                {{-- <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
+                    <input name="" id="" class="input rounded h-25px">
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
                     <label class="fs-7 mb-0 ms-2" for="">Break Time (Mins)</label>
                     <input name="break_time" value="" id="break_time" class="input rounded h-25px">
                 </div> --}}
@@ -525,29 +525,30 @@
                 <div>
                     <label class="fs-7 mb-0 ms-2 d-block" for="">Mandatory Days Off After</label>
                     <input type="number" autocomplete="off" class="input rounded h-25px w-100px" placeholder=""
-                        name="">
+                        name="mandatory_days_off" id="mandatory_days_off">
                 </div>
             </div>
             <div class="d-flex my-4">
-                <input class="h-25px me-3" id="" name="" type="radio" value="">
+                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_alternative" name="auto_day_off_type"
+                    type="radio" value="alternative">
                 <div id="" class="d-inline-grid">
                     <div class="w-100">
                         <label class="fs-7 mb-0 ms-2" for="">Alternative Days Off (Days Count)</label>
                         <div class="d-flex align-items-center gap-2">
                             <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
-                                placeholder="Week 1" name="">
+                                placeholder="Week 1" name="first_week" id="first_week">
                             <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
-                                placeholder="Week 2" name="">
+                                placeholder="Week 2" name="second_week" id="second_week">
                         </div>
                     </div>
                 </div>
             </div>
             <div class="d-flex align-items-center mb-4">
-                <input class="h-25px me-3" id=""
-                    name="" type="radio" value="">
+                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_default" name="auto_day_off_type"
+                    type="radio" value="default">
                 <div>
                     <label class="fs-7 mb-0 ms-2 d-block" for="">Default Days Off (Days Count) </label>
-                    <input type="text" autocomplete="off" name="" id=""
+                    <input type="text" autocomplete="off" name="default_day" id="default_day"
                         class="input rounded h-25px w-100px" placeholder="">
                 </div>
             </div>
@@ -1012,7 +1013,40 @@
                 })
 
 
-                // Initialize container count
+                $(document).on('change', '.day_off_type', function() {
+                    let val = $(this).val()
+                    if (val == 'alternative') {
+                        $('#first_week').prop('readonly', false)
+                        $('#second_week').prop('readonly', false)
+
+                        $('#default_day').val('')
+                        $('#default_day').prop('readonly', true)
+                    } else {
+                        $('#first_week').val('')
+                        $('#first_week').prop('readonly', true)
+                        $('#first_week').val('')
+                        $('#second_week').prop('readonly', true)
+
+                        $('#default_day').prop('readonly', false)
+                    }
+                })
+
+                function AutoDayOff(val) {
+                    if (val == 'alternative') {
+                        $('#first_week').prop('readonly', false)
+                        $('#second_week').prop('readonly', false)
+
+                        $('#default_day').val('')
+                        $('#default_day').prop('readonly', true)
+                    } else {
+                        $('#first_week').val('')
+                        $('#first_week').prop('readonly', true)
+                        $('#first_week').val('')
+                        $('#second_week').prop('readonly', true)
+
+                        $('#default_day').prop('readonly', false)
+                    }
+                }
 
 
 
@@ -1264,7 +1298,6 @@
 
 
                             populateTerminalDropdowns(response['airportTerminals'])
-                            console.log(response['airportTerminalData'])
                             if (response['airportTerminalData'] && response[
                                     'airportTerminalData'].length > 0) {
                                 response['airportTerminalData'].forEach(function(terminalData, index) {
@@ -1280,6 +1313,26 @@
                             }
 
                             AirportTerminal = response['airportTerminals'];
+
+                            $('#mandatory_days_off').val(response['setting']?.mandatory_days_off)
+
+                            if (response['setting']?.auto_day_off_type == 'alternative') {
+                                $('#auto_day_off_type_alternative').prop('checked', true)
+
+                                let data = response['setting']?.alternative_days ? JSON.parse(response[
+                                    'setting']?.alternative_days) : null;
+
+                                if (data) {
+                                    $('#first_week').val(data[0]);
+                                    $('#second_week').val(data[1]);
+                                }
+                            } else if (response['setting']?.auto_day_off_type == 'default') {
+                                $('#auto_day_off_type_default').prop('checked', true)
+                                $('#default_day').val(response['setting']?.default_days)
+
+                            }
+
+                            AutoDayOff(response['setting']?.auto_day_off_type)
                         },
                         error: function(xhr) {
                             console.error("Error fetching airport fields:", xhr.responseText);
@@ -1364,6 +1417,13 @@
                 $('#roster-setting-form').on('submit', function(e) {
                     e.preventDefault();
                     let formData = new FormData(this);
+
+                    let selected_handling_airports = $('#selected_handling_airports').val();
+                    if (selected_handling_airports && selected_handling_airports.length > 0) {
+                        selected_handling_airports.forEach(function(id) {
+                            formData.append('selected_handling_airports[]', id);
+                        });
+                    }
 
                     $.ajax({
                         url: "{{ route('hr.roster.settings.store') }}",
