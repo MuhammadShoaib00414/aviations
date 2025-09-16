@@ -1344,7 +1344,7 @@
                           
                         }
                         // Always hide loader when request completes
-                        loader.hide();
+                       // loader.hide();
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
@@ -1401,7 +1401,7 @@
                             // if (firstLoad === 0) {
                                 firstLoad = 1;
                                 // ADD THIS: Load flight communications data for the new date
-                            
+                                //loadFlights(true);
                                 hideLoader();
                             // }
                         }
@@ -1416,7 +1416,6 @@
                         }
                     }
                 });
-                
             }
 
             // Function to clear existing map data
