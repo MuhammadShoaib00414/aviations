@@ -1139,34 +1139,16 @@
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
                         clearInterval(loadFlightsInterval);
-                        //loadFlights(true);
-                        loadFlights(true).then(() => {
-                        
-                        });
+                        loadFlights(true).then(() => {});
                     } else {
-                        loadFlights().then(() => {
-                        
-                        });
+                        loadFlights().then(() => {});
                     }
 
                     loadFlightsInterval = setInterval(function () {
-                        loadFlights(true).then(() => {
-                        
-                        });
+                        loadFlights(true).then(() => {});
                     }, 5000000);
 
-                    // Reload map data with the selected airport
-                    // loadMapData();
-                  //  $('#loader').show();
-                    loadMapData().then(() => {
-                      //console.log("Another task running...");
-                      // hideLoader();
-                    });
-
-                    // Hide loader after a short delay to allow data to load
-                    // setTimeout(function () {
-                    //     hideLoader();
-                    // }, 1000);
+                    loadMapData().then(() => {});
                 });
 
                 // Reset button functionality
@@ -1237,29 +1219,18 @@
                         
                         });
                 } else {
-                   loadFlights().then(() => {
-                        
-                        });
+                   loadFlights().then(() => {});
                 }
                 loadFlightsInterval = setInterval(function () {
-                    loadFlights(true).then(() => {
-                        
-                        });
+                    loadFlights(true).then(() => {});
                 }, 5000000);
-
-                // Load map data
 
                 // Set up map data refresh interval
                 if (loadMapDataInterval) {
                     clearInterval(loadMapDataInterval);
                 }
                 loadMapDataInterval = setInterval(function () {
-                    //loadMapData();
-                   // $('#loader').show();
-                     loadMapData().then(() => {
-                      //console.log("Another task running...");
-                      //hideLoader();
-                    });
+                     loadMapData().then(() => {});
                 }, 300000); // 30 seconds
             }
 
@@ -1308,11 +1279,7 @@
                             beepRec.play();
                         }
 
-                        // Hide main loader only after initial data load (not on updates)
-                        if (!updateOnly && firstLoad === 0) {
-                            firstLoad = 1;
-                         //   hideLoader();
-                        }
+                      
                        //   hideLoader();
                     },
                     error: function () {
@@ -1320,12 +1287,7 @@
                         $('#arrivals-loading-spinner').removeClass('show');
                         $('#departures-loading-spinner').removeClass('show');
                         $('.flight-content').removeClass('loading');
-
-                        // Hide main loader on error as well
-                        if (!updateOnly && firstLoad === 0) {
-                            firstLoad = 1;
-                            hideLoader();
-                        }
+                        hideLoader();
                     }
                 });
             }
@@ -1386,9 +1348,7 @@
                         loader.hide();
                     }
                 });
-                loadFlights(true).then(() => {
-                        
-                        });
+                loadFlights(true).then(() => {});
             }
 
             // Function to load map data via AJAX
@@ -1401,11 +1361,6 @@
                     airport_id = 'all';
                 }
                 showLoader();
-                 console.log("start Another task running...2");
-                // Show loading indicator for map
-                // if (firstLoad === 0) {
-                //$('#loader').show();
-                // }
                  // Clear existing map data completely
                 clearMapData();
 
@@ -1418,40 +1373,20 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-                           
                             // Update flight data
                             flightData = response.data;
                             // Add aircraft markers and trajectories to map
-                            // addAircraftMarkersToMap();
                             addAircraftMarkersToMap().then(() => {
                                 console.log("Another task running...2");
                                 updateAircraftPositions();
-                                // hideLoader();
                                  $('#loader').hide();
                             });
-
-                            // Update aircraft positions if this is a refresh
-                            // if (firstLoad > 0) {
-                              
-                            // }
-
-                            // Hide loader after initial load
-                            // if (firstLoad === 0) {
-                                // firstLoad = 1;
-                                // ADD THIS: Load flight communications data for the new date
-                                //loadFlights(true);
-                             
-                            // }
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data:', error);
-
-                        // Hide loader on error as well
-                        if (firstLoad === 0) {
-                            firstLoad = 1;
-                         //   hideLoader();
-                        }
+                        firstLoad = 1;
+                        hideLoader();
                     }
                 });
             }
@@ -2959,12 +2894,8 @@
             // Map is ready for use
 
             // Load initial map data after map is fully initialized
-            // loadMapData();
-           // $('#loader').show();
-             loadMapData().then(() => {
-                //console.log("Another task running...");
-              //  hideLoader();
-            });
+           
+             loadMapData().then(() => {});
             // Add layer control for airports
             const overlayMaps = {
                 "Handling Airports": airportLayers.handling,
