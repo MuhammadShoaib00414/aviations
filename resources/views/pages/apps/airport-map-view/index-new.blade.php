@@ -1300,7 +1300,7 @@
                             firstLoad = 1;
                          //   hideLoader();
                         }
-                         // hideLoader();
+                          hideLoader();
                     },
                     error: function () {
                         // Hide loaders on error
