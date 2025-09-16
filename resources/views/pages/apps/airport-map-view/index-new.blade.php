@@ -1336,10 +1336,15 @@
                             flightData = response.data;
 
                             // Add aircraft markers and trajectories to map
-                            addAircraftMarkersToMap();
+                            // addAircraftMarkersToMap();
 
-                            // Update aircraft positions
-                            updateAircraftPositions();
+                            // // Update aircraft positions
+                            // updateAircraftPositions();
+                            addAircraftMarkersToMap().then(() => {
+                                console.log("Another task running...");
+                                updateAircraftPositions();
+                                hideLoader();
+                            });
 
                             // Load flight communications data for the new date
                           
@@ -1373,7 +1378,6 @@
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
                 $('#loader').show();
-                console.log('Test-1');
                 // }
                  // Clear existing map data completely
                 clearMapData();
@@ -1391,19 +1395,24 @@
                             // Update flight data
                             flightData = response.data;
                             // Add aircraft markers and trajectories to map
-                           // addAircraftMarkersToMap();
+                            // addAircraftMarkersToMap();
+                            addAircraftMarkersToMap().then(() => {
+                                console.log("Another task running...");
+                                updateAircraftPositions();
+                                hideLoader();
+                            });
 
                             // Update aircraft positions if this is a refresh
                             // if (firstLoad > 0) {
-                              updateAircraftPositions();
+                              
                             // }
 
                             // Hide loader after initial load
                             // if (firstLoad === 0) {
-                                firstLoad = 1;
+                                // firstLoad = 1;
                                 // ADD THIS: Load flight communications data for the new date
                                 //loadFlights(true);
-                                hideLoader();
+                             
                             // }
                         }
                     },
@@ -1512,7 +1521,7 @@
             }
 
             // Function to add aircraft markers and trajectories to map
-            function addAircraftMarkersToMap() {
+            async function addAircraftMarkersToMap() {
                 // Check if we have flight data
                 if (!flightData || flightData.length === 0) {
                     return;
