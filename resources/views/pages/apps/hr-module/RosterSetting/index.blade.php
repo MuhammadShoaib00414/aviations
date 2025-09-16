@@ -230,7 +230,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="d-flex align-items-center my-4">
                             <input class="h-25px me-3 release-time-variance" id="release_time_variance_duty"
                                 name="release_time_variance" type="radio" value="all_slas">
@@ -516,6 +515,42 @@
                 </div>
             </div>
 
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Auto Dayoff</label>
+            </div>
+            <div class="d-flex mt-4">
+                <div class="h-25px me-4 w-10px"></div>
+                <div>
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Mandatory Days Off After</label>
+                    <input type="number" autocomplete="off" class="input rounded h-25px w-100px" placeholder=""
+                        name="">
+                </div>
+            </div>
+            <div class="d-flex my-4">
+                <input class="h-25px me-3" id="" name="" type="radio" value="">
+                <div id="" class="d-inline-grid">
+                    <div class="w-100">
+                        <label class="fs-7 mb-0 ms-2" for="">Alternative Days Off (Days Count)</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
+                                placeholder="Week 1" name="">
+                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
+                                placeholder="Week 2" name="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+                <input class="h-25px me-3" id=""
+                    name="" type="radio" value="">
+                <div>
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Default Days Off (Days Count) </label>
+                    <input type="text" autocomplete="off" name="" id=""
+                        class="input rounded h-25px w-100px" placeholder="">
+                </div>
+            </div>
         </div>
     </form>
 
