@@ -1314,7 +1314,8 @@
                 }
 
                 // Show loading indicator for map
-                $('#loader').show();
+                const loader = $('#loader');
+                loader.show();
 
                 $.ajax({
                     url: "{{ url('map-data') }}",
@@ -1337,15 +1338,20 @@
                             // Update aircraft positions
                             updateAircraftPositions();
 
-                            // Hide loader
-                            hideLoader();
-                            // ADD THIS: Load flight communications data for the new date
+                            // Load flight communications data for the new date
                             loadFlights(true);
                         }
+                        // Always hide loader when request completes
+                        loader.hide();
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
-                        hideLoader();
+                        // Always hide loader even on error
+                        loader.hide();
+                    },
+                    complete: function() {
+                        // Additional safety check to ensure loader is hidden
+                        loader.hide();
                     }
                 });
             }
