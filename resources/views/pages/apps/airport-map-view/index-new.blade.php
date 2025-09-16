@@ -1153,7 +1153,7 @@
                     $('#loader').show();
                     loadMapData().then(() => {
                       //console.log("Another task running...");
-                       hideLoader();
+                      // hideLoader();
                     });
 
                     // Hide loader after a short delay to allow data to load
@@ -1245,7 +1245,7 @@
                     $('#loader').show();
                      loadMapData().then(() => {
                       //console.log("Another task running...");
-                      hideLoader();
+                      //hideLoader();
                     });
                 }, 300000); // 30 seconds
             }
@@ -1354,7 +1354,7 @@
                             addAircraftMarkersToMap().then(() => {
                                 console.log("Another task running...1");
                                 updateAircraftPositions();
-                                hideLoader();
+                              // hideLoader();
                             });
 
                             // Load flight communications data for the new date
@@ -1435,7 +1435,7 @@
                         // Hide loader on error as well
                         if (firstLoad === 0) {
                             firstLoad = 1;
-                            hideLoader();
+                         //   hideLoader();
                         }
                     }
                 });
@@ -2948,7 +2948,7 @@
             $('#loader').show();
              loadMapData().then(() => {
                 //console.log("Another task running...");
-                hideLoader();
+              //  hideLoader();
             });
             // Add layer control for airports
             const overlayMaps = {
