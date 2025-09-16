@@ -1400,7 +1400,7 @@
                 if (!airport_id) {
                     airport_id = 'all';
                 }
-             //   $('#loader').show();
+                showLoader();
                  console.log("start Another task running...2");
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
@@ -3432,6 +3432,12 @@ display:none !important
             var loader = document.getElementById('loader');
             if (loader) {
                 loader.style.display = 'none';
+            }
+        }
+        function showLoader() {
+            var loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.display = 'block'; // or 'flex' depending on your CSS
             }
         }
     </script>
