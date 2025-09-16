@@ -1139,13 +1139,20 @@
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
                         clearInterval(loadFlightsInterval);
-                        loadFlights(true);
+                        //loadFlights(true);
+                        loadFlights(true).then(() => {
+                        
+                        });
                     } else {
-                        loadFlights();
+                        loadFlights().then(() => {
+                        
+                        });
                     }
 
                     loadFlightsInterval = setInterval(function () {
-                        loadFlights(true);
+                        loadFlights(true).then(() => {
+                        
+                        });
                     }, 5000000);
 
                     // Reload map data with the selected airport
@@ -1226,12 +1233,18 @@
 
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
-                    loadFlights(true);
+                    loadFlights(true).then(() => {
+                        
+                        });
                 } else {
-                    loadFlights();
+                   loadFlights().then(() => {
+                        
+                        });
                 }
                 loadFlightsInterval = setInterval(function () {
-                    loadFlights(true);
+                    loadFlights(true).then(() => {
+                        
+                        });
                 }, 5000000);
 
                 // Load map data
@@ -1250,7 +1263,7 @@
                 }, 300000); // 30 seconds
             }
 
-            function loadFlights(updateOnly = false) {
+            async function loadFlights(updateOnly = false) {
            
                 if (!updateOnly) {
                     // Show minimal loading indicators
@@ -1268,7 +1281,7 @@
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-                     $('#loader').show();
+                   //  $('#loader').show();
                   
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
@@ -1300,7 +1313,7 @@
                             firstLoad = 1;
                          //   hideLoader();
                         }
-                          hideLoader();
+                       //   hideLoader();
                     },
                     error: function () {
                         // Hide loaders on error
@@ -1373,7 +1386,9 @@
                         loader.hide();
                     }
                 });
-                  loadFlights(true);
+                loadFlights(true).then(() => {
+                        
+                        });
             }
 
             // Function to load map data via AJAX
