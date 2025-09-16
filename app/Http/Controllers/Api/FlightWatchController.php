@@ -212,7 +212,9 @@ class FlightWatchController extends Controller
                 'aircraft:id,name,iata_code,icao_code,airline_id',
                 'aircraft.aircraftType:id,icao'
             ])
-            ->whereHas('flight')
+            ->whereHas('flight', function ($q) {
+                $q->where('status', '!=', 'Removed');
+            })
             ->whereHas('airline')
              ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->where(function ($query) use ($startDate, $endDate) {

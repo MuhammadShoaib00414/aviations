@@ -199,7 +199,7 @@
                                 window.history.pushState({}, '', url.toString());
 
                                 // Load map data for the new date
-                                loadMapDataForDate(date);
+                                loadMapDataForDate(date).then(() => {});
                             }
                         });
                     </script>
@@ -314,7 +314,7 @@
                             window.history.pushState({}, '', url.toString());
 
                             // Load map data for the new date
-                            loadMapDataForDate(date);
+                            loadMapDataForDate(date).then(() => {});
                         }
                     });
                 </script>
@@ -1134,27 +1134,21 @@
                     $(this).addClass('fw-bold text-primary');
 
                     // Show loader for airport switching
-                    $('#loader').show();
+                   // $('#loader').show();
 
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
                         clearInterval(loadFlightsInterval);
-                        loadFlights(true);
+                        loadFlights(true).then(() => {});
                     } else {
-                        loadFlights();
+                        loadFlights().then(() => {});
                     }
 
                     loadFlightsInterval = setInterval(function () {
-                        loadFlights(true);
+                        loadFlights(true).then(() => {});
                     }, 5000000);
 
-                    // Reload map data with the selected airport
-                    loadMapData();
-
-                    // Hide loader after a short delay to allow data to load
-                    setTimeout(function () {
-                        hideLoader();
-                    }, 1000);
+                    loadMapData().then(() => {});
                 });
 
                 // Reset button functionality
@@ -1221,26 +1215,27 @@
 
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
-                    loadFlights(true);
+                    loadFlights(true).then(() => {
+                        
+                        });
                 } else {
-                    loadFlights();
+                   loadFlights().then(() => {});
                 }
                 loadFlightsInterval = setInterval(function () {
-                    loadFlights(true);
+                    loadFlights(true).then(() => {});
                 }, 5000000);
-
-                // Load map data
 
                 // Set up map data refresh interval
                 if (loadMapDataInterval) {
                     clearInterval(loadMapDataInterval);
                 }
                 loadMapDataInterval = setInterval(function () {
-                    loadMapData();
+                     loadMapData().then(() => {});
                 }, 300000); // 30 seconds
             }
 
-            function loadFlights(updateOnly = false) {
+            async function loadFlights(updateOnly = false) {
+           
                 if (!updateOnly) {
                     // Show minimal loading indicators
                     $('#arrivals-loading-spinner').addClass('show');
@@ -1257,7 +1252,8 @@
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-
+                   //  $('#loader').show();
+                  
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1283,29 +1279,21 @@
                             beepRec.play();
                         }
 
-                        // Hide main loader only after initial data load (not on updates)
-                        if (!updateOnly && firstLoad === 0) {
-                            firstLoad = 1;
-                            hideLoader();
-                        }
+                      
+                       //   hideLoader();
                     },
                     error: function () {
                         // Hide loaders on error
                         $('#arrivals-loading-spinner').removeClass('show');
                         $('#departures-loading-spinner').removeClass('show');
                         $('.flight-content').removeClass('loading');
-
-                        // Hide main loader on error as well
-                        if (!updateOnly && firstLoad === 0) {
-                            firstLoad = 1;
-                            hideLoader();
-                        }
+                        hideLoader();
                     }
                 });
             }
 
             // Function to load map data for a specific date via AJAX
-            function loadMapDataForDate(date) {
+            async function loadMapDataForDate(date) {
                 var airport_id = getQueryParam('airport_id');
 
                 // If no airport_id is set, default to FRA (2738)
@@ -1313,9 +1301,11 @@
                     airport_id = 'all';
                 }
 
-                // Show loading indicator for map with immediate feedback
-                $('#loader').show();
-                console.log('Loading flight data for date: ' + date + ' at airport: ' + airport_id);
+                // Show loading indicator for map
+                const loader = $('#loader');
+                loader.show();
+                 // Clear existing map data completely
+                 clearMapData();
 
                 $.ajax({
                     url: "{{ url('map-data') }}",
@@ -1324,54 +1314,34 @@
                         date: date,
                         airport_id: airport_id
                     },
-                    timeout: 30000, // 30 second timeout
-                    cache: true, // Allow browser caching for performance
-                    beforeSend: function() {
-                        // Show progress immediately
-                        $('body').addClass('loading-map-data');
-                    },
                     success: function (response) {
-                        console.log('Map data loaded for date ' + date, response.cached ? '(from cache)' : '(fresh data)');
-                        
                         if (response.success && response.data) {
-                            // Clear existing map data completely
-                            clearMapData();
+                           
 
                             // Update flight data
                             flightData = response.data;
-
-                            // Add aircraft markers and trajectories to map IMMEDIATELY
-                            addAircraftMarkersToMap();
-
-                            // Update aircraft positions
-                            updateAircraftPositions();
-
-                            // Hide loader
-                            hideLoader();
-                            $('body').removeClass('loading-map-data');
-                            
-                            // Load flight communications data for the new date
-                            loadFlights(true);
+                            addAircraftMarkersToMap().then(() => {
+                                console.log("Another task running...1");
+                                updateAircraftPositions();
+                               hideLoader();
+                            });
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
-                        
-                        // Show user-friendly error message
-                        if (xhr.status === 0) {
-                            console.log('Request was cancelled or timed out');
-                        } else {
-                            console.log('Server error: ' + xhr.status + ' - ' + error);
-                        }
-                        
-                        hideLoader();
-                        $('body').removeClass('loading-map-data');
+                        // Always hide loader even on error
+                        loader.hide();
+                    },
+                    complete: function() {
+                        // Additional safety check to ensure loader is hidden
+                        loader.hide();
                     }
                 });
+                loadFlights(true).then(() => {});
             }
 
             // Function to load map data via AJAX
-            function loadMapData() {
+            async function loadMapData() {
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
                 var airport_id = getQueryParam('airport_id');
 
@@ -1379,15 +1349,10 @@
                 if (!airport_id) {
                     airport_id = 'all';
                 }
+                showLoader();
+                 // Clear existing map data completely
+                clearMapData();
 
-                // Show loading indicator for map with immediate feedback
-                if (firstLoad === 0) {
-                    $('#loader').show();
-                    // Show immediate message to user about loading
-                    console.log('Loading flight data for ' + date + ' at airport: ' + airport_id);
-                }
-
-                // Start the AJAX request with optimized settings
                 $.ajax({
                     url: "{{ url('map-data') }}",
                     method: 'GET',
@@ -1395,59 +1360,22 @@
                         date: date,
                         airport_id: airport_id
                     },
-                    timeout: 30000, // 30 second timeout
-                    cache: true, // Allow browser caching for performance
-                    beforeSend: function() {
-                        // Show progress immediately
-                        if (firstLoad === 0) {
-                            $('body').addClass('loading-map-data');
-                        }
-                    },
                     success: function (response) {
-                        console.log('Map data loaded successfully', response.cached ? '(from cache)' : '(fresh data)');
-                        
                         if (response.success && response.data) {
-                            // Clear existing map data completely
-                            clearMapData();
-
                             // Update flight data
                             flightData = response.data;
-
-                            // Add aircraft markers and trajectories to map IMMEDIATELY
-                            addAircraftMarkersToMap();
-
-                            // Update aircraft positions if this is a refresh
-                            if (firstLoad > 0) {
+                            // Add aircraft markers and trajectories to map
+                            addAircraftMarkersToMap().then(() => {
+                                console.log("Another task running...2");
                                 updateAircraftPositions();
-                            }
-
-                            // Hide loader after initial load
-                            if (firstLoad === 0) {
-                                firstLoad = 1;
-                                hideLoader();
-                                $('body').removeClass('loading-map-data');
-
-                                // Load flight communications data for the new date
-                                loadFlights(true);
-                            }
+                                 $('#loader').hide();
+                            });
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('Error loading map data:', error);
-                        
-                        // Show user-friendly error message
-                        if (xhr.status === 0) {
-                            console.log('Request was cancelled or timed out');
-                        } else {
-                            console.log('Server error: ' + xhr.status + ' - ' + error);
-                        }
-
-                        // Hide loader on error as well
-                        if (firstLoad === 0) {
-                            firstLoad = 1;
-                            hideLoader();
-                            $('body').removeClass('loading-map-data');
-                        }
+                        firstLoad = 1;
+                        hideLoader();
                     }
                 });
             }
@@ -1545,7 +1473,7 @@
             }
 
             // Function to add aircraft markers and trajectories to map
-            function addAircraftMarkersToMap() {
+            async function addAircraftMarkersToMap() {
                 // Check if we have flight data
                 if (!flightData || flightData.length === 0) {
                     return;
@@ -1793,9 +1721,6 @@
 
                             } else {
                                 
-                                const currentTime = moment(todayDate);
-                                console.log(`Current time: ${currentTime.format('HH:mm')}`);
-
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
@@ -2958,8 +2883,8 @@
             // Map is ready for use
 
             // Load initial map data after map is fully initialized
-            loadMapData();
-
+           
+             loadMapData().then(() => {});
             // Add layer control for airports
             const overlayMaps = {
                 "Handling Airports": airportLayers.handling,
@@ -2984,24 +2909,6 @@
 
             var style = document.createElement('style');
             style.textContent = `
-                /* Loading state styles for better UX */
-                body.loading-map-data {
-                    cursor: wait !important;
-                }
-                
-                body.loading-map-data * {
-                    pointer-events: none !important;
-                }
-                
-                body.loading-map-data #loader {
-                    z-index: 999999 !important;
-                }
-
-                /* Loading indicator improvements */
-                #loader {
-                    transition: opacity 0.3s ease;
-                }
-                
                 /* Aircraft positioning */
               
                 /* Badge styling */
@@ -3445,6 +3352,12 @@ display:none !important
             var loader = document.getElementById('loader');
             if (loader) {
                 loader.style.display = 'none';
+            }
+        }
+        function showLoader() {
+            var loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.display = 'flex'; // or 'flex' depending on your CSS
             }
         }
     </script>

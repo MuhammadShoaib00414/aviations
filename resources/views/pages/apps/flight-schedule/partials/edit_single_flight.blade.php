@@ -1,6 +1,6 @@
 <input type="hidden" name="import_flight_schedule_id" value="{{$import_flight_schedule_detail->import_flight_schedule_id}}">
 <input type="hidden" name="import_flight_schedule_detail_id" value="{{$import_flight_schedule_detail->id}}">
-<link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+
 <div class="row">
     <div class="col-lg-3 col-sm-6">
         <div class="mb-3">
@@ -65,12 +65,20 @@
             $schedule_days_arry  =   explode(',', $import_flight_schedule_detail->schedule_days);
         @endphp
         <div class="mb-3">
-            <select name="schedule_days[]" required class="form-select w-200px" data-control="select2" data-close-on-select="false" data-placeholder="Select Frequency" data-allow-clear="true" multiple>
+            {{-- <select name="schedule_days[]" required class="form-select w-200px" data-control="select2" data-close-on-select="false" data-placeholder="Select Frequency" data-allow-clear="true" multiple>
+                @for($i=1;$i <= 7;$i++)
+                    <option {{in_array($i, $schedule_days_arry)?'selected':''}} value="{{$i}}">{{$i}}</option>
+                @endfor
+            </select> --}}
+            <select autocomplete="off" class="input rounded period  w-200px" name="schedule_days[]"
+                data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="schedule_days" multiple="multiple" data-control="select2">
+                <option value="select-all" >All</option>
                 @for($i=1;$i <= 7;$i++)
                     <option {{in_array($i, $schedule_days_arry)?'selected':''}} value="{{$i}}">{{$i}}</option>
                 @endfor
             </select>
         </div>
+
     </div>
     <div class="col-lg-3 col-sm-6">
         <div class="mb-3">
@@ -114,13 +122,3 @@
         </div>
     </div>
 </div>
-
-@foreach(getGlobalAssets() as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
-@foreach(getVendors('js') as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
-@foreach(getCustomJs() as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
