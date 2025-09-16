@@ -1242,7 +1242,7 @@
                 }
                 loadMapDataInterval = setInterval(function () {
                     //loadMapData();
-                    $('#loader').show();
+                   // $('#loader').show();
                      loadMapData().then(() => {
                       //console.log("Another task running...");
                       //hideLoader();
