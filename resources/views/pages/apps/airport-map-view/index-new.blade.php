@@ -2945,7 +2945,7 @@
 
             // Load initial map data after map is fully initialized
             // loadMapData();
-            $('#loader').show();
+           // $('#loader').show();
              loadMapData().then(() => {
                 //console.log("Another task running...");
               //  hideLoader();
