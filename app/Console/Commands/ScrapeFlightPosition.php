@@ -48,7 +48,7 @@ class ScrapeFlightPosition extends Command
         ];
 
         $currentUrl = config('app.url');
-        
+
         if (!in_array($currentUrl, $allowedInstances)) {
             $this->warn("This command is not allowed to run on this instance: {$currentUrl}");
             $this->warn("Allowed instances: " . implode(', ', $allowedInstances));
@@ -72,12 +72,13 @@ class ScrapeFlightPosition extends Command
         // First retrieve id and aircraft_id from flights table
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
+
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
 
         $airlineCodesByInstance = [
             'https://global.avsysdev.com' => ['ALL'],//['BA', 'AI'], // British Airways and Air India
-            'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
+            'https://dhs.avsysdev.com' => ['ALL'],//['X3','PC'],       // TUIfly
             //'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
             // 'https://avsystesting.com'    => ['ALL'],
         ];
@@ -91,12 +92,12 @@ class ScrapeFlightPosition extends Command
         } else {
             $airlineIds = []; // fallback
         }
-        $flights = DB::table('flights')
+        $currentflights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-           
+
             ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
 
             ->where(function ($query) use ($h_airports) {
@@ -109,22 +110,79 @@ class ScrapeFlightPosition extends Command
 
             ->get()->toArray();
 
+
+        $beforeflights = DB::table('flights')
+            ->whereDate('scheduled_departure_time', Carbon::parse($date)->subDay()->toDateString()) // 1 day before
+            ->whereDate('scheduled_arrival_time', $date)
+
+            ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
+
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
+                $query->whereIn('airline_id', $airlineIds);
+            })
+            ->get()->toArray();
+
+
+        $afterflights = DB::table('flights')
+            ->whereDate('scheduled_departure_time', $date)
+            ->whereDate('scheduled_arrival_time', Carbon::parse($date)->addDay()->toDateString()) // 1 day after
+
+            ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
+
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
+                $query->whereIn('airline_id', $airlineIds);
+            })
+            ->get()->toArray();
+
+        $flights = array_merge($currentflights, $beforeflights, $afterflights);
+        
+        // dd(count($flights),count($currentflights), count($beforeflights), count($afterflights));
+
+
+        // original code
+        // $flights = DB::table('flights')
+        //     ->whereDate('scheduled_departure_time', $date)
+        //     ->whereDate('scheduled_arrival_time', $date)
+        //     ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
+        //     ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
+
+        //     ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
+
+        //     ->where(function ($query) use ($h_airports) {
+        //         $query->whereIn('departure_airport_id', $h_airports)
+        //             ->orWhereIn('arrival_airport_id', $h_airports);
+        //     })
+        //     ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
+        //         $query->whereIn('airline_id', $airlineIds);
+        //     })
+
+        //     ->get()->toArray();
+
+
+        //     dd(count($flights));
+
+
         Log::info("Flights count: " . count($flights));
         foreach ($flights as $flight) {
-
             if (!$flight || empty($flight->flight_info)) {
                 $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
                 continue;
             }
-
             $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
-
             // Calculate flight duration
             $departureTime = Carbon::parse($flight->scheduled_departure_time);
             $arrivalTime = Carbon::parse($flight->scheduled_arrival_time);
             $flightDuration = $departureTime->diffInHours($arrivalTime);
-        
-            // $this->info("Flight ID: {$flight->flight_id}, Duration: {$flightDuration} hours, ICAO: {$icaoCode}");
+
+            $this->info("Flight ID: {$flight->flight_id}, Duration: {$flightDuration} hours, ICAO: {$icaoCode}");
             // dd($flightDuration);
             // Determine tracking strategy based on flight duration
             if ($flightDuration > 5) {
@@ -148,7 +206,7 @@ class ScrapeFlightPosition extends Command
      */
     protected function handleShortFlight($icaoCode, $flight)
     {
-        // $this->info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+        $this->info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
         // Log::info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
         dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
@@ -161,19 +219,19 @@ class ScrapeFlightPosition extends Command
     protected function handleLongFlight($icaoCode, $flight, $departureTime, $arrivalTime)
     {
         $now = Carbon::now();
-       
+
         // Calculate when to stop tracking (1 hour after departure)
         $stopTrackingTime = $departureTime->copy()->addHour();
-        
+
         // Calculate when to resume tracking (1 hour before arrival)
         $resumeTrackingTime = $arrivalTime->copy()->subHour();
 
-        
+
         // $this->info("Long flight detected - ID: {$flight->flight_id}, Duration: " . $departureTime->diffInHours($arrivalTime) . " hours");
         // $this->info("Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}");
         // $this->info("Resume tracking at: {$resumeTrackingTime->format('Y-m-d H:i:s')}");
         // $this->info("Current time: {$now->format('Y-m-d H:i:s')}");
-        
+
         // Log::info("Long flight detected - ID: {$flight->flight_id}, Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}, Resume at: {$resumeTrackingTime->format('Y-m-d H:i:s')}, Current time: {$now->format('Y-m-d H:i:s')}");
 
         // // Check if we're in the stop tracking period
