@@ -1241,6 +1241,7 @@
             }
 
             function loadFlights(updateOnly = false) {
+                $('#loader').show();
                 if (!updateOnly) {
                     // Show minimal loading indicators
                     $('#arrivals-loading-spinner').addClass('show');
@@ -1257,7 +1258,7 @@
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-                $('#loader').show();
+                
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1288,7 +1289,7 @@
                             firstLoad = 1;
                          //   hideLoader();
                         }
-                          hideLoader();
+                         // hideLoader();
                     },
                     error: function () {
                         // Hide loaders on error
