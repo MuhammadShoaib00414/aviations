@@ -3428,18 +3428,18 @@ display:none !important
 
     <script>
         // Loader will be hidden after all initial data loads
-        function hideLoader() {
-            var loader = document.getElementById('loader');
-            if (loader) {
-                loader.style.display = 'none';
-            }
-        }
-        function showLoader() {
-            var loader = document.getElementById('loader');
-            if (loader) {
-                loader.style.display = 'block'; // or 'flex' depending on your CSS
-            }
-        }
+        // function hideLoader() {
+        //     var loader = document.getElementById('loader');
+        //     if (loader) {
+        //         loader.style.display = 'none';
+        //     }
+        // }
+        // function showLoader() {
+        //     var loader = document.getElementById('loader');
+        //     if (loader) {
+        //         loader.style.display = 'block'; // or 'flex' depending on your CSS
+        //     }
+        // }
     </script>
 
 </x-fullscreen-layout>
