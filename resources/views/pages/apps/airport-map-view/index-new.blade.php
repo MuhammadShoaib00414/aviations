@@ -1149,12 +1149,16 @@
                     }, 5000000);
 
                     // Reload map data with the selected airport
-                    loadMapData();
+                    // loadMapData();
+                    loadMapData().then(() => {
+                      //console.log("Another task running...");
+                       hideLoader();
+                    });
 
                     // Hide loader after a short delay to allow data to load
-                    setTimeout(function () {
-                        hideLoader();
-                    }, 1000);
+                    // setTimeout(function () {
+                    //     hideLoader();
+                    // }, 1000);
                 });
 
                 // Reset button functionality
@@ -1236,7 +1240,11 @@
                     clearInterval(loadMapDataInterval);
                 }
                 loadMapDataInterval = setInterval(function () {
-                    loadMapData();
+                    //loadMapData();
+                     loadMapData().then(() => {
+                      //console.log("Another task running...");
+                      // hideLoader();
+                    });
                 }, 300000); // 30 seconds
             }
 
@@ -1366,7 +1374,7 @@
             }
 
             // Function to load map data via AJAX
-            function loadMapData() {
+            async function loadMapData() {
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
                 var airport_id = getQueryParam('airport_id');
 
@@ -2931,8 +2939,11 @@
             // Map is ready for use
 
             // Load initial map data after map is fully initialized
-            loadMapData();
-
+            // loadMapData();
+             loadMapData().then(() => {
+                //console.log("Another task running...");
+                //hideLoader();
+            });
             // Add layer control for airports
             const overlayMaps = {
                 "Handling Airports": airportLayers.handling,
