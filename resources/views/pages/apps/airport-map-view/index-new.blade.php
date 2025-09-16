@@ -4,7 +4,7 @@
     @endphp
     @section('title')
         Map View - Flight Position
-        
+
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('css/airport-map-view.css') }}">
@@ -107,8 +107,8 @@
                         @php
                             $currentDate = \Carbon\Carbon::now();
                         @endphp
-                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span
-                                class="timeNow inline-flex w-80px" id="timeNow"></span></h4>
+                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow inline-flex w-80px"
+                                id="timeNow"></span></h4>
                     </div>
                 </div>
                 <!-- <p class="mb-1">Last updated </p> -->
@@ -153,13 +153,13 @@
                     </div>
 
                     <script>
-                        document.addEventListener('DOMContentLoaded', function() {
+                        document.addEventListener('DOMContentLoaded', function () {
                             // Initialize date picker
                             const datePicker = document.getElementById('datePicker');
 
                             // Add click event listeners to all date navigation buttons
                             document.querySelectorAll('.date-nav-button').forEach(button => {
-                                button.addEventListener('click', function() {
+                                button.addEventListener('click', function () {
                                     const date = this.dataset.date;
                                     navigateToDate(date);
                                 });
@@ -175,7 +175,7 @@
                                     scrollTime: false,
                                     scrollInput: false,
                                     closeOnDateSelect: true,
-                                    onSelectDate: function(ct) {
+                                    onSelectDate: function (ct) {
                                         const formattedDate = moment(ct).format('DD-MMM-YYYY');
                                         navigateToDate(formattedDate);
                                     }
@@ -225,9 +225,8 @@
                                 <i class="fas fa-undo"></i>
                             </button> -->
                             <label class="me-2 text-white">Search</label>
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor"
-                                class="size-6 h-20px searchFlight cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                             </svg>
@@ -237,7 +236,7 @@
 
                 <script>
                     // Date navigation functionality
-                    document.addEventListener('DOMContentLoaded', function() {
+                    document.addEventListener('DOMContentLoaded', function () {
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
                         const datePickerContainer = document.getElementById('datePickerContainer');
@@ -257,7 +256,7 @@
                                 scrollTime: false,
                                 scrollInput: false,
                                 closeOnDateSelect: true,
-                                onSelectDate: function(ct) {
+                                onSelectDate: function (ct) {
                                     const formattedDate = moment(ct).format('DD-MMM-YYYY');
                                     const displayDate = moment(ct).format('dddd, DD-MMM-YYYY');
                                     dateDisplay.textContent = displayDate;
@@ -268,7 +267,7 @@
 
                         // Show date picker on container click
                         if (datePickerContainer) {
-                            datePickerContainer.addEventListener('click', function() {
+                            datePickerContainer.addEventListener('click', function () {
                                 datePicker.classList.remove('d-none');
                                 $(datePicker).datetimepicker('show');
                             });
@@ -276,7 +275,7 @@
 
                         // Previous date button
                         if (prevDateBtn) {
-                            prevDateBtn.addEventListener('click', function() {
+                            prevDateBtn.addEventListener('click', function () {
                                 const currentDate = datePicker.value;
                                 const prevDate = moment(currentDate, 'DD-MMM-YYYY');
                                 const formattedDate = prevDate.subtract(1, 'days').format('DD-MMM-YYYY');
@@ -288,7 +287,7 @@
 
                         // Next date button
                         if (nextDateBtn) {
-                            nextDateBtn.addEventListener('click', function() {
+                            nextDateBtn.addEventListener('click', function () {
                                 const currentDate = datePicker.value;
                                 const nextDate = moment(currentDate, 'DD-MMM-YYYY');
                                 const formattedDate = nextDate.add(1, 'days').format('DD-MMM-YYYY');
@@ -329,8 +328,7 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -389,7 +387,8 @@
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -409,6 +408,7 @@
             var allTrajectoryLines = []; // Array to store all trajectory lines
             var currentlySelectedFlightId = null; // Track the currently selected flight for toggle functionality
             var flightData = [];
+            var completeFlightData = []; // Store complete flight data for user interactions
             var originallyVisibleMarkers = new Set();
             var firstLoad = 0;
 
@@ -447,80 +447,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
-                            if (type === 'filter') {
-                                // Create a temporary div to parse HTML
-                                let div = document.createElement('div');
-                                div.innerHTML = data;
-
-                                // Extract all text content
-                                let text = div.textContent || div.innerText || '';
-
-                                // Debug: Log the raw HTML and text for EC flights
-                                if (text.includes('EC')) {
-                                    // console.log('Raw HTML for EC flight:', data);
-                                    // console.log('Extracted text for EC flight:', text);
-                                }
-
-                                // Extract specific flight-related information
-                                let flightInfo = '';
-
-                                // Get airline codes and flight numbers - expanded selector
-                                let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
-                                airlineCodes.forEach(function(element) {
-                                    // Get text content
-                                    let content = element.textContent || element.innerText || '';
-                                    // Also check alt attribute for airline codes
-                                    let alt = element.getAttribute('alt') || '';
-                                    flightInfo += ' ' + content + ' ' + alt;
-                                });
-
-                                // Get any additional flight data from spans and divs
-                                let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
-                                    let content = element.textContent || element.innerText || '';
-                                    flightInfo += ' ' + content;
-                                });
-
-                                // Also get all text content from the entire div to ensure we don't miss anything
-                                let allText = div.textContent || div.innerText || '';
-                                flightInfo += ' ' + allText;
-
-                                // Extract airline codes from image filenames
-                                let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
-                                    let src = img.getAttribute('src') || '';
-                                    // Extract airline code from src if present
-                                    let matches = src.match(/airline[_-]([A-Z]{2})/i);
-                                    if (matches && matches[1]) {
-                                        flightInfo += ' ' + matches[1];
-                                    }
-                                });
-
-                                // Combine all information and clean it up
-                                let searchText = (text + ' ' + flightInfo)
-                                    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
-                                    .trim()
-                                    .toUpperCase(); // Convert to uppercase for case-insensitive search
-
-                                // Remove duplicate text that might have been added multiple times
-                                let words = searchText.split(' ');
-                                let uniqueWords = [...new Set(words)];
-                                searchText = uniqueWords.join(' ');
-
-                                // Debug logging to help troubleshoot search issues
-                                if (searchText.includes('EC')) {
-                                    // console.log('EC flight found in search text:', searchText);
-                                    // console.log('Original HTML data:', data);
-                                }
-
-                                // Ensure we return a clean searchable text
-                                return searchText || '';
-                            }
-                            return data;
-                        }
-                    }],
+                 }],
                     paging: false,
                     info: false,
                     searching: true,
@@ -530,7 +457,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -564,83 +491,7 @@
                         visible: false,   // hidden
                         defaultContent: 0
                     }],
-                    columnDefs: [{
-                        targets: 0,
-                        type: 'strip-html',
-                        render: function(data, type, row) {
-                            if (type === 'filter') {
-                                // Create a temporary div to parse HTML
-                                let div = document.createElement('div');
-                                div.innerHTML = data;
-
-                                // Extract all text content
-                                let text = div.textContent || div.innerText || '';
-
-                                // Debug: Log the raw HTML and text for EC flights
-                                if (text.includes('EC')) {
-                                    // console.log('Raw HTML for EC flight:', data);
-                                    // console.log('Extracted text for EC flight:', text);
-                                }
-
-                                // Extract specific flight-related information
-                                let flightInfo = '';
-
-                                // Get airline codes and flight numbers - expanded selector
-                                let airlineCodes = div.querySelectorAll(
-                                    '.fs-8, .fs-xxl-7, .fw-bold, img[alt], .text-dark, [class*="fs-"]');
-                                airlineCodes.forEach(function(element) {
-                                    // Get text content
-                                    let content = element.textContent || element.innerText || '';
-                                    // Also check alt attribute for airline codes
-                                    let alt = element.getAttribute('alt') || '';
-                                    flightInfo += ' ' + content + ' ' + alt;
-                                });
-
-                                // Get any additional flight data from spans and divs
-                                let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
-                                    let content = element.textContent || element.innerText || '';
-                                    flightInfo += ' ' + content;
-                                });
-
-                                // Also get all text content from the entire div to ensure we don't miss anything
-                                let allText = div.textContent || div.innerText || '';
-                                flightInfo += ' ' + allText;
-
-                                // Extract airline codes from image filenames
-                                let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
-                                    let src = img.getAttribute('src') || '';
-                                    // Extract airline code from src if present
-                                    let matches = src.match(/airline[_-]([A-Z]{2})/i);
-                                    if (matches && matches[1]) {
-                                        flightInfo += ' ' + matches[1];
-                                    }
-                                });
-
-                                // Combine all information and clean it up
-                                let searchText = (text + ' ' + flightInfo)
-                                    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
-                                    .trim()
-                                    .toUpperCase(); // Convert to uppercase for case-insensitive search
-
-                                // Remove duplicate text that might have been added multiple times
-                                let words = searchText.split(' ');
-                                let uniqueWords = [...new Set(words)];
-                                searchText = uniqueWords.join(' ');
-
-                                // Debug logging to help troubleshoot search issues
-                                if (searchText.includes('EC')) {
-                                    // console.log('EC flight found in search text:', searchText);
-                                    // console.log('Original HTML data:', data);
-                                }
-
-                                // Ensure we return a clean searchable text
-                                return searchText || '';
-                            }
-                            return data;
-                        }
-                    }],
+                    
                     paging: false,
                     info: false,
                     searching: true,
@@ -650,7 +501,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -682,15 +533,12 @@
                         visible: false,   // hidden
                         defaultContent: 0
                     }],
-                    columnDefs: [{
-                        targets: 0, // timeline_item column
-                        type: 'strip-html',
-                    }],
+                   
                     paging: false,
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -705,7 +553,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -734,7 +582,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -749,7 +597,7 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -776,7 +624,7 @@
                     // If neither collapsed, map returns to normal width (no class needed)
                 }
 
-                $('#arrivals-toggle').on('click', function() {
+                $('#arrivals-toggle').on('click', function () {
                     const arrivalsSection = $('#arrivals-section');
                     const arrivalsIcon = $('#arrivals-icon');
 
@@ -801,7 +649,7 @@
                     }, 350);
                 });
 
-                $('#departures-toggle').on('click', function() {
+                $('#departures-toggle').on('click', function () {
                     const departuresSection = $('#departures-section');
                     const departuresIcon = $('#departures-icon');
 
@@ -828,7 +676,7 @@
 
 
                 // Handle ESC key to expand all sections
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape' && (arrivalsCollapsed || departuresCollapsed)) {
                         if (arrivalsCollapsed) {
                             $('#arrivals-toggle').trigger('click');
@@ -845,12 +693,12 @@
                 depFlightsTable.clear();
                 depFlightsTable.rows.add(data.departure_flights);
                 var searchValue = $("#searchAllFlights").val();
-                
+
                 // Apply Flight Comms search pattern if there's a search value
                 if (searchValue) {
                     let val = searchValue.toLowerCase().trim();
                     let words = val.split(/\s+/).filter(w => w.length > 0);
-                    
+
                     depFlightsTable.rows().every(function () {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
@@ -869,11 +717,11 @@
                 arrTotalRecords = data.arrival_flights.length;
                 arrFlightsTable.clear();
                 arrFlightsTable.rows.add(data.arrival_flights);
-                
+
                 if (searchValue) {
                     let val = searchValue.toLowerCase().trim();
                     let words = val.split(/\s+/).filter(w => w.length > 0);
-                    
+
                     arrFlightsTable.rows().every(function () {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
@@ -892,11 +740,11 @@
                 allTotalRecords = data.all_flights.length;
                 allFlightsTable.clear();
                 allFlightsTable.rows.add(data.all_flights);
-                
+
                 if (searchValue) {
                     let val = searchValue.toLowerCase().trim();
                     let words = val.split(/\s+/).filter(w => w.length > 0);
-                    
+
                     allFlightsTable.rows().every(function () {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
@@ -915,11 +763,11 @@
                 cancelledTotalRecords = data.cancelled_flights.length;
                 cancelledFlightsTable.clear();
                 cancelledFlightsTable.rows.add(data.cancelled_flights);
-                
+
                 if (searchValue) {
                     let val = searchValue.toLowerCase().trim();
                     let words = val.split(/\s+/).filter(w => w.length > 0);
-                    
+
                     cancelledFlightsTable.rows().every(function () {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
@@ -936,7 +784,7 @@
                 }
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 if (window.location.href.includes('airport_id')) {
                     var airportId = getQueryParam('airport_id');
                     var airportName = $('.airport-link[data-airport-id="' + airportId + '"]').text();
@@ -951,7 +799,7 @@
                 const $searchInput = $('#searchAllFlights');
 
                 // Toggle visibility on icon click
-                $searchIcon.on('click', function(e) {
+                $searchIcon.on('click', function (e) {
                     e.stopPropagation();
 
                     const isVisible = !$searchContainer.hasClass('d-none');
@@ -980,9 +828,9 @@
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
-                            $(document).one('click.closeSearch', function(event) {
+                            $(document).one('click.closeSearch', function (event) {
                                 if (!$(event.target).closest(
-                                        '.flightSearchContainer, .searchFlight').length) {
+                                    '.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
                                     // Clear search when closing
                                     $searchInput.val('');
@@ -999,90 +847,90 @@
                 });
 
                 // Prevent click inside input from closing
-                $searchContainer.on('click', function(e) {
+                $searchContainer.on('click', function (e) {
                     e.stopPropagation();
                 });
 
                 // Flight Comms search pattern - efficient word-based matching
-                $searchInput.on('input', function() {
+                $searchInput.on('input', function () {
                     let val = $(this).val().toLowerCase().trim();
-                    
+
                     // Split input into words by space
                     let words = val.split(/\s+/).filter(w => w.length > 0);
-                    
+
                     // Apply search to all tables using Flight Comms pattern
                     if (depFlightsTable) {
                         depFlightsTable.rows().every(function () {
                             let rowData = this.data();
                             let cellText = (rowData.timeline_item || '').toLowerCase();
-                            
+
                             // Check if ALL words exist as whole words
                             let isMatch = words.length === 0 || words.every(word => {
                                 let regex = new RegExp("\\b" + word + "\\b", "i");
                                 return regex.test(cellText);
                             });
-                            
+
                             rowData._match = isMatch ? 1 : 0;
                             this.data(rowData);
                         });
-                        
+
                         depFlightsTable.column(1).search("1").draw();
                     }
-                    
+
                     if (arrFlightsTable) {
                         arrFlightsTable.rows().every(function () {
                             let rowData = this.data();
                             let cellText = (rowData.timeline_item || '').toLowerCase();
-                            
+
                             let isMatch = words.length === 0 || words.every(word => {
                                 let regex = new RegExp("\\b" + word + "\\b", "i");
                                 return regex.test(cellText);
                             });
-                            
+
                             rowData._match = isMatch ? 1 : 0;
                             this.data(rowData);
                         });
-                        
+
                         arrFlightsTable.column(1).search("1").draw();
                     }
-                    
+
                     if (allFlightsTable) {
                         allFlightsTable.rows().every(function () {
                             let rowData = this.data();
                             let cellText = (rowData.timeline_item || '').toLowerCase();
-                            
+
                             let isMatch = words.length === 0 || words.every(word => {
                                 let regex = new RegExp("\\b" + word + "\\b", "i");
                                 return regex.test(cellText);
                             });
-                            
+
                             rowData._match = isMatch ? 1 : 0;
                             this.data(rowData);
                         });
-                        
+
                         allFlightsTable.column(1).search("1").draw();
                     }
-                    
+
                     if (cancelledFlightsTable) {
                         cancelledFlightsTable.rows().every(function () {
                             let rowData = this.data();
                             let cellText = (rowData.timeline_item || '').toLowerCase();
-                            
+
                             let isMatch = words.length === 0 || words.every(word => {
                                 let regex = new RegExp("\\b" + word + "\\b", "i");
                                 return regex.test(cellText);
                             });
-                            
+
                             rowData._match = isMatch ? 1 : 0;
                             this.data(rowData);
                         });
-                        
+
                         cancelledFlightsTable.column(1).search("1").draw();
                     }
                 });
 
                 // ESC closes search
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
                         // Clear search when closing
@@ -1109,7 +957,7 @@
 
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
@@ -1145,21 +993,21 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
 
-                    // Reload map data with the selected airport
+                    // Reload full map data with the selected airport (user wants to see all flights for that airport)
                     loadMapData();
 
                     // Hide loader after a short delay to allow data to load
-                    setTimeout(function() {
+                    setTimeout(function () {
                         hideLoader();
                     }, 1000);
                 });
 
                 // Reset button functionality
-                $(document).on('click', '#reset-button', function() {
+                $(document).on('click', '#reset-button', function () {
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
 
@@ -1226,19 +1074,19 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
 
                 // Load map data
 
-                // Set up map data refresh interval
+                // Set up map data refresh interval (use current data for faster refresh)
                 if (loadMapDataInterval) {
                     clearInterval(loadMapDataInterval);
                 }
-                loadMapDataInterval = setInterval(function() {
-                    loadMapData();
-                }, 30000); // 30 seconds
+                loadMapDataInterval = setInterval(function () {
+                    loadCurrentMapData();
+                }, 300000); // 5 minutes
             }
 
             function loadFlights(updateOnly = false) {
@@ -1267,7 +1115,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         $('.flight-content').removeClass('loading');
 
                         if (updateOnly && depFlightsTable) {
@@ -1290,7 +1138,7 @@
                             hideLoader();
                         }
                     },
-                    error: function() {
+                    error: function () {
                         // Hide loaders on error
                         $('#arrivals-loading-spinner').removeClass('show');
                         $('#departures-loading-spinner').removeClass('show');
@@ -1308,23 +1156,42 @@
             // Function to load map data for a specific date via AJAX
             function loadMapDataForDate(date) {
                 var airport_id = getQueryParam('airport_id');
+                var today = moment().format('DD-MMM-YYYY');
 
-                // If no airport_id is set, default to FRA (2738)
+                // If no airport_id is set, default to all
                 if (!airport_id) {
                     airport_id = 'all';
                 }
 
-                // Show loading indicator for map
+                // Show loading indicator for map with immediate feedback
                 $('#loader').show();
+                console.log('Loading flight data for date: ' + date + ' at airport: ' + airport_id);
+
+                // Use current-map-data for today (active flights only), full map-data for other dates
+                var apiUrl = (date === today) ? "{{ url('current-map-data') }}" : "{{ url('map-data') }}";
+                var shouldLoadCompleteData = (date === today);
 
                 $.ajax({
-                    url: "{{ url('map-data') }}",
+                    url: apiUrl,
                     method: 'GET',
                     data: {
                         date: date,
                         airport_id: airport_id
                     },
-                    success: function(response) {
+                    timeout: 30000, // 30 second timeout
+                    cache: true, // Allow browser caching for performance
+                    beforeSend: function() {
+                        // Show progress immediately only on first load
+                        if (firstLoad === 0) {
+                            $('body').addClass('loading-map-data');
+                        }
+                    },
+                    success: function (response) {
+                        console.log('Map data loaded for date ' + date, response.cached ? '(from cache)' : '(fresh data)');
+                        if (response.filter_applied) {
+                            console.log('Filter applied:', response.filter_applied, '- Flights count:', response.flights_count);
+                        }
+                        
                         if (response.success && response.data) {
                             // Clear existing map data completely
                             clearMapData();
@@ -1332,7 +1199,7 @@
                             // Update flight data
                             flightData = response.data;
 
-                            // Add aircraft markers and trajectories to map
+                            // Add aircraft markers and trajectories to map IMMEDIATELY
                             addAircraftMarkersToMap();
 
                             // Update aircraft positions
@@ -1340,18 +1207,174 @@
 
                             // Hide loader
                             hideLoader();
-                             // ADD THIS: Load flight communications data for the new date
-                             loadFlights(true);
+                            $('body').removeClass('loading-map-data');
+                            
+                            // Load flight communications data for the new date
+                            loadFlights(true);
+
+                            // For current date, also load complete data in background
+                            if (shouldLoadCompleteData) {
+                                console.log('Loading complete map data in background for date interactions...');
+                                loadCompleteMapDataInBackground(date, airport_id);
+                            }
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error loading map data for date:', error);
-                        hideLoader();
+                        
+                        // Fallback to full map data if current data fails
+                        if (apiUrl.includes('current-map-data')) {
+                            console.log('Falling back to full map data...');
+                            $.ajax({
+                                url: "{{ url('map-data') }}",
+                                method: 'GET',
+                                data: { date: date, airport_id: airport_id },
+                                success: function (response) {
+                                    if (response.success && response.data) {
+                                        clearMapData();
+                                        flightData = response.data;
+                                        addAircraftMarkersToMap();
+                                        updateAircraftPositions();
+                                        hideLoader();
+                                        $('body').removeClass('loading-map-data');
+                                        loadFlights(true);
+                                        
+                                        // Store complete data since we're using map-data
+                                        if (shouldLoadCompleteData) {
+                                            completeFlightData = response.data;
+                                            console.log('Complete flight data stored from fallback');
+                                        }
+                                    }
+                                },
+                                error: function() {
+                                    hideLoader();
+                                    $('body').removeClass('loading-map-data');
+                                }
+                            });
+                        } else {
+                            // Show user-friendly error message
+                            if (xhr.status === 0) {
+                                console.log('Request was cancelled or timed out');
+                            } else {
+                                console.log('Server error: ' + xhr.status + ' - ' + error);
+                            }
+                            
+                            hideLoader();
+                            $('body').removeClass('loading-map-data');
+                        }
                     }
                 });
             }
 
-            // Function to load map data via AJAX
+            // Function to load current map data for active flights (faster initial loading)
+            function loadCurrentMapData() {
+                var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                var airport_id = getQueryParam('airport_id');
+                var today = moment().format('DD-MMM-YYYY');
+
+                // If no airport_id is set, default to all
+                if (!airport_id) {
+                    airport_id = 'all';
+                }
+
+                // Show loading indicator for map with immediate feedback
+                if (firstLoad === 0) {
+                    $('#loader').show();
+                    console.log('Loading current flight data for ' + date + ' at airport: ' + airport_id);
+                }
+
+                // Start the AJAX request with optimized settings
+                $.ajax({
+                    url: "{{ url('current-map-data') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        airport_id: airport_id
+                    },
+                    timeout: 15000, // 15 second timeout for faster response
+                    cache: true, // Allow browser caching for performance
+                    beforeSend: function() {
+                        // Show progress immediately only on first load
+                        if (firstLoad === 0) {
+                            $('body').addClass('loading-map-data');
+                        }
+                    },
+                    success: function (response) {
+                        console.log('Current map data loaded successfully', response.cached ? '(from cache)' : '(fresh data)');
+                        console.log('Filter applied:', response.filter_applied, '- Flights count:', response.flights_count);
+                        
+                        if (response.success && response.data) {
+                            // Clear existing map data completely
+                            clearMapData();
+
+                            // Update flight data
+                            flightData = response.data;
+
+                            // Add aircraft markers and trajectories to map IMMEDIATELY
+                            addAircraftMarkersToMap();
+
+                            // Update aircraft positions
+                            updateAircraftPositions();
+
+                            // Hide loader
+                            hideLoader();
+                            $('body').removeClass('loading-map-data');
+                            
+                            // Load flight communications data for the new date
+                            loadFlights(true);
+
+                            // Mark as loaded
+                            if (firstLoad === 0) {
+                                firstLoad = 1;
+                            }
+
+                            // For current date, also load complete map data in background for flight interactions
+                            if (date === today) {
+                                console.log('Loading complete map data in background for flight interactions...');
+                                loadCompleteMapDataInBackground(date, airport_id);
+                            }
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error loading current map data:', error);
+                        
+                        // Fallback to full map data on error
+                        console.log('Falling back to full map data...');
+                        loadMapData();
+                    }
+                });
+            }
+
+            // Function to load complete map data in background (for flight interactions)
+            function loadCompleteMapDataInBackground(date, airport_id) {
+                console.log('Background loading complete flight data for interactions...');
+                
+                $.ajax({
+                    url: "{{ url('map-data') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        airport_id: airport_id
+                    },
+                    timeout: 30000,
+                    cache: true,
+                    success: function (response) {
+                        console.log('Complete map data loaded in background', response.cached ? '(from cache)' : '(fresh data)');
+                        
+                        if (response.success && response.data) {
+                            // Store complete flight data without affecting current display
+                            completeFlightData = response.data;
+                            console.log('Complete flight data cached for interactions (' + completeFlightData.length + ' flights)');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.warn('Background loading of complete map data failed:', error);
+                        // Not critical - current data is still working
+                    }
+                });
+            }
+
+            // Function to load map data via AJAX (complete data for user interactions)
             function loadMapData() {
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
                 var airport_id = getQueryParam('airport_id');
@@ -1361,11 +1384,14 @@
                     airport_id = 'all';
                 }
 
-                // Show loading indicator for map
+                // Show loading indicator for map with immediate feedback
                 if (firstLoad === 0) {
                     $('#loader').show();
+                    // Show immediate message to user about loading
+                    console.log('Loading flight data for ' + date + ' at airport: ' + airport_id);
                 }
 
+                // Start the AJAX request with optimized settings
                 $.ajax({
                     url: "{{ url('map-data') }}",
                     method: 'GET',
@@ -1373,7 +1399,17 @@
                         date: date,
                         airport_id: airport_id
                     },
-                    success: function(response) {
+                    timeout: 30000, // 30 second timeout
+                    cache: true, // Allow browser caching for performance
+                    beforeSend: function() {
+                        // Show progress immediately only on first load
+                        if (firstLoad === 0) {
+                            $('body').addClass('loading-map-data');
+                        }
+                    },
+                    success: function (response) {
+                        console.log('Map data loaded successfully', response.cached ? '(from cache)' : '(fresh data)');
+                        
                         if (response.success && response.data) {
                             // Clear existing map data completely
                             clearMapData();
@@ -1381,7 +1417,7 @@
                             // Update flight data
                             flightData = response.data;
 
-                            // Add aircraft markers and trajectories to map
+                            // Add aircraft markers and trajectories to map IMMEDIATELY
                             addAircraftMarkersToMap();
 
                             // Update aircraft positions if this is a refresh
@@ -1393,22 +1429,40 @@
                             if (firstLoad === 0) {
                                 firstLoad = 1;
                                 hideLoader();
+                                $('body').removeClass('loading-map-data');
 
-                                // ADD THIS: Load flight communications data for the new date
+                                // Load flight communications data for the new date
                                 loadFlights(true);
                             }
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error loading map data:', error);
+                        
+                        // Show user-friendly error message
+                        if (xhr.status === 0) {
+                            console.log('Request was cancelled or timed out');
+                        } else {
+                            console.log('Server error: ' + xhr.status + ' - ' + error);
+                        }
 
                         // Hide loader on error as well
                         if (firstLoad === 0) {
                             firstLoad = 1;
                             hideLoader();
+                            $('body').removeClass('loading-map-data');
                         }
                     }
                 });
+            }
+
+            // Function to ensure loading state is properly cleaned up
+            function ensureLoadingStateCleanup() {
+                // Remove any lingering loading classes
+                $('body').removeClass('loading-map-data');
+                $('.flight-content').removeClass('loading');
+                $('#arrivals-loading-spinner').removeClass('show');
+                $('#departures-loading-spinner').removeClass('show');
             }
 
             // Function to clear existing map data
@@ -1419,7 +1473,7 @@
                         map.removeLayer(t.line);
                     }
                 });
-                
+
                 // Also remove from trajectoryLinesForMap system
                 Object.keys(trajectoryLinesForMap).forEach(key => {
                     const line = trajectoryLinesForMap[key];
@@ -1457,7 +1511,7 @@
             // Function to update existing aircraft positions when new data arrives
             function updateAircraftPositions() {
 
-                flightData.forEach(function(point, index) {
+                flightData.forEach(function (point, index) {
                     const flightId = point.flight_position?.flight_id || `flight_${index}`;
                     if (point.flight_position?.lat && point.flight_position?.lon && markersForMap[flightId]) {
                         const markerGroup = markersForMap[flightId];
@@ -1511,7 +1565,7 @@
                 }
 
 
-                flightData.forEach(function(point, index) {
+                flightData.forEach(function (point, index) {
                     if (point.flight_position?.lat && point.flight_position?.lon) {
                         let iconColor;
                         switch (index % 3) {
@@ -1526,6 +1580,8 @@
                         }
 
                         const flightId = point.flight_position.flight_id;
+                        const flightName = point.flight_position.flight;
+
 
                         // Create flight roadmap if waypoints exist
                         if (point.flight_trajectory && point.flight_trajectory.waypoints && point
@@ -1535,7 +1591,7 @@
                             // Create flight roadmap connecting all waypoints
                             if (trajectory.waypoints.length >= 2) {
                                 const waypointCoords = trajectory.waypoints.map(waypoint => [waypoint.lat,
-                                    waypoint.lon
+                                waypoint.lon
                                 ]);
 
                                 const trajectoryLine = L.polyline(waypointCoords, {
@@ -1605,19 +1661,19 @@
                                         markerWeight = 2;
                                         markerTooltip =
                                             ` ${waypoint.flight ? waypoint.flight : ''} - Start Point<br/>
-                                            LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
-                                            ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                            ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                            ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
+                                                LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                                ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                                ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                                ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                     } else {
                                         markerColor = '#ffc107';
                                         markerWeight = 0.25;
                                         markerTooltip =
                                             ` ${waypoint.flight ? waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
-                                            LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
-                                                ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                            ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                            ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
+                                                LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                                    ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                                ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                                ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                     }
 
                                     const waypointMarker = L.circleMarker([waypoint.lat, waypoint
@@ -1674,23 +1730,94 @@
                         // console.log('todayDate', todayDate);
                         // console.log('parsedDate', parsedDate);
 
+                        // if (parsedDate.isValid()) {
+                        //     const formattedDate = parsedDate.format('DD-MMM-YYYY');
+
+                        //     // console.log('formattedDate', formattedDate);
+
+                        //     if (formattedDate === today && point.flight_departure_time <= todayDate && point
+                        //         .flight_arrival_time >= todayDate) {
+                        //         // console.log('adding to map');
+                        //         markerGroup.addTo(map);
+                        //     } else {
+                        //         // markerGroup.addTo(map);
+                        //         // console.log('not adding to map');
+                        //     }
+
+                        // } else {
+                        //     console.error('Invalid or unrecognized date format:', dateParam);
+                        // }
                         if (parsedDate.isValid()) {
                             const formattedDate = parsedDate.format('DD-MMM-YYYY');
 
-                            // console.log('formattedDate', formattedDate);
+                            if (formattedDate === today &&
+                                point.flight_departure_time <= todayDate &&
+                                point.flight_arrival_time >= todayDate) {
 
-                            if (formattedDate === today && point.flight_departure_time <= todayDate && point
-                                .flight_arrival_time >= todayDate) {
-                                // console.log('adding to map');
-                                markerGroup.addTo(map);
+                                // Convert times to moment objects for accurate comparison
+                                const depTime = moment(point.flight_departure_time);
+                                const arrTime = moment(point.flight_arrival_time);
+                                const currentTime = moment(todayDate);
+
+                                // Calculate flight duration in minutes
+                                const flightDuration = arrTime.diff(depTime, 'minutes');
+                                const fiveHoursInMinutes = 5 * 60; // 5 hours in minutes
+
+                                // Calculate tracking windows based on flight duration
+                                const twoHours = 2 * 60; // 2 hours in minutes
+                                const stopTrackingTime = moment(depTime).add(2, 'hours');
+                                const resumeTrackingTime = moment(arrTime).subtract(2, 'hours');
+
+                                // Calculate minutes for logging
+                                const minsFromDep = currentTime.diff(depTime, 'minutes');
+                                const minsToArr = arrTime.diff(currentTime, 'minutes');
+
+                                // console.log(`Flight ID: ${flightId || 'N/A'}`);
+                                // console.log(`Flight Name: ${flightName || 'N/A'}`);
+                                // console.log(`Flight Duration: ${flightDuration} minutes (${Math.round(flightDuration/60)} hours)`);
+                                // console.log(`Minutes since departure: ${minsFromDep}, Minutes until arrival: ${minsToArr}`);
+                                // console.log(`Current time: ${currentTime.format('HH:mm')}`);
+
+                                if (flightDuration > fiveHoursInMinutes) {
+                                    // Long flight (>5h): show during first 2h after departure OR last 2h before arrival
+                                    // console.log(`Long flight detected (>5h)`);
+                                    // console.log(`Stop tracking at: ${stopTrackingTime.format('HH:mm')}`);
+                                    // console.log(`Resume tracking at: ${resumeTrackingTime.format('HH:mm')}`);
+
+                                    if (
+                                        (currentTime.isSameOrAfter(depTime) && currentTime.isBefore(stopTrackingTime)) ||
+                                        (currentTime.isSameOrAfter(resumeTrackingTime) && currentTime.isSameOrBefore(arrTime))
+                                    ) {
+                                        console.log('→ Showing flight: Within 2h window of departure/arrival');
+                                        markerGroup.addTo(map);
+                                    } else {
+                                        console.log('→ Not showing flight: Outside 2h window of departure/arrival');
+                                    }
+                                } else {
+                                    // Short flight (≤5h): show throughout the entire flight
+                                    console.log('Short flight detected (≤5h)');
+                                    if (currentTime.isSameOrAfter(depTime) && currentTime.isSameOrBefore(arrTime)) {
+                                        console.log('→ Showing flight: Within flight duration window');
+                                        markerGroup.addTo(map);
+                                    } else {
+                                        console.log('→ Not showing flight: Outside flight duration window');
+                                    }
+                                }
+
                             } else {
-                               
-                                // console.log('not adding to map');
+                                
+                                // const currentTime = moment(todayDate);
+                                // console.log(`Current time: ${currentTime.format('HH:mm')}`);
+
+                                console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
                         } else {
                             console.error('Invalid or unrecognized date format:', dateParam);
                         }
+
+
+
 
                         if (flightId) {
                             markersForMap[flightId] = markerGroup;
@@ -1793,7 +1920,7 @@
                     point.flight_position.rotationSource = rotationSource;
                 }
                 if (point.flight_position.ac_type.startsWith('AT') || point.flight_position.ac_type.startsWith(
-                        'at')) {
+                    'at')) {
                     image = '/ATR720.png';
                 } else {
                     image = '/aircraft.png';
@@ -1850,14 +1977,14 @@
                     className: 'custom-popup'
                 });
 
-                marker.on('mouseover', function(e) {
+                marker.on('mouseover', function (e) {
                     this.openPopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2002';
                     }
                 });
 
-                marker.on('mouseout', function(e) {
+                marker.on('mouseout', function (e) {
                     this.closePopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2001';
@@ -1865,7 +1992,7 @@
                 });
 
                 // Add click handler to toggle trajectory visibility
-                marker.on('click', function(e) {
+                marker.on('click', function (e) {
                     // Determine flight ID for this marker
                     let flightId = point.flight_position?.flight_id || `flight_${index}`;
 
@@ -1983,7 +2110,7 @@
             $('.dateFilter').datetimepicker({
                 format: 'd-M-Y',
                 timepicker: false,
-                onSelectDate: function(ct) {
+                onSelectDate: function (ct) {
                     const formattedDate = moment(ct).format('DD-MMM-YYYY');
                     navigateToDate(formattedDate);
                 }
@@ -2012,7 +2139,7 @@
 
             function hit_me(flight_id) {
                 // Toggle off if same flight is clicked again
-                console.log(currentlySelectedFlightId,flight_id);
+                console.log(currentlySelectedFlightId, flight_id);
                 if (currentlySelectedFlightId === flight_id) {
                     // Clear URL parameter
                     const url = new URL(window.location.href);
@@ -2020,13 +2147,13 @@
                     window.history.replaceState(null, null, url);
 
                     currentlySelectedFlightId = null;
-                    
+
                     // Hide the currently selected flight marker
                     const currentGroup = markersForMap[flight_id];
                     if (currentGroup && map.hasLayer(currentGroup)) {
                         map.removeLayer(currentGroup);
                     }
-                    
+
                     // Show all originally visible aircraft markers again
                     originallyVisibleMarkers.forEach(id => {
                         if (id !== flight_id) { // Don't add the current flight again
@@ -2071,14 +2198,14 @@
                         }
                     }
                 });
-                
+
                 // Remove from allTrajectoryLines array
                 allTrajectoryLines.forEach(t => {
                     if (t.line && map.hasLayer(t.line)) {
                         map.removeLayer(t.line);
                     }
                 });
-                
+
                 // Also remove from trajectoryLinesForMap system
                 Object.keys(trajectoryLinesForMap).forEach(key => {
                     const line = trajectoryLinesForMap[key];
@@ -2107,7 +2234,30 @@
                 window.history.replaceState(null, null, url);
 
                 // Show selected flight's marker and trajectory
-                const markerGroup = markersForMap[flight_id];
+                let markerGroup = markersForMap[flight_id];
+                
+                // If flight not found in current data but we have complete data, create marker from complete data
+                if (!markerGroup && completeFlightData.length > 0) {
+                    console.log('Flight not found in current view, checking complete data...');
+                    const completeFlightInfo = completeFlightData.find(f => f.flight_position?.flight_id == flight_id);
+                    
+                    if (completeFlightInfo) {
+                        console.log('Found flight in complete data, creating marker...');
+                        // Clear current map data and add complete data temporarily
+                        const originalFlightData = flightData;
+                        flightData = [completeFlightInfo];
+                        
+                        // Add this specific flight marker
+                        addAircraftMarkersToMap();
+                        
+                        // Get the newly created marker
+                        markerGroup = markersForMap[flight_id];
+                        
+                        // Restore original flight data
+                        flightData = originalFlightData;
+                    }
+                }
+                
                 if (markerGroup) {
                     markerGroup.addTo(map);
 
@@ -2138,31 +2288,33 @@
                             map.addLayer(t.line);
                         }
                     });
-                    
+
                     // Also show from trajectoryLinesForMap system
                     if (trajectoryLinesForMap[flight_id]) {
                         map.addLayer(trajectoryLinesForMap[flight_id]);
                     }
-                    
+
                     // Show waypoint markers for this flight
                     Object.keys(trajectoryLinesForMap).forEach(key => {
                         if (key.startsWith(flight_id + '_waypoint_')) {
                             map.addLayer(trajectoryLinesForMap[key]);
                         }
                     });
+                } else {
+                    console.warn('Flight ' + flight_id + ' not found in current or complete data');
                 }
             }
-            
+
             // Test function to debug trajectory removal
-            window.testTrajectoryRemoval = function(flightId) {
-                
+            window.testTrajectoryRemoval = function (flightId) {
+
                 // Try to remove all trajectories
                 allTrajectoryLines.forEach(t => {
                     if (t.line && map.hasLayer(t.line)) {
                         map.removeLayer(t.line);
                     }
                 });
-                
+
                 // Also try trajectoryLinesForMap
                 Object.keys(trajectoryLinesForMap).forEach(key => {
                     const line = trajectoryLinesForMap[key];
@@ -2174,7 +2326,7 @@
         </script>
     @endpush
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             var latlong = @json($latlong);
             var code = @json($code);
@@ -2327,7 +2479,7 @@
             function scheduleStateSave() {
                 // Debounce the save operation to avoid excessive localStorage writes
                 clearTimeout(saveStateTimeout);
-                saveStateTimeout = setTimeout(function() {
+                saveStateTimeout = setTimeout(function () {
                     var center = map.getCenter();
                     var zoom = map.getZoom();
                     saveMapState(center.lat, center.lng, zoom);
@@ -2350,7 +2502,7 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
@@ -2370,7 +2522,7 @@
                 position: 'bottomright'
             });
 
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -2416,7 +2568,7 @@
                     const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
                     const mapContainer = document.querySelector('.map');
 
-                    fullscreenBtn.addEventListener('click', function(e) {
+                    fullscreenBtn.addEventListener('click', function (e) {
                         e.preventDefault();
                         e.stopPropagation();
 
@@ -2436,9 +2588,9 @@
                     });
 
                     // Handle ESC key to exit fullscreen
-                    document.addEventListener('keydown', function(e) {
+                    document.addEventListener('keydown', function (e) {
                         if (e.key === 'Escape' && mapContainer.classList.contains(
-                                'fullscreen')) {
+                            'fullscreen')) {
                             mapContainer.classList.remove('fullscreen');
                             fullscreenIcon.style.display = 'block';
                             exitFullscreenIcon.style.display = 'none';
@@ -2454,7 +2606,7 @@
                     var resetMapBtn = div.querySelector('#reset-map-btn');
 
                     if (zoomInBtn) {
-                        zoomInBtn.addEventListener('click', function(e) {
+                        zoomInBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() < maxZoom) {
@@ -2464,7 +2616,7 @@
                     }
 
                     if (zoomOutBtn) {
-                        zoomOutBtn.addEventListener('click', function(e) {
+                        zoomOutBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() > minZoom) {
@@ -2474,7 +2626,7 @@
                     }
 
                     if (resetMapBtn) {
-                        resetMapBtn.addEventListener('click', function(e) {
+                        resetMapBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
 
@@ -2685,7 +2837,7 @@
                     point.flight_position.rotationSource = rotationSource;
                 }
                 if (point.flight_position.ac_type.startsWith('AT') || point.flight_position.ac_type.startsWith(
-                        'at')) {
+                    'at')) {
                     image = '/ATR720.png';
                 } else {
                     image = '/aircraft.png';
@@ -2742,20 +2894,20 @@
                     className: 'custom-popup'
                 });
 
-                marker.on('mouseover', function(e) {
+                marker.on('mouseover', function (e) {
                     this.openPopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2002';
                     }
                 });
 
-                marker.on('mouseout', function(e) {
+                marker.on('mouseout', function (e) {
                     this.closePopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2001';
                     }
                 });
-            
+
                 return group;
             }
 
@@ -2786,18 +2938,18 @@
                 });
 
                 // Show popup on hover for better UX
-                marker.on('mouseover', function() {
+                marker.on('mouseover', function () {
                     this.openPopup();
                 });
 
-                marker.on('mouseout', function() {
+                marker.on('mouseout', function () {
                     setTimeout(() => {
                         this.closePopup();
                     }, 2000); // Keep popup open for 2 seconds
                 });
 
                 // Open airport map in new tab on click
-                marker.on('click', function() {
+                marker.on('click', function () {
                     const icaoCode = airport.icao_code;
                     if (icaoCode) {
                         // Open the airport map route in a new tab
@@ -2821,7 +2973,7 @@
             };
 
             // Add airports to respective layers
-            allAirportsData.forEach(function(airport) {
+            allAirportsData.forEach(function (airport) {
                 const marker = createAirportMarker(airport);
                 const isHandlingAirport = airport.handling_airport == 1;
 
@@ -2843,8 +2995,16 @@
             // Simple initialization
             // Map is ready for use
 
-            // Load initial map data after map is fully initialized
-            loadMapData();
+            // Ensure loading state is clean before starting
+            ensureLoadingStateCleanup();
+
+            // Load initial current map data for faster loading of active flights
+            loadCurrentMapData();
+
+            // Safety timeout to ensure loading state is cleared
+            setTimeout(function() {
+                ensureLoadingStateCleanup();
+            }, 10000); // 10 seconds timeout
 
             // Add layer control for airports
             const overlayMaps = {
@@ -2859,7 +3019,7 @@
                 collapsed: false
             }).addTo(map);
 
-            map.on('overlayadd', function(e) {
+            map.on('overlayadd', function (e) {
                 if (e.name === "Online Airports") {
                     map.setView([mapConfig.lat, mapConfig.lng], 6);
                 }
@@ -2870,6 +3030,26 @@
 
             var style = document.createElement('style');
             style.textContent = `
+                /* Loading state styles for better UX */
+                body.loading-map-data {
+                    cursor: wait !important;
+                }
+                
+                /* Only disable pointer events on map container, not everything */
+                body.loading-map-data #map {
+                    pointer-events: none !important;
+                }
+                
+                body.loading-map-data #loader {
+                    z-index: 999999 !important;
+                    pointer-events: auto !important;
+                }
+
+                /* Loading indicator improvements */
+                #loader {
+                    transition: opacity 0.3s ease;
+                }
+                
                 /* Aircraft positioning */
               
                 /* Badge styling */
@@ -3231,13 +3411,13 @@ display:none !important
             // This duplicate handler has been removed to prevent conflicts
 
             // Add fullscreen toggle functionality
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 const mapContainer = document.querySelector('.map');
                 const fullscreenBtn = document.getElementById('fullscreen-btn');
                 const fullscreenIcon = fullscreenBtn.querySelector('.fullscreen-icon');
                 const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
 
-                fullscreenBtn.addEventListener('click', function(e) {
+                fullscreenBtn.addEventListener('click', function (e) {
                     e.preventDefault();
                     e.stopPropagation();
 
@@ -3257,7 +3437,7 @@ display:none !important
                 });
 
                 // Handle ESC key to exit fullscreen
-                document.addEventListener('keydown', function(e) {
+                document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape' && mapContainer.classList.contains('fullscreen')) {
                         mapContainer.classList.remove('fullscreen');
                         fullscreenIcon.style.display = 'block';
@@ -3272,7 +3452,7 @@ display:none !important
 
     <script>
         // Ensure map resets only when the page is closed, not on refresh
-        window.addEventListener('beforeunload', function(e) {
+        window.addEventListener('beforeunload', function (e) {
             // Use the Navigation API to distinguish between reload and close
             let navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
             let navType = navEntries && navEntries.length > 0 ? navEntries[0].type : (performance.navigation ?
@@ -3292,7 +3472,7 @@ display:none !important
         });
 
         // Clean up intervals when page is unloaded
-        window.addEventListener('beforeunload', function(e) {
+        window.addEventListener('beforeunload', function (e) {
             if (loadMapDataInterval) {
                 clearInterval(loadMapDataInterval);
             }

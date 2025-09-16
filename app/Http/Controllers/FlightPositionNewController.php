@@ -114,6 +114,82 @@ class FlightPositionNewController extends Controller
     /**
      * Get map data for AJAX requests
      */
+    public function CurrentgetMapData(Request $request)
+    {
+        $dateParam = $request->date;
+        $airportId = $request->airport_id;
+        $today = Carbon::today()->toDateString();
+
+        if (empty($dateParam) || Carbon::parse($dateParam)->toDateString() === $today) {
+            $now = Carbon::now();
+        } else {
+            $now = Carbon::parse($dateParam);
+        }
+
+        $date = $now->toDateString();
+        $currentDateTime = $now->toDateTimeString();
+        
+        // Generate cache key based on date, airport and current time (rounded to 5 minutes for efficiency)
+        $timeKey = $now->format('Y-m-d-H') . '-' . (intval($now->format('i') / 5) * 5);
+        $cacheKey = "current_map_data_{$date}_{$timeKey}_" . ($airportId ?: 'all');
+        
+        // Try to get cached data first (cache for 2 minutes for real-time data)
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData !== null) {
+            return response()->json([
+                'success' => true,
+                'data' => $cachedData,
+                'cached' => true
+            ]);
+        }
+        
+        // Cache handling airports for 24 hours since this rarely changes
+        $h_airports = Cache::remember('h_airports_static', 86400, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+        
+        // Build flights query with time filtering for currently active flights
+        $query = DB::table('flights')
+            ->whereDate('scheduled_departure_time', $date)
+            ->whereDate('scheduled_arrival_time', $date);
+        
+        // Filter flights that are currently active (departure time <= now <= arrival time)
+        // Only apply this filter if we're looking at today's data
+        if (Carbon::parse($dateParam ?: $today)->toDateString() === $today) {
+            $query->where('scheduled_departure_time', '<=', $currentDateTime)
+                  ->where('scheduled_arrival_time', '>=', $currentDateTime);
+        }
+            
+        // If airport_id is provided and not 'all', filter by specific airport
+        if (!empty($airportId) && $airportId !== 'all') {
+            $query->where(function ($q) use ($airportId) {
+                $q->where('departure_airport_id', $airportId)
+                  ->orWhere('arrival_airport_id', $airportId);
+            });
+        } else {
+            // Default behavior: filter by handling airports
+            $query->where(function ($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+        }
+        
+        $flights_id = $query->pluck('id')->toArray();
+
+        $timelineData = $this->getTimelineData($request, $flights_id);
+        $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
+        
+        // Cache the result for 2 minutes (120 seconds) for real-time updates
+        Cache::put($cacheKey, $loginLocations, 120);
+        
+        return response()->json([
+            'success' => true,
+            'data' => $loginLocations,
+            'cached' => false,
+            'flights_count' => count($flights_id),
+            'filter_applied' => Carbon::parse($dateParam ?: $today)->toDateString() === $today ? 'current_flights_only' : 'all_day_flights'
+        ]);
+    }
     public function getMapData(Request $request)
     {
         $dateParam = $request->date;
@@ -127,6 +203,19 @@ class FlightPositionNewController extends Controller
         }
 
         $date = $now->toDateString();
+        
+        // Generate cache key based on date and airport
+        $cacheKey = "map_data_{$date}_" . ($airportId ?: 'all');
+        
+        // Try to get cached data first (cache for 5 minutes for real-time data)
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData !== null) {
+            return response()->json([
+                'success' => true,
+                'data' => $cachedData,
+                'cached' => true
+            ]);
+        }
         
         // Cache handling airports for 24 hours since this rarely changes
         $h_airports = Cache::remember('h_airports_static', 86400, function () {
@@ -162,9 +251,40 @@ class FlightPositionNewController extends Controller
         $timelineData = $this->getTimelineData($request, $flights_id);
         $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
         
+        // Cache the result for 5 minutes (300 seconds) for real-time updates
+        Cache::put($cacheKey, $loginLocations, 300);
+        
         return response()->json([
             'success' => true,
-            'data' => $loginLocations
+            'data' => $loginLocations,
+            'cached' => false
+        ]);
+    }
+
+    /**
+     * Clear map data cache
+     */
+    public function clearMapDataCache(Request $request)
+    {
+        $dateParam = $request->date;
+        $airportId = $request->airport_id;
+        
+        if ($dateParam) {
+            $date = Carbon::parse($dateParam)->toDateString();
+            $cacheKey = "map_data_{$date}_" . ($airportId ?: 'all');
+            Cache::forget($cacheKey);
+        } else {
+            // Clear all map data cache
+            $patterns = ['map_data_*', 'flight_schedules_*', 'flight_trajectories_*'];
+            foreach ($patterns as $pattern) {
+                Cache::flush(); // For simplicity, flush all cache
+                break; // Only need to do this once
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Cache cleared successfully'
         ]);
     }
 
@@ -239,102 +359,123 @@ class FlightPositionNewController extends Controller
 
 
 
-        $flightSchedules = FlightSequences::with([
-            'flight',
-            'flight.flightdelays',
-            'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
-            'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
-            'airline:id,name,iata,icao,picture,mobile_logo',
-            'aircraft:id,name,iata_code,icao_code,airline_id',
-            'aircraft.aircraftType:id,icao',
-            'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
-        ])
-            ->whereIn('flight_id', $flights_id)
-            ->whereHas('flight')
-            ->whereHas('airline')
-            ->whereHas('flightPosition')
-            ->orderBy('airline_id')
-            ->orderBy('row')
-            ->orderBy('column')
-            ->get();
+        // Cache key for flight schedules based on flight IDs hash
+        $flightIdsHash = md5(implode(',', $flights_id));
+        $flightSchedulesCacheKey = "flight_schedules_{$flightIdsHash}";
+        
+        $flightSchedules = Cache::remember($flightSchedulesCacheKey, 300, function () use ($flights_id) {
+            return FlightSequences::with([
+                'flight' => function($query) {
+                    $query->select('id', 'flight_info', 'airline_id', 'departure_airport_id', 
+                                  'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time',
+                                  'status', 'aircraft_id', 'aircraft_type_id', 'std', 'atd', 'sta', 'ata', 
+                                  'eta', 'etd', 'call_sign', 'created_by_email', 'cancellation_reason',
+                                  'update_atd', 'update_ata', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual',
+                                  'pax_y_actual', 'pax_inf_actual', 'baggage_pcs', 'pax_mvt_total');
+                },
+                'flight.flightdelays:id,flight_id,delay_type,delay_code,delay_date',
+                'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
+                'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
+                'airline:id,name,iata,icao,picture,mobile_logo,flag_mvt_ldm',
+                'aircraft:id,name,iata_code,icao_code,airline_id,aircraft_type_id',
+                'aircraft.aircraftType:id,icao',
+                'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
+            ])
+                ->whereIn('flight_id', $flights_id)
+                ->whereHas('flight')
+                ->whereHas('airline')
+                ->whereHas('flightPosition')
+                ->orderBy('airline_id')
+                ->orderBy('row')
+                ->orderBy('column')
+                ->get();
+        });
 
         // Get all waypoints for flights to draw complete roadmap - OPTIMIZED BULK QUERY
         $flightTrajectories = [];
         
         if (!empty($flights_id)) {
-            // Single bulk query for all flight positions
-            $allPositions = DB::table('flight_positions')
-                ->whereIn('flight_id', $flights_id)
-                ->whereNotNull('lat')
-                ->whereNotNull('lon')
-                ->orderBy('flight_id')
-                ->orderBy('created_at')
-                ->get(['flight_id', 'lat', 'lon', 'last_updated_date', 'schd_to', 'flight']);
+            // Cache key for flight trajectories
+            $trajectoriesCacheKey = "flight_trajectories_{$flightIdsHash}";
+            
+            $flightTrajectories = Cache::remember($trajectoriesCacheKey, 300, function () use ($flights_id) {
+                // Single bulk query for all flight positions
+                $allPositions = DB::table('flight_positions')
+                    ->whereIn('flight_id', $flights_id)
+                    ->whereNotNull('lat')
+                    ->whereNotNull('lon')
+                    ->orderBy('flight_id')
+                    ->orderBy('created_at')
+                    ->get(['flight_id', 'lat', 'lon', 'last_updated_date', 'schd_to', 'flight']);
 
-            // Group positions by flight_id
-            $positionsByFlight = $allPositions->groupBy('flight_id');
+                // Group positions by flight_id
+                $positionsByFlight = $allPositions->groupBy('flight_id');
 
-            // Get all unique destination airports in one query
-            $destinationAirports = [];
-            $uniqueSchdTo = $allPositions->pluck('schd_to')->filter()->unique()->values();
-            if ($uniqueSchdTo->isNotEmpty()) {
-                $destinationAirports = DB::table('airports')
-                    ->whereIn('iata_code', $uniqueSchdTo)
-                    ->whereNotNull('latitude')
-                    ->whereNotNull('longitude')
-                    ->get(['iata_code', 'latitude', 'longitude'])
-                    ->keyBy('iata_code');
-            }
+                // Get all unique destination airports in one query
+                $destinationAirports = [];
+                $uniqueSchdTo = $allPositions->pluck('schd_to')->filter()->unique()->values();
+                if ($uniqueSchdTo->isNotEmpty()) {
+                    $destinationAirports = DB::table('airports')
+                        ->whereIn('iata_code', $uniqueSchdTo)
+                        ->whereNotNull('latitude')
+                        ->whereNotNull('longitude')
+                        ->get(['iata_code', 'latitude', 'longitude'])
+                        ->keyBy('iata_code');
+                }
+                
+                $trajectories = [];
+                foreach ($positionsByFlight as $flightId => $positions) {
+                    if ($positions->count() >= 1) {
+                        // Store all waypoints for roadmap drawing
+                        $waypoints = [];
+                        foreach ($positions as $position) {
+                            $waypoints[] = [
+                                'lat' => (float) $position->lat,
+                                'lon' => (float) $position->lon,
+                                'flight' => $position->flight,
+                                'last_updated_date' => Carbon::parse($position->last_updated_date)->format('H:i')
+                            ];
+                        }
 
-            foreach ($positionsByFlight as $flightId => $positions) {
-                if ($positions->count() >= 1) {
-                    // Store all waypoints for roadmap drawing
-                    $waypoints = [];
-                    foreach ($positions as $position) {
-                        $waypoints[] = [
-                            'lat' => (float) $position->lat,
-                            'lon' => (float) $position->lon,
-                            'flight' => $position->flight,
-                            'last_updated_date' => Carbon::parse($position->last_updated_date)->format('H:i')
+                        // Calculate aircraft rotation for the last waypoint
+                        $aircraftRotation = 0;
+                        if (count($waypoints) >= 2) {
+                            $secondLast = $waypoints[count($waypoints) - 2];
+                            $last = $waypoints[count($waypoints) - 1];
+                            $aircraftRotation = $this->calculateBearing(
+                                $secondLast['lat'],
+                                $secondLast['lon'],
+                                $last['lat'],
+                                $last['lon']
+                            );
+                        }
+
+                        $schd_to = $positions->first()->schd_to;
+
+                        // If aircraftRotation is 0, use schd_to airport to calculate bearing
+                        if ($aircraftRotation == 0 && !empty($schd_to) && isset($destinationAirports[$schd_to])) {
+                            $destinationAirport = $destinationAirports[$schd_to];
+                            $currentPosition = $waypoints[count($waypoints) - 1];
+                            $aircraftRotation = $this->calculateBearing(
+                                $currentPosition['lat'],
+                                $currentPosition['lon'],
+                                (float) $destinationAirport->latitude,
+                                (float) $destinationAirport->longitude
+                            );
+                        }
+                        
+                        $trajectories[$flightId] = [
+                            'waypoints' => $waypoints,
+                            'aircraft_position' => $waypoints[count($waypoints) - 1], // Last waypoint for aircraft
+                            'aircraft_rotation' => $aircraftRotation,
+                            'first' => $waypoints[0],
+                            'latest' => $waypoints[count($waypoints) - 1]
                         ];
                     }
-
-                    // Calculate aircraft rotation for the last waypoint
-                    $aircraftRotation = 0;
-                    if (count($waypoints) >= 2) {
-                        $secondLast = $waypoints[count($waypoints) - 2];
-                        $last = $waypoints[count($waypoints) - 1];
-                        $aircraftRotation = $this->calculateBearing(
-                            $secondLast['lat'],
-                            $secondLast['lon'],
-                            $last['lat'],
-                            $last['lon']
-                        );
-                    }
-
-                    $schd_to = $positions->first()->schd_to;
-
-                    // If aircraftRotation is 0, use schd_to airport to calculate bearing
-                    if ($aircraftRotation == 0 && !empty($schd_to) && isset($destinationAirports[$schd_to])) {
-                        $destinationAirport = $destinationAirports[$schd_to];
-                        $currentPosition = $waypoints[count($waypoints) - 1];
-                        $aircraftRotation = $this->calculateBearing(
-                            $currentPosition['lat'],
-                            $currentPosition['lon'],
-                            (float) $destinationAirport->latitude,
-                            (float) $destinationAirport->longitude
-                        );
-                    }
-                    
-                    $flightTrajectories[$flightId] = [
-                        'waypoints' => $waypoints,
-                        'aircraft_position' => $waypoints[count($waypoints) - 1], // Last waypoint for aircraft
-                        'aircraft_rotation' => $aircraftRotation,
-                        'first' => $waypoints[0],
-                        'latest' => $waypoints[count($waypoints) - 1]
-                    ];
                 }
-            }
+                
+                return $trajectories;
+            });
         }
         // dd($flightTrajectories);
         // Get airport coordinates for rotation calculation - OPTIMIZED

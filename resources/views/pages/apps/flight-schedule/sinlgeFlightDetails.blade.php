@@ -1,6 +1,5 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     @section('title')
     Flight Schedule
     @endsection
@@ -74,7 +73,7 @@
                 <form action="{{route('occ.sinlgeFlightDetailUpdate')}}" id="createForm" method="POST">
                     @csrf
                     <div class="modal-body" id="editFlightModalBody">
-                        <div class="row">
+                        {{-- <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="template_name">Template Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -82,7 +81,7 @@
                                     <div class="text-danger" id="error_template_name"></div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
@@ -104,10 +103,57 @@
                 success:function(data){
                     $("#editFlightModalBody").html(data);
                     $("#editFlightModal").modal('show');
+                    $('#editFlightModal [data-control="select2"]').select2({ dropdownParent: "#createForm" });
+                    $(".period").change();
                 }
             });
         });
 
+        $(document).on('select2:select', '.period', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+                $select.find('option')
+                    .not(':selected')
+                    .not('[value="select-all"]')
+                    .prop('selected', true);
+
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
+
+        $(document).on('change', ".period", function () {
+                const $select = $(this);
+                setPeriodLable($select)
+            });
+
+            function setPeriodLable(selector){
+
+                const $select = selector;
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+
+                if (selectedOptions > 0) {
+                    let selectedIds = $select.find('option:selected')
+                        .map(function () {
+                            if ($(this).val() !== "select-all") {
+                                return $(this).text();
+                            }
+                        })
+                        .get();
+
+                    let customChoice = `
+                        <li class="select2-selection__choice" style="padding:0px!important;background:none" title="${selectedIds.join(',')}">${selectedIds.join(',')}
+                        </li>
+                    `;
+
+                    $select.next('.select2').find('ul.select2-selection__rendered').html(customChoice);
+                } else {
+                    // agar kuch select na ho to default empty dikhaye
+                    $select.next('.select2').find('ul.select2-selection__rendered').html('');
+                }
+            };
     });
 </script>
 @endpush

@@ -518,32 +518,60 @@
                     <label class="fs-7 mb-0 ms-2 w-125px" for="weight">Weight</label>
                     <select name="weight" id="weight" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mg" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'mg' ? 'selected' : '' }}>mg</option>
-                        <option value="g" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'g' ? 'selected' : '' }}>g</option>
-                        <option value="kg" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'kg' ? 'selected' : '' }}>kg</option>
-                        <option value="t" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 't' ? 'selected' : '' }}>t</option>
+                        <option value="mg"
+                            {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'mg' ? 'selected' : '' }}>
+                            mg</option>
+                        <option value="g"
+                            {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'g' ? 'selected' : '' }}>
+                            g</option>
+                        <option value="kg"
+                            {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'kg' ? 'selected' : '' }}>
+                            kg</option>
+                        <option value="t"
+                            {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 't' ? 'selected' : '' }}>
+                            t</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="distance">Distance</label>
                     <select name="distance" id="distance" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'mm' ? 'selected' : '' }}>mm</option>
-                        <option value="cm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'cm' ? 'selected' : '' }}>cm</option>
-                        <option value="dm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'dm' ? 'selected' : '' }}>dm</option>
-                        <option value="m" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'm' ? 'selected' : '' }}>m</option>
-                        <option value="km" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'km' ? 'selected' : '' }}>km</option>
+                        <option value="mm"
+                            {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'mm' ? 'selected' : '' }}>
+                            mm</option>
+                        <option value="cm"
+                            {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'cm' ? 'selected' : '' }}>
+                            cm</option>
+                        <option value="dm"
+                            {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'dm' ? 'selected' : '' }}>
+                            dm</option>
+                        <option value="m"
+                            {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'm' ? 'selected' : '' }}>
+                            m</option>
+                        <option value="km"
+                            {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'km' ? 'selected' : '' }}>
+                            km</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="pressure">Pressure</label>
                     <select name="pressure" id="pressure" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="Pa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'Pa' ? 'selected' : '' }}>Pa</option>
-                        <option value="kPa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'kPa' ? 'selected' : '' }}>kPa</option>
-                        <option value="MPa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'MPa' ? 'selected' : '' }}>MPa</option>
-                        <option value="bar" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'bar' ? 'selected' : '' }}>bar</option>
-                        <option value="mbar" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'mbar' ? 'selected' : '' }}>mbar</option>
+                        <option value="Pa"
+                            {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'Pa' ? 'selected' : '' }}>
+                            Pa</option>
+                        <option value="kPa"
+                            {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'kPa' ? 'selected' : '' }}>
+                            kPa</option>
+                        <option value="MPa"
+                            {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'MPa' ? 'selected' : '' }}>
+                            MPa</option>
+                        <option value="bar"
+                            {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'bar' ? 'selected' : '' }}>
+                            bar</option>
+                        <option value="mbar"
+                            {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'mbar' ? 'selected' : '' }}>
+                            mbar</option>
 
                     </select>
                 </div>
@@ -551,41 +579,75 @@
                     <label class="fs-7 mb-0 ms-2 w-125px" for="capacity">Capacity</label>
                     <select name="capacity" id="capacity" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="ml" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'ml' ? 'selected' : '' }}>ml</option>
-                        <option value="cl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'cl' ? 'selected' : '' }}>cl</option>
-                        <option value="dl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'dl' ? 'selected' : '' }}>dl</option>
-                        <option value="l" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'l' ? 'selected' : '' }}>l</option>
-                        <option value="kl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'kl' ? 'selected' : '' }}>kl</option>
+                        <option value="ml"
+                            {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'ml' ? 'selected' : '' }}>
+                            ml</option>
+                        <option value="cl"
+                            {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'cl' ? 'selected' : '' }}>
+                            cl</option>
+                        <option value="dl"
+                            {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'dl' ? 'selected' : '' }}>
+                            dl</option>
+                        <option value="l"
+                            {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'l' ? 'selected' : '' }}>
+                            l</option>
+                        <option value="kl"
+                            {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'kl' ? 'selected' : '' }}>
+                            kl</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="mass">Mass</label>
                     <select name="mass" id="mass" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mg" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'mg' ? 'selected' : '' }}>mg</option>
-                        <option value="g" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'g' ? 'selected' : '' }}>g</option>
-                        <option value="kg" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'kg' ? 'selected' : '' }}>kg</option>
-                        <option value="t" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 't' ? 'selected' : '' }}>t</option>
+                        <option value="mg"
+                            {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'mg' ? 'selected' : '' }}>mg
+                        </option>
+                        <option value="g"
+                            {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'g' ? 'selected' : '' }}>g
+                        </option>
+                        <option value="kg"
+                            {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'kg' ? 'selected' : '' }}>kg
+                        </option>
+                        <option value="t"
+                            {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 't' ? 'selected' : '' }}>t
+                        </option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="length">Length</label>
                     <select name="length" id="length" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mm" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'mm' ? 'selected' : '' }}>mm</option>
-                        <option value="cm" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'cm' ? 'selected' : '' }}>cm</option>
-                        <option value="m" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'm' ? 'selected' : '' }}>m</option>
-                        <option value="km" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'km' ? 'selected' : '' }}>km</option>
+                        <option value="mm"
+                            {{ $airlineSetting?->length != null && $airlineSetting?->length == 'mm' ? 'selected' : '' }}>
+                            mm</option>
+                        <option value="cm"
+                            {{ $airlineSetting?->length != null && $airlineSetting?->length == 'cm' ? 'selected' : '' }}>
+                            cm</option>
+                        <option value="m"
+                            {{ $airlineSetting?->length != null && $airlineSetting?->length == 'm' ? 'selected' : '' }}>
+                            m</option>
+                        <option value="km"
+                            {{ $airlineSetting?->length != null && $airlineSetting?->length == 'km' ? 'selected' : '' }}>
+                            km</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="time">Time</label>
                     <select name="time" id="time" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="s" {{ $airlineSetting?->time != null && $airlineSetting?->time == 's' ? 'selected' : '' }}>s</option>
-                        <option value="min" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'min' ? 'selected' : '' }}>min</option>
-                        <option value="hr" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'hr' ? 'selected' : '' }}>hr</option>
-                        <option value="d" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'd' ? 'selected' : '' }}>d</option>
+                        <option value="s"
+                            {{ $airlineSetting?->time != null && $airlineSetting?->time == 's' ? 'selected' : '' }}>s
+                        </option>
+                        <option value="min"
+                            {{ $airlineSetting?->time != null && $airlineSetting?->time == 'min' ? 'selected' : '' }}>
+                            min</option>
+                        <option value="hr"
+                            {{ $airlineSetting?->time != null && $airlineSetting?->time == 'hr' ? 'selected' : '' }}>hr
+                        </option>
+                        <option value="d"
+                            {{ $airlineSetting?->time != null && $airlineSetting?->time == 'd' ? 'selected' : '' }}>d
+                        </option>
 
                     </select>
                 </div>
@@ -602,40 +664,49 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade" id="settingByAirport" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist">
-                <div class="d-flex w-50">
-                    @foreach ($handling_airports as $index => $handling_airport)
-                        <span role="presentation" class="mr-3 nav-item-inner ms-1">
-                            <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}"
-                                href="javascript:void(0)"
-                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
-                                data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
-                                id="airport-tab-{{ $handling_airport->id }}">
-                                <span class="underline"></span>
-                                {{ $handling_airport->iata_code }}
-                            </a>
-                        </span>
-                    @endforeach
+            <div class="row justify-content-between">
+                <div class="col">
+                    <ul class="nav nav-tabs nav-line-tabs border-0" id="airport-filter" role="tablist">
+                        <div class="d-flex w-50">
+                            @foreach ($handling_airports as $index => $handling_airport)
+                                <span role="presentation" class="mr-3 nav-item-inner ms-1">
+                                    <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}"
+                                        href="javascript:void(0)"
+                                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                                        data-airport-id="{{ $handling_airport->id }}"
+                                        data-airline-id="{{ $airline->id }}"
+                                        id="airport-tab-{{ $handling_airport->id }}">
+                                        <span class="underline"></span>
+                                        {{ $handling_airport->iata_code }}
+                                    </a>
+                                </span>
+                            @endforeach
+                        </div>
+                    </ul>
                 </div>
-            </ul>
+                <div class="col-lg-3 col-sm-6 mt-1">
+                    <div class="form-group mb-3 d-flex">
+                        <input type="checkbox" class="me-3 align-self-start mt-1" id="toggle_airports">
+                        <div class="w-100">
+                            <label for="selected_handling_airports">Apply changes to all airports</label>
+                            <select name="selected_handling_airports" id="selected_handling_airports"
+                                class="form-control" multiple="multiple">
+                                @foreach ($handling_airports as $airport)
+                                    <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
+                                @endforeach
+                            </select>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="tab-content" id="airport-fields">
                 <div class="airport-form ps-3">
-                    <div class="row justify-content-between">
-                        <div class="col-lg-3 col-sm-6 mt-4">
-                            <div class="form-group mb-3">
-                                <label for="delay-tolerance">Airports</label>
-                                <select name="selected_handling_airports" id="selected_handling_airports"
-                                    class="form-control" multiple="multiple">
-                                    @foreach ($handling_airports as $airport)
-                                        <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
+                    <div class="row justify-content-end">
                         <div class="col-3">
                             <!-- Save Changes Button -->
                             <button
-                                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end mt-6">Save
+                                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes me-0 float-end mt-6">Save
                                 Changes <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
@@ -726,7 +797,6 @@
 
         <script>
             $(document).ready(function() {
-
                 // Initialize Select2 for flight numbers (with tags)
                 $('#flight-no-not-parse').select2({
                     tags: true, // Enable tagging
@@ -763,6 +833,18 @@
                     },
                     search: true,
                     selectAll: true
+                });
+
+                // disable on load
+                $('#selected_handling_airports').prop('disabled', true).multiselect('reload');
+
+                // toggle with checkbox
+                $('#toggle_airports').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('#selected_handling_airports').prop('disabled', false).multiselect('reload');
+                    } else {
+                        $('#selected_handling_airports').prop('disabled', true).multiselect('reload');
+                    }
                 });
 
                 // Automatically trigger click event on the first tab to make it active by default
@@ -995,13 +1077,13 @@
                         category_premium_economy: categoryPremiumEconomy,
                         symbol_premium_economy: symbolPremiumEconomy,
                         symbol_economy_class: symbolEconomyClass,
-                        weight : weight,
-                        distance : distance,
-                        pressure : pressure,
-                        capacity : capacity,
-                        mass : mass,
-                        length : length,
-                        time : time,
+                        weight: weight,
+                        distance: distance,
+                        pressure: pressure,
+                        capacity: capacity,
+                        mass: mass,
+                        length: length,
+                        time: time,
 
 
                         // ... (other cabin data)
@@ -1018,6 +1100,9 @@
                                 $.get('/get-flash-message', function(flasherHtml) {
                                     $('#flash-message-container').html(flasherHtml);
                                 });
+                                $('#toggle_airports').prop('checked', false);
+                                $('#selected_handling_airports').prop('disabled', true).multiselect(
+                                    'reload');
                             }
                             $('.save-changes').prop('disabled', false);
                         },

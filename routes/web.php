@@ -141,6 +141,8 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 })->middleware('auth');
 
 
+
+
 Route::get('/testing/{date}', function ($date) {
     // $startDate = Carbon::now()->format('Y-m-d');
     // $endDate = Carbon::now()->addDays(7)->format('Y-m-d');
@@ -1282,6 +1284,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
             Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
             Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
+            Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
 
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
@@ -1645,6 +1648,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
+            Route::get('current-map-data', [FlightPositionNewController::class, 'CurrentgetMapData']); 
             Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
@@ -2754,7 +2758,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
 })->name('scrape.flight.position');
 
 // Test route for callsign functionality
-Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
+Route::get('/test-flight-info/{callsign?}', function ($callsign = 'DAL123') {
     try {
         $curl = curl_init();
         curl_setopt_array($curl, [

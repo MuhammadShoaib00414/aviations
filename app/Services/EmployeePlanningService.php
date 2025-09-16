@@ -23,11 +23,8 @@ class EmployeePlanningService
             ->where('is_active', 1)
             ->orderBy('sla_time_in')
             ->get();
-
-
-
-
-
+        if ($sequences && $sequences->isNotEmpty()) {
+          
         $events = StaffPlanningEvent::select(
             'staff_planning_events.id as event_id',
             'staff_planning_events.row',
@@ -47,14 +44,18 @@ class EmployeePlanningService
                     LIMIT 1
                 ) as employee_id')
         )
-            ->where('staff_planning_events.airport_id', $airport_id)
-            ->where('staff_planning_events.row', $sequences->first()->row)
-            ->whereBetween('staff_planning_events.date', [$date, $date])
-            ->orderBy('staff_planning_events.sla_time_in')
-            ->get();
+            ->where('staff_planning_events.airport_id', $airport_id);
+          
+            if ($sequences && $sequences->first() && !empty($sequences->first()->row)) {
+                $events= $events->where('staff_planning_events.row', $sequences->first()->row);
+            }
+            $events = $events->whereBetween('staff_planning_events.date', [$date, $date])
+                    ->orderBy('staff_planning_events.sla_time_in')
+                    ->get();
 
+                    
         $sequences = $sequences->concat($events)->sortBy('sla_time_in')->values();
-
+        }
         return $sequences;
     }
 
