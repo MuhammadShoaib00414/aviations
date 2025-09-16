@@ -1412,7 +1412,7 @@
                                 console.log("Another task running...2");
                                 updateAircraftPositions();
                                 // hideLoader();
-                                 $('#loader').hide();
+                                // $('#loader').hide();
                             });
 
                             // Update aircraft positions if this is a refresh
