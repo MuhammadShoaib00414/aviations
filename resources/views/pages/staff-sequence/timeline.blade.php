@@ -1714,6 +1714,8 @@
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');
+                        $("#dialog").removeClass('modal-xl');
+                        $("#heading").text("Sla details");
                         $("#viewModalBody").html(data);
                         $('select[data-control="select2"]').each(function() {
                             $(this).select2({
