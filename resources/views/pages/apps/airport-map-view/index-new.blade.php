@@ -1372,7 +1372,7 @@
 
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
-                $('#loader').show();
+               // $('#loader').show();
                 console.log('Test-1');
                 // }
                  // Clear existing map data completely
@@ -1513,6 +1513,7 @@
 
             // Function to add aircraft markers and trajectories to map
             function addAircraftMarkersToMap() {
+                 $('#loader').show();
                 // Check if we have flight data
                 if (!flightData || flightData.length === 0) {
                     return;
