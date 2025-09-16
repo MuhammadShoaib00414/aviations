@@ -1150,6 +1150,7 @@
 
                     // Reload map data with the selected airport
                     // loadMapData();
+                    $('#loader').show();
                     loadMapData().then(() => {
                       //console.log("Another task running...");
                        hideLoader();
@@ -1241,9 +1242,10 @@
                 }
                 loadMapDataInterval = setInterval(function () {
                     //loadMapData();
+                    $('#loader').show();
                      loadMapData().then(() => {
                       //console.log("Another task running...");
-                      // hideLoader();
+                      hideLoader();
                     });
                 }, 300000); // 30 seconds
             }
@@ -1385,7 +1387,7 @@
 
                 // Show loading indicator for map
                 // if (firstLoad === 0) {
-                $('#loader').show();
+                //$('#loader').show();
                 // }
                  // Clear existing map data completely
                 clearMapData();
@@ -2940,9 +2942,10 @@
 
             // Load initial map data after map is fully initialized
             // loadMapData();
+            $('#loader').show();
              loadMapData().then(() => {
                 //console.log("Another task running...");
-                //hideLoader();
+                hideLoader();
             });
             // Add layer control for airports
             const overlayMaps = {
