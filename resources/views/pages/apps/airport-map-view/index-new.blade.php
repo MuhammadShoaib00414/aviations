@@ -1134,7 +1134,7 @@
                     $(this).addClass('fw-bold text-primary');
 
                     // Show loader for airport switching
-                    $('#loader').show();
+                   // $('#loader').show();
 
                     // Reload flights with the selected airport
                     if (loadFlightsInterval) {
