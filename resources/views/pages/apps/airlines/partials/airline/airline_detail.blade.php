@@ -274,13 +274,13 @@
                                             scope="col">
                                             Flight</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 18%" scope="col">Departing</th>
+                                            style="width: 22%" scope="col">Departing</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 20%" scope="col">From</th>
+                                            style="width: 16%" scope="col">From</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 20%" scope="col">To</th>
+                                            style="width: 16%" scope="col">To</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 16%" scope="col">Arriving</th>
+                                            style="width: 22%" scope="col">Arriving</th>
                                     </tr>
                                 </thead>
                                 <tbody>
