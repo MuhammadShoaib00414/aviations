@@ -2738,6 +2738,7 @@ class StaffWatchController extends Controller
         $row         = $request->get('row');
         $associate  = $request->get('associate');
         $employeeLastDuty = null;
+         $latestRecord = null;
         $periodDutyHours = 00;
         // dd($airportId,$date,$row,$employeeId);
         try {
@@ -2759,7 +2760,7 @@ class StaffWatchController extends Controller
                     ->orderBy('time_out', 'desc')
                     ->first();
 
-                $latestRecord = null;
+               
 
                 if ($employeeLastDuty) {
                     $rosterEvents = RosterServiceEvent::where('roster_id', $employeeLastDuty->roster_id)
