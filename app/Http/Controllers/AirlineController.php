@@ -4953,7 +4953,7 @@ class AirlineController extends Controller
                 'message' => 'Airline already exists.'
             ], 500);
         }
-        
+
         try {
             // ✅ External API request
             $response = Http::timeout(60) // optional timeout in seconds
@@ -4979,9 +4979,9 @@ class AirlineController extends Controller
                     if (!empty($aircraftTypesData) && count($aircraftTypesData) > 0) {
                         $aircratTypeToInsert    =   [];
                         foreach ($aircraftTypesData as $key => $aircraftType) {
-                        
+
                             unset($aircraftType['id'],$aircraftType['airline_id'], $aircraftType['created_at'], $aircraftType['updated_at']);
-                            
+
                             $aircraftType['airline_id'] =   $airline->id;
                             $aircraftType['created_at'] =   Carbon::now();
 
@@ -5422,7 +5422,6 @@ $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
         ")
         ->get();
         // dd($flights->pluck('departure_date'));
-
 // dd($flightsQuery);
     // Map flight delays / colors / time logic
     $flights = $flights->map(function ($item) use ($h_airports, $startDate, $endDate) {
@@ -5542,10 +5541,11 @@ $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
 
         return $item;
     })->filter()->values();
+$limitedFlights = $flights->take(10);
 
     return view(
         'pages.apps.airlines.partials.airline.airline_detail',
-        compact('airline', 'aircraft_types', 'flights', 'country_name')
+        compact('airline', 'aircraft_types', 'flights', 'country_name','limitedFlights')
     );
 }
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)

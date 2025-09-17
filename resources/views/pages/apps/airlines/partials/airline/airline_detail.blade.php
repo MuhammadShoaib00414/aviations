@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Airline Details
+        Airline Detail View
     @endsection
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
@@ -70,7 +70,7 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        <ul class="nav nav-tabs nav-line-tabs ps-3" role="tablist">
+                        <ul class="nav nav-tabs nav-line-tabs ps-1" role="tablist">
                             <li class="nav-item-inner me-3" role="presentation">
                                 <a role="tab" aria-selected="true" href="#General" data-bs-toggle="tab"
                                     class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
@@ -205,7 +205,7 @@
                 <div class="row mt-4">
                     <div class="col-12 col-lg-6">
                         <div class="d-flex align-items-center mb-2">
-                            <h2 id="fleet" class="text-subtitle-2 flex-fill mb-0">Fleet</h2>
+                            <h2 id="fleet" class="text-subtitle-2 flex-fill mb-0 ms-6">Fleet</h2>
                             <a href="{{ url('/admin/airlines/fleet/' . $airline->id) }}"
                                 title="View the entire fleet">View all</a>
                         </div>
@@ -242,56 +242,14 @@
                         </div>
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0 d-flex flex-column">
-                        <h2 id="gallery" class="text-subtitle-2 mb-2">Gallery</h2>
-                        {{-- <div class="d-flex flex-row flex-grow-1">
-                                <div class="d-flex flex-grow me-2 w-75">
-                                    <div class="d-flex flex-grow-1">
-                                        <a href="/photos/view/7304444:PhotoEntry:5333273" class="photo">
-                                            <img src="https://photo-serve.planefinder.net/remote/lh3.googleusercontent.com/8OzqxYv7EGoC6dHLe7NIMwGE7FRJ7SORQ8NBHbzN-GjNJ-PuRiu35c4LbUdlsiWBous4x43_eqd2c3B4PAlldRa02iRxoy8LEhFD"
-                                                alt="">
-                                            <span class="attribution text-x-small">
-                                                © Noah Fleshman
-                                            </span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="d-flex flex-column w-25">
-                                    <div class="d-flex flex-grow-1 ">
-                                        <a href="/photos/view/7304444:PhotoEntry:5320880" class="photo">
-                                            <img src="https://photo-serve.planefinder.net/remote/lh3.googleusercontent.com/NylxLiM2hb2KwmTdqKjmz8QYvCjI9_T2VHEky9wVK0xjI4R1R-HdzazjaDo1YqrLMYguks4RO80J2Tqe7kpnZ6m-IVyZIaP_unU"
-                                                alt="">
-                                            <span class="attribution text-x-small">
-                                                © King F Hui
-                                            </span>
-                                        </a>
-                                    </div>
-                                    <div class="d-flex flex-grow-1 mt-2">
-                                        <a href="/photos/view/7304444:PhotoEntry:5312201" class="photo">
-                                            <img src="https://photo-serve.planefinder.net/remote/lh3.googleusercontent.com/Ia1CuolJtq7J8sJU_8z54_AgoNIQsfYxyvHTbwVAnU99IrL8gIWRtY-0EBk09kjmYfaYsxnfjM05jqP1-BtcS9UzNqIdaZCBXYIX"
-                                                alt="">
-                                            <span class="attribution text-x-small">
-                                                © Jeff Griffiths
-                                            </span>
-                                        </a>
-                                    </div>
-                                    <div class="d-flex flex-grow-1 mt-2">
-                                        <a href="/photos/view/7304444:PhotoEntry:5311930" class="photo">
-                                            <img src="https://photo-serve.planefinder.net/remote/lh3.googleusercontent.com/6gZv-ilDsBRZehaIsBe4yIxHCzQ7I12NTmqzCjPwk-eQKvIZjM7OglRnqefDiHE1EcuucAA7TeAG3j65fVvuirrnuFVcYuP8W1HI"
-                                                alt="">
-                                            <span class="attribution text-x-small">
-                                                © Jeff Griffiths
-                                            </span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div> --}}
+                        <h2 id="gallery" class="text-subtitle-2 mb-2 ms-6">Gallery</h2>
                     </div>
                 </div>
                 <div class="row mt-4">
                     <div class="col">
-                        <a id="flight-timeline"></a>
-
-                        <h2 class="text-subtitle-2 mb-3">Upcoming Flights</h2>
+                        <div class="d-flex align-items-center mb-2">
+                            <h2 class="text-subtitle-2 flex-fill mb-0 ms-6">Upcoming Flights</h2>
+                        </div>
                         <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
                             <table class="table table-hover align-middle text-nowrap border-0">
                                 <thead>
@@ -312,7 +270,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($flights as $flight)
+                                    @forelse($limitedFlights as $flight)
                                         <tr class=" border-bottom border-dark border-opacity-25">
                                             <td class="p-3 border-0">
                                                 {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
@@ -329,8 +287,7 @@
                                                     class="d-inline-flex align-items-center {{ $flight->departure_color ?? '' }}">
 
                                                     @if (!empty($flight->std_title))
-                                                        <span
-                                                            class="me-3 @if (empty($flight->departure_title)) lightBlueBtn @endif">
+                                                        <span class="me-3 lightBlueBtn">
                                                             {{ $flight->std_title }}
                                                         </span>
                                                         {{ $flight->std_time ?? '' }}
@@ -349,6 +306,7 @@
                                                     @endif
                                                 </div>
                                             </td>
+
                                             <td class="p-3 border-0">
                                                 <div class="d-flex align-items-center">
                                                     {{ $flight->departureAirport->city }}
@@ -366,8 +324,7 @@
                                                     class="d-inline-flex align-items-center {{ $flight->arrival_color ?? '' }}">
 
                                                     @if (!empty($flight->sta_title))
-                                                        <span
-                                                            class="me-3 @if (empty($flight->arrival_title)) lightBlueBtn @endif">
+                                                        <span class="me-3 lightBlueBtn">
                                                             {{ $flight->sta_title }}
                                                         </span>
                                                         {{ $flight->sta_time ?? '' }}
@@ -404,7 +361,108 @@
                 Fleet
             </div>
             <div class="tab-pane fade" id="Upcoming" role="tabpanel" aria-labelledby="flightsTab-tab">
-                upcomng
+                <h2 class="text-subtitle-2 my-3 ms-6">Upcoming Flights</h2>
+                <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
+                    <table class="table table-hover align-middle text-nowrap border-0">
+                        <thead>
+                            <tr>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 12%" scope="col">Date</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    scope="col">
+                                    Flight</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 18%" scope="col">Departing</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 20%" scope="col">From</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 20%" scope="col">To</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 16%" scope="col">Arriving</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($flights as $flight)
+                                <tr class=" border-bottom border-dark border-opacity-25">
+                                    <td class="p-3 border-0">
+                                        {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
+                                    </td>
+
+
+                                    <td class="p-3 border-0">
+                                        <a href="{{ url('/data/flight/' . $flight->flight_info) }}">
+                                            {{ $flight->flight_info }}
+                                        </a>
+                                    </td>
+                                    <td class="p-3 border-0">
+                                        <div
+                                            class="d-inline-flex align-items-center {{ $flight->departure_color ?? '' }}">
+
+                                            @if (!empty($flight->std_title))
+                                                <span
+                                                    class="me-3 @if (empty($flight->departure_title)) lightBlueBtn @endif">
+                                                    {{ $flight->std_title }}
+                                                </span>
+                                                {{ $flight->std_time ?? '' }}
+                                            @endif
+
+                                            @if (!empty($flight->departure_title))
+                                                <span class="ms-2 fw-bold">{{ $flight->departure_title }}:</span>
+                                                {{ $flight->departure_time ?? '' }}
+                                                @if (!empty($flight->departure_delay_title))
+                                                    <span class="{{ $flight->departure_delay_color }} ms-2">
+                                                        ({{ $flight->departure_delay_title }}
+                                                        {{ $flight->departure_delay }})
+                                                    </span>
+                                                @endif
+                                            @endif
+                                        </div>
+                                    </td>
+                                    <td class="p-3 border-0">
+                                        <div class="d-flex align-items-center">
+                                            {{ $flight->departureAirport->city }}
+                                            <a class="tag">{{ $flight->departureAirport->iata_code }}</a>
+                                        </div>
+                                    </td>
+                                    <td class="p-3 border-0">
+                                        <div class="d-flex align-items-center">
+                                            {{ $flight->arrivalAirport->city }}
+                                            <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a>
+                                        </div>
+                                    </td>
+                                    <td class="p-3 border-0">
+                                        <div
+                                            class="d-inline-flex align-items-center {{ $flight->arrival_color ?? '' }}">
+
+                                            @if (!empty($flight->sta_title))
+                                                <span
+                                                    class="me-3 @if (empty($flight->arrival_title)) lightBlueBtn @endif">
+                                                    {{ $flight->sta_title }}
+                                                </span>
+                                                {{ $flight->sta_time ?? '' }}
+                                            @endif
+
+                                            @if (!empty($flight->arrival_title))
+                                                <span class="ms-2 fw-bold">{{ $flight->arrival_title }}:</span>
+                                                {{ $flight->arrival_time ?? '' }}
+                                                @if (!empty($flight->arrival_delay_title))
+                                                    <span class="{{ $flight->arrival_delay_color }} ms-2">
+                                                        ({{ $flight->arrival_delay_title }}
+                                                        {{ $flight->arrival_delay }})
+                                                    </span>
+                                                @endif
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center">No flights scheduled today.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </main>
@@ -413,6 +471,16 @@
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script>
+            document.querySelector('a[href="#Upcoming"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                let tabTrigger = document.querySelector('[data-bs-toggle="tab"][data-bs-target="#Upcoming"]');
+                if (tabTrigger) {
+                    let tab = new bootstrap.Tab(tabTrigger);
+                    tab.show();
+                }
+            });
+
+
             var countryName = @json($country_name);
 
             var locationCoordinates = {
