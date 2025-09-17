@@ -31,6 +31,13 @@
         border-width: 0 !important;
     }
 
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: #ff8ca0 !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     div.timeline-frame div.SVC-C,
     .SVC-C {
         background: #11545c;

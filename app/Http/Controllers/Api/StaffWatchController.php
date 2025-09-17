@@ -378,12 +378,12 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace,$roster_service_data->is_training);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-                                'className' => $abbr,
+                                'className' => !$roster_service_data->is_training ? $abbr : 'trainingSLA',
                                 'time_in'   => $roster_service_data->time_in ?? $roster_service_data->sla_time_in,
 
                                 // 'content' => "<div id='employee-{$employee->id}'
@@ -702,11 +702,12 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0,$is_training = 0)
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
         $is_end_grace = $grace['is_end_grace'] ?? 0;
+        $isTraining = $is_training ? '-T' : '';
 
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
@@ -732,7 +733,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
-                                <span class='ms-2'>{$abbr}</span>
+                                <span class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
@@ -766,7 +767,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
-                                <span class='ms-2'>{$abbr}</span>
+                                <span class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
@@ -778,7 +779,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
-                                <span class='ms-2'>{$abbr}</span>
+                                <span class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                                 
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
@@ -788,7 +789,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 
                             </div>
-                                <span  class='ms-2'>{$abbr}</span>
+                                <span  class='ms-2'>{$abbr}{$isTraining}</span>
                             </span>              
                                 
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
@@ -800,7 +801,7 @@ class StaffWatchController extends Controller
                             </div>
                                 
                                  <div class='d-flex justify-content-between px-2'>
-                                    <span >{$abbr} </span>
+                                    <span >{$abbr}{$isTraining} </span>
                                     <span >{$aircraft_type_name}</span>
                                 </div>
                             </span>";

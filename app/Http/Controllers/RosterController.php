@@ -1629,6 +1629,12 @@ class RosterController extends Controller
                         }else{
                             $break = 0;
                         }
+                        if($staffSequence->is_training){
+                            $training = 1;
+                        }
+                        else{
+                            $training = 0;
+                        }
                         RosterServiceClient::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => $rosterService->id,
@@ -1641,6 +1647,7 @@ class RosterController extends Controller
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
                             'is_break'          => $break,
+                            'is_training'       => $training,
                             'date'              => $formattedDate,
                             'time_in'           => $start ?? Null,
                             'time_out'          => $end ?? Null,
