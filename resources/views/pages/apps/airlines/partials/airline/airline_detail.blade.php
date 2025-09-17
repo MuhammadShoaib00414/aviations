@@ -2,6 +2,9 @@
     @section('title')
         Airline Details
     @endsection
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <style>
         .tag.lg {
             font-size: 1rem;
@@ -28,6 +31,11 @@
             -webkit-border-radius: 4px;
             -moz-border-radius: 4px;
             background-clip: padding-box;
+        }
+
+        a.tag {
+            outline: 1px solid #e7f3fe;
+            color: #027aff;
         }
     </style>
     <div class=" d-flex align-items-start">
@@ -92,10 +100,17 @@
             <div class="tab-pane fade show active" id="General" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <div class="row mt-4">
                     <div class="d-none d-lg-block col-lg-8">
-
+                        <div class="map position-relative w-100">
+                            <div
+                                style="position: relative; padding-bottom:400px; height: 0; overflow: hidden;border-radius:1rem;border:1px solid #bfbfbf">
+                                <div id="map"
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-12 col-lg-4">
-                        <div class="pane flex rounded-4 p-4 border border-dark border-opacity-25 fs-5">
+                        <div class="pane flex rounded-4 p-4 border border-dark border-opacity-25 fs-5 h-400px">
                             <div class="row text-center">
                                 <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center">
                                     <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
@@ -159,7 +174,19 @@
                                 </div>
                             </div>
                             @php
-                                $wikiUrl = 'https://en.wikipedia.org/wiki/' . str_replace(' ', '_', $airline->name);
+                                // Manual overrides for Wikipedia links
+                                $wikiOverrides = [
+                                    'AeroItalia SRL' => 'https://en.wikipedia.org/wiki/AeroItalia',
+                                    'GP Aviation' => 'https://de.wikipedia.org/wiki/GP_Aviation',
+                                    'Iberia' => 'https://en.wikipedia.org/wiki/Iberia_(airline)',
+                                    'Hibernian Airlines' => 'https://de.wikipedia.org/wiki/Hibernian_Airlines',
+                                    'Leav Aviation' => 'https://de.wikipedia.org/wiki/Leav_Aviation',
+                                    'SkyUp Airlines Europe' => 'https://en.wikipedia.org/wiki/SkyUp_Airlines',
+                                    'Star East Airlines' => 'https://de.wikipedia.org/wiki/Star_East_Airlines',
+                                ];
+                                $wikiUrl =
+                                    $wikiOverrides[$airline->name] ??
+                                    'https://en.wikipedia.org/wiki/' . str_replace(' ', '_', $airline->name);
                             @endphp
 
                             <div class="row">
@@ -172,7 +199,6 @@
                                     </a>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -266,81 +292,99 @@
                         <a id="flight-timeline"></a>
 
                         <h2 class="text-subtitle-2 mb-3">Upcoming Flights</h2>
-                        <div class="table-prominent table-responsive mb-5">
-                            <table class="table table-hover align-middle text-nowrap">
+                        <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
+                            <table class="table table-hover align-middle text-nowrap border-0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 12%" scope="col">Date</th>
-                                        <th style="width: 12%" scope="col">Departing</th>
-                                        <th style="width: 20%" scope="col">From</th>
-                                        <th style="width: 20%" scope="col">To</th>
-                                        <th style="width: 12%" scope="col">Arriving</th>
-                                        <th scope="col">
-                                            Flight
-                                        </th>
-                                        <th></th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 12%" scope="col">Date</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            scope="col">
+                                            Flight</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 18%" scope="col">Departing</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 20%" scope="col">From</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 20%" scope="col">To</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 16%" scope="col">Arriving</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @forelse($flights as $flight)
-                                        <tr>
-                                            <td>{{ $flight->departure_time->format('d M Y') }}</td>
-                                            <td>
-                                                <div class="d-inline-flex align-items-center">
-                                                    {{ $flight->departure_time->format('H:i') }}
-                                                    <span class="tag"
-                                                        title="{{ $flight->departureAirport->timezone ?? '' }}">
-                                                        {{ $flight->departureAirport->timezone_abbr ?? '' }}
-                                                    </span>
-                                                </div>
+                                        <tr class=" border-bottom border-dark border-opacity-25">
+                                            <td class="p-3 border-0">
+                                                {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
                                             </td>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <span class="d-inline-flex me-2">
-                                                        <img src="{{ $flight->departureAirport->flag_icon ?? '/img/ui/no-airline-icon.svg' }}"
-                                                            alt="{{ $flight->departureAirport->country ?? '' }}"
-                                                            style="width:20px;" loading="lazy">
-                                                    </span>
-                                                    {{ $flight->departureAirport->city ?? '' }}
-                                                    <a href="{{ url('/data/airport/' . $flight->departureAirport->icao) }}"
-                                                        class="tag">
-                                                        {{ $flight->departureAirport->icao }}
-                                                    </a>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <span class="d-inline-flex me-2">
-                                                        <img src="{{ $flight->arrivalAirport->flag_icon ?? '/img/ui/no-airline-icon.svg' }}"
-                                                            alt="{{ $flight->arrivalAirport->country ?? '' }}"
-                                                            style="width:20px;" loading="lazy">
-                                                    </span>
-                                                    {{ $flight->arrivalAirport->city ?? '' }}
-                                                    <a href="{{ url('/data/airport/' . $flight->arrivalAirport->icao) }}"
-                                                        class="tag">
-                                                        {{ $flight->arrivalAirport->icao }}
-                                                    </a>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="d-inline-flex align-items-center">
-                                                    {{ $flight->arrival_time->format('H:i') }}
-                                                    <span class="tag"
-                                                        title="{{ $flight->arrivalAirport->timezone ?? '' }}">
-                                                        {{ $flight->arrivalAirport->timezone_abbr ?? '' }}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <a href="{{ url('/data/flight/' . $flight->flight_number) }}">
-                                                    {{ $flight->flight_number }}
+
+
+                                            <td class="p-3 border-0">
+                                                <a href="{{ url('/data/flight/' . $flight->flight_info) }}">
+                                                    {{ $flight->flight_info }}
                                                 </a>
                                             </td>
-                                            <td class="text-end">
-                                                <a href="{{ url('/flight/number/' . $flight->flight_number) }}"
-                                                    class="btn btn-secondary no-hover">
-                                                    Play
-                                                </a>
+                                            <td class="p-3 border-0">
+                                                <div
+                                                    class="d-inline-flex align-items-center {{ $flight->departure_color ?? '' }}">
+
+                                                    @if (!empty($flight->std_title))
+                                                        <span
+                                                            class="me-3 @if (empty($flight->departure_title)) lightBlueBtn @endif">
+                                                            {{ $flight->std_title }}
+                                                        </span>
+                                                        {{ $flight->std_time ?? '' }}
+                                                    @endif
+
+                                                    @if (!empty($flight->departure_title))
+                                                        <span
+                                                            class="ms-2 fw-bold">{{ $flight->departure_title }}:</span>
+                                                        {{ $flight->departure_time ?? '' }}
+                                                        @if (!empty($flight->departure_delay_title))
+                                                            <span class="{{ $flight->departure_delay_color }} ms-2">
+                                                                ({{ $flight->departure_delay_title }}
+                                                                {{ $flight->departure_delay }})
+                                                            </span>
+                                                        @endif
+                                                    @endif
+                                                </div>
+                                            </td>
+                                            <td class="p-3 border-0">
+                                                <div class="d-flex align-items-center">
+                                                    {{ $flight->departureAirport->city }}
+                                                    <a class="tag">{{ $flight->departureAirport->iata_code }}</a>
+                                                </div>
+                                            </td>
+                                            <td class="p-3 border-0">
+                                                <div class="d-flex align-items-center">
+                                                    {{ $flight->arrivalAirport->city }}
+                                                    <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a>
+                                                </div>
+                                            </td>
+                                            <td class="p-3 border-0">
+                                                <div
+                                                    class="d-inline-flex align-items-center {{ $flight->arrival_color ?? '' }}">
+
+                                                    @if (!empty($flight->sta_title))
+                                                        <span
+                                                            class="me-3 @if (empty($flight->arrival_title)) lightBlueBtn @endif">
+                                                            {{ $flight->sta_title }}
+                                                        </span>
+                                                        {{ $flight->sta_time ?? '' }}
+                                                    @endif
+
+                                                    @if (!empty($flight->arrival_title))
+                                                        <span
+                                                            class="ms-2 fw-bold">{{ $flight->arrival_title }}:</span>
+                                                        {{ $flight->arrival_time ?? '' }}
+                                                        @if (!empty($flight->arrival_delay_title))
+                                                            <span class="{{ $flight->arrival_delay_color }} ms-2">
+                                                                ({{ $flight->arrival_delay_title }}
+                                                                {{ $flight->arrival_delay }})
+                                                            </span>
+                                                        @endif
+                                                    @endif
+                                                </div>
                                             </td>
                                         </tr>
                                     @empty
@@ -350,9 +394,9 @@
                                     @endforelse
                                 </tbody>
 
+
                             </table>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -364,4 +408,92 @@
             </div>
         </div>
     </main>
+    @push('scripts')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script>
+            var countryName = @json($country_name);
+
+            var locationCoordinates = {
+                'Germany': {
+                    lat: 51.1657,
+                    lng: 10.4515,
+                    zoom: 5
+                },
+                'France': {
+                    lat: 46.2276,
+                    lng: 2.2137,
+                    zoom: 6
+                },
+                'Italy': {
+                    lat: 41.8719,
+                    lng: 12.5674,
+                    zoom: 6
+                },
+                'Spain': {
+                    lat: 40.4637,
+                    lng: -3.7492,
+                    zoom: 6
+                },
+                'United Kingdom': {
+                    lat: 55.3781,
+                    lng: -3.4360,
+                    zoom: 5
+                },
+                'Netherlands': {
+                    lat: 52.1326,
+                    lng: 5.2913,
+                    zoom: 7
+                },
+                'Belgium': {
+                    lat: 50.8503,
+                    lng: 4.3517,
+                    zoom: 7
+                },
+                'Switzerland': {
+                    lat: 46.8182,
+                    lng: 8.2275,
+                    zoom: 7
+                },
+                'Austria': {
+                    lat: 47.5162,
+                    lng: 14.5501,
+                    zoom: 7
+                },
+                'Poland': {
+                    lat: 51.9194,
+                    lng: 19.1451,
+                    zoom: 6
+                },
+                'Czech Republic': {
+                    lat: 49.8175,
+                    lng: 15.4730,
+                    zoom: 7
+                },
+                'Portugal': {
+                    lat: 39.3999,
+                    lng: -8.2245,
+                    zoom: 6
+                }
+            };
+
+            var mapConfig = locationCoordinates[countryName] || {
+                lat: 20,
+                lng: 0,
+                zoom: 2
+            };
+
+            map = L.map('map', {
+                attributionControl: false,
+                minZoom: 2,
+                maxZoom: 18
+            }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+        </script>
+    @endpush
 </x-default-layout>
