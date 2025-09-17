@@ -486,7 +486,7 @@
         <!-- Add new flight modal Begin -->
 
         <div class="modal fade viewModal" id="viewModal" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
-            <div class=" modal-dialog" role="document">
+            <div class=" modal-dialog" id="dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -1143,6 +1143,7 @@
                                     success: function(data) {
                                         $("#viewModal").addClass('Width60');
                                         $("#viewModalBody").html(data);
+                                        $("#heading").text("Add row");
                                         $('select[data-control="select2"]').each(function() {
                                             $(this).select2({
                                                 dropdownParent: $('.viewModal'),
@@ -1657,7 +1658,8 @@
                                         // 'add_line': add_line,
                                     },
                                     success: function(data) {
-                                        //  $("#viewModal").addClass('Width60');
+                                        $("#dialog").addClass('modal-xl');
+                                        
                                         $("#viewModalBody").html(data);
                                         // $('select[data-control="select2"]').each(function () {
                                         //     $(this).select2({
