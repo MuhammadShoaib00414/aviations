@@ -46,6 +46,7 @@
             padding: 2px 4px !important;
             border-radius: .2rem;
             font-size: .65rem !important;
+            height: 17px !important;
         }
         .redBtn {
     background: #eb2226 !important;
@@ -308,7 +309,7 @@
 
                                                     {{-- Actual Departure (ATD) --}}
                                                     @if (!empty($flight->departure_title) && $flight->departure_title === 'ATD')
-                                                        <span class="ms-3 fw-bold {{ $flight->departure_color }}">
+                                                        <span class="mx-3 fw-bold {{ $flight->departure_color }}">
                                                             {{ $flight->departure_title }}
                                                         </span>
                                                         {{ $flight->departure_time ?? '' }}
@@ -322,7 +323,7 @@
 
                                                     {{-- Estimated Departure (ETD) --}}
                                                     @if (!empty($flight->departure_title) && $flight->departure_title === 'ETD')
-                                                        <span class="ms-3 fw-bold yellowBtn">
+                                                        <span class="mx-3 fw-bold yellowBtn">
                                                             {{ $flight->departure_title }}
                                                         </span>
                                                         {{ $flight->departure_time ?? '' }}
@@ -363,7 +364,7 @@
 
                                                     {{-- Actual Arrival (ATA) --}}
                                                     @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ATA')
-                                                        <span class="ms-3 fw-bold {{ $flight->arrival_color }}">
+                                                        <span class="mx-3 fw-bold {{ $flight->arrival_color }}">
                                                             {{ $flight->arrival_title }}
                                                         </span>
                                                         {{ $flight->arrival_time ?? '' }}
@@ -377,7 +378,7 @@
 
                                                     {{-- Estimated Arrival (ETA) --}}
                                                     @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ETA')
-                                                        <span class="ms-3 fw-bold yellowBtn">
+                                                        <span class="mx-3 fw-bold yellowBtn">
                                                             {{ $flight->arrival_title }}
                                                         </span>
                                                         {{ $flight->arrival_time ?? '' }}
