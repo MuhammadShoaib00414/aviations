@@ -1,303 +1,109 @@
 <div class="row d-flex">
 
     <div class="col-12 col-lg-8 flex-grow-1 order-1 order-lg-0">
-        <h2 id="A320" class="text-subtitle-2 d-flex align-items-center">
-            <span class="d-inline-flex me-2"><img src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                    alt="airbus" style="width: 24px" loading="lazy">
-            </span>
-            Airbus A320
-        </h2>
-        <div class="table-prominent table-responsive text-nowrap mb-4">
-            <table class="table table-hover align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 40%" scope="col">Reg</th>
-                        <th style="width: 20%" scope="col">Registered</th>
-                        <th style="width: 15%" scope="col">MVT</th>
-                        <th style="width: 15%" scope="col">HEX Code</th>
-                        <th style="width: 10%" scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-DEE" title="EI-DEE">EI-DEE</a></td>
-                        <td>27 Aug 2004</td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-DEE" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-DEG" title="EI-DEG">EI-DEG</a></td>
-                        <td>10 Sep 2004</td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-DEG" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-DEH" title="EI-DEH">EI-DEH</a></td>
-                        <td>6 Oct 2004</td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-DEH" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-DEF" title="EI-DEF">EI-DEF</a></td>
-                        <td>2 Sep 2004</td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="align-middle">
-                            <a class="fw-semibold mb-0 d-block order-1 icon-container icon-pointer" data-locked="true"
-                                title="Purchase Premium to unlock">
-                                <svg class="icon-premium icon-premium-hover" width="16" height="16"
-                                    viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="16" height="16" rx="3" class="base-color"></rect>
-                                    <path
-                                        d="M4.99607 13.25C4.72091 13.25 4.48611 13.155 4.29167 12.9649C4.09722 12.7748 4 12.5463 4 12.2794V7.10294C4 6.83603 4.09792 6.60754 4.29375 6.41746C4.48958 6.22739 4.725 6.13235 5 6.13235H5.33333V4.83824C5.33333 4.12216 5.59364 3.51176 6.11425 3.00706C6.63486 2.50235 7.26449 2.25 8.00314 2.25C8.74179 2.25 9.37037 2.50235 9.88889 3.00706C10.4074 3.51176 10.6667 4.12216 10.6667 4.83824V6.13235H11C11.275 6.13235 11.5104 6.22739 11.7063 6.41746C11.9021 6.60754 12 6.83603 12 7.10294V12.2794C12 12.5463 11.902 12.7748 11.7061 12.9649C11.5101 13.155 11.2746 13.25 10.9994 13.25H4.99607ZM6.33333 6.13235H9.66667V4.83824C9.66667 4.38889 9.50463 4.00694 9.18056 3.6924C8.85648 3.37786 8.46296 3.22059 8 3.22059C7.53704 3.22059 7.14352 3.37786 6.81944 3.6924C6.49537 4.00694 6.33333 4.38889 6.33333 4.83824V6.13235Z"
-                                        class="secondary-color"></path>
-                                </svg>
-                            </a>
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-DEF" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-
-                </tbody>
-            </table>
-        </div>
-        <h2 id="A321neo" class="text-subtitle-2 d-flex align-items-center">
-            <span class="d-inline-flex me-2"><img
-                    src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48" alt="airbus"
-                    style="width: 24px" loading="lazy">
-            </span>
-            Airbus A321neo
-        </h2>
-        <div class="table-prominent table-responsive text-nowrap mb-4">
-            <table class="table table-hover align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 40%" scope="col">Reg</th>
-                        <th style="width: 20%" scope="col">Registered</th>
-                        <th style="width: 15%" scope="col">MVT</th>
-                        <th style="width: 15%" scope="col">HEX Code</th>
-                        <th style="width: 10%" scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-LRA" title="EI-LRA">EI-LRA</a></td>
-                        <td>26 Jul 2019</td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-LRA" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-LRB" title="EI-LRB">EI-LRB</a></td>
-                        <td>24 Sep 2019</td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-LRB" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-LRC" title="EI-LRC">EI-LRC</a></td>
-                        <td>14 Oct 2019</td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-LRC" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <h2 id="A330-300" class="text-subtitle-2 d-flex align-items-center">
-            <span class="d-inline-flex me-2"><img
-                    src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48" alt="airbus"
-                    style="width: 24px" loading="lazy">
-            </span>
-            Airbus A330-300
-        </h2>
-        <div class="table-prominent table-responsive text-nowrap mb-4">
-            <table class="table table-hover align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 40%" scope="col">Reg</th>
-                        <th style="width: 20%" scope="col">Registered</th>
-                        <th style="width: 15%" scope="col">MVT</th>
-                        <th style="width: 15%" scope="col">HEX Code</th>
-                        <th style="width: 10%" scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-DUZ" title="EI-DUZ">EI-DUZ</a></td>
-                        <td>29 Jan 2022</td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-DUZ" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td><a href="/data/aircraft/EI-FNG" title="EI-FNG">EI-FNG</a></td>
-                        <td>31 Aug 2016</td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="align-middle">
-                        </td>
-                        <td class="text-end"><a href="/data/aircraft/EI-FNG" class="btn btn-secondary no-hover"><span
-                                    data-nosnippet="">View</span></a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <div class="col-12 col-lg-4 flex-grow-1 order-0 order-lg-1 mb-4 mb-lg-0">
-        <h2 class="text-subtitle-2">Overview</h2>
-        <p class="mb-1">The Aer Lingus fleet comprises a total of 60 aircraft across 6 aircraft types</p>
-
-        <div class="sticky-top pt-2" style="z-index: 5">
-            <div class="table-prominent table-responsive text-nowrap">
-                <table class="table table-hover align-middle">
+        @foreach ($aircraft_types as $type)
+            {{-- Card Header: Aircraft Type --}}
+            <h2 id="type-{{ Str::slug($type->name) }}" class="text-subtitle-2 d-flex align-items-center">
+                <span class="d-inline-flex me-2">
+                    <svg height="40" viewBox="0 0 40 40" width="40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="m61.1399988 66.0817022 1.4520953-1.4520952c.4809672-.4809673 1.8759658-2.0593527 4.6722532-1.4898372l3.8617702.9208055 2.4958038-2.4958039c.3188707-.3193545.8409669-.3193545 1.1598376 0l1.6645144 1.6640306c.3188706.3188706.3188706.8409668 0 1.1598375l-.7591928.7591927 3.6783833.8772572 3.4340287-3.4025771c1.086773-1.0775795 2.3153201-1.841611 3.6846736-2.2906428 1.3374179-.4383866 2.2553202-.4804834 2.9849969.104516.0343548.0275806.067258.06.0948386.0943548.5845155.7301605.5424188 1.6480628.104516 2.9854807-.4495157 1.3693534-1.2135471 2.5979006-2.2906428 3.6846736l-3.403061 3.4336416.8772572 3.6788672.7591927-.7591928c.3188707-.3188706.8414508-.3188706 1.1603214 0l1.6640306 1.6640305c.3188706.3188707.3188706.8414508 0 1.1603214l-2.4958039 2.4958039.9203216 3.8612863c.5699994 2.7967713-1.0088699 4.1917698-1.4898371 4.6727371l-1.4520953 1.4520953-5.9414455-12.1707939s-2.2301589 2.1111269-3.0982226 2.9791905c-.8680636.8680636-3.1006419 1.8599981-3.1006419 1.8599981s1.1501601 4.8101563 1.161773 4.8798336c.134516.8230637-.1088709.9333861-.3759674 1.2256439l-2.2920944 2.3656427-3.8593508-6.4117675-6.4122514-3.8593509 2.3656427-2.2925782c.2927416-.2666127.4030641-.5099995 1.2256439-.3754835.0701612.011129 4.8798336 1.1612891 4.8798336 1.1612891s.9919345-2.2320945 1.860482-3.1001581c.8680636-.8680636 2.9787066-3.0982226 2.9787066-3.0982226z"
+                            fill="#d3d3d3" fill-opacity=".571" fill-rule="evenodd" transform="translate(-56 -55)" />
+                    </svg>
+                </span>
+                {{ $type->name }}
+            </h2>
+            <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
+                <table class="table table-hover align-middle text-nowrap border-0">
+                    <thead>
+                        <tr>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">Reg</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">
+                                MVT</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">HEX Code</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">Flexi Config</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                style="width: 16%" scope="col"></th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a href="#A320" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                                            alt="airbus" style="width: 24px" loading="lazy">
-                                    </span> Airbus A320</a></td>
-                            <td class="text-end border-start-0">27</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a href="#A321neo" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                                            alt="airbus" style="width: 24px" loading="lazy">
-                                    </span> Airbus A321neo</a></td>
-                            <td class="text-end border-start-0">11</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a href="#A330-300" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                                            alt="airbus" style="width: 24px" loading="lazy">
-                                    </span> Airbus A330-300</a></td>
-                            <td class="text-end border-start-0">10</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a href="#A320neo" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                                            alt="airbus" style="width: 24px" loading="lazy">
-                                    </span> Airbus A320neo</a></td>
-                            <td class="text-end border-start-0">8</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a href="#A330-200" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="https://images.planefinder.net/api/manufacturer-square/airbus/w/48"
-                                            alt="airbus" style="width: 24px" loading="lazy">
-                                    </span> Airbus A330-200</a></td>
-                            <td class="text-end border-start-0">3</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 90%" class="border-end-0"><a
-                                    href="#Aircraft type not (yet) assigned a designator" title=""
-                                    class="d-flex align-content-center"><span class="d-inline-flex me-2"><img
-                                            src="/img/ui/no-airline-icon.svg" alt="No logo"
-                                            style="width: 24px; height: 24px">
-                                    </span> ZZZZ</a></td>
-                            <td class="text-end border-start-0">1</td>
-                        </tr>
+                        @forelse($aircraft_regs->where('aircraft_type_id', $type->id) as $ac)
+                            <tr class=" border-bottom border-dark border-opacity-25">
+                                <td class="p-3 border-0">{{ $ac->name }}</td>
+                                <td class="p-3 border-0">{{ $ac->mvt_name ?? '-' }}</td>
+                                <td class="p-3 border-0">{{ $ac->hex_code ?? '-' }}</td>
+                                <td class="p-3 border-0">
+                                    @if ($ac->flexi_config === 1)
+                                        <span class="badge badge-light-success">Yes</span>
+                                    @elseif($ac->flexi_config === 0)
+                                        <span class="badge badge-light-danger">No</span>
+                                    @else
+                                        <span class="badge badge-light-danger">No</span>
+                                    @endif
+                                </td>
+                                <td class="p-3 border-0">
+                                    <a class="btn btn-sm btn-primary">
+                                        Details
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr class=" border-bottom border-dark border-opacity-25">
+                                <td colspan="4" class="text-center text-muted p-3">
+                                    No aircraft registered for this type
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        @endforeach
+
+    </div>
+    <div class="col-12 col-lg-4 flex-grow-1 order-0 order-lg-1 mb-4 mb-lg-0 mt-2">
+        <h2 class="text-subtitle-2">Overview</h2>
+        <p class="mb-1">
+            The {{ $airline->name }} fleet comprises a total of
+            {{ $aircraft_types->sum('count') }} aircraft
+            across {{ $aircraft_types->count() }} aircraft types
+        </p>
+
+        <div class="sticky-top pt-2" style="z-index: 5;top:70px">
+            <div class="rounded-4 border border-dark border-opacity-25 table-responsive text-nowrap">
+                <table class="table align-middle mb-0 border-0">
+                    <tbody>
+                        @forelse($aircraft_types as $type)
+                            <tr class="border-bottom border-dark border-opacity-25">
+                                <td style="width: 90%" class="border-0 py-2 px-4">
+                                  <a href="#type-{{ Str::slug($type->name) }}" class="d-flex align-items-center">
+                                        <span class="d-inline-flex me-2">
+                                            <svg height="20" viewBox="0 0 40 40" width="20"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="m61.1399988 66.0817022 1.4520953-1.4520952c.4809672-.4809673 1.8759658-2.0593527 4.6722532-1.4898372l3.8617702.9208055 2.4958038-2.4958039c.3188707-.3193545.8409669-.3193545 1.1598376 0l1.6645144 1.6640306c.3188706.3188706.3188706.8409668 0 1.1598375l-.7591928.7591927 3.6783833.8772572 3.4340287-3.4025771c1.086773-1.0775795 2.3153201-1.841611 3.6846736-2.2906428 1.3374179-.4383866 2.2553202-.4804834 2.9849969.104516.0343548.0275806.067258.06.0948386.0943548.5845155.7301605.5424188 1.6480628.104516 2.9854807-.4495157 1.3693534-1.2135471 2.5979006-2.2906428 3.6846736l-3.403061 3.4336416.8772572 3.6788672.7591927-.7591928c.3188707-.3188706.8414508-.3188706 1.1603214 0l1.6640306 1.6640305c.3188706.3188707.3188706.8414508 0 1.1603214l-2.4958039 2.4958039.9203216 3.8612863c.5699994 2.7967713-1.0088699 4.1917698-1.4898371 4.6727371l-1.4520953 1.4520953-5.9414455-12.1707939s-2.2301589 2.1111269-3.0982226 2.9791905c-.8680636.8680636-3.1006419 1.8599981-3.1006419 1.8599981s1.1501601 4.8101563 1.161773 4.8798336c.134516.8230637-.1088709.9333861-.3759674 1.2256439l-2.2920944 2.3656427-3.8593508-6.4117675-6.4122514-3.8593509 2.3656427-2.2925782c.2927416-.2666127.4030641-.5099995 1.2256439-.3754835.0701612.011129 4.8798336 1.1612891 4.8798336 1.1612891s.9919345-2.2320945 1.860482-3.1001581c.8680636-.8680636 2.9787066-3.0982226 2.9787066-3.0982226z"
+                                                    fill="#d3d3d3" fill-opacity=".571" fill-rule="evenodd"
+                                                    transform="translate(-56 -55)" />
+                                            </svg>
+                                        </span>
+                                        {{ $type->name }}
+                                    </a>
+                                </td>
+                                <td class="text-end border-0 px-4">{{ $type->count ?? 0 }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="2" class="text-center px-4">No aircraft types found for
+                                    this airline.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
 </div>
