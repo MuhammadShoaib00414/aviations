@@ -66,10 +66,10 @@
         border-width: 0 !important;
     }
 
-    
+
     div.timeline-frame div.trainingSLA,
     .trainingSLA {
-        background: pink !important;
+        background: #ff8ca0 !important;
         padding: 0 !important;
         border-width: 0 !important;
     }
@@ -794,7 +794,7 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                       
+
                         $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
                             " hrs" : "");
 

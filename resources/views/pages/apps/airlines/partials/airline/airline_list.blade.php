@@ -13,7 +13,7 @@
                  : asset('storage/airline_img/no_logo.png');
          @endphp
          <div class="col-12 col-md-6 col-lg-4 mt-6 mb-3">
-             <a title="{{ $airline->name }}"
+            <a title="{{ $airline->name }}" href="{{ url('/admin/airlines/detail/' . $airline->id) }}" target="_blank"
                  class="index-link d-flex align-items-center text-dark p-3 shadow-sm rounded h-100">
                  <img src="{{ $image_path }}" class="me-8 ms-5 mw-85px w-100"
                      alt="{{ $airline->icao ?? $airline->name }}" loading="lazy">

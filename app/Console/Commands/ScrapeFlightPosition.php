@@ -71,6 +71,7 @@ class ScrapeFlightPosition extends Command
 
         // First retrieve id and aircraft_id from flights table
         $now = Carbon::now();
+        Log::info("Current time: " . $now->toDateTimeString());
         $date = $now->toDateString(); // e.g., '2025-05-15'
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -210,7 +211,7 @@ class ScrapeFlightPosition extends Command
         // Log::info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
         dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
-            ->onQueue(queue: 'flight-position-scraping');
+            ->onQueue( 'flight-position-scraping');
     }
 
     /**
@@ -220,24 +221,23 @@ class ScrapeFlightPosition extends Command
     {
         $now = Carbon::now();
 
-        // Calculate when to stop tracking (1 hour after departure)
-        $stopTrackingTime = $departureTime->copy()->addHour();
+        // Calculate when to stop tracking (2 hours after departure)
+        $stopTrackingTime = $departureTime->copy()->addHours(2);
 
-        // Calculate when to resume tracking (1 hour before arrival)
-        $resumeTrackingTime = $arrivalTime->copy()->subHour();
+        // Calculate when to resume tracking (2 hours before arrival)
+        $resumeTrackingTime = $arrivalTime->copy()->subHours(2);
 
+        $duration = $departureTime->diffInHours($arrivalTime);
+        $this->info("Long flight detected - ID: {$flight->flight_id}, Duration: {$duration} hours");
+        $this->info("Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}");
+        $this->info("Resume tracking at: {$resumeTrackingTime->format('Y-m-d H:i:s')}");
+        $this->info("Current time: {$now->format('Y-m-d H:i:s')}");
 
-        // $this->info("Long flight detected - ID: {$flight->flight_id}, Duration: " . $departureTime->diffInHours($arrivalTime) . " hours");
-        // $this->info("Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}");
-        // $this->info("Resume tracking at: {$resumeTrackingTime->format('Y-m-d H:i:s')}");
-        // $this->info("Current time: {$now->format('Y-m-d H:i:s')}");
+        Log::info("Long flight detected - ID: {$flight->flight_id}, Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}, Resume at: {$resumeTrackingTime->format('Y-m-d H:i:s')}, Current time: {$now->format('Y-m-d H:i:s')}");
 
-        // Log::info("Long flight detected - ID: {$flight->flight_id}, Stop tracking at: {$stopTrackingTime->format('Y-m-d H:i:s')}, Resume at: {$resumeTrackingTime->format('Y-m-d H:i:s')}, Current time: {$now->format('Y-m-d H:i:s')}");
-
-        // // Check if we're in the stop tracking period
+        // Check if we're in the stop tracking period (between 2h after departure and 2h before arrival)
         if ($now->between($stopTrackingTime, $resumeTrackingTime)) {
-            // $this->warn("Flight ID: {$flight->flight_id} is in stop tracking period. Skipping job dispatch.");
-            // Log::info("Flight ID: {$flight->flight_id} is in stop tracking period. Skipping job dispatch.");
+            $this->info("Flight ID: {$flight->flight_id} is in mid-flight period (outside 2h windows). Skipping tracking.");
             return;
         }
 
@@ -247,7 +247,7 @@ class ScrapeFlightPosition extends Command
         // Log::info("Dispatching {$trackingPhase} Flight Position scraping job for long flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
         // // dd($trackingPhase);
         dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
-            ->onQueue(queue: 'flight-position-scraping');
+            ->onQueue( 'flight-position-scraping');
     }
 
 
