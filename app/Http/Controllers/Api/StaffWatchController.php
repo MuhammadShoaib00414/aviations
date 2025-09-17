@@ -946,11 +946,10 @@ class StaffWatchController extends Controller
 
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
         $roster = Roster::where('rosters.airport_id', $airport_id)
-            ->where('rosters.from', $date)
-            ->where('rosters.to', $date)
+            ->whereDate('rosters.from', $date)
+            ->whereDate('rosters.to', $date)
             ->select('rosters.id')
             ->first();
-
         // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
         //                         ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
         //                             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
