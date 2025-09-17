@@ -136,6 +136,8 @@ use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RosterSettingController;
 use App\Http\Controllers\SystemAccessController;
 
+
+
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
@@ -449,7 +451,6 @@ Route::post('password/reset', [PasswordResetLinkController::class, 'submitResetF
 
 
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
-Route::get('airline-master-data', [AirlineController::class, 'importMasterData']);
 
 Route::middleware(['authenticate.both'])->group(function () {
     Route::post('firebase-token', [DashboardController::class, 'firebaseToken']);
@@ -2698,14 +2699,6 @@ Route::get('test-loadsheet-process', function () {
 });
 
 // Route to trigger Globe ADSBExchange scraping
-Route::get('scrape-globe-data', function () {
-    try {
-        Artisan::call('scrape-globe-data');
-        return "Globe ADSBExchange scraping jobs dispatched successfully.";
-    } catch (\Exception $e) {
-        return "Error executing command: " . $e->getMessage();
-    }
-})->name('scrape.globe.data');
 Route::get('/view-log', function () {
     $logPath = storage_path('logs/laravel.log');
 

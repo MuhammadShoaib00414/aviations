@@ -37,18 +37,17 @@
     id="kt_table_handling_active_flights_schedules">
     <thead class="text-center h-20px">
         <tr class="align-middle">
-            <th class="px-5" rowspan="2">No</th>
-            <th class="px-5" class="align-middle text-center w-150px" rowspan="2">Template</th>
-            <th class="px-5" rowspan="2">Airline</th>
-            <th class="px-5" rowspan="2">IATA</th>
-            <th class="px-5" rowspan="2">ICAO</th>
-            <th class="px-5" rowspan="2">Flights</th>
-            <th colspan="2" class="text-center px-5">Period</th>
-            <th rowspan="2" class="w-125px px-5">Created</th>
-            <th colspan="2" class="text-center px-5">Last Updated
-            </th>
-            <th rowspan="2" class="px-5">Status</th>
-            <th class="w-200px px-5" rowspan="2">Actions</th>
+            <th rowspan="2" class="text-nowrap px-5">No</th>
+            <th rowspan="2" class="text-nowrap px-5 text-center" >Template</th>
+            <th rowspan="2" class="text-nowrap px-5">Airline</th>
+            <th rowspan="2" class="text-nowrap px-5">IATA</th>
+            <th rowspan="2" class="text-nowrap px-5">ICAO</th>
+            <th rowspan="2" class="text-nowrap px-5">Flights</th>
+            <th colspan="2" class="text-nowrap text-center px-5">Period</th>
+            <th rowspan="2" class="text-nowrap px-5">Created</th>
+            <th colspan="2" class="text-nowrap text-center px-5">Last Updated</th>
+            <th rowspan="2" class="text-nowrap px-5">Status</th>
+            <th rowspan="2" class="text-nowrap px-5">Actions</th>
         </tr>
         <tr>
             <th class="px-5">From</th>
@@ -91,6 +90,12 @@
                 fixedHeader: true,
                 scrollX: true,
                 reportName: "Active Flight Schedule",
+                info: true,
+                language: {
+                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                    infoEmpty: "No Flights Available",
+                    infoFiltered: "(filtered from _MAX_ total flights)"
+                },
                 ajax: {
                     url: "{{ route('occ.flightSchedule') }}",
                     type: "GET",
@@ -144,11 +149,9 @@
                     },
                     {
                         data: 'template_name',
-                        class: 'text-nowrap text-start px-3'
                     },
                     {
                         data: 'picture',
-                        class: 'px-3'
                     },
                     {
                         data: 'iata'
@@ -161,23 +164,18 @@
                     },
                     {
                         data: 'from_date',
-                        class: 'text-nowrap px-3'
                     },
                     {
                         data: 'to_date',
-                        class: 'text-nowrap px-3'
                     },
                     {
                         data: 'created_at',
-                        class: 'text-nowrap px-3'
                     },
                     {
                         data: 'user',
-                        class: 'text-nowrap px-3'
                     },
                     {
                         data: 'updated_at',
-                        class: 'text-nowrap px-3'
                     },
                     {
                         data: 'status'
@@ -186,14 +184,7 @@
                         data: 'actions'
                     },
                 ],
-                 drawCallback: function(settings) {
-                    var table = this.api();
-                    table.column(1, {
-                        order: 'applied'
-                    }).nodes().each(function(cell, i) {
-                        cell.innerHTML = i + 1;
-                    });
-                }
+
             });
             // Export to CSV
             $('.exportCsv1').on('click', function() {

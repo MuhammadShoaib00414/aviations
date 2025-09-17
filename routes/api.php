@@ -39,6 +39,7 @@ Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightPos
 
 
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+    Route::post('pull-airline-master-data', [\App\Http\Controllers\AirlineController::class, 'pullAirlineMasterData']);
     Route::post('login', [AuthController::class, 'login']);
 });
 
