@@ -1314,21 +1314,28 @@ class RosterController extends Controller
             $rosterClientId = $request->roster_client_id;
 
             // $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
-            // $serviceMatch = Employee::where('id', $employee_id)
-            //     ->where('is_active', 1)
-            //     ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
-            //         $query->where('airport_id', $airport_id)
-            //             ->where('airline_id', $airline_id)
-            //             ->where('service_id', $sla_id);
-            //     })
-            //     // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
-            //     //         $query->where('employee_id', $employee_id)
-            //     //             ->where('airline_id', $airline_id)
-            //     //             ->where('airport_id', $airport_id)
-            //     //             ->where('sla_id', $sla_id)
-            //     //             ->where('date', $fDate);
-            //     //     })
-            //     ->exists();
+            $serviceMatch = Employee::where('id', $employee_id)
+                ->where('is_active', 1)
+                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
+                    $query->where('airport_id', $airport_id)
+                        ->where('airline_id', $airline_id)
+                        ->where('service_id', $sla_id);
+                })
+                // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
+                //         $query->where('employee_id', $employee_id)
+                //             ->where('airline_id', $airline_id)
+                //             ->where('airport_id', $airport_id)
+                //             ->where('sla_id', $sla_id)
+                //             ->where('date', $fDate);
+                //     })
+                ->exists();
+// dd($serviceMatch);
+            if (!$serviceMatch) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Employee is not authorized  for this service.',
+                ],500);
+            }
 
             $employeeData = Employee::where('id', $employee_id)->where('is_active', 1)->select('department_id')->first();
 
