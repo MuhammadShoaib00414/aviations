@@ -109,6 +109,10 @@
         background-color: rgb(193 245 172) !important;
         cursor: pointer;
     }
+    .trainingSLA{
+        background-color: #ff8ca0 !important;
+
+    }
 </style>
 @php
     if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
@@ -254,7 +258,7 @@
                 @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
                 @php($timeDiff = timeDiff($timeIn, $timeOut))
                 <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
-                @php($times[] = $timeDiff)
+                {{-- @php($times[] = $timeDiff) --}}
             </div>
         </div>
         @elseif ($rosterService->roster_type_id == 2)
@@ -298,7 +302,7 @@
                     <h5 class="mb-0">
                         {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
                         {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
-                       <div class="{{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex {{ (isset($rosterService->type) && in_array($rosterService->type, ['reporting_period', 'release_time'])) ? 'justify-content-center' : 'justify-content-between' }}  align-items-center"
+                       <div class="{{ !$rosterService->is_training ? ($rosterService->service->sla_service->abbr ?? 'bg-info') : 'trainingSLA' }} px-2 py-0 fs-7 text-white text-center rounded d-flex {{ (isset($rosterService->type) && in_array($rosterService->type, ['reporting_period', 'release_time'])) ? 'justify-content-center' : 'justify-content-between' }}  align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
                             @if(!isset($rosterService->type))
@@ -340,7 +344,7 @@
                             {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                             -
                                @if (!isset($rosterService->type))
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'Office Duty')) }}
+                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'Office Duty')) }}{{ $rosterService->is_training ? '-T' : '' }}
                              @endif
                         </span>
 
