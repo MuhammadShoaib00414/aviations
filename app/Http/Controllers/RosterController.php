@@ -1581,7 +1581,7 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel) {
+                if (!$staffSequence->is_info && !$staffSequence->is_travel) {
 
                     if ($roster) {
                         $airline_ids = json_decode($roster['airline_id'], true);
@@ -1624,18 +1624,23 @@ class RosterController extends Controller
 
                         $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
                         $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
-
+                        if($staffSequence->is_break){
+                            $break = 1;
+                        }else{
+                            $break = 0;
+                        }
                         RosterServiceClient::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => $rosterService->id,
                             'employee_id'       => $employee_id,
-                            'row'               => $row,
+                            // 'row'               => $row,
                             'airline_id'        => $airline_id,
                             'flight_id'         => $flight_id,
                             'airport_id'        => $airport_id,
                             'roster_type_id'    => !$staffSequence->shift_type ? 1 : 2,
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
+                            'is_break'          => $break,
                             'date'              => $formattedDate,
                             'time_in'           => $start ?? Null,
                             'time_out'          => $end ?? Null,
@@ -1674,7 +1679,7 @@ class RosterController extends Controller
                             'roster_id'         => $roster->id,
                             'roster_service_id' => null,
                             'employee_id'       => $employee_id,
-                            'row'               => $row,
+                            // 'row'               => $row,
                             'abbr'              => $abbr,
                             'type'              => $type,
                             // 'airport_id'        => $airport_id,

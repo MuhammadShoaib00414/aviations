@@ -358,7 +358,12 @@ class StaffWatchController extends Controller
                             $airline_id = $roster_flight->airline_id ?? 0;
                             $terminal_name = $terminal_name ?? '';
 
-                            $is_break = $roaster_flight->is_break ?? 0;
+                            $is_break = $roster_service_data->is_break ?? 0;
+
+                            if($is_break){
+                                $abbr = 'Break';
+                            }
+
                             if ($employee->id !== $lastEmpId) {
                                 $lastEmpId = $employee->id;
                             }
@@ -707,6 +712,8 @@ class StaffWatchController extends Controller
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
+            } elseif($abbr == 'Break' || $abbr == 'BREAK') {
+                $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>";
             } elseif ($minutesDifference > 140 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
@@ -739,6 +746,8 @@ class StaffWatchController extends Controller
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
+            } elseif($abbr == 'Break' || $abbr == 'BREAK') {
+                $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>";
             } elseif ($minutesDifference > 90 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
@@ -1956,18 +1965,20 @@ class StaffWatchController extends Controller
 
                 $employee_link = '';
 
-
+                if ($is_break) {
+                    $abbr = 'Break';
+                }
                 if ($is_travel) {
                     $terminalBefore = $roster_service->terminal_name ?? '';
                     $terminalAfter = $previousSla->terminal_name ?? '';
                     $displayStdSta = "{$terminalBefore}" . '→' . "{$terminalAfter}";
-                    // dd($displayStdSta);
-
                 }
                 if (isset($flight_info) && $flight_info != '') {
                     $staff_sequence = true;
                     $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
                 } elseif ($shift_type) {
+                    $display  = $this->ExtraBars($abbr, $displayStdSta);
+                } elseif ($is_break) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
                 } else {
                     $abbr    = 'bg-none';
@@ -9995,14 +10006,14 @@ class StaffWatchController extends Controller
                         'row'           => $row,
                         'airport_id'    => $airportId,
                         'employee_id'   => isset($emp) ? $nextSla->employee_id : null,
-                        'airline_id'    => $nextSla?->airline_id,
+                        'airline_id'    => null,
                         'date'          => $date,
-                        'flight_no'     => $nextSla?->flight_no,
-                        'flight_id'     => $nextSla?->flight_id,
+                        // 'flight_no'     => $nextSla?->flight_no,
+                        // 'flight_id'     => $nextSla?->flight_id,
                         'is_break'      => true,
                         'sla_time_in'   => $breakStart,
                         'sla_time_out'  => $breakEnd,
-                        'terminal_name' => $nextSla?->terminal_name,
+                        // 'terminal_name' => $nextSla?->terminal_name,
                         'is_active'     => true,
                         'loop_count'    => 1,
                     ]);

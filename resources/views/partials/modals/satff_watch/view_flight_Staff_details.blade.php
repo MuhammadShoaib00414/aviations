@@ -237,6 +237,25 @@
                 @php($times[] = $timeDiff)
             </div>
         </div>
+        @elseif ($rosterService->is_break == 1)
+        <div class="col-lg-3 col-sm-6 mt-3 text-center">
+            <div>
+                <h5 class="mb-0">
+                    {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
+                    {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
+                <div class="Break px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                    style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                    <span class="d-flex">
+                               Break
+                    </span>
+                </div>
+                @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
+                @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
+                @php($timeDiff = timeDiff($timeIn, $timeOut))
+                <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                @php($times[] = $timeDiff)
+            </div>
+        </div>
         @elseif ($rosterService->roster_type_id == 2)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <div>

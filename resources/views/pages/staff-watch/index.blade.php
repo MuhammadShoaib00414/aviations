@@ -490,6 +490,13 @@
                 border-width: 0 !important;
                 padding: 0 !important;
             }
+
+            .Break,
+            div.timeline-frame div.Break {
+                background: #b52950 !important;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
             .OFFICEDUTY,
             div.timeline-frame div.OFFICEDUTY {
                 background: #7b4fab !important;
