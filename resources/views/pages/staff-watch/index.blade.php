@@ -1042,168 +1042,337 @@
                 $('.context-menu-two').on('click', function(e) {
                     console.log('clicked', this);
                 })
+$.contextMenu({
+    selector: '.context-menu-three',
+    build: function ($triggerElement, e) {
+            const isBreak = $triggerElement.attr('data-is_break') === "1";
+            const reporting_type = $triggerElement.attr('data-reporting_type') === "1";
+            const items = {
+                        ...(!isBreak ? {
+                            "view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            },
+                        } : {}),
 
-                $.contextMenu({
-                    selector: '.context-menu-three',
-                    callback: function(key, opt, e) {
-                        if (key === "new") {
-                            let idString = $(this).attr('id'); // Get the id of the clicked element
-                            let parts = idString.split('-');
-                            let prefix = parts[0];
-                            if (prefix == 'employee') {
-                                $('#loader').show()
-                                let name = $(this).attr('data-name');
-                                let department_id = $(this).attr('data-department_id');
-                                let date = $('.dateFilter').val()
-                                let airport_id = $('#airport').find(":selected").val()
-                                let airport_name = $('#airport').find(":selected").text();
-                                let employee_name = name;
-                                let employee_id = parts[1];
-                                $.ajax({
-                                    url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
-                                    method: 'GET',
-                                    data: {
-                                        'employee_id': employee_id,
-                                        'employee_name': employee_name,
-                                        'department_id': department_id,
-                                        'date': date,
-                                        'airport_id': airport_id,
-                                        'airport_name': airport_name
-                                    },
-                                    success: function(data) {
-                                        $('#loader').hide();
-                                        $("#addNewStaffFormBody").html(data);
-                                        $("#addNewStaffModalMain").modal('show');
-                                        $('select[data-control="select2"]').each(function() {
-                                            $(this).select2({
-                                                dropdownParent: $(
-                                                    '.addNewStaffModalMain'
-                                                ),
-                                                closeOnSelect: $(this).data(
-                                                        'close-on-select') ===
-                                                    true,
-                                                placeholder: $(this).data(
-                                                    'placeholder'),
-                                                allowClear: $(this).data(
-                                                    'allow-clear') === true
-                                            });
-                                        });
-                                        $('.dmyDatepicker').datetimepicker({
-                                            format: 'd-M-Y',
-                                            timepicker: false
-                                        });
-                                        initDateTimePicker();
-                                    },
-                                    error: function(xhr, status, error) {
-                                        $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                            .message ? xhr.responseJSON.message :
-                                            "Failed to add Flight No ";
-                                        renderFlasher(
-                                            'error',
-                                            'Error',
-                                            errorMessage
-                                        );
-                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                    }
+                        ...(!isBreak ? {
+                            "new": {
+                                name: "Edit Duty",
+                                icon: "add"
+                            },
+                        } : {}),
+
+                        ...(!isBreak ? {
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            },
+                        } : {}),
+                        ...(isBreak ? {
+                            "remove": {
+                                name: "Remove Break",
+                                icon: "delete"
+                            },
+                        } : {}),
+                        // "remove": {
+                        //     name: "Remove Duty",
+                        //     icon: "delete"
+                        // },
+                    };
+        if (reporting_type) {
+            return false;
+        }
+
+        return {
+            callback: function (key, opt, e) {
+                if (key === "new") {
+                    let idString = $(this).attr('id'); 
+                    let parts = idString.split('-');
+                    let prefix = parts[0];
+
+                    if (prefix == 'employee') {
+                        $('#loader').show();
+                        let name = $(this).attr('data-name');
+                        let department_id = $(this).attr('data-department_id');
+                        let date = $('.dateFilter').val();
+                        let airport_id = $('#airport').find(":selected").val();
+                        let airport_name = $('#airport').find(":selected").text();
+                        let employee_name = name;
+                        let employee_id = parts[1];
+
+                        $.ajax({
+                            url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
+                            method: 'GET',
+                            data: {
+                                'employee_id': employee_id,
+                                'employee_name': employee_name,
+                                'department_id': department_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function (data) {
+                                $('#loader').hide();
+                                $("#addNewStaffFormBody").html(data);
+                                $("#addNewStaffModalMain").modal('show');
+                                $('select[data-control="select2"]').each(function () {
+                                    $(this).select2({
+                                        dropdownParent: $('.addNewStaffModalMain'),
+                                        closeOnSelect: $(this).data('close-on-select') === true,
+                                        placeholder: $(this).data('placeholder'),
+                                        allowClear: $(this).data('allow-clear') === true
+                                    });
                                 });
-                            }
-                        }
-                        if (key === "remove") {
-                            $(this).attr('id');
-                            var id = $(this).data('roster_service_client_id');
-                            $('#loader').show()
-                            $.ajax({
-                                url: '{{ route('admin.removeEmployeeService') }}',
-                                type: 'POST',
-                                data: {
-                                    _token: '{{ csrf_token() }}',
-                                    id: id
-                                },
-                                success: function(response) {
-                                    $('#loader').hide();
-                                    var inputDate = $(".dateFilter").val();
-                                    var airlines = jQuery('#airline').val();
-                                    var airport = jQuery('#airport').val();
-                                    customMethod(inputDate, airlines, airport);
-                                    renderFlasher(
-                                        'success', // Type (success/error/warning/info)
-                                        'Staff Watch', // Title
-                                        'staff unassigned from Service' // Message
-                                    );
-                                },
-                                error: function(xhr) {
-                                    $('#loader').hide();
-                                    // Handle error
-                                    if (xhr.status === 422) {
-                                        let errors = JSON.parse(xhr.responseText).errors;
-                                        let errorMessage = '';
-                                        for (let key in errors) {
-                                            errorMessage += errors[key].join('<br>');
-                                        }
-                                        $('#reportResult').html(
-                                            '<div class="alert alert-danger">' +
-                                            errorMessage + '</div>');
-                                    } else {
-                                        console.log(xhr.responseText);
-                                        alert('An error occurred. Please try again.');
-                                    }
-                                }
-                            });
-                            $('#loader').hide();
-                        }
-                        if (key === "view") {
-                            let airline_id = $(this).attr('data-airline_id');
-                            if (airline_id) {
-                                $('#loader').show();
-                                let airport_id = $('#airport').find(":selected").val()
-                                let airport_name = $('#airport').find(":selected").text();
-                                $.ajax({
-                                    url: "{{ url('api/staff-watch/view-flight-details') }}",
-                                    method: 'GET',
-                                    data: {
-                                        'airline_id': airline_id,
-                                        'airport_id': airport_id,
-                                        'airport_name': airport_name
-                                    },
-                                    success: function(data) {
-                                        $("#viewStaffModalMain").addClass('Width60');
-                                        $("#viewStaffModalMain").removeClass('Width900');
-                                        $("#viewStafffFormBody").html(data);
-                                        $("#viewStaffModalMain").modal('show');
-                                        $('#loader').hide();
-                                    },
-                                    error: function(xhr, status, error) {
-                                        $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                            .message ? xhr.responseJSON.message :
-                                            "Failed to add Flight No ";
-                                        renderFlasher(
-                                            'error',
-                                            'Error',
-                                            errorMessage
-                                        );
-                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                    }
+                                $('.dmyDatepicker').datetimepicker({
+                                    format: 'd-M-Y',
+                                    timepicker: false
                                 });
+                                initDateTimePicker();
+                            },
+                            error: function (xhr) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message
+                                    ? xhr.responseJSON.message
+                                    : "Failed to add Flight No ";
+                                renderFlasher('error', 'Error', errorMessage);
                             }
-                        }
-                    },
-                    items: {
-                        "view": {
-                            name: "View All SLA",
-                            icon: "paste"
-                        },
-                        "new": {
-                            name: "Edit Duty",
-                            icon: "add"
-                        },
-                        "remove": {
-                            name: "Remove Duty",
-                            icon: "delete"
-                        }
+                        });
                     }
-                });
+                }
+
+                if (key === "remove") {
+                    var id = $(this).data('roster_service_client_id');
+                    $('#loader').show();
+                    $.ajax({
+                        url: '{{ route('admin.removeEmployeeService') }}',
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            id: id
+                        },
+                        success: function () {
+                            $('#loader').hide();
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = jQuery('#airline').val();
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+                            renderFlasher('success', 'Staff Watch', 'staff unassigned from Service');
+                        },
+                        error: function (xhr) {
+                            $('#loader').hide();
+                            if (xhr.status === 422) {
+                                let errors = JSON.parse(xhr.responseText).errors;
+                                let errorMessage = '';
+                                for (let key in errors) {
+                                    errorMessage += errors[key].join('<br>');
+                                }
+                                $('#reportResult').html('<div class="alert alert-danger">' + errorMessage + '</div>');
+                            } else {
+                                alert('An error occurred. Please try again.');
+                            }
+                        }
+                    });
+                }
+
+                if (key === "view") {
+                    let airline_id = $(this).attr('data-airline_id');
+                    if (airline_id) {
+                        $('#loader').show();
+                        let airport_id = $('#airport').find(":selected").val();
+                        let airport_name = $('#airport').find(":selected").text();
+                        $.ajax({
+                            url: "{{ url('api/staff-watch/view-flight-details') }}",
+                            method: 'GET',
+                            data: {
+                                'airline_id': airline_id,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function (data) {
+                                $("#viewStaffModalMain").addClass('Width60');
+                                $("#viewStaffModalMain").removeClass('Width900');
+                                $("#viewStafffFormBody").html(data);
+                                $("#viewStaffModalMain").modal('show');
+                                $('#loader').hide();
+                            },
+                            error: function (xhr) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message
+                                    ? xhr.responseJSON.message
+                                    : "Failed to add Flight No ";
+                                renderFlasher('error', 'Error', errorMessage);
+                            }
+                        });
+                    }
+                }
+            },
+            items: items
+        };
+    }
+});
+                // $.contextMenu({
+                //     selector: '.context-menu-three',
+
+                //     callback: function(key, opt, e) {
+                //         if (key === "new") {
+                //             let idString = $(this).attr('id'); // Get the id of the clicked element
+                //             let parts = idString.split('-');
+                //             let prefix = parts[0];
+                //             if (prefix == 'employee') {
+                //                 $('#loader').show()
+                //                 let name = $(this).attr('data-name');
+                //                 let department_id = $(this).attr('data-department_id');
+                //                 let date = $('.dateFilter').val()
+                //                 let airport_id = $('#airport').find(":selected").val()
+                //                 let airport_name = $('#airport').find(":selected").text();
+                //                 let employee_name = name;
+                //                 let employee_id = parts[1];
+                //                 $.ajax({
+                //                     url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
+                //                     method: 'GET',
+                //                     data: {
+                //                         'employee_id': employee_id,
+                //                         'employee_name': employee_name,
+                //                         'department_id': department_id,
+                //                         'date': date,
+                //                         'airport_id': airport_id,
+                //                         'airport_name': airport_name
+                //                     },
+                //                     success: function(data) {
+                //                         $('#loader').hide();
+                //                         $("#addNewStaffFormBody").html(data);
+                //                         $("#addNewStaffModalMain").modal('show');
+                //                         $('select[data-control="select2"]').each(function() {
+                //                             $(this).select2({
+                //                                 dropdownParent: $(
+                //                                     '.addNewStaffModalMain'
+                //                                 ),
+                //                                 closeOnSelect: $(this).data(
+                //                                         'close-on-select') ===
+                //                                     true,
+                //                                 placeholder: $(this).data(
+                //                                     'placeholder'),
+                //                                 allowClear: $(this).data(
+                //                                     'allow-clear') === true
+                //                             });
+                //                         });
+                //                         $('.dmyDatepicker').datetimepicker({
+                //                             format: 'd-M-Y',
+                //                             timepicker: false
+                //                         });
+                //                         initDateTimePicker();
+                //                     },
+                //                     error: function(xhr, status, error) {
+                //                         $('#loader').hide();
+                //                         var errorMessage = xhr.responseJSON && xhr.responseJSON
+                //                             .message ? xhr.responseJSON.message :
+                //                             "Failed to add Flight No ";
+                //                         renderFlasher(
+                //                             'error',
+                //                             'Error',
+                //                             errorMessage
+                //                         );
+                //                         // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                //                     }
+                //                 });
+                //             }
+                //         }
+                //         if (key === "remove") {
+                //             $(this).attr('id');
+                //             var id = $(this).data('roster_service_client_id');
+                //             $('#loader').show()
+                //             $.ajax({
+                //                 url: '{{ route('admin.removeEmployeeService') }}',
+                //                 type: 'POST',
+                //                 data: {
+                //                     _token: '{{ csrf_token() }}',
+                //                     id: id
+                //                 },
+                //                 success: function(response) {
+                //                     $('#loader').hide();
+                //                     var inputDate = $(".dateFilter").val();
+                //                     var airlines = jQuery('#airline').val();
+                //                     var airport = jQuery('#airport').val();
+                //                     customMethod(inputDate, airlines, airport);
+                //                     renderFlasher(
+                //                         'success', // Type (success/error/warning/info)
+                //                         'Staff Watch', // Title
+                //                         'staff unassigned from Service' // Message
+                //                     );
+                //                 },
+                //                 error: function(xhr) {
+                //                     $('#loader').hide();
+                //                     // Handle error
+                //                     if (xhr.status === 422) {
+                //                         let errors = JSON.parse(xhr.responseText).errors;
+                //                         let errorMessage = '';
+                //                         for (let key in errors) {
+                //                             errorMessage += errors[key].join('<br>');
+                //                         }
+                //                         $('#reportResult').html(
+                //                             '<div class="alert alert-danger">' +
+                //                             errorMessage + '</div>');
+                //                     } else {
+                //                         console.log(xhr.responseText);
+                //                         alert('An error occurred. Please try again.');
+                //                     }
+                //                 }
+                //             });
+                //             $('#loader').hide();
+                //         }
+                //         if (key === "view") {
+                //             let airline_id = $(this).attr('data-airline_id');
+                //             if (airline_id) {
+                //                 $('#loader').show();
+                //                 let airport_id = $('#airport').find(":selected").val()
+                //                 let airport_name = $('#airport').find(":selected").text();
+                //                 $.ajax({
+                //                     url: "{{ url('api/staff-watch/view-flight-details') }}",
+                //                     method: 'GET',
+                //                     data: {
+                //                         'airline_id': airline_id,
+                //                         'airport_id': airport_id,
+                //                         'airport_name': airport_name
+                //                     },
+                //                     success: function(data) {
+                //                         $("#viewStaffModalMain").addClass('Width60');
+                //                         $("#viewStaffModalMain").removeClass('Width900');
+                //                         $("#viewStafffFormBody").html(data);
+                //                         $("#viewStaffModalMain").modal('show');
+                //                         $('#loader').hide();
+                //                     },
+                //                     error: function(xhr, status, error) {
+                //                         $('#loader').hide();
+                //                         var errorMessage = xhr.responseJSON && xhr.responseJSON
+                //                             .message ? xhr.responseJSON.message :
+                //                             "Failed to add Flight No ";
+                //                         renderFlasher(
+                //                             'error',
+                //                             'Error',
+                //                             errorMessage
+                //                         );
+                //                         // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                //                     }
+                //                 });
+                //             }
+                //         }
+                //     },
+                //     items: {
+                //         "view": {
+                //             name: "View All SLA",
+                //             icon: "paste"
+                //         },
+                //         "new": {
+                //             name: "Edit Duty",
+                //             icon: "add"
+                //         },
+                //         "remove": {
+                //             name: "Remove Duty",
+                //             icon: "delete"
+                //         }
+                //     }
+                    
+                // });
 
                 $('.context-menu-three').on('click', function(e) {
                     console.log('clicked', this);

@@ -227,6 +227,8 @@ class StaffWatchController extends Controller
                                 $roster_service_data = $roster_service;
                                 $abbr = $roster_service_data->abbr;
 
+                                $reporting_type = 1;
+
                                 if ($roster_service_data->time_in && $roster_service_data->time_out) {
                                     $carbonDateIn        =  Carbon::parse($roster_service_data->time_in);
                                     $carbonDateOut       =  Carbon::parse($roster_service_data->time_out);
@@ -254,6 +256,8 @@ class StaffWatchController extends Controller
                                         data-departureTime='{$flight_start}'  
                                         data-arrivalTime='{$flight_end}' 
                                         data-department_id='{$department_id}'
+                                        data-department_id='{$department_id}'
+                                        data-reporting_type='{$reporting_type}'
                                         data-item='employee'
                                         data-name='{$employee_name}' 
                                         data-roster_service_client_id='{$roster_service_data->id}' 
@@ -397,6 +401,7 @@ class StaffWatchController extends Controller
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='employee-{$flight_id}' 
+                                    data-is_break='{$is_break}'
                                     data-item='employee' data-airline_id='{$airline_id}' 
                                     data-sla_id='{$roster_service_data?->servicesairline?->airlineSla?->services->id}'
                                      data-service_id='{$roster_service->service_id}' 
@@ -9941,7 +9946,6 @@ class StaffWatchController extends Controller
     // }
     public function generateBreaksForRows($airportId, $date, $department, $emp = null, $rosterSetting = null)
     {
-
         $breakTime = $rosterSetting->break_time ?? 0;
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)->whereNotNull('row');
