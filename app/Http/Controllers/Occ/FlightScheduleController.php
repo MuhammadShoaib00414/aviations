@@ -110,7 +110,7 @@ class FlightScheduleController extends Controller
         return view('pages.apps.flight-schedule.Flight-Schedule',compact('AuthEmployeeAirlineIds'));
     }
 
-   
+
     public function flightScheduleChangeStatus(Request $request)
     {
         $msg    = "";
@@ -126,7 +126,7 @@ class FlightScheduleController extends Controller
                 $h_airports = Cache::remember('h_airports', 3600, function () {
                     return Airport::where('handling_airport', 1)->pluck('id')->toArray();
                 });
-               
+
                 $flightsToInsert    =   [];
                 $flightsToUpdate    =   [];
                 $sequencesToInsert  =   [];
@@ -172,7 +172,7 @@ class FlightScheduleController extends Controller
 
                                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
-                                
+
                                 $flightExist = Flight::where('flight_info', $ifsd?->FlightNumber?->flight_info)
                                     ->where('flight_day', $flight_day)
                                     ->whereDate('flight_datetime', $flight_datetime)
@@ -451,7 +451,7 @@ class FlightScheduleController extends Controller
                             ];
                         }
                     }
-                    
+
                     // ✅ Bulk insert new sequences
                     if (!empty($sequencesToInsert)) {
                         FlightSequences::insert($sequencesToInsert);
@@ -602,7 +602,7 @@ class FlightScheduleController extends Controller
                     // if for some reason unable to create, skip this group and log
                     throw new \Exception("Unable to resolve or create airline: {$n_airline_code}");
                 }
-                
+
                 $ifs_total_flights = 0;
                 // Create import_flight_schedule for this airline
                 $importFlightSchedule = ImportFlightSchedule::create([
@@ -652,7 +652,7 @@ class FlightScheduleController extends Controller
                         $isValid = airlineHandlingAirport($airline->id, $originAirport->id, $destinationAirport->id);
                             if (!$isValid) {
                                 continue;
-                            } 
+                            }
                     // --- SKIP NOT HANDLING ---
 
                     // --- FLIGHT NUMBER / FLIGHT INFO ---
@@ -849,7 +849,7 @@ class FlightScheduleController extends Controller
                     // --- BUILD DETAIL ROW ---
                     $detailsBatch[] = $detailRow;
                 } // end foreach flightRows
-                
+
                 // Insert batch (if any)
                 if (!empty($detailsBatch)) {
                     // chunk inserts to avoid huge query if file very big
@@ -1197,77 +1197,87 @@ class FlightScheduleController extends Controller
                     return $to_date;
                 })
                 ->addColumn('monday', function ($row) {
-                    $monday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+
                     if (in_array(1, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox"
+                       checked
+                       disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return ''; // ya return '-' agar dash dikhana hai
                     }
-                    $monday = '<input type="checkbox" class="select-checkbox" name="1" ' . $checked . '>';
-                    return $monday;
                 })
 
                 ->addColumn('tuesday', function ($row) {
-                    $tuesday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(2, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $tuesday = '<input type="checkbox" class="select-checkbox" name="2" ' . $checked . '>';
-                    return $tuesday;
                 })
 
                 ->addColumn('wednesday', function ($row) {
-                    $wednesday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(3, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $wednesday = '<input type="checkbox" class="select-checkbox" name="3" ' . $checked . '>';
-                    return $wednesday;
                 })
+
                 ->addColumn('thursday', function ($row) {
-                    $thursday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(4, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $thursday = '<input type="checkbox" class="select-checkbox" name="4" ' . $checked . '>';
-                    return $thursday;
                 })
+
                 ->addColumn('friday', function ($row) {
-                    $friday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(5, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $friday = '<input type="checkbox" class="select-checkbox" name="5" ' . $checked . '>';
-                    return $friday;
                 })
+
                 ->addColumn('saturday', function ($row) {
-                    $saturday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(6, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $saturday = '<input type="checkbox" class="select-checkbox" name="6" ' . $checked . '>';
-                    return $saturday;
                 })
+
                 ->addColumn('sunday', function ($row) {
-                    $sunday    =   "";
-                    $schedule_days_arry  =   explode(',', $row->schedule_days);
-                    $checked = "";
+                    $schedule_days_arry = explode(',', $row->schedule_days);
                     if (in_array(7, $schedule_days_arry)) {
-                        $checked = "checked";
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
                     }
-                    $sunday = '<input type="checkbox" class="select-checkbox" name="7" ' . $checked . '>';
-                    return $sunday;
                 })
+
+
+
                 ->addColumn('flight_count', function ($row) {
                     return $row->total_flights ?? 0;
                 })
@@ -1615,7 +1625,7 @@ class FlightScheduleController extends Controller
 
             $aircraft_type_id           =   $request->aircraft_type_id;
             $aircraft_id                =   $request->aircraft_id;
-           
+
             $total_flights = $this->calculateFlightCount($from_date, $to_date, implode(",", $schedule_days));
             $import_flight_schedule_detail   =   [
                 'from_date'                 =>  $from_date,
@@ -1644,7 +1654,7 @@ class FlightScheduleController extends Controller
 
                     $departureAirportTZ = $ifsd->Origin?->tz_database_time_zone;
                     $arrivalAirportTZ = $ifsd->Destination?->tz_database_time_zone;
-                   
+
                     $periodSchedules = CarbonPeriod::create($ifsd->from_date, $ifsd->to_date);
                     foreach ($periodSchedules as $date) {
                         if (in_array($date->format('N'), $schedule_days)) {
@@ -1652,7 +1662,7 @@ class FlightScheduleController extends Controller
                             $flight_day = $date->day;
                             $stdParse = Carbon::parse("$flight_datetime $ifsd->departure_time");
                             $staParse = Carbon::parse("$flight_datetime $ifsd->arrival_time");
-                            
+
                             if($ifs->time_zone == "local"){
                                 if (!empty($departureAirportTZ)) {
                                     $flightDateTime = convertTimezone($stdParse, $departureAirportTZ, "UTC");
@@ -1814,7 +1824,7 @@ class FlightScheduleController extends Controller
                             $flight_day = $date->day;
                             $stdParse = Carbon::parse("$flight_datetime $ifsd->departure_time");
                             $staParse = Carbon::parse("$flight_datetime $ifsd->arrival_time");
-                            
+
                             if($ifs->time_zone == "local"){
                                 if (!empty($departureAirportTZ)) {
                                     $flightDateTime = convertTimezone($stdParse, $departureAirportTZ, "UTC");
@@ -1992,7 +2002,7 @@ class FlightScheduleController extends Controller
                                 ];
                             }
                         }
-                        
+
                         // ✅ Bulk insert new sequences
                         if (!empty($sequencesToInsert)) {
                             FlightSequences::insert($sequencesToInsert);

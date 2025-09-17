@@ -40,6 +40,8 @@ use App\Models\AirportTerminal;
 use App\Models\Module;
 use App\Services\EmployeePermissionService;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\RequestException;
 
 class AirlineController extends Controller
 {
@@ -4940,11 +4942,111 @@ class AirlineController extends Controller
             return redirect()->back()->withInput();
         }
 
+        $airline = Airline::with(['aircraftTypes', 'aircraft'])
+            ->where('iata', $request->iata)
+            ->orWhere('icao', $request->icao)
+            ->first();
+
+        if (!empty($airline)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Airline already exists.'
+            ], 500);
+        }
+        
+        try {
+            // ✅ External API request
+            $response = Http::timeout(60) // optional timeout in seconds
+                ->acceptJson()
+                ->post('https://staging.avsysdev.com/api/v1/pull-airline-master-data', [
+                    'iata' => $request->iata,
+                    'icao' => $request->icao,
+                ]);
+
+            // ✅ Check HTTP status
+            if ($response->successful()) {
+                $data = $response->json();
+
+                $airlineData    =   $data['data']['airline'];
+                $aircraftTypesData = $airlineData['aircraft_types']??[];
+                unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
+
+                // Add created_at as current timestamp
+                $airlineData['created_at'] = Carbon::now();
+
+                $airline = Airline::create($airlineData);
+                if (!empty($airline)) {
+                    if (!empty($aircraftTypesData) && count($aircraftTypesData) > 0) {
+                        $aircratTypeToInsert    =   [];
+                        foreach ($aircraftTypesData as $key => $aircraftType) {
+                        
+                            unset($aircraftType['id'],$aircraftType['airline_id'], $aircraftType['created_at'], $aircraftType['updated_at']);
+                            
+                            $aircraftType['airline_id'] =   $airline->id;
+                            $aircraftType['created_at'] =   Carbon::now();
+
+                            $aircratTypeToInsert[]  =   $aircraftType;
+                        }
+                        if (!empty($aircratTypeToInsert)) {
+                            AircraftType::insert($aircratTypeToInsert);
+                        }
+                    }
+                }
+
+                return response()->json([
+                    'status'  => 'success',
+                    'message' => 'Airline data pulled successfully.',
+                    'data'    => $data,
+                ], 200);
+            } elseif ($response->clientError()) {
+                // 4xx errors
+                return response()->json([
+                    'status'  => 'error',
+                    'message' => 'Client error occurred while pulling airline data.',
+                    'error'   => $response->body(),
+                ], $response->status());
+            } elseif ($response->serverError()) {
+                // 5xx errors
+                return response()->json([
+                    'status'  => 'error',
+                    'message' => 'Server error occurred on external API.',
+                    'error'   => $response->body(),
+                ], $response->status());
+            } else {
+                // Any other unexpected status
+                return response()->json([
+                    'status'  => 'error',
+                    'message' => 'Unexpected response from the API.',
+                    'error'   => $response->body(),
+                ], $response->status());
+            }
+        } catch (RequestException $e) {
+            // ✅ Network failure, timeout, connection refused, etc.
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Request failed: '.$e->getMessage(),
+            ], 500);
+        } catch (\Exception $e) {
+            // ✅ Any other PHP/Laravel-level exceptions
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Unexpected error: '.$e->getMessage(),
+            ], 500);
+        }
 
 
+        // if ($response->failed()) {
+        //     return response()->json([
+        //         'status' => false,
+        //         'message' => 'Unable to fetch data from master domain'
+        //     ], 500);
+        // }
+
+        // $data = $response->json();
+        dd($data);
 
 
-        $airline = Airline::withTrashed()
+        /*$airline = Airline::withTrashed()
             ->where('icao', $request->icao)
             ->where('iata', $request->iata)
             ->first();
@@ -4971,7 +5073,7 @@ class AirlineController extends Controller
                     'name' =>  $request->icao . ' - ' . $request->iata,
                 ]
             );
-        }
+        }*/
         return redirect()->route('admin.airlines.index')->with('success', 'Airline created.');
     }
 
@@ -6629,29 +6731,14 @@ $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
         ]);
     }
 
-    //Get Airline Data From Master DB
-
-    //    public function importMasterData(Request $request)
-    //    {
-    //         $iata = 'BA';
-    //         $icao = 'BAW';
-    //
-    //         $airline = Airline::where('iata', $iata)->where('icao', $icao)->first();
-    //
-    //
-    //    }
-
-    public function importMasterData(Request $request)
+    public function pullAirlineMasterData(Request $request)
     {
-        //        $iata = $request->input('iata'); // e.g. BA
-        //        $icao = $request->input('icao'); // e.g. BAW
-
-        $iata = 'BA';
-        $icao = 'BAW';
+       $iata = $request->input('iata'); // e.g. BA
+       $icao = $request->input('icao'); // e.g. BAW
 
         $airline = Airline::with(['aircraftTypes', 'aircraft'])
             ->where('iata', $iata)
-            ->where('icao', $icao)
+            ->orWhere('icao', $icao)
             ->first();
 
         if (!$airline) {
@@ -6665,8 +6752,6 @@ $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
             'status' => true,
             'data' => [
                 'airline' => $airline,
-                'aircraft_types' => $airline->aircraftTypes,
-                'aircrafts' => $airline->aircrafts,
             ]
         ]);
     }
