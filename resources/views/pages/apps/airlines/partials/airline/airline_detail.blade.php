@@ -283,19 +283,21 @@
                                                 </a>
                                             </td>
                                             <td class="p-3 border-0">
-                                                <div
-                                                    class="d-inline-flex align-items-center {{ $flight->departure_color ?? '' }}">
+                                                <div class="d-inline-flex align-items-center">
 
+                                                    {{-- Always show STD in light blue --}}
                                                     @if (!empty($flight->std_title))
-                                                        <span class="me-3 lightBlueBtn">
+                                                        <span class="me-2 lightBlueBtn">
                                                             {{ $flight->std_title }}
                                                         </span>
                                                         {{ $flight->std_time ?? '' }}
                                                     @endif
 
-                                                    @if (!empty($flight->departure_title))
-                                                        <span
-                                                            class="ms-2 fw-bold">{{ $flight->departure_title }}:</span>
+                                                    {{-- Actual Departure (ATD) --}}
+                                                    @if (!empty($flight->departure_title) && $flight->departure_title === 'ATD')
+                                                        <span class="ms-3 fw-bold {{ $flight->departure_color }}">
+                                                            {{ $flight->departure_title }}:
+                                                        </span>
                                                         {{ $flight->departure_time ?? '' }}
                                                         @if (!empty($flight->departure_delay_title))
                                                             <span class="{{ $flight->departure_delay_color }} ms-2">
@@ -304,8 +306,24 @@
                                                             </span>
                                                         @endif
                                                     @endif
+
+                                                    {{-- Estimated Departure (ETD) --}}
+                                                    @if (!empty($flight->departure_title) && $flight->departure_title === 'ETD')
+                                                        <span class="ms-3 fw-bold yellowBtn">
+                                                            {{ $flight->departure_title }}:
+                                                        </span>
+                                                        {{ $flight->departure_time ?? '' }}
+                                                        @if (!empty($flight->departure_delay_title))
+                                                            <span class="{{ $flight->departure_delay_color }} ms-2">
+                                                                ({{ $flight->departure_delay_title }}
+                                                                {{ $flight->departure_delay }})
+                                                            </span>
+                                                        @endif
+                                                    @endif
+
                                                 </div>
                                             </td>
+
 
                                             <td class="p-3 border-0">
                                                 <div class="d-flex align-items-center">
@@ -320,19 +338,21 @@
                                                 </div>
                                             </td>
                                             <td class="p-3 border-0">
-                                                <div
-                                                    class="d-inline-flex align-items-center {{ $flight->arrival_color ?? '' }}">
+                                                <div class="d-inline-flex align-items-center">
 
+                                                    {{-- Always show STA in light blue --}}
                                                     @if (!empty($flight->sta_title))
-                                                        <span class="me-3 lightBlueBtn">
+                                                        <span class="me-2 lightBlueBtn">
                                                             {{ $flight->sta_title }}
                                                         </span>
                                                         {{ $flight->sta_time ?? '' }}
                                                     @endif
 
-                                                    @if (!empty($flight->arrival_title))
-                                                        <span
-                                                            class="ms-2 fw-bold">{{ $flight->arrival_title }}:</span>
+                                                    {{-- Actual Arrival (ATA) --}}
+                                                    @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ATA')
+                                                        <span class="ms-3 fw-bold {{ $flight->arrival_color }}">
+                                                            {{ $flight->arrival_title }}:
+                                                        </span>
                                                         {{ $flight->arrival_time ?? '' }}
                                                         @if (!empty($flight->arrival_delay_title))
                                                             <span class="{{ $flight->arrival_delay_color }} ms-2">
@@ -341,8 +361,24 @@
                                                             </span>
                                                         @endif
                                                     @endif
+
+                                                    {{-- Estimated Arrival (ETA) --}}
+                                                    @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ETA')
+                                                        <span class="ms-3 fw-bold yellowBtn">
+                                                            {{ $flight->arrival_title }}:
+                                                        </span>
+                                                        {{ $flight->arrival_time ?? '' }}
+                                                        @if (!empty($flight->arrival_delay_title))
+                                                            <span class="{{ $flight->arrival_delay_color }} ms-2">
+                                                                ({{ $flight->arrival_delay_title }}
+                                                                {{ $flight->arrival_delay }})
+                                                            </span>
+                                                        @endif
+                                                    @endif
+
                                                 </div>
                                             </td>
+
                                         </tr>
                                     @empty
                                         <tr>
