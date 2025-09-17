@@ -360,7 +360,7 @@ class StaffWatchController extends Controller
 
                             $is_break = $roster_service_data->is_break ?? 0;
 
-                            if($is_break){
+                            if ($is_break) {
                                 $abbr = 'Break';
                             }
 
@@ -378,7 +378,7 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace,$roster_service_data->is_training);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -702,7 +702,7 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0,$is_training = 0)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0)
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
@@ -713,7 +713,7 @@ class StaffWatchController extends Controller
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
-            } elseif($abbr == 'Break' || $abbr == 'BREAK') {
+            } elseif ($abbr == 'Break' || $abbr == 'BREAK') {
                 $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>";
             } elseif ($minutesDifference > 140 && $condition_name) {
 
@@ -747,7 +747,7 @@ class StaffWatchController extends Controller
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             if ($grace = $is_initial_grace || $is_end_grace) {
                 $display = "<span></span><span style='text-align: center;'>RT</span><span></span>";
-            } elseif($abbr == 'Break' || $abbr == 'BREAK') {
+            } elseif ($abbr == 'Break' || $abbr == 'BREAK') {
                 $display = "<span></span><span style='text-align: center;'>{$abbr}</span><span></span>";
             } elseif ($minutesDifference > 90 && $condition_name) {
 
@@ -1596,62 +1596,204 @@ class StaffWatchController extends Controller
         //     ->get();
 
 
-
-        $firstLastPerDay = RosterServiceClient::where('employee_id', $employee_id)
+        $firstMonthRosterService = RosterServiceClient::where('employee_id', $employee_id)
             ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
             ->where('is_active', 1)
-            ->selectRaw('
-        DATE(time_in) as day,
-        TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
-        TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
-        SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
-        SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
-    ')
-            ->groupBy(DB::raw('DATE(time_in)'))
-            ->get()
-            ->map(function ($item) {
-                // Format duty hours
-                $totalMinutes = $item->total_minutes;
-                $hours = floor($totalMinutes / 60);
-                $minutes = $totalMinutes % 60;
+            ->where('is_break', 0)
+            ->get();
 
-                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
-                return $item;
+
+        $firstMonthRosterEventQuery = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw('(
+                 SELECT employee_id 
+                 FROM roster_service_employee
+                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                 AND roster_service_employee.employee_id IS NOT NULL
+                LIMIT 1
+        ) as linked_employee_id')
+        )->whereBetween('time_in', [$startOfMonth, $endOfMonth])
+            ->where('roster_service_events.employee_id', $employee_id)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+        $FirstMonthMergedData = $firstMonthRosterService->concat($firstMonthRosterEventQuery);
+
+        $FirstMonthGroupedData = $FirstMonthMergedData->groupBy(function ($item) {
+            return $item->time_in ? date('Y-m-d', strtotime($item->time_in)) : ($item->date ? date('Y-m-d', strtotime($item->date)) : null);
+        });
+
+
+        $FirstLastPerDay = $FirstMonthGroupedData->map(function ($dayItems, $day) {
+            $validItems = $dayItems->filter(function ($item) {
+                return !empty($item->time_in) && !empty($item->time_out);
             });
+
+            if ($validItems->isEmpty()) {
+                return null;
+            }
+
+            $firstTimeIn = $validItems->min('time_in');
+            $lastTimeOut = $validItems->max('time_out');
+
+            $totalSeconds = $validItems->sum(function ($item) {
+                return strtotime($item->time_out) - strtotime($item->time_in);
+            });
+
+            $totalMinutes = floor($totalSeconds / 60);
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+
+            return [
+                'day' => $day,
+                'first_sla_time_in' => date('H:i', strtotime($firstTimeIn)),
+                'last_sla_time_out' => date('H:i', strtotime($lastTimeOut)),
+                'total_duty_time' => gmdate('H:i:s', $totalSeconds),
+                'total_minutes' => $totalMinutes,
+                'duty_hours' => ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '')
+            ];
+        })->filter()->values();
+
+
+
+
+        //     $firstLastPerDay = RosterServiceClient::where('employee_id', $employee_id)
+        //         ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
+        //         ->where('is_active', 1)
+        //         ->selectRaw('
+        //     DATE(time_in) as day,
+        //     TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
+        //     TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
+        //     SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
+        //     SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
+        // ')
+        //         ->groupBy(DB::raw('DATE(time_in)'))
+        //         ->get()
+        //         ->map(function ($item) {
+        //             // Format duty hours
+        //             $totalMinutes = $item->total_minutes;
+        //             $hours = floor($totalMinutes / 60);
+        //             $minutes = $totalMinutes % 60;
+
+        //             $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+        //             return $item;
+        //         });
 
 
 
         $currentDate = Carbon::now();
         $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
         $endOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->endOfMonth();
-        $serviceMinutesNextMounth = RosterServiceClient::where('employee_id', $employee_id)
-            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
-            ->select(DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
-            ->groupBy(DB::raw('DATE(time_in)'))
-            ->where('is_active', 1)
-            ->get();
-        $firstLastPerDayNextMont = RosterServiceClient::where('employee_id', $employee_id)
-            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
-            ->where('is_active', 1)
-            ->selectRaw('
-                 DATE(time_in) as day,
-                 TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
-                 TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
-                 SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
-                SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
-               ')
-            ->groupBy(DB::raw('DATE(time_in)'))
-            ->get()
-            ->map(function ($item) {
-                // Format duty hours
-                $totalMinutes = $item->total_minutes;
-                $hours = floor($totalMinutes / 60);
-                $minutes = $totalMinutes % 60;
 
-                $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
-                return $item;
+        // $serviceMinutesNextMounth = RosterServiceClient::where('employee_id', $employee_id)
+        //     ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+        //     ->select(DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
+        //     ->groupBy(DB::raw('DATE(time_in)'))
+        //     ->where('is_active', 1)
+        //     ->get();
+        // $firstLastPerDayNextMont = RosterServiceClient::where('employee_id', $employee_id)
+        //     ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+        //     ->where('is_active', 1)
+        //     ->selectRaw('
+        //          DATE(time_in) as day,
+        //          TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
+        //          TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out,
+        //          SEC_TO_TIME(SUM(TIMESTAMPDIFF(SECOND, time_in, time_out))) as total_duty_time,
+        //         SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) as total_minutes
+        //        ')
+        //     ->groupBy(DB::raw('DATE(time_in)'))
+        //     ->get()
+        //     ->map(function ($item) {
+        //         // Format duty hours
+        //         $totalMinutes = $item->total_minutes;
+        //         $hours = floor($totalMinutes / 60);
+        //         $minutes = $totalMinutes % 60;
+
+        //         $item->duty_hours = ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '');
+        //         return $item;
+        //     });
+
+
+        $SecondMonthRosterService = RosterServiceClient::where('employee_id', $employee_id)
+            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+            ->where('is_active', 1)
+            ->where('is_break', 0)
+            ->get();
+
+
+        $SecondMonthRosterEventQuery = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw('(
+                 SELECT employee_id 
+                 FROM roster_service_employee
+                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                 AND roster_service_employee.employee_id IS NOT NULL
+                LIMIT 1
+        ) as linked_employee_id')
+        )->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+            ->where('roster_service_events.employee_id', $employee_id)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+        $SecondMonthMergedData = $SecondMonthRosterService->concat($SecondMonthRosterEventQuery);
+
+        $SecondMonthGroupedData = $SecondMonthMergedData->groupBy(function ($item) {
+            return $item->time_in ? date('Y-m-d', strtotime($item->time_in)) : ($item->date ? date('Y-m-d', strtotime($item->date)) : null);
+        });
+
+
+        $SecondLastPerDay = $SecondMonthGroupedData->map(function ($dayItems, $day) {
+            $validItems = $dayItems->filter(function ($item) {
+                return !empty($item->time_in) && !empty($item->time_out);
             });
-        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
+
+            if ($validItems->isEmpty()) {
+                return null;
+            }
+
+            $firstTimeIn = $validItems->min('time_in');
+            $lastTimeOut = $validItems->max('time_out');
+
+            $totalSeconds = $validItems->sum(function ($item) {
+                return strtotime($item->time_out) - strtotime($item->time_in);
+            });
+
+            $totalMinutes = floor($totalSeconds / 60);
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+
+            return [
+                'day' => $day,
+                'first_sla_time_in' => date('H:i', strtotime($firstTimeIn)),
+                'last_sla_time_out' => date('H:i', strtotime($lastTimeOut)),
+                'total_duty_time' => gmdate('H:i:s', $totalSeconds),
+                'total_minutes' => $totalMinutes,
+                'duty_hours' => ($hours ? $hours . 'h ' : '') . ($minutes ? $minutes . 'min' : '')
+            ];
+        })->filter()->values();
+
+
+
+
+        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $FirstLastPerDay, 'serviceMinutesNextMounth' => $SecondLastPerDay];
         return $data;
     }
 
@@ -4641,23 +4783,20 @@ class StaffWatchController extends Controller
             ->where('airport_id', (string)$airport_id)
             ->value('row');
 
-            if($staffSequence->is_training == 0 && $serviceMatch){
-                return $this->assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date);
-            }
-            elseif($staffSequence->is_training == 1){
-               return $this->assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date);
-            }
-            else{
-                return response()->json([
+        if ($staffSequence->is_training == 0 && $serviceMatch) {
+            return $this->assignSLA($staffSequence, $employee_id, $rowAssigneIn, $airport_id, $date);
+        } elseif ($staffSequence->is_training == 1) {
+            return $this->assignSLA($staffSequence, $employee_id, $rowAssigneIn, $airport_id, $date);
+        } else {
+            return response()->json([
                 'success' => false,
                 'message' => 'Services Not attached',
             ]);
-            }
-
-            
+        }
     }
 
-    private function assignSLA($staffSequence,$employee_id,$rowAssigneIn,$airport_id,$date){
+    private function assignSLA($staffSequence, $employee_id, $rowAssigneIn, $airport_id, $date)
+    {
         $staffSequence->update([
             'employee_id' => $employee_id,
             'row'         => $rowAssigneIn ?? $staffSequence->row,

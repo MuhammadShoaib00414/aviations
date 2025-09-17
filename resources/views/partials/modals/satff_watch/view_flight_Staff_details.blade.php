@@ -258,7 +258,7 @@
                 @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
                 @php($timeDiff = timeDiff($timeIn, $timeOut))
                 <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
-                @php($times[] = $timeDiff)
+                {{-- @php($times[] = $timeDiff) --}}
             </div>
         </div>
         @elseif ($rosterService->roster_type_id == 2)
