@@ -37,6 +37,19 @@
             outline: 1px solid #e7f3fe;
             color: #027aff;
         }
+
+        .greenBtn,
+        .lightBlueBtn,
+        .redBtn,
+        .yellowBtn {
+            color: var(--bs-primary-inverse) !important;
+            padding: 2px 4px !important;
+            border-radius: .2rem;
+            font-size: .65rem !important;
+        }
+        .redBtn {
+    background: #eb2226 !important;
+}
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -296,7 +309,7 @@
                                                     {{-- Actual Departure (ATD) --}}
                                                     @if (!empty($flight->departure_title) && $flight->departure_title === 'ATD')
                                                         <span class="ms-3 fw-bold {{ $flight->departure_color }}">
-                                                            {{ $flight->departure_title }}:
+                                                            {{ $flight->departure_title }}
                                                         </span>
                                                         {{ $flight->departure_time ?? '' }}
                                                         @if (!empty($flight->departure_delay_title))
@@ -310,7 +323,7 @@
                                                     {{-- Estimated Departure (ETD) --}}
                                                     @if (!empty($flight->departure_title) && $flight->departure_title === 'ETD')
                                                         <span class="ms-3 fw-bold yellowBtn">
-                                                            {{ $flight->departure_title }}:
+                                                            {{ $flight->departure_title }}
                                                         </span>
                                                         {{ $flight->departure_time ?? '' }}
                                                         @if (!empty($flight->departure_delay_title))
@@ -351,7 +364,7 @@
                                                     {{-- Actual Arrival (ATA) --}}
                                                     @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ATA')
                                                         <span class="ms-3 fw-bold {{ $flight->arrival_color }}">
-                                                            {{ $flight->arrival_title }}:
+                                                            {{ $flight->arrival_title }}
                                                         </span>
                                                         {{ $flight->arrival_time ?? '' }}
                                                         @if (!empty($flight->arrival_delay_title))
@@ -365,7 +378,7 @@
                                                     {{-- Estimated Arrival (ETA) --}}
                                                     @if (!empty($flight->arrival_title) && $flight->arrival_title === 'ETA')
                                                         <span class="ms-3 fw-bold yellowBtn">
-                                                            {{ $flight->arrival_title }}:
+                                                            {{ $flight->arrival_title }}
                                                         </span>
                                                         {{ $flight->arrival_time ?? '' }}
                                                         @if (!empty($flight->arrival_delay_title))
