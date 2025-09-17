@@ -4823,6 +4823,9 @@ class StaffWatchController extends Controller
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
         $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id', 'sla_time_in', 'sla_time_out']);
+        $rosterSetting = RosterSetting::where('airport_id',$data->airport_id)->first();
+        $maxDutyMintues = $rosterSetting?->maximum_duty_hours ? $rosterSetting?->maximum_duty_hours : 600;
+        $maxDutyHours = $maxDutyMintues / 60;
 
         $row = $employee_id;
 
@@ -4841,11 +4844,11 @@ class StaffWatchController extends Controller
         $totalDuration = $result['totalDuration'];
         $force = $request->input('force', false);
 
-        if ($totalDuration > 10 && !$force) {
+        if ($totalDuration > $maxDutyHours && !$force) {
             return response()->json([
                 'success' => false,
                 'warning' => true,
-                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs). Would You Like To Move?",
+                'message' => "Warning: Total duration exceeds ".round($maxDutyHours,2)." hours ($totalDuration hrs). Would You Like To Move?",
                 'details' => $result['details'],
             ]);
         }
