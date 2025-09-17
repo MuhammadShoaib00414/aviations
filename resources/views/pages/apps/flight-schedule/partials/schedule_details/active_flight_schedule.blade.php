@@ -117,6 +117,12 @@
                 fixedHeader: true,
                 scrollX: true,
                 reportName: "Active Flight Schedule",
+                info: true,
+                language: {
+                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                    infoEmpty: "No Flights Available",
+                    infoFiltered: "(filtered from _MAX_ total flights)"
+                },
                 ajax: {
                     url: "{{ route('occ.sinlgeFlightDetails', $import_flight_schedule->id) }}",
                     type: "GET",
