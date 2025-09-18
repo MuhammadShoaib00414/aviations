@@ -3094,7 +3094,7 @@ class AirlineController extends Controller
             // ✅ External API request
             $response = Http::timeout(60) // optional timeout in seconds
                 ->acceptJson()
-                ->post('https://staging.avsysdev.com/api/v1/pull-airline-master-data', [
+                ->post('https://master.avsysdev.com/api/v1/pull-airline-master-data', [
                     'iata' => $request->iata,
                     'icao' => $request->icao,
                 ]);
