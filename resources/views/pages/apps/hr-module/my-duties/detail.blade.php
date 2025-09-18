@@ -531,7 +531,11 @@
                                     $slaService->airline_sla_id,
                                 )->first();
                                 $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
-                                $Color = $DutyService != null ? ($DutyService->color ? $DutyService->color : '') : '';
+                                $Color = !$duty->is_training
+                                    ? ($DutyService && $DutyService->color
+                                    ? $DutyService->color
+                                    : '')
+                                     : '#ff8ca0';
                                 $cardClass = 'CKIN';
                                 $turnaround_service = $slaService->turnaround_service ?? null;
                                 $departure_service = $slaService->departure_service ?? null;
@@ -616,7 +620,7 @@
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($duty->roster_type_id == 1)
-                                                {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
+                                                {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}
                                             @elseif($duty->roster_type_id == 2)
                                                 {{ $condition_name != '-' ? $condition_name : $service_abbr }}
                                             @endif
@@ -647,7 +651,7 @@
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
                                 @if ($duty->roster_type_id == 1)
-                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
                                         data-services-color="{{ $Color ? $Color : '' }}"
                                 @elseif($duty->roster_type_id == 2)
                                         data-condition-name="{{ $condition_name }}"
@@ -870,12 +874,11 @@
                                             )->first();
                                             $DutyService =
                                                 $AirlineSlaService != null ? $AirlineSlaService->services : null;
-                                            $Color =
-                                                $DutyService != null
-                                                    ? ($DutyService->color
-                                                        ? $DutyService->color
-                                                        : '')
-                                                    : '';
+                                            $Color = !$duty->is_training
+                                                ? ($DutyService && $DutyService->color
+                                                    ? $DutyService->color
+                                                    : '')
+                                                : '#ff8ca0';
                                             $cardClass = 'CKIN';
                                             $turnaround_service = $slaService->turnaround_service ?? null;
                                             $departure_service = $slaService->departure_service ?? null;
@@ -968,7 +971,7 @@
                                                     <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
                                                         style="margin-top:2px">
                                                         @if ($duty->roster_type_id == 1)
-                                                            {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
+                                                            {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}
                                                         @elseif($duty->roster_type_id == 2)
                                                             {{ $condition_name != '-' ? $condition_name : $service_abbr }}
                                                         @endif
@@ -1000,7 +1003,7 @@
                                                     class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                                     data-bs-toggle="modal" data-bs-target="#inputTime"
                                                     data-roster-id="{{ $duty->id }}"
-                                                    @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                                    @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
                                                         data-services-color="{{ $Color ? $Color : '' }}"
                                                         data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                                         data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"

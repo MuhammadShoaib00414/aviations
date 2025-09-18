@@ -32,6 +32,10 @@ class RosterSetting extends Model
         'release_slas',
         'department_type',
         'airline_type',
+        'mandatory_days_off',
+        'auto_day_off_type',
+        'alternative_days',
+        'default_days',
         'terminal_setting',
         'created_at',
         'updated_at'

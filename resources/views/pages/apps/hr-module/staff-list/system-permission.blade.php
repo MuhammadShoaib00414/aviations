@@ -39,8 +39,7 @@
                                         <!-- Airport Dropdown -->
                                         <div class="col-lg-2 col-sm-6 mx-2  ">
                                             <label class="ps-2">Airport</label>
-                                            <div class="airport-dropdown"></div>
-                                            <div class="d-flex airport-dropdown-hide">
+                                            <div class="d-flex">
                                                 <div class="input-group justify-content-center">
                                                     <select class="input rounded h-25px" id="permission-airport-select"
                                                         name="airport_id[]" data-close-on-select="false"
@@ -262,6 +261,70 @@
                 }
             });
 
+             $('#permission-airport-select').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
+            });
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                }
+            }
+
+
+            $('#permission-airport-select').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $('#permission-airport-select').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                    numSelected - 1;
+
+                $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
             function AuthAirport() {
                 if ($.fn.DataTable.isDataTable('#AuthAirportTable')) {
                     $('#AuthAirportTable').DataTable().destroy();
@@ -429,69 +492,7 @@
             });
 
 
-            $('#permission-airport-select').select2({
-                dropdownAutoWidth: true,
-                templateResult: formatAirportOption,
-                templateSelection: formatAirportSelection,
-                closeOnSelect: false
-            });
-
-            function formatAirportOption(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                if (option.text === "Select All") {
-                    return $('<div class="airport-option">Select All</div>');
-                } else {
-                    return $(
-                        '<div class="airport-option">' +
-                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-                        '</span> | ' +
-                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                        '</div>'
-                    );
-                }
-            }
-
-
-            function formatAirportSelection(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                if (option.text === "Select All") {
-                    return "Select All";
-                } else {
-                    return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
-                }
-            }
-
-
-            $('#permission-airport-select').on('select2:select', function(e) {
-                const selectedValue = e.params.data.id;
-                const $select = $(this);
-                if (selectedValue === "select-all") {
-
-                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-                        true);
-                    $select.trigger('change');
-                    $select.select2("close");
-                }
-            });
-
-            $('#permission-airport-select').on('change', function() {
-                const $select = $(this);
-                const numSelected = $select.select2('data').length;
-                const allSelected = $select.find('option').not('[value="select-all"]').length ===
-                    numSelected - 1;
-
-                $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-                if (numSelected > 0) {
-                    $select.next('span.select2').find('ul').html(function() {
-                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                    });
-                }
-            });
+           
 
             $('#AirportSelectionForm').submit(function(event) {
                 event.preventDefault();
