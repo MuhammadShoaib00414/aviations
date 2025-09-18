@@ -92,6 +92,7 @@
                                         {{ \Carbon\Carbon::parse($dateData['first_duty_start'])->format('H:i') }} -
                                         {{ \Carbon\Carbon::parse($dateData['last_duty_end'])->format('H:i') }}
                                     </div>
+                                    <div class="text-xs">{{ $dateData['daily_duty_hours'] }}hrs</div>
                                 @else
                                     <div class="text-xs">Unassigned</div>
                                 @endif

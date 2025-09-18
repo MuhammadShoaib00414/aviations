@@ -14,6 +14,8 @@ use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -227,18 +229,151 @@ class RosterReportController extends Controller
         $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
         // Get ALL employees with required relationships
+        // $employeesQuery = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->with([
+        //     'department:id,name',
+        //     'position:id,name',
+        //     'airport:id,iata_code',
+        //     'offDays',
+        //     'rosterServices' => function ($q) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
+        //         $q->from(function ($query) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
+        //             // RosterServiceEmployee records
+        //             $query->select(
+        //                 'roster_service_employee.id',
+        //                 'roster_service_employee.time_in',
+        //                 'roster_service_employee.time_out',
+        //                 'roster_service_employee.employee_id', // This line was missing or incorrectly placed
+        //                 'roster_service_employee.roster_id',
+        //                 'roster_service_employee.date',
+        //                 'roster_service_employee.is_active',
+        //                 'roster_service_employee.is_break',
+        //                 'roster_service_employee.airline_id',
+        //                 'roster_service_employee.airport_id',
+        //                 'roster_service_employee.deleted_at',
+        //                 DB::raw('NULL as event_id'),
+        //                 DB::raw('NULL as event_time_in'),
+        //                 DB::raw('NULL as event_time_out')
+        //             )
+        //                 ->from('roster_service_employee')
+        //                 ->whereBetween('date', [$startDate, $endDate])
+        //                 ->where('is_active', 1)
+        //                 ->where('is_break', 0)
+        //                 ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+        //                 ->whereIn('airport_id', $AuthEmployeeAirportIds)
+        //                 ->whereNull('deleted_at')
+        //                 ->unionAll(
+        //                     // RosterServiceEvent records
+        //                     DB::table('roster_service_events')
+        //                         ->select(
+        //                             DB::raw('NULL as id'),
+        //                             DB::raw('NULL as time_in'),
+        //                             DB::raw('NULL as time_out'),
+        //                             'roster_service_events.employee_id', // This line is correct
+        //                             DB::raw('NULL as roster_id'),
+        //                             DB::raw('NULL as date'),
+        //                             DB::raw('NULL as is_active'),
+        //                             DB::raw('NULL as is_break'),
+        //                             DB::raw('NULL as airline_id'),
+        //                             DB::raw('NULL as airport_id'),
+        //                             DB::raw('NULL as deleted_at'),
+        //                             'roster_service_events.id as event_id',
+        //                             'roster_service_events.time_in as event_time_in',
+        //                             'roster_service_events.time_out as event_time_out'
+        //                         )
+        //                         ->whereBetween('roster_service_events.time_in', [$startDate, $endDate])
+        //                         ->whereIn('roster_service_events.employee_id', function ($subQuery) use ($AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
+        //                             $subQuery->select('employee_id')
+        //                                 ->from('roster_service_employee')
+        //                                 ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+        //                                 ->whereIn('airport_id', $AuthEmployeeAirportIds);
+        //                         })
+        //                 );
+        //         }, 'merged_rosters')
+        //             ->orderBy('time_in', 'asc');
+        //     },
+        //     'leaves' => function ($q) use ($startDate, $endDate, $request) {
+        //         $q->where(function ($query) use ($startDate, $endDate) {
+        //             $query->whereBetween('start_date', [$startDate, $endDate])
+        //                 ->orWhereBetween('end_date', [$startDate, $endDate])
+        //                 ->orWhere(function ($q) use ($startDate, $endDate) {
+        //                     $q->where('start_date', '<=', $startDate)
+        //                         ->where('end_date', '>=', $endDate);
+        //                 });
+        //         })
+        //             ->whereHas('HRMleaveType')
+        //             ->with('HRMleaveType:id,title,color');
+        //         if ($request->filled('status')) {
+        //             $status = Str::lower($request->status);
+
+        //             if ($status === "approved") {
+        //                 $q->whereRaw('LOWER(status) = ?', ['approved']);
+        //             } else if ($status === "approved-pending") {
+        //                 $q->whereRaw('LOWER(status) = ?', ['approved'])
+        //                     ->orWhereRaw('LOWER(status) = ?', ['pending']);
+        //             }
+        //         }
+        //     }
+        // ]);
+
         $employeesQuery = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->with([
             'department:id,name',
             'position:id,name',
             'airport:id,iata_code',
             'offDays',
             'rosterServices' => function ($q) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
-                $q->whereBetween('date', [$startDate, $endDate])
-                    ->where('is_active', 1)
-                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
-                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
-                    ->where('deleted_at', null)
-                    ->orderBy('time_in');
+                $q->from(function ($query) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
+                    // RosterServiceEmployee records
+                    $query->select(
+                        'roster_service_employee.id',
+                        'roster_service_employee.time_in',
+                        'roster_service_employee.time_out',
+                        'roster_service_employee.employee_id',
+                        'roster_service_employee.roster_id',
+                        'roster_service_employee.date',
+                        'roster_service_employee.is_active',
+                        'roster_service_employee.is_break',
+                        'roster_service_employee.airline_id',
+                        'roster_service_employee.airport_id',
+                        'roster_service_employee.deleted_at',
+                        DB::raw('NULL as event_id'),
+                        DB::raw('NULL as event_time_in'),
+                        DB::raw('NULL as event_time_out')
+                    )
+                        ->from('roster_service_employee')
+                        ->whereBetween('date', [$startDate, $endDate])
+                        ->where('is_active', 1)
+                        ->where('is_break', 0)
+                        ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                        ->whereIn('airport_id', $AuthEmployeeAirportIds)
+                        ->whereNull('deleted_at')
+                        ->unionAll(
+                            // RosterServiceEvent records
+                            DB::table('roster_service_events')
+                                ->select(
+                                    DB::raw('NULL as id'),
+                                    DB::raw('NULL as time_in'),
+                                    DB::raw('NULL as time_out'),
+                                    'roster_service_events.employee_id', // This is the crucial column for the relation
+                                    DB::raw('NULL as roster_id'),
+                                    DB::raw('NULL as date'),
+                                    DB::raw('NULL as is_active'),
+                                    DB::raw('NULL as is_break'),
+                                    DB::raw('NULL as airline_id'),
+                                    DB::raw('NULL as airport_id'),
+                                    DB::raw('NULL as deleted_at'),
+                                    'roster_service_events.id as event_id',
+                                    'roster_service_events.time_in as event_time_in',
+                                    'roster_service_events.time_out as event_time_out'
+                                )
+                                ->whereBetween('roster_service_events.time_in', [$startDate, $endDate])
+                                ->whereIn('roster_service_events.employee_id', function ($subQuery) use ($AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
+                                    $subQuery->select('employee_id')
+                                        ->from('roster_service_employee')
+                                        ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                                        ->whereIn('airport_id', $AuthEmployeeAirportIds);
+                                })
+                        );
+                }, 'merged_rosters')
+                    ->orderBy('time_in', 'asc');
             },
             'leaves' => function ($q) use ($startDate, $endDate, $request) {
                 $q->where(function ($query) use ($startDate, $endDate) {
@@ -253,7 +388,6 @@ class RosterReportController extends Controller
                     ->with('HRMleaveType:id,title,color');
                 if ($request->filled('status')) {
                     $status = Str::lower($request->status);
-
                     if ($status === "approved") {
                         $q->whereRaw('LOWER(status) = ?', ['approved']);
                     } else if ($status === "approved-pending") {
@@ -262,7 +396,7 @@ class RosterReportController extends Controller
                     }
                 }
             }
-        ]);
+        ]);  
 
         // Apply filters
         if ($request->filled('department')) {
@@ -358,6 +492,11 @@ class RosterReportController extends Controller
                     $startTime = Carbon::parse($duty->time_in);
                     $endTime = Carbon::parse($duty->time_out);
                     $hours = $endTime->diffInMinutes($startTime) / 60;
+                    Log::info($employee->name);
+                    Log::info($hours);
+                    Log::info('Time In:' . $duty->time_in);
+                    Log::info('Time Out:' . $duty->time_out);
+                    Log::info('Duty:' . $duty);
 
                     $dateWiseData[$dateStr]['duties'][] = [
                         'start_time' => $duty->time_in,
