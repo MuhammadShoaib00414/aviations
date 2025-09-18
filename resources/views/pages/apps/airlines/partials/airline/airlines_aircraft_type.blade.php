@@ -14,7 +14,7 @@
                 {{ $type->name }}
             </h2>
             <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
-                <table class="table table-hover align-middle text-nowrap border-0">
+                <table class="table table-hover align-middle text-nowrap border-0 mb-0">
                     <thead>
                         <tr>
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
@@ -46,14 +46,16 @@
                                     @endif
                                 </td>
                                 <td class="p-3 border-0">
-                                    <a class="btn btn-sm btn-primary">
+                                    <a href="{{ route('admin.aircraft.detail', $ac->id) }}"
+                                        class="btn btn-sm btn-primary">
                                         Details
                                     </a>
+
                                 </td>
                             </tr>
                         @empty
                             <tr class=" border-bottom border-dark border-opacity-25">
-                                <td colspan="4" class="text-center text-muted p-3">
+                                <td colspan="5" class="text-center text-muted p-3">
                                     No aircraft registered for this type
                                 </td>
                             </tr>
@@ -79,7 +81,7 @@
                         @forelse($aircraft_types as $type)
                             <tr class="border-bottom border-dark border-opacity-25">
                                 <td style="width: 90%" class="border-0 py-2 px-4">
-                                  <a href="#type-{{ Str::slug($type->name) }}" class="d-flex align-items-center">
+                                    <a href="#type-{{ Str::slug($type->name) }}" class="d-flex align-items-center">
                                         <span class="d-inline-flex me-2">
                                             <svg height="20" viewBox="0 0 40 40" width="20"
                                                 xmlns="http://www.w3.org/2000/svg">

@@ -1286,7 +1286,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
             Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
             Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
-
+            Route::get('/aircraft/{id}', [AirlineController::class, 'AircraftDetail'])->name('aircraft.detail');
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
 
@@ -1649,7 +1649,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
-         
+
             Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');

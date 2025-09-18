@@ -290,7 +290,7 @@
                             </a>
                         </div>
                         <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
-                            <table class="table table-hover align-middle text-nowrap border-0">
+                            <table class="table table-hover align-middle text-nowrap border-0 mb-0">
                                 <thead>
                                     <tr>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
@@ -436,7 +436,7 @@
             <div class="tab-pane fade" id="Upcoming" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <h2 class="text-subtitle-2 my-3 ms-6">Upcoming Flights</h2>
                 <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
-                    <table class="table table-hover align-middle text-nowrap border-0">
+                    <table class="table table-hover align-middle text-nowrap border-0 mb-0">
                         <thead>
                             <tr>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
