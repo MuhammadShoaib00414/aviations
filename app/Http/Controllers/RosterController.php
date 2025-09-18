@@ -1636,6 +1636,11 @@ class RosterController extends Controller
                         }else{
                             $break = 0;
                         }
+                        if($staffSequence->is_travel){
+                            $travel = 1;
+                        }else{
+                            $travel = 0;
+                        }
                         if($staffSequence->is_training){
                             $training = 1;
                         }

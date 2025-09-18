@@ -984,19 +984,46 @@
                 }
             }
 
-
             document.querySelectorAll(selector).forEach(element => {
-                element.addEventListener("mousedown", (e) => {
-                    isDragging = true;
+             element.addEventListener("mousedown", (e) => {
+                 const item = element.querySelector('.fw-flight-item');
+                 const isBreak =
+                      (item && (item.getAttribute('data-is_break') === '1' || item.classList.contains('Break'))) ||
+                      element.classList.contains('Break');
+
+                const isGracePeriod =
+                (item && (item.getAttribute('data-reporting_type') === '1' || item.classList.contains('data-reporting_type'))) ||
+                element.classList.contains('data-reporting_type');
+                 
+                if (isBreak) {
+                     e.stopPropagation();
+                     e.preventDefault();
+                     return; 
+                    }
+                if (isGracePeriod) {
+                     e.stopPropagation();
+                     e.preventDefault();
+                     return; 
+                    }
+                   isDragging = true;
                     activeElement = element;
-
                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                    // offsetY = e.clientY - activeElement.offsetTop;
                     activeElement.style.cursor = "grabbing";
-
                     initialTop = activeElement.offsetTop;
-                });
+               });
             });
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         // offsetY = e.clientY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;
