@@ -1588,7 +1588,7 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-                if (!$staffSequence->is_info && !$staffSequence->is_travel) {
+                if (!$staffSequence->is_info) {
 
                     if ($roster) {
                         $airline_ids = json_decode($roster['airline_id'], true);
@@ -1638,8 +1638,11 @@ class RosterController extends Controller
                         }
                         if($staffSequence->is_travel){
                             $travel = 1;
+                            $terminal_name = $staffSequence->terminal_name;
                         }else{
                             $travel = 0;
+                            $terminal_name = null;
+                            
                         }
                         if($staffSequence->is_training){
                             $training = 1;
@@ -1651,14 +1654,15 @@ class RosterController extends Controller
                             'roster_id'         => $roster->id,
                             'roster_service_id' => $rosterService->id,
                             'employee_id'       => $employee_id,
-                            // 'row'               => $row,
+                            'terminal_name'     => $terminal_name,
                             'airline_id'        => $airline_id,
-                            'flight_id'         => $flight_id,
+                            'flight_id'         => $flight_id ?? 0,
                             'airport_id'        => $airport_id,
                             'roster_type_id'    => !$staffSequence->shift_type ? 1 : 2,
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
                             'is_break'          => $break,
+                            'is_travel'         => $travel,
                             'is_training'       => $training,
                             'date'              => $formattedDate,
                             'time_in'           => $start ?? Null,
@@ -1677,23 +1681,11 @@ class RosterController extends Controller
                             'updated_at'        => now(),
                         ]);
                     }else{
-                        // $rosterService = RosterService::updateOrCreate(
-                        //     ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
-                        //     [
-                        //         'roster_id' => $roster->id,
-                        //         'flight_id' => $flight_id,
-                        //         'service_id' => $service_id ?? 0,
-                        //         'created_at' => now(),
-                        //         'updated_at' => now(),
-                        //     ]
-                        // );
-
                         $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
 
                         $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
                         $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
-
-                        
+   
                         RosterServiceEvent::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => null,
