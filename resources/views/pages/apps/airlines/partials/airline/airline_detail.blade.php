@@ -56,18 +56,6 @@
         .yellowBtn {
             background: #f0a00b !important;
         }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        h2[id] {
-            scroll-margin-top: 80px;
-        }
-
-        .tab-pane#airlineFleet {
-            scroll-margin-top: 250px;
-        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -166,13 +154,11 @@
                                     <div class="d-flex item border-top-0">
                                         <div
                                             class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
-                                            <i class="fa-solid fa-plane-up" style="color: #4b5675 !important"></i>
+                                            <i class="fa-plane-up fa-solid" style="color: #4b5675 !important"></i>
                                         </div>
                                         <div class="d-flex flex-column">
                                             <span class="text-muted mb-0 d-block order-2">Fleet Size</span>
-                                            <span class="fw-semibold mb-0 d-block order-1">
-                                                {{ $aircraft_types->sum('count') }}
-                                            </span>
+                                            <span class="fw-semibold mb-0 d-block order-1">60</span>
                                         </div>
                                     </div>
                                 </div>
@@ -239,20 +225,17 @@
                     <div class="col-12 col-lg-6">
                         <div class="d-flex align-items-center mb-2">
                             <h2 id="fleet" class="text-subtitle-2 flex-fill mb-0 ms-6">Fleet</h2>
-                            <a href="javascript:void(0)" class="view-all-fleet" title="View the entire fleet">
-                                View all
-                            </a>
-
+                            <a href="{{ url('/admin/airlines/fleet/' . $airline->id) }}"
+                                title="View the entire fleet">View all</a>
                         </div>
                         <div class="rounded-4 border border-dark border-opacity-25 table-responsive text-nowrap">
                             <table class="table align-middle mb-0 border-0">
                                 <tbody>
-                                    @forelse($limitedAircrafts as $type)
+                                    @forelse($aircraft_types as $type)
                                         <tr class="border-bottom border-dark border-opacity-25">
                                             <td style="width: 90%" class="border-0 px-4">
-                                                <a href="javascript:void(0)"
-                                                    data-target="#type-{{ Str::slug($type->name) }}"
-                                                    class="d-flex align-items-center go-to-type">
+                                                <a href="{{ url('/admin/airlines/fleet/' . $airline->id . '#' . $type->name) }}"
+                                                    class="d-flex align-items-center">
                                                     <span class="d-inline-flex me-2">
                                                         <svg height="40" viewBox="0 0 40 40" width="40"
                                                             xmlns="http://www.w3.org/2000/svg">
@@ -284,10 +267,7 @@
                 <div class="row mt-4">
                     <div class="col">
                         <div class="d-flex align-items-center mb-2">
-                            <h2 id="upcoming" class="text-subtitle-2 flex-fill mb-0 ms-6">Upcoming Flights</h2>
-                            <a href="javascript:void(0)" class="view-all-upcoming">
-                                View all
-                            </a>
+                            <h2 class="text-subtitle-2 flex-fill mb-0 ms-6">Upcoming Flights</h2>
                         </div>
                         <div class="rounded-4 border border-dark border-opacity-25 table-responsive mb-5">
                             <table class="table table-hover align-middle text-nowrap border-0">
@@ -425,13 +405,15 @@
                                         </tr>
                                     @endforelse
                                 </tbody>
+
+
                             </table>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="tab-pane fade" id="airlineFleet" role="tabpanel" aria-labelledby="flightsTab-tab">
-                @include('pages.apps.airlines.partials.airline.airlines_aircraft_type')
+                Fleet
             </div>
             <div class="tab-pane fade" id="Upcoming" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <h2 class="text-subtitle-2 my-3 ms-6">Upcoming Flights</h2>
@@ -460,6 +442,8 @@
                                     <td class="p-3 border-0">
                                         {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
                                     </td>
+
+
                                     <td class="p-3 border-0">
                                         <a href="{{ url('/data/flight/' . $flight->flight_info) }}">
                                             {{ $flight->flight_info }}
@@ -506,6 +490,8 @@
 
                                         </div>
                                     </td>
+
+
                                     <td class="p-3 border-0">
                                         <div class="d-flex align-items-center">
                                             {{ $flight->departureAirport->city }}
@@ -559,6 +545,7 @@
 
                                         </div>
                                     </td>
+
                                 </tr>
                             @empty
                                 <tr>
@@ -576,58 +563,15 @@
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                // Handle "View all fleet" click
-                const fleetViewAll = document.querySelector(".view-all-fleet");
-                if (fleetViewAll) {
-                    fleetViewAll.addEventListener("click", function() {
-                        const triggerEl = document.querySelector(
-                            'a[data-bs-toggle="tab"][href="#airlineFleet"]');
-                        if (triggerEl) {
-                            new bootstrap.Tab(triggerEl).show();
-                            document.querySelector("#airlineFleet")?.scrollIntoView({
-                                behavior: "smooth"
-                            });
-                        }
-                    });
-                }
-
-                // Handle "Go to type" clicks
-                document.querySelectorAll(".go-to-type").forEach(function(el) {
-                    el.addEventListener("click", function() {
-                        const targetId = el.getAttribute("data-target");
-                        const fleetTabTrigger = document.querySelector(
-                            'a[data-bs-toggle="tab"][href="#airlineFleet"]');
-                        if (fleetTabTrigger) {
-                            new bootstrap.Tab(fleetTabTrigger).show();
-                            setTimeout(() => {
-                                document.querySelector(targetId)?.scrollIntoView({
-                                    behavior: "smooth",
-                                    block: "start"
-                                });
-                            }, 300);
-                        }
-                    });
-                });
-
-                // Handle "View all upcoming" click
-                const upcomingViewAll = document.querySelector(".view-all-upcoming");
-                if (upcomingViewAll) {
-                    upcomingViewAll.addEventListener("click", function() {
-                        const upcomingTabTrigger = document.querySelector(
-                            'a[data-bs-toggle="tab"][href="#Upcoming"]');
-                        if (upcomingTabTrigger) {
-                            new bootstrap.Tab(upcomingTabTrigger).show();
-                            setTimeout(() => {
-                                document.querySelector("#Upcoming")?.scrollIntoView({
-                                    behavior: "smooth",
-                                    block: "start"
-                                });
-                            }, 300);
-                        }
-                    });
+            document.querySelector('a[href="#Upcoming"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                let tabTrigger = document.querySelector('[data-bs-toggle="tab"][data-bs-target="#Upcoming"]');
+                if (tabTrigger) {
+                    let tab = new bootstrap.Tab(tabTrigger);
+                    tab.show();
                 }
             });
+
 
             var countryName = @json($country_name);
 
