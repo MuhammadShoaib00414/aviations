@@ -328,6 +328,8 @@ class StaffWatchController extends Controller
                                 $service_type    = 'T';
                                 $flight_service_type    = 3;
                                 // $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
+                            } else {
+                                $flight_service_type    = null;
                             }
                             if ($terminals->airline_id && $roster_service_data->roster_type_id !== 2) {
                                 $airline = Airline::where('id', $terminals->airline_id)
@@ -515,6 +517,8 @@ class StaffWatchController extends Controller
                         $service_type         = 'T';
                         //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
+                    } else{
+                        $flight_service_type = null;
                     }
                     if ($sla_flight->airline_id) {
                         $airline = Airline::where('id', $sla_flight->airline_id)
@@ -10244,7 +10248,6 @@ class StaffWatchController extends Controller
                 }
             }
         }
-
         return response()->json(['status' => 'Breaks inserted using merged interval logic.']);
     }
     public function generateTravelTimeForRows($airportId, $date, $department)

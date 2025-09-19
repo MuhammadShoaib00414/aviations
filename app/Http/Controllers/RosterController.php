@@ -1518,14 +1518,15 @@ class RosterController extends Controller
                 ->whereDate('to', $date)
                 ->where('airport_id', $airport_id)
                 ->first();
-            foreach ($removeData as $key => $remove) {
-                $remove_flight_id = $remove->flight_id;
+            // foreach ($removeData as $key => $remove) {
+            //     $remove_flight_id = $remove->flight_id;
 
-                if ($roster) {
-                    $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $remove_flight_id)->pluck('id');
-                    RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
-                }
-            }
+            //     if ($roster) {
+            //         $rosterServiceIds = RosterService::where('roster_id', $roster->id)->whereIn('flight_id', [$remove_flight_id, -1])->pluck('id');
+            //         RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+            //     }
+            // }
+            RosterServiceClient::whereDate('date', $date)->where('airport_id', $airport_id)->update(['is_active' => 0]);
 
 
             // $staffSequences = StaffSequence::where('airport_id', $airport_id)

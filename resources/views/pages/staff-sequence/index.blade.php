@@ -669,53 +669,73 @@
                             }
                         };
                     } else {
-                        // Show all as before
-                        items = {
-                            "view": {
-                                name: "View All SLA",
-                                icon: "paste"
+                      items = {
+                        "view": {
+                            name: "View All SLA",
+                            icon: "paste"
+                        },
+                        ...(!isTraining ? {
+                            "duplicate": {
+                                name: "Add New SLA",
+                                icon: "add"
                             },
+                        } : {}),
 
-                            ...(!isTraining ? {
-                                "duplicate": {
-                                    name: "Add New SLA",
-                                    icon: "add"
-                                },
-                            } : {}),
+                        ...(!isTraining ? {
+                            "training": {
+                                name: "Add Training SLA",
+                                icon: "add"
+                            },
+                        } : {}),
 
-                            ...(!isTraining ? {
-                                "training": {
-                                    name: "Add Training SLA",
-                                    icon: "add"
-                                },
-                            } : {}),
 
-                            "remove": {
-                                name: "Remove Duty",
+                        ...(isBreak ? {
+                            "remove_break": {
+                                name: "Remove Break",
                                 icon: "delete"
-                            },
-                            "assign-line": {
-                                name: "Assign Line",
-                                icon: "add"
-                            },
-                            "sla-detail": {
-                                name: "Details",
-                                icon: "add"
-                            },
-                            "cut": {
-                                name: "Cut",
-                                icon: "copy"
-                            },
-                            "clear": {
-                                name: "Clear",
-                                icon: "copy"
-                            },
-                            "paste": {
-                                name: "Paste",
-                                icon: "copy"
                             }
-                        }
-                    };
+                        } : {
+                            "break": {
+                                name: "Add Break",
+                                icon: "add"
+                            }
+                        }),
+
+                        ...(isTerminal ? {
+                            "remove_terminal": {
+                                name: "Remove Terminal",
+                                icon: "delete"
+                            }
+                        } : {
+                            "terminal": {
+                                name: "Add Terminal Gap",
+                                icon: "add"
+                            }
+                        }),
+
+                        "swap": {
+                            name: "Swap Row",
+                            icon: "add"
+                        },
+                        "add": {
+                            name: "Add New",
+                            icon: "paste"
+                        },
+                        "cut": {
+                            name: "Cut",
+                            icon: "copy"
+                        },
+                        "clear": {
+                            name: "Clear",
+                            icon: "copy"
+                        },
+                        "paste": {
+                            name: "Paste",
+                            icon: "copy"
+                        }
+                    }
+                };
+
 
                     return {
                         callback: function(key, opt, e) {
