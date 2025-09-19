@@ -3672,6 +3672,34 @@ class StaffController extends Controller
             ->orderBy('time_in', 'asc')
             ->get();
 
+        $TodayRosterServicesEvent = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw(
+                '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+            )
+        )->whereDate('time_in', $todayDate)
+            ->where('roster_service_events.employee_id', $employee->id)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+
+        $todayDuties = $todayDuties->concat($TodayRosterServicesEvent)->sortBy('time_in')->values();
+
+
 
         $isonLeave = Leave::where('employee_id', $employee->id)
             ->whereDate('start_date', '<=', $todayDate)
@@ -3691,9 +3719,20 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
+        $todaytotalPeriodHours = $todayStartTime->floatDiffInHours($todayEndTime);
         $TodaytotalDutyMinutes = 0;
 
-        foreach ($todayDuties as $duty) {
+        $TodaytotalDutyBreakMinutes = 0;
+        $TodayBreak = $todayDuties->where('is_break', 0)->first();
+
+        if ($TodayBreak) {
+            $start = Carbon::parse($TodayBreak->time_in);
+            $end = Carbon::parse($TodayBreak->time_out);
+            $TodaytotalDutyBreakMinutes += $end->diffInMinutes($start);
+        }
+
+
+        foreach ($todayDuties->where('is_break', 0) as $duty) {
             if ($duty->time_in && $duty->time_out) {
                 $start = Carbon::parse($duty->time_in);
                 $end = Carbon::parse($duty->time_out);
@@ -3705,7 +3744,26 @@ class StaffController extends Controller
         $TodaydutyMinutes = $TodaytotalDutyMinutes % 60;
         $TodayformattedDutyTime = ($TodaydutyHours ? $TodaydutyHours . 'h ' : '') . ($TodaydutyMinutes ? $TodaydutyMinutes . 'min' : '');
 
+        $TodaydutyBreakHours = floor($TodaytotalDutyBreakMinutes / 60);
+        $TodaydutyBreakMinutes = $TodaytotalDutyBreakMinutes % 60;
+        $TodayformattedDutyBreakTime = ($TodaydutyBreakHours ? $TodaydutyBreakMinutes . 'h ' : '') . ($TodaydutyBreakMinutes ? $dutyBreakMinutes . 'min' : '');
 
+        $todayShiftHours = floor($todaytotalPeriodHours);
+        $todayShiftMinutes = round(($todaytotalPeriodHours - $todayShiftHours) * 60);
+        $todayShiftFormattedTime = ($todayShiftHours ? $todayShiftHours . ' hr ' : '') . ($todayShiftMinutes ? $todayShiftMinutes . ' min' : '');
+
+
+        $TodayDutiesRecord = [
+            'todayDuties' => $todayDuties,
+            'todayDate' => $todayDate,
+            'todayStartTime' => $todayStartTime,
+            'todayEndTime' => $todayEndTime,
+            'TodayFormattedDutyTime' => $TodayformattedDutyTime,
+            'isonLeave' => $isonLeave,
+            'EmployeeDayOff' => $EmployeeDayOff,
+            'TodayformattedDutyBreakTime' => $TodayformattedDutyBreakTime,
+            'todayShiftFormattedTime' => $todayShiftFormattedTime,
+        ];
         // Last Four Week Duties Data Fetch Here
 
         $today = Carbon::today();
@@ -3897,6 +3955,7 @@ class StaffController extends Controller
                 "todayStartTime",
                 "todayEndTime",
                 "TodayformattedDutyTime",
+                'TodayformattedDutyBreakTime',
                 "todayDuties",
                 "isonLeave",
                 "EmployeeDayOff",
