@@ -956,6 +956,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr/profileview/{id}/{source?}', [StaffController::class, 'profiles'])->name('profile.user');
             Route::post('/hr/profileview/customRangeDuties', [StaffController::class, 'ProfileCustomRangeDuties'])->name('profile.CustomRangeDuties');
+            Route::post('/hr/profileview/monthlyDuties', [StaffController::class, 'ProfileMonthlyDuties'])->name('profile.monthlyDuties');
 
             Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
             Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);

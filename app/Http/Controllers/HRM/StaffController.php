@@ -3719,11 +3719,11 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
-        $todaytotalPeriodHours = $todayStartTime->floatDiffInHours($todayEndTime);
+        $todaytotalPeriodHours = $todayStartTime &&  $todayEndTime ? $todayStartTime->floatDiffInHours($todayEndTime) : 0;
         $TodaytotalDutyMinutes = 0;
 
         $TodaytotalDutyBreakMinutes = 0;
-        $TodayBreak = $todayDuties->where('is_break', 0)->first();
+        $TodayBreak = $todayDuties->where('is_break', 1)->first();
 
         if ($TodayBreak) {
             $start = Carbon::parse($TodayBreak->time_in);
@@ -3746,7 +3746,7 @@ class StaffController extends Controller
 
         $TodaydutyBreakHours = floor($TodaytotalDutyBreakMinutes / 60);
         $TodaydutyBreakMinutes = $TodaytotalDutyBreakMinutes % 60;
-        $TodayformattedDutyBreakTime = ($TodaydutyBreakHours ? $TodaydutyBreakMinutes . 'h ' : '') . ($TodaydutyBreakMinutes ? $dutyBreakMinutes . 'min' : '');
+        $TodayformattedDutyBreakTime = ($TodaydutyBreakHours ? $TodaydutyBreakMinutes . 'h ' : '') . ($TodaydutyBreakMinutes ? $TodaydutyBreakMinutes . 'min' : '');
 
         $todayShiftHours = floor($todaytotalPeriodHours);
         $todayShiftMinutes = round(($todaytotalPeriodHours - $todayShiftHours) * 60);
@@ -3759,123 +3759,12 @@ class StaffController extends Controller
             'todayStartTime' => $todayStartTime,
             'todayEndTime' => $todayEndTime,
             'TodayFormattedDutyTime' => $TodayformattedDutyTime,
-            'isonLeave' => $isonLeave,
+            'isOnLeave' => $isonLeave,
             'EmployeeDayOff' => $EmployeeDayOff,
-            'TodayformattedDutyBreakTime' => $TodayformattedDutyBreakTime,
+            'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
             'todayShiftFormattedTime' => $todayShiftFormattedTime,
         ];
-        // Last Four Week Duties Data Fetch Here
 
-        $today = Carbon::today();
-
-        $weeksData = [];
-
-        // dd(RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->from,RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->to);
-
-
-        // Get data for each week
-        for ($i = 0; $i < 5; $i++) {
-            $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
-            $weekEnd = $weekStart->copy()->endOfWeek();
-
-            $weekData = [
-                'week_number' => $weekStart->weekOfYear,
-                'start_date' => $weekStart->format('Y-m-d'),
-                'end_date' => $weekEnd->format('Y-m-d'),
-                'days' => []
-            ];
-
-            // Get data for each day of the week
-            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
-                $dayName = $date->format('l');
-                $dateStr = $date->format('Y-m-d');
-
-                // Get duties for the day
-                $duties = RosterServiceClient::query()
-                    ->where('employee_id', $employee->id)
-                    ->where('is_active', 1)
-                    ->whereDate('date', $dateStr)
-                    ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->orderBy('time_in', 'asc')
-                    ->get();
-
-
-                $EmployeeBreaks = StaffBreak::query()
-                    ->where('employee_id', $employee->id)
-                    ->whereDate('date', $dateStr)
-                    ->get();
-
-
-                $totalBreakMinutes = 0;
-
-                foreach ($EmployeeBreaks as $break) {
-                    if ($break->from && $break->to) {
-                        $start = Carbon::parse($break->from);
-                        $end = Carbon::parse($break->to);
-                        $totalBreakMinutes += $end->diffInMinutes($start);
-                    }
-                }
-
-                // Calculate final hours and minutes
-                $breakHours = floor($totalBreakMinutes / 60);
-                $breakMinutes = $totalBreakMinutes % 60;
-
-
-
-
-
-                // Check leave for the day
-                $onLeave = Leave::where('employee_id', $employee->id)
-                    ->whereDate('start_date', '<=', $dateStr)
-                    ->whereDate('end_date', '>=', $dateStr)
-                    ->where('status', 'Approved')
-                    ->exists();
-
-                // Check not availability for the day
-                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-                    ->whereJsonContains('off_days', $dayName)
-                    ->exists();
-
-
-                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
-                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
-                $totalPeriodHours = 0;
-                $start = Carbon::parse($StartTime);
-                $end = Carbon::parse($EndTime);
-                $totalPeriodHours = $start->floatDiffInHours($end);
-
-                $totalDutyMinutes = 0;
-                foreach ($duties as $duty) {
-                    if ($duty->time_in && $duty->time_out) {
-                        $start = Carbon::parse($duty->time_in);
-                        $end = Carbon::parse($duty->time_out);
-                        $totalDutyMinutes += $end->diffInMinutes($start);
-                    }
-                }
-                $dutyHours = floor($totalDutyMinutes / 60);
-                $dutyMinutes = $totalDutyMinutes % 60;
-                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
-
-                $weekData['days'][] = [
-                    'date' => $dateStr,
-                    'day_name' => $date->format('D'),
-                    'breakHours' => $breakHours,
-                    'breakMinutes' => $breakMinutes,
-                    'dd' => $totalBreakMinutes,
-                    'duties' => $duties,
-                    'on_leave' => $onLeave,
-                    'StartTime' => $StartTime,
-                    'EndTime' => $EndTime,
-                    'is_day_off' => $WeekEmployeeDayOff,
-                    'total_duty_hours' => $formattedDutyTime,
-                    'total_period_hours' => number_format($totalPeriodHours, 2),
-                    'has_duties' => $duties->isNotEmpty()
-                ];
-            }
-
-
-            $weeksData[] = $weekData;
-        }
 
         $genders = Gender::where('deleted_at', null)->get();
 
@@ -3942,7 +3831,6 @@ class StaffController extends Controller
                 'branches',
                 'departments',
                 'designations',
-
                 'leavetypes',
                 'day_off',
                 'handlingairports',
@@ -3951,15 +3839,7 @@ class StaffController extends Controller
                 'edit_user_id',
                 'role',
                 'EmployeeId',
-                "todayDate",
-                "todayStartTime",
-                "todayEndTime",
-                "TodayformattedDutyTime",
-                'TodayformattedDutyBreakTime',
-                "todayDuties",
-                "isonLeave",
-                "EmployeeDayOff",
-                "weeksData",
+                'TodayDutiesRecord',
                 'shift',
                 'BidExist',
                 "services",
@@ -3974,6 +3854,175 @@ class StaffController extends Controller
             //
 
         ));
+    }
+
+    public function ProfileMonthlyDuties(Request $request)
+    {
+        // Last Four Week Duties Data Fetch Here
+
+        $employee_id = $request->employeeId;
+        $today = Carbon::today();
+        $services = Service::orderBy('name', 'asc')->get();
+        $weeksData = [];
+        // Get data for each week
+        for ($i = 0; $i < 5; $i++) {
+            $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
+            $weekEnd = $weekStart->copy()->endOfWeek();
+
+            $weekData = [
+                'week_number' => $weekStart->weekOfYear,
+                'start_date' => $weekStart->format('Y-m-d'),
+                'end_date' => $weekEnd->format('Y-m-d'),
+                'days' => []
+            ];
+
+            // Get data for each day of the week
+            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
+                $dayName = $date->format('l');
+                $dateStr = $date->format('Y-m-d');
+
+                // Get duties for the day
+                $duties = RosterServiceClient::query()
+                    ->where('employee_id', $employee_id)
+                    ->where('is_active', 1)
+                    ->whereDate('date', $dateStr)
+                    ->with(['rosterService.flight', 'rosterService.slaService'])
+                    ->orderBy('time_in', 'asc')
+                    ->get();
+
+                $RosterServicesEvent = RosterServiceEvent::select(
+                    'roster_service_events.id as event_id',
+                    'roster_service_events.roster_id',
+                    'roster_service_events.employee_id',
+                    'roster_service_events.abbr',
+                    'roster_service_events.type',
+                    'roster_service_events.sla_time_in',
+                    'roster_service_events.sla_time_out',
+                    'roster_service_events.time_in',
+                    'roster_service_events.time_out',
+                    'roster_service_events.terminal_name',
+                    DB::raw(
+                        '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+                    )
+                )->whereDate('time_in', $dateStr)
+                    ->where('roster_service_events.employee_id', $employee_id)
+                    ->orderBy('roster_service_events.time_in')
+                    ->get();
+
+
+                $duties = $duties->concat($RosterServicesEvent)->sortBy('time_in')->values();
+
+
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee_id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+
+                // Check leave for the day
+                $onLeave = Leave::where('employee_id', $employee_id)
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->where('status', 'Approved')
+                    ->exists();
+
+                // Check not availability for the day
+                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee_id)
+                    ->whereJsonContains('off_days', $dayName)
+                    ->exists();
+
+
+                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
+                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalPeriodHours = $start && $end ?  $start->floatDiffInHours($end) : 0;
+
+                $totalDutyMinutes = 0;
+                $totalDutyBreakMinutes = 0;
+                $Break = $duties->where('is_break', 1)->first();
+
+                if ($Break) {
+                    $start = Carbon::parse($Break->time_in);
+                    $end = Carbon::parse($Break->time_out);
+                    $totalDutyBreakMinutes += $end->diffInMinutes($start);
+                }
+
+
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
+
+                $shiftHours = floor($totalPeriodHours);
+                $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
+                $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
+
+
+                $dutyBreakHours = floor($totalDutyBreakMinutes / 60);
+                $dutyBreakMinutes = $totalDutyBreakMinutes % 60;
+                $formattedDutyBreakTime = ($dutyBreakHours ? $dutyBreakHours . 'h ' : '') . ($dutyBreakMinutes ? $dutyBreakMinutes . 'min' : '');
+
+
+                $weekData['days'][] = [
+                    'date' => $dateStr,
+                    'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'dd' => $totalBreakMinutes,
+                    'duties' => $duties,
+                    'on_leave' => $onLeave,
+                    'StartTime' => $StartTime,
+                    'EndTime' => $EndTime,
+                    'is_day_off' => $WeekEmployeeDayOff,
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
+                    'shiftFormattedTime' => $shiftFormattedTime,
+                    'formattedDutyBreakTime' => $formattedDutyBreakTime,
+                    'has_duties' => $duties->isNotEmpty()
+                ];
+            }
+
+
+            $weeksData[] = $weekData;
+        }
+
+        $view = view('pages.apps.hr-module.staff-list.profile.duties.partial.monthly-roster', compact('weeksData', 'employee_id', 'services'))->render();
+
+
+        return response()->json([
+            'status' => true,
+            'view' => $view,
+        ]);
     }
 
     public function ProfileCustomRangeDuties(Request $request)
@@ -4100,11 +4149,11 @@ class StaffController extends Controller
                 $totalPeriodHours = 0;
                 $start = Carbon::parse($StartTime);
                 $end = Carbon::parse($EndTime);
-                $totalPeriodHours = $start->floatDiffInHours($end);
+               $totalPeriodHours = $start && $end ?  $start->floatDiffInHours($end) : 0;
 
                 $totalDutyMinutes = 0;
                 $totalDutyBreakMinutes = 0;
-                $Break = $duties->where('is_break', 0)->first();
+                $Break = $duties->where('is_break', 1)->first();
 
                 if ($Break) {
                     $start = Carbon::parse($Break->time_in);

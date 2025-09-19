@@ -208,13 +208,16 @@
                         @else
                             @php
 
+                                $turnaround_service = null;
+                                $departure_service = null;
+                                $arrival_service = null;
                                 // Get Condition Data
                                 $condition_id = $duty->condition_id;
                                 $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                                 if ($condition) {
                                     $condition_name = $condition->abbr;
                                 } else {
-                                    $condition_name = 'Office Duty';
+                                    $condition_name = '-';
                                 }
 
                                 $cardClass = '';
@@ -318,7 +321,7 @@
                                                 @if ($duty->roster_type_id == 1)
                                                     {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}
                                                 @elseif($duty->roster_type_id == 2)
-                                                    {{ $condition_name != '-' ? $condition_name : $service_abbr }}
+                                                    {{ $condition_name != '-' ? $condition_name : (($condition_name == '-' && $service_abbr == '-') ? 'Office Duty' : $service_abbr) }}
                                                 @endif
                                             </p>
                                             <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}"
@@ -347,14 +350,12 @@
                                             class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                             data-bs-toggle="modal" data-bs-target="#inputTime"
                                             data-roster-id="{{ $duty->id }}"
-                                            @if ($duty->roster_type_id == 1) 
-                                            data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
+                                            @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
                                             data-services-color="{{ $Color ? $Color : '' }}"
                                             data-terminal="{{ $terminal_name }}"
                                             @elseif($duty->roster_type_id == 2)
                                             data-condition-name="{{ $condition_name }}"
-                                            data-services-name="{{ $service_abbr }}" 
-                                            @endif
+                                            data-services-name="{{ $service_abbr }}" @endif
                                             data-roster-type="{{ $duty->roster_type_id }}"
                                             data-planned-start="{{ $duty->time_in }}"
                                             data-service="{{ $slaService }}"
