@@ -70,6 +70,7 @@ use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Models\Gender;
 use App\Models\Module;
+use App\Models\RosterServiceEvent;
 use App\Services\EmployeePermissionService;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -3822,7 +3823,7 @@ class StaffController extends Controller
 
         $ExcludeStaffAirportIds = [];
 
-        $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
+        $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 1)
@@ -3831,7 +3832,7 @@ class StaffController extends Controller
 
         $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();
 
-        $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
+        $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 2)
@@ -3841,7 +3842,7 @@ class StaffController extends Controller
         $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();
 
 
-        $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee','airport', 'airline')
+        $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
             ->where('priority_level', 3)
@@ -3974,6 +3975,36 @@ class StaffController extends Controller
                     ->orderBy('time_in', 'asc')
                     ->get();
 
+
+
+                $RosterServicesEvent = RosterServiceEvent::select(
+                    'roster_service_events.id as event_id',
+                    'roster_service_events.roster_id',
+                    'roster_service_events.employee_id',
+                    'roster_service_events.abbr',
+                    'roster_service_events.type',
+                    'roster_service_events.sla_time_in',
+                    'roster_service_events.sla_time_out',
+                    'roster_service_events.time_in',
+                    'roster_service_events.time_out',
+                    'roster_service_events.terminal_name',
+                    DB::raw(
+                        '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+                    )
+                )->whereDate('time_in', $dateStr)
+                    ->where('roster_service_events.employee_id', $employee->id)
+                    ->orderBy('roster_service_events.time_in')
+                    ->get();
+
+
+                $duties = $duties->concat($RosterServicesEvent)->sortBy('time_in')->values();
+
+
                 $EmployeeBreaks = StaffBreak::query()
                     ->where('employee_id', $employee->id)
                     ->whereDate('date', $dateStr)
@@ -4013,7 +4044,16 @@ class StaffController extends Controller
                 $totalPeriodHours = $start->floatDiffInHours($end);
 
                 $totalDutyMinutes = 0;
-                foreach ($duties as $duty) {
+                $totalDutyBreakMinutes = 0;
+                $Break = $duties->where('is_break', 0)->first();
+
+                if ($Break) {
+                    $start = Carbon::parse($Break->time_in);
+                    $end = Carbon::parse($Break->time_out);
+                    $totalDutyBreakMinutes += $end->diffInMinutes($start);
+                }
+
+                foreach ($duties->where('is_break', 0) as $duty) {
                     if ($duty->time_in && $duty->time_out) {
                         $start = Carbon::parse($duty->time_in);
                         $end = Carbon::parse($duty->time_out);
@@ -4023,6 +4063,14 @@ class StaffController extends Controller
                 $dutyHours = floor($totalDutyMinutes / 60);
                 $dutyMinutes = $totalDutyMinutes % 60;
                 $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
+
+                $shiftHours = floor($totalPeriodHours);
+                $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
+                $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
+
+                $dutyBreakHours = floor($totalDutyBreakMinutes / 60);
+                $dutyBreakMinutes = $totalDutyBreakMinutes % 60;
+                $formattedDutyBreakTime = ($dutyBreakHours ? $dutyBreakHours . 'h ' : '') . ($dutyBreakMinutes ? $dutyBreakMinutes . 'min' : '');
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -4036,6 +4084,8 @@ class StaffController extends Controller
                     'is_day_off' => $isDayOff,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
+                    'shiftFormattedTime' => $shiftFormattedTime,
+                    'formattedDutyBreakTime' => $formattedDutyBreakTime,
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }

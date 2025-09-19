@@ -523,10 +523,10 @@
             @elseif($todayDuties->isNotEmpty())
                 <!-- Timeline of Duties and Off Periods -->
                 @foreach ($todayDuties as $duty)
-                    @php
-                        $roster_id = $duty->roster_id;
-                        $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
-
+                   @if ()
+                       
+                   @else
+                   @php
                         // Get Condition Data
                         $condition_id = $duty->condition_id;
                         $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
@@ -540,10 +540,7 @@
                         $ActualTimeIn = $duty->actual_time_in;
                         $ActualTimeOut = $duty->actual_time_out;
 
-                        $sla_id = $duty->sla_id;
-                        $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
                         $service_abbr = $duty->airlineSla?->services ? $duty->airlineSla?->services?->abbr : '-';
-
                         $rosterService = $duty->rosterService;
                         $slaService = $rosterService ? $rosterService->slaService : null;
 
@@ -553,10 +550,11 @@
                                 $slaService->airline_sla_id,
                             )->first();
                             $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
-                             $Color = !$duty->is_training 
-                                    ? ($DutyService && $DutyService->color ? $DutyService->color : '') 
-                                    : '#ff8ca0';
-                            $cardClass = $slaService->abbr;
+                            $Color = !$duty->is_training
+                                ? ($DutyService && $DutyService->color
+                                    ? $DutyService->color
+                                    : '')
+                                : '#ff8ca0';
                             $cardClass = $slaService->abbr;
                             $turnaround_service = $slaService->turnaround_service ?? null;
                             $departure_service = $slaService->departure_service ?? null;
@@ -567,23 +565,8 @@
 
                         if ($flight) {
                             $flight_info = $flight->flight_info;
-                            $departureAirport = \App\Models\HRM\Airport::where(
-                                'id',
-                                $flight->departure_airport_id,
-                            )->first();
-                            $arrivalAirport = \App\Models\HRM\Airport::where(
-                                'id',
-                                $flight->arrival_airport_id,
-                            )->first();
-
-                            // Show Airline which is assigned to the Flight
-                            $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                            $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
                         } else {
                             $flight_info = '';
-                            $departureAirport = 'N/A';
-                            $arrivalAirport = 'N/A';
-                            $airline_icao_codes_str = '-';
                         }
 
                         if ($ActualTimeIn !== null && $ActualTimeOut !== null) {
@@ -623,13 +606,13 @@
                                 <div
                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
                                     <div class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
-                                        @if ($slaService && $slaService->turnaround_service == 1)
+                                        @if ($turnaround_service && $turnaround_service == 1)
                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}</p>
-                                        @elseif($slaService && $slaService->departure_service == 1)
+                                        @elseif($departure_service && $departure_service == 1)
                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}</p>
-                                        @elseif ($slaService && $slaService->arrival_service == 1)
+                                        @elseif ($arrival_service && $arrival_service == 1)
                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}</p>
                                         @endif
@@ -666,24 +649,25 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
-                                          data-services-color="{{ $Color ? $Color : '' }}"
-                                          data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                          data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                          data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                       @if ($duty->roster_type_id == 1) 
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}"
+                                        data-services-color="{{ $Color ? $Color : '' }}"
+                                        data-terminal="{{ $terminal_name }}"
                                        @elseif($duty->roster_type_id == 2)
-                                          data-condition-name="{{ $condition_name }}"
-                                          data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                        data-condition-name="{{ $condition_name }}"
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                       @endif
                                         data-roster-type="{{ $duty->roster_type_id }}"
-                                        data-planned-start="{{ $duty->time_in }}" data-roster="{{ $roster }}"
-                                        data-service="{{ $slaService }}" data-planned-end="{{ $duty->time_out }}">Mark
+                                        data-planned-start="{{ $duty->time_in }}" 
+                                        data-service="{{ $slaService }}"
+                                        data-planned-end="{{ $duty->time_out }}">Mark
                                         Duty</button>
                                 @endif
                             @endcan
-
-
                         </div>
                     </div>
+                   @endif
+                    
                 @endforeach
             @else
                 <!-- Unassigned Card -->
@@ -1621,6 +1605,9 @@
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
+                        document.getElementById('duties-plane-loader').style.display =
+                            'none';
+
 
                     }
                 })
@@ -1692,17 +1679,13 @@
             $(document).on('click', '.MarkedDutyButton', function() {
                 // Get data from the clicked row
                 let rosterId = $(this).data('roster-id');
-                let serviceName = $(this).data('service-name');
                 let serviceColor = $(this).data('services-color');
-                let flightInfo = $(this).data('flight-info');
-                let departureAirport = $(this).data('departure-airport');
-                let arrivalAirport = $(this).data('arrival-airport');
+                let terminal = $(this).data('terminal');
                 let plannedStart = $(this).data('planned-start');
                 let plannedEnd = $(this).data('planned-end');
                 let conditionName = $(this).data('condition-name');
                 let rosterType = $(this).data('roster-type');
-                let servesName = $(this).data('services-name');
-                let roster = $(this).data('roster');
+                let serviceName = $(this).data('services-name');
                 let serviceData = $(this).data('service');
 
 
@@ -1727,17 +1710,15 @@
                             style="padding:0.25rem 0.5rem !important; background-color:${serviceColor};"">
                             <span class="d-flex">
                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7" style="margin-top:2px">${flightTypeData}</span>
-                                <span class="ms-1">T-1</span>
+                                <span class="ms-1">${terminal}</span>
                             </span>
 
-                            <span>${servesName}</span>
+                            <span>${serviceName}</span>
                         </div>`
                 } else if (rosterType == 2) {
 
                     ModalTitle = `<div class="officeDuties py-1 px-2 text-dark text-center rounded d-flex justify-content-start w-150px">
-
-
-                            <span>${conditionName}</span>
+                            <span>${conditionName != '-' ? conditionName : serviceName}</span>
                         </div>`
                 }
 
@@ -1816,7 +1797,6 @@
 
 
             });
-
 
         })
     </script>
