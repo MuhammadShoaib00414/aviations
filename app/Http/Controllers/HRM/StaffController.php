@@ -3719,7 +3719,7 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
-        $todaytotalPeriodHours = $todayStartTime &&  $todayEndTime ? $todayStartTime->floatDiffInHours($todayEndTime) : 0;
+        $todaytotalPeriodHours = $todayStartTime &&  $todayEndTime ? Carbon::parse($todayStartTime)->floatDiffInHours(Carbon::parse($todayEndTime)) : 0;
         $TodaytotalDutyMinutes = 0;
 
         $TodaytotalDutyBreakMinutes = 0;
@@ -4149,7 +4149,7 @@ class StaffController extends Controller
                 $totalPeriodHours = 0;
                 $start = Carbon::parse($StartTime);
                 $end = Carbon::parse($EndTime);
-               $totalPeriodHours = $start && $end ?  $start->floatDiffInHours($end) : 0;
+                $totalPeriodHours = $start && $end ?  $start->floatDiffInHours($end) : 0;
 
                 $totalDutyMinutes = 0;
                 $totalDutyBreakMinutes = 0;
@@ -5797,6 +5797,33 @@ class StaffController extends Controller
             ->orderBy('time_in', 'asc')
             ->get();
 
+        $TodayRosterServicesEvent = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw(
+                '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+            )
+        )->whereDate('time_in', $todayDate)
+            ->where('roster_service_events.employee_id', $employee->id)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+
+        $todayDuties = $todayDuties->concat($TodayRosterServicesEvent)->sortBy('time_in')->values();
+
 
         $isonLeave = Leave::where('employee_id', $employee->id)
             ->whereDate('start_date', '<=', $todayDate)
@@ -5816,9 +5843,19 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
+        $todaytotalPeriodHours = $todayStartTime &&  $todayEndTime ? Carbon::parse($todayStartTime)->floatDiffInHours(Carbon::parse($todayEndTime)) : 0;
         $TodaytotalDutyMinutes = 0;
 
-        foreach ($todayDuties as $duty) {
+        $TodaytotalDutyBreakMinutes = 0;
+        $TodayBreak = $todayDuties->where('is_break', 1)->first();
+
+        if ($TodayBreak) {
+            $start = Carbon::parse($TodayBreak->time_in);
+            $end = Carbon::parse($TodayBreak->time_out);
+            $TodaytotalDutyBreakMinutes += $end->diffInMinutes($start);
+        }
+
+        foreach ($todayDuties->where('is_break', 0) as $duty) {
             if ($duty->time_in && $duty->time_out) {
                 $start = Carbon::parse($duty->time_in);
                 $end = Carbon::parse($duty->time_out);
@@ -5830,6 +5867,26 @@ class StaffController extends Controller
         $TodaydutyMinutes = $TodaytotalDutyMinutes % 60;
         $TodayformattedDutyTime = ($TodaydutyHours ? $TodaydutyHours . 'h ' : '') . ($TodaydutyMinutes ? $TodaydutyMinutes . 'min' : '');
 
+        $TodaydutyBreakHours = floor($TodaytotalDutyBreakMinutes / 60);
+        $TodaydutyBreakMinutes = $TodaytotalDutyBreakMinutes % 60;
+        $TodayformattedDutyBreakTime = ($TodaydutyBreakHours ? $TodaydutyBreakMinutes . 'h ' : '') . ($TodaydutyBreakMinutes ? $TodaydutyBreakMinutes . 'min' : '');
+
+        $todayShiftHours = floor($todaytotalPeriodHours);
+        $todayShiftMinutes = round(($todaytotalPeriodHours - $todayShiftHours) * 60);
+        $todayShiftFormattedTime = ($todayShiftHours ? $todayShiftHours . ' hr ' : '') . ($todayShiftMinutes ? $todayShiftMinutes . ' min' : '');
+
+
+        $TodayDutiesRecord = [
+            'todayDuties' => $todayDuties,
+            'todayDate' => $todayDate,
+            'todayStartTime' => $todayStartTime,
+            'todayEndTime' => $todayEndTime,
+            'TodayFormattedDutyTime' => $TodayformattedDutyTime,
+            'isOnLeave' => $isonLeave,
+            'EmployeeDayOff' => $EmployeeDayOff,
+            'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
+            'todayShiftFormattedTime' => $todayShiftFormattedTime,
+        ];
 
         // Last Four Week Duties Data Fetch Here
 
@@ -5865,6 +5922,34 @@ class StaffController extends Controller
                     ->with(['rosterService.flight', 'rosterService.slaService'])
                     ->orderBy('time_in', 'asc')
                     ->get();
+
+                $RosterServicesEvent = RosterServiceEvent::select(
+                    'roster_service_events.id as event_id',
+                    'roster_service_events.roster_id',
+                    'roster_service_events.employee_id',
+                    'roster_service_events.abbr',
+                    'roster_service_events.type',
+                    'roster_service_events.sla_time_in',
+                    'roster_service_events.sla_time_out',
+                    'roster_service_events.time_in',
+                    'roster_service_events.time_out',
+                    'roster_service_events.terminal_name',
+                    DB::raw(
+                        '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+                    )
+                )->whereDate('time_in', $dateStr)
+                    ->where('roster_service_events.employee_id', $employee->id)
+                    ->orderBy('roster_service_events.time_in')
+                    ->get();
+
+
+                $duties = $duties->concat($RosterServicesEvent)->sortBy('time_in')->values();
+
 
 
                 $EmployeeBreaks = StaffBreak::query()
@@ -5914,6 +5999,15 @@ class StaffController extends Controller
                 $totalPeriodHours = $start->floatDiffInHours($end);
 
                 $totalDutyMinutes = 0;
+                $totalDutyBreakMinutes = 0;
+                $Break = $duties->where('is_break', 1)->first();
+
+                if ($Break) {
+                    $start = Carbon::parse($Break->time_in);
+                    $end = Carbon::parse($Break->time_out);
+                    $totalDutyBreakMinutes += $end->diffInMinutes($start);
+                }
+
                 foreach ($duties as $duty) {
                     if ($duty->time_in && $duty->time_out) {
                         $start = Carbon::parse($duty->time_in);
@@ -5925,6 +6019,16 @@ class StaffController extends Controller
                 $dutyHours = floor($totalDutyMinutes / 60);
                 $dutyMinutes = $totalDutyMinutes % 60;
                 $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
+
+                $shiftHours = floor($totalPeriodHours);
+                $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
+                $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
+
+
+                $dutyBreakHours = floor($totalDutyBreakMinutes / 60);
+                $dutyBreakMinutes = $totalDutyBreakMinutes % 60;
+                $formattedDutyBreakTime = ($dutyBreakHours ? $dutyBreakHours . 'h ' : '') . ($dutyBreakMinutes ? $dutyBreakMinutes . 'min' : '');
+
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -5939,6 +6043,8 @@ class StaffController extends Controller
                     'is_day_off' => $WeekEmployeeDayOff,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
+                    'shiftFormattedTime' => $shiftFormattedTime,
+                    'formattedDutyBreakTime' => $formattedDutyBreakTime,
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }
@@ -5947,7 +6053,7 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
-        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", 'TodayformattedDutyTime', "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData", "services"));
+        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "TodayDutiesRecord", "weeksData", "services"));
     }
 
     public function CustomRangeDuties(Request $request)
