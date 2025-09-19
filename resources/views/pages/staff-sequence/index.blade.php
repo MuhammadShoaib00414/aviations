@@ -653,74 +653,68 @@
             $.contextMenu({
                 selector: '.context-menu-one',
                 build: function($triggerElement, e) {
-                    const isBreak = $triggerElement.attr('data-is_break') === "1";
+                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
 
-                    const items = {
-                        "view": {
-                            name: "View All SLA",
-                            icon: "paste"
-                        },
-                        ...(!isTraining ? {
-                            "duplicate": {
-                                name: "Add New SLA",
-                                icon: "add"
-                            },
-                        } : {}),
+                    const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
-                        ...(!isTraining ? {
-                            "training": {
-                                name: "Add Training SLA",
-                                icon: "add"
-                            },
-                        } : {}),
-
-
-                        ...(isBreak ? {
-                            "remove_break": {
-                                name: "Remove Break",
+                    let items;
+                    if (shift_type) {
+                        // Only show Remove Duty when shift_type is 1
+                        items = {
+                            "remove": {
+                                name: "Remove Duty",
                                 icon: "delete"
                             }
-                        } : {
-                            "break": {
-                                name: "Add Break",
-                                icon: "add"
-                            }
-                        }),
+                        };
+                    } else {
+                        // Show all as before
+                        items = {
+                            "view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            },
 
-                        ...(isTerminal ? {
-                            "remove_terminal": {
-                                name: "Remove Terminal",
+                            ...(!isTraining ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            ...(!isTraining ? {
+                                "training": {
+                                    name: "Add Training SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            "remove": {
+                                name: "Remove Duty",
                                 icon: "delete"
-                            }
-                        } : {
-                            "terminal": {
-                                name: "Add Terminal Gap",
+                            },
+                            "assign-line": {
+                                name: "Assign Line",
                                 icon: "add"
+                            },
+                            "sla-detail": {
+                                name: "Details",
+                                icon: "add"
+                            },
+                            "cut": {
+                                name: "Cut",
+                                icon: "copy"
+                            },
+                            "clear": {
+                                name: "Clear",
+                                icon: "copy"
+                            },
+                            "paste": {
+                                name: "Paste",
+                                icon: "copy"
                             }
-                        }),
-
-                        "swap": {
-                            name: "Swap Row",
-                            icon: "add"
-                        },
-                        "add": {
-                            name: "Add New",
-                            icon: "paste"
-                        },
-                        "cut": {
-                            name: "Cut",
-                            icon: "copy"
-                        },
-                        "clear": {
-                            name: "Clear",
-                            icon: "copy"
-                        },
-                        "paste": {
-                            name: "Paste",
-                            icon: "copy"
-                        }
+                        }
                     };
 
                     return {
@@ -731,8 +725,9 @@
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
                             let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
+                            
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
-                            console.log(isBreak);
+                            // console.log(isBreak);
 
                             if (key === "view") {
                                 let airline_id = $(this).attr('data-airline_id');
@@ -1464,49 +1459,63 @@
                 selector: '.context-menu-three',
                 build: function($triggerElement, e) {
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
-                    const items = {
-                        "view": {
-                            name: "View All SLA",
-                            icon: "paste"
-                        },
+                    const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
-                        ...(!isTraining ? {
-                            "duplicate": {
-                                name: "Add New SLA",
+                    let items;
+                    if (shift_type) {
+                        // Only show Remove Duty when shift_type is 1
+                        items = {
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            }
+                        };
+                    } else {
+                        // Show all as before
+                        items = {
+                            "view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            },
+
+                            ...(!isTraining ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            ...(!isTraining ? {
+                                "training": {
+                                    name: "Add Training SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            },
+                            "assign-line": {
+                                name: "Assign Line",
                                 icon: "add"
                             },
-                        } : {}),
-
-                        ...(!isTraining ? {
-                            "training": {
-                                name: "Add Training SLA",
+                            "sla-detail": {
+                                name: "Details",
                                 icon: "add"
                             },
-                        } : {}),
-
-                        "remove": {
-                            name: "Remove Duty",
-                            icon: "delete"
-                        },
-                        "assign-line": {
-                            name: "Assign Line",
-                            icon: "add"
-                        },
-                        "sla-detail": {
-                            name: "Details",
-                            icon: "add"
-                        },
-                        "cut": {
-                            name: "Cut",
-                            icon: "copy"
-                        },
-                        "clear": {
-                            name: "Clear",
-                            icon: "copy"
-                        },
-                        "paste": {
-                            name: "Paste",
-                            icon: "copy"
+                            "cut": {
+                                name: "Cut",
+                                icon: "copy"
+                            },
+                            "clear": {
+                                name: "Clear",
+                                icon: "copy"
+                            },
+                            "paste": {
+                                name: "Paste",
+                                icon: "copy"
+                            }
                         }
                     }
 

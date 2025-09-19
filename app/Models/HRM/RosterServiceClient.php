@@ -30,6 +30,8 @@ class RosterServiceClient extends Model
         'time_in',
         'time_out',
         'is_active',
+        'is_travel',
+        'terminal_name',
         'is_break',
         'is_training',
         'actual_time_in',
