@@ -1526,8 +1526,16 @@ class RosterController extends Controller
             //         RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
             //     }
             // }
-            RosterServiceClient::whereDate('date', $date)->where('airport_id', $airport_id)->where('roster_type_id', 1)->update(['is_active' => 0]);
-            RosterServiceClient::whereDate('date', $date)->where('airport_id', $airport_id)->where('roster_type_id', 2)->where('shift_type', 1)->update(['is_active' => 0]);
+            RosterServiceClient::whereDate('date', $date)
+                ->where('airport_id', $airport_id)
+                ->where(function($query) {
+                    $query->where('roster_type_id', 1)
+                          ->orWhere(function($q) {
+                              $q->where('roster_type_id', 2)
+                                ->where('shift_type', 1);
+                          });
+                })
+                ->update(['is_active' => 0]);
 
 
             // $staffSequences = StaffSequence::where('airport_id', $airport_id)
