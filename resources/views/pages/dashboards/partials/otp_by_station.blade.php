@@ -5,9 +5,9 @@
         <h3 class="d-flex align-items-start justify-content-between w-100">
             <div>
                 <p class="card-label fw-bold text-dark me-0 fs-xxl-4 fs-lg-6 mb-0">OTP By Station</p>
-                <p class="text-gray-400 mt-1 fw-semibold fs-7 mb-0" id="totalFlightsByStation"> </p>
+                <p class="text-gray-600 mt-1 fw-semibold fs-7 mb-0" id="totalFlightsByStation"> </p>
             </div>
-            <span class="text-gray-500 mt-1 fw-semibold fs-7" id="flightDateRange"></span>
+            <span class=" text-gray-600 mt-1 fw-semibold fs-7" id="flightDateRange"></span>
         </h3>
         <!--end::Title-->
     </div>

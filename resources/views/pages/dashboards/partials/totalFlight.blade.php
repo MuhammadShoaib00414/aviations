@@ -3,7 +3,7 @@
     <div class="card-header px-5 pt-1">
         <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
             <p class="card-label fw-bold text-gray-900 mb-0">Total Flights</p>
-            <p class="text-gray-500 mt-1 fw-semibold fs-7"> {{ $startDate->format('d M Y') }}
+            <p class=" text-gray-600 mt-1 fw-semibold fs-7"> {{ $startDate->format('d M Y') }}
                 - {{ $endDate->format('d M Y') }}</p>
         </h3>
         <div class="card-label fw-bold text-dark me-0 d-flex align-items-center justify-content-end w-100">
@@ -34,10 +34,10 @@
     <div class="tab-content">
         <div class="tab-pane fade show active" id="departure-flightpane">
             <div class="d-flex justify-content-end px-5">
-                <p class="h-15px mb-0 w-85px fw-bold me-6 fs-7 text-gray-400 text-center">
+                <p class="h-15px mb-0 w-85px fw-bold me-6 fs-7 text-gray-600 text-center">
                     {{ $departureTotal }} Flights
                 </p>
-                <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-400">
+                <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-600">
                 </p>
             </div>
             <div class="card-body pt-0 px-3">
@@ -174,9 +174,9 @@
         </div>
         <div class="tab-pane fade" id="arrival-flightpane">
             <div class="d-flex justify-content-end px-5">
-                <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-400 text-center">
+                <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-600 text-center">
                 </p>
-                <p class="h-15px mb-0 fw-bold w-75px text-end mx-2 fs-7 text-gray-400">
+                <p class="h-15px mb-0 fw-bold w-75px text-end mx-2 fs-7 text-gray-600">
                     {{ $arrivalTotal }} Flights
                 </p>
             </div>

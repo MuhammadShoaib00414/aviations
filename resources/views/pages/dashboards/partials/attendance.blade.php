@@ -3,7 +3,7 @@
     <div class="card-header px-5 align-items-center min-h-35px">
         <!--begin::Title-->
         <h3 class="card-title text-gray-800 fw-bold fs-xxl-4 fs-lg-6 my-0">Attendence</h3>
-        <p class="text-muted fw-semibold mt-2 mb-0 fs-7">
+        <p class="text-gray-600 fw-semibold mt-2 mb-0 fs-7">
             {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
         </p>
 
@@ -80,7 +80,7 @@
                     <!-- Display message if no records are available -->
                     <tr>
                         <td colspan="4" class="text-center">
-                            <span class="text-muted text-center fs-6">No records available</span>
+                            <span class="text-gray-600 text-center fs-6">No records available</span>
                         </td>
                     </tr>
                 @endif

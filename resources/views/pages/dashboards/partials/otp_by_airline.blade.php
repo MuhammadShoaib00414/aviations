@@ -3,7 +3,7 @@
         <div class="card-header px-5 pt-2">
             <div class="d-flex justify-content-between w-100 align-items-center">
                 <h3 class="card-title card-label fw-bold text-dark fs-xxl-4 fs-lg-6">OTP By Airline</h3>
-                <p class="text-muted fw-semibold mb-0 fs-7">
+                <p class="text-gray-600 fw-semibold mb-0 fs-7">
                     {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
                 </p>
             </div>
@@ -29,10 +29,10 @@
         <div class="tab-content">
             <div class="tab-pane fade show active" id="departure-pane">
                 <div class="d-flex justify-content-end px-5 pt-1 pb-3">
-                    <p class="h-15px mb-0 w-85px fw-bold me-2 fs-7 text-gray-400 text-center">
+                    <p class="h-15px mb-0 w-85px fw-bold me-2 fs-7 text-gray-600 text-center">
                         {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights
                     </p>
-                    <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-400">
+                    <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-600">
                     </p>
                 </div>
                 <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
@@ -63,11 +63,11 @@
                                                 : 0;
                                     @endphp
                                     <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
-                                        <span class="text-gray-500 fw-semibold pe-3 w-115px">
+                                        <span class=" text-gray-600 fw-semibold pe-3 w-115px">
                                             {{ ucfirst(str_replace('_', ' ', $key)) }}
                                         </span>
                                         <div class="w-xxl-85px w-lg-60px w-xl-60px">
-                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                            <div class=" text-gray-600 fw-semibold text-center fs-9">
                                                 {{ $percentage }}%
                                             </div>
                                             <div class="progress h-6px w-100 me-3">
@@ -79,7 +79,7 @@
                                             </div>
                                         </div>
                                         <div class="w-35px">
-                                            <span class="text-gray-500 fw-semibold ms-3">
+                                            <span class=" text-gray-600 fw-semibold ms-3">
                                                 {{ $data[$key] }}
                                             </span>
                                         </div>
@@ -97,9 +97,9 @@
             </div>
             <div class="tab-pane fade" id="arrival-pane">
                  <div class="d-flex justify-content-end px-5">
-                    <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-400 text-center">
+                    <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-600 text-center">
                     </p>
-                    <p class="h-15px mb-0 fw-bold w-75px text-end mx-2 fs-7 text-gray-400">
+                    <p class="h-15px mb-0 fw-bold w-75px text-end mx-2 fs-7 text-gray-600">
                         {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights
                     </p>
                 </div>
@@ -129,11 +129,11 @@
                                                 : 0;
                                     @endphp
                                     <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
-                                        <span class="text-gray-500 fw-semibold pe-3 w-115px">
+                                        <span class=" text-gray-600 fw-semibold pe-3 w-115px">
                                             {{ ucfirst(str_replace('_', ' ', $key)) }}
                                         </span>
                                         <div class="w-xxl-85px w-lg-60px w-xl-60px">
-                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                            <div class=" text-gray-600 fw-semibold text-center fs-9">
                                                 {{ $percentage }}%
                                             </div>
                                             <div class="progress h-6px w-100 me-3">
@@ -145,7 +145,7 @@
                                             </div>
                                         </div>
                                         <div class="w-35px">
-                                            <span class="text-gray-500 fw-semibold ms-3">
+                                            <span class=" text-gray-600 fw-semibold ms-3">
                                                 {{ $data[$key] }}
                                             </span>
                                         </div>

@@ -194,7 +194,7 @@
                             <h3 class="mb-3 fw-bold">Device Access Required</h3>
 
                             @if (!$device->device_approved)
-                                <p class="text-muted mb-4">This device is not registered. Please verify your device to
+                                <p class="text-gray-600 mb-4">This device is not registered. Please verify your device to
                                     access full features.</p>
                                 <div class="d-flex gap-3 justify-content-center">
                                     <button type="button" id="registerDeviceBtn"
@@ -210,7 +210,7 @@
                             @elseif ($device->device_status === 'Inactive')
                                 <div class="alert alert-light-blue bg-soft-info border-0 rounded-3 mb-4">
                                     <i class="bi bi-info-circle-fill text-info me-2"></i>
-                                    <span class="text-muted">Your device is currently <strong
+                                    <span class="text-gray-600">Your device is currently <strong
                                             class="text-dark">inactive</strong>. Please contact administrator for
                                         assistance.</span>
                                 </div>
