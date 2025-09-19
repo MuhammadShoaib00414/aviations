@@ -553,8 +553,8 @@
                                 $slaService->airline_sla_id,
                             )->first();
                             $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
-                             $Color = !$duty->is_training 
-                                    ? ($DutyService && $DutyService->color ? $DutyService->color : '') 
+                             $Color = !$duty->is_training
+                                    ? ($DutyService && $DutyService->color ? $DutyService->color : '')
                                     : '#ff8ca0';
                             $cardClass = $slaService->abbr;
                             $cardClass = $slaService->abbr;
@@ -718,13 +718,6 @@
                     Off</span>
                 <span
                     class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
-            </div>
-            <div class="col-sm-12 d-flex flex-wrap">
-                @foreach ($services as $service)
-                    <span
-                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
-                        style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
-                @endforeach
             </div>
         </div>
     </div>
@@ -1066,13 +1059,6 @@
                     Off</span>
                 <span
                     class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
-            </div>
-            <div class="col-sm-12 d-flex flex-wrap">
-                @foreach ($services as $service)
-                    <span
-                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
-                        style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
-                @endforeach
             </div>
         </div>
     </div>
