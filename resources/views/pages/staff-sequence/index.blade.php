@@ -657,7 +657,19 @@
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
 
-                    const items = {
+                    const shift_type = $triggerElement.attr('data-shift_type') === "1";
+
+                    let items;
+                    if (shift_type) {
+                        // Only show Remove Duty when shift_type is 1
+                        items = {
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            }
+                        };
+                    } else {
+                      items = {
                         "view": {
                             name: "View All SLA",
                             icon: "paste"
@@ -721,7 +733,9 @@
                             name: "Paste",
                             icon: "copy"
                         }
-                    };
+                    }
+                };
+
 
                     return {
                         callback: function(key, opt, e) {

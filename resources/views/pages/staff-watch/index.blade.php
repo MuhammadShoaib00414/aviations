@@ -1047,6 +1047,7 @@ $.contextMenu({
     build: function ($triggerElement, e) {
             const isBreak = $triggerElement.attr('data-is_break') === "1";
             const reporting_type = $triggerElement.attr('data-reporting_type') === "1";
+            const is_travel = $triggerElement.attr('data-is_travel') === "1";
             const items = {
                         ...(!isBreak ? {
                             "view": {
@@ -1080,6 +1081,9 @@ $.contextMenu({
                         // },
                     };
         if (reporting_type) {
+            return false;
+        }
+        if (is_travel) {
             return false;
         }
 
