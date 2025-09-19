@@ -64,6 +64,13 @@
         border-width: 0 !important;
         padding: 0 !important;
     }
+    div.timeline-frame div.Travel,
+    .Travel{
+        background: #bd740e;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+    
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="my-0">
@@ -987,20 +994,10 @@
             document.querySelectorAll(selector).forEach(element => {
              element.addEventListener("mousedown", (e) => {
                  const item = element.querySelector('.fw-flight-item');
-                 const isBreak =
-                      (item && (item.getAttribute('data-is_break') === '1' || item.classList.contains('Break'))) ||
-                      element.classList.contains('Break');
-
-                const isGracePeriod =
-                (item && (item.getAttribute('data-reporting_type') === '1' || item.classList.contains('data-reporting_type'))) ||
-                element.classList.contains('data-reporting_type');
+                 const notAllowed =
+                      (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-reporting_type') === '1' || item.getAttribute('data-is_travel') === '1'));
                  
-                if (isBreak) {
-                     e.stopPropagation();
-                     e.preventDefault();
-                     return; 
-                    }
-                if (isGracePeriod) {
+                if (notAllowed) {
                      e.stopPropagation();
                      e.preventDefault();
                      return; 

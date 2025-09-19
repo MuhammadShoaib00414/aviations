@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('roster_service_employee', function (Blueprint $table) {
+            $table->string('terminal_name')->nullable()->after('actual_time_out');
             $table->boolean('is_travel')->default(false)->after('branch_id');
         });
     }
