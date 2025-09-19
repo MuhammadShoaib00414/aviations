@@ -499,11 +499,11 @@
             }
             .OFFICEDUTY,
             div.timeline-frame div.OFFICEDUTY {
-                background: #7b4fab !important;
+                background: #70b700 !important;
                 border-width: 0 !important;
                 padding: 0 !important;
             }
-            
+
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -1090,7 +1090,7 @@ $.contextMenu({
         return {
             callback: function (key, opt, e) {
                 if (key === "new") {
-                    let idString = $(this).attr('id'); 
+                    let idString = $(this).attr('id');
                     let parts = idString.split('-');
                     let prefix = parts[0];
 
@@ -1375,7 +1375,7 @@ $.contextMenu({
                 //             icon: "delete"
                 //         }
                 //     }
-                    
+
                 // });
 
                 $('.context-menu-three').on('click', function(e) {
