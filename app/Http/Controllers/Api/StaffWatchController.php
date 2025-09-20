@@ -306,7 +306,7 @@ class StaffWatchController extends Controller
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
-                                
+
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
@@ -372,7 +372,7 @@ class StaffWatchController extends Controller
 
                             $is_travel = $roster_service_data->is_travel ?? 0;
 
-                            if($is_travel){
+                            if ($is_travel) {
                                 $abbr = 'Travel';
                                 $terminal_name = $roster_service_data->terminal_name;
                             }
@@ -392,9 +392,9 @@ class StaffWatchController extends Controller
                             }
 
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0);
-                           if($roster_service_data->roster_type_id == 2){
-                            $abbr = 'OFFICEDUTY';
-                           }
+                            if ($roster_service_data->roster_type_id == 2) {
+                                $abbr = 'OFFICEDUTY';
+                            }
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -520,7 +520,7 @@ class StaffWatchController extends Controller
                         $service_type         = 'T';
                         //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
-                    } else{
+                    } else {
                         $flight_service_type = null;
                     }
                     if ($sla_flight->airline_id) {
@@ -595,9 +595,9 @@ class StaffWatchController extends Controller
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
-        } elseif($displayStdSta){
+        } elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
-        }else {
+        } else {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span><span></span>";
         }
 
@@ -1348,8 +1348,19 @@ class StaffWatchController extends Controller
 
         $sequences = $this->employeePlanningService->GetSequences($employee_id, $date, $airport_id);
         $employeePlanningService =  $this->employeePlanningService;
+
+        $StartTime = $sequences->sortBy('sla_time_in')->first()->sla_time_in ?? null;
+        $EndTime = $sequences->sortByDesc('sla_time_out')->first()->sla_time_out ?? null;
+        $totalPeriodHours = 0;
+        $start = Carbon::parse($StartTime);
+        $end = Carbon::parse($EndTime);
+        $totalPeriodHours = $start->floatDiffInHours($end);
+
+        $shiftHours = floor($totalPeriodHours);
+        $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
+        $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
         // dd($sequences);
-        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService'));
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService','shiftFormattedTime'));
     }
 
     public function getPlanningEmployeeShift(Request $request)
@@ -2682,7 +2693,7 @@ class StaffWatchController extends Controller
         $row         = $request->get('row');
         $associate  = $request->get('associate');
         $employeeLastDuty = null;
-         $latestRecord = null;
+        $latestRecord = null;
         $periodDutyHours = 00;
         // dd($airportId,$date,$row,$employeeId);
         try {
@@ -2704,7 +2715,7 @@ class StaffWatchController extends Controller
                     ->orderBy('time_out', 'desc')
                     ->first();
 
-               
+
 
                 if ($employeeLastDuty) {
                     $rosterEvents = RosterServiceEvent::where('roster_id', $employeeLastDuty->roster_id)
@@ -2766,7 +2777,9 @@ class StaffWatchController extends Controller
 
 
             $totalGapMinutes = $this->getRowGap($sequences);
-            $GapTime = $this->formatMinutesToTime($totalGapMinutes);
+            $GapHours = floor($totalGapMinutes / 60);
+            $GapRemainingMinutes = $totalGapMinutes % 60;
+            $GapTime = ($GapHours ? $GapHours . ' hr ' : '') . ($GapRemainingMinutes ? $GapRemainingMinutes . ' min' : '');
             $totalWorkingHours = $this->calculateRowWorkingHoursFromCollection($sequences);
             $workingHours = $this->formatDecimalHoursToTime($totalWorkingHours);
             // dd($GapTime ,$workingHours);
@@ -2794,8 +2807,8 @@ class StaffWatchController extends Controller
 
             $totalMinutes = Carbon::parse($startTime)->floatDiffInMinutes(Carbon::parse($endTime));
             $totalHours  = round($totalMinutes / 60, 2);
-            $hours = $this->formatDecimalHoursToTime($totalHours);
-            $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
+            $hours = $this->formatTime($totalHours);
+            $periodDutyHours = $this->formatTime($periodDutyHours);
 
             $breakDuration = 00;
             $breakStart = null;
@@ -2819,7 +2832,7 @@ class StaffWatchController extends Controller
             $resultHours = floor($totalMinutes / 60);
             $resultMinutes = $totalMinutes % 60;
 
-            $resultTime = sprintf("%02d:%02d", $resultHours, $resultMinutes);
+            $resultTime = ($resultHours ? $resultHours . ' hr ' : '') . ($resultMinutes ? $resultMinutes . ' min' : '');
 
 
             return response()->json([
@@ -2849,6 +2862,13 @@ class StaffWatchController extends Controller
                 'message' => 'Error calculating total hours: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    private function formatTime($time)
+    {
+        $hours = floor($time);
+        $minutes = round(($time - $hours) * 60);
+        return ($hours ? $hours . ' hr ' : '') . ($minutes ? $minutes . ' min' : '');
     }
 
     public function getUnassignedEmployeeRowData(Request $request)
@@ -2893,7 +2913,7 @@ class StaffWatchController extends Controller
                     $periodDutyHours = $latestRecord->time_out != null ? Carbon::parse($latestRecord->time_out)->floatDiffInHours($startTimeOfRequestDate) : 0;
                 }
             }
-            $periodDutyHours = $this->formatDecimalHoursToTime($periodDutyHours);
+            $periodDutyHours = $this->formatTime($periodDutyHours);
             return response()->json([
                 'status' => 'success',
                 'message' => 'Employee Rest Period Hours calculated',
@@ -4770,7 +4790,7 @@ class StaffWatchController extends Controller
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
         $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id', 'sla_time_in', 'sla_time_out']);
-        $rosterSetting = RosterSetting::where('airport_id',$data->airport_id)->first();
+        $rosterSetting = RosterSetting::where('airport_id', $data->airport_id)->first();
         $maxDutyMintues = $rosterSetting?->maximum_duty_hours ? $rosterSetting?->maximum_duty_hours : 600;
         $maxDutyHours = $maxDutyMintues / 60;
 
@@ -4795,7 +4815,7 @@ class StaffWatchController extends Controller
             return response()->json([
                 'success' => false,
                 'warning' => true,
-                'message' => "Warning: Total duration exceeds ".round($maxDutyHours,2)." hours ($totalDuration hrs). Would You Like To Move?",
+                'message' => "Warning: Total duration exceeds " . round($maxDutyHours, 2) . " hours ($totalDuration hrs). Would You Like To Move?",
                 'details' => $result['details'],
             ]);
         }
@@ -10229,7 +10249,7 @@ class StaffWatchController extends Controller
                         'is_travel'     => true,
                         'sla_time_in'   => $travelStart,
                         'sla_time_out'  => $travelEnd,
-                        'terminal_name' => $current->terminal_name .'→'. $next->terminal_name,
+                        'terminal_name' => $current->terminal_name . '→' . $next->terminal_name,
                         'is_active'     => true,
                         'loop_count'    => 1,
                     ]);
