@@ -9,6 +9,7 @@ use App\Models\Admin\AirlineSlaService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\RosterServiceEvent;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class RosterServiceClient extends Model
@@ -56,12 +57,12 @@ class RosterServiceClient extends Model
         'created_by',
         'updated_by',
     ];
-public function getClientAirportAirlineMapping()
-{
-    return ClientAirportAirlineMapping::where('airport_id', $this->airport_id)
-        ->where('airline_id', $this->airline_id)
-        ->first();
-}
+    public function getClientAirportAirlineMapping()
+    {
+        return ClientAirportAirlineMapping::where('airport_id', $this->airport_id)
+            ->where('airline_id', $this->airline_id)
+            ->first();
+    }
     public function createdByUser()
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -118,6 +119,11 @@ public function getClientAirportAirlineMapping()
     public function rosterService()
     {
         return $this->belongsTo(RosterService::class, 'roster_service_id', 'id');
+    }
+
+    public function rosterServiceEvent()
+    {
+        return $this->hasMany(RosterServiceEvent::class, 'roster_id', 'roster_id');
     }
 
     /**

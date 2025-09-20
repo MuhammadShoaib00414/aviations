@@ -214,7 +214,7 @@ class RosterSettingController extends Controller
             'airline_type' => $request->airline_type,
             'terminal_setting' => $request->terminal_setting == "yes" ? true : false,
             'mandatory_days_off' => $request->mandatory_days_off,
-            'auto_day_off_type' => $request->auto_day_off_type,
+            'auto_day_off_type' => $request->auto_day_off_type ?? 'default',
         ];
 
         if ($request->filled('reporting_time_variance')) {

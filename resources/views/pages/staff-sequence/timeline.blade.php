@@ -760,13 +760,12 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
-                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
-                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
+                        $('#dutyHour').text(response.total_hours ?  response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour : "");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -795,8 +794,7 @@
 
                         // ✅ Fill modal data dynamically
 
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
