@@ -2032,20 +2032,43 @@
                 }
             }
 
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         let rightClick = isRightClicked(selector);
+            //         if (rightClick) return;
+
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
             document.querySelectorAll(selector).forEach(element => {
-                element.addEventListener("mousedown", (e) => {
-                    let rightClick = isRightClicked(selector);
-                    if (rightClick) return;
+                 element.addEventListener("mousedown", (e) => {
+                     let rightClick = isRightClicked(selector);
+                     if (rightClick) return;
 
-                    isDragging = true;
-                    activeElement = element;
+                     const item = element.querySelector('.fw-flight-item');
+                     const isBreak =
+                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') || item.getAttribute('data-is_reporting')));
+                     if (isBreak) {
+                         e.stopPropagation();
+                         e.preventDefault();
+                         return; 
+                     }
 
-                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                    activeElement.style.cursor = "grabbing";
+                     isDragging = true;
+                     activeElement = element;
 
-                    initialTop = activeElement.offsetTop;
-                });
-            });
+                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                     activeElement.style.cursor = "grabbing";
+             
+                     initialTop = activeElement.offsetTop;
+                 });
+             });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;
