@@ -81,17 +81,25 @@
                                         $isPending =
                                             $dateData['leave_status'] &&
                                             strtolower($dateData['leave_status']) == 'pending';
+
                                     @endphp
                                     <div class="h-20px mx-auto w-85px"
                                         style="width: fit-content; padding:1px 8px; border-radius:5px; background-color: {{ $isPending ? 'red' : $leaveColor }};">
                                         <span>{{ $leavetitle }}</span>
                                     </div>
                                 @elseif($dateData['has_duty'])
+                                    @php
+                                        $timeInHours = $dateData['daily_duty_hours'];
+                                        $hours = floor($timeInHours);
+                                        $minutes = round(($timeInHours - $hours) * 60);
+                                        $formattedTime = ($hours ? $hours . ' hr ' : '') . ($minutes ? $minutes . ' min' : '');
+                                    @endphp
                                     {{-- Display duty timings --}}
                                     <div class="text-xs">
                                         {{ \Carbon\Carbon::parse($dateData['first_duty_start'])->format('H:i') }} -
                                         {{ \Carbon\Carbon::parse($dateData['last_duty_end'])->format('H:i') }}
                                     </div>
+                                    <div class="text-xs">{{ $formattedTime }}</div>
                                 @else
                                     <div class="text-xs">Unassigned</div>
                                 @endif

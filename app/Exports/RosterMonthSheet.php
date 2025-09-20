@@ -90,7 +90,8 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
         }
 
         if ($dateData['has_duty']) {
-            return $dateData['duties']['start'] . '-' . $dateData['duties']['end'];
+            $formattedDutyHours = $this->formatDutyTime($dateData['total_hours']);
+            return $dateData['duties']['start'] . '-' . $dateData['duties']['end'] . ' / ' . $formattedDutyHours;
         }
 
         return 'Unassigned';

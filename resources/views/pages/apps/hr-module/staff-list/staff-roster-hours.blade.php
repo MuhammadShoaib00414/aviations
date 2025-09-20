@@ -73,7 +73,7 @@
     {{-- @can('General Info Not Available') --}}
     @can('Rosters / Hours Duties View')
         <div class="tab-pane fade show active" id="dutiesTab" aria-labelledby="dutiesTabId">
-            @include('pages.apps.hr-module.staff-list.profile.duties')
+            @include('pages.apps.hr-module.staff-list.profile.duties.duties')
         </div>
     @endcan
 

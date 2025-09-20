@@ -327,8 +327,8 @@
                 </div>
             </div>
             <div class="map position-relative w-100">
-                <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                <div style="position: relative; padding-bottom:67%; height: 0; overflow: hidden;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -1216,7 +1216,7 @@
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
                     loadFlights(true).then(() => {
-                        
+
                         });
                 } else {
                    loadFlights().then(() => {});
@@ -1235,7 +1235,7 @@
             }
 
             async function loadFlights(updateOnly = false) {
-           
+
                 if (!updateOnly) {
                     // Show minimal loading indicators
                     $('#arrivals-loading-spinner').addClass('show');
@@ -1253,7 +1253,7 @@
                     airport_id = '2738';
                 }
                    //  $('#loader').show();
-                  
+
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1279,7 +1279,7 @@
                             beepRec.play();
                         }
 
-                      
+
                        //   hideLoader();
                     },
                     error: function () {
@@ -1316,7 +1316,7 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-                           
+
 
                             // Update flight data
                             flightData = response.data;
@@ -1720,7 +1720,7 @@
                                 }
 
                             } else {
-                                
+
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
@@ -2883,7 +2883,7 @@
             // Map is ready for use
 
             // Load initial map data after map is fully initialized
-           
+
              loadMapData().then(() => {});
             // Add layer control for airports
             const overlayMaps = {
@@ -2910,7 +2910,7 @@
             var style = document.createElement('style');
             style.textContent = `
                 /* Aircraft positioning */
-              
+
                 /* Badge styling */
                 .flight-label {
                     background: transparent;
@@ -2979,10 +2979,10 @@
                     z-index: 1;
                 }
 
-              
+
 
                 /* Event handling */
-                .flight-label, 
+                .flight-label,
                 .flight-label * {
                     pointer-events: none !important;
                     user-select: none;
