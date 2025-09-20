@@ -338,9 +338,9 @@
                 <!--begin::Title-->
                 <h3 class="d-flex align-items-center justify-content-between w-100 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
-                    <span class="text-gray-400 fw-semibold fs-7" id="readAndSignDateRange"> </span>
+                    <span class="text-gray-600 fw-semibold fs-7" id="readAndSignDateRange"> </span>
                 </h3>
-                <span class="text-gray-400 mt-n2 pt-2 fw-semibold fs-7" id="readAndSignCount"> </span>
+                <span class="text-gray-600 mt-n2 pt-2 fw-semibold fs-7" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
@@ -403,7 +403,7 @@
                 @else
                     <!-- Display message if no records are available -->
                     <div class="d-flex justify-content-center">
-                        <span class="text-muted fs-6">No records available</span>
+                        <span class="text-gray-600 fs-6">No records available</span>
                     </div>
                 @endif
             </div>
@@ -455,7 +455,7 @@
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start mb-0 flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
-                        {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
+                        {{-- <span class="text-gray-600 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                     </h3>
                     <!--end::Title-->
                 </div>
@@ -555,7 +555,7 @@
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column mt-1 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
-                    {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
+                    {{-- <span class="text-gray-600 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                 </h3>
                 <!--end::Title-->
             </div>
@@ -791,7 +791,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-muted fs-6">No records available</span>
+                            <span class="text-gray-600 fs-6">No records available</span>
                         </div>
                     @endif
 
@@ -899,7 +899,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-2">
                                         10:20 - 11:00
-                                        <span class="text-gray-500 fw-semibold fs-7">
+                                        <span class=" text-gray-600 fw-semibold fs-7">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -932,7 +932,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-2">
                                         12:00 - 13:40
-                                        <span class="text-gray-500 fw-semibold fs-7">
+                                        <span class=" text-gray-600 fw-semibold fs-7">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -965,7 +965,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         16:30 - 17:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             PM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1002,7 +1002,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         16:30 - 17:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             PM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1035,7 +1035,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         12:00 - 13:40
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1068,7 +1068,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         10:20 - 11:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1106,7 +1106,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         10:20 - 11:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1139,7 +1139,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         12:00 - 13:40
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1172,7 +1172,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         16:30 - 17:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             PM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1209,7 +1209,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         10:20 - 11:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1242,7 +1242,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         16:30 - 17:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             PM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1275,7 +1275,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         12:00 - 13:40
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1312,7 +1312,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         12:00 - 13:40
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1345,7 +1345,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         10:20 - 11:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             AM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1378,7 +1378,7 @@
                                     <!--begin::Time-->
                                     <div class="text-gray-800 fw-semibold fs-4">
                                         16:30 - 17:00
-                                        <span class="text-gray-500 fw-semibold fs-8">
+                                        <span class=" text-gray-600 fw-semibold fs-8">
                                             PM </span>
                                     </div>
                                     <!--end::Time-->
@@ -1548,7 +1548,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-muted fs-6">No records available</span>
+                            <span class="text-gray-600 fs-6">No records available</span>
                         </div>
                     @endif
                 </div>

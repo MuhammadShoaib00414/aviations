@@ -260,8 +260,7 @@
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                        <div style="background-color: #70b700"
-                            class="px-2 py-1 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
+                        <div class="OFFICEDUTY px-2 py-1 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                             style="min-width: max-content;padding:0.25rem 0.5rem !important">
                             <span>Office Duty</span>
                         </div>
@@ -280,7 +279,7 @@
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                        <div class="bg-info px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
+                        <div class="{{ $sequence->abbr}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                             style="min-width: max-content;padding:0.3rem 0.5rem !important; text-align: center;">
                             <span>Reporting Time</span>
                         </div>
@@ -297,7 +296,7 @@
                         <h5 class="mb-0">
                             {{ dateTimeFormate($sequence->sla_time_in ?? $sequence->sla_time_in, 'H:i') }} -
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
-                        <div class="bg-info px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
+                        <div class="{{ $sequence->abbr}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                             style="min-width: max-content;padding:0.3rem 0.5rem !important; text-align: center;">
                             {{-- <span>{{ $PerviousTerminal ?? "" }}</span> --}}
                             <span>Release Time</span>

@@ -1518,14 +1518,24 @@ class RosterController extends Controller
                 ->whereDate('to', $date)
                 ->where('airport_id', $airport_id)
                 ->first();
-            foreach ($removeData as $key => $remove) {
-                $remove_flight_id = $remove->flight_id;
+            // foreach ($removeData as $key => $remove) {
+            //     $remove_flight_id = $remove->flight_id;
 
-                if ($roster) {
-                    $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $remove_flight_id)->pluck('id');
-                    RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
-                }
-            }
+            //     if ($roster) {
+            //         $rosterServiceIds = RosterService::where('roster_id', $roster->id)->whereIn('flight_id', [$remove_flight_id, -1])->pluck('id');
+            //         RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+            //     }
+            // }
+            RosterServiceClient::whereDate('date', $date)
+                ->where('airport_id', $airport_id)
+                ->where(function($query) {
+                    $query->where('roster_type_id', 1)
+                          ->orWhere(function($q) {
+                              $q->where('roster_type_id', 2)
+                                ->where('shift_type', 1);
+                          });
+                })
+                ->update(['is_active' => 0]);
 
 
             // $staffSequences = StaffSequence::where('airport_id', $airport_id)
@@ -1650,6 +1660,12 @@ class RosterController extends Controller
                         else{
                             $training = 0;
                         }
+                        if($staffSequence->shift_type){
+                            $shift_type = 1;
+                        }
+                        else{
+                            $shift_type = 0;
+                        }
                         RosterServiceClient::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => $rosterService->id,
@@ -1661,6 +1677,7 @@ class RosterController extends Controller
                             'roster_type_id'    => !$staffSequence->shift_type ? 1 : 2,
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
+                            'shift_type'        => $shift_type,
                             'is_break'          => $break,
                             'is_travel'         => $travel,
                             'is_training'       => $training,

@@ -223,7 +223,7 @@
                 <h5 class="mb-0">
                     {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
                     {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
-                <div class="{{ $rosterService->abbr}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                <div class="{{ $rosterService->abbr}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                     style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
                         <span class="h-20px pt-0.5">
@@ -248,7 +248,7 @@
                 <h5 class="mb-0">
                     {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
                     {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
-                <div class="Break px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                <div class="Break px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                     style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
                                Break
@@ -286,21 +286,25 @@
                 <h5 class="mb-0">
                     {{ dateTimeFormate($rosterService->time_in ?? $rosterService->sla_time_in, 'H:i') }} -
                     {{ dateTimeFormate($rosterService->time_out ?? $rosterService->sla_time_out, 'H:i') }}</h5>
-                <div class="OFFICEDUTY px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                <div class="OFFICEDUTY px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-start align-items-center"
                     style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
                         <span class="IconCircle h-20px w-20px pt-0.5">
                                 O
                         </span>
                     </span>
-                    <span class="px-1">
+                    <span class="px-1 mx-auto">
                         {{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
                         @if (!isset($rosterService->type))
-                            @if (!empty($rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '')))
-                                -
-                            @endif
-                            {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'OFFICE DUTY')) }}
+                        @if (!empty($rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '')))
+                        -
                         @endif
+                        {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'OFFICE DUTY')) }}
+                        @endif
+                    </span>
+                    <span class="d-flex">
+                        <span class="h-20px w-20px pt-0.5">
+                        </span>
                     </span>
 
                 </div>
@@ -733,7 +737,7 @@
                                     start: formattedDate,
                                     backgroundColor: 'transparent',
                                     borderColor: 'transparent',
-                                    textColor: '#000',
+                                    textColor: '#7c0000',
                                 });
                             }
                         });

@@ -320,6 +320,7 @@ table#allDeparturesFlightTable.dataTable {
 .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-65px.inline-flex {
     padding-left: 1rem !important;
     font-size: 0.8rem !important;
+    width: 55px !important;
 }
 .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-80px.inline-flex {
     font-size: 0.8rem !important;
@@ -483,14 +484,14 @@ table#allDeparturesFlightTable.dataTable {
         width: 100% !important;
         flex: 0 0 100% !important;
     }
-    
+
     /* Show buttons on mobile without hover */
     .collapse-btn {
         opacity: 0.7 !important;
         visibility: visible !important;
         transform: translateY(-50%) scale(1) !important;
     }
-    
+
     .collapse-btn:hover {
         opacity: 1 !important;
     }
@@ -503,7 +504,7 @@ table#allDeparturesFlightTable.dataTable {
         visibility: visible !important;
         transform: translateY(-50%) scale(1) !important;
     }
-    
+
     .collapse-btn:active {
         opacity: 1 !important;
         transform: translateY(-50%) scale(0.95) !important;
@@ -585,7 +586,7 @@ table#allDeparturesFlightTable.dataTable {
 }
 .gap-2 {
     gap: 0.5rem !important;
-} 
+}
 .leaflet-popup {
     margin-bottom: 35px!important;
 }

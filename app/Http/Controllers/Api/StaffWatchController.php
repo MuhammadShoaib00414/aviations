@@ -306,13 +306,13 @@ class StaffWatchController extends Controller
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
-
+                                
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
                                     $flight_service_type = 0;
                                 } else {
-                                    $abbr = "<b>Office Duty</b>";
+                                    $abbr = "Office Duty";
                                     $flight_service_type = 0;
                                 }
                             }
@@ -328,6 +328,8 @@ class StaffWatchController extends Controller
                                 $service_type    = 'T';
                                 $flight_service_type    = 3;
                                 // $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
+                            } else {
+                                $flight_service_type    = null;
                             }
                             if ($terminals->airline_id && $roster_service_data->roster_type_id !== 2) {
                                 $airline = Airline::where('id', $terminals->airline_id)
@@ -390,6 +392,9 @@ class StaffWatchController extends Controller
                             }
 
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0);
+                           if($roster_service_data->roster_type_id == 2){
+                            $abbr = 'OFFICEDUTY';
+                           }
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -515,6 +520,8 @@ class StaffWatchController extends Controller
                         $service_type         = 'T';
                         //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
+                    } else{
+                        $flight_service_type = null;
                     }
                     if ($sla_flight->airline_id) {
                         $airline = Airline::where('id', $sla_flight->airline_id)
@@ -1865,86 +1872,6 @@ class StaffWatchController extends Controller
 
         $roster_services = $sequences->concat($events)->sortBy('row')->values();
 
-        // $roster_services = $sequences->merge($events)->sortBy(function ($item) {
-        //     return $item->row;
-        // })->values();
-        // dd($roster_services);
-
-
-
-
-        // $roster_services = $this->addGracePeriodsToServices($roster_services);
-        // Option 1: Duty-based grace (add to all rows)
-        // $roster_services = $this->addGracePeriodsToServices(
-        //     $roster_services, 
-        //     [], 
-        //     'start_of_duty', 
-        //     30
-        // );
-        // $reporting_type = $rosterSetting->reporting_type ?? null;
-        // Option 2: SLA-based grace with service checks
-        // if ($reporting_type == "by_sla") {
-        //     $originalData = $rosterSetting->reporting_slas;
-        //     $data = json_decode($originalData, true);
-
-        //     $serviceChecks = [];
-        //     foreach ($data as $key => $value) {
-        //         $serviceChecks[] = [$key, $value];
-        //     }
-        //     $roster_services = $this->addGracePeriodsToServices(
-        //         $roster_services,
-        //         $serviceChecks,
-        //         'start_of_sla',
-        //     );
-        // } else if ($reporting_type == "all_slas") {
-        //     $originalData = $rosterSetting->reporting_minutes;
-        //     $roster_services = $this->addGracePeriodsToServices(
-        //         $roster_services,
-        //         [],
-        //         'start_of_duty',
-        //         $originalData
-        //     );
-        // }
-        // $release_type = $rosterSetting->release_type ?? null;
-
-        // if ($release_type == "by_sla") {
-        //     $originalData = $rosterSetting->release_slas;
-        //     $data = json_decode($originalData, true);
-
-        //     $serviceChecks = [];
-        //     foreach ($data as $key => $value) {
-        //         $serviceChecks[] = [$key, $value];
-        //     }
-        //     $roster_services = $this->addGracePeriodsToServices(
-        //         $roster_services,
-        //         $serviceChecks,
-        //         'end_of_sla',
-        //     );
-        // } else if ($release_type == "all_slas") {
-        //     $originalData = $rosterSetting->release_minutes;
-        //     $roster_services = $this->addGracePeriodsToServices(
-        //         $roster_services,
-        //         [],
-        //         'end_of_duty',
-        //         $originalData
-        //     );
-        // }
-
-        // Option 3: Both start and end grace
-
-        // $roster_services = $this->addGracePeriodsToServices(
-        //     $roster_services, 
-        //     [], 
-        //     'start_of_duty', 
-        //     30
-        // );
-        // $roster_services = $this->addGracePeriodsToServices(
-        //     $roster_services, // Use the already modified collection
-        //     [], 
-        //     'end_of_duty', 
-        //     30
-        // );
-        // dd($roster_services_with_grace);
         $AllEmployeeBreaks = $roster_services->whereNotNull('employee_id')->where('is_break', 1)->select('employee_id', 'sla_time_in', 'sla_time_out')->toArray();
         $groupedByEmployee = array_reduce($AllEmployeeBreaks, function ($result, $item) {
             $employeeId = $item['employee_id'];
@@ -2138,6 +2065,7 @@ class StaffWatchController extends Controller
                     $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
                 } elseif ($shift_type) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
+                    $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
                 } else {
@@ -10244,7 +10172,6 @@ class StaffWatchController extends Controller
                 }
             }
         }
-
         return response()->json(['status' => 'Breaks inserted using merged interval logic.']);
     }
     public function generateTravelTimeForRows($airportId, $date, $department)

@@ -554,58 +554,131 @@
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div class="card position-relative p-0 h-55px rounded" style="background-color: #BD740E">
                                 <div class="card-details h-100 d-grid">
-                                    <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
-                                            {{ $duty->terminal_name ? $duty->terminal_name : '' }}
-                                        </p>
-                                    </div>
-                                    <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-start ps-5 'mt-n1'">
-                                            {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
-                                        </p>
-
-                                    </div>
+                                    <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                        Unassigned
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                    @elseif ($duty->is_break == 1)
-                        <div class="col-lg-2 col-sm-6 my-5">
-                            <div class="card position-relative p-0 h-55px rounded" style="background-color: #B52950">
-                                <div class="card-details h-100 d-grid">
-                                    <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
-                                            Break
-                                        </p>
-                                    </div>
-                                    <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-start ps-5 'mt-n1'">
-                                            {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
-                                        </p>
+                    </div>
+                </div>
+            @endif
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-sm-12 d-flex flex-wrap">
+                <span
+                    class="w-150px officeDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Office
+                    Duties</span>
+                <span
+                    class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
+                    Duties</span>
+                <span
+                    class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"style="height: 25px !important">Leave</span>
+                <span
+                    class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"style="height: 25px !important">Day
+                    Off</span>
+                <span
+                    class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
+            </div>
+            <div class="col-sm-12 d-flex flex-wrap">
+                @foreach ($services as $service)
+                    <span
+                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
+                        style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
+                @endforeach
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade tableStandard" id="FourWeeks" role="tabpanel" aria-labelledby="flightsTab-tab">
 
+        @foreach ($weeksData as $week)
+            <div class="week">
+                <div class="d-flex justify-content-between">
+                    <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+                    <button class="submitButton w-90px expand-week-btn" data-week="{{ $week['week_number'] }}">Expand
+                        All</button>
+                </div>
+                <div class="grid-container">
+                    @foreach ($week['days'] as $dayIndex => $day)
+                        <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                            data-week="{{ $week['week_number'] }}"
+                            @if ($day['duties']->isNotEmpty()) id="collapseIcon"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}"
+                        aria-expanded="false"
+                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}" @endif>
+
+                            <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
+                            </h5>
+
+                            @if ($day['on_leave'] && !$day['has_duties'])
+                                <div class="row h-75 align-items-center">
+                                    <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                        <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                            <div class="card-details h-100 d-grid">
+                                                <p
+                                                    class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                    Leave
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    @elseif (isset($duty->type) && $duty->type == 'Release_period')
-                        <div class="col-lg-2 col-sm-6 my-5">
-                            <div class="card position-relative p-0 h-55px rounded" style="background-color: #e8c900">
-                                <div class="card-details h-100 d-grid">
-                                    <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
-                                            Release Period
-                                        </p>
-                                    </div>
-                                    <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-start ps-5 'mt-n1'">
-                                            {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
-                                        </p>
-
+                            @elseif($day['is_day_off'] && !$day['has_duties'])
+                                <div class="row h-75 align-items-center">
+                                    <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                        <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                            <div class="card-details h-100 d-grid">
+                                                <p
+                                                    class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                    Day Off
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            @elseif ($day['has_duties'])
+                                <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                                    <span
+                                        class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">
+                                        Start Time
+                                        {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '--:--' }}
+                                    </span>
+                                    <span
+                                        class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">
+                                        End Time
+                                        {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
+                                    </span>
+                                    <span
+                                        class="breakTime BreakTimeBtn text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
+                                        Break Time
+                                        @if ($day['breakHours'] == 0.0)
+                                            {{ $day['breakMinutes'] == 0 ? '-' : $day['breakMinutes'] . 'm' }}
+                                        @else
+                                            {{ number_format($day['breakHours'], 2) }}h
+                                            {{ $day['breakMinutes'] }}m
+                                        @endif
+                                    </span>
+                                    <span
+                                        class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
+                                        Duty Period {{ $day['total_period_hours'] ?? '0.00' }}hr
+                                    </span>
+                                </div>
+                            @else
+                                <div class="row h-75 align-items-center">
+                                    <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                        <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                            <div class="card-details h-100 d-grid">
+                                                <p
+                                                    class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                    Unassigned
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     @else
                         @php
@@ -788,13 +861,6 @@
                     Off</span>
                 <span
                     class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
-            </div>
-            <div class="col-sm-12 d-flex flex-wrap">
-                @foreach ($services as $service)
-                    <span
-                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
-                        style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
-                @endforeach
             </div>
         </div>
     </div>
