@@ -6240,6 +6240,32 @@ class StaffController extends Controller
             ->orderBy('time_in', 'asc')
             ->get();
 
+        $TodayRosterServicesEvent = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw(
+                '(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                        AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1) as linked_employee_id'
+            )
+        )->whereDate('time_in', $date)
+            ->where('roster_service_events.employee_id', $employeeId)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+        $todayDuties = $todayDuties->concat($TodayRosterServicesEvent)->sortBy('time_in')->values();
+
         if ($todayDuties->isEmpty()) {
             Flasher::addError("No active duty found for the selected date");
             return response()->json([

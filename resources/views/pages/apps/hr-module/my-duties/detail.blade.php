@@ -734,7 +734,7 @@
                                         data-services-color="{{ $Color ? $Color : '' }}"
                                 @elseif($duty->roster_type_id == 2)
                                         data-condition-name="{{ $condition_name }}"
-                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                        data-services-name="{{ $service_abbr }}" @endif
                                             data-roster-type="{{ $duty->roster_type_id }}"
                                             data-planned-start="{{ $duty->time_in }}"
                                             data-service="{{ $slaService }}"
@@ -1177,7 +1177,7 @@
                                                 data-terminal="{{ $terminal_name }}"
                                                 @elseif($duty->roster_type_id == 2)
                                                 data-condition-name="{{ $condition_name }}"
-                                                data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                                data-services-name="{{ $service_abbr }}" @endif
                                                             data-roster-type="{{ $duty->roster_type_id }}"
                                                             data-planned-start="{{ $duty->time_in }}"
                                                             data-service="{{ $slaService }}"
@@ -1840,7 +1840,7 @@
                     let plannedEnd = $(this).data('planned-end');
                     let conditionName = $(this).data('condition-name');
                     let rosterType = $(this).data('roster-type');
-                    let servesName = $(this).data('services-name');
+                    let serviceName = $(this).data('services-name');
                     let serviceData = $(this).data('service');
                     let terminal = $(this).data('terminal');
 
@@ -1869,14 +1869,14 @@
                                 <span class="ms-1">${terminal}</span>
                             </span>
 
-                            <span>${servesName}</span>
+                            <span>${serviceName}</span>
                         </div>`
                     } else if (rosterType == 2) {
 
                         ModalTitle = `<div class="officeDuties py-1 px-2 text-dark text-center rounded d-flex justify-content-start w-150px">
 
 
-                            <span>${conditionName}</span>
+                            <span>${conditionName != '-' ? conditionName : ((conditionName == '-' && serviceName == '-')) ? 'Office Duty' : serviceName}</span>
                         </div>`
                     }
 

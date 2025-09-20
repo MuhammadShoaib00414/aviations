@@ -282,7 +282,7 @@ class RosterReportController extends Controller
             // Get Duties 
 
             $RosterServices = RosterServiceClient::where('employee_id', $employee->id)
-                ->whereBetween('time_in', [$startDate, $endDate])
+                ->whereBetween('date', [$startDate, $endDate])
                 ->where('is_active', 1)
                 ->where('is_break', 0)
                 ->get();
@@ -306,7 +306,7 @@ class RosterReportController extends Controller
                  AND roster_service_employee.employee_id IS NOT NULL
                 LIMIT 1
         ) as linked_employee_id')
-            )->whereBetween('time_in', [$startDate, $endDate])
+            )->whereBetween(DB::raw('DATE(time_in)'), [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
                 ->where('roster_service_events.employee_id', $employee->id)
                 ->orderBy('roster_service_events.time_in')
                 ->get();
@@ -756,7 +756,7 @@ class RosterReportController extends Controller
         }
 
         $RosterServices = RosterServiceClient::where('employee_id', $employee->id)
-            ->whereBetween('time_in', [$startDate, $endDate])
+            ->whereBetween('date', [$startDate, $endDate])
             ->where('is_active', 1)
             ->where('is_break', 0)
             ->get();
@@ -780,7 +780,7 @@ class RosterReportController extends Controller
                  AND roster_service_employee.employee_id IS NOT NULL
                 LIMIT 1
         ) as linked_employee_id')
-        )->whereBetween('time_in', [$startDate, $endDate])
+        )->whereBetween(DB::raw('DATE(time_in)'), [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
             ->where('roster_service_events.employee_id', $employee->id)
             ->orderBy('roster_service_events.time_in')
             ->get();
