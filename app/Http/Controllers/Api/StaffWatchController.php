@@ -1360,7 +1360,7 @@ class StaffWatchController extends Controller
         $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
         $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
         // dd($sequences);
-        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService','shiftFormattedTime'));
+        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService', 'shiftFormattedTime'));
     }
 
     public function getPlanningEmployeeShift(Request $request)
@@ -1945,7 +1945,7 @@ class StaffWatchController extends Controller
                     [$flight_start, $flight_end] = $this->calculateAdjustedFlightTimes($roster_services, $roster_service);
 
                     $abbr = 'RT';
-                    $isEvent = 1; 
+                    $isEvent = 1;
                     $department_id  = 0;
                     $airline_id    = $roster_service?->airline_id ?? 0;
                     $flight_id = $roster_service->flight_id;
@@ -5011,6 +5011,8 @@ class StaffWatchController extends Controller
             'date' => 'required',
             'airport_id' => 'required|exists:airports,id',
         ]);
+
+
         // dd($request->all());
         // $rawDepartments = $request->input('group_id');
         // $department = [];
@@ -5023,6 +5025,11 @@ class StaffWatchController extends Controller
         //     }
         // }
         // $department = array_unique(array_map('intval', $department));
+        $startDate = Carbon::parse($request->date);
+        $endDate = Carbon::parse($request->endDate);
+        $datesArray = $startDate->daysUntil($endDate)->toArray();
+        
+
         $airportId              = $request->get('airport_id');
         $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
         $date                   = Carbon::parse($request->get('date'))->toDateString();
