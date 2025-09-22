@@ -1550,6 +1550,16 @@ if (!function_exists('MVTHandler')) {
             $is_arrival = 1;
         }
 
+        if (!empty($etd)) {
+            $flightDate = Carbon::parse($etd)->format("Y-m-d");
+            $flightDay = (int) Carbon::parse($etd)->format('d');
+        }
+
+        if (!empty($atd)) {
+            $flightDate = Carbon::parse($atd)->format("Y-m-d");
+            $flightDay = (int) Carbon::parse($atd)->format('d');
+        }
+
         $flight_exist = Flight::where('flight_info', $flight_info_new)
             ->where('flight_day', $flightDay)
             ->whereDate('flight_datetime', $flightDate)
