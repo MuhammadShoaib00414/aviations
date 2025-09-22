@@ -2075,7 +2075,7 @@ let start =  moment();
 
                      const item = element.querySelector('.fw-flight-item');
                      const isBreak =
-                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') || item.getAttribute('data-is_reporting')));
+                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') == '1' || item.getAttribute('data-is_reporting') == '1'));
                      if (isBreak) {
                          e.stopPropagation();
                          e.preventDefault();
