@@ -1146,7 +1146,7 @@
 
                     loadFlightsInterval = setInterval(function () {
                         loadFlights(true).then(() => {});
-                    }, 5000000);
+                    }, 600000);
 
                     loadMapData().then(() => {});
                 });
@@ -1223,7 +1223,7 @@
                 }
                 loadFlightsInterval = setInterval(function () {
                     loadFlights(true).then(() => {});
-                }, 5000000); 
+                }, 600000); 
 
                 // Set up map data refresh interval
                 if (loadMapDataInterval) {
@@ -1307,8 +1307,15 @@
                  // Clear existing map data completely
                  clearMapData();
 
+                // Check if the date is today
+                var today = moment().format('DD-MMM-YYYY');
+                var isToday = date === today;
+
+                // Choose the appropriate URL based on date
+                var mapDataUrl = isToday ? "{{ url('current-map-data') }}" : "{{ url('map-data') }}";
+
                 $.ajax({
-                    url: "{{ url('map-data') }}",
+                    url: mapDataUrl,
                     method: 'GET',
                     data: {
                         date: date,
@@ -1316,8 +1323,6 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-
-
                             // Update flight data
                             flightData = response.data;
                             addAircraftMarkersToMap().then(() => {
@@ -1337,6 +1342,49 @@
                         loader.hide();
                     }
                 });
+
+                // For current date, also load map-data for flight details on click
+                if (isToday) {
+                    $.ajax({
+                        url: "{{ url('map-data') }}",
+                        method: 'GET',
+                        data: {
+                            date: date,
+                            airport_id: airport_id
+                        },
+                        success: function (response) {
+                            if (response.success && response.data) {
+                                // Store this data for flight details on click
+                                window.detailFlightData = response.data;
+                                
+                                // Create a lookup map for quick access to flight details by flight_id
+                                window.flightDetailsLookup = {};
+                                response.data.forEach(function(flight) {
+                                    if (flight.flight_position && flight.flight_position.flight_id) {
+                                        window.flightDetailsLookup[flight.flight_position.flight_id] = flight;
+                                    }
+                                });
+                                
+                                console.log("Flight detail data loaded for current date");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error loading flight detail data:', error);
+                        }
+                    });
+                } else {
+                    // For previous dates, use the same data for both map and details
+                    window.detailFlightData = flightData;
+                    window.flightDetailsLookup = {};
+                    if (flightData) {
+                        flightData.forEach(function(flight) {
+                            if (flight.flight_position && flight.flight_position.flight_id) {
+                                window.flightDetailsLookup[flight.flight_position.flight_id] = flight;
+                            }
+                        });
+                    }
+                }
+
                 loadFlights(true).then(() => {});
             }
 
@@ -1353,8 +1401,15 @@
                  // Clear existing map data completely
                 clearMapData();
 
+                // Check if the date is today
+                var today = moment().format('DD-MMM-YYYY');
+                var isToday = date === today;
+
+                // Choose the appropriate URL based on date
+                var mapDataUrl = isToday ? "{{ url('current-map-data') }}" : "{{ url('map-data') }}";
+
                 $.ajax({
-                    url: "{{ url('map-data') }}",
+                    url: mapDataUrl,
                     method: 'GET',
                     data: {
                         date: date,
@@ -1378,6 +1433,48 @@
                         hideLoader();
                     }
                 });
+
+                // For current date, also load map-data for flight details on click
+                if (isToday) {
+                    $.ajax({
+                        url: "{{ url('map-data') }}",
+                        method: 'GET',
+                        data: {
+                            date: date,
+                            airport_id: airport_id
+                        },
+                        success: function (response) {
+                            if (response.success && response.data) {
+                                // Store this data for flight details on click
+                                window.detailFlightData = response.data;
+                                
+                                // Create a lookup map for quick access to flight details by flight_id
+                                window.flightDetailsLookup = {};
+                                response.data.forEach(function(flight) {
+                                    if (flight.flight_position && flight.flight_position.flight_id) {
+                                        window.flightDetailsLookup[flight.flight_position.flight_id] = flight;
+                                    }
+                                });
+                                
+                                console.log("Flight detail data loaded for current date");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error loading flight detail data:', error);
+                        }
+                    });
+                } else {
+                    // For previous dates, use the same data for both map and details
+                    window.detailFlightData = flightData;
+                    window.flightDetailsLookup = {};
+                    if (flightData) {
+                        flightData.forEach(function(flight) {
+                            if (flight.flight_position && flight.flight_position.flight_id) {
+                                window.flightDetailsLookup[flight.flight_position.flight_id] = flight;
+                            }
+                        });
+                    }
+                }
             }
 
             // Function to clear existing map data
@@ -1420,6 +1517,10 @@
                 markersForMap = {};
                 trajectoryLinesForMap = {};
                 trajectoryVisibilityForMap = {};
+                
+                // Reset currently selected flight
+                currentlySelectedFlightId = null;
+                originallyVisibleMarkers.clear();
 
             }
 
@@ -1686,7 +1787,6 @@
                                 // Calculate minutes for logging
                                 const minsFromDep = currentTime.diff(depTime, 'minutes');
                                 const minsToArr = arrTime.diff(currentTime, 'minutes');
-
                                 console.log(`Flight ID: ${flightId || 'N/A'}`);
                                 console.log(`Flight Name: ${flightName || 'N/A'}`);
                                 console.log(`Flight Duration: ${flightDuration} minutes (${Math.round(flightDuration/60)} hours)`);
@@ -1737,6 +1837,46 @@
                     }
                 });
             }
+
+            async function loadCurrentMapData() {
+                var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
+                var airport_id = getQueryParam('airport_id');
+
+                // If no airport_id is set, default to FRA (2738)
+                if (!airport_id) {
+                    airport_id = 'all';
+                }
+                showLoader();
+                // Clear existing map data completely
+                clearMapData();
+
+                $.ajax({
+                    url: "{{ url('current-map-data') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        airport_id: airport_id
+                    },
+                    success: function (response) {
+                        if (response.success && response.data) {
+                            // Update flight data 
+                            currentFlightData = response.data;
+                            // Add aircraft markers and trajectories to map
+                            currentaddAircraftMarkersToMap().then(() => {
+                                console.log("Another task running...3");
+                                updateAircraftPositions();
+                                $('#loader').hide();
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error loading current map data:', error);
+                        firstLoad = 1;
+                        hideLoader();
+                    }
+                });
+            }
+
 
             // Calculate bearing between two points (for aircraft rotation)
             function calculateBearing(lat1, lng1, lat2, lng2) {
@@ -1925,6 +2065,15 @@
                     // Determine flight ID for this marker
                     let flightId = point.flight_position?.flight_id || `flight_${index}`;
 
+                    // Debug: Check if we have flight details for this flight
+                    console.log('Flight clicked:', flightId);
+                    if (window.flightDetailsLookup && window.flightDetailsLookup[flightId]) {
+                        console.log('Flight details found:', window.flightDetailsLookup[flightId]);
+                    } else {
+                        console.log('No flight details found for flight:', flightId);
+                        console.log('Available flight details:', Object.keys(window.flightDetailsLookup || {}));
+                    }
+
                     // Toggle trajectory visibility for the clicked aircraft
                     if (trajectoryVisibilityForMap[flightId] !== undefined) {
                         if (trajectoryVisibilityForMap[flightId]) {
@@ -2066,9 +2215,18 @@
 
             // ... existing code ...
 
+            // Function to handle flight clicks from timeline items (called by onclick handlers)
+            function openModal(flight_id) {
+                console.log('openModal called for flight:', flight_id);
+                hit_me(flight_id);
+            }
+            
+            // Make openModal available globally for onclick handlers
+            window.openModal = openModal;
+
             function hit_me(flight_id) {
                 // Toggle off if same flight is clicked again
-                console.log(currentlySelectedFlightId, flight_id);
+                console.log('dd',currentlySelectedFlightId, flight_id);
                 if (currentlySelectedFlightId === flight_id) {
                     // Clear URL parameter
                     const url = new URL(window.location.href);
@@ -2163,7 +2321,101 @@
                 window.history.replaceState(null, null, url);
 
                 // Show selected flight's marker and trajectory
-                const markerGroup = markersForMap[flight_id];
+                let markerGroup = markersForMap[flight_id];
+                
+                // If flight is not in current markers (e.g., arrivals/departures not currently in air),
+                // try to create marker from detailed flight data
+                if (!markerGroup && window.flightDetailsLookup && window.flightDetailsLookup[flight_id]) {
+                    console.log('Creating marker for flight from detailed data:', flight_id);
+                    const flightDetail = window.flightDetailsLookup[flight_id];
+                    
+                    // Create marker from detailed flight data
+                    if (flightDetail.flight_position?.lat && flightDetail.flight_position?.lon) {
+                        const tempMarkerGroup = createMarkerWithLabel(flightDetail, 'blue', 0);
+                        markersForMap[flight_id] = tempMarkerGroup;
+                        markerGroup = tempMarkerGroup;
+                        
+                        // Also create trajectory if available
+                        if (flightDetail.flight_trajectory && flightDetail.flight_trajectory.waypoints && flightDetail.flight_trajectory.waypoints.length >= 1) {
+                            const trajectory = flightDetail.flight_trajectory;
+                            
+                            if (trajectory.waypoints.length >= 2) {
+                                const waypointCoords = trajectory.waypoints.map(waypoint => [waypoint.lat, waypoint.lon]);
+                                const trajectoryLine = L.polyline(waypointCoords, {
+                                    color: 'gray',
+                                    weight: 0.5,
+                                    interactive: false
+                                });
+                                
+                                trajectoryLine.addTo(map);
+                                map.removeLayer(trajectoryLine);
+                                trajectoryLinesForMap[flight_id] = trajectoryLine;
+                                trajectoryVisibilityForMap[flight_id] = false;
+                                
+                                allTrajectoryLines.push({
+                                    flightId: flight_id,
+                                    line: trajectoryLine,
+                                    waypoints: trajectory.waypoints,
+                                    type: 'multi'
+                                });
+                            }
+                            
+                            // Add waypoint markers
+                            trajectory.waypoints.forEach((waypoint, wpIndex) => {
+                                if (wpIndex < trajectory.waypoints.length - 1) {
+                                    let markerColor, markerTooltip, markerWeight;
+                                    
+                                    if (wpIndex === 0) {
+                                        markerColor = '#28a745';
+                                        markerWeight = 2;
+                                        markerTooltip = ` ${waypoint.flight ? waypoint.flight : ''} - Start Point<br/>
+                                            LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                            ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                            ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                            ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
+                                    } else {
+                                        markerColor = '#ffc107';
+                                        markerWeight = 0.25;
+                                        markerTooltip = ` ${waypoint.flight ? waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
+                                            LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                            ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                            ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                            ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
+                                    }
+                                    
+                                    const waypointMarker = L.circleMarker([waypoint.lat, waypoint.lon], {
+                                        radius: 3,
+                                        fillColor: markerColor,
+                                        color: '#ffffff',
+                                        weight: markerWeight,
+                                        opacity: 1,
+                                        fillOpacity: 0.9,
+                                        interactive: true
+                                    });
+                                    
+                                    waypointMarker.addTo(map);
+                                    map.removeLayer(waypointMarker);
+                                    waypointMarker.bindTooltip(markerTooltip, {
+                                        permanent: false,
+                                        direction: 'top',
+                                        className: wpIndex === 0 ? 'trajectory-tooltip start-position-tooltip' : 'trajectory-tooltip waypoint-tooltip'
+                                    });
+                                    
+                                    trajectoryLinesForMap[flight_id + '_waypoint_' + wpIndex] = waypointMarker;
+                                    
+                                    allTrajectoryLines.push({
+                                        flightId: flight_id,
+                                        line: waypointMarker,
+                                        waypoint: waypoint,
+                                        type: 'waypoint',
+                                        index: wpIndex
+                                    });
+                                }
+                            });
+                        }
+                    }
+                }
+                
                 if (markerGroup) {
                     markerGroup.addTo(map);
 
@@ -2206,6 +2458,8 @@
                             map.addLayer(trajectoryLinesForMap[key]);
                         }
                     });
+                } else {
+                    console.warn('Flight not found in markers or detailed data:', flight_id);
                 }
             }
 
