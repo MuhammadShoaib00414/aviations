@@ -30,34 +30,55 @@ class GenderController extends Controller
 
     public function data()
     {
-
-        $genders = Gender::orderBY('name', 'asc')
-            ->get();
+        $genders = Gender::orderBy('name', 'asc')->get();
 
         $formattedgenders = $genders->map(function ($gender) {
             $CreatedByEmployee = Employee::where("user_id", $gender->created_by)->first(["id", "name"]);
             $UpdatedByEmployee = Employee::where("user_id", $gender->updated_by)->first(["id", "name"]);
+
+            // Build buttons dynamically
+            $buttons = [];
+            if (auth()->user()->can('Gender Setting Edit')) {
+                $buttons[] = '<button class="editBtn w-45px edit-btn" data-id="' . $gender->id . '">Edit</button>';
+            }
+            if (auth()->user()->can('Gender Setting Delete')) {
+                $buttons[] = '<button class="deleteBtn w-45px delete-btn" data-id="' . $gender->id . '">Delete</button>';
+            }
+
+            // Apply rounded classes
+            $count = count($buttons);
+            foreach ($buttons as $i => &$btn) {
+                if ($count === 1) {
+                    $btn = str_replace('w-45px', 'w-45px rounded', $btn);
+                } elseif ($i === 0) {
+                    $btn = str_replace('w-45px', 'w-45px rounded-start', $btn);
+                } elseif ($i === $count - 1) {
+                    $btn = str_replace('w-45px', 'w-45px rounded-end', $btn);
+                }
+            }
+
             return [
                 'id' => $gender->id,
-                'name' => ucwords($gender->name),
-                'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $gender->created_at_time ? Carbon::parse($gender->created_at_time)->format('Y-m-d H:i') : 'N/A',
-                'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $gender->updated_at_time ? Carbon::parse($gender->updated_at_time)->format('Y-m-d H:i') : 'N/A',
-                'actions' => '
-                        <div class="btn-group btn-group-sm">' .
-                    (auth()->user()->can('Gender Setting Edit') ?
-                        '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $gender->id . '">Edit</button>'
-                        : '') .
-                    (auth()->user()->can('Gender Setting Delete') ?
-                        '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $gender->id . '">Delete</button>'
-                        : '') .
-                    '</div>',
+                'name' => e(ucwords($gender->name)), // escape to keep JSON safe
+                'created_by' => $CreatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . e($CreatedByEmployee->name) . '</a>'
+                    : 'N/A',
+                'created_date' => $gender->created_at
+                    ? Carbon::parse($gender->created_at)->format('Y-m-d H:i')
+                    : 'N/A',
+                'updated_by' => $UpdatedByEmployee
+                    ? '<a href="' . route('hr.profile.user', ['id' => \Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . e($UpdatedByEmployee->name) . '</a>'
+                    : 'N/A',
+                'updated_date' => $gender->updated_at
+                    ? Carbon::parse($gender->updated_at)->format('Y-m-d H:i')
+                    : 'N/A',
+                'actions' => '<div class="btn-group btn-group-sm">' . implode('', $buttons) . '</div>',
             ];
         });
 
         return response()->json(['data' => $formattedgenders]);
     }
+
 
     public function store(Request $request)
     {

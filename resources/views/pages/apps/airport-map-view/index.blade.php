@@ -316,8 +316,8 @@
                 </div>
             </div>
             <div class="map position-relative w-100">
-                <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                <div style="position: relative; padding-bottom:67%; height: 0; overflow: hidden;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -542,7 +542,7 @@
                                 airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
-                                    // Also check alt attribute for airline codes       
+                                    // Also check alt attribute for airline codes
                                     let alt = element.getAttribute('alt') || '';
                                     flightInfo += ' ' + content + ' ' + alt;
                                 });
@@ -2171,7 +2171,7 @@
             var style = document.createElement('style');
             style.textContent = `
                 /* Aircraft positioning */
-              
+
                 /* Badge styling */
                 .flight-label {
                     background: transparent;
@@ -2240,10 +2240,10 @@
                     z-index: 1;
                 }
 
-              
+
 
                 /* Event handling */
-                .flight-label, 
+                .flight-label,
                 .flight-label * {
                     pointer-events: none !important;
                     user-select: none;

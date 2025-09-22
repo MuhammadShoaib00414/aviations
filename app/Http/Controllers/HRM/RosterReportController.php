@@ -9,11 +9,15 @@ use App\Models\Admin\Department;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
+use App\Models\HRM\RosterServiceClient;
 use App\Models\Module;
+use App\Models\RosterServiceEvent;
 use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -226,20 +230,12 @@ class RosterReportController extends Controller
         $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
         $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
 
-        // Get ALL employees with required relationships
-        $employeesQuery = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->with([
+
+        $employeesQuery = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->where('deleted_at', null)->with([
             'department:id,name',
             'position:id,name',
             'airport:id,iata_code',
             'offDays',
-            'rosterServices' => function ($q) use ($startDate, $endDate, $AuthEmployeeAirlineIds, $AuthEmployeeAirportIds) {
-                $q->whereBetween('date', [$startDate, $endDate])
-                    ->where('is_active', 1)
-                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
-                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
-                    ->where('deleted_at', null)
-                    ->orderBy('time_in');
-            },
             'leaves' => function ($q) use ($startDate, $endDate, $request) {
                 $q->where(function ($query) use ($startDate, $endDate) {
                     $query->whereBetween('start_date', [$startDate, $endDate])
@@ -253,7 +249,6 @@ class RosterReportController extends Controller
                     ->with('HRMleaveType:id,title,color');
                 if ($request->filled('status')) {
                     $status = Str::lower($request->status);
-
                     if ($status === "approved") {
                         $q->whereRaw('LOWER(status) = ?', ['approved']);
                     } else if ($status === "approved-pending") {
@@ -284,9 +279,44 @@ class RosterReportController extends Controller
             // dd($employee);
             $weeklyOffDays = $employee?->offDays?->off_days != null ? $employee?->offDays?->off_days : [];
 
+            // Get Duties 
+
+            $RosterServices = RosterServiceClient::where('employee_id', $employee->id)
+                ->whereBetween('date', [$startDate, $endDate])
+                ->where('is_active', 1)
+                ->where('is_break', 0)
+                ->get();
+
+
+            $RosterServicesEvent = RosterServiceEvent::select(
+                'roster_service_events.id as event_id',
+                'roster_service_events.roster_id',
+                'roster_service_events.employee_id',
+                'roster_service_events.abbr',
+                'roster_service_events.type',
+                'roster_service_events.sla_time_in',
+                'roster_service_events.sla_time_out',
+                'roster_service_events.time_in',
+                'roster_service_events.time_out',
+                'roster_service_events.terminal_name',
+                DB::raw('(
+                 SELECT employee_id 
+                 FROM roster_service_employee
+                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                 AND roster_service_employee.employee_id IS NOT NULL
+                LIMIT 1
+        ) as linked_employee_id')
+            )->whereBetween(DB::raw('DATE(time_in)'), [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
+                ->where('roster_service_events.employee_id', $employee->id)
+                ->orderBy('roster_service_events.time_in')
+                ->get();
+
+
+            $AllServiceData = $RosterServices->concat($RosterServicesEvent)->sortBy('time_in')->values();
+
             $weeklyOffDays = array_map('strtolower', $weeklyOffDays);
             $leaves = $employee->leaves ?? collect();
-            $duties = $employee->rosterServices ?? collect();
+            $duties = $AllServiceData ?? collect();
 
             $dateWiseData = [];
             $leaveTypeStats = [];
@@ -352,12 +382,12 @@ class RosterReportController extends Controller
 
             // Process duties
             foreach ($duties as $duty) {
-                $dateStr = Carbon::parse($duty->date)->format('Y-m-d');
+                $dateStr = Carbon::parse($duty->time_in)->format('Y-m-d');
 
                 if (isset($dateWiseData[$dateStr])) {
                     $startTime = Carbon::parse($duty->time_in);
                     $endTime = Carbon::parse($duty->time_out);
-                    $hours = $endTime->diffInMinutes($startTime) / 60;
+                    $hours = $startTime->diffInMinutes($endTime) / 60;
 
                     $dateWiseData[$dateStr]['duties'][] = [
                         'start_time' => $duty->time_in,
@@ -666,13 +696,13 @@ class RosterReportController extends Controller
                 'position:id,name',
                 'airport:id,iata_code',
                 'offDays',
-                'rosterServices' => fn($q) => $q
-                    ->whereBetween('date', [$startDate, $endDate])
-                    ->whereIn('airline_id', $AuthEmployeeAirlineIds)
-                    ->whereIn('airport_id', $AuthEmployeeAirportIds)
-                    ->where('is_active', 1)
-                    ->whereNull('deleted_at')
-                    ->orderBy('time_in'),
+                // 'rosterServices' => fn($q) => $q
+                //     ->whereBetween('date', [$startDate, $endDate])
+                //     ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+                //     ->whereIn('airport_id', $AuthEmployeeAirportIds)
+                //     ->where('is_active', 1)
+                //     ->whereNull('deleted_at')
+                //     ->orderBy('time_in'),
                 'leaves' => fn($q) => $this->applyLeaveConditions($q, $startDate, $endDate, $request)
             ]);
 
@@ -716,6 +746,7 @@ class RosterReportController extends Controller
             $result['date_wise_data'][$dateStr] = [
                 'is_day_off' => $isDayOff,
                 'has_duty' => false,
+                'total_hours' => 0,
                 'duties' => [],
                 'leave' => null
             ];
@@ -724,18 +755,63 @@ class RosterReportController extends Controller
             $current->addDay();
         }
 
+        $RosterServices = RosterServiceClient::where('employee_id', $employee->id)
+            ->whereBetween('date', [$startDate, $endDate])
+            ->where('is_active', 1)
+            ->where('is_break', 0)
+            ->get();
+
+
+        $RosterServicesEvent = RosterServiceEvent::select(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw('(
+                 SELECT employee_id 
+                 FROM roster_service_employee
+                 WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                 AND roster_service_employee.employee_id IS NOT NULL
+                LIMIT 1
+        ) as linked_employee_id')
+        )->whereBetween(DB::raw('DATE(time_in)'), [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
+            ->where('roster_service_events.employee_id', $employee->id)
+            ->orderBy('roster_service_events.time_in')
+            ->get();
+
+
+        $AllServiceData = $RosterServices->concat($RosterServicesEvent)->sortBy('time_in')->values();
+
         // Process duties
-        $employee->rosterServices->each(function ($duty) use (&$result) {
-            $dateStr = Carbon::parse($duty->date)->format('Y-m-d');
+        $AllServiceData->each(function ($duty) use (&$result, $AllServiceData) {
+            $dateStr = Carbon::parse($duty->time_in)->format('Y-m-d');
             if (!isset($result['date_wise_data'][$dateStr])) return;
+
+            if (!isset($result['date_wise_data'][$dateStr]['total_hours'])) {
+                $result['date_wise_data'][$dateStr]['total_hours'] = 0;
+            }
 
             $hours = Carbon::parse($duty->time_out)->diffInMinutes($duty->time_in) / 60;
             $result['totals']['duty_hours'] += $hours;
+            $result['date_wise_data'][$dateStr]['total_hours'] += $hours;
 
             $result['date_wise_data'][$dateStr]['duties'] = [
-                'start' => Carbon::parse($duty->time_in)->format('H:i'),
-                'end' => Carbon::parse($duty->time_out)->format('H:i')
+                'start' => Carbon::parse($AllServiceData->filter(function ($duty) use ($dateStr) {
+                    return Carbon::parse($duty->time_in)->isSameDay($dateStr);
+                })->min('time_in'))->format('H:i'),
+
+                'end' => Carbon::parse($AllServiceData->filter(function ($duty) use ($dateStr) {
+                    return Carbon::parse($duty->time_out)->isSameDay($dateStr);
+                })->max('time_out'))->format('H:i'),
+                'hours' => $result['date_wise_data'][$dateStr]['total_hours'],
             ];
+
             $result['date_wise_data'][$dateStr]['has_duty'] = true;
         });
 

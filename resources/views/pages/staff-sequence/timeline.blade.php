@@ -760,13 +760,12 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
-                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
-                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
+                        $('#dutyHour').text(response.total_hours ?  response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour : "");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -795,8 +794,7 @@
 
                         // ✅ Fill modal data dynamically
 
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
@@ -1714,6 +1712,8 @@
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');
+                        $("#dialog").removeClass('modal-xl');
+                        $("#heading").text("Sla details");
                         $("#viewModalBody").html(data);
                         $('select[data-control="select2"]').each(function() {
                             $(this).select2({
@@ -2032,20 +2032,43 @@
                 }
             }
 
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         let rightClick = isRightClicked(selector);
+            //         if (rightClick) return;
+
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
             document.querySelectorAll(selector).forEach(element => {
-                element.addEventListener("mousedown", (e) => {
-                    let rightClick = isRightClicked(selector);
-                    if (rightClick) return;
+                 element.addEventListener("mousedown", (e) => {
+                     let rightClick = isRightClicked(selector);
+                     if (rightClick) return;
 
-                    isDragging = true;
-                    activeElement = element;
+                     const item = element.querySelector('.fw-flight-item');
+                     const isBreak =
+                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') == '1' || item.getAttribute('data-is_reporting') == '1'));
+                     if (isBreak) {
+                         e.stopPropagation();
+                         e.preventDefault();
+                         return; 
+                     }
 
-                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                    activeElement.style.cursor = "grabbing";
+                     isDragging = true;
+                     activeElement = element;
 
-                    initialTop = activeElement.offsetTop;
-                });
-            });
+                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                     activeElement.style.cursor = "grabbing";
+             
+                     initialTop = activeElement.offsetTop;
+                 });
+             });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;

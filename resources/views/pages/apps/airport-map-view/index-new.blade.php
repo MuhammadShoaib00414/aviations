@@ -327,8 +327,8 @@
                 </div>
             </div>
             <div class="map position-relative w-100">
-                <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                <div style="position: relative; padding-bottom:67%; height: 0; overflow: hidden;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -1216,14 +1216,14 @@
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
                     loadFlights(true).then(() => {
-                        
+
                         });
                 } else {
                    loadFlights().then(() => {});
                 }
                 loadFlightsInterval = setInterval(function () {
                     loadFlights(true).then(() => {});
-                }, 5000000);
+                }, 5000000); 
 
                 // Set up map data refresh interval
                 if (loadMapDataInterval) {
@@ -1235,7 +1235,7 @@
             }
 
             async function loadFlights(updateOnly = false) {
-           
+
                 if (!updateOnly) {
                     // Show minimal loading indicators
                     $('#arrivals-loading-spinner').addClass('show');
@@ -1253,7 +1253,7 @@
                     airport_id = '2738';
                 }
                    //  $('#loader').show();
-                  
+
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1279,7 +1279,7 @@
                             beepRec.play();
                         }
 
-                      
+
                        //   hideLoader();
                     },
                     error: function () {
@@ -1316,7 +1316,7 @@
                     },
                     success: function (response) {
                         if (response.success && response.data) {
-                           
+
 
                             // Update flight data
                             flightData = response.data;
@@ -1720,7 +1720,7 @@
                                 }
 
                             } else {
-                                
+
                                 console.log("Not within today's departure/arrival window → Not adding to map.");
                             }
 
@@ -1736,6 +1736,23 @@
                         }
                     }
                 });
+            }
+
+            // Calculate bearing between two points (for aircraft rotation)
+            function calculateBearing(lat1, lng1, lat2, lng2) {
+                const toRadians = (degrees) => degrees * (Math.PI / 180);
+                const toDegrees = (radians) => radians * (180 / Math.PI);
+
+                const deltaLng = toRadians(lng2 - lng1);
+                const lat1Rad = toRadians(lat1);
+                const lat2Rad = toRadians(lat2);
+
+                const y = Math.sin(deltaLng) * Math.cos(lat2Rad);
+                const x = Math.cos(lat1Rad) * Math.sin(lat2Rad) - Math.sin(lat1Rad) * Math.cos(lat2Rad) * Math.cos(
+                    deltaLng);
+
+                let bearing = toDegrees(Math.atan2(y, x));
+                return (bearing + 360) % 360; // Normalize to 0-360 degrees
             }
 
             function createMarkerWithLabel(point, iconColor, index) {
@@ -2538,23 +2555,6 @@
             // Remove problematic zoom event listener that could interfere with zoom operations
             // Zoom limits are already enforced by the map's minZoom and maxZoom options
 
-            // Calculate bearing between two points (for aircraft rotation)
-            function calculateBearing(lat1, lng1, lat2, lng2) {
-                const toRadians = (degrees) => degrees * (Math.PI / 180);
-                const toDegrees = (radians) => radians * (180 / Math.PI);
-
-                const deltaLng = toRadians(lng2 - lng1);
-                const lat1Rad = toRadians(lat1);
-                const lat2Rad = toRadians(lat2);
-
-                const y = Math.sin(deltaLng) * Math.cos(lat2Rad);
-                const x = Math.cos(lat1Rad) * Math.sin(lat2Rad) - Math.sin(lat1Rad) * Math.cos(lat2Rad) * Math.cos(
-                    deltaLng);
-
-                let bearing = toDegrees(Math.atan2(y, x));
-                return (bearing + 360) % 360; // Normalize to 0-360 degrees
-            }
-
             // Helper function for rotation calculations
             function calculateTailPosition(rotation, distance = 60) {
                 // Convert rotation to radians and adjust for tail position (180 degrees from nose)
@@ -2883,7 +2883,7 @@
             // Map is ready for use
 
             // Load initial map data after map is fully initialized
-           
+
              loadMapData().then(() => {});
             // Add layer control for airports
             const overlayMaps = {
@@ -2910,7 +2910,7 @@
             var style = document.createElement('style');
             style.textContent = `
                 /* Aircraft positioning */
-              
+
                 /* Badge styling */
                 .flight-label {
                     background: transparent;
@@ -2979,10 +2979,10 @@
                     z-index: 1;
                 }
 
-              
+
 
                 /* Event handling */
-                .flight-label, 
+                .flight-label,
                 .flight-label * {
                     pointer-events: none !important;
                     user-select: none;

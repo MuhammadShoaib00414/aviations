@@ -31,7 +31,7 @@ class RosterSettingController extends Controller
 
         $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
         $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
-        
+
         $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         $services = Service::orderBy('abbr', 'asc')->get();
         $departments = Department::orderBy('name', 'asc')->get();
@@ -104,7 +104,12 @@ class RosterSettingController extends Controller
             'release_time_sla_time.*' => 'required_if:release_time_variance,by_sla',
             'release_start_of_duty' => 'required_if:release_time_variance,all_slas',
             'department_type' => 'nullable|in:by_staff,by_sla',
-            'airline_type' => 'nullable|in:with_staff,without_staff'
+            'airline_type' => 'nullable|in:with_staff,without_staff',
+            'mandatory_days_off' => 'nullable',
+            'auto_day_off_type' => 'nullable|in:alternative,default',
+            'first_week' => 'required_if:auto_day_off_type,alternative',
+            'second_week' => 'required_if:auto_day_off_type,alternative',
+            'default_day' => 'required_if:auto_day_off_type,default',
 
         ], [
             'selected_handling_airports.required' => 'Please select at least one handling airport.',
@@ -135,47 +140,50 @@ class RosterSettingController extends Controller
             'release_time_sla_time.*.required_if' => 'The release time is required when release time variance is start of SLA.',
         ]);
 
-        $validation->after(function ($validator) use ($request) {
-            foreach ($request->terminal_from as $index => $terminalFrom) {
-                $terminalTo = $request->terminal_to[$index] ?? null;
-                $distance = $request->time[$index] ?? null;
+        if (count($request->selected_handling_airports) == 1) {
+            $validation->after(function ($validator) use ($request) {
+                foreach ($request->terminal_from as $index => $terminalFrom) {
+                    $terminalTo = $request->terminal_to[$index] ?? null;
+                    $distance = $request->time[$index] ?? null;
 
-                if ($terminalFrom && (!$terminalTo || !$distance)) {
-                    $validator->errors()->add("terminal_to.$index", 'Terminal to and time are required when terminal from is provided');
-                    $validator->errors()->add("time.$index", 'Terminal to and time are required when terminal from is provided');
+                    if ($terminalFrom && (!$terminalTo || !$distance)) {
+                        $validator->errors()->add("terminal_to.$index", 'Terminal to and time are required when terminal from is provided');
+                        $validator->errors()->add("time.$index", 'Terminal to and time are required when terminal from is provided');
+                    }
+
+                    if ($terminalTo && (!$terminalFrom || !$distance)) {
+                        $validator->errors()->add("terminal_from.$index", 'Terminal from and time are required when terminal to is provided');
+                        $validator->errors()->add("time.$index", 'Terminal from and time are required when terminal to is provided');
+                    }
+
+                    if ($distance && (!$terminalFrom || !$terminalTo)) {
+                        $validator->errors()->add("terminal_from.$index", 'Terminal from and terminal to are required when time is provided');
+                        $validator->errors()->add("terminal_to.$index", 'Terminal from and terminal to are required when time is provided');
+                    }
                 }
+            });
 
-                if ($terminalTo && (!$terminalFrom || !$distance)) {
-                    $validator->errors()->add("terminal_from.$index", 'Terminal from and time are required when terminal to is provided');
-                    $validator->errors()->add("time.$index", 'Terminal from and time are required when terminal to is provided');
+            $validation->after(function ($validator) use ($request) {
+                $terminalFrom = $request->terminal_from ?? [];
+                $terminalTo = $request->terminal_to ?? [];
+
+                foreach ($terminalFrom as $index => $from) {
+                    $to = $terminalTo[$index] ?? null;
+
+                    if ($from && $to && $from === $to) {
+                        $validator->errors()->add(
+                            "terminal_from.$index",
+                            "Terminal from and terminal to cannot be the same for row " . ($index + 1)
+                        );
+                        $validator->errors()->add(
+                            "terminal_to.$index",
+                            "Terminal from and terminal to cannot be the same for row " . ($index + 1)
+                        );
+                    }
                 }
+            });
+        }
 
-                if ($distance && (!$terminalFrom || !$terminalTo)) {
-                    $validator->errors()->add("terminal_from.$index", 'Terminal from and terminal to are required when time is provided');
-                    $validator->errors()->add("terminal_to.$index", 'Terminal from and terminal to are required when time is provided');
-                }
-            }
-        });
-
-        $validation->after(function ($validator) use ($request) {
-            $terminalFrom = $request->terminal_from ?? [];
-            $terminalTo = $request->terminal_to ?? [];
-
-            foreach ($terminalFrom as $index => $from) {
-                $to = $terminalTo[$index] ?? null;
-
-                if ($from && $to && $from === $to) {
-                    $validator->errors()->add(
-                        "terminal_from.$index",
-                        "Terminal from and terminal to cannot be the same for row " . ($index + 1)
-                    );
-                    $validator->errors()->add(
-                        "terminal_to.$index",
-                        "Terminal from and terminal to cannot be the same for row " . ($index + 1)
-                    );
-                }
-            }
-        });
 
         if ($validation->fails()) {
             $firstErrorMessage = $validation->errors()->first();
@@ -205,6 +213,8 @@ class RosterSettingController extends Controller
             'department_type' => $request->department_type,
             'airline_type' => $request->airline_type,
             'terminal_setting' => $request->terminal_setting == "yes" ? true : false,
+            'mandatory_days_off' => $request->mandatory_days_off,
+            'auto_day_off_type' => $request->auto_day_off_type ?? 'default',
         ];
 
         if ($request->filled('reporting_time_variance')) {
@@ -256,22 +266,33 @@ class RosterSettingController extends Controller
             }
         }
 
+        if ($request->filled('auto_day_off_type') && $request->auto_day_off_type == 'alternative') {
+            $DayRecord = [$request->first_week, $request->second_week];
+            $data['alternative_days'] = json_encode($DayRecord);
+            $data['default_days'] = null;
+        } else if ($request->filled('auto_day_off_type') && $request->auto_day_off_type == 'default') {
+            $data['default_days'] = $request->default_day;
+            $data['alternative_days'] = null;
+        }
+
         foreach ($request->selected_handling_airports as $airport) {
             $RosterSetting = RosterSetting::updateOrCreate(
                 ['airport_id' => $airport],
                 $data
             );
 
-            TerminalDistance::whereIn('airport_id', [$airport])->delete();
-            if (isset($request->terminal_from) && !empty($request->terminal_from)) {
-                foreach ($request->terminal_from as $index => $terminal) {
-                    if ($terminal) {
-                        TerminalDistance::create([
-                            'airport_id' => $airport,
-                            'terminal_from' => $terminal,
-                            'terminal_to' => $request->terminal_to[$index],
-                            'distance' => $request->time[$index],
-                        ]);
+            if (count($request->selected_handling_airports) == 1) {
+                TerminalDistance::whereIn('airport_id', [$airport])->delete();
+                if (isset($request->terminal_from) && !empty($request->terminal_from)) {
+                    foreach ($request->terminal_from as $index => $terminal) {
+                        if ($terminal) {
+                            TerminalDistance::create([
+                                'airport_id' => $airport,
+                                'terminal_from' => $terminal,
+                                'terminal_to' => $request->terminal_to[$index],
+                                'distance' => $request->time[$index],
+                            ]);
+                        }
                     }
                 }
             }

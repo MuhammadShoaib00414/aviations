@@ -486,7 +486,7 @@
         <!-- Add new flight modal Begin -->
 
         <div class="modal fade viewModal" id="viewModal" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
-            <div class=" modal-dialog" role="document">
+            <div class=" modal-dialog" id="dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -653,23 +653,36 @@
             $.contextMenu({
                 selector: '.context-menu-one',
                 build: function($triggerElement, e) {
-                    const isBreak = $triggerElement.attr('data-is_break') === "1";
+                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
 
-                    const items = {
-                        "view": {
+                    const shift_type = $triggerElement.attr('data-shift_type') === "1";
+
+                    let items;
+                    if (shift_type) {
+                        // Only show Remove Duty when shift_type is 1
+                        items = {
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            }
+                        };
+                    } else {
+                      items = {
+                        ...(!isBreak && !isTerminal ? {"view": {
                             name: "View All SLA",
                             icon: "paste"
-                        },
-                        ...(!isTraining ? {
+                        }} : {}),
+                        ...(!isTraining && !isBreak && !isTerminal ? {
                             "duplicate": {
                                 name: "Add New SLA",
                                 icon: "add"
                             },
                         } : {}),
 
-                        ...(!isTraining ? {
+                        ...(!isTraining && !isBreak && !isTerminal ? {
                             "training": {
                                 name: "Add Training SLA",
                                 icon: "add"
@@ -677,16 +690,16 @@
                         } : {}),
 
 
-                        ...(isBreak ? {
+                        ...(isBreak  ? {
                             "remove_break": {
                                 name: "Remove Break",
                                 icon: "delete"
                             }
                         } : {
-                            "break": {
+                            ...(!isTerminal ? {"break": {
                                 name: "Add Break",
                                 icon: "add"
-                            }
+                            }} : {})
                         }),
 
                         ...(isTerminal ? {
@@ -695,33 +708,39 @@
                                 icon: "delete"
                             }
                         } : {
-                            "terminal": {
+                            ...(!isBreak ? {"terminal": {
                                 name: "Add Terminal Gap",
                                 icon: "add"
-                            }
+                            }} : {})
                         }),
 
-                        "swap": {
+                        ...(!isBreak && !isTerminal ? {"swap": {
                             name: "Swap Row",
                             icon: "add"
-                        },
-                        "add": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"add": {
                             name: "Add New",
                             icon: "paste"
-                        },
-                        "cut": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"cut": {
                             name: "Cut",
                             icon: "copy"
-                        },
-                        "clear": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"clear": {
                             name: "Clear",
                             icon: "copy"
-                        },
-                        "paste": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"paste": {
                             name: "Paste",
                             icon: "copy"
-                        }
-                    };
+                        }} : {})
+                    }
+                };
+
+                if(isEvent){
+                    return;
+                }
+
 
                     return {
                         callback: function(key, opt, e) {
@@ -731,8 +750,9 @@
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
                             let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
+                            
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
-                            console.log(isBreak);
+                            // console.log(isBreak);
 
                             if (key === "view") {
                                 let airline_id = $(this).attr('data-airline_id');
@@ -1143,6 +1163,7 @@
                                     success: function(data) {
                                         $("#viewModal").addClass('Width60');
                                         $("#viewModalBody").html(data);
+                                        $("#heading").text("Add row");
                                         $('select[data-control="select2"]').each(function() {
                                             $(this).select2({
                                                 dropdownParent: $('.viewModal'),
@@ -1462,51 +1483,72 @@
             $.contextMenu({
                 selector: '.context-menu-three',
                 build: function($triggerElement, e) {
+                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
+                    const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
-                    const items = {
-                        "view": {
-                            name: "View All SLA",
-                            icon: "paste"
-                        },
+                    const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
-                        ...(!isTraining ? {
-                            "duplicate": {
-                                name: "Add New SLA",
-                                icon: "add"
+                    let items;
+                    if (shift_type) {
+                        // Only show Remove Duty when shift_type is 1
+                        items = {
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            }
+                        };
+                    } else {
+                        // Show all as before
+                        items = {
+                            ...(!isBreak && !isTerminal ? {"view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            }} : {}),
+
+                            ...(!isTraining && !isBreak && !isTerminal ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            ...(!isTraining && !isBreak && !isTerminal ? {
+                                "training": {
+                                    name: "Add Training SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+
+                            "remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
                             },
-                        } : {}),
-
-                        ...(!isTraining ? {
-                            "training": {
-                                name: "Add Training SLA",
+                            ...(!isBreak && !isTerminal ? {"assign-line": {
+                                name: "Assign Line",
                                 icon: "add"
-                            },
-                        } : {}),
-
-                        "remove": {
-                            name: "Remove Duty",
-                            icon: "delete"
-                        },
-                        "assign-line": {
-                            name: "Assign Line",
-                            icon: "add"
-                        },
-                        "sla-detail": {
-                            name: "Details",
-                            icon: "add"
-                        },
-                        "cut": {
-                            name: "Cut",
-                            icon: "copy"
-                        },
-                        "clear": {
-                            name: "Clear",
-                            icon: "copy"
-                        },
-                        "paste": {
-                            name: "Paste",
-                            icon: "copy"
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"sla-detail": {
+                                name: "Details",
+                                icon: "add"
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"cut": {
+                                name: "Cut",
+                                icon: "copy"
+                            }}  : {}),
+                            ...(!isBreak && !isTerminal ? {"clear": {
+                                name: "Clear",
+                                icon: "copy"
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"paste": {
+                                name: "Paste",
+                                icon: "copy"
+                            }} : {})
                         }
+                    }
+
+                    if(isEvent){
+                        return;
                     }
 
                     return {
@@ -1657,7 +1699,8 @@
                                         // 'add_line': add_line,
                                     },
                                     success: function(data) {
-                                        //  $("#viewModal").addClass('Width60');
+                                        $("#dialog").addClass('modal-xl');
+                                        
                                         $("#viewModalBody").html(data);
                                         // $('select[data-control="select2"]').each(function () {
                                         //     $(this).select2({

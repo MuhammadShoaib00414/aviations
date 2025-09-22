@@ -30,7 +30,7 @@ class FlightPositionNewController extends Controller
     public function index(Request $request)
     {
         $flight_id = $request->get('flight_id');
- 
+
         $dateParam = $request->date;
         $today = Carbon::today()->toDateString();
 
@@ -41,7 +41,7 @@ class FlightPositionNewController extends Controller
         }
 
         $date = $now->toDateString(); // e.g., '2025-05-15'
-        
+
         // Cache handling airports for 24 hours since this rarely changes
         $h_airports = Cache::remember('h_airports_static', 86400, function () {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -49,7 +49,7 @@ class FlightPositionNewController extends Controller
 
         $default_map = ClientConfiguration::first();
         $country_name = $default_map->country_name;
-        
+
         // Optimize flights query - only select needed columns
         $flights_id = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
@@ -63,15 +63,15 @@ class FlightPositionNewController extends Controller
 
         // $timelineData = $this->getTimelineData(request(), $flights_id);
         // $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
-        
+
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
 
         // Only select columns needed for the view - id, iata_code
         $airports = Airport::where('handling_airport', 1)
             ->select('id', 'iata_code')
-                ->get();
-        
+            ->get();
+
         // Cache allAirports for 24 hours since airport data rarely changes
         $allAirports = Cache::remember('all_airports_map_static', 86400, function () {
             return Airport::whereNotNull('latitude')
@@ -104,7 +104,7 @@ class FlightPositionNewController extends Controller
                     ];
                 });
         });
-        
+
         $latlong = $this->getCountryCoordinates();
         $code = ClientConfiguration::first()->value('country_code');
 
@@ -114,6 +114,59 @@ class FlightPositionNewController extends Controller
     /**
      * Get map data for AJAX requests
      */
+    // public function getMapData(Request $request)
+    // {
+    //     $dateParam = $request->date;
+    //     $airportId = $request->airport_id;
+    //     $today = Carbon::today()->toDateString();
+
+    //     if (empty($dateParam) || Carbon::parse($dateParam)->toDateString() === $today) {
+    //         $now = Carbon::now();
+    //     } else {
+    //         $now = Carbon::parse($dateParam);
+    //     }
+
+    //     $date = $now->toDateString();
+
+    //     // Cache handling airports for 24 hours since this rarely changes
+    //     $h_airports = Cache::remember('h_airports_static', 86400, function () {
+    //         return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    //     });
+
+    //     // Build flights query with optional airport filtering
+    //     $query = DB::table('flights')
+    //         ->whereDate('scheduled_departure_time', $date)
+    //         ->whereDate('scheduled_arrival_time', $date);
+
+
+    //     // If airport_id is provided and not 'all', filter by specific airport
+    //     if (!empty($airportId) && $airportId !== 'all') {
+
+    //         $query->where(function ($q) use ($airportId) {
+    //             $q->where('departure_airport_id', $airportId)
+    //               ->orWhere('arrival_airport_id', $airportId);
+    //         });
+    //     } else {
+
+    //         // Default behavior: filter by handling airports
+    //         $query->where(function ($q) use ($h_airports) {
+    //             $q->whereIn('departure_airport_id', $h_airports)
+    //               ->orWhereIn('arrival_airport_id', $h_airports);
+    //         });
+    //     }
+
+    //     $flights_id = $query->pluck('id')->toArray();
+
+    //     // dd($flights_id);
+
+    //     $timelineData = $this->getTimelineData($request, $flights_id);
+    //     $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
+
+    //     return response()->json([
+    //         'success' => true,
+    //         'data' => $loginLocations
+    //     ]);
+    // }
     public function getMapData(Request $request)
     {
         $dateParam = $request->date;
@@ -127,49 +180,50 @@ class FlightPositionNewController extends Controller
         }
 
         $date = $now->toDateString();
-        
-        // Cache handling airports for 24 hours since this rarely changes
+
+        // Define ranges
+        $departureStart = Carbon::parse($date)->subDay()->startOfDay(); // 1 day before
+        $departureEnd = Carbon::parse($date)->endOfDay();             // end of current date
+        $arrivalStart = Carbon::parse($date)->startOfDay();           // start of current date
+        $arrivalEnd = Carbon::parse($date)->addDay()->endOfDay();   // 1 day after
+
+        // Cache handling airports for 24 hours
         $h_airports = Cache::remember('h_airports_static', 86400, function () {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
-        
+
         // Build flights query with optional airport filtering
         $query = DB::table('flights')
-            ->whereDate('scheduled_departure_time', $date)
-            ->whereDate('scheduled_arrival_time', $date);
-        
-            
+            ->whereBetween('scheduled_departure_time', [$departureStart, $departureEnd])
+            ->whereBetween('scheduled_arrival_time', [$arrivalStart, $arrivalEnd]);
+
         // If airport_id is provided and not 'all', filter by specific airport
         if (!empty($airportId) && $airportId !== 'all') {
-          
             $query->where(function ($q) use ($airportId) {
                 $q->where('departure_airport_id', $airportId)
-                  ->orWhere('arrival_airport_id', $airportId);
+                    ->orWhere('arrival_airport_id', $airportId);
             });
         } else {
-            
-            // Default behavior: filter by handling airports
+            // Default: filter by handling airports
             $query->where(function ($q) use ($h_airports) {
                 $q->whereIn('departure_airport_id', $h_airports)
-                  ->orWhereIn('arrival_airport_id', $h_airports);
+                    ->orWhereIn('arrival_airport_id', $h_airports);
             });
         }
-        
-        $flights_id = $query->pluck('id')->toArray();
 
-        // dd($flights_id);
+        $flights_id = $query->pluck('id')->toArray();
 
         $timelineData = $this->getTimelineData($request, $flights_id);
         $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
-        
+
         return response()->json([
             'success' => true,
             'data' => $loginLocations
         ]);
     }
+
     public function getTimelineData(Request $request, $flights_id)
     {
-
 
         $h_airports = Cache::remember('h_airports', 3600, function () {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -198,9 +252,9 @@ class FlightPositionNewController extends Controller
         }
 
 
-
+        $date = Carbon::parse($request->date)->toDateString();
         $flightSchedules = FlightSequences::with([
-            'flight' => function($query) {
+            'flight' => function ($query) {
                 $query->select('id', 'scheduled_departure_time', 'scheduled_arrival_time', 'departure_airport_id', 'arrival_airport_id', 'aircraft_id', 'airline_id', 'call_sign', 'status', 'cancellation_reason', 'created_by_email', 'update_atd', 'update_ata', 'std', 'ptd', 'etd', 'atd', 'etot', 'sta', 'pta', 'eta', 'ata', 'abn', 'tdn', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_inf_actual', 'baggage_pcs', 'pax_mvt_total');
             },
             'flight.flightdelays',
@@ -213,6 +267,7 @@ class FlightPositionNewController extends Controller
             'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
         ])
             ->whereIn('flight_id', $flights_id)
+            
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
@@ -223,11 +278,12 @@ class FlightPositionNewController extends Controller
 
         // Get all waypoints for flights to draw complete roadmap - OPTIMIZED BULK QUERY
         $flightTrajectories = [];
-        
+
         if (!empty($flights_id)) {
             // Single bulk query for all flight positions
             $allPositions = DB::table('flight_positions')
                 ->whereIn('flight_id', $flights_id)
+                ->whereDate('last_updated_date', $date)
                 ->whereNotNull('lat')
                 ->whereNotNull('lon')
                 ->orderBy('flight_id')
@@ -288,7 +344,7 @@ class FlightPositionNewController extends Controller
                             (float) $destinationAirport->longitude
                         );
                     }
-                    
+
                     $flightTrajectories[$flightId] = [
                         'waypoints' => $waypoints,
                         'aircraft_position' => $waypoints[count($waypoints) - 1], // Last waypoint for aircraft
@@ -321,7 +377,7 @@ class FlightPositionNewController extends Controller
                 ->groupBy('flight_id')
                 ->get()
                 ->keyBy('flight_id');
-            
+
             foreach ($latestDates as $flightId => $dateData) {
                 $latestFlightPositionDates[$flightId] = $dateData->latest_date ? Carbon::parse($dateData->latest_date) : null;
             }
@@ -455,7 +511,7 @@ class FlightPositionNewController extends Controller
 
             // Use bulk-loaded last_updated_date to avoid N+1 queries
             $last_updated_date = $latestFlightPositionDates[$flight->id] ?? null;
-            
+
             // Process timing information and delays
             $timingData = $this->processFlightTimings($flight, $h_airports, $last_updated_date);
             $delayTime = $timingData['delayTime'];
@@ -464,7 +520,7 @@ class FlightPositionNewController extends Controller
 
             // Process delay codes
             $delays_html = $this->processDelayData($flight->flightdelays, $delayTime, $delay_color);
-// dd( $delays_html);
+            // dd( $delays_html);
             // Process passenger data with cached airline flags
             $paxData = $this->processPaxData($flight, $airlineMvtFlags);
             $pax_tooltip = $paxData['pax_tooltip'];
@@ -559,42 +615,42 @@ class FlightPositionNewController extends Controller
     {
         // Cache country coordinates for 24 hours since they rarely change
         return Cache::remember('country_coordinates', 86400, function () {
-        $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
-        if ($code == "GD") {
-            $zoom = 6;
-        } else {
-            $zoom = 5;
-        }
+            $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
+            if ($code == "GD") {
+                $zoom = 6;
+            } else {
+                $zoom = 5;
+            }
 
-        // Special case for ASG instance
-        $currentUrl = config('app.url');
-        if ($currentUrl === 'https://asg.avsysdev.com') {
+            // Special case for ASG instance
+            $currentUrl = config('app.url');
+            if ($currentUrl === 'https://asg.avsysdev.com') {
+                return [
+                    'lat' => 18.000760924692003,
+                    'lng' => -72.35256138572521,
+                    'zoom' => 5
+                ];
+            }
+
+            $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
+            if ($response->successful() && isset($response[0]['latlng'])) {
+                $latlng = $response[0]['latlng'];
+                return [
+                    'lat' => $latlng[0],
+                    'lng' => $latlng[1],
+                    'zoom' => $zoom
+                ];
+            }
+
             return [
-                'lat' => 18.000760924692003,
-                'lng' => -72.35256138572521,
+                'lat' => 51.1657,
+                'lng' => 10.4515,
                 'zoom' => 5
             ];
-        }
-
-        $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
-        if ($response->successful() && isset($response[0]['latlng'])) {
-            $latlng = $response[0]['latlng'];
-            return [
-                'lat' => $latlng[0],
-                'lng' => $latlng[1],
-                'zoom' => $zoom
-            ];
-        }
-
-        return [
-            'lat' => 51.1657,
-            'lng' => 10.4515,
-            'zoom' => 5
-        ];
         });
     }
 
-   
+
     private function processDelayData($flight_delays_master, $delayTime, $delay_color)
     {
         $delays_html = "";
@@ -661,7 +717,7 @@ class FlightPositionNewController extends Controller
         // Build PAX tooltip using cached airline flags
         $pax_tooltip = '';
         $airlineFlagMvtLdm = $airlineMvtFlags[$flight->airline_id] ?? ($flight->airline?->flag_mvt_ldm ?? 0);
-        
+
         if ($airlineFlagMvtLdm == 1) {
             $pax_tooltip = 'PAX: ' . $flight->pax_mvt_total . ' + ' . $flight->pax_inf_actual . ' INF';
         } else {
@@ -698,7 +754,7 @@ class FlightPositionNewController extends Controller
                     <div class="fs-9 text-nowrap">' . $bags_info . '</div>
                     <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                   </div>';
-        
+
         return $aircraft_info_data;
     }
     private function buildTooltipHtml2($data)
