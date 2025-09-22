@@ -654,6 +654,7 @@
                 selector: '.context-menu-one',
                 build: function($triggerElement, e) {
                     const isBreak    = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
 
@@ -670,18 +671,18 @@
                         };
                     } else {
                       items = {
-                        "view": {
+                        ...(!isBreak && !isTerminal ? {"view": {
                             name: "View All SLA",
                             icon: "paste"
-                        },
-                        ...(!isTraining ? {
+                        }} : {}),
+                        ...(!isTraining && !isBreak && !isTerminal ? {
                             "duplicate": {
                                 name: "Add New SLA",
                                 icon: "add"
                             },
                         } : {}),
 
-                        ...(!isTraining ? {
+                        ...(!isTraining && !isBreak && !isTerminal ? {
                             "training": {
                                 name: "Add Training SLA",
                                 icon: "add"
@@ -689,16 +690,16 @@
                         } : {}),
 
 
-                        ...(isBreak ? {
+                        ...(isBreak  ? {
                             "remove_break": {
                                 name: "Remove Break",
                                 icon: "delete"
                             }
                         } : {
-                            "break": {
+                            ...(!isTerminal ? {"break": {
                                 name: "Add Break",
                                 icon: "add"
-                            }
+                            }} : {})
                         }),
 
                         ...(isTerminal ? {
@@ -707,34 +708,38 @@
                                 icon: "delete"
                             }
                         } : {
-                            "terminal": {
+                            ...(!isBreak ? {"terminal": {
                                 name: "Add Terminal Gap",
                                 icon: "add"
-                            }
+                            }} : {})
                         }),
 
-                        "swap": {
+                        ...(!isBreak && !isTerminal ? {"swap": {
                             name: "Swap Row",
                             icon: "add"
-                        },
-                        "add": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"add": {
                             name: "Add New",
                             icon: "paste"
-                        },
-                        "cut": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"cut": {
                             name: "Cut",
                             icon: "copy"
-                        },
-                        "clear": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"clear": {
                             name: "Clear",
                             icon: "copy"
-                        },
-                        "paste": {
+                        }} : {}),
+                        ...(!isBreak && !isTerminal ? {"paste": {
                             name: "Paste",
                             icon: "copy"
-                        }
+                        }} : {})
                     }
                 };
+
+                if(isEvent){
+                    return;
+                }
 
 
                     return {
@@ -1478,6 +1483,9 @@
             $.contextMenu({
                 selector: '.context-menu-three',
                 build: function($triggerElement, e) {
+                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
+                    const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
@@ -1493,19 +1501,19 @@
                     } else {
                         // Show all as before
                         items = {
-                            "view": {
+                            ...(!isBreak && !isTerminal ? {"view": {
                                 name: "View All SLA",
                                 icon: "paste"
-                            },
+                            }} : {}),
 
-                            ...(!isTraining ? {
+                            ...(!isTraining && !isBreak && !isTerminal ? {
                                 "duplicate": {
                                     name: "Add New SLA",
                                     icon: "add"
                                 },
                             } : {}),
 
-                            ...(!isTraining ? {
+                            ...(!isTraining && !isBreak && !isTerminal ? {
                                 "training": {
                                     name: "Add Training SLA",
                                     icon: "add"
@@ -1516,27 +1524,31 @@
                                 name: "Remove Duty",
                                 icon: "delete"
                             },
-                            "assign-line": {
+                            ...(!isBreak && !isTerminal ? {"assign-line": {
                                 name: "Assign Line",
                                 icon: "add"
-                            },
-                            "sla-detail": {
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"sla-detail": {
                                 name: "Details",
                                 icon: "add"
-                            },
-                            "cut": {
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"cut": {
                                 name: "Cut",
                                 icon: "copy"
-                            },
-                            "clear": {
+                            }}  : {}),
+                            ...(!isBreak && !isTerminal ? {"clear": {
                                 name: "Clear",
                                 icon: "copy"
-                            },
-                            "paste": {
+                            }} : {}),
+                            ...(!isBreak && !isTerminal ? {"paste": {
                                 name: "Paste",
                                 icon: "copy"
-                            }
+                            }} : {})
                         }
+                    }
+
+                    if(isEvent){
+                        return;
                     }
 
                     return {

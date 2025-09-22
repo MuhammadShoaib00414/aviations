@@ -5021,14 +5021,18 @@ class StaffController extends Controller
 
             $duties = RosterServiceClient::where('employee_id', $employee->id)
                 ->where('is_active', 1)
+                ->where('is_break',0)
+                ->where('is_travel',0)
                 ->whereDate('date', $currentDate->format('Y-m-d'))
                 ->with(['rosterService.flight', 'rosterService.slaService'])
+                ->orderBy('time_in')
                 ->get();
 
             if ($duties->isNotEmpty()) {
                 foreach ($duties as $duty) {
                     $roster = Roster::where('id', $duty->roster_id)->first();
-                    if ($roster->type == 1) {
+                    // dd($duty);
+                    if ($duty->roster_type_id == 1) {
                         //                        $flight = $duty->rosterService->flight;
                         $rosterService = $duty->rosterService;
                         $flight = $rosterService?->flight;
@@ -5039,15 +5043,19 @@ class StaffController extends Controller
                             $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
 
                             $slaService = $duty->rosterService->slaService;
-                            if ($slaService->turnaround_service == 1) {
+                            if ($slaService && $slaService->turnaround_service == 1) {
                                 $serviceType = 'TURNAROUND';
                                 $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                            } elseif ($slaService->departure_service == 1) {
+                            } elseif ($slaService && $slaService->departure_service == 1) {
                                 $serviceType = 'DEPARTURE';
                                 $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                            } elseif ($slaService->arrival_service == 1) {
+                            } elseif ($slaService && $slaService->arrival_service == 1) {
                                 $serviceType = 'ARRIVAL';
                                 $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                            }
+                            else{
+                                $serviceType = '-';
+                                $scheduledTime = '-';
                             }
 
                             $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
@@ -5061,13 +5069,13 @@ class StaffController extends Controller
                         }
                     } else {
                         $condition = Condition::where('id', $duty->condition_id)->first();
-                        $condition_name = $condition->name ?? '-';
+                        $condition_name = $condition->name ?? 'Office Duty';
                         $detail = $condition_name;
 
                         $airline = Airline::where('id', $duty->airline_id)->first();
                         $airline_icao = $airline->icao ?? '-';
-                        $service = Service::where('id', $duty->sla_id)->first();
-                        $service_abbr = $service->abbr ?? '-';
+                        // $service = Service::where('id', $duty->sla_id)->first();
+                        $service_abbr =  $duty->airlineSla?->services?->abbr ?? '-';
                     }
 
                     $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));

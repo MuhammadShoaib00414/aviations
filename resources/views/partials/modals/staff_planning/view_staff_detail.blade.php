@@ -244,7 +244,7 @@
                             {{ dateTimeFormate($sequence->sla_time_out ?? $sequence->sla_time_out, 'H:i') }}</h5>
                         <div class="TRAVEL px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-center align-items-center"
                             style="min-width: max-content;padding:0.25rem 0.5rem !important; text-align: center;">
-                            <span>{{ $sequence->terminal_name }}→{{ $NextTerminal ?? '' }}</span>
+                            <span>{{ $sequence->terminal_name }}</span>
                         </div>
                         @php($timeIn = $sequence->sla_time_in ?? $sequence->time_in)
                         @php($timeOut = $sequence->sla_time_out ?? $sequence->time_out)
