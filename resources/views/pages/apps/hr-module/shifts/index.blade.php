@@ -72,27 +72,63 @@
 
                         <td class="text-center">{{ $shift->status }}</td>
                         <td class="text-center">
+                            @php
+                                $buttons = [];
+
+                                // Edit button
+                                if (auth()->user()->can('Shifts Edit')) {
+                                    $buttons[] =
+                                        '<button class="editBtn w-45px" data-bs-toggle="modal"
+                data-id="' .
+                                        $shift->id .
+                                        '"
+                data-name="' .
+                                        $shift->shift_name .
+                                        '"
+                data-type="' .
+                                        $shift->shift_type .
+                                        '"
+                data-start="' .
+                                        \Carbon\Carbon::parse($shift->start_time)->format('H:i') .
+                                        '"
+                data-end="' .
+                                        \Carbon\Carbon::parse($shift->end_time)->format('H:i') .
+                                        '">Edit</button>';
+                                }
+
+                                // Delete button
+                                if (auth()->user()->can('Shifts Delete')) {
+                                    $buttons[] =
+                                        '<form action="' .
+                                        route('hr.shift.destroy', $shift->id) .
+                                        '" method="POST"
+                onsubmit="return confirm(\'Are you sure you want to delete this ' .
+                                        $shift->shift_name .
+                                        '?\');"
+                style="display:inline;">
+                ' .
+                                        csrf_field() .
+                                        method_field('DELETE') .
+                                        '
+                <button type="submit" class="deleteBtn w-45px">Delete</button>
+            </form>';
+                                }
+
+                                // Apply rounded classes dynamically
+                                $count = count($buttons);
+                                if ($count === 1) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded', $buttons[0]);
+                                } elseif ($count === 2) {
+                                    $buttons[0] = str_replace('w-45px', 'w-45px rounded-start', $buttons[0]);
+                                    $buttons[1] = str_replace('w-45px', 'w-45px rounded-end', $buttons[1]);
+                                }
+                            @endphp
+
                             <div class="btn-group btn-group-sm" role="group">
-                                @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px" data-bs-toggle="modal"
-                                        data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
-                                        data-type="{{ $shift->shift_type }}"
-                                        data-start="{{ \Carbon\Carbon::parse($shift->start_time)->format('H:i') }}"
-                                        data-end="{{ \Carbon\Carbon::parse($shift->end_time)->format('H:i') }}">
-                                        Edit
-                                    </button>
-                                @endcan
-                                @can('Shifts Delete')
-                                    <form action="{{ route('hr.shift.destroy', $shift->id) }}" method="POST"
-                                        onsubmit="return confirm('Are you sure you want to delete this {{ $shift->shift_name }}?');"
-                                        style="display:inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="deleteBtn rounded-end w-45px">Delete</button>
-                                    </form>
-                                @endcan
+                                {!! implode('', $buttons) !!}
                             </div>
                         </td>
+
                     </tr>
                 @endforeach
             </tbody>

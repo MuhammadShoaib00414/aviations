@@ -66,6 +66,14 @@
         border-width: 0 !important;
     }
 
+
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: #ff8ca0 !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -773,13 +781,12 @@ let start =  moment();
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
-                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
-                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
+                        $('#dutyHour').text(response.total_hours ?  response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour : "");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -807,9 +814,8 @@ let start =  moment();
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                       
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
@@ -1699,8 +1705,7 @@ let start =  moment();
         function openModal(element) {
             let prefix = $(element).attr('data-employee');
             if (prefix == 0) {
-                $("#viewModal").modal('show');
-                $('#loader').show()
+
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
@@ -1710,6 +1715,11 @@ let start =  moment();
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
+                if (flight_id === null || flight_id === undefined || flight_id === "" || flight_id === "null") {
+                    return;
+                }
+                $("#viewModal").modal('show');
+                $('#loader').show()
                 $.ajax({
                     url: "{{ url('api/staff-sequence/staff-planning-form-popup') }}",
                     method: 'GET',
@@ -1724,6 +1734,8 @@ let start =  moment();
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');
+                        $("#dialog").removeClass('modal-xl');
+                        $("#heading").text("Sla details");
                         $("#viewModalBody").html(data);
                         $('select[data-control="select2"]').each(function() {
                             $(this).select2({
@@ -1758,7 +1770,7 @@ let start =  moment();
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
                 $.ajax({
-                    url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                    url: "{{ url('api/view-staff-details') }}",
                     method: 'GET',
                     data: {
                         'employee_id': employee_id,
@@ -2042,20 +2054,43 @@ let start =  moment();
                 }
             }
 
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         let rightClick = isRightClicked(selector);
+            //         if (rightClick) return;
+
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
             document.querySelectorAll(selector).forEach(element => {
-                element.addEventListener("mousedown", (e) => {
-                    let rightClick = isRightClicked(selector);
-                    if (rightClick) return;
+                 element.addEventListener("mousedown", (e) => {
+                     let rightClick = isRightClicked(selector);
+                     if (rightClick) return;
 
-                    isDragging = true;
-                    activeElement = element;
+                     const item = element.querySelector('.fw-flight-item');
+                     const isBreak =
+                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') || item.getAttribute('data-is_reporting')));
+                     if (isBreak) {
+                         e.stopPropagation();
+                         e.preventDefault();
+                         return; 
+                     }
 
-                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                    activeElement.style.cursor = "grabbing";
+                     isDragging = true;
+                     activeElement = element;
 
-                    initialTop = activeElement.offsetTop;
-                });
-            });
+                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                     activeElement.style.cursor = "grabbing";
+             
+                     initialTop = activeElement.offsetTop;
+                 });
+             });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;

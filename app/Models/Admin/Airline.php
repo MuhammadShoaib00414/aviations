@@ -5,6 +5,8 @@ namespace App\Models\Admin;
 use App\Models\Admin\Sla;
 use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -87,6 +89,11 @@ class Airline extends Model
     public static function getAirlineList()
     {
         return self::pluck('name', 'id')->toArray();
+    }
+
+    public function aircraftTypes()
+    {
+        return $this->hasMany(AircraftType::class);
     }
 
     public function aircraft()

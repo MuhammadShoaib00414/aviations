@@ -10,7 +10,7 @@
 
 <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
     @can('Airline Operator')
-        <li class="nav-item-inner" role="presentation">
+        <li class="nav-item-inner me-3" role="presentation">
             <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
                 tabindex="-1"> Airline/Operators
@@ -18,8 +18,17 @@
             </a>
         </li>
     @endCan
+    @can('Airline Operator')
+        <li class="nav-item-inner me-3" role="presentation">
+            <a role="tab" aria-selected="true" href="#airlineView" data-bs-toggle="tab"
+                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                tabindex="-1"> Airline View
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endCan
     @can('Airline Info')
-        <li class="nav-item-inner ms-3" role="presentation">
+        <li class="nav-item-inner me-3" role="presentation">
             <a role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" id="airline_info"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Airline
                 Info
@@ -28,7 +37,7 @@
         </li>
     @endCan
     @can('Airline Service')
-        <li class="nav-item-inner ms-3" role="presentation">
+        <li class="nav-item-inner me-3" role="presentation">
             <a role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" id="airline_service"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
                 Airline Services
@@ -37,7 +46,7 @@
         </li>
     @endCan
     @can('Airline Handling Airport')
-        <li class="nav-item-inner ms-3" role="presentation">
+        <li class="nav-item-inner me-3" role="presentation">
             <a role="tab" aria-selected="false" href="#airline_handling_airports_tab" data-bs-toggle="tab"
                 id="airline_handling_airports"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
@@ -50,6 +59,9 @@
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_operator')
+    </div>
+    <div class="tab-pane fade" id="airlineView" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @include('pages.apps.airlines.partials.airline.airline_view')
     </div>
     <div class="tab-pane fade" id="tabsubfleet" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_info')

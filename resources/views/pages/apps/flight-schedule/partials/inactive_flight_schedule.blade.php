@@ -96,6 +96,12 @@
                     fixedHeader: true,
                     scrollX: true,
                     reportName: "Active Flight Schedule",
+                    info: true,
+                    language: {
+                        info: "Showing _START_ to _END_ of _TOTAL_ Flights",
+                        infoEmpty: "No Flights Available",
+                        infoFiltered: "(filtered from _MAX_ total flights)"
+                    },
                     ajax: {
                         url: "{{ route('occ.flightSchedule') }}",
                         type: "GET",
@@ -247,13 +253,13 @@
                             'status': 'Active',
                         },
                         success: function(data) {
-                            console.log(data);
-                            {{-- if (data.status == false) {
+                            if (data.status == false) {
                                 toastr.error(data.message);
                             } else {
                                 toastr.success(data.message);
                                 Operatortables.ajax.reload();
-                            } --}}
+                                loadActiveFlightSchedules();
+                            }
                         }
                     });
                 }

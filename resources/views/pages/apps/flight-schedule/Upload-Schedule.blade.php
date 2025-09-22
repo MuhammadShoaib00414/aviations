@@ -12,8 +12,7 @@
                 <div class="col-sm-8 d-flex mt-4">
                     <label class=" w-175px">Template Name</label>
                     <div class="input-group ">
-                        <input required type="text" name="template_name" autocomplete="off" class="input rounded w-200px"
-                            value="Test">
+                        <input required type="text" name="template_name" autocomplete="off" class="input rounded w-200px" value="">
                     </div>
                 </div>
 

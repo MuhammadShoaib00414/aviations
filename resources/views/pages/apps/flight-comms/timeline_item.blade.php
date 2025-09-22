@@ -33,7 +33,7 @@
                 foreach ($delay_date_arrays as $key => $delay_date) {
                     if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                         $delay_code_array[] = $delay_date;
-                        $flight_delays .= '/' . $delay_date;
+//                        $flight_delays .= '/' . $delay_date;
                     }
                 }
             }

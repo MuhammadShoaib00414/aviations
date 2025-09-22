@@ -88,7 +88,8 @@
                     <div class="row">
                         <div class="col">
                             @can('Office Dutie Create')
-                                <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ms-7 mt-1">
+                                <button type="button"
+                                    class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ms-7 mt-1">
                                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                     Add New Duty
                                 </button>
@@ -1000,16 +1001,32 @@
                             class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group">
-                                        @can('Condition Edit')
-                                        <button class="editBtn editBtnCondition rounded-start w-45px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
-                                        @endcan
-                                        @can('Condition Delete')
-                                        <button class="deleteBtn conditiondlt rounded-end w-45px"data-id="${row.id}" data-name="${row.name}">Delete</button>
-                                        @endcan
-                                        </div>`;
+                                let buttons = [];
+
+                                // Edit button
+                                @can('Condition Edit')
+                                    buttons.push(`<button class="editBtn editBtnCondition w-45px"
+            data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>`);
+                                @endcan
+
+                                // Delete button
+                                @can('Condition Delete')
+                                    buttons.push(`<button class="deleteBtn conditiondlt w-45px"
+            data-id="${row.id}" data-name="${row.name}">Delete</button>`);
+                                @endcan
+
+                                // Apply rounded classes dynamically
+                                if (buttons.length === 1) {
+                                    buttons[0] = buttons[0].replace('w-45px', 'w-45px rounded');
+                                } else if (buttons.length === 2) {
+                                    buttons[0] = buttons[0].replace('w-45px', 'w-45px rounded-start');
+                                    buttons[1] = buttons[1].replace('w-45px', 'w-45px rounded-end');
+                                }
+
+                                return `<div class="btn-group btn-group-sm" role="group">${buttons.join('')}</div>`;
                             }
                         }
+
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

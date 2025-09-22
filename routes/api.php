@@ -39,6 +39,7 @@ Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightPos
 
 
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+    Route::post('pull-airline-master-data', [\App\Http\Controllers\AirlineController::class, 'pullAirlineMasterData']);
     Route::post('login', [AuthController::class, 'login']);
 });
 
@@ -151,6 +152,9 @@ Route::get('/staff-sequence-get-employee-row-data', [StaffWatchController::class
 Route::get('/staff-sequence-get-unassigned-employee-row-data', [StaffWatchController::class, 'getUnassignedEmployeeRowData']);
 Route::post('/check-staff-sequence', [StaffWatchController::class, 'checkStaffRoster']);
 Route::post('/add-duplicate-sla', [StaffWatchController::class, 'addDuplicateSLA']);
+Route::get('/view-staff-details', [StaffWatchController::class, 'viewPlanningStaffDetails'])->name('viewPlanningStaffDetails');
+Route::get('/get-planning-employee-shift', [StaffWatchController::class, 'getPlanningEmployeeShift'])->name('getPlanningEmployeeShift');
+
 
 
 Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');

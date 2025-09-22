@@ -31,6 +31,13 @@
         border-width: 0 !important;
     }
 
+    div.timeline-frame div.trainingSLA,
+    .trainingSLA {
+        background: #ff8ca0 !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     div.timeline-frame div.SVC-C,
     .SVC-C {
         background: #11545c;
@@ -57,6 +64,13 @@
         border-width: 0 !important;
         padding: 0 !important;
     }
+    div.timeline-frame div.Travel,
+    .Travel{
+        background: #bd740e;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+    
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="my-0">
@@ -977,19 +991,36 @@
                 }
             }
 
-
             document.querySelectorAll(selector).forEach(element => {
-                element.addEventListener("mousedown", (e) => {
-                    isDragging = true;
+             element.addEventListener("mousedown", (e) => {
+                 const item = element.querySelector('.fw-flight-item');
+                 const notAllowed =
+                      (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-reporting_type') === '1' || item.getAttribute('data-is_travel') === '1'));
+                 
+                if (notAllowed) {
+                     e.stopPropagation();
+                     e.preventDefault();
+                     return; 
+                    }
+                   isDragging = true;
                     activeElement = element;
-
                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                    // offsetY = e.clientY - activeElement.offsetTop;
                     activeElement.style.cursor = "grabbing";
-
                     initialTop = activeElement.offsetTop;
-                });
+               });
             });
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         // offsetY = e.clientY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;

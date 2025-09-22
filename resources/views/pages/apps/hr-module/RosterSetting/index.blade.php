@@ -7,26 +7,30 @@
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
-    <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist">
-        <div class="d-flex w-50">
-            @foreach ($handling_airports as $index => $handling_airport)
-                <span role="presentation" class="mr-3 nav-item-inner ms-1">
-                    <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
-                        data-airport-id="{{ $handling_airport->id }}" id="airport-tab-{{ $handling_airport->id }}">
-                        <span class="underline"></span>
-                        {{ $handling_airport->iata_code }}
-                    </a>
-                </span>
-            @endforeach
+    <div class="row justify-content-between">
+        <div class="col">
+            <ul class="nav nav-tabs nav-line-tabs border-0" id="airport-filter" role="tablist">
+                <div class="d-flex w-50">
+                    @foreach ($handling_airports as $index => $handling_airport)
+                        <span role="presentation" class="mr-3 nav-item-inner ms-1">
+                            <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}"
+                                href="javascript:void(0)"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                                data-airport-id="{{ $handling_airport->id }}"
+                                id="airport-tab-{{ $handling_airport->id }}">
+                                <span class="underline"></span>
+                                {{ $handling_airport->iata_code }}
+                            </a>
+                        </span>
+                    @endforeach
+                </div>
+            </ul>
         </div>
-    </ul>
-    <form id="roster-setting-form" method="post">
-        @csrf
-        <div class="row justify-content-between">
-            <div class="col-lg-3 col-sm-6 mt-4 ps-4">
-                <div class="form-group mb-3">
-                    <label for="delay-tolerance">Airports</label>
+        <div class="col-lg-3 col-sm-6 mt-1">
+            <div class="form-group mb-3 d-flex">
+                <input type="checkbox" class="me-3 align-self-start mt-1" id="toggle_airports">
+                <div class="w-100">
+                    <label for="delay-tolerance">Apply changes to all airports</label>
                     <select name="selected_handling_airports[]" id="selected_handling_airports" class="form-control"
                         multiple="multiple">
                         @foreach ($handling_airports as $airport)
@@ -35,10 +39,14 @@
                     </select>
                 </div>
             </div>
+        </div>
+    </div>
+    <form id="roster-setting-form" method="post">
+        @csrf
+        <div class="row justify-content-end">
             <div class="col-3">
-                <!-- Save Changes Button -->
                 <button
-                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end my-3">Save
+                    class="submitButton h-30px me-0 submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end my-3">Save
                     Changes <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
@@ -109,7 +117,8 @@
                             <div id="reportingSlaContainerGroup" class="d-inline-grid">
                                 <div class=" reporting-time-sla-container ">
                                     <div class="w-100">
-                                        <label class="fs-7 mb-0 ms-2" for="">Reporting time before start of
+                                        <label class="fs-7 mb-0 ms-2" for="">Reporting time before start
+                                            of
                                             SLA</label>
                                         <div class="d-flex">
                                             <select class="input rounded h-25px me-3 reporting-time-sla"
@@ -154,7 +163,8 @@
                             <input class="h-25px me-3 reporting-time-variance" id="reporting_time_variance_duty"
                                 name="reporting_time_variance" type="radio" value="all_slas">
                             <div>
-                                <label class="fs-7 mb-0 ms-2 d-block" for="">Reporting time before start of
+                                <label class="fs-7 mb-0 ms-2 d-block" for="">Reporting time before start
+                                    of
                                     duty</label>
                                 <input type="number" name="reporting_start_of_duty" id="reporting_start_of_duty"
                                     autocomplete="off" class="input rounded h-25px w-100px"
@@ -220,12 +230,12 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="d-flex align-items-center my-4">
                             <input class="h-25px me-3 release-time-variance" id="release_time_variance_duty"
                                 name="release_time_variance" type="radio" value="all_slas">
                             <div>
-                                <label class="fs-7 mb-0 ms-2 d-block" for="">Release time after end of shift
+                                <label class="fs-7 mb-0 ms-2 d-block" for="">Release time after end of
+                                    shift
                                     duty</label>
                                 <input type="text" autocomplete="off" name="release_start_of_duty"
                                     id="release_start_of_duty" class="input rounded h-25px w-100px"
@@ -246,10 +256,10 @@
             <div class="row">
 
                 {{-- <div class="col-lg-3 col-sm-6 my-3">
-    <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
-    <input name="" id="" class="input rounded h-25px">
-</div> --}}
-                {{-- <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
+                    <input name="" id="" class="input rounded h-25px">
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
                     <label class="fs-7 mb-0 ms-2" for="">Break Time (Mins)</label>
                     <input name="break_time" value="" id="break_time" class="input rounded h-25px">
                 </div> --}}
@@ -378,68 +388,84 @@
                 </div>
             </div>
         </div>
-        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
-            <div class="w-250px d-block">
-                <label class="serviceHeading">Department Filter Criteria</label>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-sm-6 my-3">
-                    <div class="d-flex ms-2" style="gap:15px;">
-                        <div class="d-flex">
-                            <input class="h-25px" id="department_type_staff" name="department_type" value="by_staff"
-                                type="radio">
-                            <label for="department_type_staff"
-                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
-                                Staff</label>
-                        </div>
-                        <div class="d-flex">
-                            <input class="h-25px" id="department_type_sla" name="department_type" value="by_sla"
-                                type="radio">
-                            <label for="department_type_sla" class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
-                                SLA</label>
-                        </div>
-
+        <div class="row px-1">
+            <div class="col-lg-4 col-12">
+                <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
+                    <div class="w-250px d-block">
+                        <label class="serviceHeading">Department Filter Criteria</label>
                     </div>
-                    <div class="">
-                        <label class="fs-7 mb-0 ms-2" for="">Shift Department</label>
-                        <select autocomplete="off" class="input rounded h-25px" id="shift_department"
-                            name="shift_department[]" data-allow-clear="true" data-close-on-select="false"
-                            data-placeholder="Select Department" multiple="multiple">
-                            <option value="select-all">Select all</option>
-                            @foreach ($departments as $department)
-                                <option value="{{ $department->id }}">
-                                    {{ $department->name }}</option>
-                            @endforeach
+                    <div class="row">
+                        <div class="col my-3">
+                            <div class="d-flex" style="gap:15px;">
+                                <div class="d-flex">
+                                    <input class="h-25px" id="department_type_staff" name="department_type"
+                                        value="by_staff" type="radio">
+                                    <label for="department_type_staff"
+                                        class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                        Staff</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="h-25px" id="department_type_sla" name="department_type"
+                                        value="by_sla" type="radio">
+                                    <label for="department_type_sla"
+                                        class="form-check-label bg-transparent mt-2 ms-1 fs-5">By
+                                        SLA</label>
+                                </div>
 
-                        </select>
+                            </div>
+                        </div>
                     </div>
-                    {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
                 </div>
             </div>
-        </div>
-        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
-            <div class="w-250px d-block">
-                <label class="serviceHeading">Airline Filter Criteria</label>
-            </div>
-            <div class="row">
-                <div class="col-lg-6 col-sm-6 my-3">
-                    <div class="d-flex ms-2" style="gap:15px;">
-                        <div class="d-flex">
-                            <input class="h-25px" id="airline_type_with_staff" value="with_staff"
-                                name="airline_type" type="radio">
-                            <label for="airline_type_with_staff"
-                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">With
-                                Preffered Staff</label>
-                        </div>
-                        <div class="d-flex">
-                            <input class="h-25px" id="airline_type_without_staff" value="without_staff"
-                                name="airline_type" type="radio">
-                            <label for="airline_type_without_staff"
-                                class="form-check-label bg-transparent mt-2 ms-1 fs-5">Without
-                                Preffered Staff</label>
+            <div class="col-lg-4 col-12">
+                <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
+                    <div class="w-250px d-block">
+                        <label class="serviceHeading">Shift Roster</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-8 my-3">
+                            <div class="">
+                                <label class="fs-7 mb-0 ms-2" for="">Shift Department</label>
+                                <select autocomplete="off" class="input rounded h-25px" id="shift_department"
+                                    name="shift_department[]" data-allow-clear="true" data-close-on-select="false"
+                                    data-placeholder="Select Department" multiple="multiple">
+                                    <option value="select-all">Select all</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">
+                                            {{ $department->name }}</option>
+                                    @endforeach
+
+                                </select>
+                            </div>
                         </div>
                     </div>
-                    {{-- <input class="form-check-input ms-2 mt-1" type="checkbox" id="group_flight" name="group_flight"> --}}
+                </div>
+            </div>
+            <div class="col-lg-4 col-12">
+                <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
+                    <div class="w-250px d-block">
+                        <label class="serviceHeading">Airline Filter Criteria</label>
+                    </div>
+                    <div class="row">
+                        <div class="col my-3">
+                            <div class="d-flex">
+                                <div class="d-flex">
+                                    <input class="h-25px" id="airline_type_with_staff" value="with_staff"
+                                        name="airline_type" type="radio">
+                                    <label for="airline_type_with_staff"
+                                        class="form-check-label bg-transparent mt-2 text-nowrap fs-5">With
+                                        Preffered Staff</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="h-25px" id="airline_type_without_staff" value="without_staff"
+                                        name="airline_type" type="radio">
+                                    <label for="airline_type_without_staff"
+                                        class="form-check-label bg-transparent mt-2 text-nowrap fs-5">Without
+                                        Preffered Staff</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -489,6 +515,43 @@
                 </div>
             </div>
 
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Auto Dayoff</label>
+            </div>
+            <div class="d-flex mt-4">
+                <div class="h-25px me-4 w-10px"></div>
+                <div>
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Mandatory Days Off After</label>
+                    <input type="number" autocomplete="off" class="input rounded h-25px w-100px" placeholder=""
+                        name="mandatory_days_off" id="mandatory_days_off">
+                </div>
+            </div>
+            <div class="d-flex my-4">
+                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_alternative" name="auto_day_off_type"
+                    type="radio" value="alternative">
+                <div id="" class="d-inline-grid">
+                    <div class="w-100">
+                        <label class="fs-7 mb-0 ms-2" for="">Alternative Days Off (Days Count)</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
+                                placeholder="Week 1" name="first_week" id="first_week">
+                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
+                                placeholder="Week 2" name="second_week" id="second_week">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_default" name="auto_day_off_type"
+                    type="radio" value="default">
+                <div>
+                    <label class="fs-7 mb-0 ms-2 d-block" for="">Default Days Off (Days Count) </label>
+                    <input type="text" autocomplete="off" name="default_day" id="default_day"
+                        class="input rounded h-25px w-100px" placeholder="">
+                </div>
+            </div>
         </div>
     </form>
 
@@ -950,7 +1013,40 @@
                 })
 
 
-                // Initialize container count
+                $(document).on('change', '.day_off_type', function() {
+                    let val = $(this).val()
+                    if (val == 'alternative') {
+                        $('#first_week').prop('readonly', false)
+                        $('#second_week').prop('readonly', false)
+
+                        $('#default_day').val('')
+                        $('#default_day').prop('readonly', true)
+                    } else {
+                        $('#first_week').val('')
+                        $('#first_week').prop('readonly', true)
+                        $('#second_week').val('')
+                        $('#second_week').prop('readonly', true)
+
+                        $('#default_day').prop('readonly', false)
+                    }
+                })
+
+                function AutoDayOff(val) {
+                    if (val == 'alternative') {
+                        $('#first_week').prop('readonly', false)
+                        $('#second_week').prop('readonly', false)
+
+                        $('#default_day').val('')
+                        $('#default_day').prop('readonly', true)
+                    } else {
+                        $('#first_week').val('')
+                        $('#first_week').prop('readonly', true)
+                        $('#second_week').val('')
+                        $('#second_week').prop('readonly', true)
+
+                        $('#default_day').prop('readonly', false)
+                    }
+                }
 
 
 
@@ -963,6 +1059,21 @@
                     search: true,
                     selectAll: true
                 });
+                // disable on load
+                $('#selected_handling_airports').prop('disabled', true).multiselect('reload');
+
+                // toggle with checkbox
+                $('#toggle_airports').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('#selected_handling_airports').prop('disabled', false).multiselect('reload');
+                    } else {
+                        $('#selected_handling_airports').prop('disabled', true).multiselect('reload');
+
+                        // Reset to the active tab airport
+                        var activeAirportId = $('.airport-tab.active').data('airport-id');
+                        $('#selected_handling_airports').val([activeAirportId]).multiselect('reload');
+                    }
+                });
 
                 var firstAirportTab = $('.airport-tab').first();
                 firstAirportTab.addClass('active');
@@ -973,14 +1084,23 @@
 
                 $('.airport-tab').on('click', function() {
                     $('.airport-tab').removeClass('active');
-
                     $(this).addClass('active');
 
                     var airportId = $(this).data('airport-id');
-                    $('#selected_handling_airports').val([airportId]).multiselect('reload');
+
+                    // Only auto-update dropdown if toggle is OFF
+                    if (!$('#toggle_airports').is(':checked')) {
+                        $('#selected_handling_airports').val([airportId]).multiselect('reload');
+                    }
 
                     fetchAirportRosterSetting(airportId);
                 });
+                // Ensure default active airport is always selected
+                const defaultAirportId = $('.airport-tab.active').data('airport-id');
+                if (defaultAirportId) {
+                    $('#selected_handling_airports').val([defaultAirportId]);
+                    $('#selected_handling_airports').multiselect('refresh');
+                }
 
                 let AirportTerminal = [];
 
@@ -1178,7 +1298,6 @@
 
 
                             populateTerminalDropdowns(response['airportTerminals'])
-                            console.log(response['airportTerminalData'])
                             if (response['airportTerminalData'] && response[
                                     'airportTerminalData'].length > 0) {
                                 response['airportTerminalData'].forEach(function(terminalData, index) {
@@ -1194,6 +1313,26 @@
                             }
 
                             AirportTerminal = response['airportTerminals'];
+
+                            $('#mandatory_days_off').val(response['setting']?.mandatory_days_off)
+
+                            if (response['setting']?.auto_day_off_type == 'alternative') {
+                                $('#auto_day_off_type_alternative').prop('checked', true)
+
+                                let data = response['setting']?.alternative_days ? JSON.parse(response[
+                                    'setting']?.alternative_days) : null;
+
+                                if (data) {
+                                    $('#first_week').val(data[0]);
+                                    $('#second_week').val(data[1]);
+                                }
+                            } else if (response['setting']?.auto_day_off_type == 'default') {
+                                $('#auto_day_off_type_default').prop('checked', true)
+                                $('#default_day').val(response['setting']?.default_days)
+
+                            }
+
+                            AutoDayOff(response['setting']?.auto_day_off_type)
                         },
                         error: function(xhr) {
                             console.error("Error fetching airport fields:", xhr.responseText);
@@ -1278,6 +1417,13 @@
                 $('#roster-setting-form').on('submit', function(e) {
                     e.preventDefault();
                     let formData = new FormData(this);
+
+                    let selected_handling_airports = $('#selected_handling_airports').val();
+                    if (selected_handling_airports && selected_handling_airports.length > 0) {
+                        selected_handling_airports.forEach(function(id) {
+                            formData.append('selected_handling_airports[]', id);
+                        });
+                    }
 
                     $.ajax({
                         url: "{{ route('hr.roster.settings.store') }}",

@@ -77,6 +77,7 @@
     #ditEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
+
     #SpecificallocateStaff .select2-container .select2-selection--single {
         width: 294px !important
     }
@@ -2399,36 +2400,53 @@
                             class: 'text-center',
                             name: 'action',
                             render: function(data, type, row) {
+                                let buttons = [];
 
+                                // Edit button
+                                @can('Asset List Edit')
+                                    buttons.push(
+                                        `<button class="editBtn editasset w-65px" data-id="${row.id}">Edit</button>`
+                                        );
+                                @endcan
+
+                                // Assign / Unassign button
                                 if (row.is_assigned) {
-                                    return `
-                <div class="btn-group btn-group-sm" role="group">
-                    @can('Asset List Edit')
-                    <button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>
-                    @endcan
-                    <button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>
-                    @can('Asset List Delete')
-
-                    <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
-                    @endcan
-                </div>`;
+                                    buttons.push(
+                                        `<button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>`
+                                        );
                                 } else {
-                                    return `
-                <div class="btn-group btn-group-sm" role="group">
-                    @can('Asset List Edit')
-
-                    <button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>
-                    @endcan
-                    <button class="darkbluebg text-white border-0 w-65px assignToStaff"  id="assignToStaff">Assign</button>
-                    @can('Asset List Delete')
-
-                    <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
-                    @endcan
-                </div>`;
+                                    buttons.push(
+                                        `<button class="darkbluebg text-white border-0 w-65px assignToStaff" id="assignToStaff">Assign</button>`
+                                        );
                                 }
+
+                                // Delete button
+                                @can('Asset List Delete')
+                                    buttons.push(
+                                        `<button class="deleteBtn deleteasset w-65px" data-id="${row.id}">Delete</button>`
+                                        );
+                                @endcan
+
+                                // Handle rounded classes dynamically
+                                if (buttons.length === 1) {
+                                    buttons[0] = buttons[0].replace('w-65px', 'w-65px rounded');
+                                } else if (buttons.length === 2) {
+                                    buttons[0] = buttons[0].replace('w-65px',
+                                        'w-65px rounded-start');
+                                    buttons[1] = buttons[1].replace('w-65px', 'w-65px rounded-end');
+                                } else if (buttons.length > 2) {
+                                    buttons[0] = buttons[0].replace('w-65px',
+                                        'w-65px rounded-start');
+                                    buttons[buttons.length - 1] = buttons[buttons.length - 1]
+                                        .replace('w-65px', 'w-65px rounded-end');
+                                    // middle buttons stay without rounded
+                                }
+
+                                return `<div class="btn-group btn-group-sm" role="group">${buttons.join('')}</div>`;
                             },
                             defaultContent: ''
                         }
+
                     ]
                 });
             }

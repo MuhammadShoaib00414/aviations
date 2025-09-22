@@ -136,9 +136,13 @@ use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RosterSettingController;
 use App\Http\Controllers\SystemAccessController;
 
+
+
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
+
+
 
 
 Route::get('/testing/{date}', function ($date) {
@@ -952,6 +956,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr/profileview/{id}/{source?}', [StaffController::class, 'profiles'])->name('profile.user');
             Route::post('/hr/profileview/customRangeDuties', [StaffController::class, 'ProfileCustomRangeDuties'])->name('profile.CustomRangeDuties');
+            Route::post('/hr/profileview/monthlyDuties', [StaffController::class, 'ProfileMonthlyDuties'])->name('profile.monthlyDuties');
 
             Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
             Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
@@ -1279,6 +1284,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
             Route::get('/un-authorize-employees', [AirlineController::class, 'unAuthorizeEmployees'])->name('un-authorize-employees');
             Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
+            Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
+            Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
+            Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
 
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
@@ -1642,6 +1650,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
+         
             Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
@@ -2691,14 +2700,6 @@ Route::get('test-loadsheet-process', function () {
 });
 
 // Route to trigger Globe ADSBExchange scraping
-Route::get('scrape-globe-data', function () {
-    try {
-        Artisan::call('scrape-globe-data');
-        return "Globe ADSBExchange scraping jobs dispatched successfully.";
-    } catch (\Exception $e) {
-        return "Error executing command: " . $e->getMessage();
-    }
-})->name('scrape.globe.data');
 Route::get('/view-log', function () {
     $logPath = storage_path('logs/laravel.log');
 
@@ -2751,7 +2752,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
 })->name('scrape.flight.position');
 
 // Test route for callsign functionality
-Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
+Route::get('/test-flight-info/{callsign?}', function ($callsign = 'DAL123') {
     try {
         $curl = curl_init();
         curl_setopt_array($curl, [

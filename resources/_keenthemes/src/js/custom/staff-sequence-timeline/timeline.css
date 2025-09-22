@@ -33,8 +33,8 @@ div.timeline-axis-text {
     white-space: nowrap;
 }
 div.timeline-event {
-    background-color: #38c6d5;
-    border-color: #38c6d5;
+    background-color: #70b700;
+    border-color: #70b700;
     box-sizing: border-box;
     color: #1a1a1a;
     display: inline-block;
@@ -788,7 +788,7 @@ div.diversionBox {
 }
 .unassigned,
 div.timeline-frame div.unassigned {
-    background: #79d579 ;
+    background: #79d579;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -799,6 +799,19 @@ div.timeline-frame div.unassigned {
 .day_off,
 div.timeline-frame div.day_off {
     background: rgb(240, 166, 64);
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+.Break,
+div.timeline-frame div.Break {
+    background: #b52950 !important;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+
+.OFFICEDUTY,
+div.timeline-frame div.OFFICEDUTY {
+    background: #70b700 !important;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -907,8 +920,8 @@ div.timeline-frame div.WOUT {
     border-width: 0 !important;
     padding: 0 !important;
 }
-.BREAK,
-div.timeline-frame div.BREAK {
+.Break,
+div.timeline-frame div.Break {
     background: #b52950;
     border-width: 0 !important;
     padding: 0 !important;
@@ -1045,7 +1058,7 @@ div.timeline-frame div.GATE3 {
 .TKTG .IconCircle.bg-white {
     color: #6b2222;
 }
-.TRC .IconCircle.bg-white{
+.TRC .IconCircle.bg-white {
     color: #8f5e04d1;
 }
 .TRC2 .IconCircle.bg-white {
@@ -1072,13 +1085,13 @@ div.timeline-frame div.GATE3 {
 .ADMN .IconCircle.bg-white {
     color: #0047ab;
 }
-.AUX .IconCircle.bg-white{
+.AUX .IconCircle.bg-white {
     color: #5c1da0;
 }
 .SECG .IconCircle.bg-white {
     color: #435b61;
 }
-.CSD .IconCircle.bg-white{
+.CSD .IconCircle.bg-white {
     color: #008376;
 }
 .FDOC .IconCircle.bg-white {
@@ -1087,7 +1100,7 @@ div.timeline-frame div.GATE3 {
 .LDCL .IconCircle.bg-white {
     color: #cd6d00;
 }
-.OCC .IconCircle.bg-white{
+.OCC .IconCircle.bg-white {
     color: mediumblue;
 }
 .GHBG .IconCircle.bg-white {

@@ -36,6 +36,7 @@ use App\Services\FirebaseService;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightDelays;
 use App\Models\Admin\FlightNumber;
+use App\Models\RosterServiceEvent;
 use App\Traits\FlightCalculations;
 use Illuminate\Support\Facades\DB;
 use App\libraries\CALMessageParser;
@@ -242,28 +243,67 @@ if (!function_exists('calculate_flight_turnaround_time')) {
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id = 0, $employee_id = 0, $service_id = 0)
     {
-        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight', 'airlineSlaService', 'condition'])
+        $rosterService = RosterServiceClient::with([
+                'service.slaService',
+                'service.flight',
+                'getEmployee',
+                'servicesairlinestaffwatch',
+                'empflight',
+                'airlineSlaService',
+                'condition'
+            ])
             ->where('roster_id', $roster)
             ->where('is_active', 1)
             ->whereHas('service', function ($query) use ($flight_id, $service_id) {
-                if (isset($flight_id) && $flight_id != 0) {
+                if (!empty($flight_id) && $flight_id != 0) {
                     $query->where('flight_id', $flight_id);
                 }
-                if (isset($service_id) && $service_id != 0) {
+                if (!empty($service_id) && $service_id != 0) {
                     $query->where('service_id', $service_id);
                 }
             });
-        if (isset($employee_id) && $employee_id != 0) {
+
+        if (!empty($employee_id) && $employee_id != 0) {
             $rosterService = $rosterService->where('employee_id', $employee_id);
         }
-        // $rosterService = $rosterService->orderBy('sla_time_in')->get();
-        $rosterService = $rosterService->orderByRaw('COALESCE(sla_time_in, time_in)')->get();
 
-        $rosterService = json_decode($rosterService);
-        return $rosterService;
+        $rosterService = $rosterService
+            ->orderByRaw('COALESCE(sla_time_in, time_in)')
+            ->get();
+
+        $rosterEvents = RosterServiceEvent::select(
+                'roster_service_events.id as event_id',
+                'roster_service_events.roster_id',
+                'roster_service_events.employee_id',
+                'roster_service_events.abbr',
+                'roster_service_events.type',
+                'roster_service_events.sla_time_in',
+                'roster_service_events.sla_time_out',
+                'roster_service_events.time_in',
+                'roster_service_events.time_out',
+                'roster_service_events.terminal_name',
+                DB::raw('(
+                        SELECT employee_id 
+                        FROM roster_service_employee
+                        WHERE roster_service_employee.roster_id = roster_service_events.roster_id
+                          AND roster_service_employee.employee_id IS NOT NULL
+                        LIMIT 1
+                    ) as linked_employee_id')
+            )
+            ->where('roster_service_events.roster_id', $roster)
+            ->where('roster_service_events.employee_id', $employee_id)
+            ->get();
+
+        $roster_services = $rosterService
+            ->concat($rosterEvents)
+            ->sortBy(function ($item) {
+                return $item->sla_time_in ?? $item->time_in;
+            })
+            ->values();
+
+        return json_decode($roster_services);
     }
 }
-
 
 if (!function_exists('staffAirports')) {
     function staffAirports($employee_id, $airline_id)
