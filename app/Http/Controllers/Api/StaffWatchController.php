@@ -12014,12 +12014,64 @@ class StaffWatchController extends Controller
         $data = [];
         foreach ($shiftEmployee as $index => $employee) {
             $shift = $employee->shift ?? null;
-            if ($shift) {
-                // $row = StaffSequence::where('airport_id', $airportId)
-                //     ->whereDate('date', $date)
-                //     ->whereNotIn('row', [498])
-                //     ->max('row');
-                // $row = $row ? $row + 1 : 1;
+            if (!$shift) {
+                $shift = $shifts[$index % $shiftCount];
+            }
+
+            $startTime = Carbon::parse($shift->start_time);
+            $endTime = Carbon::parse($shift->end_time);
+
+            // If end time is less than or equal to start time, it means the shift crosses midnight
+            if ($endTime->lessThanOrEqualTo($startTime)) {
+                // First part: from start_time to 23:59:59 on $date
+                $row++;
+                $exists = StaffSequence::where('employee_id', $employee->id)
+                    ->where('airport_id', $airportId)
+                    ->whereDate('date', $date)
+                    ->where('shift_type', true)
+                    ->exists();
+
+                if (!$exists) {
+                    $data[] = [
+                        'employee_id' => $employee->id,
+                        'shift_name'  => $shift->shift_name,
+                        'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
+                        'sla_time_out' => Carbon::parse($date . ' 23:59:59')->format('Y-m-d H:i:s'),
+                        'airport_id'  => $airportId,
+                        'date'        => $date,
+                        'shift_type'  => true,
+                        'row'         => $row,
+                        'is_active'   => 1,
+                        'created_at'  => now(),
+                        'updated_at'  => now(),
+                    ];
+                }
+
+                // Second part: from 00:00:00 to end_time on next day
+                $nextDate = Carbon::parse($date)->addDay()->toDateString();
+                $row++;
+                $existsNext = StaffSequence::where('employee_id', $employee->id)
+                    ->where('airport_id', $airportId)
+                    ->whereDate('date', $nextDate)
+                    ->where('shift_type', true)
+                    ->exists();
+
+                if (!$existsNext) {
+                    $data[] = [
+                        'employee_id' => $employee->id,
+                        'shift_name'  => $shift->shift_name,
+                        'sla_time_in' => Carbon::parse($nextDate . ' 00:00:00')->format('Y-m-d H:i:s'),
+                        'sla_time_out' => Carbon::parse($nextDate . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
+                        'airport_id'  => $airportId,
+                        'date'        => $nextDate,
+                        'shift_type'  => true,
+                        'row'         => $row,
+                        'is_active'   => 1,
+                        'created_at'  => now(),
+                        'updated_at'  => now(),
+                    ];
+                }
+            } else {
                 $row++;
                 $exists = StaffSequence::where('employee_id', $employee->id)
                     ->where('airport_id', $airportId)
@@ -12031,23 +12083,6 @@ class StaffWatchController extends Controller
                     continue;
                 }
 
-                $data[] = [
-                    'employee_id' => $employee->id,
-                    'shift_name'  => $shift->shift_name,
-                    'sla_time_in' => Carbon::parse($date . ' ' . $shift->start_time)->format('Y-m-d H:i:s'),
-                    'sla_time_out' => Carbon::parse($date . ' ' . $shift->end_time)->format('Y-m-d H:i:s'),
-                    'airport_id'  => $airportId,
-                    'date'        => $date,
-                    'shift_type'  => true,
-                    'row'         => $row,
-                    'is_active'   => 1,
-                    'created_at'  => now(),
-                    'updated_at'  => now(),
-                ];
-            }
-            if (!$shift) {
-                $shift = $shifts[$index % $shiftCount];
-                $row++;
                 $data[] = [
                     'employee_id' => $employee->id,
                     'shift_name'  => $shift->shift_name,
