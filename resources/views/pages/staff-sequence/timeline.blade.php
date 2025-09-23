@@ -863,7 +863,7 @@
 
             jQuery('#getEmpDetail').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 if (airport_id) {
                     $('#loader').show()
                     $.ajax({
@@ -954,7 +954,7 @@
 
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
 
                 if (!airport_id) {
                     // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
@@ -1243,7 +1243,7 @@
 
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let group_id = jQuery('#group_id').val();
 
                 if (airport_id) {
@@ -1906,7 +1906,7 @@
                 let flight_id = $(element).attr('data-flight_id');
                 console.log(flight_id);
                 let add_line = $(element).attr('data-add_line');
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
                 if (flight_id === null || flight_id === undefined || flight_id === "" || flight_id === "null") {
@@ -1959,7 +1959,7 @@
                 let department_id = $(element).attr('data-department_id');
                 let name = $(element).attr('data-name');
                 let airport_id = $('#airport').find(":selected").val()
-                let date = $('.dateFilter').val()
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let airport_name = $('#airport').find(":selected").text();
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
@@ -2376,7 +2376,7 @@
                         let commonPayload = {
                             airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
-                            date: $(".dateFilter").val(),
+                            date: $(".dateFilter").val().split(' - ')[0],
                             ...extractFlightDataSequence(elementToUpdate),
                             employee_id,
                             ...fromItemPayLoad
@@ -2712,7 +2712,7 @@
                     let payload = {
                         airport_id: $("#airport").val(),
                         department_id: $("#group_id").val(),
-                        date: $(".dateFilter").val(),
+                        date: $(".dateFilter").val().split(' - ')[0],
                         employee_id: employee_id,
                         ...payloadFromDnD,
                         ...extractSidebarData(elementToUpdate),
@@ -2869,7 +2869,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 // selectedIds: selectedIds,
                                 ...fromItemPayLoad,
                                 test: "line-to-member 3 (sidebar only)"
@@ -2927,7 +2927,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 ...fromItemPayLoad,
                                 test: "line-to-member 4 (grid to sidebar)"
                             };
