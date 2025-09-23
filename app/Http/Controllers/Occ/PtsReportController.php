@@ -92,6 +92,7 @@ class PtsReportController extends Controller
             ->whereHas('Pts');
 
 
+
         if ($request->has('type') && !empty($request->type)) {
             $depart = $request->type;
             if ($depart !== 'all') {
