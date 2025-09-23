@@ -307,13 +307,30 @@ class LeaveTypeController extends Controller
                 $status = $row->status;
 
                 // Custom override for level 1
+//                if (
+//                    (int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver  // dono same ho
+//                ) {
+//                    $status = 'Approved';
+//                } elseif ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved' && $leaveApproval->final_approver != null) {
+//                    $status = 'Pending';
+//                }
+
                 if (
-                    (int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver  // dono same ho
+                    $leaveApproval->status === 'Approved'
+                    && (int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver
                 ) {
+                    // ✅ Final approver approve kar chuka
                     $status = 'Approved';
-                } elseif ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved' && $leaveApproval->final_approver != null) {
+
+                } elseif (
+                    $leaveApproval->status === 'Approved'
+                    && (int) $leaveApproval->level === 1
+                    && !empty($leaveApproval->final_approver)
+                ) {
+                    // ✅ Level 1 approve hua hai, final approver abhi pending hai
                     $status = 'Pending';
                 }
+
 
 
                 $class = match ($status) {
