@@ -711,6 +711,8 @@
                 format: 'DD-MMM-YYYY',
                 startDate: start,
                 endDate: start,
+                autoApply: false,
+                // showDropdowns: true,
                 locale: {
                     format: 'DD-MMM-YYYY' // ✅ Yeh important hai
                 },
@@ -739,7 +741,7 @@
             // });
 
             var inputDate = $(".dateFilter").val();
-            console.log("Date: ", inputDate)
+
 
             $('#airline').select2({
                 dropdownAutoWidth: true,
@@ -1130,7 +1132,8 @@
                                 });
                         } else {
                             // Step 3: No roster → directly create fresh roster
-                            generateRoster(airport_id, airline_id, group_id, flight_group, dates,
+                            generateRoster(airport_id, airline_id, group_id, flight_group,
+                                dates,
                                 'fresh');
                         }
                     },
@@ -1392,7 +1395,7 @@
                 let formatedDate = formatDate(currentDate);
                 $('.dateFilter').val(
                     `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
-                    );
+                );
                 let airlines = jQuery('#airline').val();
                 let airport = jQuery('#airport').val();
                 let group_id = jQuery('#group_id').val();
@@ -1407,7 +1410,7 @@
 
                 $('.dateFilter').val(
                     `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
-                    );
+                );
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
@@ -1421,7 +1424,7 @@
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(
                     `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
-                    );
+                );
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
