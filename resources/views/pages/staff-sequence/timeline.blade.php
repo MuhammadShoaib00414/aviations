@@ -1299,6 +1299,15 @@
                 customMethod(inputDate, airlines, airport, group_id)
             });
 
+            jQuery('#group_id').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery(this).val();
+                customMethod(inputDate, airlines, airport, group_id);
+                document.cookie = "staff_timelineGroup=" + (Array.isArray(group_id) ? group_id.join(',') : group_id) + ";path=/";
+            });
+
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
                 var airport = jQuery(this).val();
