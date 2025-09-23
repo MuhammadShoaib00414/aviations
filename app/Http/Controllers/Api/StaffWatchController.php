@@ -5025,10 +5025,6 @@ class StaffWatchController extends Controller
         //     }
         // }
         // $department = array_unique(array_map('intval', $department));
-        $startDate = Carbon::parse($request->date);
-        $endDate = Carbon::parse($request->endDate);
-        $datesArray = $startDate->daysUntil($endDate)->toArray();
-        
 
         $airportId              = $request->get('airport_id');
         $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
@@ -5038,8 +5034,6 @@ class StaffWatchController extends Controller
         $flightGroup            = $rosterSetting->flight_group ?? 0;
         $roster_type            = $request->roster_type;
 
-        $startDate              = Carbon::parse($request->get('date'));
-        $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
         $employeesQuery = Employee::where('airport_id', $airportId);
 
         $department_type = $rosterSetting->department_type ?? null;
@@ -5064,30 +5058,42 @@ class StaffWatchController extends Controller
                 ->toArray();
         }
 
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting, $airline_id);
+        $startDate = Carbon::parse($request->date);
+        $endDate = Carbon::parse($request->endDate);
+        $datesArray = $startDate->daysUntil($endDate)->toArray();
 
-        $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting);
+
+        foreach ($datesArray as $item) {
+            $date                   = $item->toDateString();
+            $startDate              = $item;
+            $endDate                = $item->copy()->setTime(11, 59, 59);
+
+
+            $this->createStaffSequence($request->airport_id, $startDate, $endDate, null, $roster_type, $rosterSetting, $airline_id);
+
+            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting);
 
 
 
-        $singleLineSlas = $rosterSetting->single_line_services ?? 0;
-        $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting);
-        $assigned_services = $rosterSetting->assigned_services ?? 0;
-        $this->allowedOverlappSla($airportId, $date, [$assigned_services], $rosterSetting);
-        $this->leftdataFitToSecurityServices($airportId, $date, $department, $rosterSetting);
+            $singleLineSlas = $rosterSetting->single_line_services ?? 0;
+            $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting);
+            $assigned_services = $rosterSetting->assigned_services ?? 0;
+            $this->allowedOverlappSla($airportId, $date, [$assigned_services], $rosterSetting);
+            $this->leftdataFitToSecurityServices($airportId, $date, $department, $rosterSetting);
 
-        // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
-        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs, $roster_type);
-        if ($terminal_setting) {
-            $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
+            // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
+            $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs, $roster_type);
+            if ($terminal_setting) {
+                $this->generateTravelTimeForRows($airportId, $date, $department, $rosterSetting);
+            }
+            $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
+
+            $excludedDepartment = json_decode($rosterSetting->shift_department, true) ?? [];
+            $excludedDepartment = $excludedDepartment;
+            $this->GraceperiodeSlaBar($airportId, $date, $rosterSetting);
+            // $this->EndGraceperiodeSlaBar($airportId, $date);
+            $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
         }
-        $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
-
-        $excludedDepartment = json_decode($rosterSetting->shift_department, true) ?? [];
-        $excludedDepartment = $excludedDepartment;
-        $this->GraceperiodeSlaBar($airportId, $date, $rosterSetting);
-        // $this->EndGraceperiodeSlaBar($airportId, $date);
-        $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
     }
 
     public function rearrangeRowsSequentially($airportId, $date, $department = null, $roster_type)
