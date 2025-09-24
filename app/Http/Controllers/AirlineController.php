@@ -5771,10 +5771,58 @@ class AirlineController extends Controller
             return $item;
         })->filter()->values();
         $limitedFlights = $flights->take(10);
+// Keep your existing flights query (with date filter)
+$flights = Flight::with(['departureAirport', 'arrivalAirport'])
+    ->whereDate('scheduled_departure_time', '>=', now()->toDateString())
+    ->get();
+
+$allFlights = Flight::with(['departureAirport', 'arrivalAirport'])
+    ->where('airline_id', $airline->id) // 🔑 Only flights for this airline
+    ->get();
+
+$handlingAirportsWithDestinations = $allFlights
+    ->flatMap(function ($flight) use ($h_airports) {
+        $pairs = [];
+
+        // Departure airport is handling → destination is arrival
+        if ($flight->departureAirport && in_array($flight->departure_airport_id, $h_airports)) {
+            $pairs[] = [
+                'from' => $flight->departureAirport->iata_code,
+                'to'   => optional($flight->arrivalAirport)->iata_code,
+            ];
+        }
+
+        // Arrival airport is handling → destination is departure
+        if ($flight->arrivalAirport && in_array($flight->arrival_airport_id, $h_airports)) {
+            $pairs[] = [
+                'from' => $flight->arrivalAirport->iata_code,
+                'to'   => optional($flight->departureAirport)->iata_code,
+            ];
+        }
+
+        return $pairs;
+    })
+    ->filter(fn($p) => $p['to'] && $p['from'] !== $p['to']) // remove null + self loops (HAM->HAM)
+    ->groupBy('from')
+    ->map(function ($group, $from) {
+        $destinations = collect($group)
+            ->pluck('to')
+            ->unique()
+            ->sort() // ✅ alphabetic order
+            ->values()
+            ->toArray();
+
+        return [
+            'airport' => $from,
+            'pairs'   => $destinations,
+        ];
+    })
+    ->sortBy('airport') // ✅ also sort airports alphabetically if needed
+    ->values();
 
         return view(
             'pages.apps.airlines.partials.airline.airline_detail',
-            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts')
+            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts','handlingAirportsWithDestinations')
         );
     }
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)

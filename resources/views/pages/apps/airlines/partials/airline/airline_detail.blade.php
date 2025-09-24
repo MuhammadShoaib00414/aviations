@@ -141,7 +141,7 @@
                         </div>
                     </div>
                     <div class="col-12 col-lg-4">
-                        <div class="pane flex rounded-4 p-4 border border-dark border-opacity-25 fs-5 h-400px">
+                        <div class="pane flex rounded-4 px-4 py-3 border border-dark border-opacity-25 fs-5 h-400px">
                             <div class="row text-center">
                                 <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center">
                                     <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
@@ -157,11 +157,11 @@
                                     <span class="fw-semibold mb-0 d-block order-1">{{ $airline->icao }}</span>
                                 </div>
                                 <div class="col-3 col-lg-4 d-flex flex-column justify-content-center">
-                                    <span class="text-muted mb-0 d-block order-2 text-uppercase">Prefix</span>
-                                    <span class="fw-semibold mb-0 d-block order-1">{{ $airline->iata }}</span>
+                                    <span class="text-muted mb-0 d-block order-2 ">IATA No.</span>
+                                    <span class="fw-semibold mb-0 d-block order-1">{{ $airline->iata_form }}</span>
                                 </div>
                             </div>
-                            <div class="row mt-8">
+                            <div class="row mt-4">
                                 <div class="col">
                                     <div class="d-flex item border-top-0">
                                         <div
@@ -177,7 +177,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mt-4">
+                            {{-- <div class="row mt-4">
                                 <div class="col">
                                     <div class="d-flex pt-4 item border-dark border-opacity-25 border-top">
                                         <div
@@ -185,12 +185,41 @@
                                             <i class="fa-globe-americas fa-solid" style="color: #4b5675 !important"></i>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <span class="text-muted mb-0 d-block order-2">Destinations</span>
+                                            <span class="text-muted mb-0 d-block order-2">Online Destinations
+                                                Count</span>
                                             <span class="fw-semibold mb-0 d-block order-1">104</span>
                                         </div>
                                     </div>
                                 </div>
+                            </div> --}}
+                            <div class="row mt-4">
+                                <div class="col">
+                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top align-items-center">
+                                        <div
+                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
+                                            <i class="fa-globe-americas fa-solid"
+                                                style="color: #4b5675 !important"></i>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <span class="text-muted mb-0 d-block order-2">Online Destinations</span>
+                                            @forelse($handlingAirportsWithDestinations as $item)
+                                                <div class="d-flex align-items-center">
+                                                    <span class="fs-7 w-30px d-inline-flex fw-semibold mb-0">{{ $item['airport'] }}</span>
+                                                    <span class="ki-solid ki-arrow-right fs-5 mx-2" style="color: black !important"></span>
+                                                    <span class="fs-7 fw-normal small text-muted">
+                                                        {{ implode(' | ', $item['pairs']) }}
+                                                    </span>
+                                                </div>
+                                            @empty
+                                                <span class="fw-normal text-muted">No destinations found</span>
+                                            @endforelse
+
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
+
                             <div class="row mt-4 mb-4">
                                 <div class="col">
                                     <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
@@ -206,7 +235,7 @@
                                     </div>
                                 </div>
                             </div>
-                            @php
+                            {{-- @php
                                 // Manual overrides for Wikipedia links
                                 $wikiOverrides = [
                                     'AeroItalia SRL' => 'https://en.wikipedia.org/wiki/AeroItalia',
@@ -231,7 +260,7 @@
                                         </button>
                                     </a>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
@@ -277,9 +306,9 @@
                             </table>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-6 mt-4 mt-lg-0 d-flex flex-column">
+                    {{-- <div class="col-12 col-lg-6 mt-4 mt-lg-0 d-flex flex-column">
                         <h2 id="gallery" class="text-subtitle-2 mb-2 ms-6">Gallery</h2>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="row mt-4">
                     <div class="col">
