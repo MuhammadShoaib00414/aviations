@@ -63,6 +63,11 @@ class StaffSequence extends Model
         return $this->belongsTo(Sla::class, 'sla_id');
     }
 
+     public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id');
+    }
+
     public function flight()
     {
         return $this->belongsTo(Flight::class, 'flight_id');
