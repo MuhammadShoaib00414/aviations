@@ -183,6 +183,10 @@
         background-color: #016064d6 !important;
         color: white !important;
     }
+
+    .calendar-table .available {
+        background: white !important;
+    }
 </style>
 
 <script>
@@ -208,7 +212,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-2 col-sm-12 d-flex">
+                <div class="col-lg-3 col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -219,7 +223,7 @@
                                 </span>
 
                                 <input
-                                    class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                    class="form-control w-90px mw-lg-175px w-md-175px  px-0 border border-dark border-opacity-50 dateFilter dateRangeFilter"
                                     value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
                                 {{-- <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
@@ -231,19 +235,19 @@
                                         {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
                                 </span>
-                                <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                <button id="btn_go_to_date" class="btn submitBtn btn-sm ms-1 h-35px" type="submit"
                                     style="background: #016064d6 !important" value="submit">Submit</button>
                             </div>
                         </form>
 
                     </div>
                 </div>
-                <div class="col-lg-8 col-sm-12 displaynone">
+                <div class="col-lg-6 col-sm-12 displaynone">
                     <div class="d-flex flex-row weeklyDates">
-                        <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1 ms-5">
+                        <div class="d-flex gap-3 justify-content-center align-items-center flex-grow-1">
                             @foreach ($dates as $date)
                                 <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2 h-40px py-3' : 'h-35px' }}"
-                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
+                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 25px !important' : '' }}">
                                     <a href="#" class="custom_date_selector" id="{{ $date }}"
                                         style="color:#016064d6">
                                         <p class="m-0 p-0 fw-bold">{{ $date }}</p>
@@ -253,7 +257,7 @@
                         </div>
                     </div>
                 </div>
-                <div class=" col-lg-2 my-2 col-sm-6 d-flex justify-content-end">
+                <div class=" col-lg-3 my-2 col-sm-6 d-flex justify-content-end">
 
                 </div>
             </div>
@@ -650,6 +654,11 @@
 <!-- FullCalendar JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.min.js"
+    integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 @push('scripts')
     <script type="text/javascript">
         function guidGenerator() {
@@ -680,13 +689,59 @@
             });
 
             var utcMoment = moment.utc();
+            let start = moment();
+            let end = moment();
+            // $(".dateFilter").daterangepicker({
+            //     format: 'Y-m-d',
+            //     startDate: start,
+            //     // endDate: end,
 
-            $('.dateFilter').datetimepicker({
-                format: 'd-M-Y',
-                timepicker: false
+            //     isInvalidDate: function(date) {
+            //         // ✅ Correct way to access daterangepicker instance
+            //         const picker = $(".dateFilter").data('daterangepicker');
+            //         if (picker && picker.startDate) {
+            //             const diffDays = date.diff(picker.startDate, 'days');
+            //             return diffDays > 7;
+            //         }
+            //         return false;
+            //     }
+            // });
+
+            $(".dateFilter").daterangepicker({
+                format: 'DD-MMM-YYYY',
+                startDate: start,
+                endDate: start,
+                autoApply: false,
+                // showDropdowns: true,
+                locale: {
+                    format: 'DD-MMM-YYYY' // ✅ Yeh important hai
+                },
             });
 
+            $(".dateFilter").on('apply.daterangepicker', function(ev, picker) {
+                const diffDays = picker.endDate.diff(picker.startDate, 'days');
+
+                if (diffDays > 6) {
+                    renderFlasher("error", "Error", "The maximum allowed date range is 7 days");
+
+                    const maxEndDate = picker.startDate.clone().add(6, 'days');
+                    $(this).data('daterangepicker').setEndDate(maxEndDate);
+                    $(this).val(picker.startDate.format('DD-MMM-YYYY') + ' - ' + maxEndDate.format(
+                        'DD-MMM-YYYY'));
+
+                    return false;
+                }
+
+
+            });
+
+            // $('.dateFilter').datetimepicker({
+            //     format: 'd-M-Y',
+            //     timepicker: false
+            // });
+
             var inputDate = $(".dateFilter").val();
+
 
             $('#airline').select2({
                 dropdownAutoWidth: true,
@@ -760,12 +815,14 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours : "");
-                        $('#workingHour').text(response.working_hour ? response.working_hour : "");
+                        $('#dutyHour').text(response.total_hours ? response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour :
+                            "");
                         $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -794,7 +851,8 @@
 
                         // ✅ Fill modal data dynamically
 
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
@@ -807,7 +865,7 @@
 
             jQuery('#getEmpDetail').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 if (airport_id) {
                     $('#loader').show()
                     $.ajax({
@@ -898,7 +956,7 @@
 
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
 
                 if (!airport_id) {
                     // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
@@ -1030,7 +1088,13 @@
                 let airline_id = $('#airline').val();
                 let group_id = jQuery('#group_id').val();
                 let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
-                let date = $('.dateFilter').val();
+                let dates = $('.dateFilter').val().split(' - ');
+                var startDate = new Date(dates[0]);
+                formattedStartDate = formatDate(startDate)
+                startDate = moment(formattedStartDate).format("DD-MMM-YYYY");
+                let endDate = dates[1] ? new Date(dates[1]) : new Date(dates[0])
+                formattedEndDate = formatDate(endDate)
+                endDate = moment(formattedEndDate).format("DD-MMM-YYYY");
 
                 if (!airport_id) {
                     renderFlasher('error', 'Error', "Please select an airport first");
@@ -1046,7 +1110,8 @@
                     data: {
                         'airport_id': airport_id,
                         'group_id': group_id,
-                        'date': date,
+                        'date': startDate,
+                        'endDate': endDate,
                         'airline_id': airline_id,
                     },
                     success: function(response) {
@@ -1063,26 +1128,29 @@
 
                                     $('#rosterConfirmModal').modal('hide');
                                     generateRoster(airport_id, airline_id, group_id,
-                                        flight_group, date, roster_type);
+                                        flight_group, dates, roster_type);
                                 });
                         } else {
                             // Step 3: No roster → directly create fresh roster
-                            generateRoster(airport_id, airline_id, group_id, flight_group, date,
+                            generateRoster(airport_id, airline_id, group_id, flight_group,
+                                dates,
                                 'fresh');
                         }
                     },
                     error: function(xhr) {
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON?.message ??
-                        "Failed to check roster";
+                            "Failed to check roster";
                         renderFlasher('error', 'Error', errorMessage);
                     }
                 });
             });
 
             // Separate function for generating roster
-            function generateRoster(airport_id, airline_id, group_id, flight_group, date, roster_type) {
+            function generateRoster(airport_id, airline_id, group_id, flight_group, dates, roster_type) {
                 $('#loader').show();
+                let date = dates[0];
+                let endDate = dates[1] ? dates[1] : dates[0];
 
                 $.ajax({
                     url: "{{ url('api/staff-sequence-auto-generate') }}",
@@ -1091,6 +1159,7 @@
                         'airport_id': airport_id,
                         'group_id': group_id,
                         'date': date,
+                        'endDate': endDate,
                         'flight_group': flight_group,
                         'airline_id': airline_id,
                         'roster_type': roster_type,
@@ -1177,7 +1246,7 @@
 
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let group_id = jQuery('#group_id').val();
 
                 if (airport_id) {
@@ -1333,7 +1402,9 @@
                 let selected_date = jQuery(this).attr('id');
                 let currentDate = new Date(selected_date);
                 let formatedDate = formatDate(currentDate);
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                $('.dateFilter').val(
+                    `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
+                );
                 let airlines = jQuery('#airline').val();
                 let airport = jQuery('#airport').val();
                 let group_id = jQuery('#group_id').val();
@@ -1341,11 +1412,14 @@
             });
 
             $('#btn_next_date').on('click', function() {
-                var currentDate = new Date($('.dateFilter').val());
+                let dates = $('.dateFilter').val().split(' - ')
+                var currentDate = new Date(dates[0]);
                 currentDate.setDate(currentDate.getDate() + 1);
                 formatedDate = formatDate(currentDate)
 
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                $('.dateFilter').val(
+                    `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
+                );
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
@@ -1353,10 +1427,13 @@
             })
 
             $('#btn_prev_date').on('click', function() {
-                var currentDate = new Date($('.dateFilter').val());
+                let dates = $('.dateFilter').val().split(' - ')
+                var currentDate = new Date(dates[0]);
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                $('.dateFilter').val(
+                    `${moment(formatedDate).format("DD-MMM-YYYY")} - ${moment(formatedDate).format("DD-MMM-YYYY")}`
+                );
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
@@ -1381,6 +1458,9 @@
         }
 
         function formatDateString(inputDate) {
+            // let startDate = ;
+            // let EndDate = ;
+            console.log("FTH", inputDate);
             const date = new Date(inputDate);
             if (isNaN(date)) {
                 throw new Error('Invalid date');
@@ -1402,7 +1482,10 @@
             const timeObj = timeline.getVisibleChartRange();
             const momentTimelineStart = moment(timeObj.start);
             const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
-            console.log("Raw date:", date); // e.g., 05-Aug-2025
+            let dateRanges = date.split(' - ');
+            date = dateRanges[0].trim();
+            console.log("Raw date:", date);
+            // e.g., 05-Aug-2025
             let momentDate;
             if (moment(date, 'DD-MMM-YYYY', true).isValid()) {
                 momentDate = moment(date, 'DD-MMM-YYYY');
@@ -1419,6 +1502,7 @@
                 cachedBaseDate = date;
 
                 const formattedDate = moment(date).format("DD-MMM-YYYY");
+
                 // momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
                 momentStart = moment(formattedDate + ' 00:00:00', "DD-MMM-YYYY HH:mm:ss");
 
@@ -1541,12 +1625,16 @@
             });
         }
 
+        
+
         function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
 
             const timeObj = timeline.getVisibleChartRange();
             const momentTimelineStart = moment(timeObj.start);
             const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
+            let dateRanges = date.split(' - ');
+            date = dateRanges[0].trim();
             console.log("Raw date:", date); // e.g., 05-Aug-2025
             let momentDate;
             if (moment(date, 'DD-MMM-YYYY', true).isValid()) {
@@ -1699,7 +1787,7 @@
                 let flight_id = $(element).attr('data-flight_id');
                 console.log(flight_id);
                 let add_line = $(element).attr('data-add_line');
-                let date = $('.dateFilter').val();
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
                 if (flight_id === null || flight_id === undefined || flight_id === "" || flight_id === "null") {
@@ -1752,7 +1840,7 @@
                 let department_id = $(element).attr('data-department_id');
                 let name = $(element).attr('data-name');
                 let airport_id = $('#airport').find(":selected").val()
-                let date = $('.dateFilter').val()
+                let date = $('.dateFilter').val().split(' - ')[0];
                 let airport_name = $('#airport').find(":selected").text();
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
@@ -2056,28 +2144,30 @@
             //     });
             // });
             document.querySelectorAll(selector).forEach(element => {
-                 element.addEventListener("mousedown", (e) => {
-                     let rightClick = isRightClicked(selector);
-                     if (rightClick) return;
+                element.addEventListener("mousedown", (e) => {
+                    let rightClick = isRightClicked(selector);
+                    if (rightClick) return;
 
-                     const item = element.querySelector('.fw-flight-item');
-                     const isBreak =
-                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') == '1' || item.getAttribute('data-is_reporting') == '1'));
-                     if (isBreak) {
-                         e.stopPropagation();
-                         e.preventDefault();
-                         return; 
-                     }
+                    const item = element.querySelector('.fw-flight-item');
+                    const isBreak =
+                        (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute(
+                                'data-is_terminal') == '1' || item.getAttribute('data-is_reporting') ==
+                            '1'));
+                    if (isBreak) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return;
+                    }
 
-                     isDragging = true;
-                     activeElement = element;
+                    isDragging = true;
+                    activeElement = element;
 
-                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                     activeElement.style.cursor = "grabbing";
-             
-                     initialTop = activeElement.offsetTop;
-                 });
-             });
+                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                    activeElement.style.cursor = "grabbing";
+
+                    initialTop = activeElement.offsetTop;
+                });
+            });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;
@@ -2167,7 +2257,7 @@
                         let commonPayload = {
                             airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
-                            date: $(".dateFilter").val(),
+                            date: $(".dateFilter").val().split(' - ')[0],
                             ...extractFlightDataSequence(elementToUpdate),
                             employee_id,
                             ...fromItemPayLoad
@@ -2503,7 +2593,7 @@
                     let payload = {
                         airport_id: $("#airport").val(),
                         department_id: $("#group_id").val(),
-                        date: $(".dateFilter").val(),
+                        date: $(".dateFilter").val().split(' - ')[0],
                         employee_id: employee_id,
                         ...payloadFromDnD,
                         ...extractSidebarData(elementToUpdate),
@@ -2660,7 +2750,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 // selectedIds: selectedIds,
                                 ...fromItemPayLoad,
                                 test: "line-to-member 3 (sidebar only)"
@@ -2718,7 +2808,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 ...fromItemPayLoad,
                                 test: "line-to-member 4 (grid to sidebar)"
                             };
