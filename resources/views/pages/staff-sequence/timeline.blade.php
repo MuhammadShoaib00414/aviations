@@ -1616,140 +1616,7 @@
             });
         }
 
-        // function customMethod(date, airline = [], airport = 0, group_id = 0) {
-        //     $('#flightMessages').find('tbody').empty();
-
-        //     const timeObj = timeline.getVisibleChartRange();
-        //     const momentTimelineStart = moment(timeObj.start);
-        //     const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
-
-        //     // ✅ MODIFIED: Date range ko split karo
-        //     let dateRanges = date.split(' - ');
-        //     let startDateInput = dateRanges[0].trim(); // Pehli date (start date)
-        //     let endDateInput = dateRanges[1] ? dateRanges[1].trim() : dateRanges[0].trim(); // Dusri date (end date), agar nahi hai toh same as start
-
-        //     console.log("Raw Start Date:", startDateInput);
-        //     console.log("Raw End Date:", endDateInput);
-
-        //     // ✅ MODIFIED: Dono dates ke liye moment objects banaye
-        //     let momentStartDate, momentEndDate;
-
-        //     // Start date ka format check karo
-        //     if (moment(startDateInput, 'DD-MMM-YYYY', true).isValid()) {
-        //         momentStartDate = moment(startDateInput, 'DD-MMM-YYYY');
-        //     } else if (moment(startDateInput, 'YYYY-MM-DD', true).isValid()) {
-        //         momentStartDate = moment(startDateInput, 'YYYY-MM-DD');
-        //     } else {
-        //         console.warn("❌ Unknown start date format:", startDateInput);
-        //         momentStartDate = moment(startDateInput); // fallback
-        //     }
-
-        //     // End date ka format check karo
-        //     if (moment(endDateInput, 'DD-MMM-YYYY', true).isValid()) {
-        //         momentEndDate = moment(endDateInput, 'DD-MMM-YYYY');
-        //     } else if (moment(endDateInput, 'YYYY-MM-DD', true).isValid()) {
-        //         momentEndDate = moment(endDateInput, 'YYYY-MM-DD');
-        //     } else {
-        //         console.warn("❌ Unknown end date format:", endDateInput);
-        //         momentEndDate = moment(endDateInput); // fallback
-        //     }
-
-        //     const startDateRange = momentStartDate.format('DD-MMM-YYYY');
-        //     const endDateRange = momentEndDate.format('DD-MMM-YYYY');
-
-        //     console.log("Formatted Start Date:", startDateRange);
-        //     console.log("Formatted End Date:", endDateRange);
-
-        //     let momentStart;
-        //     if (cachedBaseDate !== startDateInput) {
-        //         cachedBaseDate = startDateInput;
-
-        //         const formattedDate = moment(startDateInput).format("DD-MMM-YYYY");
-        //         momentStart = moment(formattedDate + ' 00:00:00', "DD-MMM-YYYY HH:mm:ss");
-
-        //         console.log("🟢 Date changed or first load — using provided start date:", formattedDate);
-        //     } else {
-        //         momentStart = momentTimelineStart;
-        //         console.log("🟡 Same date — using timeline scroll date:", timelineDate, "start date is", startDateInput);
-        //     }
-
-        //     let start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
-        //     const start_date_only = momentStart.format("DD-MMM-YYYY");
-
-        //     if (start_date_only !== startDateRange) {
-        //         start_date = moment(startDateInput, 'DD-MMM-YYYY').format('DD-MMM-YYYY') + ' 00:00:00';
-        //     }
-
-        //     // ✅ MODIFIED: End date calculation ab endDateInput se karo
-        //     const timeline_range = document.getElementById('timeline_range').value;
-        //     let end_date;
-
-        //     if (timeline_range == 12) {
-        //         end_date = momentStart.clone().add(12, 'hours');
-        //     } else if (timeline_range == 16) {
-        //         end_date = momentStart.clone().add(16, 'hours');
-        //     } else {
-        //         // ✅ MODIFIED: Agar full day range hai toh endDateInput use karo
-        //         end_date = moment(endDateInput, 'DD-MMM-YYYY').endOf('day'); // End of day (23:59:59)
-        //     }
-
-        //     const end_date_only = end_date.format("DD-MMM-YYYY");
-
-        //     // ✅ MODIFIED: End date validation ab endDateRange se compare karo
-        //     if (end_date_only !== endDateRange) {
-        //         end_date = moment(endDateRange + ' 23:59:59', 'DD-MMM-YYYY HH:mm:ss');
-        //     }
-
-        //     console.log("Final Start Date:", start_date);
-        //     console.log("Final End Date:", end_date.format("DD-MMM-YYYY HH:mm:ss"));
-
-        //     let formattedStartDate = formatDateString(start_date);
-        //     let formattedEndDate = formatDateString(end_date);
-
-        //     timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
-        //     timeline.redraw();
-
-        //     var request, loading = $("#loading-fleetwatch-data");
-        //     var requestData = {
-        //         type: "GET",
-        //         dataType: "JSON",
-        //         url: baseUrl + "/api/staff-sequence/ajax-get-range",
-        //         data: {
-        //             start_date: formattedStartDate,
-        //             end_date: formattedEndDate,
-        //             airline: airline,
-        //             airport: airport,
-        //             group_id: group_id
-        //         }
-        //     };
-
-        //     request = $.ajax(requestData);
-        //     request.done(function(data) {
-        //         if (typeof data.success !== "undefined") {
-        //             var flights = [],
-        //                 flightItem, maintenanceItem, flt, jsonData = data.jsonData,
-        //                 flight_message = data.flight_messages;
-
-        //             flights = prepareDataForTimeline(jsonData, true);
-        //             timeline.setData(flights);
-        //             timeline.redraw();
-        //             updateFlightTracker(data);
-        //         }
-        //         $('#loader').hide();
-        //         handleDragAndDropSequenceBar(".timeline-event");
-        //         handleDragAndDropSidebar(".timeline-groups-text");
-        //         handleTooltip();
-        //     });
-
-        //     request.fail(function(jqXHR, textStatus) {
-        //         $('#loader').hide();
-        //         showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
-        //     });
-
-        //     request.always(function() {
-        //         loading.delay(2000).fadeOut(500);
-        //     });
-        // }
+        
 
         function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
@@ -1757,6 +1624,8 @@
             const timeObj = timeline.getVisibleChartRange();
             const momentTimelineStart = moment(timeObj.start);
             const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
+            let dateRanges = date.split(' - ');
+            date = dateRanges[0].trim();
             console.log("Raw date:", date); // e.g., 05-Aug-2025
             let momentDate;
             if (moment(date, 'DD-MMM-YYYY', true).isValid()) {
