@@ -127,6 +127,17 @@ span.label.bg-color-grayDark {
     padding: 0px 6px !important;
     border-radius: 5px;
 }
+.py-1.w-50px.label.text-center.bg-color-grayDark {
+    font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 16px;
+    margin: 2px;
+    color: white;
+    background: #6f6f6f;
+    padding: 0px 6px !important;
+    border-radius: 5px;
+}
 span.label.bg-color-red {
     font-size: 0.6rem;
     height: 20px;

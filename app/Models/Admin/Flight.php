@@ -33,6 +33,7 @@ class Flight extends Model
         'master_id',
         'flight_type_id',
         'flight_info',
+        'flight_identifier',
         'flight_number_id',
         'flight_day',
         'ldm',
