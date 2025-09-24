@@ -115,9 +115,16 @@
         min-width: 100%;
     }
 
-    .BREAK,
-    div.timeline-frame div.BREAK {
-        background: #bd0000 !important;
+    .Break,
+    div.timeline-frame div.Break {
+        background: #b52950 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .OFFICEDUTY,
+    div.timeline-frame div.OFFICEDUTY {
+        background: #70b700 !important;
         border-width: 0 !important;
         padding: 0 !important;
     }
@@ -760,12 +767,14 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours : "");
-                        $('#workingHour').text(response.working_hour ? response.working_hour : "");
+                        $('#dutyHour').text(response.total_hours ? response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour :
+                            "");
                         $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -794,7 +803,8 @@
 
                         // ✅ Fill modal data dynamically
 
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours : "");
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
@@ -1074,7 +1084,7 @@
                     error: function(xhr) {
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON?.message ??
-                        "Failed to check roster";
+                            "Failed to check roster";
                         renderFlasher('error', 'Error', errorMessage);
                     }
                 });
@@ -1305,7 +1315,8 @@
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery(this).val();
                 customMethod(inputDate, airlines, airport, group_id);
-                document.cookie = "staff_timelineGroup=" + (Array.isArray(group_id) ? group_id.join(',') : group_id) + ";path=/";
+                document.cookie = "staff_timelineGroup=" + (Array.isArray(group_id) ? group_id.join(',') :
+                    group_id) + ";path=/";
             });
 
             jQuery('#airport').on('change', function() {
@@ -2056,28 +2067,30 @@
             //     });
             // });
             document.querySelectorAll(selector).forEach(element => {
-                 element.addEventListener("mousedown", (e) => {
-                     let rightClick = isRightClicked(selector);
-                     if (rightClick) return;
+                element.addEventListener("mousedown", (e) => {
+                    let rightClick = isRightClicked(selector);
+                    if (rightClick) return;
 
-                     const item = element.querySelector('.fw-flight-item');
-                     const isBreak =
-                         (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-is_terminal') == '1' || item.getAttribute('data-is_reporting') == '1'));
-                     if (isBreak) {
-                         e.stopPropagation();
-                         e.preventDefault();
-                         return; 
-                     }
+                    const item = element.querySelector('.fw-flight-item');
+                    const isBreak =
+                        (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute(
+                                'data-is_terminal') == '1' || item.getAttribute('data-is_reporting') ==
+                            '1'));
+                    if (isBreak) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return;
+                    }
 
-                     isDragging = true;
-                     activeElement = element;
+                    isDragging = true;
+                    activeElement = element;
 
-                     offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                     activeElement.style.cursor = "grabbing";
-             
-                     initialTop = activeElement.offsetTop;
-                 });
-             });
+                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                    activeElement.style.cursor = "grabbing";
+
+                    initialTop = activeElement.offsetTop;
+                });
+            });
 
             document.addEventListener("mousemove", (e) => {
                 if (!isDragging || !activeElement) return;
