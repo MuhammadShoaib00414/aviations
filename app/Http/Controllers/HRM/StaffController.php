@@ -3773,7 +3773,6 @@ class StaffController extends Controller
         $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->where('priority_level', 1)
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3782,7 +3781,6 @@ class StaffController extends Controller
         $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->where('priority_level', 2)
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3792,7 +3790,6 @@ class StaffController extends Controller
         $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->where('priority_level', 3)
             ->where('employee_id', $employee->id)
             ->get();
 
