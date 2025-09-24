@@ -717,11 +717,10 @@ class ApiTestingController extends Controller
         // createFlightSchedule($new_message);
         // die();
 
-        $message_body = "QU gsrm1xh@gsrm.de muc.hoc.cad@dlh.de sandra.laurent@aircanada.ca
-.YYZNLAC 212105
-MVT
-AC836/21.CGFAH.MUC
-EA0739";
+        $message_body = "MVT
+BA921/22.GEUYJ.STR
+AD1906 EA2037 LHR
+DLRA/0009s";
 
 
         $message_id = 1;
