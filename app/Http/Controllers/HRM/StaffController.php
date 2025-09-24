@@ -3769,27 +3769,71 @@ class StaffController extends Controller
         $genders = Gender::where('deleted_at', null)->get();
 
         $ExcludeStaffAirportIds = [];
+        $employeeFirstPriorityAirlineAndAirportIds = StaffAirlineSla::where('staff_id', $employee->id)
+            ->whereNull('deleted_at')
+            ->where('priority_level', 1)
+            ->select('airline_id', 'airport_id')
+            ->get()
+            ->unique(function ($item) {
+                return $item->airline_id . '-' . $item->airport_id;
+            })
+            ->mapWithKeys(function ($item) {
+                return [$item->airport_id => $item->airline_id];
+            })
+            ->toArray();
 
         $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->whereIn('airport_id', array_keys($employeeFirstPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_values($employeeFirstPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
         $employeeFirstPriorityAirlineAirportIds = $employeeFirstPriorityAirlineAirport->pluck('id')->toArray();
 
+        $employeeSecondPriorityAirlineAndAirportIds = StaffAirlineSla::where('staff_id', $employee->id)
+            ->whereNull('deleted_at')
+            ->where('priority_level', 2)
+            ->select('airline_id', 'airport_id')
+            ->get()
+            ->unique(function ($item) {
+                return $item->airline_id . '-' . $item->airport_id;
+            })
+            ->mapWithKeys(function ($item) {
+                return [$item->airport_id => $item->airline_id];
+            })
+            ->toArray();
+
         $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->whereIn('airport_id', array_keys($employeeSecondPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_values($employeeSecondPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
         $employeeSecondPriorityAirlineAirportIds = $employeeSecondPriorityAirlineAirport->pluck('id')->toArray();
 
 
+        $employeeThirdPriorityAirlineAndAirportIds = StaffAirlineSla::where('staff_id', $employee->id)
+            ->whereNull('deleted_at')
+            ->where('priority_level', 3)
+            ->select('airline_id', 'airport_id')
+            ->get()
+            ->unique(function ($item) {
+                return $item->airline_id . '-' . $item->airport_id;
+            })
+            ->mapWithKeys(function ($item) {
+                return [$item->airport_id => $item->airline_id];
+            })
+            ->toArray();
+
         $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
+            ->whereIn('airport_id', array_keys($employeeThirdPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_values($employeeThirdPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -5018,8 +5062,8 @@ class StaffController extends Controller
 
             $duties = RosterServiceClient::where('employee_id', $employee->id)
                 ->where('is_active', 1)
-                ->where('is_break',0)
-                ->where('is_travel',0)
+                ->where('is_break', 0)
+                ->where('is_travel', 0)
                 ->whereDate('date', $currentDate->format('Y-m-d'))
                 ->with(['rosterService.flight', 'rosterService.slaService'])
                 ->orderBy('time_in')
@@ -5049,8 +5093,7 @@ class StaffController extends Controller
                             } elseif ($slaService && $slaService->arrival_service == 1) {
                                 $serviceType = 'ARRIVAL';
                                 $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
-                            }
-                            else{
+                            } else {
                                 $serviceType = '-';
                                 $scheduledTime = '-';
                             }
