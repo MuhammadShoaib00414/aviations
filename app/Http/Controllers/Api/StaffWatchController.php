@@ -1872,7 +1872,7 @@ class StaffWatchController extends Controller
 
         $start_datetime         = [(string)$newStart->year, $newStart->month - 1, (string)$newStart->day, (string)$newStart->hour, $newStart->minute, 0];
         $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
-        
+
         if ((empty($employeeSLAs) || $employeeSLAs === [null]) && !empty($department)) {
             $sequences = StaffSequence::with(['employee'])->where('is_active', 1)
                 ->where('airport_id', $airport_id)
@@ -1919,6 +1919,8 @@ class StaffWatchController extends Controller
                 });
             }
 
+            $rows = $sequences->pluck('row')->toArray();
+
             $events = StaffPlanningEvent::select(
                 'staff_planning_events.id as event_id',
                 'staff_planning_events.row',
@@ -1940,6 +1942,7 @@ class StaffWatchController extends Controller
             )
                 ->where('staff_planning_events.airport_id', $airport_id)
                 ->whereBetween('staff_planning_events.date', [$startDateOnly, $endDateOnly])
+                ->whereIn('row',$rows)
                 ->orderBy('staff_planning_events.row')
                 ->get();
         }
