@@ -1754,6 +1754,9 @@ private function calculateFlightInfo($schedule)
 
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+
+                $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
+
                 if ($mc_flight_id[$k] > 0) {
                     $flight_id = $mc_flight_id[$k];
                     $flight = Flight::where('id',$flight_id)->first();
@@ -1764,6 +1767,7 @@ private function calculateFlightInfo($schedule)
                             'flight_type_id'            => $flight_type_id??null,
                             'flight_info'              => $flight_number->flight_info,
                             'flight_day'               => $flight_day,
+                            'flight_identifier'         => $flight_identifier,
                             'aircraft_type_id'         => $aircraftTypeId,
                             'aircraft_id'              => $aircraftId,
                             'departure_airport_id'     => $departure_airport_id,
@@ -1821,6 +1825,7 @@ private function calculateFlightInfo($schedule)
                         'master_id'                => $flight_number->id,
                         'flight_info'              => $flight_number->flight_info,
                         'flight_day'               => $flight_day,
+                        'flight_identifier'         => $flight_identifier,
                         'aircraft_type_id'         => $aircraftTypeId,
                         'aircraft_id'              => $aircraftId,
                         'flight_type_id'           => $flight_type_id??null,
@@ -2016,6 +2021,8 @@ private function calculateFlightInfo($schedule)
                             }
                             // return $flight_number->flight_info.'=='.$flight_day.'=='.$flight_datetime;
 
+                            $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
+
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
                                 ->where('flight_day', $flight_day)
                                 ->whereDate('flight_datetime', $flight_datetime)
@@ -2035,6 +2042,7 @@ private function calculateFlightInfo($schedule)
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2062,6 +2070,7 @@ private function calculateFlightInfo($schedule)
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2160,7 +2169,7 @@ private function calculateFlightInfo($schedule)
                     ['id'],
                     [
                         'aircraft_type_id', 'aircraft_id', 'departure_airport_id', 'arrival_airport_id',
-                        'flight_datetime', 'scheduled_departure_time', 'scheduled_arrival_time',
+                        'flight_datetime','flight_day','flight_identifier', 'scheduled_departure_time', 'scheduled_arrival_time',
                         'departure_date', 'arrival_date', 'std', 'sta','std_offset','sta_offset','created_by_email','updated_at'
                     ]
                 );
