@@ -5078,7 +5078,7 @@ class StaffWatchController extends Controller
 
 
         $singleLineSlas = $rosterSetting->single_line_services ?? 0;
-        $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting);
+        $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting, $employeeSLAs ,$department_id, $airline_id);
         $assigned_services = $rosterSetting->assigned_services ?? 0;
         $this->allowedOverlappSla($airportId, $date, [$assigned_services], $rosterSetting);
         $this->leftdataFitToSecurityServices($airportId, $date, $department, $rosterSetting);
