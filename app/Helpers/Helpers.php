@@ -244,14 +244,14 @@ if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id = 0, $employee_id = 0, $service_id = 0)
     {
         $rosterService = RosterServiceClient::with([
-                'service.slaService',
-                'service.flight',
-                'getEmployee',
-                'servicesairlinestaffwatch',
-                'empflight',
-                'airlineSlaService',
-                'condition'
-            ])
+            'service.slaService',
+            'service.flight',
+            'getEmployee',
+            'servicesairlinestaffwatch',
+            'empflight',
+            'airlineSlaService',
+            'condition'
+        ])
             ->where('roster_id', $roster)
             ->where('is_active', 1)
             ->whereHas('service', function ($query) use ($flight_id, $service_id) {
@@ -272,24 +272,24 @@ if (!function_exists('getRosterServices')) {
             ->get();
 
         $rosterEvents = RosterServiceEvent::select(
-                'roster_service_events.id as event_id',
-                'roster_service_events.roster_id',
-                'roster_service_events.employee_id',
-                'roster_service_events.abbr',
-                'roster_service_events.type',
-                'roster_service_events.sla_time_in',
-                'roster_service_events.sla_time_out',
-                'roster_service_events.time_in',
-                'roster_service_events.time_out',
-                'roster_service_events.terminal_name',
-                DB::raw('(
+            'roster_service_events.id as event_id',
+            'roster_service_events.roster_id',
+            'roster_service_events.employee_id',
+            'roster_service_events.abbr',
+            'roster_service_events.type',
+            'roster_service_events.sla_time_in',
+            'roster_service_events.sla_time_out',
+            'roster_service_events.time_in',
+            'roster_service_events.time_out',
+            'roster_service_events.terminal_name',
+            DB::raw('(
                         SELECT employee_id 
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                           AND roster_service_employee.employee_id IS NOT NULL
                         LIMIT 1
                     ) as linked_employee_id')
-            )
+        )
             ->where('roster_service_events.roster_id', $roster)
             ->where('roster_service_events.employee_id', $employee_id)
             ->get();
@@ -4231,51 +4231,51 @@ if (!function_exists('LDSHandler')) {
         //     ->first();
 
         // if ($flight) {
-            // Update existing flight with LDS data
-            // if (isset($parsed_LDS['pax_adults_actual'])) {
-            //     $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
-            // }
-            // if (isset($parsed_LDS['cargo'])) {
-            //     $flight->cargo = $parsed_LDS['cargo'];
-            // }
-            // if (isset($parsed_LDS['baggage'])) {
-            //     $flight->baggage = $parsed_LDS['baggage'];
-            // }
-            // if (isset($parsed_LDS['crew'])) {
-            //     $flight->baggage = $parsed_LDS['crew'];
-            // }
+        // Update existing flight with LDS data
+        // if (isset($parsed_LDS['pax_adults_actual'])) {
+        //     $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
+        // }
+        // if (isset($parsed_LDS['cargo'])) {
+        //     $flight->cargo = $parsed_LDS['cargo'];
+        // }
+        // if (isset($parsed_LDS['baggage'])) {
+        //     $flight->baggage = $parsed_LDS['baggage'];
+        // }
+        // if (isset($parsed_LDS['crew'])) {
+        //     $flight->baggage = $parsed_LDS['crew'];
+        // }
 
-            // if ($flight->created_by_email == 0) {
-            //     $flight->created_by_email = 13;
-            // } else if ($flight->created_by_email == 1) {
-            //     $flight->created_by_email = 13;
-            // }
+        // if ($flight->created_by_email == 0) {
+        //     $flight->created_by_email = 13;
+        // } else if ($flight->created_by_email == 1) {
+        //     $flight->created_by_email = 13;
+        // }
 
-            // $flight->save();
+        // $flight->save();
         // } else {
-            // Create new flight record
-            // $airline_id = getAirlineIdByIataCode($airline_iata);
+        // Create new flight record
+        // $airline_id = getAirlineIdByIataCode($airline_iata);
 
-            // $flight = Flight::create([
-            //     'flight_info' => $flight_info_new,
-            //     'flight_day' => $flight_day,
-            //     'lds' => 1,
-            //     'created_by_email' => 1,
-            //     'flight_datetime' => $flight_datetime,
-            //     'airline_id' => $airline_id,
-            //     'arrival_airport_id' => $arrival_airportId,
-            //     'departure_airport_id' => $departure_airportId,
-            //     'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
-            //     'cargo' => $parsed_LDS['cargo'] ?? null,
-            //     'baggage' => $parsed_LDS['baggage'] ?? null,
-            //     'creation_source' => 'LDS',
-            //     'created_at' => now()->toDateString(),
-            // ]);
+        // $flight = Flight::create([
+        //     'flight_info' => $flight_info_new,
+        //     'flight_day' => $flight_day,
+        //     'lds' => 1,
+        //     'created_by_email' => 1,
+        //     'flight_datetime' => $flight_datetime,
+        //     'airline_id' => $airline_id,
+        //     'arrival_airport_id' => $arrival_airportId,
+        //     'departure_airport_id' => $departure_airportId,
+        //     'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
+        //     'cargo' => $parsed_LDS['cargo'] ?? null,
+        //     'baggage' => $parsed_LDS['baggage'] ?? null,
+        //     'creation_source' => 'LDS',
+        //     'created_at' => now()->toDateString(),
+        // ]);
 
-            // $master_id = __get_flight_number($flight);
-            // // dd($master_id); 
-            // $flight->master_id = $master_id;
-            // $flight->save();
+        // $master_id = __get_flight_number($flight);
+        // // dd($master_id); 
+        // $flight->master_id = $master_id;
+        // $flight->save();
         // }
 
         // flightSequenceByFlightNumber($flight->flight_datetime);
@@ -4517,6 +4517,190 @@ if (!function_exists('LDSHandler')) {
 
         return true;
     }
+}
+
+if (!function_exists('CPMHandler')) {
+    function CPMHandler($parsedMessage, $message, $raw_msg): bool
+    {
+        if (stripos($message['message'], 'CPM') === false)
+            return true;
+        $lines = preg_split("/[\r\n]+/", $message['message']);
+        $flightNumber = $lines[1] ?? null;
+        $route = $lines[2] ?? null;
+        $departureCode = substr($route ?? '', 0, 3) ?: null;
+        $arrivalCode = substr($route ?? '', 3, 3) ?: null;
+        
+        // Create parser instance to use its methods
+        $parser = new \App\libraries\CPMMessageParser($message['message']);
+        $parseAirlineMessage = $parser->parseAirlineMessage($lines[1] ?? null);
+
+        $parsedMessage = \App\Models\CpmParsedMessage::updateOrCreate(
+            ['flight_id' => $message['flight_id']],
+            [
+                'flight_number' => $parseAirlineMessage['flight_number'] ?? null,
+                'flight_name' => $parseAirlineMessage['flight_name'] ?? null,
+                'flight_date' => $parseAirlineMessage['flight_date'] ?? null,
+                'flight_code' => $parseAirlineMessage['flight_code'] ?? null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
+
+
+        $parsedMessageId = $parsedMessage->id;
+
+        foreach (array_slice($lines, 2) as $line) {
+            if (preg_match('/-(\d{2})\/(.*)/', $line, $matches)) {
+                $containerData = explode('/', $matches[2]);
+                $containercode = explode('/', $matches[1]);
+                $data = $parser->parseContainerCode($containerData[0]);
+
+                if (trim($containerData[0]) !== 'N') {
+
+
+                    if (!in_array($containerData[0], ['DUS', 'MUC', 'MAD', 'LHR'])) {
+
+                        DB::table('cpm_message_details')->updateOrInsert(
+                            ['cpm_messages_id' => $parsedMessageId, 'container_code' => $containerData[0] ?? null],
+                            [
+                                'destination_code' => $containerData[1] ?? null,
+                                'container_number' => $containercode[0] ?? null,
+                                'weight' => isset($containerData[2]) ? (int) $containerData[2] : null,
+                                'special_handling_code' => $containerData[3] ?? null,
+                                'uld_type' => $data['type'] ?? null,
+                                'serial_number' => $data['number'] ?? null,
+                                'airline_code' => $data['airline'] ?? null,
+                                'created_at' => now(),
+                                'updated_at' => now(),
+                            ]
+                        );
+
+                    } else {
+
+                        //    dd('a');
+                        // dd(explode('/', $lines[1])[0], $containercode[0],isset($containerData[1]) ? (int)$containerData[1]:null ,$containerData[2]);
+                        // $exitdata  =  DB::table('cpm_message_details')->where('cpm_messages_id',$parsedMessageId)->first()
+                        try {
+                            DB::table('cpm_message_details')->insert(
+                                [
+                                    'cpm_messages_id' => $parsedMessageId,
+                                    'container_code' => explode('/', $lines[1])[0] ?? null,
+                                    'container_number' => $containercode[0] ?? null,
+                                    'weight' => isset($containerData[1]) ? (int) $containerData[1] : null,
+                                    'destination_code' => $containerData[0],
+
+                                    'special_handling_code' => $containerData[2] ?? null,
+
+                                    'uld_type' => $data['type'] ?? null,
+
+                                    'serial_number' => $data['number'] ?? null,
+                                    'airline_code' => $data['airline'] ?? null,
+
+                                    'created_at' => now(),
+                                    'updated_at' => now(),
+                                ]
+                            );
+                        } catch (\Exception $e) {
+                            Log::error($e->getMessage());
+                        }
+
+
+                    }
+
+                }
+            }
+        }
+        
+        return true;
+    }
+}
+
+if (!function_exists('parseULD')) {
+    function parseULD($uldNumber)
+    {
+        // Parse ULD number to extract type, serial, and airline code
+        // Example: AKH67640BA -> type: AKH, serial: 67640, airline: BA
+        $pattern = '/^([A-Z]{3})(\d{4,5})([A-Z]{2})$/';
+        
+        if (preg_match($pattern, $uldNumber, $matches)) {
+            return [
+                'uld_type' => $matches[1],
+                'uld_serial' => $matches[2],
+                'airline_code' => $matches[3],
+            ];
+        }
+        
+        // If pattern doesn't match, return empty values
+        return [
+            'uld_type' => '',
+            'uld_serial' => '',
+            'airline_code' => '',
+        ];
+    }
+}
+
+if (!function_exists('UCMHandler')) {
+    function UCMHandler($parsedMessage, $message, $raw_msg): bool
+    {
+        if (stripos($message['message'], 'UCM') === false)
+            return true;
+    
+        // Create parser instance
+        $parser = new \App\Libraries\UCMMessageParser($message['message']);
+        $parsedData = $parser->parse();
+    
+        // Extract flight details
+        $flightDetails = [
+            'flight_number' => $parsedData['flight_number'] ?? '',
+            'flight_name'   => substr($parsedData['flight_number'] ?? '', 0, 2),
+            'flight_date'   => now()->format('Y-m-d'),
+            'flight_code'   => $parsedData['aircraft'] ?? '',
+            'airport_name'  => $parsedData['departure'] ?? '',
+        ];
+    
+        // Save flight
+        $ucmMessage = \App\Models\UCMMessage::updateOrCreate(
+            ['flight_id' => $message['flight_id']],
+            [
+                'flight_number' => $flightDetails['flight_number'],
+                'flight_name'   => $flightDetails['flight_name'],
+                'flight_date'   => $flightDetails['flight_date'],
+                'flight_code'   => $flightDetails['flight_code'],
+                'airport_name'  => $flightDetails['airport_name'],
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ]
+        );
+    
+        $parsedMessageId = $ucmMessage->id;
+    
+        // ✅ Loop over inbound + outbound ULDS
+        $uldMovements = array_merge(
+            $parsedData['inbound'] ?? [],
+            $parsedData['outbound'] ?? []
+        );
+    
+        foreach ($uldMovements as $uld) {
+            \App\Models\UCMUldMovement::updateOrCreate(
+                [
+                    'ucm_id'     => $parsedMessageId,
+                    'uld_number' => $uld['uld_number'] ?? '',
+                ],
+                [
+                    'destination'  => $parsedData['arrival'] ?? '',
+                    'position'     => $uld['position'] ?? '',
+                    'uld_type'     => $uld['uld_type'] ?? '',
+                    'uld_serial'   => $uld['uld_number'] ?? '',
+                    'airline_code' => $uld['airline'] ?? '',
+                    'updated_at'   => now(),
+                ]
+            );
+        }
+        
+    
+        return true;
+    }
+    
 }
 
 if (!function_exists('CRFHandler')) {
@@ -15112,3 +15296,4 @@ if (!function_exists('syncAircraft')) {
 }
 
 // Example usage:
+
