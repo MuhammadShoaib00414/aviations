@@ -4074,7 +4074,8 @@ $limitedFlights = $flights->take(10);
         }
         $orderByCase .= "ELSE 999 END"; // other services go to the end
 
-        $services = Service::orderByRaw($orderByCase)->get();
+        $services = Service::orderByRaw($orderByCase)->whereNull('deleted_at')
+            ->get();
 
         // $services = Service::whereIn('abbr', $selectedServices)
         //     ->orderByRaw($orderByCase)
@@ -4659,6 +4660,7 @@ $limitedFlights = $flights->take(10);
                 ->whereHas('servicesSlas', function ($query) use ($airline_id) {
                     $query->where('airline_id', $airline_id);
                 })
+                ->whereNull('deleted_at')
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
 

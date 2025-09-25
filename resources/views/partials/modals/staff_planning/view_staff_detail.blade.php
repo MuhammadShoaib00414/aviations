@@ -801,7 +801,7 @@
 
         function empEditSla() {
             let department_id = @json($department_id);
-            let date = $('.dateFilter').val()
+            let date = $('.dateFilter').val().split(' - ')[0]
             let airport_id = $('#airport').find(":selected").val()
             let airport_name = $('#airport').find(":selected").text();
             let employee_name = @json($employeeDetails->name);
