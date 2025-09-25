@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineSlaServiceConfig;
 use App\Models\Admin\Airport;
+use App\Models\HRM\StaffAirlineSla;
 use App\Models\Module;
 use PhpParser\Node\NullableType;
 use Yajra\DataTables\Facades\DataTables;
@@ -725,15 +726,22 @@ class SlaController extends Controller
                     $airlineSlaService->delete();
                 } else {
                     $sla->is_deleted = true;
+                    // Soft delete related Staff AirlineSla
+                    if($sla){
+                        StaffAirlineSla::where('service_id', $sla->service_id)->where('airport_id', $sla->airport_id)
+                            ->update(['deleted_at' => now()]);
+                    }
+
                     $sla->save();
+
                 }
 
 
 
-                //                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
-                //                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
-                //                    $sla->delete();
-                //                }
+//                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+//                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
+////                    $sla->delete();
+//                }
 
             } catch (\Exception $e) {
                 Flasher::addError('Failed to delete AirlineSlaService');
