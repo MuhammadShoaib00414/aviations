@@ -49,6 +49,7 @@ class Service extends Model
         'arr_release_type',
         'arr_report_time_check',
         'arr_release_time_check',
+        'deleted_at',
     ];
     public function country()
     {
