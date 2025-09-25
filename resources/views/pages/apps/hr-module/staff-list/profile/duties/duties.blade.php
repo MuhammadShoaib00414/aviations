@@ -463,7 +463,7 @@
                 @can('Rosters / Hours Duties Edit')
                     @if ($TodayDutiesRecord['todayDuties']->isNotEmpty())
                         <button type="button"
-                            class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                            class="submitButton AddBreakTimeBtn h-25px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                             data-date="{{ $TodayDutiesRecord['todayDate'] }}" data-employee="{{ $EmployeeId }}"
                             data-start-time="{{ $TodayDutiesRecord['todayStartTime'] !== null ? \Carbon\Carbon::parse($TodayDutiesRecord['todayStartTime'])->format('H:i') : '-' }}"
                             data-end-time="{{ $TodayDutiesRecord['todayEndTime'] !== null ? \Carbon\Carbon::parse($TodayDutiesRecord['todayEndTime'])->format('H:i') : '-' }}">Add
@@ -477,18 +477,18 @@
 
                 @endcan
 
-                <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                <span class="label-warning-PlnStaff rounded fs-7 text-light p-1">Start
                     time
                     {{ $TodayDutiesRecord['todayStartTime'] !== null ? \Carbon\Carbon::parse($TodayDutiesRecord['todayStartTime'])->format('H:i') : '-' }}
-                </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                </span><span class="label-warning-ActStaff rounded fs-7 text-light p-1 ms-3">End Time
                     {{ $TodayDutiesRecord['todayEndTime'] !== null ? \Carbon\Carbon::parse($TodayDutiesRecord['todayEndTime'])->format('H:i') : '-' }}</span>
-                <span style="background-color: #eb9a00" class="rounded fs-6 text-light p-1 ms-3">Total Duty Time
+                <span style="background-color: #eb9a00" class="rounded fs-7 text-light p-1 ms-3">Total Duty Time
                     {{ $TodayDutiesRecord['TodayFormattedDutyTime'] ? $TodayDutiesRecord['TodayFormattedDutyTime'] : '-' }}</span>
-                <span style="background-color: #FF680B" class=" rounded fs-6 text-light p-1 ms-3">Total
+                <span style="background-color: #FF680B" class=" rounded fs-7 text-light p-1 ms-3">Total
                     Shift
                     Time
                     {{ $TodayDutiesRecord['todayShiftFormattedTime'] ?? '0' }}</span>
-                <span style="background-color: #B52950" class=" rounded fs-6 text-light p-1 ms-3">Break
+                <span style="background-color: #B52950" class=" rounded fs-7 text-light p-1 ms-3">Break
                     Time
                     {{ $TodayDutiesRecord['TodayFormattedDutyBreakTime'] ?? '0' }}</span>
             </div>

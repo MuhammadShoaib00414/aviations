@@ -167,6 +167,84 @@ class FlightPositionNewController extends Controller
     //         'data' => $loginLocations
     //     ]);
     // }
+    public function CurrentgetMapData(Request $request)
+    {
+        $dateParam = $request->date;
+        $airportId = $request->airport_id;
+        $today = Carbon::today()->toDateString();
+
+        if (empty($dateParam) || Carbon::parse($dateParam)->toDateString() === $today) {
+            $now = Carbon::now();
+        } else {
+            $now = Carbon::parse($dateParam);
+        }
+
+        $date = $now->toDateString();
+
+        // Define ranges
+        $departureStart = Carbon::parse($date)->subDay()->startOfDay(); // 1 day before
+        $departureEnd = Carbon::parse($date)->endOfDay();             // end of current date
+        $arrivalStart = Carbon::parse($date)->startOfDay();           // start of current date
+        $arrivalEnd = Carbon::parse($date)->addDay()->endOfDay();   // 1 day after
+
+        // Cache handling airports for 24 hours
+        $h_airports = Cache::remember('h_airports_static', 86400, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+
+        // Build flights query with optional airport filtering
+        $query = DB::table('flights')
+            ->whereBetween('scheduled_departure_time', [$departureStart, $departureEnd])
+            ->whereBetween('scheduled_arrival_time', [$arrivalStart, $arrivalEnd]);
+
+        // If airport_id is provided and not 'all', filter by specific airport
+        if (!empty($airportId) && $airportId !== 'all') {
+            $query->where(function ($q) use ($airportId) {
+                $q->where('departure_airport_id', $airportId)
+                    ->orWhere('arrival_airport_id', $airportId);
+            });
+        } else {
+            // Default: filter by handling airports
+            $query->where(function ($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+        }
+
+        $flights_id = $query->pluck('id')->toArray();
+
+        $timelineData = $this->getTimelineData($request, $flights_id);
+        $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
+
+        // Apply additional filtering for live map data
+        $todayDate = Carbon::now();
+        $formattedToday = $todayDate->toDateString();
+
+        $filteredData = array_filter($loginLocations, function ($point) use ($formattedToday, $todayDate) {
+            // Parse flight times
+            $flightDepartureTime = Carbon::parse($point['flight_departure_time']);
+            $flightArrivalTime = Carbon::parse($point['flight_arrival_time']);
+
+            // Get formatted date from flight departure time
+            $formattedDate = $flightDepartureTime->toDateString();
+
+            // Apply filtering conditions:
+            // 1. formattedDate === today
+            // 2. point.flight_departure_time <= todayDate
+            // 3. point.flight_arrival_time >= todayDate
+            return $formattedDate === $formattedToday &&
+                $flightDepartureTime->lte($todayDate) &&
+                $flightArrivalTime->gte($todayDate);
+        });
+
+        // Re-index the array to maintain proper JSON structure
+        $filteredData = array_values($filteredData);
+
+        return response()->json([
+            'success' => true,
+            'data' => $filteredData
+        ]);
+    }
     public function getMapData(Request $request)
     {
         $dateParam = $request->date;
@@ -267,7 +345,7 @@ class FlightPositionNewController extends Controller
             'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
         ])
             ->whereIn('flight_id', $flights_id)
-            
+
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
@@ -280,16 +358,36 @@ class FlightPositionNewController extends Controller
         $flightTrajectories = [];
 
         if (!empty($flights_id)) {
-            // Single bulk query for all flight positions
-            $allPositions = DB::table('flight_positions')
-                ->whereIn('flight_id', $flights_id)
-                ->whereDate('last_updated_date', $date)
-                ->whereNotNull('lat')
-                ->whereNotNull('lon')
-                ->orderBy('flight_id')
-                ->orderBy('created_at')
-                ->get(['flight_id', 'lat', 'lon', 'last_updated_date', 'schd_to', 'flight']);
+           // Single bulk query for all flight positions
+            // $allPositions = DB::table('flight_positions')
+            //     ->whereIn('flight_id', $flights_id)
+            //     ->whereDate('last_updated_date', $date)
+            //     ->whereNotNull('lat')
+            //     ->whereNotNull('lon')
+            //     ->orderBy('flight_id')
+            //     ->orderBy('created_at')
+            //     ->get(['flight_id', 'lat', 'lon', 'last_updated_date', 'schd_to', 'flight']);
 
+            $allPositions = DB::table('flight_positions')
+            ->join('flights', 'flight_positions.flight_id', '=', 'flights.id')
+            ->whereIn('flight_positions.flight_id', $flights_id)
+            ->whereColumn('flight_positions.last_updated_date', '>=', 'flights.scheduled_departure_time')
+            ->whereColumn('flight_positions.last_updated_date', '<=', 'flights.scheduled_arrival_time')
+            ->whereNotNull('flight_positions.lat')
+            ->whereNotNull('flight_positions.lon')
+            ->orderBy('flight_positions.flight_id')
+            ->orderBy('flight_positions.created_at')
+            ->get([
+                'flight_positions.flight_id',
+                'flight_positions.lat',
+                'flight_positions.lon',
+                'flight_positions.last_updated_date',
+                'flight_positions.schd_to',
+                'flight_positions.flight',
+                'flights.scheduled_departure_time',
+                'flights.scheduled_arrival_time',
+            ]);
+        
             // Group positions by flight_id
             $positionsByFlight = $allPositions->groupBy('flight_id');
 

@@ -115,9 +115,16 @@
         min-width: 100%;
     }
 
-    .BREAK,
-    div.timeline-frame div.BREAK {
-        background: #bd0000 !important;
+    .Break,
+    div.timeline-frame div.Break {
+        background: #b52950 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .OFFICEDUTY,
+    div.timeline-frame div.OFFICEDUTY {
+        background: #70b700 !important;
         border-width: 0 !important;
         padding: 0 !important;
     }
@@ -1366,6 +1373,16 @@
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
                 customMethod(inputDate, airlines, airport, group_id)
+            });
+
+            jQuery('#group_id').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery(this).val();
+                customMethod(inputDate, airlines, airport, group_id);
+                document.cookie = "staff_timelineGroup=" + (Array.isArray(group_id) ? group_id.join(',') :
+                    group_id) + ";path=/";
             });
 
             jQuery('#airport').on('change', function() {

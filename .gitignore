@@ -27,3 +27,4 @@ public/.htpasswd
 /public/assets/media
 /public/assets/plugins
 /storage/.htpasswd
+.cursor
