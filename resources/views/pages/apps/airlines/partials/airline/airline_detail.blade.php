@@ -163,7 +163,22 @@
                             </div>
                             <div class="row mt-4">
                                 <div class="col">
-                                    <div class="d-flex item border-top-0">
+                                    <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
+                                        <div
+                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
+                                            <i class="fa-radio fa-solid" style="color: #4b5675 !important"></i>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <span class="text-muted mb-0 d-block order-2">Callsign</span>
+                                            <span
+                                                class="fw-semibold mb-0 d-block order-1">{{ $airline->callsign }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col">
+                                    <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
                                         <div
                                             class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
                                             <i class="fa-solid fa-plane-up" style="color: #4b5675 !important"></i>
@@ -177,60 +192,36 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- <div class="row mt-4">
-                                <div class="col">
-                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top">
-                                        <div
-                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
-                                            <i class="fa-globe-americas fa-solid" style="color: #4b5675 !important"></i>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted mb-0 d-block order-2">Online Destinations
-                                                Count</span>
-                                            <span class="fw-semibold mb-0 d-block order-1">104</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
+
                             <div class="row mt-4">
                                 <div class="col">
-                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top align-items-center">
-                                        <div
-                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
-                                            <i class="fa-globe-americas fa-solid"
-                                                style="color: #4b5675 !important"></i>
+                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top flex-column">
+                                        <div class="d-flex align-items-center">
+                                            <div
+                                                class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
+                                                <i class="fa-globe-americas fa-solid"
+                                                    style="color: #4b5675 !important"></i>
+                                            </div>
+                                            <div>
+                                                @forelse($handlingAirportsWithDestinations as $item)
+                                                    <div class="d-flex align-items-center mt-1 w-100">
+                                                        <span
+                                                            class="fs-7 w-30px d-inline-flex fw-semibold mb-0">{{ $item['airport'] }}</span>
+                                                        <span class="ki-solid ki-arrow-right fs-5 mx-2"
+                                                            style="color: black !important"></span>
+                                                        <span class="fs-7 fw-normal small text-muted">
+                                                            {{ implode(' | ', $item['pairs']) }}
+                                                        </span>
+                                                    </div>
+                                                @empty
+                                                    <span class="fw-normal text-muted">No destinations found</span>
+                                                @endforelse
+                                            </div>
                                         </div>
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted mb-0 d-block order-2">Online Destinations</span>
-                                            @forelse($handlingAirportsWithDestinations as $item)
-                                                <div class="d-flex align-items-center">
-                                                    <span class="fs-7 w-30px d-inline-flex fw-semibold mb-0">{{ $item['airport'] }}</span>
-                                                    <span class="ki-solid ki-arrow-right fs-5 mx-2" style="color: black !important"></span>
-                                                    <span class="fs-7 fw-normal small text-muted">
-                                                        {{ implode(' | ', $item['pairs']) }}
-                                                    </span>
-                                                </div>
-                                            @empty
-                                                <span class="fw-normal text-muted">No destinations found</span>
-                                            @endforelse
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <div class="row mt-4 mb-4">
-                                <div class="col">
-                                    <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
-                                        <div
-                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
-                                            <i class="fa-radio fa-solid" style="color: #4b5675 !important"></i>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted mb-0 d-block order-2">Callsign</span>
-                                            <span
-                                                class="fw-semibold mb-0 d-block order-1">{{ $airline->callsign }}</span>
+                                        <div class="d-flex">
+                                            <div class="w-55px">
+                                            </div>
+                                            <span class="text-muted mt-5">Online Destinations</span>
                                         </div>
                                     </div>
                                 </div>
@@ -271,7 +262,6 @@
                             <a href="javascript:void(0)" class="view-all-fleet" title="View the entire fleet">
                                 View all
                             </a>
-
                         </div>
                         <div class="rounded-4 border border-dark border-opacity-25 table-responsive text-nowrap">
                             <table class="table align-middle mb-0 border-0">
