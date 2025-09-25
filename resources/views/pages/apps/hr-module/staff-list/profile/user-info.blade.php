@@ -569,7 +569,7 @@
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
-            var initialCountry = "{{ strtolower($logo->country_code) }}";
+            var initialCountry = "{{ strtolower($logo?->country_code) }}";
 
             let itiInstance = window.intlTelInput(inputElement, {
                 initialCountry: initialCountry,

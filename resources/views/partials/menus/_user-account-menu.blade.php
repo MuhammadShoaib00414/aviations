@@ -174,7 +174,7 @@
 </script>
 <script>
     function timeIn() {
-        let locationRequired = "{{ $config->location_required }}";
+        let locationRequired = "{{ $config?->location_required }}";
 
         if (locationRequired === "yes") {
             if (!navigator.geolocation) {
@@ -253,7 +253,7 @@
 
     function timeOut() {
 
-        let locationRequired = "{{ $config->location_required }}";
+        let locationRequired = "{{ $config?->location_required }}";
 
         if (locationRequired === "yes") {
             if (!navigator.geolocation) {

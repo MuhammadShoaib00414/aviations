@@ -1016,8 +1016,9 @@ if (!function_exists('LDMHandler')) {
 
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flight_day;
         $flight = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flight_day)
-            ->whereDate('flight_datetime', $flight_date)
+            // ->where('flight_day', $flight_day)
+            // ->whereDate('flight_datetime', $flight_date)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($arrival_airportId) {
                 if ($arrival_airportId) {
                     $query->where('arrival_airport_id', $arrival_airportId)
@@ -1436,7 +1437,11 @@ if (!function_exists('MVTHandler')) {
             }
 
             $flight_info_new = trim($airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
-            $flight = Flight::select('id')->where('flight_info', $flight_info_new)->whereDate('flight_datetime', $flightDate)->first();
+            $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
+            $flight = Flight::select('id')->where('flight_info', $flight_info_new)
+                            // ->whereDate('flight_datetime', $flightDate)
+                            ->where('flight_identifier', $flight_identifier)
+                            ->first();
             if (!empty($flight)) {
                 $attribute_message = [
                     'flight_id' => $flight->id,
@@ -1554,19 +1559,20 @@ if (!function_exists('MVTHandler')) {
             $is_arrival = 1;
         }
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
-        if (!empty($etd)) {
-            $flightDate = Carbon::parse($etd)->format("Y-m-d");
-            $flightDay = (int) Carbon::parse($etd)->format('d');
-        }
+        // if (!empty($etd)) {
+        //     $flightDate = Carbon::parse($etd)->format("Y-m-d");
+        //     $flightDay = (int) Carbon::parse($etd)->format('d');
+        // }
 
-        if (!empty($atd)) {
-            $flightDate = Carbon::parse($atd)->format("Y-m-d");
-            $flightDay = (int) Carbon::parse($atd)->format('d');
-        }
+        // if (!empty($atd)) {
+        //     $flightDate = Carbon::parse($atd)->format("Y-m-d");
+        //     $flightDay = (int) Carbon::parse($atd)->format('d');
+        // }
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -2335,8 +2341,9 @@ if (!function_exists('PNLHandler')) {
 
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -2377,24 +2384,24 @@ if (!function_exists('PNLHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             return true;
-            $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
-                ->where(function ($query) use ($destination_airport_id) {
-                    if ($destination_airport_id) {
-                        $query->where('departure_airport_id', $destination_airport_id)
-                            ->orWhere('departure_airport_id', 0)
-                            ->orWhereNull('departure_airport_id');
-                    }
-                })
-                ->where(function ($query) use ($final_destination_airport_id) {
-                    if ($final_destination_airport_id) {
-                        $query->where('arrival_airport_id', $final_destination_airport_id)
-                            ->orWhere('arrival_airport_id', 0)
-                            ->orWhereNull('arrival_airport_id');
-                    }
-                })
-                ->first();
+            // $flight_exist = Flight::where('flight_info', $flight_info_new)
+            //     ->where('flight_day', $flightDay)
+            //     ->whereDate('flight_datetime', $flightDate)
+            //     ->where(function ($query) use ($destination_airport_id) {
+            //         if ($destination_airport_id) {
+            //             $query->where('departure_airport_id', $destination_airport_id)
+            //                 ->orWhere('departure_airport_id', 0)
+            //                 ->orWhereNull('departure_airport_id');
+            //         }
+            //     })
+            //     ->where(function ($query) use ($final_destination_airport_id) {
+            //         if ($final_destination_airport_id) {
+            //             $query->where('arrival_airport_id', $final_destination_airport_id)
+            //                 ->orWhere('arrival_airport_id', 0)
+            //                 ->orWhereNull('arrival_airport_id');
+            //         }
+            //     })
+            //     ->first();
         }
         if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
@@ -2414,8 +2421,9 @@ if (!function_exists('PNLHandler')) {
                 $flightDay = $flightDay - 1;
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
-                    ->where('flight_day', $flightDay)
-                    ->whereDate('flight_datetime', $flightDate)
+                    // ->where('flight_day', $flightDay)
+                    // ->whereDate('flight_datetime', $flightDate)
+                    ->where('flight_identifier', $flight_identifier)
                     ->where(function ($query) use ($destination_airport_id) {
                         if ($destination_airport_id) {
                             $query->where('departure_airport_id', $destination_airport_id)
@@ -2590,8 +2598,9 @@ if (!function_exists('PRLHandler')) {
         //Convert TimeZone
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -2633,8 +2642,9 @@ if (!function_exists('PRLHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -2844,8 +2854,9 @@ if (!function_exists('PALHandler')) {
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -2887,8 +2898,9 @@ if (!function_exists('PALHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -2931,8 +2943,9 @@ if (!function_exists('PALHandler')) {
 
                 $flightDateTime = $flightDate;
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
-                    ->where('flight_day', $flightDay)
-                    ->whereDate('flight_datetime', $flightDate)
+                    // ->where('flight_day', $flightDay)
+                    // ->whereDate('flight_datetime', $flightDate)
+                    ->where('flight_identifier', $flight_identifier)
                     ->where(function ($query) use ($destination_airport_id) {
                         if ($destination_airport_id) {
                             $query->where('departure_airport_id', $destination_airport_id)
@@ -3086,8 +3099,9 @@ if (!function_exists('CALHandler')) {
         }
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -3130,8 +3144,9 @@ if (!function_exists('CALHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -3178,8 +3193,9 @@ if (!function_exists('CALHandler')) {
                 $flightDateTime = $flightDate;
 
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
-                    ->where('flight_day', $flightDay)
-                    ->whereDate('flight_datetime', $flightDate)
+                    // ->where('flight_day', $flightDay)
+                    // ->whereDate('flight_datetime', $flightDate)
+                    ->where('flight_identifier', $flight_identifier)
                     ->where(function ($query) use ($destination_airport_id) {
                         if ($destination_airport_id) {
                             $query->where('departure_airport_id', $destination_airport_id)
@@ -3353,8 +3369,9 @@ if (!function_exists('PSMHandler')) {
         //Convert TimeZone
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -3395,8 +3412,9 @@ if (!function_exists('PSMHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -3607,8 +3625,9 @@ if (!function_exists('PTMHandler')) {
         //Convert TimeZone
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -3651,8 +3670,9 @@ if (!function_exists('PTMHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -3872,8 +3892,9 @@ if (!function_exists('TPMHandler')) {
         //Convert TimeZone
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -3914,8 +3935,9 @@ if (!function_exists('TPMHandler')) {
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
             $flight_exist = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
@@ -4103,8 +4125,9 @@ if (!function_exists('LIRHandler')) {
         }
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -4804,8 +4827,9 @@ if (!function_exists('DIVHandler')) {
         }
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flightDay;
         $flight_exist = Flight::where('flight_info', $flight_info_new)
-            ->where('flight_day', $flightDay)
-            ->whereDate('flight_datetime', $flightDate)
+            // ->where('flight_day', $flightDay)
+            // ->whereDate('flight_datetime', $flightDate)
+            ->where('flight_identifier', $flight_identifier)
             ->where(function ($query) use ($destination_airport_id) {
                 if ($destination_airport_id) {
                     $query->where('departure_airport_id', $destination_airport_id)
@@ -4824,8 +4848,9 @@ if (!function_exists('DIVHandler')) {
 
         if (!$flight_exist) {
             $flight_exist2 = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                // ->where('flight_day', $flightDay)
+                // ->whereDate('flight_datetime', $flightDate)
+                ->where('flight_identifier', $flight_identifier)
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('arrival_airport_id', $destination_airport_id)
@@ -5966,7 +5991,8 @@ if (!function_exists('getFlightDataByAircraftReg')) {
 
         if (!empty($pairedFlight)) {
             $existFlight = Flight::where('flight_info', $pairedFlight->flight_info)
-                ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
+                // ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
+                ->where('flight_identifier', $pairedFlight->flight_identifier)
                 ->first();
             if (empty($existFlight)) {
                 $flight_info = $pairedFlight->flight_info;
@@ -6146,7 +6172,8 @@ if (!function_exists('getFlightDataByAircraftReg7Days')) {
 
         if (!empty($pairedFlight)) {
             $existFlight = Flight::where('flight_info', $pairedFlight->flight_info)
-                ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
+                // ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
+                ->where('flight_identifier', $pairedFlight->flight_identifier)
                 ->first();
             if (empty($existFlight)) {
                 $flight_info = str_replace(' ', '', $pairedFlight->flight_info);
@@ -9146,7 +9173,7 @@ if (!function_exists('updateFlight')) {
                                 $history_data['hex'] = $new_hex;
                                 $history_data['old_hex'] = $flight->hex;
                                 if (!empty($aircraft)) {
-                                    $aircraft->update(['hex_code' => $new_hex]);
+                                    // $aircraft->update(['hex_code' => $new_hex]);
                                 }
                             }
                         }
@@ -9261,10 +9288,11 @@ if (!function_exists("createFlightByFlightRadar")) {
         $sta = $flight_date . ' ' . $fr_result['sta'];
         $flight_datetime = $flight_date;
         $flight_info = $flight->flight_info;
+        $flight_identifier = preg_replace('/\s+/', '', $flight_info).'/'.intval($my_date);
         $is_exist = Flight::where("flight_info", $flight_info)
-            ->where('flight_day', intval($my_date))
+            ->where('flight_identifier', $flight_identifier)
             ->where(['departure_airport_id' => $departure_airport_id, 'arrival_airport_id' => $arrival_airport_id])
-            ->whereDate('flight_datetime', $flight_date)
+            // ->whereDate('flight_datetime', $flight_date)
             ->count();
         $airline_id = $flight->airline_id ?? 0;
         if (empty($is_exist)) {
@@ -9278,6 +9306,7 @@ if (!function_exists("createFlightByFlightRadar")) {
                 'departure_airport_id' => $departure_airport_id ?? 0,
                 'arrival_airport_id' => $arrival_airport_id ?? 0,
                 "creation_source" => "createFlightByFlightRadar",
+                "flight_identifier" => $flight_identifier,
             ];
 
             if (!empty($fr_result['aircraft_reg'])) {
@@ -9482,8 +9511,10 @@ if (!function_exists("flightDiverted")) {
                     $sta = $flight_date . ' ' . $datum['sta'];
                     $flight_datetime = $flight_date;
                     $flight_info = $flight->flight_info;
+                    $flight_identifier = preg_replace('/\s+/', '', $flight_info).'/'.intval($my_date);
                     $is_exist = Flight::where("flight_info", $flight_info)
-                        ->where('flight_day', intval($my_date))
+                        // ->where('flight_day', intval($my_date))
+                        ->where('flight_identifier',$flight_identifier)
                         ->where(['departure_airport_id' => $departure_airport_id, 'arrival_airport_id' => $arrival_airport_id])
                         ->whereDate('flight_datetime', $flight_date)
                         ->count();
@@ -9498,7 +9529,8 @@ if (!function_exists("flightDiverted")) {
                             'flight_day' => intval($my_date),
                             'departure_airport_id' => $departure_airport_id ?? 0,
                             'arrival_airport_id' => $arrival_airport_id ?? 0,
-                            "creation_source" => "flightDiverted"
+                            "creation_source" => "flightDiverted",
+                            "flight_identifier" => $flight_identifier,
                         ];
 
                         if (!empty($datum['aircraft_reg'])) {
@@ -14180,8 +14212,9 @@ if (!function_exists('insertCRFFlight')) {
                         }
                         $flight_identifier = preg_replace('/\s+/', '', $flight_info).'/'.intval($my_date);
                         $is_exist = Flight::where('flight_info', $flight_info)
-                            ->where('flight_day', intval($my_date))
-                            ->whereDate('flight_datetime', $flight_date)
+                            // ->where('flight_day', intval($my_date))
+                            // ->whereDate('flight_datetime', $flight_date)
+                            ->where('flight_identifier', $flight_identifier)
                             ->where(function ($query) use ($departure_airport_id) {
                                 if ($departure_airport_id) {
                                     $query->where('departure_airport_id', $departure_airport_id)
@@ -14331,7 +14364,7 @@ if (!function_exists('insertCRFFlight')) {
                                         $update_data['hex'] = $new_hex;
 
                                         if (!empty($aircraft)) {
-                                            $aircraft->update(['hex_code' => $new_hex]);
+                                            // $aircraft->update(['hex_code' => $new_hex]);
                                         }
                                     }
                                 }
@@ -14565,9 +14598,10 @@ if (!function_exists('insertCRFFlight')) {
 
                             if ($airline_id > 0) {
                                 $duplicates = Flight::where('flight_info', $flight_info)
-                                    ->where('flight_day', intval($my_date))
+                                    // ->where('flight_day', intval($my_date))
+                                    // ->whereDate('flight_datetime', $flight_date)
                                     ->where('airline_id', '<>', $airline_id)
-                                    ->whereDate('flight_datetime', $flight_date)
+                                    ->where('flight_identifier', $flight_identifier)
                                     ->where(function ($query) use ($departure_airport_id) {
                                         if ($departure_airport_id) {
                                             $query->where('departure_airport_id', $departure_airport_id)
@@ -15231,7 +15265,7 @@ if (!function_exists('syncAircraft')) {
                                 if (!empty($aricraft_type)) {
                                     $r = $ac->update([
                                         'aircraft_type_id' => $aricraft_type->id,
-                                        'hex_code' => $hex_code
+                                        // 'hex_code' => $hex_code
                                     ]);
                                     if ($r) {
                                         $ac->update(['is_update' => 1]);
@@ -15254,7 +15288,7 @@ if (!function_exists('syncAircraft')) {
                                         if (!empty($aricraft_type)) {
                                             $r = $ac->update([
                                                 'aircraft_type_id' => $aricraft_type->id,
-                                                'hex_code' => $hex_code
+                                                // 'hex_code' => $hex_code
                                             ]);
                                             if ($r) {
                                                 $ac->update(['is_update' => 1]);
@@ -15287,7 +15321,7 @@ if (!function_exists('syncAircraft')) {
                                             if (!empty($aricraft_type)) {
                                                 $r = $ac->update([
                                                     'aircraft_type_id' => $aricraft_type->id,
-                                                    'hex_code' => $hex_code
+                                                    // 'hex_code' => $hex_code
                                                 ]);
                                                 if ($r) {
                                                     $ac->update(['is_update' => 1]);
