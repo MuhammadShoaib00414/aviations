@@ -115,8 +115,8 @@
         min-width: 100%;
     }
 
-    .Break,
-    div.timeline-frame div.Break {
+    .BREAK,
+    div.timeline-frame div.BREAK {
         background: #b52950 !important;
         border-width: 0 !important;
         padding: 0 !important;
