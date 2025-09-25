@@ -221,7 +221,7 @@
                     data: {
                         _token: '{{ csrf_token() }}',
                         airport_id: $('#airport').find(":selected").val(),
-                        date: $('.dateFilter').val(),
+                        date: $('.dateFilter').val().split(' - ')[0],
                         services: services,
                         serviceTimes: serviceTimes,
                     },
@@ -269,7 +269,7 @@
         $('.flight').on('change', function() {
             $('#loader').show()
             let flight_id = $(this).val()
-            let date = $('.dateFilter').val()
+            let date = $('.dateFilter').val().split(' - ')[0]
             let airport_id = $('#airport').find(":selected").val()
             $.ajax({
                 url: "{{ url('api/staff-watch/add-new-employe-data') }}",
