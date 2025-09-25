@@ -51,16 +51,16 @@
     opacity: 0.8;
 }
 .topHead {
-    background-color: #90cdff59
+    background-color: #90cdff59;
 }
 .timeline-desc {
-    margin-left: 0.75rem !important
+    margin-left: 0.75rem !important;
 }
 .scrollingDiv {
-    max-height: 90vh
+    max-height: 90vh;
 }
 .darkbluebgs {
-    background: #0077b6 !important
+    background: #0077b6 !important;
 }
 .scroll-y.me-n1.pe-5.h-300px.h-lg-auto {
     max-height: 244px !important;
@@ -175,9 +175,9 @@
     border-left-color: transparent;
     padding-bottom: 0;
 }
-.input-group-sm>.input-group-text {
+.input-group-sm > .input-group-text {
     border-radius: 0.425rem;
-    font-size: .95rem;
+    font-size: 0.95rem;
     padding: 0.15rem 0.55rem;
 }
 .departureBody {
@@ -208,7 +208,7 @@ td {
     z-index: 10;
     background-color: white !important;
 }
-.card.card-flush>.card-header {
+.card.card-flush > .card-header {
     border-bottom: 0 !important;
     position: -webkit-sticky;
     position: sticky;
@@ -230,10 +230,10 @@ table#allDeparturesFlightTable.dataTable {
     margin-top: 0px !important;
 }
 #allArrivalsFlightTable tr {
-    background: white !important
+    background: white !important;
 }
 #allDeparturesFlightTable tr {
-    background: white !important
+    background: white !important;
 }
 .timeline-items td {
     padding: 0px !important;
@@ -245,7 +245,7 @@ table#allDeparturesFlightTable.dataTable {
     margin-top: 10px;
 }
 .departureIcon {
-    display: none !important
+    display: none !important;
 }
 .flightSearchContainer {
     position: absolute;
@@ -304,23 +304,23 @@ table#allDeparturesFlightTable.dataTable {
 .text-success.fw-semibold.fs-xxl-8.fs-9.align-items {
     font-size: 0.75rem !important;
     margin-right: -0.75rem !important;
-    right:18px !important
+    right: 18px !important;
 }
 .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2,
 .text-success.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2 {
     font-size: 0.75rem !important;
-    margin-right: 0px !important
+    margin-right: 0px !important;
 }
-.w-65px.mh-21px {
-    width: 50px !important;
+.w-60px.mh-21px {
+    max-width: 55px !important;
 }
 .m-0.d-flex .w-70px {
     width: 55px !important;
 }
 .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-65px.inline-flex {
-    padding-left: 1rem !important;
+    padding-left: 0.25rem !important;
     font-size: 0.8rem !important;
-    width: 55px !important;
+    width: 50px !important;
 }
 .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-80px.inline-flex {
     font-size: 0.8rem !important;
@@ -359,7 +359,7 @@ table#allDeparturesFlightTable.dataTable {
     margin-top: 1px;
 }
 .text-red {
-    color: #d80202 !important
+    color: #d80202 !important;
 }
 /* Fullscreen map styles */
 .map.fullscreen {
@@ -372,7 +372,7 @@ table#allDeparturesFlightTable.dataTable {
     background: white;
 }
 .map.fullscreen #map,
-.map.fullscreen>div {
+.map.fullscreen > div {
     height: 100vh !important;
     padding-bottom: 0 !important;
 }
@@ -416,7 +416,7 @@ table#allDeparturesFlightTable.dataTable {
     z-index: 1000 !important;
     width: 35px !important;
     height: 35px !important;
-    background-color: transparent !important
+    background-color: transparent !important;
 }
 .collapsed .darkbluebgs {
     display: none;
@@ -438,7 +438,7 @@ table#allDeparturesFlightTable.dataTable {
 }
 
 /* Show buttons on panel hover */
-.collapse-btn{
+.collapse-btn {
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) scale(1);
@@ -468,10 +468,10 @@ table#allDeparturesFlightTable.dataTable {
 .collapsed .collapse-btn i {
     color: #005a8a !important;
 }
-#arrivals-toggle:has(.fa-chevron-right){
+#arrivals-toggle:has(.fa-chevron-right) {
     left: -13px !important;
 }
-#departures-toggle:has(.fa-chevron-left){
+#departures-toggle:has(.fa-chevron-left) {
     right: -13px !important;
 }
 /* Mobile and touch device adjustments */
@@ -588,9 +588,9 @@ table#allDeparturesFlightTable.dataTable {
     gap: 0.5rem !important;
 }
 .leaflet-popup {
-    margin-bottom: 35px!important;
+    margin-bottom: 35px !important;
 }
-.text-white{
+.text-white {
     color: white !important;
 }
 /* // loder css */
@@ -612,7 +612,10 @@ table#allDeparturesFlightTable.dataTable {
 #loader::before {
     content: "";
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background-color: rgba(255, 255, 255, 0.3);
     z-index: -1;
     filter: blur(4px);
@@ -636,7 +639,6 @@ table#allDeparturesFlightTable.dataTable {
         transform: rotate(1turn);
     }
 }
-
 
 /* Fast, minimal loading states */
 .flight-section-content {
@@ -673,8 +675,12 @@ table#allDeparturesFlightTable.dataTable {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 /* Content visibility */
