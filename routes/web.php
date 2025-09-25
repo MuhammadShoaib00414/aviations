@@ -1848,6 +1848,8 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::view('/acdm-parse', 'pages.custom.acdm_parse');
     Route::view('/lir-parse', 'pages.custom.lir_parse');
     Route::view('/lds-parse', 'pages.custom.lds_parse');
+    Route::view('/cpm-parse', 'pages.custom.cpm_parse');
+    Route::view('/ucm-parse', 'pages.custom.ucm_parse');
 
     Route::view('/custom-msg', 'pages.custom.custom_parse');
     Route::view('/crawler-history', 'pages.custom.crawler_history');
