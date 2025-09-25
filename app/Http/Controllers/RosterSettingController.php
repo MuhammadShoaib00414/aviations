@@ -6,6 +6,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\AirportTerminal;
 use App\Models\Department;
+use App\Models\HRM\Shift;
 use App\Models\RosterSetting;
 use App\Models\ServiceGracePeriod;
 use App\Models\ServiceReleasePeriod;
@@ -34,8 +35,9 @@ class RosterSettingController extends Controller
 
         $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         $services = Service::orderBy('abbr', 'asc')->get();
+        $shifts = Shift::orderBy('shift_name', 'asc')->get();
         $departments = Department::orderBy('name', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments'));
+        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments','shifts'));
     }
 
     public function fetch(Request $request)

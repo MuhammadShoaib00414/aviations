@@ -458,7 +458,8 @@
                             data-placeholder="Select Department" multiple="multiple">
                             <option value="select-all">Select all</option>
                             @foreach ($departments as $department)
-                                <option value="{{ $department->id }}">
+                                <option data-id="{{ $department->id }}" data-name="{{ $department->abbr }}"
+                                    value="{{ $department->id }}">
                                     {{ $department->name }}</option>
                             @endforeach
 
@@ -466,44 +467,10 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-1 my-3 align-content-center">
-                    <p class="ps-2 mb-0 mt-3 fw-semibold">HDQ</p>
-                </div>
-                <div class="col-2 my-3">
-                    <div class="">
-                        <label class="fs-7 mb-0 ms-2" for="">Shift</label>
-                        <select autocomplete="off" class="input rounded h-25px" id="" name=""
-                            data-placeholder="Select Shift" multiple="multiple">
-                            <option value="select-all">Select all</option>
+            <div class="main-shift-container">
 
-                        </select>
-                    </div>
-                </div>
-                <div class="col-2 my-3">
-                    <div class="">
-                        <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
-                        <input class="input rounded h-25px">
-                    </div>
-                </div>
-                   <div class="col-2 mt-5 d-flex">
-                        <button type="button" class="button ms-1 border-0 bg-transparent add-terminal-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                <path
-                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                    stroke-width="1.5"></path>
-                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                <path d="M12 16V8" stroke-width="1.5"></path>
-                            </svg>
-                        </button>
-                        <button type="button" class="button border-0 bg-transparent px-0 remove-terminal-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                            </svg>
-                        </button>
-                    </div>
             </div>
+
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
             <div class="w-250px d-block">
@@ -593,7 +560,52 @@
 
     @push('scripts')
         <script>
+            let departments = @json($department->pluck('abbr', 'id'));
+            let shifts = @json($shifts)
+            // Global tracking object
+            let shiftDepartmentTracker = {
+                previousValues: [],
+                currentValues: [],
+                initialized: false,
+
+                init: function() {
+                    this.previousValues = $('#shift_department').val() || [];
+                    this.currentValues = [...this.previousValues];
+                    this.initialized = true;
+                },
+
+                getChanges: function() {
+                    const added = this.currentValues.filter(val =>
+                        !this.previousValues.includes(val)
+                    );
+                    const removed = this.previousValues.filter(val =>
+                        !this.currentValues.includes(val)
+                    );
+
+                    return {
+                        added: added,
+                        removed: removed,
+                        previous: [...this.previousValues],
+                        current: [...this.currentValues]
+                    };
+                },
+
+                update: function(newValues) {
+                    this.previousValues = [...this.currentValues];
+                    this.currentValues = newValues || [];
+
+                    const changes = this.getChanges();
+
+                    return changes;
+                }
+            };
+
             $(document).ready(function() {
+
+                // Initialize tracker
+
+
+
                 function MultiSelect2(element) {
                     $(element).select2({
                         dropdownAutoWidth: true,
@@ -1211,9 +1223,11 @@
 
                             if (response['setting']
                                 ?.shift_department) {
+                                shiftDepartmentTracker.init();
                                 $('#shift_department').val(JSON.parse(response['setting']
                                         ?.shift_department))
                                     .trigger('change');
+
                             }
 
                             if (response['setting']?.assigned_services) {
@@ -1476,6 +1490,178 @@
                         }
                     });
                 });
+
+                function removeDepartmentContainer(departmentId) {
+                    const $container = $(`#shift-department-${departmentId}`);
+                    if ($container.length > 0) {
+                        $container.remove();
+                    }
+                }
+
+                // SHift Department Work Here
+
+                function MainShiftDepartmentContainerHTML(departmentId, departmentName) {
+                    let optionHtml = '';
+
+                    if (shifts.length > 0) {
+                        shifts.forEach((item) => {
+                            optionHtml += `<option value="${item.id}">${item.shift_name}</option>`;
+                        })
+                    }
+
+
+                    $html = `<div id="shift-department-${departmentId}">
+                            <p class="ps-2 mb-0 mt-3 fw-semibold">${departmentName}</p>
+                            <input class="input rounded h-25px" name="shift_department_ids" type="hidden" value="${departmentId}">
+                            <div class="child-shift-container">
+                               <div class="row"> 
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Shift</label>
+                                            <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
+                                                name="department_shift_select[]" data-placeholder="Select Shift">
+                                                <option value="">Select Shift</option>
+                                                ${optionHtml}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
+                                            <input class="input rounded h-25px">
+                                        </div>
+                                    </div>
+                                    <div class="col-2 mt-5 d-flex">
+                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-depId="${departmentId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 remove-shift-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>`;
+
+                    $('.main-shift-container').append($html)
+                    ApplySelect2OnShiftSelect();
+                }
+
+                $('#shift_department').on('change', function() {
+                    const currentValues = $(this).val() || [];
+
+                    const changes = shiftDepartmentTracker.update(currentValues);
+
+
+
+                    if (changes.added.length > 0) {
+                        handleAddedDepartments(changes.added);
+                    }
+
+                    if (changes.removed.length > 0) {
+                        handleRemovedDepartments(changes.removed);
+                    }
+                    if (currentValues.length > 0) {
+                        ShiftDepartment = [...currentValues];
+
+                    }
+                });
+
+                function handleAddedDepartments(addedValues) {
+                    addedValues.forEach(deptId => {
+
+
+                        console.log(departments[deptId])
+                        if (departments[deptId]) {
+                            const deptName = departments[deptId];
+                            MainShiftDepartmentContainerHTML(deptId, deptName);
+
+                        }
+                    });
+                }
+
+                // Handle removed departments
+                function handleRemovedDepartments(removedValues) {
+                    removedValues.forEach(deptId => {
+                        removeDepartmentContainer(deptId);
+                    });
+                }
+
+                function ApplySelect2OnShiftSelect() {
+                    $('select[name="department_shift_select[]"]').each(function() {
+                        $(this).select2({
+                            placeholder: 'Select Shift',
+                            dropdownAutoWidth: true,
+                        });
+                    })
+                }
+
+                function DepartmentShiftRowHTML(deptId) {
+                    let optionHtml = '';
+
+                    if (shifts.length > 0) {
+                        shifts.forEach((item) => {
+                            optionHtml += `<option value="${item.id}">${item.shift_name}</option>`;
+                        })
+                    }
+
+                    return `<div class="row"> 
+                                <div class="col-2 my-3">
+                                    <div class="">
+                                        <label class="fs-7 mb-0 ms-2" for="">Shift</label>
+                                        <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
+                                            name="department_shift_select[]" data-placeholder="Select Shift">
+                                            <option value="">Select Shift</option>
+                                            ${optionHtml}
+                                        </select>
+                                    </div>
+                                </div>
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
+                                            <input class="input rounded h-25px">
+                                        </div>
+                                    </div>
+                                    <div class="col-2 mt-5 d-flex">
+                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-depId="${deptId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 remove-shift-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>`;
+
+
+                }
+
+                $(document).on('click', '.add-shift-btn', function() {
+                    const deptId = $(this).data('depId');
+                    let shiftHTML = DepartmentShiftRowHTML(deptId);
+                    $(`#shift-department-${deptId} .child-shift-container`).append(shiftHTML);
+                })
+
+
+
+
             })
         </script>
     @endpush
