@@ -1361,7 +1361,6 @@ class StaffWatchController extends Controller
         $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
         // dd($sequences);
         return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService', 'shiftFormattedTime'));
-        return view('partials.modals.staff_planning.view_staff_detail', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'sequences', 'employeePlanningService', 'shiftFormattedTime'));
     }
 
     public function getPlanningEmployeeShift(Request $request)
