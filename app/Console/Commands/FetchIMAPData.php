@@ -60,7 +60,7 @@ class FetchIMAPData extends ImapIdleCommand
         // $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
         $attachments        = $message->getAttachments();
 
-        \Log::info("FetchIMAPData  ".$message->getDate()." ".$message_subject);
+        // \Log::info("FetchIMAPData  ".$message->getDate()." ".$message_subject);
 
         if ($attachments->count() > 0) {
             foreach ($attachments as $attachment) {
