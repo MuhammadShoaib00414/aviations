@@ -32,7 +32,7 @@
                             row_number                      : $('.row_number').val(),
                             airport_id                      : @json($airport_id),
                             employee_id                      : @json($employee_id),
-                            date                            : $('.dateFilter').val(),
+                            date                            : $('.dateFilter').val().split(' - ')[0],
                         },
                         success: function (response) {
                             // Handle success
