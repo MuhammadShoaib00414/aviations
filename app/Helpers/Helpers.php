@@ -9173,7 +9173,7 @@ if (!function_exists('updateFlight')) {
                                 $history_data['hex'] = $new_hex;
                                 $history_data['old_hex'] = $flight->hex;
                                 if (!empty($aircraft)) {
-                                    $aircraft->update(['hex_code' => $new_hex]);
+                                    // $aircraft->update(['hex_code' => $new_hex]);
                                 }
                             }
                         }
@@ -14364,7 +14364,7 @@ if (!function_exists('insertCRFFlight')) {
                                         $update_data['hex'] = $new_hex;
 
                                         if (!empty($aircraft)) {
-                                            $aircraft->update(['hex_code' => $new_hex]);
+                                            // $aircraft->update(['hex_code' => $new_hex]);
                                         }
                                     }
                                 }
@@ -15265,7 +15265,7 @@ if (!function_exists('syncAircraft')) {
                                 if (!empty($aricraft_type)) {
                                     $r = $ac->update([
                                         'aircraft_type_id' => $aricraft_type->id,
-                                        'hex_code' => $hex_code
+                                        // 'hex_code' => $hex_code
                                     ]);
                                     if ($r) {
                                         $ac->update(['is_update' => 1]);
@@ -15288,7 +15288,7 @@ if (!function_exists('syncAircraft')) {
                                         if (!empty($aricraft_type)) {
                                             $r = $ac->update([
                                                 'aircraft_type_id' => $aricraft_type->id,
-                                                'hex_code' => $hex_code
+                                                // 'hex_code' => $hex_code
                                             ]);
                                             if ($r) {
                                                 $ac->update(['is_update' => 1]);
@@ -15321,7 +15321,7 @@ if (!function_exists('syncAircraft')) {
                                             if (!empty($aricraft_type)) {
                                                 $r = $ac->update([
                                                     'aircraft_type_id' => $aricraft_type->id,
-                                                    'hex_code' => $hex_code
+                                                    // 'hex_code' => $hex_code
                                                 ]);
                                                 if ($r) {
                                                     $ac->update(['is_update' => 1]);
