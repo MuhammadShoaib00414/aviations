@@ -115,9 +115,16 @@
         min-width: 100%;
     }
 
-    .BREAK,
-    div.timeline-frame div.BREAK {
-        background: #bd0000 !important;
+    .Break,
+    div.timeline-frame div.Break {
+        background: #b52950 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .OFFICEDUTY,
+    div.timeline-frame div.OFFICEDUTY {
+        background: #70b700 !important;
         border-width: 0 !important;
         padding: 0 !important;
     }
@@ -760,13 +767,14 @@
                         console.log(response);
 
                         // ✅ Fill modal data dynamically
-                        $('#dutyHour').text(response.total_hours ?  response.total_hours + " hrs" : "00:00 hrs");
-                        $('#workingHour').text(response.working_hour ? response.working_hour + " hrs"  : "00:00 hrs");
-                        $('#wastageTime').text(response.total_gap ? response.total_gap + " hrs" : "00:00 hrs");
+                        $('#dutyHour').text(response.total_hours ? response.total_hours : "");
+                        $('#workingHour').text(response.working_hour ? response.working_hour :
+                            "");
+                        $('#wastageTime').text(response.total_gap ? response.total_gap : "");
                         $('#breakTime').text(response.break_minutes ? response.break_minutes +
                             " mins" : "");
-                        $('#restPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#restPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#singleEmployeeModal').modal('show');
@@ -795,8 +803,8 @@
 
                         // ✅ Fill modal data dynamically
 
-                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response.periodDutyHours +
-                            " hrs" : "");
+                        $('#UnEmpRestPeriod').text(response.periodDutyHours ? response
+                            .periodDutyHours : "");
 
                         // ✅ Show modal
                         $('#UnEmployeeModal').modal('show');
@@ -1076,7 +1084,7 @@
                     error: function(xhr) {
                         $('#loader').hide();
                         var errorMessage = xhr.responseJSON?.message ??
-                        "Failed to check roster";
+                            "Failed to check roster";
                         renderFlasher('error', 'Error', errorMessage);
                     }
                 });
@@ -1299,6 +1307,16 @@
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
                 customMethod(inputDate, airlines, airport, group_id)
+            });
+
+            jQuery('#group_id').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery(this).val();
+                customMethod(inputDate, airlines, airport, group_id);
+                document.cookie = "staff_timelineGroup=" + (Array.isArray(group_id) ? group_id.join(',') :
+                    group_id) + ";path=/";
             });
 
             jQuery('#airport').on('change', function() {
@@ -1714,6 +1732,8 @@
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');
+                        $("#dialog").removeClass('modal-xl');
+                        $("#heading").text("Sla details");
                         $("#viewModalBody").html(data);
                         $('select[data-control="select2"]').each(function() {
                             $(this).select2({
@@ -2032,10 +2052,35 @@
                 }
             }
 
+            // document.querySelectorAll(selector).forEach(element => {
+            //     element.addEventListener("mousedown", (e) => {
+            //         let rightClick = isRightClicked(selector);
+            //         if (rightClick) return;
+
+            //         isDragging = true;
+            //         activeElement = element;
+
+            //         offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+            //         activeElement.style.cursor = "grabbing";
+
+            //         initialTop = activeElement.offsetTop;
+            //     });
+            // });
             document.querySelectorAll(selector).forEach(element => {
                 element.addEventListener("mousedown", (e) => {
                     let rightClick = isRightClicked(selector);
                     if (rightClick) return;
+
+                    const item = element.querySelector('.fw-flight-item');
+                    const isBreak =
+                        (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute(
+                                'data-is_terminal') == '1' || item.getAttribute('data-is_reporting') ==
+                            '1'));
+                    if (isBreak) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return;
+                    }
 
                     isDragging = true;
                     activeElement = element;

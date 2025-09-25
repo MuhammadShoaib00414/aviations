@@ -1754,6 +1754,9 @@ private function calculateFlightInfo($schedule)
 
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+
+                $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
+
                 if ($mc_flight_id[$k] > 0) {
                     $flight_id = $mc_flight_id[$k];
                     $flight = Flight::where('id',$flight_id)->first();
@@ -1764,6 +1767,7 @@ private function calculateFlightInfo($schedule)
                             'flight_type_id'            => $flight_type_id??null,
                             'flight_info'              => $flight_number->flight_info,
                             'flight_day'               => $flight_day,
+                            'flight_identifier'         => $flight_identifier,
                             'aircraft_type_id'         => $aircraftTypeId,
                             'aircraft_id'              => $aircraftId,
                             'departure_airport_id'     => $departure_airport_id,
@@ -1821,6 +1825,7 @@ private function calculateFlightInfo($schedule)
                         'master_id'                => $flight_number->id,
                         'flight_info'              => $flight_number->flight_info,
                         'flight_day'               => $flight_day,
+                        'flight_identifier'         => $flight_identifier,
                         'aircraft_type_id'         => $aircraftTypeId,
                         'aircraft_id'              => $aircraftId,
                         'flight_type_id'           => $flight_type_id??null,
@@ -2005,6 +2010,18 @@ private function calculateFlightInfo($schedule)
                             $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                             $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
                             
+                            $std_offset     =   null;
+                            $sta_offset     =   null;
+                            if (!empty($departureAirportTZ)) {
+                                $std_offset = getTimezoneOffsetAt($departureAirportTZ, $scheduled_departure_time);
+                            }
+
+                            if (!empty($arrivalAirportTZ)) {
+                                $sta_offset = getTimezoneOffsetAt($arrivalAirportTZ, $scheduled_arrival_time);
+                            }
+                            // return $flight_number->flight_info.'=='.$flight_day.'=='.$flight_datetime;
+
+                            $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
                                 ->where('flight_day', $flight_day)
@@ -2019,12 +2036,13 @@ private function calculateFlightInfo($schedule)
                                 })
                                 ->first();
 
-                            if (!$flightExist) {
+                            if (empty($flightExist)) {
                                 $flightsToInsert[] = [
                                     'airline_id'               => $airline->id,
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2037,6 +2055,8 @@ private function calculateFlightInfo($schedule)
                                     'arrival_date'             => $staParse->toDateString(),
                                     'std'                      => $scheduled_departure_time,
                                     'sta'                      => $scheduled_arrival_time,
+                                    'std_offset'               => $std_offset??null,
+                                    'sta_offset'               => $sta_offset??null,
                                     'create_type'              => 'Manual',
                                     'creation_source'          => 'Manual Schedule',
                                     'created_by_email'         => 2,
@@ -2050,6 +2070,7 @@ private function calculateFlightInfo($schedule)
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2062,6 +2083,8 @@ private function calculateFlightInfo($schedule)
                                     'arrival_date'             => $staParse->toDateString(),
                                     'std'                      => $scheduled_departure_time,
                                     'sta'                      => $scheduled_arrival_time,
+                                    'std_offset'               => $std_offset??null,
+                                    'sta_offset'               => $sta_offset??null,
                                     'create_type'              => 'Manual',
                                     'creation_source'          => 'Manual Schedule',
                                     'created_by_email'         => 3,
@@ -2073,6 +2096,8 @@ private function calculateFlightInfo($schedule)
                     }
                 }
             }
+
+            // return $flightsToUpdate;
 
             $createdCount = 0;
             $updatedCount = 0;
@@ -2144,8 +2169,8 @@ private function calculateFlightInfo($schedule)
                     ['id'],
                     [
                         'aircraft_type_id', 'aircraft_id', 'departure_airport_id', 'arrival_airport_id',
-                        'flight_datetime', 'scheduled_departure_time', 'scheduled_arrival_time',
-                        'departure_date', 'arrival_date', 'std', 'sta', 'created_by_email','updated_at'
+                        'flight_datetime','flight_day','flight_identifier', 'scheduled_departure_time', 'scheduled_arrival_time',
+                        'departure_date', 'arrival_date', 'std', 'sta','std_offset','sta_offset','created_by_email','updated_at'
                     ]
                 );
                 $updatedCount = count($flightsToUpdate);

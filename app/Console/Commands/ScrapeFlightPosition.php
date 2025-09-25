@@ -211,7 +211,7 @@ class ScrapeFlightPosition extends Command
         // Log::info("Dispatching continuous Flight Position scraping job for short flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
         dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
-            ->onQueue(queue: 'flight-position-scraping');
+            ->onQueue( 'flight-position-scraping');
     }
 
     /**

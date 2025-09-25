@@ -1314,21 +1314,28 @@ class RosterController extends Controller
             $rosterClientId = $request->roster_client_id;
 
             // $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
-            // $serviceMatch = Employee::where('id', $employee_id)
-            //     ->where('is_active', 1)
-            //     ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
-            //         $query->where('airport_id', $airport_id)
-            //             ->where('airline_id', $airline_id)
-            //             ->where('service_id', $sla_id);
-            //     })
-            //     // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
-            //     //         $query->where('employee_id', $employee_id)
-            //     //             ->where('airline_id', $airline_id)
-            //     //             ->where('airport_id', $airport_id)
-            //     //             ->where('sla_id', $sla_id)
-            //     //             ->where('date', $fDate);
-            //     //     })
-            //     ->exists();
+            $serviceMatch = Employee::where('id', $employee_id)
+                ->where('is_active', 1)
+                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
+                    $query->where('airport_id', $airport_id)
+                        ->where('airline_id', $airline_id)
+                        ->where('service_id', $sla_id);
+                })
+                // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
+                //         $query->where('employee_id', $employee_id)
+                //             ->where('airline_id', $airline_id)
+                //             ->where('airport_id', $airport_id)
+                //             ->where('sla_id', $sla_id)
+                //             ->where('date', $fDate);
+                //     })
+                ->exists();
+// dd($serviceMatch);
+            if (!$serviceMatch) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Employee is not authorized  for this service.',
+                ],500);
+            }
 
             $employeeData = Employee::where('id', $employee_id)->where('is_active', 1)->select('department_id')->first();
 
@@ -1511,14 +1518,24 @@ class RosterController extends Controller
                 ->whereDate('to', $date)
                 ->where('airport_id', $airport_id)
                 ->first();
-            foreach ($removeData as $key => $remove) {
-                $remove_flight_id = $remove->flight_id;
+            // foreach ($removeData as $key => $remove) {
+            //     $remove_flight_id = $remove->flight_id;
 
-                if ($roster) {
-                    $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $remove_flight_id)->pluck('id');
-                    RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
-                }
-            }
+            //     if ($roster) {
+            //         $rosterServiceIds = RosterService::where('roster_id', $roster->id)->whereIn('flight_id', [$remove_flight_id, -1])->pluck('id');
+            //         RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+            //     }
+            // }
+            RosterServiceClient::whereDate('date', $date)
+                ->where('airport_id', $airport_id)
+                ->where(function($query) {
+                    $query->where('roster_type_id', 1)
+                          ->orWhere(function($q) {
+                              $q->where('roster_type_id', 2)
+                                ->where('shift_type', 1);
+                          });
+                })
+                ->update(['is_active' => 0]);
 
 
             // $staffSequences = StaffSequence::where('airport_id', $airport_id)
@@ -1581,7 +1598,7 @@ class RosterController extends Controller
                 //                 ->whereDate('to', $date)
                 //                 ->where('airport_id', $airport_id)
                 //                 ->first();
-                if (!$staffSequence->is_break && !$staffSequence->is_info && !$staffSequence->is_travel) {
+                if (!$staffSequence->is_info) {
 
                     if ($roster) {
                         $airline_ids = json_decode($roster['airline_id'], true);
@@ -1624,18 +1641,46 @@ class RosterController extends Controller
 
                         $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
                         $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
-
+                        if($staffSequence->is_break){
+                            $break = 1;
+                        }else{
+                            $break = 0;
+                        }
+                        if($staffSequence->is_travel){
+                            $travel = 1;
+                            $terminal_name = $staffSequence->terminal_name;
+                        }else{
+                            $travel = 0;
+                            $terminal_name = null;
+                            
+                        }
+                        if($staffSequence->is_training){
+                            $training = 1;
+                        }
+                        else{
+                            $training = 0;
+                        }
+                        if($staffSequence->shift_type){
+                            $shift_type = 1;
+                        }
+                        else{
+                            $shift_type = 0;
+                        }
                         RosterServiceClient::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => $rosterService->id,
                             'employee_id'       => $employee_id,
-                            'row'               => $row,
+                            'terminal_name'     => $terminal_name,
                             'airline_id'        => $airline_id,
-                            'flight_id'         => $flight_id,
+                            'flight_id'         => $flight_id ?? 0,
                             'airport_id'        => $airport_id,
                             'roster_type_id'    => !$staffSequence->shift_type ? 1 : 2,
                             'sla_id'            => $service_id ?? 0,
                             'is_active'         => 1,
+                            'shift_type'        => $shift_type,
+                            'is_break'          => $break,
+                            'is_travel'         => $travel,
+                            'is_training'       => $training,
                             'date'              => $formattedDate,
                             'time_in'           => $start ?? Null,
                             'time_out'          => $end ?? Null,
@@ -1653,28 +1698,16 @@ class RosterController extends Controller
                             'updated_at'        => now(),
                         ]);
                     }else{
-                        // $rosterService = RosterService::updateOrCreate(
-                        //     ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
-                        //     [
-                        //         'roster_id' => $roster->id,
-                        //         'flight_id' => $flight_id,
-                        //         'service_id' => $service_id ?? 0,
-                        //         'created_at' => now(),
-                        //         'updated_at' => now(),
-                        //     ]
-                        // );
-
                         $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
 
                         $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
                         $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
-
-                        
+   
                         RosterServiceEvent::create([
                             'roster_id'         => $roster->id,
                             'roster_service_id' => null,
                             'employee_id'       => $employee_id,
-                            'row'               => $row,
+                            // 'row'               => $row,
                             'abbr'              => $abbr,
                             'type'              => $type,
                             // 'airport_id'        => $airport_id,

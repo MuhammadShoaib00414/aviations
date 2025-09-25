@@ -73,13 +73,31 @@ class FlightWatchModalResource extends JsonResource
             }
         }
 
-        $std_offset     =   !empty($this->std_offset)?"UTC ".$this->std_offset:"";
-        $sta_offset     =   !empty($this->sta_offset)?"UTC ".$this->sta_offset:"";
-        if (empty($this->std_offset) && !empty($this->departureAirport)) {
-            $std_offset     =   "UTC ".$this->departureAirport->timezone;
+//        $std_offset     =   !empty($this->std_offset)?"UTC ".$this->std_offset:"";
+//        $sta_offset     =   !empty($this->sta_offset)?"UTC ".$this->sta_offset:"";
+//        if (empty($this->std_offset) && !empty($this->departureAirport)) {
+//            $std_offset     =   "UTC ".$this->departureAirport->timezone;
+//        }
+//        if (empty($sta_offset) && !empty($this->arrivalAirport)) {
+//            $sta_offset     =   "UTC ".$this->arrivalAirport->timezone;
+//        }
+        $std_offset = null;
+        $sta_offset = null;
+
+        if (!empty($this->std_offset)) {
+            $std_offset = "UTC " . ($this->std_offset >= 0 ? '+' . $this->std_offset : $this->std_offset);
         }
-        if (empty($sta_offset) && !empty($this->arrivalAirport)) {
-            $sta_offset     =   "UTC ".$this->arrivalAirport->timezone;
+
+        if (!empty($this->sta_offset)) {
+            $sta_offset = "UTC " . ($this->sta_offset >= 0 ? '+' . $this->sta_offset : $this->sta_offset);
+        }
+
+        if (empty($this->std_offset) && !empty($this->departureAirport)) {
+            $std_offset = "UTC " . ($this->departureAirport->timezone >= 0 ? '+' . $this->departureAirport->timezone : $this->departureAirport->timezone);
+        }
+
+        if (empty($this->sta_offset) && !empty($this->arrivalAirport)) {
+            $sta_offset = "UTC " . ($this->arrivalAirport->timezone >= 0 ? '+' . $this->arrivalAirport->timezone : $this->arrivalAirport->timezone);
         }
 
         return [

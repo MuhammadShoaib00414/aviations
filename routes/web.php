@@ -956,6 +956,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr/profileview/{id}/{source?}', [StaffController::class, 'profiles'])->name('profile.user');
             Route::post('/hr/profileview/customRangeDuties', [StaffController::class, 'ProfileCustomRangeDuties'])->name('profile.CustomRangeDuties');
+            Route::post('/hr/profileview/monthlyDuties', [StaffController::class, 'ProfileMonthlyDuties'])->name('profile.monthlyDuties');
 
             Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
             Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
@@ -1650,6 +1651,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
 
+            Route::get('current-map-data', [FlightPositionNewController::class, 'CurrentgetMapData']);
             Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
@@ -1846,6 +1848,8 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::view('/acdm-parse', 'pages.custom.acdm_parse');
     Route::view('/lir-parse', 'pages.custom.lir_parse');
     Route::view('/lds-parse', 'pages.custom.lds_parse');
+    Route::view('/cpm-parse', 'pages.custom.cpm_parse');
+    Route::view('/ucm-parse', 'pages.custom.ucm_parse');
 
     Route::view('/custom-msg', 'pages.custom.custom_parse');
     Route::view('/crawler-history', 'pages.custom.crawler_history');

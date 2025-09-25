@@ -122,6 +122,8 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
         $schedule->command('loadsheet:process')->everyFifteenMinutes();
+        $schedule->command('ucm-loadsheet:process')->everyFifteenMinutes();
+        $schedule->command('cpm-loadsheet:process')->everyFifteenMinutes();
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
         // $schedule->command('send:delay-notifications')->everyMinute();

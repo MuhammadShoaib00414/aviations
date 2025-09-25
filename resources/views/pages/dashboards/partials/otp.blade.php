@@ -4,7 +4,7 @@
         <!--begin::Title-->
         <h3 class="card-title align-items-start mb-0 flex-column">
             <span class="card-label fw-bold text-dark fs-xxl-4 fs-lg-6">On-Time Performance (OTP)</span>
-            <span class="text-gray-400 mt-1 fw-semibold fs-7" id="totalFlightsByOTP"></span>
+            <span class="text-gray-600 mt-1 fw-semibold fs-7" id="totalFlightsByOTP"></span>
         </h3>
         <!--end::Title-->
     </div>
