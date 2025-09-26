@@ -155,7 +155,7 @@ class PositionController extends Controller
 
     public function store(Request $request)
     {
-        // dd( $request->all());
+
         $request->validate([
             'name' => 'required|string|max:255',
             'department' => 'required|integer',
@@ -169,6 +169,7 @@ class PositionController extends Controller
         $position->color = $request->input('color');
         $position->department_id = $request->input('department');
         $position->type = $request->input('type');
+        $position->cross_reporting = $request->input('cross_reporting');
         $position->is_head = $request->has('is_head');
         $position->role_id = $request->has('role_id');
         $position->save();
