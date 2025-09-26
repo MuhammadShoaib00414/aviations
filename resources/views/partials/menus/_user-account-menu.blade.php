@@ -21,17 +21,28 @@
                 @if (Auth::user()->profile_photo_url)
                     <img alt="Logo" src="{{ Auth::user()->profile_photo_url }}" />
                 @else
+                    @php
+                        $parts = explode(' ', trim(Auth::user()->name));
+                        $initials = '';
+                        if (isset($parts[0])) {
+                            $initials .= strtoupper(substr($parts[0], 0, 1));
+                        }
+                        if (isset($parts[1])) {
+                            $initials .= strtoupper(substr($parts[1], 0, 1));
+                        }
+                    @endphp
                     <div
                         class="symbol-label fs-3 {{ app(\App\Actions\GetThemeType::class)->handle('bg-primary text-white', Auth::user()->name) }}">
-                        {{ substr(Auth::user()->name, 0, 1) }}
+                        {{ $initials }}
                     </div>
                 @endif
             </div>
             <div class="d-flex flex-column">
                 <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name }}</div>
-                <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
+                <a href="#"
+                    class="fw-semibold d-inline-block mw-150px overflow-hidden text-ellipsis whitespace-nowrap text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
                 <span
-                    class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
+                    class="badge badge-light-success fw-bold d-inline-block mw-150px overflow-hidden text-ellipsis whitespace-nowrap fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
                 <div class="d-flex flex-column">
                     <div class="d-flex">
                         @if (!$attendance || $attendance->status == 'time_out')
@@ -59,14 +70,12 @@
         @endphp
 
 
-        <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
+        <a href="{{ route('hr.profile.user', parameters: \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
             class="menu-link px-5">My Profile</a>
 
     </div>
     <div class="menu-item px-5">
-        <a href="{{ route('hr.change-password') }}"
-           class="menu-link px-5"
-           target="_blank">Change Password</a>
+        <a href="{{ route('hr.change-password') }}" class="menu-link px-5" target="_blank">Change Password</a>
 
     </div>
     <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
@@ -95,7 +104,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
+<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
 
@@ -166,11 +176,10 @@
         }
     }
 
-    {{--window.addEventListener("beforeunload", function (e) {--}}
+    {{-- window.addEventListener("beforeunload", function (e) { --}}
     {{--   --}}
-    {{--    navigator.sendBeacon("{{ route('autoLogout') }}");--}}
-    {{--});--}}
-
+    {{--    navigator.sendBeacon("{{ route('autoLogout') }}"); --}}
+    {{-- }); --}}
 </script>
 <script>
     function timeIn() {
