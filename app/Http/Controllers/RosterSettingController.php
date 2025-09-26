@@ -37,7 +37,7 @@ class RosterSettingController extends Controller
         $services = Service::orderBy('abbr', 'asc')->get();
         $shifts = Shift::orderBy('shift_name', 'asc')->get();
         $departments = Department::orderBy('name', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments','shifts'));
+        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments', 'shifts'));
     }
 
     public function fetch(Request $request)
@@ -56,6 +56,7 @@ class RosterSettingController extends Controller
 
     public function store(Request $request)
     {
+
 
         $validation = Validator::make($request->all(), [
             'selected_handling_airports' => 'required|array',
@@ -107,11 +108,7 @@ class RosterSettingController extends Controller
             'release_start_of_duty' => 'required_if:release_time_variance,all_slas',
             'department_type' => 'nullable|in:by_staff,by_sla',
             'airline_type' => 'nullable|in:with_staff,without_staff',
-            'mandatory_days_off' => 'nullable',
-            'auto_day_off_type' => 'nullable|in:alternative,default',
-            'first_week' => 'required_if:auto_day_off_type,alternative',
-            'second_week' => 'required_if:auto_day_off_type,alternative',
-            'default_day' => 'required_if:auto_day_off_type,default',
+
 
         ], [
             'selected_handling_airports.required' => 'Please select at least one handling airport.',
@@ -215,8 +212,8 @@ class RosterSettingController extends Controller
             'department_type' => $request->department_type,
             'airline_type' => $request->airline_type,
             'terminal_setting' => $request->terminal_setting == "yes" ? true : false,
-            'mandatory_days_off' => $request->mandatory_days_off,
-            'auto_day_off_type' => $request->auto_day_off_type ?? 'default',
+            'department_shifts' => $request->departments,
+
         ];
 
         if ($request->filled('reporting_time_variance')) {
@@ -268,14 +265,6 @@ class RosterSettingController extends Controller
             }
         }
 
-        if ($request->filled('auto_day_off_type') && $request->auto_day_off_type == 'alternative') {
-            $DayRecord = [$request->first_week, $request->second_week];
-            $data['alternative_days'] = json_encode($DayRecord);
-            $data['default_days'] = null;
-        } else if ($request->filled('auto_day_off_type') && $request->auto_day_off_type == 'default') {
-            $data['default_days'] = $request->default_day;
-            $data['alternative_days'] = null;
-        }
 
         foreach ($request->selected_handling_airports as $airport) {
             $RosterSetting = RosterSetting::updateOrCreate(
