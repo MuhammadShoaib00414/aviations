@@ -13,7 +13,7 @@
                     <h2 class="font-bold text-sm text-gray-900">{{ $employee->name }}</h2>
                 </a>
                 <p class="text-sm text-gray-800">{{ $employee->positionhierarchy?->name ?? 'No Position' }}</p>
-                <p class="text-xs text-gray-600">{{ $employee->airport?->iata_code ?? 'No Airport' }}</p>
+                <p class="text-xs text-dark fw-semibold">{{ $employee->airport?->iata_code ?? 'No Airport' }}</p>
             </div>
         </div>
 
