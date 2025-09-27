@@ -36,14 +36,15 @@ use App\Services\SlaDurationService;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\FlightSequences;
 use Illuminate\Support\Facades\Crypt;
+use App\Services\DayOffPlannerService;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\StaffSequencesDraff;
+use App\Services\EmployeePlanningService;
 use App\Services\EmployeePermissionService;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Services\EmployeePlanningService;
 
 class StaffWatchController extends Controller
 {
@@ -59,6 +60,7 @@ class StaffWatchController extends Controller
     private EmployeeAvailabilityService $employeeAvailabilityService;
     private EmployeePermissionService $employeePermissionService;
     private EmployeePlanningService $employeePlanningService;
+    private DayOffPlannerService $dayOffPlanner;
 
     public function __construct(FirebaseService $firebaseService)
     {
@@ -68,7 +70,10 @@ class StaffWatchController extends Controller
         $this->rosterSetting = RosterSetting::first();
         $this->employeePermissionService =  new EmployeePermissionService();
         $this->employeePlanningService = new EmployeePlanningService();
+        $this->dayOffPlanner = new DayOffPlannerService;
+
     }
+
 
     public function getTimelineData(Request $request)
     {
@@ -2242,8 +2247,7 @@ class StaffWatchController extends Controller
                 ->orderBy('row')
                 ->get();
 
-
-            if ($employee->offDays && !empty($employee->offDays->off_days)) {
+            if ($employee->employeeOffDays) {
                 [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay(
                     $employee,
                     $startDate,
@@ -2273,6 +2277,8 @@ class StaffWatchController extends Controller
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
+
+
             if ($employee->notAvailable->count() > 0) {
                 list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable(
                     $employee,
@@ -2288,8 +2294,9 @@ class StaffWatchController extends Controller
 
                 $jsonData = array_merge($jsonData, $naData);
             }
+
             if ($is_unassigned === true) {
-                if (isset($roster_services) && $roster_services->count() == 0) {
+                // if (isset($roster_services) && $roster_services->count() == 0) {
                     $conut = $a + 1;
                     $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
                     $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
@@ -2310,7 +2317,7 @@ class StaffWatchController extends Controller
                         'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
-                }
+                // }
             }
         }
         // $css = '';
@@ -5063,8 +5070,6 @@ class StaffWatchController extends Controller
 
         $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting, $department_id);
 
-
-
         $singleLineSlas = $rosterSetting->single_line_services ?? 0;
         $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting, $employeeSLAs ,$department_id, $airline_id);
         $assigned_services = $rosterSetting->assigned_services ?? 0;
@@ -5083,6 +5088,11 @@ class StaffWatchController extends Controller
         $this->GraceperiodeSlaBar($airportId, $date, $rosterSetting);
         // $this->EndGraceperiodeSlaBar($airportId, $date);
         $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
+        $result = $this->dayOffPlanner->assigningEmployeeDayOff(
+            $startDate,
+            $airportId,
+            $department_id,
+        );
     }
 
     public function rearrangeRowsSequentially($airportId, $date, $department = null, $roster_type)
