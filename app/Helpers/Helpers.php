@@ -1013,7 +1013,6 @@ if (!function_exists('LDMHandler')) {
         }
         $flight_info_new = trim($db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
         $airline_iata = $airline ? $airline->iata : null;
-
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flight_day;
         $flight = Flight::where('flight_info', $flight_info_new)
             // ->where('flight_day', $flight_day)
@@ -1027,7 +1026,6 @@ if (!function_exists('LDMHandler')) {
                 }
             })
             ->first();
-
         if ($flight) {
             $flight->pax_inf_actual = isset($pax_counts['infant']) ? $pax_counts['infant'] : null;
             $flight->pax_adults_actual = isset($pax_counts['adult']) ? $pax_counts['adult'] : null;
@@ -1128,14 +1126,14 @@ if (!function_exists('LDMHandler')) {
             $airline_id = getAirlineIdByIataCode($airline_iata);
 
             $aircraft = registerAircraft($aircraft_reg, $airline_id);
-            $flight = Flight::create([
+            $insertData = [
                 'flight_info' => $flight_info_new,
                 'flight_day' => $flight_day,
                 'flight_identifier' =>  $flight_identifier,
                 'ldm' => 1,
                 'created_by_email' => 1,
                 'flight_datetime' => $flight_datetime,
-                'aircraft_id' => $aircraft->id,
+                'aircraft_id' => !empty($aircraft)?$aircraft->id:null,
                 'airline_id' => $airline_id,
                 'arrival_airport_id' => $arrival_airportId,
                 'pax_inf_actual' => isset($pax_counts['infant']) ? $pax_counts['infant'] : null,
@@ -1153,8 +1151,8 @@ if (!function_exists('LDMHandler')) {
                 'pax_a_actual' => $pax_f,
                 'creation_source' => 'LDM',
                 'created_at' => now()->toDateString(),
-            ]);
-
+            ];
+            $flight = Flight::create($insertData);
             $master_id = __get_flight_number($flight);
             $flight->master_id = $master_id;
 
@@ -8714,7 +8712,7 @@ if (!function_exists('updateFlight')) {
         $flight = Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
 
         $isValid = airlineHandlingAirport($flight->airline_id, $flight->departure_airport_id, $flight->arrival_airport_id);
-        if (!$isValid) {
+        if (!$isValid && !empty($flight->departure_airport_id) && !empty($flight->arrival_airport_id)) {
             \Log::info("updateFlight: Not handling flight: " . $flight->flight_info);
             if ($call_function == "UpdateMissingData") {
                 $flight->update(['scrapper_failed' => 4]);

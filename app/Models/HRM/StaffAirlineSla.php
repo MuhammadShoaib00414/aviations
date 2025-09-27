@@ -15,7 +15,7 @@ class StaffAirlineSla extends Model
 
     protected $table = 'staff_airline_slas';
 
-    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id', 'deleted_at'];
+    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id','priority_level', 'deleted_at'];
 
     public function airline()
     {
