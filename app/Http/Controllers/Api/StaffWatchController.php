@@ -594,11 +594,15 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function ExtraBars($abbr, $displayStdSta = 0)
+    public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
-        } elseif ($displayStdSta) {
+        } 
+        else if($displayStdSta && $department){
+            $display = "<span></span><span>{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
+        }
+        elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
         } else {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span><span></span>";
@@ -2123,7 +2127,7 @@ class StaffWatchController extends Controller
                 }
                 $infoData = null;
                 if ($shift_type) {
-                    $abbr = ($employee?->department?->abbr ? $employee?->department?->abbr : '') . '   ' . $roster_service->shift_name;
+                    $abbr = $roster_service->shift_name;
                     $displayStdSta  = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                 }
 
@@ -2147,7 +2151,8 @@ class StaffWatchController extends Controller
                     $staff_sequence = true;
                     $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
                 } elseif ($shift_type) {
-                    $display  = $this->ExtraBars($abbr, $displayStdSta);
+                    $department = $employee?->department?->abbr ? $employee?->department?->abbr : null;
+                    $display  = $this->ExtraBars($abbr, $displayStdSta,$department);
                     $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
@@ -2277,7 +2282,7 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
-            ->whereHas('staffAirlineServices')
+            // ->whereHas('staffAirlineServices')
             ->orderBy('name');
         if (!is_null($request->group_id) && !empty($request->group_id)) {
             $employees->whereIn('department_id', $request->group_id);
@@ -2302,7 +2307,7 @@ class StaffWatchController extends Controller
         foreach ($employees  as $key => $employee) {
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
-            $department = $employee->department->name ?? 0;
+            $department = $employee->department->abbr ?? 0;
             $is_unassigned  = true;
             $employeeId = $employee->id;
             $roster_services = StaffSequence::where('is_active', 1)
@@ -2324,6 +2329,7 @@ class StaffWatchController extends Controller
                     $department_id,
                     $is_unassigned,
                     $airport_id,
+                    $department,
                 );
                 $jsonData = array_merge($jsonData, $offDayData);
             }
@@ -2339,6 +2345,7 @@ class StaffWatchController extends Controller
                     $department_id,
                     $is_unassigned,
                     $airport_id,
+                    $department,
                 );
                 $jsonData = array_merge($jsonData, $leaveData);
             }
@@ -2354,6 +2361,7 @@ class StaffWatchController extends Controller
                     $department_id,
                     $is_unassigned,
                     $airport_id,
+                    $department,
                 );
 
                 $jsonData = array_merge($jsonData, $naData);

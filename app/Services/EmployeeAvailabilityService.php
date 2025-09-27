@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Crypt;
 class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -48,6 +48,7 @@ class EmployeeAvailabilityService
                             $department_id,
                             $startDate,
                             $airport_id,
+                            $department,
                         );
                         $is_unassigned = false;
                     }
@@ -86,6 +87,7 @@ class EmployeeAvailabilityService
                     $department_id,
                     $startDate,
                     $airport_id,
+                    $department,
                 );
                 $is_unassigned = false;
             }
@@ -94,7 +96,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id)
+    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id,$department)
     {
         return [
             'start_date' => [
@@ -125,6 +127,7 @@ class EmployeeAvailabilityService
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                 data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
+                    {$department}
                     <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                 </div>
             </div>"
@@ -132,7 +135,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -189,6 +192,7 @@ class EmployeeAvailabilityService
                                         data-employee='1'
                                         onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
+                                            {$department}
                                             <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
                                     </div>"
@@ -200,7 +204,7 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id)
+    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
     {
         $jsonData = [];
 
@@ -249,6 +253,7 @@ class EmployeeAvailabilityService
                                     data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                                     data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
+                                        {$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
                                 </div>"
