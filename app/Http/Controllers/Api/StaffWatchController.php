@@ -12682,90 +12682,133 @@ class StaffWatchController extends Controller
                     return is_null($employee->shift_id);
                 });
 
-                $employeesWithAllServices = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
-                    foreach ($requiredServices as $service) {
-                        $hasService = $employee->staffAirlineServices
-                            ->where('airport_id', $airportId)
-                            ->where('airline_id', $service['airline_id'])
-                            ->where('service_id', $service['service_id'])
-                            ->isNotEmpty();
+                if (isset($rosterSetting) && isset($rosterSetting?->airline_type) && $rosterSetting?->airline_type == 'with_staff') {
+                    $employeesWithAllServices = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
+                        foreach ($requiredServices as $service) {
+                            $hasService = $employee->staffAirlineServices
+                                ->where('airport_id', $airportId)
+                                ->where('airline_id', $service['airline_id'])
+                                ->where('service_id', $service['service_id'])
+                                ->isNotEmpty();
 
-                        if (!$hasService) {
-                            return false;
+                            if (!$hasService) {
+                                return false;
+                            }
                         }
-                    }
-                    return true;
-                });
-
-                $employeesWithRowPriority = $employeesWithAllServices->map(function ($employee) use ($requiredServices, $airportId, $row) {
-
-                    $rowSpecificPriority = 0;
-                    $matchedServices = [];
-
-                    foreach ($requiredServices as $service) {
-                        $employeeService = $employee->staffAirlineServices
-                            ->where('airport_id', $airportId)
-                            ->where('airline_id', $service['airline_id'])
-                            ->where('service_id', $service['service_id'])
-                            ->first();
-
-                        if ($employeeService) {
-                            $priorityScore = match ($employeeService->priority_level) {
-                                1 => 3,  
-                                2 => 2,    
-                                3 => 1,  
-                                default => 0
-                            };
-                            $rowSpecificPriority += $priorityScore;
-                            $matchedServices[] = [
-                                'service' => $service['service_name'],
-                                'airline' => $service['airline_name'],
-                                'priority' => $employeeService->priority_level,
-                                'priority_score' => $priorityScore
-                            ];
-                        }
-                    }
-
-                    return [
-                        'employee' => $employee,
-                        'row_priority_score' => $rowSpecificPriority,
-                        'matched_services' => $matchedServices,
-                        'total_required_services' => count($requiredServices),
-                        'has_all_services' => count($matchedServices) === count($requiredServices) // Verification
-                    ];
-                })->filter(function ($data) use ($requiredServices) {
-                    return $data['has_all_services'] === true;
-                });
-
-                $sorted = $employeesWithRowPriority->sortByDesc('row_priority_score');
-
-                if ($sorted->isNotEmpty()) {
-                    $bestEmployeeData = $sorted->first();
-                    $bestEmployee = $bestEmployeeData['employee'];
-
-                    StaffSequence::where('row', $row)
-                        ->where('airport_id', $airportId)
-                        ->whereDate('date', $date)
-                        ->update(['employee_id' => $bestEmployee->id]);
-
-                    $assignments[] = [
-                        'row' => $row,
-                        'total_hours' => $totalHours,
-                        'employee_id' => $bestEmployee->id,
-                        'employee_name' => $bestEmployee->name,
-                        'work_type' => $type,
-                        'row_priority_score' => $bestEmployeeData['row_priority_score'],
-                        'matched_services' => $bestEmployeeData['matched_services'],
-                        'required_services' => $requiredServices->toArray(),
-                        'has_all_services' => true // Confirmation
-                    ];
-
-                    $employeeTypes[$type] = $employeeTypes[$type]->filter(function ($emp) use ($bestEmployee) {
-                        return $emp->id !== $bestEmployee->id;
+                        return true;
                     });
 
-                    $assigned = true;
-                    break;
+                    $employeesWithRowPriority = $employeesWithAllServices->map(function ($employee) use ($requiredServices, $airportId, $row) {
+
+                        $rowSpecificPriority = 0;
+                        $matchedServices = [];
+
+                        foreach ($requiredServices as $service) {
+                            $employeeService = $employee->staffAirlineServices
+                                ->where('airport_id', $airportId)
+                                ->where('airline_id', $service['airline_id'])
+                                ->where('service_id', $service['service_id'])
+                                ->first();
+
+                            if ($employeeService) {
+                                $priorityScore = match ($employeeService->priority_level) {
+                                    1 => 3,
+                                    2 => 2,
+                                    3 => 1,
+                                    default => 0
+                                };
+                                $rowSpecificPriority += $priorityScore;
+                                $matchedServices[] = [
+                                    'service' => $service['service_name'],
+                                    'airline' => $service['airline_name'],
+                                    'priority' => $employeeService->priority_level,
+                                    'priority_score' => $priorityScore
+                                ];
+                            }
+                        }
+
+                        return [
+                            'employee' => $employee,
+                            'row_priority_score' => $rowSpecificPriority,
+                            'matched_services' => $matchedServices,
+                            'total_required_services' => count($requiredServices),
+                            'has_all_services' => count($matchedServices) === count($requiredServices) // Verification
+                        ];
+                    })->filter(function ($data) use ($requiredServices) {
+                        return $data['has_all_services'] === true;
+                    });
+
+                    $sorted = $employeesWithRowPriority->sortByDesc('row_priority_score');
+
+                    if ($sorted->isNotEmpty()) {
+                        $bestEmployeeData = $sorted->first();
+                        $bestEmployee = $bestEmployeeData['employee'];
+
+                        StaffSequence::where('row', $row)
+                            ->where('airport_id', $airportId)
+                            ->whereDate('date', $date)
+                            ->update(['employee_id' => $bestEmployee->id]);
+
+                        $assignments[] = [
+                            'row' => $row,
+                            'total_hours' => $totalHours,
+                            'employee_id' => $bestEmployee->id,
+                            'employee_name' => $bestEmployee->name,
+                            'work_type' => $type,
+                            'row_priority_score' => $bestEmployeeData['row_priority_score'],
+                            'matched_services' => $bestEmployeeData['matched_services'],
+                            'required_services' => $requiredServices->toArray(),
+                            'has_all_services' => true // Confirmation
+                        ];
+
+                        $employeeTypes[$type] = $employeeTypes[$type]->filter(function ($emp) use ($bestEmployee) {
+                            return $emp->id !== $bestEmployee->id;
+                        });
+
+                        $assigned = true;
+                        break;
+                    }
+                } else {
+                    $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
+                        foreach ($requiredServices as $service) {
+                            $match = $employee->staffAirlineServices
+                                ->where('airport_id', $airportId)
+                                ->where('airline_id', $service['airline_id'])
+                                ->where('service_id', $service['service_id'])
+                                ->isNotEmpty();
+                            if (!$match) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    });
+
+                    // Sort by the number of services the employee has — least first
+                    $sorted = $filtered->sortBy(function ($employee) use ($airportId) {
+                        return $employee->staffAirlineServices
+                            ->where('airport_id', $airportId)
+                            ->count(); // fewer = better
+                    });
+
+                    foreach ($sorted as $index => $employee) {
+                        StaffSequence::where('row', $row)
+                            ->where('airport_id', $airportId)
+                            ->whereDate('date', $date)
+                            ->update(['employee_id' => $employee->id]);
+
+                        $assignments[] = [
+                            'row' => $row,
+                            'total_hours' => $totalHours,
+                            'employee_id' => $employee->id,
+                            'employee_name' => $employee->name,
+                            'work_type' => $type
+                        ];
+
+                        // Remove from pool
+                        $employeeTypes[$type]->forget($index);
+                        $assigned = true;
+                        break 2; // Exit both loops
+                    }
                 }
             }
             // if (!$assigned) {
