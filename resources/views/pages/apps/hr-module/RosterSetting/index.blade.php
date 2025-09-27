@@ -521,9 +521,36 @@
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
             <div class="w-250px d-block">
-                <label class="serviceHeading">Auto Dayoff</label>
+                <label class="serviceHeading">Position Setting</label>
             </div>
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Hidden Position</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="hidden_position_id"
+                        name="hidden_position_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Position" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($positions as $position)
+                            <option value="{{ $position->id }}">
+                                {{ $position->name }}</option>
+                        @endforeach
 
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Exempt Position</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="exempt_position_id"
+                        name="exempt_position_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Position" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($positions as $position)
+                            <option value="{{ $position->id }}">
+                                {{ $position->name }}</option>
+                        @endforeach
+
+                    </select>
+                </div>
+            </div>
         </div>
     </form>
 
@@ -633,6 +660,8 @@
                 MultiSelect2('#exclude_service_id')
                 MultiSelect2('#single_line_service_id')
                 MultiSelect2('#shift_department')
+                MultiSelect2('#hidden_position_id')
+                MultiSelect2('#exempt_position_id')
 
                 setTimeout(() => {
                     $('#exclude_service_id').trigger('change')
@@ -1166,8 +1195,7 @@
                                     return acc;
                                 }, {});
 
-                            }
-                            else{
+                            } else {
                                 departmentsShifts = {};
                             }
 
@@ -1314,6 +1342,19 @@
 
                             AirportTerminal = response['airportTerminals'];
 
+                            if (response['setting']
+                                ?.hidden_positions) {
+                                $('#hidden_position_id').val(JSON.parse(response['setting']
+                                        ?.hidden_positions))
+                                    .trigger('change');
+                            }
+                            if (response['setting']
+                                ?.exempt_positions) {
+                                $('#exempt_position_id').val(JSON.parse(response['setting']
+                                        ?.exempt_positions))
+                                    .trigger('change');
+                            }
+
 
                         },
                         error: function(xhr) {
@@ -1408,7 +1449,7 @@
                     }
 
                     let result = prepareDepartmentData();
-                    if(!result.isValid){
+                    if (!result.isValid) {
                         return;
                     }
                     formData.append('departments', JSON.stringify(result.data.departments))
@@ -1579,14 +1620,14 @@
 
                     } else {
                         let optionHtml = '';
-                            if (shifts.length > 0) {
-                                shifts.forEach((item) => {
-                                    optionHtml +=
-                                        `<option data-name="${item.shift_name}"  value="${item.id}">${item.shift_name}</option>`;
-                                })
-                            }
+                        if (shifts.length > 0) {
+                            shifts.forEach((item) => {
+                                optionHtml +=
+                                    `<option data-name="${item.shift_name}"  value="${item.id}">${item.shift_name}</option>`;
+                            })
+                        }
 
-                            ShiftElement += `<div class="shift-row row"> 
+                        ShiftElement += `<div class="shift-row row"> 
                                     <div class="col-2 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Shift</label>

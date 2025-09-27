@@ -7,6 +7,7 @@ use App\Models\Admin\Service;
 use App\Models\AirportTerminal;
 use App\Models\Department;
 use App\Models\HRM\Shift;
+use App\Models\Position;
 use App\Models\RosterSetting;
 use App\Models\ServiceGracePeriod;
 use App\Models\ServiceReleasePeriod;
@@ -37,7 +38,8 @@ class RosterSettingController extends Controller
         $services = Service::orderBy('abbr', 'asc')->get();
         $shifts = Shift::orderBy('shift_name', 'asc')->get();
         $departments = Department::orderBy('name', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments', 'shifts'));
+        $positions = Position::orderBy('name', 'asc')->get();
+        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments', 'shifts','positions'));
     }
 
     public function fetch(Request $request)
@@ -213,6 +215,8 @@ class RosterSettingController extends Controller
             'airline_type' => $request->airline_type,
             'terminal_setting' => $request->terminal_setting == "yes" ? true : false,
             'department_shifts' => $request->departments,
+            'hidden_positions' => $request->hidden_position_id ? json_encode($request->hidden_position_id) : null,
+            'exempt_positions' => $request->exempt_position_id ? json_encode($request->exempt_position_id) : null,
 
         ];
 

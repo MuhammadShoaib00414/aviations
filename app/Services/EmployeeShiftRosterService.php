@@ -13,7 +13,7 @@ class EmployeeShiftRosterService
 {
 
 
-    public function makeRoster($airportId, $date, $excludedDepartment, $group_id, $departmentShifts)
+    public function makeRoster($airportId, $date, $excludedDepartment, $group_id, $departmentShifts, $hiddenPosition, $exemptPosition)
     {
         if (empty($departmentShifts)) {
             return;
@@ -62,6 +62,12 @@ class EmployeeShiftRosterService
             })
             ->whereNotIn('name', $excludedNames)
             ->whereNotIn('id', $assignedEmpIds)
+            ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                return $query->whereNotIn('designation_id', $hiddenPosition);
+            })
+            ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                return $query->whereNotIn('designation_id', $exemptPosition);
+            })
             ->get()->filter(function ($employee) use ($dateObj) {
                 return !(
                     // Leave check
@@ -126,7 +132,6 @@ class EmployeeShiftRosterService
                         $data[] = $record;
                         $totalAssigned += 1; // 1 employee, 1 record
                     }
-
                 }
             }
         }
@@ -180,7 +185,7 @@ class EmployeeShiftRosterService
         }
 
 
-    
+
         if (!empty($data)) {
             StaffSequence::insert($data);
         }

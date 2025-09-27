@@ -88,6 +88,8 @@ class StaffWatchController extends Controller
         $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
         $rosterSetting = RosterSetting::where('airport_id', $airport_id)->first();
+        $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
+
 
         $flightSchedules        = FlightSequences::with(
             'departureAirport',
@@ -148,6 +150,9 @@ class StaffWatchController extends Controller
                     ->orWhere('airport_id', $airportId_id);
             }, function ($query) use ($airportId_id) {
                 return $query->where('airport_id', $airportId_id);
+            })
+            ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                return $query->whereNotIn('designation_id', $hiddenPosition);
             })
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
@@ -334,6 +339,7 @@ class StaffWatchController extends Controller
                             } else {
                                 $flight_service_type    = null;
                             }
+                            $terminal_name = '';
                             if ($terminals->airline_id && $roster_service_data->roster_type_id !== 2) {
                                 $airline = Airline::where('id', $terminals->airline_id)
                                     ->with([
@@ -397,6 +403,7 @@ class StaffWatchController extends Controller
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
+                                Log::info("Terminal on Shift Duty: {$terminal_name}");
                             }
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
@@ -598,11 +605,9 @@ class StaffWatchController extends Controller
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
-        } 
-        else if($displayStdSta && $department){
+        } else if ($displayStdSta && $department) {
             $display = "<span></span><span>{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
-        }
-        elseif ($displayStdSta) {
+        } elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
         } else {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span><span></span>";
@@ -1852,7 +1857,10 @@ class StaffWatchController extends Controller
         $newStart = $startDate->copy()->startOfDay(); // sets time to 00:00:00
         $newEnd   = $endDate->copy()->endOfDay();
         $department             = $request->group_id;
-        $employeesQuery = Employee::where('airport_id', $airport_id);
+        $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
+        $employeesQuery = Employee::where('airport_id', $airport_id)->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+            return $query->whereNotIn('designation_id', $hiddenPosition);
+        });
         $department_type = $rosterSetting->department_type ?? null;
         $employeeSLAs = [];   // sets time to 23:59:59
         // dd($startDate,$newStart,$endDate,$newEnd);
@@ -2152,7 +2160,7 @@ class StaffWatchController extends Controller
                     $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
                 } elseif ($shift_type) {
                     $department = $employee?->department?->abbr ? $employee?->department?->abbr : null;
-                    $display  = $this->ExtraBars($abbr, $displayStdSta,$department);
+                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department);
                     $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
@@ -2282,6 +2290,9 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
+            ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                return $query->whereNotIn('designation_id', $hiddenPosition);
+            })
             // ->whereHas('staffAirlineServices')
             ->orderBy('name');
         if (!is_null($request->group_id) && !empty($request->group_id)) {
@@ -5175,10 +5186,12 @@ class StaffWatchController extends Controller
 
             $excludedDepartment = $rosterSetting?->shift_department ? json_decode($rosterSetting->shift_department, true) : [];
             $excludedDepartment = $excludedDepartment;
-            $departmentShifts = $rosterSetting?->department_shifts ? json_decode($rosterSetting?->department_shifts, true) : []; 
+            $departmentShifts = $rosterSetting?->department_shifts ? json_decode($rosterSetting?->department_shifts, true) : [];
+            $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
+            $exemptPosition = (isset($rosterSetting) && isset($rosterSetting?->exempt_positions)) ? json_decode($rosterSetting?->exempt_positions) : [];
 
             // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
-            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department,$departmentShifts);
+            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
         }
     }
 
@@ -12245,6 +12258,9 @@ class StaffWatchController extends Controller
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
         $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
+        $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
+        $exemptPosition = (isset($rosterSetting) && isset($rosterSetting?->exempt_positions)) ? json_decode($rosterSetting?->exempt_positions) : [];
+
 
         $rawRows = StaffSequence::with(['slaService.airlineSla'])
             ->where('airport_id', $airportId)
@@ -12289,6 +12305,12 @@ class StaffWatchController extends Controller
                 })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
+                ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                    return $query->whereNotIn('designation_id', $hiddenPosition);
+                })
+                ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                    return $query->whereNotIn('designation_id', $exemptPosition);
+                })
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
@@ -12314,6 +12336,12 @@ class StaffWatchController extends Controller
                 })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
+                ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                    return $query->whereNotIn('designation_id', $hiddenPosition);
+                })
+                ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                    return $query->whereNotIn('designation_id', $exemptPosition);
+                })
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
@@ -12339,6 +12367,12 @@ class StaffWatchController extends Controller
                 })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
+                ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                    return $query->whereNotIn('designation_id', $hiddenPosition);
+                })
+                ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                    return $query->whereNotIn('designation_id', $exemptPosition);
+                })
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
@@ -12364,6 +12398,12 @@ class StaffWatchController extends Controller
                 })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
+                ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                    return $query->whereNotIn('designation_id', $hiddenPosition);
+                })
+                ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                    return $query->whereNotIn('designation_id', $exemptPosition);
+                })
                 ->get()->filter(function ($employee) use ($dateObj) {
                     return !(
                         // Leave check
@@ -12585,6 +12625,9 @@ class StaffWatchController extends Controller
 
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
+        $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
+        $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
+
 
         // Required Rows Count
         $query = StaffSequence::with(['slaService.airlineSla'])
@@ -12640,6 +12683,9 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
+            ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                return $query->whereNotIn('designation_id', $hiddenPosition);
+            })
             ->orderBy('name')
             ->get();
 
