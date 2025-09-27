@@ -17,29 +17,45 @@
                 <hr class="m-0">
                 <div class="col me-4 mt-4  ">
                     <label class="ms-2 mb-0">Employee</label>
-                    <select class="input  rounded h-25px">
-                    </select>
+                     <select class="input rounded h-25px" id="employee"  >
+                           <option value="" selected disabled>Select Employee</option>
+                           @foreach ($employees as $employee)
+                               <option value="{{ $employee->id }}" >
+                                   {{ $employee->name }}
+                               </option>
+                           @endforeach
+                     </select>
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">From </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                    <input class="datepicker input  rounded h-25px" id="from">
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                    <input class="datepicker input  rounded h-25px" id="to">
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
                         <label class=" fs-7 my-0 ms-2">Status</label>
                     </div>
-                    <select class="input  rounded h-25px ">
+                    <select class="input  rounded h-25px " id="status">
+                        <option value="" selected disabled>Select Status</option>
+                        <option value="Attached">Attached</option>
+                        <option value="Not Attached">Not Attached</option>
+
                     </select>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
                         <label class=" fs-7 my-0 ms-2">License</label>
                     </div>
-                    <select class="input  rounded h-25px ">
+                    <select class="input rounded h-25px" id="license"  >
+                        <option value="" selected disabled>Select License</option>
+                        @foreach ($licenses as $license)
+                            <option value="{{ $license->name }}" >
+                                {{ $license->name }}
+                            </option>
+                        @endforeach
                     </select>
 
                 </div>
@@ -48,13 +64,13 @@
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-3">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                    <button type="button"
+                        class="submitButton resetBtn h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                         fdprocessedid="nkv37y">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0"
+                    <button type="button"
+                        class="submitButton submitBtn  h-30px d-flex justify-content-between align-items-center w-95px ms-0"
                         fdprocessedid="unnfva">
                         Search <i class="fa-search  fa-solid"></i>
                     </button>
@@ -63,11 +79,7 @@
         </div>
     </div>
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
+
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -100,7 +112,7 @@
     </div>
     <!-- Device Data Table -->
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="licenceLogTable">
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -117,102 +129,153 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>2025-03-01</td>
-                    <td>Ademi</td>
-                    <td>1990-01-15</td>
-                    <td>Dangerous Goods 9/I</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded-start w-90px">View</button>
-                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>Download</button>
-                        </div>
-                    </td>
-                    <td>2025-03-01</td>
-                    <td>2027-03-01</td>
-                    <td>Existing</td>
-                    <td>Attached</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>2024-12-12</td>
-                    <td>Adoun Ahmad</td>
-                    <td>1989-06-20</td>
-                    <td>AC Search</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded-start w-90px">View</button>
-                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>Download</button>
-                        </div>
-                    </td>
-                    <td>2024-12-12</td>
-                    <td>2026-12-12</td>
-                    <td>New</td>
-                    <td>Attached</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>2024-09-10</td>
-                    <td>Adrian Feistle</td>
-                    <td>1992-03-05</td>
-                    <td>Dangerous Goods 10/LM</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded-start w-90px">View</button>
-                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>Download</button>
-                        </div>
-                    </td>
-                    <td>2024-09-10</td>
-                    <td>2026-09-10</td>
-                    <td>Existing</td>
-                    <td>Attached</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td class="text-danger">2023-11-20</td>
-                    <td class="text-danger">Ahmad Alhalawani</td>
-                    <td class="text-danger">1991-12-09</td>
-                    <td class="text-danger">Access Control</td>
-                    <td class="text-danger">
-                    </td>
-                    <td class="text-danger">2023-11-20</td>
-                    <td class="text-danger">2025-11-20</td>
-                    <td class="text-danger">New</td>
-                    <td class="text-danger">Not Attached</td>
-                    <td class="text-danger">User Not Found</td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>2024-05-02</td>
-                    <td>Ahmad Nazari</td>
-                    <td>1987-08-14</td>
-                    <td>Checked Baggage</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="blueBtn rounded-start w-90px">View</button>
-                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>Download</button>
-                        </div>
-                    </td>
-                    <td>2024-05-02</td>
-                    <td>2026-05-02</td>
-                    <td>New</td>
-                    <td>Attached</td>
-                    <td></td>
-                </tr>
 
             </tbody>
         </table>
     </div>
+
+    @push('scripts')
+      <script>
+            $(document).ready(function() {
+                $('#employee').select2({
+                    width: '110%',
+                    closeOnSelect: false,
+                });
+                //
+                $('#license').select2({
+                    width: '110%',
+                    closeOnSelect: false,
+                });
+
+
+                var licenceapprovaltable = $('#licenceLogTable').DataTable({
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "License-Approval",
+                        filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License-Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License-Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    reportName: "Export Airline Handling Airports",
+                    pageLength: 500,
+                    scrollX: true,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
+
+                    ajax: {
+                        url: "{{ url('/license-logs-data') }}",
+                        data: function (d) {
+                            d.employee = $('#employee').val();
+                            d.from = $('#from').val();
+                            d.to = $('#to').val();
+                            d.status = $('#status').val();
+                            d.license = $('#license').val();
+                        }
+                    },
+                    columns: [
+                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, },
+                        { data: 'date', name: 'date' },
+                        { data: 'employee_name', name: 'employee_name' },
+                        { data: 'dob', name: 'dob' },
+                        { data: 'license', name: 'license' },
+                        { data: 'attachment', name: 'attachment', orderable: false, searchable: false },
+                        { data: 'issue_date', name: 'issue_date' },
+                        { data: 'expiry_date', name: 'expiry_date' },
+                        { data: 'type', name: 'type' },
+                        { data: 'status', name: 'status' },
+                        { data: 'reason', name: 'reason' },
+                    ],
+
+                    order: [[1, 'asc']] // Initial sorting
+                });
+                // Export to CSV
+                $('.exportCsv1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard1').on('click', function() {
+                    licenceapprovaltable.button('.buttons-copy').trigger();
+                });
+
+
+            //  Submit  filter
+
+                $('.submitBtn').on('click', function (e) {
+                    e.preventDefault();
+                    licenceapprovaltable.ajax.reload();
+                });
+
+                // 🔄 Reset button
+                $('.resetBtn').on('click', function (e) {
+                    e.preventDefault();
+                    $('#employee').val('');
+                    $('#from').val('');
+                    $('#to').val('');
+                    $('#status').val('');
+                    $('#license').val('');
+                    licenceapprovaltable.ajax.reload();
+                });
+
+
+
+
+
+
+
+            });
+      </script>
+    @endpush
 </x-default-layout>
