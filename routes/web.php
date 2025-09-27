@@ -1381,7 +1381,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
             Route::get('/del-license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
 
-
+           // License Log
+            Route::get('license-logs', [LicenseApprovalController::class, 'licenseLog'])->name('license-approval-log');
+            Route::get('license-logs-data', [LicenseApprovalController::class, 'licenseLogData'])->name('license.logs.data');
 
             //FlightNumber-Crud Operation
             // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
@@ -1644,14 +1646,14 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('get-opt-delaycode-data', [OTPNetworkController::class, 'getDelayCode'])->name('get-opt-delaycode-data');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
+//            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
             Route::get('flight-position-old', [FlightPositionController::class, 'index']);
 
             Route::get('flight-position', [FlightPositionNewController::class, 'index']);
 
-         
-            Route::get('current-map-data', [FlightPositionNewController::class, 'CurrentgetMapData']); 
+
+            Route::get('current-map-data', [FlightPositionNewController::class, 'CurrentgetMapData']);
             Route::get('map-data', [FlightPositionNewController::class, 'getMapData']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');

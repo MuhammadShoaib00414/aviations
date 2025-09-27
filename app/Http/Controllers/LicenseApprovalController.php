@@ -13,10 +13,12 @@ use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\LicenseApproval;
+use App\Models\LicenseLog;
 use App\Models\Module;
 use App\Services\EmployeePermissionService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\DataTables;
 
 class LicenseApprovalController extends Controller
 {
@@ -880,4 +882,65 @@ class LicenseApprovalController extends Controller
             return response()->json(['error' => 'License remove failed']);
         }
     }
+
+   // License Log
+    public function licenseLog()
+    {
+        $employees = Employee::select('id', 'name')->orderBy('name', 'asc')->get();
+        $licenses = LicenseApproval::select('id', 'name')->orderBy('name', 'asc')->get();
+
+        return view('pages.apps.license-approval.log', compact('employees', 'licenses'));
+    }
+
+    public function licenseLogData(Request $request)
+    {
+        $query = LicenseLog::query();
+
+        if ($request->filled('employee')) {
+            $query->where('employee', $request->employee);
+        }
+
+        // Filter by Date Range
+        if ($request->filled('from') && $request->filled('to')) {
+            $query->whereBetween('date', [$request->from, $request->to]);
+        }
+
+        // Filter by Status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        // Filter by License
+        if ($request->filled('license')) {
+            $query->where('license', $request->license);
+        }
+
+        return DataTables::of($query)
+            ->addIndexColumn()
+            ->editColumn('date', function ($row) {
+                return $row->date ? Carbon::parse($row->date)->format('d-M-Y') : '-'; })
+
+            ->editColumn('dob', function ($row) {
+                return $row->dob ? Carbon::parse($row->dob)->format('d-M-Y') : '-'; })
+
+            ->editColumn('issue_date', function ($row) {
+                return $row->issue_date ? Carbon::parse($row->issue_date)->format('d-M-Y') : '-'; })
+
+            ->editColumn('expiry_date', function ($row) {
+                return $row->expiry_date ? Carbon::parse($row->expiry_date)->format('d-M-Y') : '-'; })
+            ->editColumn('attachment', function($row){
+                if ($row->attachment) {
+                    $url = asset('uploads/attach-license-document/' . $row->attachment);
+                    return '<div class="btn-group btn-group-sm" role="group">
+                        <a href="'.$url.'" target="_blank" class="blueBtn rounded-start w-90px">View</a>
+                        <a href="'.$url.'" download class="downloadBtn rounded-end w-90px">Download</a>
+                    </div>';
+                }
+                return '';
+            })
+            ->rawColumns(['attachment'])
+            ->make(true);
+    }
+
+
 }
