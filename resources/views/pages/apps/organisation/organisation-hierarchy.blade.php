@@ -235,18 +235,17 @@
 
     <h1 class="text-lg font-bold mt-4 mb-6">Department Hierarchy</h1>
     <div class="org-tree-wrapper">
-        <div class="org-tree">
-            @foreach ($tree as $employee)
-                @include('pages.apps.organisation._employee', ['employee' => $employee])
-            @endforeach
-        </div>
+
     </div>
 
+    <div id="orgTree">
 
+    </div>
     {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
 
 
     </div> --}}
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.toggle-btn').forEach(button => {
@@ -260,8 +259,123 @@
             });
         });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/apextree"></script>
     @push('scripts')
         <script>
+            const treeData = @json($libraryNodes);
+
+            // Function to ensure vertical layout
+            function organizeVertically(data) {
+                if (data.children && data.children.length > 0) {
+                    data.children = data.children.map((child, index) => {
+                        // Har child ko vertical layout dena hai
+                        if (child.children && child.children.length > 0) {
+                            return {
+                                ...child,
+                                children: organizeVertically(child)
+                            };
+                        }
+                        return child;
+                    });
+                }
+                return data;
+            }
+
+            const verticalData = organizeVertically({
+                id: 'root',
+                data: {
+                    name: 'Organization Hierarchy'
+                },
+                children: treeData
+            });
+
+            const options = {
+                contentKey: 'data',
+                width: '100%',
+                nodeWidth: 150,
+                nodeHeight: 100,
+                fontColor: '#fff',
+                borderColor: '#333',
+                childrenSpacing: 80, // Vertical spacing increase karo
+                siblingSpacing: 30, // Horizontal spacing kam karo
+                direction: 'top', // Top-down vertical flow
+
+                // Yeh important hai vertical layout ke liye
+                layout: {
+                    type: 'vertical', // Explicitly vertical set karo
+                    maxChildrenPerRow: 3, // Maximum 3 children per row
+                    verticalSpacing: 100, // Vertical space between nodes
+                    horizontalSpacing: 50 // Horizontal space between nodes
+                },
+
+                nodeTemplate: (content) => {
+                    // Group nodes ke liye alag template
+                    if (content.isGroupNode) {
+                        return `<div style='display: flex;flex-direction: column;gap: 8px;justify-content: center;align-items: center;height: 100%;padding: 8px;background: #28a745;border-radius: 8px;color: white;'>
+                <img style='width: 35px;height: 35px;border-radius: 50%;' 
+                     src='${content.imageURL}' alt='Group' />
+                <div style="font-weight: bold; font-family: Arial; font-size: 11px; text-align: center">${content.name}</div>
+                <div style="font-size: 9px; opacity: 0.8; text-align: center">${content.originalCount} members</div>
+            </div>`;
+                    }
+
+                    // Normal nodes ke liye template
+                    return `<div style='display: flex;flex-direction: column;gap: 10px;justify-content: center;align-items: center;height: 100%;'>
+            <img style='width: 50px;height: 50px;border-radius: 50%;' 
+                 src='${content.imageURL}' alt='${content.airport}' />
+            <div style="font-weight: bold; font-family: Arial; font-size: 12px; text-align: center">${content.airport}</div>
+            <div style="font-size: 10px; color: #666; text-align: center">${content.position || ''}</div>
+        </div>`;
+                },
+
+                canvasStyle: 'border: 1px solid black;background: #f6f6f6;',
+                enableToolbar: true,
+
+                onNodeClick: function(node) {
+                    if (node.data && node.data.isGroupNode) {
+                        console.log('Group node clicked:', node);
+                    }
+                }
+            };
+
+            const tree = new ApexTree(document.getElementById('orgTree'), options);
+            tree.render(verticalData);
+            // let nodes = @json($libraryNodes);
+            // console.log(nodes)
+            // let chart = new OrgChart("#org-tree", {
+            //     // options
+            //     nodeBinding: {
+            //         field_0: "name",
+            //         field_1: "position",
+            //         field_2: "department"
+            //     },
+            //     nodes: nodes
+            // });
+
+            // let chart = new OrgChart("#org-tree", {
+            //     // options
+            //     nodeBinding: {
+            //         field_0: "name"
+            //     },
+            //     nodes: [{
+            //             id: 1,
+            //             name: "Amber McKenzie"
+            //         },
+            //         {
+            //             id: 2,
+            //             pid: 1,
+            //             name: "Ava Field"
+            //         },
+            //         {
+            //             id: 3,
+            //             pid: 1,
+            //             name: "Peter Stevens"
+            //         }
+            //     ]
+            // });
+
+
+
             function adjustHorizontalLines() {
                 // For subordinates-scrollable
                 document.querySelectorAll('.subordinates-scrollable').forEach(container => {

@@ -131,8 +131,10 @@ class hierarchyController extends Controller
         // D:\Programs\laragon\www\ams\resources\views\pages\apps\organisation
         // Build the hierarchy tree
         $tree = $this->buildTree($rootEmployees, $employeesByPosition, $positions);
+        $libraryNodes = $this->convertToLibraryFormat($tree);
+        // dd($libraryNodes);
         // dd($tree);
-        return view('pages.apps.organisation.organisation-hierarchy', compact('tree', 'departments'));
+        return view('pages.apps.organisation.organisation-hierarchy', compact('libraryNodes', 'departments'));
     }
 
     private function buildTree($employees, $employeesByPosition, $positions)
@@ -165,5 +167,79 @@ class hierarchyController extends Controller
 
             return $employee;
         });
+    }
+
+    private function convertToLibraryFormat($employees, $level = 0, $parentId = 'root')
+    {
+        $colors = ['#cdb4db', '#ffafcc', '#f8ad9d', '#c9cba3', '#00afb9', '#84a59d', '#0081a7'];
+        $colorIndex = $level % count($colors);
+
+        return $employees->map(function ($employee, $index) use ($colors, $colorIndex, $level, $parentId) {
+
+            $nodeId = $parentId . '_' . $employee->id . '_' . $index;
+
+            // Basic employee data
+            $node = [
+                'id' => $nodeId,
+                'data' => [
+                    'imageURL' => $employee->profile_picture ?? 'https://i.pravatar.cc/300?img=' . rand(1, 70),
+                    'name' => $employee->full_name ?? $employee->first_name . ' ' . $employee->last_name,
+                    'position' => $employee->positionhierarchy->name ?? 'N/A',
+                    'employeeId' => $employee->id,
+                    'airport' -> $employee->airport->iata_code ?? '',
+                ],
+                'options' => [
+                    'nodeBGColor' => $colors[$colorIndex],
+                    'nodeBGColorHover' => $colors[$colorIndex],
+                ]
+            ];
+
+            // Agar subordinates hain toh unko recursively add karein
+            if (isset($employee->subordinates) && $employee->subordinates->isNotEmpty()) {
+                $allChildren = $this->convertToLibraryFormat($employee->subordinates, $level + 1, $nodeId);
+
+                // Children ko 5 ke groups mein divide karo
+                $node['children'] = $this->limitChildrenPerRow($allChildren, $nodeId);
+            }
+
+            return $node;
+        })->toArray();
+    }
+
+    private function limitChildrenPerRow($children, $parentId, $maxPerRow = 5)
+    {
+        if (count($children) <= $maxPerRow) {
+            return $children;
+        }
+
+        $result = [];
+        $chunks = array_chunk($children, $maxPerRow);
+
+        foreach ($chunks as $chunkIndex => $chunk) {
+            if ($chunkIndex === 0) {
+                // Pehla chunk directly add karo
+                $result = array_merge($result, $chunk);
+            } else {
+                // Additional chunks ke liye "More" node banayein
+                $moreNode = [
+                    'id' => $parentId . '_more_' . $chunkIndex,
+                    'data' => [
+                        'imageURL' => 'https://cdn-icons-png.flaticon.com/512/1828/1828817.png',
+                        'name' => 'More (' . count($children) - ($maxPerRow * $chunkIndex) . ')',
+                        'isMoreNode' => true,
+                        'originalChildren' => $chunk // Original children store karo
+                    ],
+                    'options' => [
+                        'nodeBGColor' => '#6c757d',
+                        'nodeBGColorHover' => '#5a6268',
+                    ],
+                    'children' => $chunk // Yeh wala chunk as children add karo
+                ];
+
+                $result[] = $moreNode;
+            }
+        }
+
+        return $result;
     }
 }
