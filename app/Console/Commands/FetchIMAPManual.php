@@ -51,57 +51,64 @@ class FetchIMAPManual extends Command
         }
 
         foreach ($messages as $message) {
-
-            $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
-            $attachments        = $message->getAttachments();
-            if ($attachments->count() > 0) {
-                if($attachments[0]->getContentType() === "text/plain") {
-                    $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
-                    $message_body    = trim($attachment_body);
-                }
-            }
-            $message_received   = trim($message->getDate());
-            // if($message?->getHeader()?->delivery_date) {
-            //     $message_datetime = trim($message->getHeader()->delivery_date);
-            // }
-            $message_id         = trim($message->getUid());
-            $message_subject    = trim($message->getSubject());
-            $message_source     = trim($message->getFrom()[0]->mail ?? "");
-            // $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
-            $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
-            $message_body       = strip_tags($message_body);
-
-            if($message_body) {
-                $message_type       = IMAPMsgs::getMsgType($message_body);
-                if(empty($message_type)) {
-                    $message_type       = Str::before($message_body, "\n");
+            try {
+                $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
+                $attachments        = $message->getAttachments();
+                if ($attachments->count() > 0) {
+                    if($attachments[0]->getContentType() === "text/plain") {
+                        $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
+                        $message_body    = trim($attachment_body);
+                    }
                 }
 
-                if (IMAPMsgs::where(['message' => $message_body])->count() === 0) {
-                    $new_message = IMAPMsgs::create([
-                        'message_type'      => trim($message_type),
-                        'message_no'        => $message_id,
-                        'message'           => utf8_encode($message_body),
-                        'source'            => $message_source,
-                        'subject'           => $message_subject,
-                        'attachment'        => "",
-                        'received_datetime' => $message_received,
-                        'created_at'        => Carbon::now()->toDateTimeString(),
-                        'updated_at'        => Carbon::now()->toDateTimeString(),
-                        'is_manual'         => 1
-                    ]);
-                    $this->info("Message# {$message_id} saved with type {$message_type}");
-                    /*
-                     * ==========================================
-                     * Creating Flight Schedule for new Message
-                     * ==========================================
-                     * */
-                    createFlightSchedule($new_message);
-                }else{
-                    $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
+                $message_received   = trim($message->getDate()); // 👈 yahan issue hai
+                if (empty($message_received) || $message_received === '') {
+                    $message_received = null; // safe fallback
                 }
+
+                $message_id         = trim($message->getUid());
+                $message_subject    = trim($message->getSubject());
+                $message_source     = trim($message->getFrom()[0]->mail ?? "");
+
+                $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
+                $message_body       = strip_tags($message_body);
+
+                if($message_body) {
+                    $message_type = IMAPMsgs::getMsgType($message_body);
+                    if(empty($message_type)) {
+                        $message_type = Str::before($message_body, "\n");
+                    }
+
+                    if (IMAPMsgs::where(['message' => $message_body])->count() === 0) {
+                        $new_message = IMAPMsgs::create([
+                            'message_type'      => trim($message_type),
+                            'message_no'        => $message_id,
+                            'message'           => utf8_encode($message_body),
+                            'source'            => $message_source,
+                            'subject'           => $message_subject,
+                            'attachment'        => "",
+                            'received_datetime' => $message_received, // 👈 null allowed hona chahiye migration me
+                            'created_at'        => Carbon::now()->toDateTimeString(),
+                            'updated_at'        => Carbon::now()->toDateTimeString(),
+                            'is_manual'         => 1
+                        ]);
+                        $this->info("Message# {$message_id} saved with type {$message_type}");
+
+                        createFlightSchedule($new_message);
+                    } else {
+                        $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
+                    }
+                }
+            } catch (\Exception $e) {
+                // error log karo aur loop continue kare
+                Log::error("Message processing failed: " . $e->getMessage(), [
+                    'message_id' => $message->getUid() ?? null
+                ]);
+                $this->error("Message# {$message->getUid()} skipped due to error.");
+                continue;
             }
         }
+
         Log::info("Manual Command executed successfully.");
         return Command::SUCCESS;
     }

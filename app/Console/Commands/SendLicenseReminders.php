@@ -179,11 +179,11 @@ class SendLicenseReminders extends Command
     public function handle()
     {
         $this->info("Starting license reminder job...");
-        Log::info("Starting license reminder job...");
+        //Log::info("Starting license reminder job...");
 
         $licenseApprovals = LicenseApprovalEmailNotifi::where('disabled', false)->get();
         $this->info("Found {$licenseApprovals->count()} active license approval configs.");
-        Log::info("Found {$licenseApprovals->count()} active license approval configs.");
+        //Log::info("Found {$licenseApprovals->count()} active license approval configs.");
 
         foreach ($licenseApprovals as $license) {
             $reminderStart = now()->toDateString(); // '2025-05-12'
@@ -193,8 +193,8 @@ class SendLicenseReminders extends Command
             $this->info("Reminder Period: {$license->reminder_period} days");
             $this->info("Reminder Range: From {$reminderStart} To {$reminderEnd}");
 
-            Log::info("Processing license type: {$license->type}");
-            Log::info("Reminder range: {$reminderStart} to {$reminderEnd}");
+            //Log::info("Processing license type: {$license->type}");
+            //Log::info("Reminder range: {$reminderStart} to {$reminderEnd}");
 
             $expiringLicenses = DB::table('hrm_attach_license')
                 ->join('hrm_employees', 'hrm_attach_license.employee_id', '=', 'hrm_employees.id')
@@ -210,7 +210,7 @@ class SendLicenseReminders extends Command
                 ->get();
 
             $this->info("Found {$expiringLicenses->count()} licenses expiring within the reminder period.");
-            Log::info("Found {$expiringLicenses->count()} expiring licenses for {$license->type}");
+            //Log::info("Found {$expiringLicenses->count()} expiring licenses for {$license->type}");
 
             foreach ($expiringLicenses as $expiringLicense) {
                 $alreadySent = LicenseReminderLog::where([
@@ -262,7 +262,7 @@ class SendLicenseReminders extends Command
                         $emailBody = strip_tags($emailBody);
 
                         $this->info("Sending email to CC recipient: {$email}");
-                        Log::info("Sending CC email to: {$email}");
+                        //Log::info("Sending CC email to: {$email}");
 
                         Mail::to($email)->queue(
                             (new LicenseReminderMail([
@@ -304,7 +304,7 @@ class SendLicenseReminders extends Command
                         $emailBody = strip_tags($emailBody);
 
                         $this->info("Sending email to CC recipient: {$email}");
-                        Log::info("Sending CC email to: {$email}");
+                        //Log::info("Sending CC email to: {$email}");
 
                         Mail::to($email)->queue(
                             (new LicenseReminderMail([
@@ -316,7 +316,7 @@ class SendLicenseReminders extends Command
                 }
 
                 $this->info('License reminders sent successfully.');
-                Log::info('License reminders sent successfully.');
+                //Log::info('License reminders sent successfully.');
             }
         }
     }

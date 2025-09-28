@@ -35,7 +35,7 @@ class EasyjetFlighsUpdate extends Command
             ->orderBy('flight_datetime', 'ASC')
             ->first();
         if($flight && function_exists('updateFlight')) {
-            \Log::info("EasyjetFlighsUpdate ".$flight->flight_datetime.'=='.$flight->flight_info);
+            // \Log::info("EasyjetFlighsUpdate ".$flight->flight_datetime.'=='.$flight->flight_info);
             $callFrom   =   'UpdateMissingData';
             updateFlight($flight->id,$callFrom);
         }
