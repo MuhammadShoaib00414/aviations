@@ -35,7 +35,7 @@ class FlightSequences extends Command
 
         if(function_exists('flightSequenceByFlightNumber')) {
             flightSequenceByFlightNumber($dateArgument);
-            Log::info("Update flight sequences : ".$dateArgument);
+            // Log::info("Update flight sequences : ".$dateArgument);
         }
         return Command::SUCCESS;
     }

@@ -27,7 +27,7 @@ class SyncAircraftFr extends Command
     public function handle()
     {
       	syncAircraft();
-      	\Log::info("SyncAircraftFr working");
+      	// \Log::info("SyncAircraftFr working");
     }
 
 }

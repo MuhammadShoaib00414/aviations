@@ -65,15 +65,15 @@ class ScrapFlightPositionJob implements ShouldQueue
         $err = curl_error($curl);
         curl_close($curl);
         if ($err) {
-            Log::error("Flight scraping error for {$this->name}: $err");
+            // Log::error("Flight scraping error for {$this->name}: $err");
             return;
         }
         $data = json_decode($response, true);
 
-        Log::info("Flight scraping response for {$this->name}: " . json_encode($data));
+        // Log::info("Flight scraping response for {$this->name}: " . json_encode($data));
     
         if (!isset($data['results']) || !is_array($data['results'])) {
-            Log::warning("Unexpected API response for {$this->name}: " . $response);
+            // Log::warning("Unexpected API response for {$this->name}: " . $response);
             return;
         }
         // Filter 'live' and 'schedule' type results
@@ -106,7 +106,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                 'operator_id' => $detail['operator_id'] ?? null,
                 'last_updated_date' => now(),
             ]);
-            Log::info("Flight position data found and saved using flight_info: {$this->name}");
+            // Log::info("Flight position data found and saved using flight_info: {$this->name}");
             $dataFound = true;
         }
             
@@ -114,7 +114,7 @@ class ScrapFlightPositionJob implements ShouldQueue
 
         // If no data found with flight_info and callsign is available, try with callsign
         if (!$dataFound && !empty($this->callSign)) {
-            Log::info("No data found for flight_info: {$this->name}, trying with callsign: {$this->callSign}");
+            // Log::info("No data found for flight_info: {$this->name}, trying with callsign: {$this->callSign}");
             $this->tryWithCallsign();
         }
         // dd($this->name);
@@ -308,14 +308,14 @@ class ScrapFlightPositionJob implements ShouldQueue
         curl_close($curl);
         
         if ($err) {
-            Log::error("Flight scraping error for callsign {$this->callSign}: $err");
+            // Log::error("Flight scraping error for callsign {$this->callSign}: $err");
             return;
         }
         
         $data = json_decode($response, true);
     
         if (!isset($data['results']) || !is_array($data['results'])) {
-            Log::warning("Unexpected API response for callsign {$this->callSign}: " . $response);
+            // Log::warning("Unexpected API response for callsign {$this->callSign}: " . $response);
             return;
         }
         
@@ -347,7 +347,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                     'operator_id' => $detail['operator_id'] ?? null,
                     'last_updated_date' => now(),
                 ]);
-                Log::info("Flight position data found and saved using callsign: {$this->callSign}");
+                // Log::info("Flight position data found and saved using callsign: {$this->callSign}");
             }
         }
     }
