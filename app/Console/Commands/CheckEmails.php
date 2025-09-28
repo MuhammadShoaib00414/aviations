@@ -8,6 +8,7 @@ use Smalot\PdfParser\Parser;
 use Illuminate\Console\Command;
 use Webklex\IMAP\Facades\Client;
 use App\Models\HRM\AttachLicense;
+use App\Models\LicenseLog;
 use Illuminate\Support\Facades\Log;
 use App\Models\Admin\LicenseApproval;
 
@@ -18,57 +19,58 @@ class CheckEmails extends Command
 
     public function handle()
     {
-        
+
+        $this->info("Starting email check...");
         $client = Client::account('ionos');
+
         $client->connect();
-        
+
+
         $folder = $client->getFolder('INBOX');
         $messages = $folder->query()->unseen()->limit(10)->get(); // optional: limit for safer testing
+
+//        $messages = $folder->query()->seen()->limit(50)->get();
 
         foreach ($messages as $index => $message) {
             $body = $message->getTextBody();
 
+
             if (!$body) {
                 continue;
             }
-            // $lines = explode("\n", trim($body));
-            // $name = trim($lines[0]) ?? 'Name not found';
-            // $this->info("Name from email: " . $name);
-            // preg_match('/Name:\s*(.*)/i', $body, $matches);
-            // $name = $matches[1] ?? 'Name not found';
-            // $this->info("Extracted Name: " . $name);
+             $lines = explode("\n", trim($body));
+             $name = trim($lines[0]) ?? 'Name not found';
+             $this->info("Name from email: " . $name);
+             preg_match('/Name:\s*(.*)/i', $body, $matches);
+             $name = $matches[1] ?? 'Name not found';
+             $this->info("Extracted Name: " . $name);
 
             foreach ($message->getAttachments() as $attachment) {
                 $filename = uniqid() . '_' . $attachment->getName();
-                
+
                 if (str_ends_with($filename, '.pdf')) {
                     $saveDir = public_path('uploads/attach-license-document');
-            
+
                     // ✅ Make sure the directory exists
                     if (!file_exists($saveDir)) {
                         mkdir($saveDir, 0775, true);
                     }
-            
+
                     // ✅ Save the file correctly
                     $attachment->save($saveDir, $filename);
-            
+
                     $fullPath = $saveDir . DIRECTORY_SEPARATOR . $filename;
-                
+
                     // ✅ Optional: read or parse the file
                     if (file_exists($fullPath)) {
                         $content = file_get_contents($fullPath);
                         // Process PDF content here
                     }
-                // if (str_ends_with($filename, '.pdf')) {
-                //     $filePath = public_path('uploads/attach-license-document');
-                //     // $filePath = storage_path('app/attach-license-document/' . $filename);
-                //     $attachment->save($filePath, $filename);
-                //     // $attachment->save(storage_path('app/public/uploads/attach-license-document'), $filename);
 
-                //     // $attachment->save(storage_path('app'));
-                //     $this->info("PDF saved to: " . $filePath);
 
                     try {
+
+
                         $parser = new Parser();
                         $pdf = $parser->parseFile($fullPath);
                         $text = $pdf->getText();
@@ -99,9 +101,8 @@ class CheckEmails extends Command
                         preg_match('/course\s+(.*?)\n/i', $text, $match);
                         $course = trim($match[1] ?? 'Not found');
 
-                        // Extract Completion Date
-                        // preg_match('/on\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
-                        // $completionDate = $match[1] ?? 'Not found';
+
+
 
                         // Extract Completion Date
                         preg_match('/on\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
@@ -111,6 +112,7 @@ class CheckEmails extends Command
                         } else {
                             $completionDate = 'Not found';
                         }
+
 
                         // // Attempt 1: Check if text mentions "valid for X months"
                         // preg_match('/valid for (\d+)\s*months/i', $text, $match);
@@ -131,7 +133,7 @@ class CheckEmails extends Command
                         //     }
                         // }
 
-                        $expiryDate = 'Not found'; // ✅ Set default to prevent "undefined" error
+                        $expiryDate = null; // ✅ Set default to prevent "undefined" error
 
                         // Attempt 1: Check if text mentions "valid for X months"
                         preg_match('/valid for (\d+)\s*months/i', $text, $match);
@@ -155,12 +157,14 @@ class CheckEmails extends Command
                         $points = $match[1] ?? 'Not found';
 
                         // // Output everything
-                        // $this->info("Name: $name");
-                        // $this->info("DOB: $dob");
-                        // $this->info("Course: $course");
-                        // $this->info("Completed on: $completionDate");
-                        // $this->info("Expiry Date: $expiryDate");
-                        // $this->info("Points: $points");
+//                         $this->info("Name: $name");
+//                         $this->info("DOB: $dob");
+//                         $this->info("Course: $course");
+//                         $this->info("Completed on: $completionDate");
+//                         $this->info("Expiry Date: $expiryDate");
+//                         $this->info("Points: $points");
+
+
 
                         // 1. Get or create License
                         $license = LicenseApproval::firstOrCreate(
@@ -173,14 +177,25 @@ class CheckEmails extends Command
                             ]
                         );
 
-                      
+
                         // 2. Find matching user
                         $user = Employee::where('name', $name)
                             ->where('dob', $dob)
                             ->first();
 
+                        $employeeName = $name;
+                        $status = 'Not Attached';
+                        $reason = 'User not found';
+//                        $licenseId = $license->id;
+
+
+
                         if ($user) {
-                            
+
+                            $employeeName = $user->name;
+                            $status = 'Attached';
+                            $reason = 'User found';
+
                             $alreadyAttached = AttachLicense::where('employee_id', $user->id)
                                 ->where('license_id', $license->id)
                                 ->exists();
@@ -198,25 +213,27 @@ class CheckEmails extends Command
                             } else {
                                 $this->info("License already attached to user.");
                             }
-                        } else {
-                            $this->warn("User not found with name: $name and DOB: $dob");
                         }
 
-                        // $license = LicenseApproval::where('name', $course)->first();
-                        // if (!$license) {
-                        //     // Course not found, create a new license entry
-                        //     $license = LicenseApproval::create([
-                        //         'name' => $course,
-                        //         'type' => '0',
-                        //         'require_position' => '0',
-                        //         'require_service' => '0',
-                        //         'notification' =>'0'
-                        //     ]);
-                        //     $this->info("New license created: " . $course);
-                        // } else {
-                        //     $this->info("License already exists: " . $course);
-                        // }
-                        // $this->info("PDF Content:\n" . substr($text, 0, 500)); // Only show first 500 chars
+//                        else {
+//                            $this->warn("User not found with name: $name and DOB: $dob");
+//                        }
+
+                        // 3. Insert into license_logs
+                        LicenseLog::create([
+                            'date' => now()->format('Y-m-d'),
+                            'employee_name' => $employeeName,
+                            'dob' => $dob,
+                            'license' => $course,
+                            'attachment' => $filename,
+                            'issue_date' => $completionDate,
+                            'expiry_date' => $expiryDate ?: null,
+                            'type' => '0',
+                            'status' => $status,
+                            'reason' => $reason,
+                        ]);
+
+
                     } catch (\Exception $e) {
                         $this->error("Error parsing PDF: " . $e->getMessage());
                     }
@@ -224,6 +241,6 @@ class CheckEmails extends Command
             }
         }
 
-        // $this->info("Email check completed.");
+         $this->info("Email check completed.");
     }
 }
