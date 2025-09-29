@@ -68,7 +68,7 @@
         <table id="myDutyTable" class="table mt-4 tableStandard">
             <thead class="text-center h-20px">
                 <tr>
-                    <th class="px-5 align-middle text-center" rowspan="2">No.</th>
+                    <th class="px-5 text-nowrap align-middle text-center" rowspan="2">No.</th>
                     <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
                     <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
                     <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>

@@ -23,7 +23,7 @@ class DeviceController extends Controller
 
         $this->employeePermissionService =  new EmployeePermissionService();
     }
-    
+
 
     public function index(Request $request)
     {
@@ -202,7 +202,7 @@ class DeviceController extends Controller
                         case 'rejected':
                             if (auth()->user()->can('Rejected Devices Delete')) {
                                 $btnGroup .= '
-                            <button class="blueBtn restoreBtn rounded-start" data-id="' . $device->id . '">Restore</button>';
+                            <button class="blueBtn restoreBtn rounded-start w-45px" data-id="' . $device->id . '">Restore</button>';
                             }
 
                             if (auth()->user()->can('Rejected Devices Delete')) {

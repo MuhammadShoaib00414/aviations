@@ -103,7 +103,7 @@
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
             <thead>
                 <tr>
-                    <th class="text-center align-middle px-5 w-1">No</th>
+                    <th class="text-center align-middle px-5 text-nowrap w-1">No</th>
                     <th class="text-center align-middle px-5">Name</th>
                     <th class="text-center align-middle px-5">Date</th>
                     <th class="text-center align-middle px-5">All Station</th>

@@ -61,7 +61,7 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-1 align-middle"  rowspan="2">No</th>
+                    <th class="px-1 align-middle" rowspan="2">No</th>
                     <th class="px-5 align-middle" rowspan="2">Code</th>
                     <th class="px-5 align-middle" rowspan="2">Name</th>
                     <th class="px-5 align-middle" rowspan="2">Description</th>
@@ -248,8 +248,7 @@
                     "columns": [{
                             data: 'DT_RowIndex',
                             searchable: false,
-                            sortable: false,
-                            class: 'fw-bold w-12'
+                            sortable: false
                         },
                         {
                             "data": "code",
@@ -294,6 +293,11 @@
                             "searchable": false,
                         }
                     ],
+                      "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     initComplete: function() {
                         const $tableWrapper = $('#flightTypeTable').closest(
                             '.dataTables_wrapper');
@@ -301,7 +305,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                      drawCallback: function(settings) {
+                    drawCallback: function(settings) {
                         var table = this.api();
                         table.column(0, {
                             order: 'applied'

@@ -491,6 +491,11 @@
                             }
                         }
                     ],
+                      "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     initComplete: function() {
                         const $tableWrapper = $('#emailGroupsTable').closest(
                             '.dataTables_wrapper');
