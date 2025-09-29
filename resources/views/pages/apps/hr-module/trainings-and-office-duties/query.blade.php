@@ -612,14 +612,14 @@
                                     @can('Query Edit')
                                         buttons.push(
                                             `<button class="editBtn editQueryModel w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`
-                                            );
+                                        );
                                     @endcan
 
                                     // Delete button
                                     @can('Query Delete')
                                         buttons.push(
                                             `<button class="deleteBtn delQueryData w-45px" data-id="${row.id}">Delete</button>`
-                                            );
+                                        );
                                     @endcan
 
                                     // Apply rounded classes dynamically
@@ -638,6 +638,11 @@
                             }
 
                         ],
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         drawCallback: function(settings) {
                             var table = this.api();
                             table.column(0, {

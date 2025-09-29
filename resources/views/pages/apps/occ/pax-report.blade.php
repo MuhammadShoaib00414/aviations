@@ -810,6 +810,8 @@
                         },
                         columns: [{
                                 data: null,
+                                searchable: false,
+                                sortable: false,
                                 render: function(data, type, row, meta) {
                                     return meta.row + meta.settings._iDisplayStart + 1;
                                 }
@@ -859,20 +861,21 @@
                         columnDefs: [{
                                 targets: 0, // "No" column
                                 orderable: false, // disable sorting
+                                "sorting": false,
                             },
                             {
                                 targets: [2, 3, 4, 5, 6, 7],
                                 className: "text-center"
                             }
                         ],
-                          drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(0, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    }
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
 
 
                     })
