@@ -80,7 +80,7 @@ class ScrapeGlobeData extends Command
             ->limit(2)
             ->get()->toArray();
         
-        Log::info("Flights count: " . count($flights));
+        //Log::info("Flights count: " . count($flights));
         foreach ($flights as $flight) {
 
             if (!$flight || empty($flight->hex)) {
@@ -92,7 +92,7 @@ class ScrapeGlobeData extends Command
             // Dispatch job with flight hex to scrape specific aircraft
             dispatch(new RunScrapeGlobeDataCommand($icaoCode, $flight->flight_id))
                 ->onQueue( 'globe-flight-position-scraping');
-            Log::info("Dispatched job for flight ID {$flight->flight_id} with ICAO code {$icaoCode}");
+            //Log::info("Dispatched job for flight ID {$flight->flight_id} with ICAO code {$icaoCode}");
         }
 
         $this->info("Dispatched Flights scraping jobs successfully.");

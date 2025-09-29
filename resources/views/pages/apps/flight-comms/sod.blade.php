@@ -90,20 +90,10 @@
                                            ->where('id', $sla?->service_id)
                                            ->first();
 
-                                       $depReportTime = intval($service_sla_data?->dep_report_time);
-                                       $depReleaseTime = intval($service_sla_data?->dep_release_time);
-                                       $depReportInterval = \Carbon\CarbonInterval::minutes($depReportTime);
-                                       $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
-                                       $endTime =
-                                           $depReleaseTime && $depReleaseTime != 0
-                                               ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
-                                               : $flightsArrivalTime;
-                                       $durationDifference =
-                                           $startTime && $endTime
-                                               ? $endTime->diff($startTime)->format('%H:%I')
-                                               : 'N/A';
-                                       $formattedStartTime = $startTime ? $startTime->format('j-M-y H:i') : 'N/A';
-                                       $formattedEndTime = $endTime ? $endTime->format('j-M-y H:i') : 'N/A';
+                                       $depReportTime = $service_sla_data?->dep_report_time;
+                                       $depReleaseTime = $service_sla_data?->dep_release_time;
+
+
                                        $employeeCount = \DB::table('roster_service_employee')
                                            ->where('roster_service_id', $flightt->id)
                                            ->count();
@@ -112,6 +102,18 @@
                                            ->where('roster_service_id', $flightt->id)
                                            ->where('is_active', 1)
                                            ->first();
+
+                                      $timeIn = Carbon::parse($employeeroster->time_in);
+                                    $timeOut = Carbon::parse($employeeroster->time_out);
+
+                                    // Get total difference in minutes
+                                    $diffInMinutes = $timeOut->diffInMinutes($timeIn);
+
+                                    // Convert to hours and minutes
+                                    $hours = floor($diffInMinutes / 60);
+                                    $minutes = $diffInMinutes % 60;
+
+                                    $durationDifference = sprintf('%02d:%02d', $hours, $minutes);
 
                                        // Total hours in a day
 
@@ -187,6 +189,7 @@
                                         </td>
 
                                         <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+
                                             {{ $durationDifference ?? '0' }}</td>
                                         <!-- <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
@@ -273,6 +276,9 @@
                                             </td>
                                         </tr>
                                     @endforeach
+
+
+
                                 @endforeach
                             @endif
                         @endforeach

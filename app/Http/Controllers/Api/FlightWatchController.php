@@ -1755,6 +1755,8 @@ private function calculateFlightInfo($schedule)
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
 
+                $currentMonth = Carbon::now('UTC')->month;
+                $currentYear  = Carbon::now('UTC')->year;
                 $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
                 if ($mc_flight_id[$k] > 0) {
@@ -1803,8 +1805,11 @@ private function calculateFlightInfo($schedule)
                 } else {
                     // Prevent duplicate flights
                     $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                        ->where('flight_day', $flight_day)
-                        ->whereDate('flight_datetime', $flight_datetime)
+                        // ->where('flight_day', $flight_day)
+                        // ->whereDate('flight_datetime', $flight_datetime)
+                        ->where('flight_identifier', $flight_identifier)
+                        ->whereMonth('flight_datetime', $currentMonth)
+                        ->whereYear('flight_datetime', $currentYear)
                         ->where(function ($q) use ($departure_airport_id) {
                             $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                               ->orWhereNull('departure_airport_id');
@@ -1968,6 +1973,9 @@ private function calculateFlightInfo($schedule)
             $flightsToUpdate = [];
             $sequencesToInsert = [];
 
+            $currentMonth = Carbon::now('UTC')->month;
+            $currentYear  = Carbon::now('UTC')->year;
+
             if (count($from) > 0) {
                 for ($i = 0; $i < count($from); $i++) {
                     $periodDays     = $period[$i];
@@ -2024,8 +2032,11 @@ private function calculateFlightInfo($schedule)
                             $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                                ->where('flight_day', $flight_day)
-                                ->whereDate('flight_datetime', $flight_datetime)
+                                // ->where('flight_day', $flight_day)
+                                // ->whereDate('flight_datetime', $flight_datetime)
+                                ->where('flight_identifier', $flight_identifier)
+                                ->whereMonth('flight_datetime', $currentMonth)
+                                ->whereYear('flight_datetime', $currentYear)
                                 ->where(function ($q) use ($departure_airport_id) {
                                     $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                                       ->orWhereNull('departure_airport_id');
@@ -5959,13 +5970,14 @@ private function calculateFlightInfo($schedule)
                 $first = 'Y';
                 $capacity_y = $first . $capacity_y;
             }
-
+            $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
             $flight = Flight::create([
                 'airline_id'                =>  $request->airline_id,
                 'flight_number_id'          =>  $request->flight_number,
                 'flight_info'               =>  $flight_number->flight_info,
                 'flight_day'                =>  $flight_day,
+                'flight_identifier'         =>  $flight_identifier,
                 'aircraft_type_id'          =>  $request->aircraft_type_id,
                 'aircraft_id'               =>  $request->aircraft_regn_id ?? null,
                 'departure_airport_id'      =>  $flight_number->departure_airport_id,
