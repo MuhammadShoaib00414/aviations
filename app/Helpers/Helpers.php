@@ -6400,6 +6400,8 @@ if (!function_exists('getFlightData')) {
 if (!function_exists('getFlightDataByAircraftReg')) {
     function getFlightDataByAircraftReg($flight_id)
     {
+        $currentMonth = Carbon::now('UTC')->month;
+        $currentYear  = Carbon::now('UTC')->year;
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $flight = Flight::with('flightNumber', 'aircraft', 'arrivalAirport', 'departureAirport')
             ->where('id', $flight_id)
@@ -14472,6 +14474,10 @@ if (!function_exists("airlineHandlingAirport")) {
 if (!function_exists('insertCRFFlight')) {
     function insertCRFFlight($flight_identifier, $message, $raw_msg)
     {
+        $h_airports = Cache::remember('h_airports', 3600, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+
         $is_single = false;
         $my_date = Carbon::now()->format('d');
         $flight_identifier = explode('/', $flight_identifier);
@@ -14618,6 +14624,7 @@ if (!function_exists('insertCRFFlight')) {
                     $item['eta'] = $new_eta;
                     return $item;
                 });
+                $sequencesToInsert  =   [];
                 if ($data) {
                     foreach ($data as $k => $datum) {
                         $update_data = [];
@@ -14673,28 +14680,31 @@ if (!function_exists('insertCRFFlight')) {
                             continue;
                             // return false;
                         }
-                        $currentMonthUTC = Carbon::now('UTC')->month;
-                        $currentYearUTC  = Carbon::now('UTC')->year;
+
                         $flight_identifier = preg_replace('/\s+/', '', $flight_info).'/'.intval($my_date);
-                        $is_exist = Flight::where('flight_info', $flight_info)
-                            // ->where('flight_day', intval($my_date))
-                            // ->whereDate('flight_datetime', $flight_date)
-                            ->where('flight_identifier', $flight_identifier)
-                            ->whereMonth('flight_datetime', $currentMonthUTC)
-                            ->whereYear('flight_datetime', $currentYearUTC)
-                            ->where(function ($query) use ($departure_airport_id) {
-                                if ($departure_airport_id) {
-                                    $query->where('departure_airport_id', $departure_airport_id)
-                                        ->orWhere('departure_airport_id', 0)
-                                        ->orWhereNull('departure_airport_id');
-                                }
+                        $is_exist = Flight::where('flight_identifier', $flight_identifier)
+                            ->whereDate('flight_datetime', $flight_datetime)
+                            // ->where(function ($query) use ($departure_airport_id) {
+                            //     if ($departure_airport_id) {
+                            //         $query->where('departure_airport_id', $departure_airport_id)
+                            //             ->orWhere('departure_airport_id', 0)
+                            //             ->orWhereNull('departure_airport_id');
+                            //     }
+                            // })
+                            // ->where(function ($query) use ($arrival_airport_id) {
+                            //     if ($arrival_airport_id) {
+                            //         $query->where('arrival_airport_id', $arrival_airport_id)
+                            //             ->orWhere('arrival_airport_id', 0)
+                            //             ->orWhereNull('arrival_airport_id');
+                            //     }
+                            // })
+                            ->where(function ($q) use ($departure_airport_id) {
+                                $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
+                                  ->orWhereNull('departure_airport_id');
                             })
-                            ->where(function ($query) use ($arrival_airport_id) {
-                                if ($arrival_airport_id) {
-                                    $query->where('arrival_airport_id', $arrival_airport_id)
-                                        ->orWhere('arrival_airport_id', 0)
-                                        ->orWhereNull('arrival_airport_id');
-                                }
+                            ->where(function ($q) use ($arrival_airport_id) {
+                                $q->whereIn('arrival_airport_id', [$arrival_airport_id, 0])
+                                  ->orWhereNull('arrival_airport_id');
                             })
                             ->first();
 
@@ -14704,7 +14714,6 @@ if (!function_exists('insertCRFFlight')) {
                             if (!$isValid) {
                                 \Log::info("Not handling flight: " . $flight_info . ' ' . $datum['from'] . ' -> ' . $datum['to']);
                                 continue;
-                                // return false;
                             }
 
                             $update_data = [
@@ -14842,6 +14851,37 @@ if (!function_exists('insertCRFFlight')) {
                             $flight_new->master_id = $master_id;
                             $flight_new->save();
 
+                            $h_airport = in_array($flight_new->departure_airport_id, $h_airports)
+                                ? $flight_new->departure_airport_id
+                                : (in_array($flight_new->arrival_airport_id, $h_airports) ? $flight_new->arrival_airport_id : 0);
+
+                            $flightSequence = FlightSequences::where('airline_id', $flight_new->airline_id)
+                                ->where('scheduled_arrival_time', '<', $flight_new->scheduled_departure_time)
+                                ->where(function ($q) use ($h_airport) {
+                                    $q->where('departure_airport_id', $h_airport)
+                                      ->orWhere('arrival_airport_id', $h_airport);
+                                })
+                                ->orderByDesc('scheduled_arrival_time')
+                                ->first();
+
+                            $sequencesToInsert[] = [
+                                'flight_id'                => $flight_new->id,
+                                'airline_id'               => $flight_new->airline_id,
+                                'flight_date'              => $flight_new->flight_datetime,
+                                'flight_day'               => $flight_new->flight_day,
+                                'flight_info'              => $flight_new->flight_info,
+                                'scheduled_departure_time' => $flight_new->scheduled_departure_time,
+                                'scheduled_arrival_time'   => $flight_new->scheduled_arrival_time,
+                                'arrival_airport_id'       => $flight_new->arrival_airport_id,
+                                'departure_airport_id'     => $flight_new->departure_airport_id,
+                                'aircraft_type_id'         => $flight_new->aircraft_type_id,
+                                'aircraft_id'              => $flight_new->aircraft_id,
+                                'row'                      => $flightSequence->row ?($flightSequence->row + 1): 0,
+                                'column'                   => isset($flightSequence) ? ($flightSequence->column + 1) : 0,
+                                'created_at'               => now(),
+                                'updated_at'               => now(),
+                            ];
+
                             $currentTime = Carbon::now()->toDateTimeString();
                             $FlightDataApiResponse[] = [
                                 'flight_id' => $flight_new->id,
@@ -14854,8 +14894,6 @@ if (!function_exists('insertCRFFlight')) {
                             ];
 
                             \App\Models\Admin\FlightDataApiResponse::insert($FlightDataApiResponse);
-
-                            //flightSequenceByFlightNumber($flight_new->flight_datetime);
 
                             $attribute_message = [
                                 'flight_id' => $flight_new->id,
@@ -15064,15 +15102,12 @@ if (!function_exists('insertCRFFlight')) {
                             //Update end
 
                             if ($airline_id > 0) {
-                                $currentMonthUTC = Carbon::now('UTC')->month;
-                                $currentYearUTC  = Carbon::now('UTC')->year;
+                               
                                 $duplicates = Flight::where('flight_info', $flight_info)
                                     // ->where('flight_day', intval($my_date))
-                                    // ->whereDate('flight_datetime', $flight_date)
+                                    ->whereDate('flight_datetime', $flight_date)
                                     ->where('airline_id', '<>', $airline_id)
                                     ->where('flight_identifier', $flight_identifier)
-                                    ->whereMonth('flight_datetime', $currentMonthUTC)
-                                    ->whereYear('flight_datetime', $currentYearUTC)
                                     ->where(function ($query) use ($departure_airport_id) {
                                         if ($departure_airport_id) {
                                             $query->where('departure_airport_id', $departure_airport_id)
@@ -15106,6 +15141,10 @@ if (!function_exists('insertCRFFlight')) {
                             }
                             // \Log::info($flight_info . ' ' . $flight_date . ' csrf flight already exist');
                         }
+                    }
+
+                    if (!empty($sequencesToInsert)) {
+                        FlightSequences::insert($sequencesToInsert);
                     }
 
                     $startDate = Carbon::now()->format('Y-m-d');
