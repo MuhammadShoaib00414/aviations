@@ -213,8 +213,7 @@
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center align-items-center flex-column">
                             @php
-                                \Log::info($employee->gender);
-                                \Log::info($employee->gender == 'Female');
+
                                 $profileImage = asset(
                                     'uploads/avatar/' .
                                         ($employee->user?->avatar ??
@@ -312,30 +311,7 @@
 
                     </div>
                 </div>
-                {{-- <div class="d-flex flex-wrap flex-stack">
-                    <div class="d-flex flex-column flex-grow-1 pe-8">
-                        <div class="d-flex flex-wrap">
-                            <div class="border border-gray-300 border-dashed rounded min-w-125px py-1 px-3 mx-1 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <div class="fs-6 fw-bold">11</div>
-                                </div>
-                                <div class="fw-semibold fs-7 text-gray-500">Authorized Airlines</div>
-                            </div>
-                            <div class="border border-gray-300 border-dashed rounded min-w-125px py-1 px-3 mx-1 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <div class="fs-6 fw-bold"></div>
-                                </div>
-                                <div class="fw-semibold fs-7 text-gray-500">KPIs</div>
-                            </div>
-                            <div class="border border-gray-300 border-dashed rounded min-w-125px py-1 px-3 mx-1 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <div class="fs-6 fw-bold">25</div>
-                                </div>
-                                <div class="fw-semibold fs-7 text-gray-500">SLA Performed</div>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
+
 
 
             </div>

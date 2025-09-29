@@ -1525,9 +1525,10 @@ class StaffController extends Controller
 
         // Check Cross Report Employee
         $report_id = null;
-        $getEmpPositions = Employee::where('designation_id', $request['designation_id'])
+        $getEmpPositions = Employee::where('designation_id', $request['report_id'])
             ->whereNull('deleted_at')
             ->get();
+
 
         $cross_report = $position->cross_reporting;
 
@@ -1548,7 +1549,7 @@ class StaffController extends Controller
         }else{
 
             $stationCheckEmp = Employee::where('airport_id', $request['airports_id'])
-                ->where('designation_id', $request['designation_id'])
+                ->where('designation_id', $request['report_id'])
                 ->whereNull('deleted_at')
                 ->first();
 
@@ -1557,7 +1558,7 @@ class StaffController extends Controller
             }
         }
 
-        
+
 
         $objUser = User::find(\Auth::user()->id);
 
@@ -2818,21 +2819,6 @@ class StaffController extends Controller
                     }
 
 
-                    // $employee_document = EmployeeDocument::where('employee_id', $employee->employee_id)->where('document_id', $key)->first();
-
-                    // if (!empty($employee_document)) {
-                    //     if ($employee_document->document_value) {
-                    //         \File::delete(storage_path('uploads/document/' . $employee_document->document_value));
-                    //     }
-                    //     // $employee_document->document_value = $fileNameToStore;
-                    //     $employee_document->save();
-                    // } else {
-                    //     $employee_document                 = new EmployeeDocument();
-                    //     $employee_document->employee_id    = $employee->employee_id;
-                    //     $employee_document->document_id    = $key;
-                    //     $employee_document->document_value = $fileNameToStore;
-                    //     $employee_document->save();
-                    // }
                 }
             }
         }
@@ -3638,15 +3624,26 @@ class StaffController extends Controller
 
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
+
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
+//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
+//            'id',
+//            'user_id',
+//            'name',
+//            'designation_id',
+//            'email',
+//            'airport_id'
+//        )->first();
+        $employeesReportingTo = Employee::where('id', $reportToPositionId)->select(
             'id',
             'user_id',
             'name',
             'designation_id',
             'email',
-            'airport_id'
+            'airport_id',
         )->first();
+
+
         $leavetypes = LeaveType::select('id', 'title', 'days')->get();
 
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
