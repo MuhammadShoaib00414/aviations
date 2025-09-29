@@ -227,12 +227,17 @@
                                 <option value="">Select Flight</option>
                                 @foreach ($flights as $flight)
                                     @php
-                                        $messageTypes = $flight->messages->pluck('message_type')->unique()->implode('-');
+                                        $messageTypes = $flight->messages
+                                            ->pluck('message_type')
+                                            ->unique()
+                                            ->implode('-');
                                         $displayName = sprintf(
-                                            "%s - %s (%s)",
+                                            '%s - %s (%s)',
                                             $flight->flight_info,
-                                            $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i') : 'N/A',
-                                            $messageTypes ?: 'N/A'
+                                            $flight->flight_datetime
+                                                ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i')
+                                                : 'N/A',
+                                            $messageTypes ?: 'N/A',
                                         );
                                     @endphp
                                     <option value="{{ $flight->id }}">
@@ -272,7 +277,7 @@
                 <p class="mt-3">Loading cargo visualization...</p>
             </div>
 
-            @if(empty($flight_data['cpm']))
+            @if (empty($flight_data['cpm']))
                 <div id="noFlightMessage" class="alert alert-info text-center">
                     <h4>No Flight Selected</h4>
                     <p>Please select a flight from the dropdown above to view the cargo visualization.</p>
@@ -284,11 +289,10 @@
 
                         {{-- CPT headers --}}
                         <tr>
-                            @foreach(array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
                                 @php
                                     $colspan_stats = $cpt['uld_count'];
                                     // Set fixed column counts for alignment
-
                                 @endphp
                                 <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-25"
                                     colspan="{{ $colspan_stats }}">
@@ -299,12 +303,10 @@
 
                         {{-- Stats row --}}
                         <tr>
-                            @foreach(array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
-
+                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
                                 @php
                                     $colspan_stats = $cpt['uld_count'];
                                     // Match colspans for stats row
-
                                 @endphp
                                 <td class="stats-box text-center border-end border-bottom border-dark border-opacity-25"
                                     colspan="{{ $colspan_stats }}">
@@ -317,11 +319,13 @@
 
                         {{-- ULD positions --}}
                         <tr>
-                            @foreach(array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
                                 @php $rendered = []; @endphp
 
-                                @foreach($cpt['ulds'] as $uld)
-                                    @if(in_array($uld['position'], $rendered)) @continue @endif
+                                @foreach ($cpt['ulds'] as $uld)
+                                    @if (in_array($uld['position'], $rendered))
+                                        @continue
+                                    @endif
 
                                     @php
                                         $pos = $uld['position'];
@@ -333,12 +337,15 @@
                                             $pairPos = Str::replaceLast('R', 'L', $pos);
                                         }
 
-                                        $pairUld = $pairPos ? collect($cpt['ulds'])->firstWhere('position', $pairPos) : null;
+                                        $pairUld = $pairPos
+                                            ? collect($cpt['ulds'])->firstWhere('position', $pairPos)
+                                            : null;
                                         $isPair = $pairUld !== null;
 
                                         $rendered[] = $pos;
-                                        if ($isPair)
+                                        if ($isPair) {
                                             $rendered[] = $pairPos;
+                                        }
 
                                         // Color and fill logic
                                         $getColorAndFill = function ($u) {
@@ -359,7 +366,11 @@
                                                 $color = 'blue';
                                             } elseif (Str::startsWith($compartment, 'BT')) {
                                                 $color = 'purple'; // BT compartments are purple/pink in the image
-                                            } elseif (Str::startsWith($compartment, 'BY') || Str::startsWith($compartment, 'BU') || Str::startsWith($compartment, 'BB')) {
+                                            } elseif (
+                                                Str::startsWith($compartment, 'BY') ||
+                                                Str::startsWith($compartment, 'BU') ||
+                                                Str::startsWith($compartment, 'BB')
+                                            ) {
                                                 $color = 'green'; // BY/BU compartments are green
                                             } elseif ($compartment === 'D' || $compartment === 'X') {
                                                 $color = 'gray';
@@ -401,7 +412,7 @@
                                     @endphp
 
                                     {{-- Render split L/R --}}
-                                    @if($isPair && Str::endsWith($pos, 'L'))
+                                    @if ($isPair && Str::endsWith($pos, 'L'))
                                         @php
                                             $leftStyle = $getColorAndFill($uld);
                                             $rightStyle = $getColorAndFill($pairUld);
@@ -409,7 +420,8 @@
                                         <td>
                                             <div class="split-box">
 
-                                                <div class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
+                                                <div
+                                                    class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
                                                     <small class="fw-bold">{{ $uld['position'] }}</small>
                                                     <span>{{ $uld['container'] ?? '-' }}</span>
                                                     <span>
@@ -421,7 +433,8 @@
                                                     </span>
                                                     <small>{{ $uld['compartment'] ?? '' }}</small>
                                                 </div>
-                                                <div class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
+                                                <div
+                                                    class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
                                                     <small class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
                                                     <span>{{ $pairUld['container'] ?? '-' }}</span>
                                                     <span>
@@ -517,9 +530,93 @@
             </div>
         </div>
     </div>
+    <div class="card mt-4">
+        <div class="card-body p-4">
+            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                <li class="nav-item-inner me-3" role="presentation">
+                    <a role="tab" aria-selected="true" href="#List" data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 active"
+                        tabindex="-1"> List
+                    </a>
+                </li>
+                <li class="nav-item-inner me-3" role="presentation">
+                    <a role="tab" aria-selected="true" href="#CPM" data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0"
+                        tabindex="-1"> CPM
+                    </a>
+                </li>
+                <li class="nav-item-inner me-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#LDM" data-bs-toggle="tab" id=""
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0">
+                        LDM
+                    </a>
+                </li>
+                <li class="nav-item-inner me-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#UCM" data-bs-toggle="tab" id=""
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0">
+                        UCM
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content mt-4">
+                <div class="tab-pane fade show active" id="List" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  ">
+                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
+                            id="">
+                            <thead class="text-center h-20px">
+                                <tr>
+                                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
+                                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">CPT</th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Position</th>
+                                    <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Container Details
+                                    </th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Weight (KGs)</th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Content</th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">VR</th>
+                                </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 pt-1">CPM</th>
+                                    <th nowrap="nowrap" class="px-5">UCM</th>
+                                    <th nowrap="nowrap" class="px-5">ID</th>
+                                    <th nowrap="nowrap" class="px-5">Type</th>
+                                    <th nowrap="nowrap" class="px-5">Owner</th>
+                                    <th nowrap="nowrap" class="px-5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td>1</td>
+                                    <td>11P</td>
+                                    <td>PMC4281AI</td>
+                                    <td>PMC</td>
+                                    <td>AI</td>
+                                    <td></td>
+                                    <td>1700</td>
+                                    <td>C.ELI</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="CPM" role="tabpanel" aria-labelledby="flightsTab-tab">
+                </div>
+                <div class="tab-pane fade" id="LDM" role="tabpanel" aria-labelledby="flightsTab-tab">
+                </div>
+                <div class="tab-pane fade" id="UCM" role="tabpanel" aria-labelledby="flightsTab-tab">
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const flightSelect = document.getElementById('flightSelect');
             const flightLoader = document.getElementById('flightLoader');
             const flightInfo = document.getElementById('flightInfo');
@@ -529,7 +626,7 @@
             // Flight data from backend
             const flightsData = @json($flights ?? []);
 
-            flightSelect.addEventListener('change', function () {
+            flightSelect.addEventListener('change', function() {
                 const selectedFlightId = this.value;
 
                 if (!selectedFlightId) {
@@ -582,7 +679,8 @@
                 if (selectedFlight) {
                     // Reload page with selected flight data after showing loader
                     setTimeout(() => {
-                        window.location.href = `${window.location.pathname}?flight_id=${selectedFlightId}`;
+                        window.location.href =
+                            `${window.location.pathname}?flight_id=${selectedFlightId}`;
                     }, 800); // Increased timeout to show loader longer
                 } else {
                     // Hide loader and show error
