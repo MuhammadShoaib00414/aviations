@@ -36,7 +36,8 @@ class ProcessCpmMessages extends Command
     {
         $today = Carbon::today();
 
-        $messages = Messages::where('message_type', 'CPM')->get()->take(2);
+        $messages = Messages::where('message_type', 'CPM')->get();
+      
         $totalMessages = $messages->count();
         
         $this->info("Found {$totalMessages} CPM messages to process");

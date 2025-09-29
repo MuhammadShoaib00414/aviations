@@ -325,6 +325,11 @@
                 stateSave: false,
                 retrieve: false,
                 destroy: false,
+                  "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
    initComplete: function() {
                     const $tableWrapper = $('#kt_table_remove_flights').closest(
                         '.dataTables_wrapper');

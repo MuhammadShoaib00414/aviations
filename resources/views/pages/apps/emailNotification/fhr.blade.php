@@ -344,6 +344,11 @@
                             searchable: false
                         },
                     ],
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     initComplete: function() {
                         const $tableWrapper = $('#fhr-table').closest(
                             '.dataTables_wrapper');
@@ -351,7 +356,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                     drawCallback: function(settings) {
+                    drawCallback: function(settings) {
                         var table = this.api();
                         table.column(0, {
                             order: 'applied'

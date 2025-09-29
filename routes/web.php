@@ -9,9 +9,10 @@ use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use App\Mail\DelayNotificationMail;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Log;
 use App\Models\EmailNotificationFhr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FhrController;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssetsController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\FlightController;
+use App\Http\Controllers\GenderController;
 use App\Http\Controllers\helpercontroller;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\RosterController;
@@ -37,13 +39,13 @@ use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HtpasswdController;
 use App\Http\Controllers\TempFileController;
 use App\Http\Controllers\AssetsInvController;
-use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
 use App\Http\Controllers\hierarchyController;
 use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\HRM\LeaveController;
 use App\Http\Controllers\HRM\StaffController;
+use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\ApiTestingController;
 use App\Http\Controllers\EquipmentsController;
 use App\Http\Controllers\FlightCommController;
@@ -54,6 +56,7 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\ChoosePanelController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
+use App\Http\Controllers\AircraftCargoPositionController;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Api\ScrapperController;
@@ -63,78 +66,76 @@ use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\StaffServiceController;
+use App\Http\Controllers\SystemAccessController;
 use App\Http\Controllers\BillingReportController;
+use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\OpsReportController;
+use App\Http\Controllers\Occ\PaxReportController;
+
 use App\Http\Controllers\Occ\PtsReportController;
+use App\Http\Controllers\Occ\SCMReportController;
+use App\Http\Controllers\Occ\ULDReportController;
+use App\Http\Controllers\RosterSettingController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\FlightPositionNewController;
-
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
+
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
+
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
-
 use App\Http\Controllers\HRM\WorkinghourConroller;
+
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
+
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 
+use App\Http\Controllers\HRM\PayRollHourController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
+use App\Http\Controllers\FlightNumberDataController;
 
+
+use App\Http\Controllers\HRM\BiddingLeaveController;
+use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 
-use Illuminate\Support\Facades\File;
 use App\Http\Controllers\Admin\FlightStaffController;
-
 use App\Http\Controllers\Admin\FlightWatchController;
+use App\Http\Controllers\FlightPositionNewController;
 use App\Http\Controllers\userdevicesaccessController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
-
-
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
-
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
+use App\Http\Controllers\Occ\PaxTransferReportController;
 use App\Http\Controllers\StaffModulePermissionController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
-use App\Http\Controllers\Admin\LogsController;
-use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-use App\Http\Controllers\HRM\PayRollHourController;
-use App\Http\Controllers\HRM\SLAReportController;
-use App\Http\Controllers\Occ\PaxReportController;
-use App\Http\Controllers\Occ\PaxTransferReportController;
-use App\Http\Controllers\Occ\SCMReportController;
-use App\Http\Controllers\Occ\ULDReportController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\HRM\BiddingLeaveController;
-use App\Http\Controllers\HRM\RosterReportController;
-use App\Http\Controllers\RosterSettingController;
-use App\Http\Controllers\SystemAccessController;
 
 
 
@@ -826,6 +827,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
+        Route::post('/org-chart-data', [HierarchyController::class, 'getOrgChartData'])->name('api.orgchart.data');    
         Route::name('hr.')->group(function () {
             // Route::resource('/hr/staff', StaffController::class);
 
@@ -1388,8 +1390,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             //FlightNumber-Crud Operation
             // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
             Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
-            Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
-            Route::view('/CPM-Demo', 'pages.apps.aircraft-demo.CPM');
+            Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
+            Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
+            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm'); 
+            Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
+            Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');
 
             Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead']);
@@ -1650,7 +1655,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('flight-position-old', [FlightPositionController::class, 'index']);
 
-            Route::get('flight-position', [FlightPositionNewController::class, 'index']);
+            Route::get('flight-position', action: [FlightPositionNewController::class, 'index']);
 
 
             Route::get('current-map-data', [FlightPositionNewController::class, 'CurrentgetMapData']);
@@ -1861,7 +1866,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
     Route::get('/flight-comms-data-new', [FlightCommController::class, 'flightCommsDataNew'])->name('flight.comms.flightCommsDataNew');
 
-    Route::get('/flight-comms-data-new-flight-position', [FlightCommController::class, 'flightCommsDataNewFlightPosotion'])->name('flight.comms.flightCommsDataNewflightposition');
+    Route::get('/flight-comms-data-new-flight-positionflight-po', [FlightCommController::class, 'flightCommsDataNewFlightPosotion'])->name('flight.comms.flightCommsDataNewflightposition');
 
 
     Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');

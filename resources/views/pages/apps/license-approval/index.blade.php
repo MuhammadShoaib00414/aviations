@@ -939,6 +939,7 @@
                     "columns": [{
                             "data": "DT_RowIndex",
                             "orderable": true,
+                            sortable: false
                         },
                         {
                             "data": "name",
@@ -1031,7 +1032,11 @@
 
 
                     ],
-
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     // order: [[1, 'ASC']] // Initial sorting
                 });
                 // Export to CSV
@@ -1139,7 +1144,8 @@
 
                         "columns": [{
                                 "data": "DT_RowIndex",
-                                "orderable": false,
+                                "orderable": true,
+                                sortable: false
                             },
                             {
                                 "data": "name",
@@ -1231,7 +1237,11 @@
                             }
 
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         // order: [[1, 'ASC']] // Initial sorting
                     });
                     // Export to CSV
@@ -1346,6 +1356,8 @@
 
                         "columns": [{
                                 "data": "DT_RowIndex",
+                                "orderable": true,
+                                sortable: false
                             },
                             {
                                 "data": "name",
@@ -1440,7 +1452,11 @@
                             }
 
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         // order: [[1, 'ASC']] // Initial sorting
                     });
                 }
@@ -1549,6 +1565,8 @@
 
                         "columns": [{
                                 "data": "DT_RowIndex",
+                                "orderable": true,
+                                sortable: false
                             },
                             {
                                 "data": "name",
@@ -1639,7 +1657,11 @@
                             }
 
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         // order: [[1, 'ASC']] // Initial sorting
                     });
                 }
@@ -1742,7 +1764,9 @@
                         ajax: "{{ url('/gsrm-index') }}",
 
                         "columns": [{
-                               "data": "DT_RowIndex",
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                                sortable: false
                             },
                             {
                                 "data": "name",
@@ -1827,6 +1851,11 @@
                                 }
                             }
                         ],
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         // "order": [1, 'asc'] // Initial sorting
                     });
                 }
