@@ -22,8 +22,6 @@ return new class extends Migration
             $table->string('uld_serial')->nullable();
             $table->string('airline_code')->nullable();
             $table->timestamps();
-
-            
         });
     }
 
