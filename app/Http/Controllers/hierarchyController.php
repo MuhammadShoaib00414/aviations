@@ -131,9 +131,9 @@ class hierarchyController extends Controller
         // D:\Programs\laragon\www\ams\resources\views\pages\apps\organisation
         // Build the hierarchy tree
         $tree = $this->buildTree($rootEmployees, $employeesByPosition, $positions);
+        // dd($tree);
         $libraryNodes = $this->convertToLibraryFormat($tree);
         // dd($libraryNodes);
-        // dd($tree);
         return view('pages.apps.organisation.organisation-hierarchy', compact('libraryNodes', 'departments'));
     }
 
@@ -174,72 +174,121 @@ class hierarchyController extends Controller
         $colors = ['#cdb4db', '#ffafcc', '#f8ad9d', '#c9cba3', '#00afb9', '#84a59d', '#0081a7'];
         $colorIndex = $level % count($colors);
 
-        return $employees->map(function ($employee, $index) use ($colors, $colorIndex, $level, $parentId) {
+        $result = $employees->map(function ($employee, $index) use ($colors, $colorIndex, $level, $parentId) {
 
             $nodeId = $parentId . '_' . $employee->id . '_' . $index;
 
-            // Basic employee data
             $node = [
                 'id' => $nodeId,
                 'data' => [
                     'imageURL' => $employee->profile_picture ?? 'https://i.pravatar.cc/300?img=' . rand(1, 70),
                     'name' => $employee->full_name ?? $employee->first_name . ' ' . $employee->last_name,
                     'position' => $employee->positionhierarchy->name ?? 'N/A',
-                    'employeeId' => $employee->id,
-                    'airport' -> $employee->airport->iata_code ?? '',
+                    'airport' => $employee->airport->iata_code ?? 'N/A',
+                    'employeeId' => $employee->id
                 ],
                 'options' => [
                     'nodeBGColor' => $colors[$colorIndex],
                     'nodeBGColorHover' => $colors[$colorIndex],
-                ]
+                ],
+                'children' => []
             ];
 
-            // Agar subordinates hain toh unko recursively add karein
             if (isset($employee->subordinates) && $employee->subordinates->isNotEmpty()) {
-                $allChildren = $this->convertToLibraryFormat($employee->subordinates, $level + 1, $nodeId);
+                $childNodes = $this->convertToLibraryFormat($employee->subordinates, $level + 1, $nodeId);
 
-                // Children ko 5 ke groups mein divide karo
-                $node['children'] = $this->limitChildrenPerRow($allChildren, $nodeId);
+                // Ensure children is always an array
+                $node['children'] = is_array($childNodes) ? $childNodes : [];
+
+                // Children ko vertical groups mein organize karo - RECURSIVELY
+                if (!empty($node['children'])) {
+                    $node['children'] = $this->organizeChildrenInVerticalGroupsRecursive($node['children'], $nodeId, $level + 1);
+                }
             }
 
             return $node;
-        })->toArray();
+        });
+
+        return $result->isNotEmpty() ? $result->toArray() : [];
     }
 
-    private function limitChildrenPerRow($children, $parentId, $maxPerRow = 5)
+    private function organizeChildrenInVerticalGroupsRecursive($children, $parentId, $level = 0, $maxPerRow = 3)
     {
-        if (count($children) <= $maxPerRow) {
-            return $children;
+        $totalChildren = count($children);
+
+        // Agar 3 se kam children hain, directly return karo (with recursive processing)
+        if ($totalChildren <= $maxPerRow) {
+            return array_map(function ($child) use ($level, $maxPerRow) {
+                // Recursively process child's children bhi
+                if (isset($child['children']) && !empty($child['children'])) {
+                    $child['children'] = $this->organizeChildrenInVerticalGroupsRecursive($child['children'], $child['id'], $level + 1, $maxPerRow);
+                }
+                return $child;
+            }, $children);
         }
 
+        // Calculate kitne groups banenge
+        $actualGroups = ceil($totalChildren / $maxPerRow);
+        $childrenPerGroup = ceil($totalChildren / $actualGroups);
+
         $result = [];
-        $chunks = array_chunk($children, $maxPerRow);
+        $chunks = array_chunk($children, $childrenPerGroup);
 
         foreach ($chunks as $chunkIndex => $chunk) {
-            if ($chunkIndex === 0) {
-                // Pehla chunk directly add karo
-                $result = array_merge($result, $chunk);
+            // Agar chunk mein sirf 1 node hai, directly add karo (with recursive processing)
+            if (count($chunk) === 1) {
+                $singleChild = $chunk[0];
+                // Recursively process child's children
+                if (isset($singleChild['children']) && !empty($singleChild['children'])) {
+                    $singleChild['children'] = $this->organizeChildrenInVerticalGroupsRecursive($singleChild['children'], $singleChild['id'], $level + 1, $maxPerRow);
+                }
+                $result[] = $singleChild;
             } else {
-                // Additional chunks ke liye "More" node banayein
-                $moreNode = [
-                    'id' => $parentId . '_more_' . $chunkIndex,
+                $groupNode = [
+                    'id' => $parentId . '_vgroup_l' . $level . '_' . ($chunkIndex + 1),
                     'data' => [
-                        'imageURL' => 'https://cdn-icons-png.flaticon.com/512/1828/1828817.png',
-                        'name' => 'More (' . count($children) - ($maxPerRow * $chunkIndex) . ')',
-                        'isMoreNode' => true,
-                        'originalChildren' => $chunk // Original children store karo
+                        'imageURL' => 'https://cdn-icons-png.flaticon.com/512/2099/2099058.png',
+                        'name' => 'Team ' . ($chunkIndex + 1),
+                        'isVerticalGroup' => true,
+                        'groupNumber' => $chunkIndex + 1,
+                        'totalGroups' => count($chunks),
+                        'memberCount' => count($chunk),
+                        'originalCount' => $totalChildren,
+                        'level' => $level
                     ],
                     'options' => [
-                        'nodeBGColor' => '#6c757d',
-                        'nodeBGColorHover' => '#5a6268',
+                        'nodeBGColor' => $this->getGroupColor($level),
+                        'nodeBGColorHover' => $this->getGroupColor($level, true),
                     ],
-                    'children' => $chunk // Yeh wala chunk as children add karo
+                    'children' => array_map(function ($child) use ($level, $maxPerRow) {
+                        // Recursively process each child in the group
+                        if (isset($child['children']) && !empty($child['children'])) {
+                            $child['children'] = $this->organizeChildrenInVerticalGroupsRecursive($child['children'], $child['id'], $level + 1, $maxPerRow);
+                        }
+                        return $child;
+                    }, $chunk)
                 ];
 
-                $result[] = $moreNode;
+                $result[] = $groupNode;
             }
         }
 
         return $result;
+    }
+
+    private function getGroupColor($level, $hover = false)
+    {
+        $colors = [
+            0 => ['normal' => '#28a745', 'hover' => '#218838'],
+            1 => ['normal' => '#17a2b8', 'hover' => '#138496'],
+            2 => ['normal' => '#6f42c1', 'hover' => '#5a3592'],
+            3 => ['normal' => '#e83e8c', 'hover' => '#c2176b'],
+            4 => ['normal' => '#fd7e14', 'hover' => '#e65c00'],
+            5 => ['normal' => '#20c997', 'hover' => '#1aa179'],
+            6 => ['normal' => '#6c757d', 'hover' => '#545b62']
+        ];
+
+        $colorSet = $colors[$level] ?? $colors[0];
+        return $hover ? $colorSet['hover'] : $colorSet['normal'];
     }
 }
