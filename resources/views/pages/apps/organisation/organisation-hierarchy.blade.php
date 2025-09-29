@@ -26,12 +26,87 @@
             cursor: grabbing;
         }
 
-        .org-tree {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-width: max-content;
-            /* this allows tree to scroll if too wide */
+        /* Organisation Hierarchy Custom Styles */
+
+        #orgTree {
+            height: 100vh !important;
+        }
+
+        /* Tree container */
+        .apex-tree-container {
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Node styling */
+        .apex-tree-node {
+            transition: all 0.3s ease;
+        }
+
+        .apex-tree-node:hover {
+            z-index: 1000;
+        }
+
+        /* Connection lines */
+        .apex-tree-connector {
+            stroke: #b0b0b0;
+            stroke-width: 2;
+        }
+
+        /* Toolbar customization */
+        .apex-tree-toolbar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+
+        .apex-tree-toolbar button {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin: 0 2px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .apex-tree-toolbar button:hover {
+            background: #0056b3;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .controls {
+                top: 10px;
+                right: 10px;
+                padding: 8px;
+            }
+
+            .btn {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            #orgTree {
+                height: calc(100vh - 60px) !important;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .controls {
+                display: none;
+            }
+
+            #orgTree {
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .apex-tree-node {
+                break-inside: avoid;
+            }
         }
 
 
@@ -203,6 +278,11 @@
             background: #3B82F6;
             border-radius: 3px;
         }
+
+        .svg-chart-container {
+            overflow-x: hidden;
+            height: 100vh !important;
+        }
     </style>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -235,18 +315,16 @@
 
     <h1 class="text-lg font-bold mt-4 mb-6">Department Hierarchy</h1>
     <div class="org-tree-wrapper">
-        <div class="org-tree">
-            @foreach ($tree as $employee)
-                @include('pages.apps.organisation._employee', ['employee' => $employee])
-            @endforeach
-        </div>
+
     </div>
 
+    <input type="search" placeholder="search by name" oninput="filterChart(event)" />
 
-    {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
+    <div class="main-chart-area"></div> {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
 
 
     </div> --}}
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.toggle-btn').forEach(button => {
@@ -260,8 +338,149 @@
             });
         });
     </script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-org-chart@3.0.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-flextree@2.1.2/build/d3-flextree.js"></script>
     @push('scripts')
         <script>
+            var chart = null;
+
+            function filterChart(e) {
+                // Get input value
+                const value = e.srcElement.value;
+
+                // Clear previous higlighting
+                chart.clearHighlighting();
+
+                // Get chart nodes
+                const data = chart.data();
+
+                // Mark all previously expanded nodes for collapse
+                data.forEach((d) => (d._expanded = false));
+
+                // Loop over data and check if input value matches any name
+                data.forEach((d) => {
+                    if (value != '' && d.name.toLowerCase().includes(value.toLowerCase())) {
+                        // If matches, mark node as highlighted
+                        d._highlighted = true;
+                        d._expanded = true;
+                    }
+                });
+
+                // Update data and rerender graph
+                chart.data(data).render().fit();
+
+                console.log('filtering chart', e.srcElement.value);
+            }
+
+
+
+            fetch('/org-chart-data', {
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    method: "POST",
+                    body: JSON.stringify({
+                        department_id: $('#department-select').val(),
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+
+                    }),
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+
+                    return response.json();
+                })
+                .then((data) => {
+                    const VIRTUAL_ROOT_ID = 'ORG_CHART_ROOT';
+                    const chartData = [];
+                    let hasRoot = false;
+
+
+
+                    data.forEach(d => {
+                        // Agar employee ka parentId null ya khaali hai, toh usko VIRTUAL_ROOT_ID de dein
+                        if (d.parentId === null || d.parentId === "") {
+                            d.parentId = VIRTUAL_ROOT_ID;
+                            hasRoot = true; // Kam se kam ek root mila
+                        }
+
+                        // Final array mein employee ko add karein
+                        chartData.push(d);
+                    });
+                    if (hasRoot) {
+                        chartData.push({
+                            id: VIRTUAL_ROOT_ID,
+                            parentId: null,
+                            name: 'Organization Structure',
+                            position: 'Top Hierarchy',
+                            image: null,
+                            _height: 1,
+                            _width: 1
+                        });
+                    }
+                    chart = new d3.OrgChart()
+                        .nodeHeight((d) => 95 + 25)
+                        .nodeWidth((d) => 220 + 2)
+                        .childrenMargin((d) => 50)
+                        .compactMarginBetween((d) => 35)
+                        .compactMarginPair((d) => 30)
+                        .neighbourMargin((a, b) => 20)
+                        .onNodeClick(function(d) {
+                            const clickedNodeId = d.data.id;
+                            if (clickedNodeId === 'ORG_CHART_ROOT') {
+                                chart.fit();
+                                return;
+                            }
+                            chart.setUpToTheRootHighlighted(clickedNodeId)
+                                .render()
+                                .fit();
+                        })
+
+                        .nodeContent(function(d, i, arr, state) {
+
+                            const color = '#FFFFFF';
+                            const imageDiffVert = 37 + 2;
+                             const doubleClickAction = `chart.clearHighlighting().render();`;
+                            return `
+        <div style='width:${
+            d.width
+        }px;height:${d.height}px;padding-top:${imageDiffVert - 2}px;padding-left:1px;padding-right:1px'>
+            <div style="font-family: 'Inter', sans-serif;background-color:${d.data.color};  margin-left:-1px;width:${d.width - 2}px;height:${d.height - imageDiffVert}px;border-radius:10px;border: 1px solid #E4E2E9">
+                
+                <div ondblclick="${doubleClickAction}"  style="display:flex;justify-content:flex-end;margin-top:5px;margin-right:8px">${
+                    d.data.airport ?? ''
+                }</div>
+                <div style="background-color:${color};margin-top:${-imageDiffVert - 20}px;margin-left:${15}px;border-radius:100px;width:50px;height:50px;" ></div>
+                
+                <div style="margin-top:${
+                    -imageDiffVert - 20
+                }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
+                
+                <div style="font-size:13px;color:#08011E;margin-left:20px;margin-top:10px">  ${
+                    d.data.name
+                } </div>
+                <div style="color:#716E7B;margin-left:20px;margin-top:3px;font-size:10px;"> ${
+                    d.data.position
+                } </div>
+
+            </div>
+        </div>
+                    `;
+                        })
+                        .container(`.main-chart-area`)
+                        .data(chartData)
+                        .render();
+
+
+                })
+                .catch(error => console.error('Error fetching data:', error));
+
+
+
             function adjustHorizontalLines() {
                 // For subordinates-scrollable
                 document.querySelectorAll('.subordinates-scrollable').forEach(container => {
