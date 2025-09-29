@@ -18,7 +18,8 @@ return new class extends Migration
             // status: duty | off | leave | holiday | na (not assigned)
             $table->enum('status', ['duty','off','leave','holiday','na'])->default('na');
             // reason for off (if status = off)
-            $table->enum('off_reason', ['cycle','preferred','weekend','holiday','manual'])->nullable();
+            // $table->enum('off_reason', ['cycle','preferred','weekend','holiday','manual'])->nullable();
+            $table->string('off_reason')->nullable();
             $table->unsignedTinyInteger('cycle_week')->nullable(); // 1 or 2
             $table->boolean('preferred_match')->default(false);
             $table->boolean('published')->default(false); // finalized/published
