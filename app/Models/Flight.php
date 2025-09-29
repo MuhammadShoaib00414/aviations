@@ -18,6 +18,7 @@ use App\Models\FlightSequence;
 use App\Models\User;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
+use App\Models\CpmParsedMessage;
 
 
 class Flight extends Model
@@ -277,5 +278,9 @@ class Flight extends Model
         return $this->hasMany(RosterService::class, 'flight_id', 'id');
     }
 
+    public function cpmParsedMessages()
+    {
+        return $this->hasMany(CpmParsedMessage::class, 'flight_id');
+    }
 
 }

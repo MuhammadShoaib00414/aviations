@@ -18,31 +18,31 @@ class SendDelayNotifications extends Command
 
     public function handle()
     {
-        Log::info('Starting delay notifications process...');
+        //Log::info('Starting delay notifications process...');
 
         // Fetch all active delay codes with email notification groups
         // $delayCodes = DelayCode::with('emailNotificationGroup')->get();
         $delayCodes = DelayCode::whereHas('emailNotificationGroup')->with('emailNotificationGroup')->get();
 
-        Log::info('Fetched ' . $delayCodes->count() . ' delay codes.');
+        //Log::info('Fetched ' . $delayCodes->count() . ' delay codes.');
         // $this->info($delayCodes);
 
         foreach ($delayCodes as $delayCode) {
-            Log::info('Processing delay code: ' . $delayCode->id . ' (Numeric Code: ' . $delayCode->numeric_code . ', Alpha Code: ' . $delayCode->alpha_code . ')');
+            //Log::info('Processing delay code: ' . $delayCode->id . ' (Numeric Code: ' . $delayCode->numeric_code . ', Alpha Code: ' . $delayCode->alpha_code . ')');
             // $this->info('Processing delay code: ' . $delayCode->id . ' (Numeric Code: ' . $delayCode->numeric_code . ', Alpha Code: ' . $delayCode->alpha_code . ')');
             // $this->info($delayCode->emailNotificationGroup);
             // $this->info($delayCodes);
 
             // Check if email notification group is enabled
             if ($delayCode->emailNotificationGroup && !$delayCode->emailNotificationGroup->disabled) {
-                Log::info('Email notification group is enabled for delay code: ' . $delayCode->id);
+                //Log::info('Email notification group is enabled for delay code: ' . $delayCode->id);
                 // $this->info('Email notification group is enabled for delay code: ' . $delayCode->id);
                 // Fetch emails from email notification group
                 
                 $emails = explode(';', $delayCode->emailNotificationGroup->email_addresses); // Semicolon separated emails
                 $emails = array_map('trim', $emails); // Trim whitespace from emails
                 $emails = implode(',', $emails); // Convert to comma separated emails
-                Log::info('Fetched emails for delay code: ' . $delayCode->id . ' - ' . $emails);
+                //Log::info('Fetched emails for delay code: ' . $delayCode->id . ' - ' . $emails);
 
                 // Fetch matching flight delays
                 $flightDelays = FlightDelays::where('delay_type', $delayCode->delay_type)
@@ -50,12 +50,12 @@ class SendDelayNotifications extends Command
                     ->get();
                 // $this->info($flightDelays);
                     
-                Log::info('Fetched ' . $flightDelays->count() . ' flight delays for delay code: ' . $delayCode->id);
+                //Log::info('Fetched ' . $flightDelays->count() . ' flight delays for delay code: ' . $delayCode->id);
                 // if ($flightDelays->email_sent === 0) {
                     foreach ($flightDelays as $flightDelay) {
                         if ($flightDelay->email_sent === 0) {
 
-                        Log::info('Processing flight delay: ' . $flightDelay->id);
+                        //Log::info('Processing flight delay: ' . $flightDelay->id);
                         $this->info('Processing flight delay: ' . $flightDelay->id);
 
                         // Fetch flight details
@@ -67,7 +67,7 @@ class SendDelayNotifications extends Command
                          $this->info($flightDelay->flight_id,$delayCodes->airline);
                         
                         if ($flight) {
-                            Log::info('Flight details found for flight delay: ' . $flightDelay->id);
+                            //Log::info('Flight details found for flight delay: ' . $flightDelay->id);
 
                             // Prepare email content
                             $emailContent = [
@@ -100,11 +100,11 @@ class SendDelayNotifications extends Command
                                 $delayCode->emailNotificationGroup->email_subject
                             );
 
-                            Log::info('Email content prepared for flight delay: ' . $flightDelay->id);
+                            //Log::info('Email content prepared for flight delay: ' . $flightDelay->id);
 
                             // Send email to all addresses in the email notification group
                             foreach (explode(',', $emails) as $email) {
-                                Log::info('Sending email to: ' . $email);
+                                //Log::info('Sending email to: ' . $email);
                                 // Mail::to(trim($email))->queue(new FlightDelayNotificationMail([
                                 //     'email_subject' => $emailSubject,
                                 //     'email_body' => $emailBody,
@@ -126,11 +126,11 @@ class SendDelayNotifications extends Command
                     }
                 }
             } else {
-                Log::info('Email notification group is disabled or not found for delay code: ' . $delayCode->id);
+                //Log::info('Email notification group is disabled or not found for delay code: ' . $delayCode->id);
             }
         }
 
-        Log::info('Delay notifications process completed.');
+        //Log::info('Delay notifications process completed.');
         $this->info('Delay notifications sent successfully.');
     }
 }

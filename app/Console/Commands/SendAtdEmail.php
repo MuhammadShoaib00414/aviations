@@ -73,7 +73,7 @@ class SendAtdEmail extends Command
                     // dispatch(new SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
                     dispatch((new SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues))->onQueue('SendEmailJobFhr'));
 
-                    Log::info("SendAtdEmail for Flight#".$flight->id.' Flight Number#'.$flight->flight_info);
+                    // Log::info("SendAtdEmail for Flight#".$flight->id.' Flight Number#'.$flight->flight_info);
                 } else {
                     $flight->update(['atd_email_send'=>1]); //Skip
                 }

@@ -18,8 +18,8 @@ class UCMMessageParser
         $lines = preg_split('/\r\n|\r|\n/', trim($this->message));
         $data = [
             'flight_number' => null,
-            'sequence' => null,
-            'aircraft' => null,
+            'flight_day' => null,
+            'registration' => null,
             'departure' => null,
             'arrival' => null,
             'inbound' => [],
@@ -35,8 +35,8 @@ class UCMMessageParser
             // Parse header like: EI650/20.EIEDP.DUB
             if (preg_match('/^([A-Z0-9]+)\/(\d+)\.([A-Z0-9]+)\.([A-Z0-9]+)/', $line, $m)) {
                 $data['flight_number'] = $m[1];
-                $data['sequence'] = $m[2];
-                $data['aircraft'] = $m[3];
+                $data['flight_day'] = $m[2];
+                $data['registration'] = $m[3];
                 $data['departure'] = $m[4] ?? null;
                 continue;
             }

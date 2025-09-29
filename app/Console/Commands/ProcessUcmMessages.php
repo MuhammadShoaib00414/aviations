@@ -36,9 +36,9 @@ class ProcessUcmMessages extends Command
     {
         $today = Carbon::today();
 
-        $messages = Messages::where('message_type', 'UCM')->get();
+        $messages = Messages::where('message_type', 'UCM')->select('id','flight_id','message_id','message')->get()->take(2);
         $totalMessages = $messages->count();
-        
+       
         $this->info("Found {$totalMessages} UCM messages to process");
 
         $processedCount = 0;
@@ -46,7 +46,7 @@ class ProcessUcmMessages extends Command
         foreach ($messages as $msg) {
             
             $this->info("Dispatching job for message: {$msg->id}");
-            ProcessUcmMessageJob::dispatch($msg)->onQueue('process-ucm-messages');
+            ProcessUcmMessageJob::dispatch($msg,$msg->flight_id)->onQueue('process-ucm-messages');
             $processedCount++;
         }
 

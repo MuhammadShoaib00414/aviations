@@ -54,7 +54,7 @@
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-down fs-2">
+                    <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
@@ -111,7 +111,7 @@
         <table class="table mt-4 align-middle tableStandard" id="kt_table_deley1">
             <thead class="text-center">
                 <tr class="align-middle">
-                    <th class="px-5" scope="col">Sel</th>
+                    <th class="px-5 align-middle" scope="col">Sel</th>
                     <th class="px-5 align-middle text-center" scope="col">No.</th>
                     <th class="px-5" scope="col">Group</th>
                     <th class="px-5" scope="col" nowrap="nowrap">Group (Local)</th>
@@ -729,9 +729,11 @@
                     createdRow: function(row, data, dataIndex) {
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },
+                    "order": [],
                     columnDefs: [{
                             targets: 0,
-                            orderable: false
+                            orderable: false,
+                            "sorting": false
                         },
                         {
                             targets: 1,

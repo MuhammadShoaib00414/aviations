@@ -25,7 +25,7 @@ class AutoTimeoutEmployees extends Command
             ->pluck('employee_id');
 
         if ($employee_ids->isEmpty()) {
-            $this->info('No employees to time out.');
+            // $this->info('No employees to time out.');
             return;
         }
 
@@ -39,7 +39,7 @@ class AutoTimeoutEmployees extends Command
                     $attendance->time_out = Carbon::now()->format('H:i');
                     $attendance->status = 'time_out';
                     $attendance->save();
-                    $this->info(count($attendances) . ' employees timed out.');
+                    // $this->info(count($attendances) . ' employees timed out.');
                 }
             }
         }

@@ -10,22 +10,20 @@ class CpmMessageDetails extends Model
     use HasFactory;
     protected $table = 'cpm_message_details';
     protected $fillable = [
-        'cpm_messages_id',
-        'container_code',
-        'flight_reference_code',
-        'container_number',
-        'destination_code',
+        'cpm_message_id',
+        'position',
+        'uld',
+        'destination',
         'weight',
-        'uld_type',
-        'serial_number',
-        'ailine_code',
-        'special_handling_code',
-
+        'compartment',
+        'status',
+        'remarks',
+        'is_bulk',
     ];
 
-    public function cpm()
+    public function message()
     {
-        return $this->belongsTo(CpmParsedMessage::class, 'cpm_parsed_message_id');
+        return $this->belongsTo(CpmParsedMessage::class, 'cpm_message_id');
     }
 
 

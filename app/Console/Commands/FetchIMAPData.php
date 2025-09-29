@@ -92,10 +92,10 @@ class FetchIMAPData extends ImapIdleCommand
                     //     'file_name' => $attachmentName,
                     // ]);
 
-                    Log::info("Attachment saved successfully: " . $uniqueFileName);
+                    // Log::info("Attachment saved successfully: " . $uniqueFileName);
                 } catch (\Exception $e) {
                     // Log the error
-                    Log::error("Failed to save attachment: " . $e->getMessage());
+                    // Log::error("Failed to save attachment: " . $e->getMessage());
 
                     // Optionally, you can handle the error further (e.g., notify the admin)
                 }

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Arr;
 use App\Models\TRC;
 use App\Models\FlightSectorLdm;
+use App\Models\CpmParsedMessage;
 use App\Models\ChatSsr;
 use App\Models\flight_comm;
 use App\Models\HRM\Employee;
@@ -307,6 +308,22 @@ class Flight extends Model
         return $this->hasMany(FlightSectorLdm::class, 'flight_id');
     }
 
+    /**
+     * Get CPM messages for this flight
+     */
+    public function cpmMessages()
+    {
+        return $this->hasMany(CpmParsedMessage::class, 'flight_id');
+    }
+
+    /**
+     * Get LDM messages for this flight (alias for sector_ldm)
+     */
+    public function ldmMessages()
+    {
+        return $this->hasMany(FlightSectorLdm::class, 'flight_id');
+    }
+
     public function chat_ssr()
     {
         return $this->hasOne(ChatSsr::class, 'flight_id');
@@ -342,7 +359,7 @@ class Flight extends Model
 
     public function delayCodes()
     {
-        return $this->hasMany(FlightDelay::class, 'flight_delay_id', 'id');
+        return $this->hasMany(FlightDelays::class, 'flight_delay_id', 'id');
     }
 
 

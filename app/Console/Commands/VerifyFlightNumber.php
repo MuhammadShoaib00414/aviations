@@ -29,7 +29,7 @@ class VerifyFlightNumber extends Command
        
         if(function_exists('flightNumberVerify')) {
             flightNumberVerify();
-            Log::info("flightNumberVerify");
+            // Log::info("flightNumberVerify");
         }
         return Command::SUCCESS;
     }

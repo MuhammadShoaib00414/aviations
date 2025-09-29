@@ -420,6 +420,7 @@
                             data: 'actions'
                         },
                     ],
+                    "order": [],
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');
@@ -431,6 +432,7 @@
                         targets: 1,
                         orderable: true,
                         type: 'data-attribute',
+                        "sorting": false
                     }],
                     drawCallback: function(settings) {
                         var table = this.api();

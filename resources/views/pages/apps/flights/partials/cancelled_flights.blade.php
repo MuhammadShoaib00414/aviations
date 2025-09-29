@@ -133,12 +133,12 @@
                     "type": "GET",
                     "data": function(d) {
                         return {
-                            flightsFor : "Cancel",
-                            type : $('[name="type"]').val() ?? "departure_airport_id",
-                            airline_id : $('[name="airline_id"]').val() ?? "",
-                            airport_id : $('[name="airport_id"]').val()??"",
-                            from_date : $('[name="from_date"]').val(),
-                            to_date : $('[name="to_date"]').val(),
+                            flightsFor: "Cancel",
+                            type: $('[name="type"]').val() ?? "departure_airport_id",
+                            airline_id: $('[name="airline_id"]').val() ?? "",
+                            airport_id: $('[name="airport_id"]').val() ?? "",
+                            from_date: $('[name="from_date"]').val(),
+                            to_date: $('[name="to_date"]').val(),
 
                             draw: d.draw,
                             start: d.start,
@@ -182,8 +182,7 @@
                     infoEmpty: "No Flights Available",
                     infoFiltered: "(filtered from _MAX_ total flights)"
                 },
-                buttons: [
-                    {
+                buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Flights",
                         filename: 'Flights_' + new Date().toISOString().slice(0, 10),
@@ -205,8 +204,7 @@
                     }
                 ],
 
-                columns: [
-                    {
+                columns: [{
                         data: 'sel',
                         class: 'py-1',
                         searchable: false,
@@ -325,7 +323,11 @@
                 stateSave: false,
                 retrieve: false,
                 destroy: false,
-
+                "order": [],
+                "columnDefs": [{
+                    "orderable": true, // Columns sortable hain
+                    "sorting": false, // Initial state me sorting off
+                }],
                 initComplete: function() {
                     const $tableWrapper = $('#kt_table_cancel_flights').closest(
                         '.dataTables_wrapper');

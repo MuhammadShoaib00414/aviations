@@ -42,7 +42,7 @@ class ProcessCpmMessageJob implements ShouldQueue
     {
         try {
             $parsed_CPM = (new CPMMessageParser($this->message->message))->parse();
-            CPMHandler($parsed_CPM, $this->message, $this->message->message);
+            CPMHandler($parsed_CPM, $this->message, $this->message->message,$this->message->flight_id);
         } catch (Exception $e) {
             Log::error('Failed to process CPM message: ' . $e->getMessage(), [
                 'message_id' => $this->message->id,

@@ -260,6 +260,10 @@
                     order: [
                         [1, 'asc']
                     ],
+                    "columnDefs": [{
+                        "orderable": false, // Columns sortable hain
+                        "sorting": false // Initial state me sorting off
+                    }],
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
@@ -702,7 +706,11 @@
                                 searchable: false
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
 
@@ -830,7 +838,11 @@
                                 searchable: false
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
                 // End of Override Leave Table
@@ -943,7 +955,11 @@
                                 searchable: false,
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
                 // End of In Line Leave Table
@@ -1055,7 +1071,11 @@
                                 searchable: false
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
                 // End of Approved Leave Table
@@ -1167,7 +1187,11 @@
                                 searchable: false
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
                 // End of Declined Leave Table
@@ -1273,7 +1297,11 @@
                                 name: 'last_update'
                             },
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
                 // End of Void Leave Table
@@ -1385,7 +1413,11 @@
                                 searchable: false
                             }
                         ],
-
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                     });
                 }
 
