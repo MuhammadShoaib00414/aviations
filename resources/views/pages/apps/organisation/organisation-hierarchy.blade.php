@@ -278,6 +278,11 @@
             background: #3B82F6;
             border-radius: 3px;
         }
+
+        .svg-chart-container {
+            overflow-x: hidden;
+            height: 100vh !important;
+        }
     </style>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -313,24 +318,9 @@
 
     </div>
 
-    <div class="container-fluid">
-        <!-- Controls -->
-        <div class="controls">
-            <button class="btn btn-zoom-in" onclick="zoomIn()">Zoom In</button>
-            <button class="btn btn-zoom-out" onclick="zoomOut()">Zoom Out</button>
-            <button class="btn btn-reset" onclick="resetZoom()">Reset</button>
-        </div>
+    <input type="search" placeholder="search by name" oninput="filterChart(event)" />
 
-        <!-- Loading -->
-        <div class="loading" id="loading">
-            <div class="spinner"></div>
-            Loading Organization Hierarchy...
-        </div>
-
-        <!-- Tree Container -->
-        <div id="orgTree"></div>
-    </div>
-    {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
+    <div class="main-chart-area"></div> {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
 
 
     </div> --}}
@@ -348,431 +338,148 @@
             });
         });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/apextree"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-org-chart@3.0.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-flextree@2.1.2/build/d3-flextree.js"></script>
     @push('scripts')
         <script>
-            let tree;
+            var chart = null;
 
-            // Tree data from PHP
-            const treeData = @json($libraryNodes);
+            function filterChart(e) {
+                // Get input value
+                const value = e.srcElement.value;
 
-            // Main initialization function
-            function initializeTree() {
-                console.log('Initializing tree with data:', treeData);
+                // Clear previous higlighting
+                chart.clearHighlighting();
 
-                // Safely hide loading
-                const loadingElement = document.getElementById('loading');
-                if (loadingElement) {
-                    loadingElement.style.display = 'none';
-                }
+                // Get chart nodes
+                const data = chart.data();
 
-                // Process data for tree with recursive vertical grouping
-                const processedData = processTreeDataWithVerticalGrouping(treeData);
-                console.log('Processed Data:', processedData);
+                // Mark all previously expanded nodes for collapse
+                data.forEach((d) => (d._expanded = false));
 
-                // Tree options
-                const options = {
-                    contentKey: 'data',
-                    width: '100%',
-                    height: '100vh',
-                    nodeWidth: 160,
-                    nodeHeight: 110,
-                    fontColor: '#fff',
-                    borderColor: '#333',
-                    childrenSpacing: 70,
-                    siblingSpacing: 35,
-                    direction: 'top',
-
-                    nodeTemplate: (content) => {
-                        return generateNodeTemplate(content);
-                    },
-
-                    canvasStyle: 'border: none; background: #f8f9fa;',
-                    enableToolbar: false,
-
-                    // Events
-                    onNodeClick: function(node) {
-                        handleNodeClick(node);
-                    },
-
-                    onRender: function() {
-                        console.log('Tree rendered successfully');
+                // Loop over data and check if input value matches any name
+                data.forEach((d) => {
+                    if (value != '' && d.name.toLowerCase().includes(value.toLowerCase())) {
+                        // If matches, mark node as highlighted
+                        d._highlighted = true;
+                        d._expanded = true;
                     }
-                };
+                });
 
-                // Initialize tree
-                try {
-                    const treeContainer = document.getElementById('orgTree');
-                    if (!treeContainer) {
-                        throw new Error('Tree container not found');
+                // Update data and rerender graph
+                chart.data(data).render().fit();
+
+                console.log('filtering chart', e.srcElement.value);
+            }
+
+
+
+            fetch('/org-chart-data', {
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    method: "POST",
+                    body: JSON.stringify({
+                        department_id: $('#department-select').val(),
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+
+                    }),
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
                     }
 
-                    tree = new ApexTree(treeContainer, options);
-                    tree.render({
-                        id: 'root',
-                        data: {
-                            name: 'Organization Hierarchy'
-                        },
-                        children: processedData
+                    return response.json();
+                })
+                .then((data) => {
+                    const VIRTUAL_ROOT_ID = 'ORG_CHART_ROOT';
+                    const chartData = [];
+                    let hasRoot = false;
+
+
+
+                    data.forEach(d => {
+                        // Agar employee ka parentId null ya khaali hai, toh usko VIRTUAL_ROOT_ID de dein
+                        if (d.parentId === null || d.parentId === "") {
+                            d.parentId = VIRTUAL_ROOT_ID;
+                            hasRoot = true; // Kam se kam ek root mila
+                        }
+
+                        // Final array mein employee ko add karein
+                        chartData.push(d);
                     });
-
-                    console.log('Tree rendered successfully!');
-
-                } catch (error) {
-                    console.error('Error initializing tree:', error);
-                    const loadingElement = document.getElementById('loading');
-                    if (loadingElement) {
-                        loadingElement.innerHTML =
-                            '<div style="color: red; text-align: center;">Error loading organization chart. Please refresh the page.</div>';
+                    if (hasRoot) {
+                        chartData.push({
+                            id: VIRTUAL_ROOT_ID,
+                            parentId: null,
+                            name: 'Organization Structure',
+                            position: 'Top Hierarchy',
+                            image: null,
+                            _height: 1,
+                            _width: 1
+                        });
                     }
-                }
-            }
+                    chart = new d3.OrgChart()
+                        .nodeHeight((d) => 95 + 25)
+                        .nodeWidth((d) => 220 + 2)
+                        .childrenMargin((d) => 50)
+                        .compactMarginBetween((d) => 35)
+                        .compactMarginPair((d) => 30)
+                        .neighbourMargin((a, b) => 20)
+                        .onNodeClick(function(d) {
+                            const clickedNodeId = d.data.id;
+                            if (clickedNodeId === 'ORG_CHART_ROOT') {
+                                chart.fit();
+                                return;
+                            }
+                            chart.setUpToTheRootHighlighted(clickedNodeId)
+                                .render()
+                                .fit();
+                        })
 
-            // RECURSIVE VERTICAL GROUPING FUNCTION - YEH ADD KARO
-            function enforceRecursiveVerticalGrouping(node, maxChildrenPerRow = 3, level = 0) {
-                if (!node || typeof node !== 'object') return node;
+                        .nodeContent(function(d, i, arr, state) {
 
-                // Ensure children exists and is array
-                if (!node.children) {
-                    node.children = [];
-                } else if (!Array.isArray(node.children)) {
-                    node.children = Object.values(node.children);
-                }
-
-                // Process current node's children
-                if (node.children.length > maxChildrenPerRow) {
-                    const chunks = [];
-                    for (let i = 0; i < node.children.length; i += maxChildrenPerRow) {
-                        chunks.push(node.children.slice(i, i + maxChildrenPerRow));
-                    }
-
-                    node.children = chunks.map((chunk, index) => {
-                        // Agar single child hai toh directly return with recursive processing
-                        if (chunk.length === 1) {
-                            return enforceRecursiveVerticalGrouping(chunk[0], maxChildrenPerRow, level + 1);
-                        }
-
-                        // Group node create karo
-                        return {
-                            id: `${node.id}_l${level}_group_${index + 1}`,
-                            data: {
-                                imageURL: 'https://cdn-icons-png.flaticon.com/512/2099/2099058.png',
-                                name: `Team ${index + 1}`,
-                                isVerticalGroup: true,
-                                groupNumber: index + 1,
-                                totalGroups: chunks.length,
-                                memberCount: chunk.length,
-                                originalCount: node.children.length,
-                                level: level
-                            },
-                            options: {
-                                nodeBGColor: getGroupColor(level),
-                                nodeBGColorHover: getGroupColor(level, true),
-                            },
-                            children: chunk.map(child =>
-                                enforceRecursiveVerticalGrouping(child, maxChildrenPerRow, level + 1)
-                            )
-                        };
-                    });
-                } else {
-                    // Recursively process children (even if count is less than max)
-                    node.children = node.children.map(child =>
-                        enforceRecursiveVerticalGrouping(child, maxChildrenPerRow, level + 1)
-                    );
-                }
-
-                return node;
-            }
-
-            // Group colors function
-            function getGroupColor(level, isHover = false) {
-                const colors = {
-                    0: {
-                        normal: '#28a745',
-                        hover: '#218838'
-                    },
-                    1: {
-                        normal: '#17a2b8',
-                        hover: '#138496'
-                    },
-                    2: {
-                        normal: '#6f42c1',
-                        hover: '#5a3592'
-                    },
-                    3: {
-                        normal: '#e83e8c',
-                        hover: '#c2176b'
-                    },
-                    4: {
-                        normal: '#fd7e14',
-                        hover: '#e65c00'
-                    },
-                    5: {
-                        normal: '#20c997',
-                        hover: '#1aa179'
-                    },
-                    6: {
-                        normal: '#6c757d',
-                        hover: '#545b62'
-                    }
-                };
-
-                const colorSet = colors[level] || colors[0];
-                return isHover ? colorSet.hover : colorSet.normal;
-            }
-
-            // Updated data processing function with vertical grouping
-            function processTreeDataWithVerticalGrouping(data) {
-                if (!data) {
-                    console.warn('No tree data provided');
-                    return [];
-                }
-
-                // Convert to array if needed
-                if (!Array.isArray(data)) {
-                    if (typeof data === 'object' && data !== null) {
-                        data = Object.values(data);
-                    } else {
-                        data = [];
-                    }
-                }
-
-                console.log('Data before processing:', data);
-
-                // Pehle ensure children are arrays
-                const withArrays = data.map(item => ensureChildrenAreArrays(item));
-
-                // Phir recursive vertical grouping apply karo
-                const withGrouping = withArrays.map(item =>
-                    enforceRecursiveVerticalGrouping(item, 3, 0) // 3 cards per row, level 0 se start
-                );
-
-                console.log('Data after vertical grouping:', withGrouping);
-                return withGrouping;
-            }
-
-            // Ensure all children are arrays (existing function)
-            function ensureChildrenAreArrays(obj) {
-                if (Array.isArray(obj)) {
-                    return obj.map(item => ensureChildrenAreArrays(item));
-                } else if (obj && typeof obj === 'object') {
-                    const newObj = {
-                        ...obj
-                    };
-
-                    if (newObj.children) {
-                        if (typeof newObj.children === 'object' && !Array.isArray(newObj.children)) {
-                            newObj.children = Object.values(newObj.children);
-                        }
-
-                        if (Array.isArray(newObj.children)) {
-                            newObj.children = newObj.children.map(child => ensureChildrenAreArrays(child));
-                        } else {
-                            newObj.children = [];
-                        }
-                    }
-
-                    return newObj;
-                }
-                return obj;
-            }
-
-            // Generate node template (updated for nested groups)
-            function generateNodeTemplate(content) {
-                // Safety check
-                if (!content) {
-                    content = {
-                        name: 'Unknown',
-                        imageURL: 'https://i.pravatar.cc/300?img=1'
-                    };
-                }
-
-                // Vertical group nodes (all levels)
-                if (content.isVerticalGroup) {
-                    const level = content.level || 0;
-                    const colorSet = {
-                        normal: getGroupColor(level),
-                        hover: getGroupColor(level, true)
-                    };
-
-                    // Different icons for different levels
-                    const icons = ['👥', '👨‍👩‍👧‍👦', '🏢', '🏛️', '🌐', '🔰', '⚜️'];
-                    const icon = icons[level] || icons[0];
-
-                    return `
-            <div style="
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                justify-content: center;
-                align-items: center;
-                height: 100%;
-                padding: 10px;
-                background: linear-gradient(135deg, ${colorSet.normal}, ${colorSet.hover});
-                border-radius: 10px;
-                color: white;
-                border: 2px solid ${colorSet.normal};
-                text-align: center;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                position: relative;
-            " onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.2)'" 
-               onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
-               
-                <!-- Level indicator -->
-                <div style="
-                    position: absolute;
-                    top: 5px;
-                    right: 5px;
-                    background: rgba(255,255,255,0.2);
-                    border-radius: 50%;
-                    width: 20px;
-                    height: 20px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 10px;
-                    font-weight: bold;
-                ">L${level}</div>
+                            const color = '#FFFFFF';
+                            const imageDiffVert = 37 + 2;
+                             const doubleClickAction = `chart.clearHighlighting().render();`;
+                            return `
+        <div style='width:${
+            d.width
+        }px;height:${d.height}px;padding-top:${imageDiffVert - 2}px;padding-left:1px;padding-right:1px'>
+            <div style="font-family: 'Inter', sans-serif;background-color:${d.data.color};  margin-left:-1px;width:${d.width - 2}px;height:${d.height - imageDiffVert}px;border-radius:10px;border: 1px solid #E4E2E9">
                 
-                <div style="font-size: 22px; margin-top: 10px;">${icon}</div>
-                <div style="font-weight: bold; font-family: Arial; font-size: 12px; line-height: 1.2;">
-                    ${content.name || 'Team'}
-                </div>
-                <div style="font-size: 10px; opacity: 0.9; line-height: 1.1;">
-                    ${content.memberCount || 0} Members
-                </div>
-                <div style="font-size: 9px; opacity: 0.7;">
-                    Group ${content.groupNumber || 1}/${content.totalGroups || 1}
-                </div>
-            </div>
-        `;
-                }
+                <div ondblclick="${doubleClickAction}"  style="display:flex;justify-content:flex-end;margin-top:5px;margin-right:8px">${
+                    d.data.airport ?? ''
+                }</div>
+                <div style="background-color:${color};margin-top:${-imageDiffVert - 20}px;margin-left:${15}px;border-radius:100px;width:50px;height:50px;" ></div>
+                
+                <div style="margin-top:${
+                    -imageDiffVert - 20
+                }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
+                
+                <div style="font-size:13px;color:#08011E;margin-left:20px;margin-top:10px">  ${
+                    d.data.name
+                } </div>
+                <div style="color:#716E7B;margin-left:20px;margin-top:3px;font-size:10px;"> ${
+                    d.data.position
+                } </div>
 
-                // Normal employee nodes
-                return `
-        <div style="
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
-            padding: 10px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            border: 1px solid #e0e0e0;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        " onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.15)'" 
-           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 3px 10px rgba(0,0,0,0.1)'">
-            <img style="
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-                border: 2px solid #ddd;
-                object-fit: cover;
-            " 
-                 src="${content.imageURL || 'https://i.pravatar.cc/300?img=1'}" 
-                 alt="${content.name || 'Employee'}"
-                 onerror="this.src='https://i.pravatar.cc/300?img=1'">
-            <div style="
-                font-weight: bold; 
-                font-family: Arial; 
-                font-size: 11px; 
-                text-align: center; 
-                color: #333;
-                line-height: 1.2;
-                max-width: 120px;
-                word-wrap: break-word;
-            ">
-                ${content.name || 'Unknown Employee'}
-            </div>
-            <div style="font-size: 9px; color: #666; text-align: center; line-height: 1.1;">
-                ${content.position || ''}
-            </div>
-            <div style="font-size: 8px; color: #888; text-align: center; font-weight: bold;">
-                ${content.airport || ''}
             </div>
         </div>
-    `;
-            }
+                    `;
+                        })
+                        .container(`.main-chart-area`)
+                        .data(chartData)
+                        .render();
 
-            // Handle node click
-            function handleNodeClick(node) {
-                if (!node || !node.data) return;
 
-                console.log('Node clicked:', node);
+                })
+                .catch(error => console.error('Error fetching data:', error));
 
-                if (node.data.isVerticalGroup) {
-                    const message =
-                        `Team ${node.data.groupNumber}: ${node.data.memberCount} members (Total: ${node.data.originalCount})`;
-                    console.log(message);
-                    alert(message); // Temporary - aap modal use kar sakte hain
-                } else if (node.data.employeeId) {
-                    console.log('Employee:', node.data.name, '-', node.data.position);
-                    alert(`Employee: ${node.data.name}\nPosition: ${node.data.position}\nAirport: ${node.data.airport}`);
-                }
-            }
 
-            // Zoom functions (agar library support karti hai)
-            function zoomIn() {
-                if (tree && typeof tree.zoomIn === 'function') {
-                    tree.zoomIn();
-                }
-            }
-
-            function zoomOut() {
-                if (tree && typeof tree.zoomOut === 'function') {
-                    tree.zoomOut();
-                }
-            }
-
-            function resetZoom() {
-                if (tree && typeof tree.zoomToFit === 'function') {
-                    tree.zoomToFit();
-                }
-            }
-
-            // Safe DOM ready check
-            function domReady(callback) {
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', callback);
-                } else {
-                    callback();
-                }
-            }
-
-            // Initialize when page loads
-            domReady(function() {
-                console.log('DOM loaded, initializing tree...');
-
-                // Check if required elements exist
-                const treeContainer = document.getElementById('orgTree');
-                const loadingElement = document.getElementById('loading');
-
-                if (!treeContainer) {
-                    console.error('Tree container (#orgTree) not found in DOM');
-                    if (loadingElement) {
-                        loadingElement.innerHTML =
-                            '<div style="color: red; text-align: center; padding: 20px;">Error: Tree container not found.</div>';
-                    }
-                    return;
-                }
-
-                // Small delay to ensure everything is loaded
-                setTimeout(initializeTree, 100);
-            });
-
-            // Handle window resize
-            window.addEventListener('resize', function() {
-                if (tree && typeof tree.zoomToFit === 'function') {
-                    setTimeout(() => {
-                        tree.zoomToFit();
-                    }, 300);
-                }
-            });
 
             function adjustHorizontalLines() {
                 // For subordinates-scrollable

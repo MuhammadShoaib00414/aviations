@@ -826,6 +826,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
+        Route::post('/org-chart-data', [HierarchyController::class, 'getOrgChartData'])->name('api.orgchart.data');    
         Route::name('hr.')->group(function () {
             // Route::resource('/hr/staff', StaffController::class);
 
