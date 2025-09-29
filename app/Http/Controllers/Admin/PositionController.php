@@ -216,6 +216,7 @@ class PositionController extends Controller
     public function update(Request $request, Position $position, $id)
     {
 
+
         $position =  Position::find($id);
         $request->validate([
             'name' => 'required|string|max:255',
@@ -298,6 +299,7 @@ class PositionController extends Controller
         // Set default value of 'is_head' to 0 if not present in request
         $data = $request->only('name', 'department_id', 'type', 'role_id', 'color');
         $data['is_head'] = $request->input('is_head', 0);
+        $data['cross_reporting'] = $request->input('cross_reporting', null);
 
         $position->update($data);
 

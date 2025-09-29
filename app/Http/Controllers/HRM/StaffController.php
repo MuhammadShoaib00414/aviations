@@ -1489,7 +1489,7 @@ class StaffController extends Controller
 
         // dd(\Auth::user()->can('Staff List Create'));
         // if (\Auth::user()->can('Staff List Create')) {
-        // dd($request->all());
+//         dd($request->all());
 
         $validator = \Validator::make(
             $request->all(),
@@ -1507,10 +1507,14 @@ class StaffController extends Controller
             return redirect()->back()->withInput()->with('error', $messages->first());
         }
 
-        $PositionById  = Position::find($request['designation_id']);
+
+
+
+        $position = Position::find($request['designation_id']);
+
         $role = null;
-        if ($PositionById != null) {
-            $role = Role::find($PositionById->role_id);
+        if ($position != null) {
+            $role = Role::find($position->role_id);
         } else {
             $role = Role::where('name', 'User')->first();
         }
@@ -1518,6 +1522,43 @@ class StaffController extends Controller
         if ($role == null) {
             return redirect()->back()->with('error', 'No role is allocated with selected position');
         }
+
+        // Check Cross Report Employee
+        $report_id = null;
+        $getEmpPositions = Employee::where('designation_id', $request['report_id'])
+            ->whereNull('deleted_at')
+            ->get();
+
+
+        $cross_report = $position->cross_reporting;
+
+        if ($cross_report == 1 && $getEmpPositions->count() > 0) {
+            $aiport_id = $request['airports_id'];
+
+            // Pehle same airport ka try karo
+            $matched = $getEmpPositions->firstWhere('airport_id', $aiport_id);
+
+            if ($matched) {
+                $report_id = $matched->id;
+            } else {
+                $fallback = $getEmpPositions->first();
+                if ($fallback) {
+                    $report_id = $fallback->id;
+                }
+            }
+        }else{
+
+            $stationCheckEmp = Employee::where('airport_id', $request['airports_id'])
+                ->where('designation_id', $request['report_id'])
+                ->whereNull('deleted_at')
+                ->first();
+
+            if($stationCheckEmp != null){
+                $report_id = $stationCheckEmp->id;
+            }
+        }
+
+
 
         $objUser = User::find(\Auth::user()->id);
 
@@ -1630,7 +1671,7 @@ class StaffController extends Controller
                 'annual_leave' => $request['annual_leave'],
                 'max_hours' => $request['max_hours'],
                 'min_hours' => $request['min_hours'],
-                'report_id' => $request['report_id'],
+                'report_id' => $report_id,
                 'alternate_report_to' => $request['alternate_report_to'],
                 'created_by' => Auth::user()->id,
                 'emergency_contact_name' => $request->input('emergency_contact_name'),
@@ -2778,21 +2819,6 @@ class StaffController extends Controller
                     }
 
 
-                    // $employee_document = EmployeeDocument::where('employee_id', $employee->employee_id)->where('document_id', $key)->first();
-
-                    // if (!empty($employee_document)) {
-                    //     if ($employee_document->document_value) {
-                    //         \File::delete(storage_path('uploads/document/' . $employee_document->document_value));
-                    //     }
-                    //     // $employee_document->document_value = $fileNameToStore;
-                    //     $employee_document->save();
-                    // } else {
-                    //     $employee_document                 = new EmployeeDocument();
-                    //     $employee_document->employee_id    = $employee->employee_id;
-                    //     $employee_document->document_id    = $key;
-                    //     $employee_document->document_value = $fileNameToStore;
-                    //     $employee_document->save();
-                    // }
                 }
             }
         }
@@ -3598,15 +3624,26 @@ class StaffController extends Controller
 
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
+
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
+//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
+//            'id',
+//            'user_id',
+//            'name',
+//            'designation_id',
+//            'email',
+//            'airport_id'
+//        )->first();
+        $employeesReportingTo = Employee::where('id', $reportToPositionId)->select(
             'id',
             'user_id',
             'name',
             'designation_id',
             'email',
-            'airport_id'
+            'airport_id',
         )->first();
+
+
         $leavetypes = LeaveType::select('id', 'title', 'days')->get();
 
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
@@ -3685,7 +3722,7 @@ class StaffController extends Controller
             'roster_service_events.terminal_name',
             DB::raw(
                 '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -3944,7 +3981,7 @@ class StaffController extends Controller
                     'roster_service_events.terminal_name',
                     DB::raw(
                         '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -4139,7 +4176,7 @@ class StaffController extends Controller
                     'roster_service_events.terminal_name',
                     DB::raw(
                         '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -5858,7 +5895,7 @@ class StaffController extends Controller
             'roster_service_events.terminal_name',
             DB::raw(
                 '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -5984,7 +6021,7 @@ class StaffController extends Controller
                     'roster_service_events.terminal_name',
                     DB::raw(
                         '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -6186,7 +6223,7 @@ class StaffController extends Controller
                     'roster_service_events.terminal_name',
                     DB::raw(
                         '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
@@ -6350,7 +6387,7 @@ class StaffController extends Controller
             'roster_service_events.terminal_name',
             DB::raw(
                 '(
-                        SELECT employee_id 
+                        SELECT employee_id
                         FROM roster_service_employee
                         WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                         AND roster_service_employee.employee_id IS NOT NULL
