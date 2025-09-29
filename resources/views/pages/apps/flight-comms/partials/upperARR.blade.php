@@ -27,13 +27,15 @@
                 <label class=" h-20px text-start fw-normal ps-7 w-115px">START
                     TIME</label>
                 <div class="greysmallFeild  w-90px border-0 ps-2">
-                    {{ isset($lastArr->start_time) ? $lastArr->start_time : '' }}</div>
+                    {{ isset($lastArr->start_time) ? \Carbon\Carbon::parse($lastArr->start_time)->format('H:i') : '' }}
+                </div>
             </div>
             <div class="form-group mb-2 d-flex ms-2">
                 <label class=" h-20px text-start fw-normal ps-5 w-90px">END
                     TIME</label>
                 <div class="greysmallFeild  w-90px border-0 ps-2">
-                    {{ isset($lastArr->end_time) ? $lastArr->end_time : '' }}</div>
+                    {{ isset($lastArr->end_time) ? \Carbon\Carbon::parse($lastArr->end_time)->format('H:i') : '' }}
+                </div>
             </div>
         </div>
         <div class="col d-flex pe-1">
