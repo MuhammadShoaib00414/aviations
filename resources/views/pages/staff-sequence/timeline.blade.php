@@ -964,6 +964,7 @@
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val().split(' - ')[0];
+                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[1] : $('.dateFilter').val().split(' - ')[0]; 
 
                 if (!airport_id) {
                     // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
@@ -983,6 +984,7 @@
                         data: {
                             'airport_id': airport_id,
                             'date': date,
+                            'endDate': endDate,
                         },
                         success: function(data) {
                             $('#loader').hide();
@@ -1254,6 +1256,8 @@
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val().split(' - ')[0];
+                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[
+                    1] : $('.dateFilter').val().split(' - ')[0]
                 let group_id = jQuery('#group_id').val();
 
                 if (airport_id) {
@@ -1264,25 +1268,44 @@
                         data: {
                             'airport_id': airport_id,
                             'date': date,
+                            'endDate': endDate,
                             'group_id': group_id,
                         },
                         success: function(response) {
                             $('#loader').hide();
+                            const totalUnassignedRows = Object.values(response.unassigned_rows)
+                                .reduce((total, dateRows) =>
+                                    total + dateRows.length, 0
+                                );
 
-
-                            if (response.unassigned_rows && response.unassigned_rows.length >
-                                0) {
+                            console.log(response.unassigned_rows);
+                            console.log(response.unassigned_rows.length >
+                                0);
+                            if (totalUnassignedRows) {
                                 let rowsHtml = '';
-                                response.unassigned_rows.forEach(function(row) {
+
+                                Object.entries(response.unassigned_rows).forEach(function([date,
+                                    data
+                                ]) {
+                                    // Date row add karein
                                     rowsHtml += `
-                                          <tr>
-                                              <td>${row.row}</td>
-                                              <td>${row.total_hours}</td>
-                                              <td>${row.best_possible_employee}</td>
-                                              <td>${row.matched_services_count}</td>
-                                              <td>${row.missing_services}</td>
-                                          </tr>
-                                      `;
+                                                <tr>
+                                                    <td colspan="5" style="background-color: #f8f9fa; font-weight: bold;">Date: ${date}</td>
+                                                </tr>
+                                        `;
+
+                                    // Har date ke unassigned rows add karein
+                                    data.forEach(function(row) {
+                                        rowsHtml += `
+                                                    <tr>
+                                                        <td>${row.row}</td>
+                                                        <td>${row.total_hours}</td>
+                                                        <td>${row.best_possible_employee || 'N/A'}</td>
+                                                        <td>${row.matched_services_count}</td>
+                                                        <td>${Array.isArray(row.missing_services) ? row.missing_services.join(', ') : row.missing_services}</td>
+                                                    </tr>
+                                        `;
+                                    });
                                 });
 
                                 $('#unassignedRowsBody').html(rowsHtml);
@@ -1633,7 +1656,7 @@
             });
         }
 
-        
+
 
         function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();

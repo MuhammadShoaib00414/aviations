@@ -27,7 +27,8 @@ class CheckEmails extends Command
 
 
         $folder = $client->getFolder('INBOX');
-        $messages = $folder->query()->unseen()->limit(10)->get(); // optional: limit for safer testing
+
+        $messages = $folder->query()->unseen()->limit(50)->get(); // optional: limit for safer testing
 
 //        $messages = $folder->query()->seen()->limit(50)->get();
 
@@ -220,18 +221,24 @@ class CheckEmails extends Command
 //                        }
 
                         // 3. Insert into license_logs
-                        LicenseLog::create([
-                            'date' => now()->format('Y-m-d'),
-                            'employee_name' => $employeeName,
-                            'dob' => $dob,
-                            'license' => $course,
-                            'attachment' => $filename,
-                            'issue_date' => $completionDate,
-                            'expiry_date' => $expiryDate ?: null,
-                            'type' => '0',
-                            'status' => $status,
-                            'reason' => $reason,
-                        ]);
+
+                        LicenseLog::updateOrCreate(
+                            [
+                                'employee_name' => $employeeName,
+                                'dob'           => $dob,
+                                'license'       => $course,
+                            ],
+                            [
+                                'date'        => now()->format('Y-m-d'),
+                                'attachment'  => $filename,
+                                'issue_date'  => $completionDate,
+                                'expiry_date' => $expiryDate ?: null,
+                                'type'        => '0',
+                                'status'      => $status,
+                                'reason'      => $reason,
+                            ]
+                        );
+
 
 
                     } catch (\Exception $e) {
