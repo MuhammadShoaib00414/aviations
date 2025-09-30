@@ -173,7 +173,34 @@
                                             data-placeholder="Select User" multiple="multiple">
                                             <option value="select-all">Select all</option>
                                             @foreach ($users as $user)
-                                                <option value="{{ $user->id }}">{{ ucwords($user->name) }}</option>
+                                                <option value="{{ $user->id }}">
+                                                    {{ ($user?->airport?->iata_code ? $user?->airport?->iata_code : '') . '-' . ucwords($user->name) }}
+                                                </option>
+                                            @endforeach
+
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-2 mt-4">
+                                        <label class="mb-0 ms-2">Departments</label>
+                                        <select class="input rounded h-25px " id="page_department_id"
+                                            name="department_id[]" data-allow-clear="true" data-close-on-select="false"
+                                            data-placeholder="Select Department" multiple="multiple">
+                                            <option value="select-all">Select all</option>
+                                            @foreach ($departments as $department)
+                                                <option value="{{ $department->id }}">{{ ucwords($department->name) }}
+                                                </option>
+                                            @endforeach
+
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-2 mt-4">
+                                        <label class="mb-0 ms-2">Stations</label>
+                                        <select class="input rounded h-25px " id="page_station_id" name="station_id[]"
+                                            data-allow-clear="true" data-close-on-select="false"
+                                            data-placeholder="Select Airport" multiple="multiple">
+                                            <option value="select-all">Select all</option>
+                                            @foreach ($airports as $airport)
+                                                <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
                                             @endforeach
 
                                         </select>
@@ -334,6 +361,8 @@
 
                     MultiSelect2('#page_module_id')
                     MultiSelect2('#page_user_id')
+                    MultiSelect2('#page_department_id')
+                    MultiSelect2('#page_station_id')
                     $('#page_action').select2()
 
 
@@ -517,6 +546,8 @@
                                     filter_status: 'Y',
                                     module_id: $('#page_module_id').val(),
                                     user_id: $('#page_user_id').val(),
+                                    department_id : $('#page_department_id').val(),
+                                    station_id: $('#page_station_id').val(),
                                     action: $('#page_action').val(),
                                     fromDate: $('#page_fromDate').val(),
                                     toDate: $('#page_toDate').val(),
