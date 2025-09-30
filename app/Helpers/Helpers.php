@@ -14588,7 +14588,6 @@ if (!function_exists('insertCRFFlight')) {
                     return $valueDate >= $dateParameter && $valueDate <= $dateParameterEnd;
                 });
             }
-
             if ($data->isNotEmpty()) {
                 $pattern = '/\((.*?)\)/';
                 $data = $data->map(function ($item) use ($pattern) {
@@ -14626,6 +14625,9 @@ if (!function_exists('insertCRFFlight')) {
                 });
                 $sequencesToInsert  =   [];
                 if ($data) {
+                    // $data = collect($data);
+
+                    // $data = $data->reverse()->values();
                     foreach ($data as $k => $datum) {
                         $update_data = [];
                         $departure_airport_id = 0;
@@ -14667,8 +14669,20 @@ if (!function_exists('insertCRFFlight')) {
                             }
                         }
 
-                        $std = $flight_date . ' ' . $datum['std'];
-                        $sta = $flight_date . ' ' . $datum['sta'];
+                        // $std = $flight_date . ' ' . $datum['std'];
+                        // $sta = $flight_date . ' ' . $datum['sta'];
+
+                        $stdParse = Carbon::parse($flight_date . ' ' . $datum['std']);
+                        $staParse = Carbon::parse($flight_date . ' ' . $datum['sta']);
+
+                        // Agar STA < STD hai to ek din add karo
+                        if ($staParse->lessThan($stdParse)) {
+                            $staParse->addDay();
+                        }
+
+                        $std = $stdParse->format('Y-m-d H:i:s');
+                        $sta = $staParse->format('Y-m-d H:i:s');
+
                         $flight_datetime = $flight_date;
                         $iata = substr($flight, 0, 2) ?? null;
                         $icao = substr($flight, 0, 3) ?? null;
@@ -14707,7 +14721,6 @@ if (!function_exists('insertCRFFlight')) {
                                   ->orWhereNull('arrival_airport_id');
                             })
                             ->first();
-
 
                         if (empty($is_exist)) {
                             $isValid = airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id);
@@ -14845,7 +14858,6 @@ if (!function_exists('insertCRFFlight')) {
                                     }
                                 }
                             }
-
                             $flight_new = Flight::create($update_data);
                             $master_id = __get_flight_number($flight_new);
                             $flight_new->master_id = $master_id;
