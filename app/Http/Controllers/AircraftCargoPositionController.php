@@ -45,7 +45,7 @@ class AircraftCargoPositionController extends Controller
         $flights = Flight::query()
             ->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth])
             ->whereHas('cpmMessages') // must have CPM
-            ->whereHas('ldmMessages') // must have LDM
+            // ->whereHas('ldmMessages') // must have LDM
             ->with([
                 'aircraft:id,iata_code',
                 'messages' => function ($query) {
@@ -57,11 +57,12 @@ class AircraftCargoPositionController extends Controller
             ->select('id', 'flight_info', 'flight_datetime', 'aircraft_id')
             ->get();
 
-        // Initialize empty flight data
         $flight_data = ['cpm' => []];
+        $cpm_data = null;
         
         // If flight_id is provided, get the flight data
         if ($request->has('flight_id') && $request->input('flight_id')) {
+            $flightId = $request->input('flight_id');
             $data = $this->getFlightData($request);
             
             // Check if the response is successful
@@ -69,9 +70,15 @@ class AircraftCargoPositionController extends Controller
                 // Decode JSON response into array
                 $flight_data = json_decode($data->getContent(), true);
             }
+            
+            // Get CPM data using the flight_id from request
+            $cpm_data = CpmParsedMessage::where('flight_id', $flightId)
+                ->with(['details', 'flight.messages' => function($query) {
+                    $query->where('message_type', 'CPM');
+                }])
+                ->first();
         }
-
-        return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact('flights', 'flight_data'));
+        return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact('flights', 'flight_data', 'cpm_data'));
     }
 
 
@@ -124,87 +131,7 @@ class AircraftCargoPositionController extends Controller
         }
     }
 
-    /**
-     * Get CPM data for a specific flight
-     * 
-     * @param int $flightId
-     * @return array
-     */
-    // private function getCPMData($flightId)
-    // {
-    //     $cpmMessage = CpmParsedMessage::where('flight_id', $flightId)
-    //         ->with('details')
-    //         ->first();
-
-    //     if (!$cpmMessage) {
-    //         return [
-    //             'exists' => false,
-    //             'compartments' => [],
-    //             'positions' => [],
-    //             'total_weight' => 0
-    //         ];
-    //     }
-
-    //     // Group details by compartment and create position mapping
-    //     $compartments = [];
-    //     $positions = [];
-    //     $totalWeight = 0;
-
-    //     foreach ($cpmMessage->details as $detail) {
-    //         $compartmentNum = $this->getCompartmentNumber($detail->compartment ?? 'Unknown');
-    //         $position = $detail->position;
-    //         $weight = $detail->weight ?? 0;
-
-    //         // Initialize compartment if not exists
-    //         if (!isset($compartments[$compartmentNum])) {
-    //             $compartments[$compartmentNum] = [
-    //                 'weight' => 0,
-    //                 'positions' => []
-    //             ];
-    //         }
-
-    //         // Determine cargo type and color
-    //         $cargoType = $this->determineCargoType($detail);
-
-    //         // Add to compartment
-    //         $compartments[$compartmentNum]['weight'] += $weight;
-    //         $compartments[$compartmentNum]['positions'][] = [
-    //             'position' => $position,
-    //             'uld' => $detail->uld,
-    //             'destination' => $detail->destination,
-    //             'weight' => $weight,
-    //             'status' => $detail->status,
-    //             'remarks' => $detail->remarks,
-    //             'cargo_type' => $cargoType,
-    //             'is_bulk' => $detail->is_bulk ?? false
-    //         ];
-
-    //         // Create position mapping for visual grid
-    //         $positions[$position] = [
-    //             'compartment' => $compartmentNum,
-    //             'uld' => $detail->uld,
-    //             'destination' => $detail->destination,
-    //             'weight' => $weight,
-    //             'cargo_type' => $cargoType,
-    //             'color_class' => $this->getColorClass($cargoType),
-    //             'display_text' => $this->getDisplayText($detail),
-    //             'is_bulk' => $detail->is_bulk ?? false,
-    //             'status' => $detail->status,
-    //             'remarks' => $detail->remarks
-    //         ];
-
-    //         $totalWeight += $weight;
-    //     }
-
-    //     return [
-    //         'exists' => true,
-    //         'compartments' => $compartments,
-    //         'positions' => $positions,
-    //         'total_weight' => $totalWeight,
-    //         'flight_no' => $cpmMessage->flight_no,
-    //         'airport' => $cpmMessage->airport
-    //     ];
-    // }
+    
     private function getCPMData($flightId)
     {
         $cpmMessage = CpmParsedMessage::where('flight_id', $flightId)
