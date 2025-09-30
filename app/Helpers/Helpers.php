@@ -14876,7 +14876,7 @@ if (!function_exists('insertCRFFlight')) {
                                 'departure_airport_id'     => $flight_new->departure_airport_id,
                                 'aircraft_type_id'         => $flight_new->aircraft_type_id,
                                 'aircraft_id'              => $flight_new->aircraft_id,
-                                'row'                      => $flightSequence->row ?($flightSequence->row + 1): 0,
+                                'row'                      => isset($flightSequence) ?($flightSequence->row + 1): 0,
                                 'column'                   => isset($flightSequence) ? ($flightSequence->column + 1) : 0,
                                 'created_at'               => now(),
                                 'updated_at'               => now(),
