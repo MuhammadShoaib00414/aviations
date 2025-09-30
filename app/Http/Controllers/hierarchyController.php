@@ -30,8 +30,7 @@ class hierarchyController extends Controller
 
     public function getOrgChartData(Request $request)
     {
-        
-
+      
         $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
         $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
         $dep_id = $request->department_id;
@@ -94,7 +93,11 @@ class hierarchyController extends Controller
             foreach ($childPositionIds as $positionId) {
                 if (isset($employeesByPosition[$positionId])) {
                     $filteredSubordinates = $employeesByPosition[$positionId]->filter(function ($subordinate) use ($employee) {
-                        return $subordinate->airport_id == $employee->airport_id;
+                        if ($subordinate?->positionhierarchy?->cross_reporting && $subordinate?->positionhierarchy?->cross_reporting == 1) {
+                            return true;
+                        } else {
+                            return $subordinate->airport_id == $employee->airport_id;
+                        }
                     });
 
                     $subordinates = $subordinates->merge($filteredSubordinates);
