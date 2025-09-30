@@ -39,6 +39,14 @@ class ServiceController extends Controller
                 ->editColumn('decode', function ($row) {
                     return $row->abbr ?: '  ';
                 })
+
+                ->editColumn('department', function ($row) {
+                    if ($row->department_id) {
+                        $department = Department::where('id', $row->department_id)->select('name')->first();
+                        return $department ? $department->name : '  ';
+                    }
+                    return '  ';
+                })
                 // ->editColumn('include_all_stations', function ($row) {
                 //     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
                 // })
