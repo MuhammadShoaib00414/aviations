@@ -129,11 +129,11 @@
         </div>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="General" role="tabpanel" aria-labelledby="flightsTab-tab">
-                <div class="row mt-4">
+                <div class="row mt-3">
                     <div class="d-none d-lg-block col-lg-8">
                         <div class="map position-relative w-100">
                             <div
-                                style="position: relative; padding-bottom:400px; height: 0; overflow: hidden;border-radius:1rem;border:1px solid #bfbfbf">
+                                style="position: relative; padding-bottom:423px; height: 0; overflow: hidden;border-radius:1rem;border:1px solid #bfbfbf">
                                 <div id="map"
                                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
                                 </div>
@@ -141,7 +141,7 @@
                         </div>
                     </div>
                     <div class="col-12 col-lg-4">
-                        <div class="pane flex rounded-4 px-4 py-3 border border-dark border-opacity-25 fs-5 h-400px">
+                        <div class="pane flex rounded-4 px-4 py-3 border border-dark border-opacity-25 fs-5 h-425px">
                             <div class="row text-center">
                                 <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center">
                                     <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
@@ -161,7 +161,7 @@
                                     <span class="fw-semibold mb-0 d-block order-1">{{ $airline->iata_form }}</span>
                                 </div>
                             </div>
-                            <div class="row mt-4">
+                            <div class="row mt-3">
                                 <div class="col">
                                     <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
                                         <div
@@ -176,7 +176,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mt-4">
+                            <div class="row mt-3">
                                 <div class="col">
                                     <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
                                         <div
@@ -193,7 +193,7 @@
                                 </div>
                             </div>
 
-                            <div class="row mt-4">
+                            <div class="row mt-3">
                                 <div class="col">
                                     <div class="d-flex pt-4 item border-dark border-opacity-25 border-top flex-column">
                                         <div class="d-flex align-items-center">
@@ -221,7 +221,7 @@
                                         <div class="d-flex">
                                             <div class="w-55px">
                                             </div>
-                                            <span class="text-muted mt-5">Online Destinations</span>
+                                            <span class="text-muted mt-3">Online Destinations</span>
                                         </div>
                                     </div>
                                 </div>

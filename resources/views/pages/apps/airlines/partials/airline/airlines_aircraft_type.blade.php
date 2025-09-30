@@ -22,6 +22,10 @@
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                 scope="col">
                                 MVT</th>
+                            <th colspan="4"
+                                class="p-3 border-bottom border-dark border-opacity-25 bg-secondary text-center bg-opacity-75"
+                                scope="col">
+                                Configuration</th>
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                 scope="col">HEX Code</th>
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
@@ -34,7 +38,46 @@
                         @forelse($aircraft_regs->where('aircraft_type_id', $type->id) as $ac)
                             <tr class=" border-bottom border-dark border-opacity-25">
                                 <td class="p-3 border-0">{{ $ac->name }}</td>
-                                <td class="p-3 border-0">{{ $ac->mvt_name ?? '-' }}</td>
+                                <td class="p-3 border-0">{{ $ac->mvy }}</td>
+                                @php
+                                    $cabins = optional($ac->airline->setting)->cabins ?? collect();
+                                @endphp
+                                <td class="p-3 border-0">
+                                    @php $first = $cabins->where('cabin_type', 'First class'); @endphp
+                                    @if ($ac->config_a && $first->isNotEmpty())
+                                        {{ $first->pluck('symbol')->implode('/') }} {{ $ac->config_a }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+
+                                <td class="p-3 border-0">
+                                    @php $business = $cabins->where('cabin_type', 'Business class'); @endphp
+                                    @if ($ac->config_c && $business->isNotEmpty())
+                                        {{ $business->pluck('symbol')->implode('/') }} {{ $ac->config_c }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+
+                                <td class="p-3 border-0">
+                                    @php $economy = $cabins->where('cabin_type', 'Economy class'); @endphp
+                                    @if ($ac->config_y && $economy->isNotEmpty())
+                                        {{ $economy->pluck('symbol')->implode('/') }} {{ $ac->config_y }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+
+                                <td class="p-3 border-0">
+                                    @php $premium = $cabins->where('cabin_type', 'Premium economy'); @endphp
+                                    @if ($ac->config_w && $premium->isNotEmpty())
+                                        {{ $premium->pluck('symbol')->implode('/') }} {{ $ac->config_w }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+
                                 <td class="p-3 border-0">{{ $ac->hex_code ?? '-' }}</td>
                                 <td class="p-3 border-0">
                                     @if ($ac->flexi_config === 1)
@@ -55,7 +98,7 @@
                             </tr>
                         @empty
                             <tr class=" border-bottom border-dark border-opacity-25">
-                                <td colspan="5" class="text-center text-muted p-3">
+                                <td colspan="9" class="text-center text-muted p-3">
                                     No aircraft registered for this type
                                 </td>
                             </tr>
@@ -109,4 +152,3 @@
     </div>
 
 </div>
-

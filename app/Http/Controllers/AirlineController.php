@@ -3488,12 +3488,13 @@ class AirlineController extends Controller
     }
     public function AircraftDetail($id)
     {
-        $aircraft = Aircraft::with([
-            'airline:id,name,iata,icao,picture',
-            'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
-            'aircraft_type.sub_fleet:id,name',
-            'engine:id,name'
-        ])->findOrFail($id);
+     $aircraft = Aircraft::with([
+    'airline:id,name,iata,icao,picture',
+    'airline.setting.cabins:id,cabin_type,symbol',
+    'aircraft_type.sub_fleet:id,name',
+    'engine:id,name'
+])->findOrFail($id);
+
 
         $h_airports   = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate  = now();
@@ -3906,9 +3907,9 @@ class AirlineController extends Controller
         })->filter()->values();
         $limitedFlights = $flights->take(10);
 // Keep your existing flights query (with date filter)
-$flights = Flight::with(['departureAirport', 'arrivalAirport'])
-    ->whereDate('scheduled_departure_time', '>=', now()->toDateString())
-    ->get();
+// $flights = Flight::with(['departureAirport', 'arrivalAirport'])
+//     ->whereDate('scheduled_departure_time', '>=', now()->toDateString())
+//     ->get();
 
 $allFlights = Flight::with(['departureAirport', 'arrivalAirport'])
     ->where('airline_id', $airline->id) // 🔑 Only flights for this airline
