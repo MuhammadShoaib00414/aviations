@@ -5198,6 +5198,11 @@ class StaffWatchController extends Controller
 
             // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
+            $result = $this->dayOffPlanner->run(
+                $startDate,
+                $airportId,
+                $department_id,
+            );
         }
     }
 

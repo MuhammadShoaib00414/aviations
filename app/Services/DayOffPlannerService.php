@@ -965,15 +965,14 @@ class DayOffPlannerService
 
         // If employee has accumulated 3 or more cycle points this month, they've had enough
         // (1+2 cycle or multiple 1 cycles)
-        $hasEnough = $totalCyclePoints >= 3;
-
+        $hasEnough = $totalCyclePoints >= 5;
+// dd($totalCyclePoints);
         Log::debug('Required offs completion check', [
             'employee_id' => $employeeId,
             'total_cycle_points' => $totalCyclePoints,
             'has_enough_offs' => $hasEnough,
             'off_days_count' => $offDaysThisMonth->count()
         ]);
-
         return $hasEnough;
     }
     protected function getPreferredDayScore(int $employeeId, Carbon $date): int
