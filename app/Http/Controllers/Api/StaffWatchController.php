@@ -36,15 +36,17 @@ use App\Services\SlaDurationService;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\FlightSequences;
 use Illuminate\Support\Facades\Crypt;
+use App\Services\DayOffPlannerService;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\StaffSequencesDraff;
+use App\Services\EmployeePlanningService;
 use App\Services\EmployeePermissionService;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
-use App\Services\EmployeePlanningService;
 use App\Services\EmployeeShiftRosterService;
+
 
 class StaffWatchController extends Controller
 {
@@ -60,7 +62,9 @@ class StaffWatchController extends Controller
     private EmployeeAvailabilityService $employeeAvailabilityService;
     private EmployeePermissionService $employeePermissionService;
     private EmployeePlanningService $employeePlanningService;
+    private DayOffPlannerService $dayOffPlanner;
     private EmployeeShiftRosterService $employeeShiftRosterService;
+
 
     public function __construct(FirebaseService $firebaseService)
     {
@@ -70,8 +74,10 @@ class StaffWatchController extends Controller
         $this->rosterSetting = RosterSetting::first();
         $this->employeePermissionService =  new EmployeePermissionService();
         $this->employeePlanningService = new EmployeePlanningService();
+        $this->dayOffPlanner = new DayOffPlannerService;
         $this->employeeShiftRosterService = new EmployeeShiftRosterService();
     }
+
 
     public function getTimelineData(Request $request)
     {
@@ -2328,8 +2334,7 @@ class StaffWatchController extends Controller
                 ->orderBy('row')
                 ->get();
 
-
-            if ($employee->offDays && !empty($employee->offDays->off_days)) {
+            if ($employee->employeeOffDays) {
                 [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay(
                     $employee,
                     $startDate,
@@ -2361,6 +2366,8 @@ class StaffWatchController extends Controller
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
+
+
             if ($employee->notAvailable->count() > 0) {
                 list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable(
                     $employee,
@@ -2377,8 +2384,9 @@ class StaffWatchController extends Controller
 
                 $jsonData = array_merge($jsonData, $naData);
             }
+
             if ($is_unassigned === true) {
-                if (isset($roster_services) && $roster_services->count() == 0) {
+                // if (isset($roster_services) && $roster_services->count() == 0) {
                     $conut = $a + 1;
                     $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
                     $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
@@ -2399,7 +2407,7 @@ class StaffWatchController extends Controller
                         'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
-                }
+                // }
             }
         }
         // $css = '';
@@ -5164,8 +5172,6 @@ class StaffWatchController extends Controller
 
             $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id, $rosterSetting, $department_id);
 
-
-
             $singleLineSlas = $rosterSetting->single_line_services ?? 0;
             $this->repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting, $employeeSLAs, $department_id, $airline_id);
             $assigned_services = $rosterSetting->assigned_services ?? 0;
@@ -5192,17 +5198,22 @@ class StaffWatchController extends Controller
 
             // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
+            $result = $this->dayOffPlanner->run(
+                $startDate,
+                $airportId,
+                $department_id,
+            );
         }
     }
 
     public function rearrangeRowsSequentially($airportId, $date, $department = null, $roster_type)
     {
         try {
-            Log::info("🔧 Starting rearrangeRowsSequentially", [
-                'airport_id' => $airportId,
-                'date' => $date,
-                'department' => $department
-            ]);
+            // Log::info("🔧 Starting rearrangeRowsSequentially", [
+            //     'airport_id' => $airportId,
+            //     'date' => $date,
+            //     'department' => $department
+            // ]);
 
             // Get all rows except overflow row (498) and sort by current row number
             $rows = StaffSequence::where('airport_id', $airportId)
@@ -5221,14 +5232,14 @@ class StaffWatchController extends Controller
                 ->groupBy('row');
 
 
-            Log::info("📊 Current row distribution", [
-                'total_rows' => $rows->count(),
-                'row_numbers' => $rows->keys()->sort()->values()->toArray(),
-                'total_slas' => $rows->sum->count()
-            ]);
+            // Log::info("📊 Current row distribution", [
+            //     'total_rows' => $rows->count(),
+            //     'row_numbers' => $rows->keys()->sort()->values()->toArray(),
+            //     'total_slas' => $rows->sum->count()
+            // ]);
 
             if ($rows->isEmpty()) {
-                Log::info("ℹ️ No rows found to rearrange");
+                // Log::info("ℹ️ No rows found to rearrange");
                 return response()->json([
                     'success' => true,
                     'message' => 'No rows found to rearrange'
@@ -5251,12 +5262,12 @@ class StaffWatchController extends Controller
                 $slasInRow = $rows[$oldRowNumber];
 
                 if ($oldRowNumber != $currentRowNumber) {
-                    Log::info("🔄 Renumbering row", [
-                        'from_row' => $oldRowNumber,
-                        'to_row' => $currentRowNumber,
-                        'sla_count' => $slasInRow->count(),
-                        'sla_ids' => $slasInRow->pluck('id')->toArray()
-                    ]);
+                    // Log::info("🔄 Renumbering row", [
+                    //     'from_row' => $oldRowNumber,
+                    //     'to_row' => $currentRowNumber,
+                    //     'sla_count' => $slasInRow->count(),
+                    //     'sla_ids' => $slasInRow->pluck('id')->toArray()
+                    // ]);
 
                     $reassignmentLog[] = [
                         'from' => $oldRowNumber,
@@ -5287,11 +5298,11 @@ class StaffWatchController extends Controller
                 }
             }
 
-            Log::info("✅ Row rearrangement completed", [
-                'total_rows_after' => $currentRowNumber - 1,
-                'slas_updated' => $updatedCount,
-                'reassignments' => $reassignmentLog
-            ]);
+            // Log::info("✅ Row rearrangement completed", [
+            //     'total_rows_after' => $currentRowNumber - 1,
+            //     'slas_updated' => $updatedCount,
+            //     'reassignments' => $reassignmentLog
+            // ]);
 
             return response()->json([
                 'success' => true,
@@ -7107,11 +7118,11 @@ class StaffWatchController extends Controller
                 continue;
             }
 
-            Log::info("✈️ Processing flight", [
-                'flight' => $flightNumber,
-                'sla_count' => $flightSlas->count(),
-                'sla_ids' => $flightSlas->pluck('id')->toArray()
-            ]);
+            // Log::info("✈️ Processing flight", [
+            //     'flight' => $flightNumber,
+            //     'sla_count' => $flightSlas->count(),
+            //     'sla_ids' => $flightSlas->pluck('id')->toArray()
+            // ]);
 
             foreach ($flightSlas as $sla) {
 
@@ -7185,23 +7196,23 @@ class StaffWatchController extends Controller
                                         ->value('distance');
                                     if ($terminalGap < $distance) {
                                         $terminalGapOkay = false;
-                                        Log::info("⚠️ Terminal gap too small", [
-                                            'sla_id' => $sla->id,
-                                            'row_index' => $rowIndex,
-                                            'terminal_gap_minutes' => $terminalGap,
-                                            'required_min_gap' => 50
-                                        ]);
+                                        // Log::info("⚠️ Terminal gap too small", [
+                                        //     'sla_id' => $sla->id,
+                                        //     'row_index' => $rowIndex,
+                                        //     'terminal_gap_minutes' => $terminalGap,
+                                        //     'required_min_gap' => 50
+                                        // ]);
                                     }
                                 }
                             } elseif ($rowTerminals->count() > 1) {
                                 if ($sla->terminal_name !== $rowTerminals->last()) {
                                     $terminalConsistent = false;
-                                    Log::info("⚠️ Terminal inconsistency", [
-                                        'sla_id' => $sla->id,
-                                        'row_index' => $rowIndex,
-                                        'row_terminals' => $rowTerminals->toArray(),
-                                        'sla_terminal' => $sla->terminal_name
-                                    ]);
+                                    // Log::info("⚠️ Terminal inconsistency", [
+                                    //     'sla_id' => $sla->id,
+                                    //     'row_index' => $rowIndex,
+                                    //     'row_terminals' => $rowTerminals->toArray(),
+                                    //     'sla_terminal' => $sla->terminal_name
+                                    // ]);
                                 }
                             }
 
@@ -7219,23 +7230,23 @@ class StaffWatchController extends Controller
                             if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
                                 $row[] = $sla;
                                 $inserted = true;
-                                Log::info("✅ SLA inserted in row", [
-                                    'sla_id' => $sla->id,
-                                    'row_index' => $rowIndex,
-                                    'reason' => 'all constraints satisfied'
-                                ]);
+                                // Log::info("✅ SLA inserted in row", [
+                                //     'sla_id' => $sla->id,
+                                //     'row_index' => $rowIndex,
+                                //     'reason' => 'all constraints satisfied'
+                                // ]);
                                 break;
                             } else {
-                                Log::info("❌ SLA insertion failed - constraints not met", [
-                                    'sla_id' => $sla->id,
-                                    'row_index' => $rowIndex,
-                                    'failed_constraints' => [
-                                        'gap' => $gap > $maxGapMinutes ? "Gap too large: {$gap} > {$maxGapMinutes}" : null,
-                                        'duration' => $newDuration > $maxRowDuration ? "Duration too long: {$newDuration} > {$maxRowDuration}" : null,
-                                        'terminal_gap' => !$terminalGapOkay ? "Terminal gap too small" : null,
-                                        'terminal_consistency' => !$terminalConsistent ? "Terminal inconsistency" : null
-                                    ]
-                                ]);
+                                // Log::info("❌ SLA insertion failed - constraints not met", [
+                                //     'sla_id' => $sla->id,
+                                //     'row_index' => $rowIndex,
+                                //     'failed_constraints' => [
+                                //         'gap' => $gap > $maxGapMinutes ? "Gap too large: {$gap} > {$maxGapMinutes}" : null,
+                                //         'duration' => $newDuration > $maxRowDuration ? "Duration too long: {$newDuration} > {$maxRowDuration}" : null,
+                                //         'terminal_gap' => !$terminalGapOkay ? "Terminal gap too small" : null,
+                                //         'terminal_consistency' => !$terminalConsistent ? "Terminal inconsistency" : null
+                                //     ]
+                                // ]);
                             }
                         }
                     }
@@ -7252,24 +7263,24 @@ class StaffWatchController extends Controller
                             $lastSla = $sortedRow->last();
 
                             // Add detailed logging for gap calculation
-                            Log::info("🔍 Gap calculation details", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'row_sla_ids' => $sortedRow->pluck('id')->toArray(),
-                                'last_sla_id' => $lastSla->id,
-                                'last_sla_end_time' => $lastSla->sla_time_out,
-                                'new_sla_start_time' => $sla->sla_time_in
-                            ]);
+                            // Log::info("🔍 Gap calculation details", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'row_sla_ids' => $sortedRow->pluck('id')->toArray(),
+                            //     'last_sla_id' => $lastSla->id,
+                            //     'last_sla_end_time' => $lastSla->sla_time_out,
+                            //     'new_sla_start_time' => $sla->sla_time_in
+                            // ]);
 
                             $gap = Carbon::parse($sla->sla_time_in)->diffInMinutes($lastSla->sla_time_out);
 
-                            Log::info("📏 Gap calculation result", [
-                                'sla_id' => $sla->id,
-                                'row_index' => $rowIndex,
-                                'gap_minutes' => $gap,
-                                'max_allowed_gap' => $maxGapMinutes,
-                                'gap_ok' => $gap <= $maxGapMinutes
-                            ]);
+                            // Log::info("📏 Gap calculation result", [
+                            //     'sla_id' => $sla->id,
+                            //     'row_index' => $rowIndex,
+                            //     'gap_minutes' => $gap,
+                            //     'max_allowed_gap' => $maxGapMinutes,
+                            //     'gap_ok' => $gap <= $maxGapMinutes
+                            // ]);
 
                             $earliest = Carbon::parse($sortedRow->first()->sla_time_in);
                             $latest = Carbon::parse($sortedRow->last()->sla_time_out);
@@ -7306,23 +7317,23 @@ class StaffWatchController extends Controller
                                     $terminalGap = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($lastSla->sla_time_out));
                                     if ($terminalGap < $distance) {
                                         $terminalGapOkay = false;
-                                        Log::info("⚠️ Terminal gap too small", [
-                                            'sla_id' => $sla->id,
-                                            'row_index' => $rowIndex,
-                                            'terminal_gap_minutes' => $terminalGap,
-                                            'required_min_gap' => 50
-                                        ]);
+                                        // Log::info("⚠️ Terminal gap too small", [
+                                        //     'sla_id' => $sla->id,
+                                        //     'row_index' => $rowIndex,
+                                        //     'terminal_gap_minutes' => $terminalGap,
+                                        //     'required_min_gap' => 50
+                                        // ]);
                                     }
                                 }
                             } elseif ($rowTerminals->count() > 1) {
                                 if ($sla->terminal_name !== $rowTerminals->last()) {
                                     $terminalConsistent = false;
-                                    Log::info("⚠️ Terminal inconsistency", [
-                                        'sla_id' => $sla->id,
-                                        'row_index' => $rowIndex,
-                                        'row_terminals' => $rowTerminals->toArray(),
-                                        'sla_terminal' => $sla->terminal_name
-                                    ]);
+                                    // Log::info("⚠️ Terminal inconsistency", [
+                                    //     'sla_id' => $sla->id,
+                                    //     'row_index' => $rowIndex,
+                                    //     'row_terminals' => $rowTerminals->toArray(),
+                                    //     'sla_terminal' => $sla->terminal_name
+                                    // ]);
                                 }
                             }
 
@@ -7340,23 +7351,23 @@ class StaffWatchController extends Controller
                             if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
                                 $row[] = $sla;
                                 $inserted = true;
-                                Log::info("✅ SLA inserted in row", [
-                                    'sla_id' => $sla->id,
-                                    'row_index' => $rowIndex,
-                                    'reason' => 'all constraints satisfied'
-                                ]);
+                                // Log::info("✅ SLA inserted in row", [
+                                //     'sla_id' => $sla->id,
+                                //     'row_index' => $rowIndex,
+                                //     'reason' => 'all constraints satisfied'
+                                // ]);
                                 break;
                             } else {
-                                Log::info("❌ SLA insertion failed - constraints not met", [
-                                    'sla_id' => $sla->id,
-                                    'row_index' => $rowIndex,
-                                    'failed_constraints' => [
-                                        'gap' => $gap > $maxGapMinutes ? "Gap too large: {$gap} > {$maxGapMinutes}" : null,
-                                        'duration' => $newDuration > $maxRowDuration ? "Duration too long: {$newDuration} > {$maxRowDuration}" : null,
-                                        'terminal_gap' => !$terminalGapOkay ? "Terminal gap too small" : null,
-                                        'terminal_consistency' => !$terminalConsistent ? "Terminal inconsistency" : null
-                                    ]
-                                ]);
+                                // Log::info("❌ SLA insertion failed - constraints not met", [
+                                //     'sla_id' => $sla->id,
+                                //     'row_index' => $rowIndex,
+                                //     'failed_constraints' => [
+                                //         'gap' => $gap > $maxGapMinutes ? "Gap too large: {$gap} > {$maxGapMinutes}" : null,
+                                //         'duration' => $newDuration > $maxRowDuration ? "Duration too long: {$newDuration} > {$maxRowDuration}" : null,
+                                //         'terminal_gap' => !$terminalGapOkay ? "Terminal gap too small" : null,
+                                //         'terminal_consistency' => !$terminalConsistent ? "Terminal inconsistency" : null
+                                //     ]
+                                // ]);
                             }
                         }
                     }
@@ -7371,10 +7382,10 @@ class StaffWatchController extends Controller
                         $rows[] = [$sla];
                         $newRowStart++;
                     } else {
-                        Log::error("❌ FAILED to save SLA", [
-                            'sla_id' => $sla->id,
-                            'errors' => $sla->getErrors()
-                        ]);
+                        // Log::error("❌ FAILED to save SLA", [
+                        //     'sla_id' => $sla->id,
+                        //     'errors' => $sla->getErrors()
+                        // ]);
                     }
                 }
             }
@@ -7550,15 +7561,15 @@ class StaffWatchController extends Controller
             }
 
             // Log the overlap analysis
-            Log::info("Overlap analysis", [
-                'sla_id' => $sla->id,
-                'existing_sla_id' => $existingSla->id,
-                'overlap_minutes' => $overlap,
-                'allowed_overlap' => $allowedOverlap,
-                'sla_a_times' => [$startA->format('H:i'), $endA->format('H:i')],
-                'sla_b_times' => [$startB->format('H:i'), $endB->format('H:i')],
-                'is_conflict' => $overlap > $allowedOverlap
-            ]);
+            // Log::info("Overlap analysis", [
+            //     'sla_id' => $sla->id,
+            //     'existing_sla_id' => $existingSla->id,
+            //     'overlap_minutes' => $overlap,
+            //     'allowed_overlap' => $allowedOverlap,
+            //     'sla_a_times' => [$startA->format('H:i'), $endA->format('H:i')],
+            //     'sla_b_times' => [$startB->format('H:i'), $endB->format('H:i')],
+            //     'is_conflict' => $overlap > $allowedOverlap
+            // ]);
 
             if ($overlap > $allowedOverlap) {
                 $conflict = true;
@@ -8453,14 +8464,14 @@ class StaffWatchController extends Controller
         $rows = [498];
         $excludedServices = $rosterSetting?->exclude_services ? json_decode($rosterSetting->exclude_services, true) : [];
 
-        Log::info("🔧 Starting fitLeftData", [
-            'airport_id' => $airportId,
-            'date' => $date,
-            'maxOverlap' => $maxOverlap,
-            'maxRowDuration' => $maxRowDuration,
-            'maxGapToFit' => $maxGapToFit,
-            'excludedServices' => $excludedServices
-        ]);
+        // Log::info("🔧 Starting fitLeftData", [
+        //     'airport_id' => $airportId,
+        //     'date' => $date,
+        //     'maxOverlap' => $maxOverlap,
+        //     'maxRowDuration' => $maxRowDuration,
+        //     'maxGapToFit' => $maxGapToFit,
+        //     'excludedServices' => $excludedServices
+        // ]);
 
         $leftData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -8469,26 +8480,26 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
 
-        Log::info("📊 Left data (from row 498)", [
-            'count' => $leftData->count(),
-            'sla_ids' => $leftData->pluck('id')->toArray()
-        ]);
+        // Log::info("📊 Left data (from row 498)", [
+        //     'count' => $leftData->count(),
+        //     'sla_ids' => $leftData->pluck('id')->toArray()
+        // ]);
 
         $leftData = $leftData->filter(function ($leftData) use ($excludedServices) {
             $isExcluded = in_array($leftData->slaService?->airlineSla?->service_id, $excludedServices);
             if ($isExcluded) {
-                Log::info("❌ Excluded from left data", [
-                    'sla_id' => $leftData->id,
-                    'service_id' => $leftData->slaService?->airlineSla?->service_id
-                ]);
+                // Log::info("❌ Excluded from left data", [
+                //     'sla_id' => $leftData->id,
+                //     'service_id' => $leftData->slaService?->airlineSla?->service_id
+                // ]);
             }
             return !$isExcluded;
         });
 
-        Log::info("✅ Left data after exclusion filter", [
-            'count' => $leftData->count(),
-            'sla_ids' => $leftData->pluck('id')->toArray()
-        ]);
+        // Log::info("✅ Left data after exclusion filter", [
+        //     'count' => $leftData->count(),
+        //     'sla_ids' => $leftData->pluck('id')->toArray()
+        // ]);
 
         $existingData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -8498,11 +8509,11 @@ class StaffWatchController extends Controller
             ->get()
             ->groupBy('row');
 
-        Log::info("📋 Existing data (non-498 rows)", [
-            'row_count' => $existingData->count(),
-            'rows' => array_keys($existingData->toArray()),
-            'total_slas' => $existingData->flatten(1)->count()
-        ]);
+        // Log::info("📋 Existing data (non-498 rows)", [
+        //     'row_count' => $existingData->count(),
+        //     'rows' => array_keys($existingData->toArray()),
+        //     'total_slas' => $existingData->flatten(1)->count()
+        // ]);
 
         // Precalculate total row durations
         $rowDurations = [];
@@ -8519,13 +8530,13 @@ class StaffWatchController extends Controller
 
             $rowDurations[$row] = $firstStart->diffInMinutes($lastEnd);
 
-            Log::info("⏱️ Row duration calculation", [
-                'row' => $row,
-                'duration_minutes' => $rowDurations[$row],
-                'first_sla_time' => $firstStart->format('H:i'),
-                'last_sla_time' => $lastEnd->format('H:i'),
-                'sla_count' => $sorted->count()
-            ]);
+            // Log::info("⏱️ Row duration calculation", [
+            //     'row' => $row,
+            //     'duration_minutes' => $rowDurations[$row],
+            //     'first_sla_time' => $firstStart->format('H:i'),
+            //     'last_sla_time' => $lastEnd->format('H:i'),
+            //     'sla_count' => $sorted->count()
+            // ]);
 
             // Detect terminal switches in this row
             for ($i = 0; $i < $sorted->count() - 1; $i++) {
@@ -8533,18 +8544,18 @@ class StaffWatchController extends Controller
                 $nextTerminal = $sorted[$i + 1]->terminal_name;
 
                 if ($currentTerminal !== null && $nextTerminal !== null && $currentTerminal !== $nextTerminal) {
-                    Log::info("🔄 Terminal switch detected", [
-                        'row' => $row,
-                        'sla_id_1' => $sorted[$i]->id,
-                        'terminal_1' => $currentTerminal,
-                        'sla_id_2' => $sorted[$i + 1]->id,
-                        'terminal_2' => $nextTerminal
-                    ]);
+                    // Log::info("🔄 Terminal switch detected", [
+                    //     'row' => $row,
+                    //     'sla_id_1' => $sorted[$i]->id,
+                    //     'terminal_1' => $currentTerminal,
+                    //     'sla_id_2' => $sorted[$i + 1]->id,
+                    //     'terminal_2' => $nextTerminal
+                    // ]);
                 }
             }
         }
 
-        Log::info("📈 Row durations", $rowDurations);
+        // Log::info("📈 Row durations", $rowDurations);
 
         $reassignedCount = 0;
         $skippedCount = 0;
@@ -8552,18 +8563,18 @@ class StaffWatchController extends Controller
         foreach ($leftData as $left) {
             $serviceId = optional($left->slaService->airlineSla)->service_id;
 
-            Log::info("🔍 Processing left SLA", [
-                'sla_id' => $left->id,
-                'flight' => $left->flight_no,
-                'service_id' => $serviceId,
-                'time_in' => $left->sla_time_in,
-                'time_out' => $left->sla_time_out,
-                'terminal' => $left->terminal_name,
-                'current_row' => $left->row
-            ]);
+            // Log::info("🔍 Processing left SLA", [
+            //     'sla_id' => $left->id,
+            //     'flight' => $left->flight_no,
+            //     'service_id' => $serviceId,
+            //     'time_in' => $left->sla_time_in,
+            //     'time_out' => $left->sla_time_out,
+            //     'terminal' => $left->terminal_name,
+            //     'current_row' => $left->row
+            // ]);
 
             if (!$left->sla_time_in || !$left->sla_time_out) {
-                Log::info("⏭️ Skipping SLA - missing time data", ['sla_id' => $left->id]);
+                // Log::info("⏭️ Skipping SLA - missing time data", ['sla_id' => $left->id]);
                 $skippedCount++;
                 continue;
             }
@@ -8572,12 +8583,12 @@ class StaffWatchController extends Controller
             $leftEnd   = Carbon::parse($left->sla_time_out);
             $leftDuration = $leftStart->diffInMinutes($leftEnd);
 
-            Log::info("📏 SLA details", [
-                'sla_id' => $left->id,
-                'duration_minutes' => $leftDuration,
-                'start_time' => $leftStart->format('H:i'),
-                'end_time' => $leftEnd->format('H:i')
-            ]);
+            // Log::info("📏 SLA details", [
+            //     'sla_id' => $left->id,
+            //     'duration_minutes' => $leftDuration,
+            //     'start_time' => $leftStart->format('H:i'),
+            //     'end_time' => $leftEnd->format('H:i')
+            // ]);
 
             $assigned = false;
 
@@ -8585,21 +8596,21 @@ class StaffWatchController extends Controller
                 $rowSLAs = $rowSLAs->sortBy('sla_time_in')->values();
                 $totalDuration = ($rowDurations[$row] ?? 0) + $leftDuration;
 
-                Log::info("📊 Checking row", [
-                    'sla_id' => $left->id,
-                    'row' => $row,
-                    'current_row_duration' => $rowDurations[$row] ?? 0,
-                    'proposed_total_duration' => $totalDuration,
-                    'max_allowed_duration' => $maxRowDuration
-                ]);
+                // Log::info("📊 Checking row", [
+                //     'sla_id' => $left->id,
+                //     'row' => $row,
+                //     'current_row_duration' => $rowDurations[$row] ?? 0,
+                //     'proposed_total_duration' => $totalDuration,
+                //     'max_allowed_duration' => $maxRowDuration
+                // ]);
 
                 if ($totalDuration > $maxRowDuration) {
-                    Log::info("⏹️ Skipping row - duration exceeded", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'total_duration' => $totalDuration,
-                        'max_duration' => $maxRowDuration
-                    ]);
+                    // Log::info("⏹️ Skipping row - duration exceeded", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'total_duration' => $totalDuration,
+                    //     'max_duration' => $maxRowDuration
+                    // ]);
                     continue;
                 }
 
@@ -8612,13 +8623,13 @@ class StaffWatchController extends Controller
                     $firstStart = Carbon::parse($firstSLA->sla_time_in);
                     $gapBefore = $firstStart->diffInMinutes($leftEnd);
 
-                    Log::info("🔍 Checking before first SLA", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'gap_before_minutes' => $gapBefore,
-                        'first_sla_time' => $firstStart->format('H:i'),
-                        'left_sla_end' => $leftEnd->format('H:i')
-                    ]);
+                    // Log::info("🔍 Checking before first SLA", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'gap_before_minutes' => $gapBefore,
+                    //     'first_sla_time' => $firstStart->format('H:i'),
+                    //     'left_sla_end' => $leftEnd->format('H:i')
+                    // ]);
 
                     if (
                         $leftEnd <= $firstStart &&
@@ -8629,11 +8640,11 @@ class StaffWatchController extends Controller
                     ) {
                         $canFit = true;
                         $fitReason = 'before_first_sla';
-                        Log::info("✅ Can fit before first SLA", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_before' => $gapBefore
-                        ]);
+                        // Log::info("✅ Can fit before first SLA", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_before' => $gapBefore
+                        // ]);
                     }
                 }
 
@@ -8643,14 +8654,14 @@ class StaffWatchController extends Controller
                     $lastEnd = Carbon::parse($lastSLA->sla_time_out);
                     $gapAfter = $leftStart->diffInMinutes($lastEnd);
 
-                    Log::info("🔍 Checking after last SLA", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'gap_after_minutes' => $gapAfter,
-                        'last_sla_time' => $lastEnd->format('H:i'),
-                        'left_sla_start' => $leftStart->format('H:i'),
-                        'terminal_match' => $left->terminal_name === $lastSLA->terminal_name
-                    ]);
+                    // Log::info("🔍 Checking after last SLA", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'gap_after_minutes' => $gapAfter,
+                    //     'last_sla_time' => $lastEnd->format('H:i'),
+                    //     'left_sla_start' => $leftStart->format('H:i'),
+                    //     'terminal_match' => $left->terminal_name === $lastSLA->terminal_name
+                    // ]);
 
                     if (
                         $leftStart >= $lastEnd &&
@@ -8662,11 +8673,11 @@ class StaffWatchController extends Controller
                     ) {
                         $canFit = true;
                         $fitReason = 'after_last_sla';
-                        Log::info("✅ Can fit after last SLA", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_after' => $gapAfter
-                        ]);
+                        // Log::info("✅ Can fit after last SLA", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_after' => $gapAfter
+                        // ]);
                     }
                 }
 
@@ -8678,14 +8689,14 @@ class StaffWatchController extends Controller
 
                         $gap = $nextStart->diffInMinutes($currentEnd);
 
-                        Log::info("🔍 Checking between SLAs", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_between_minutes' => $gap,
-                            'current_sla_end' => $currentEnd->format('H:i'),
-                            'next_sla_start' => $nextStart->format('H:i'),
-                            'left_duration' => $leftDuration
-                        ]);
+                        // Log::info("🔍 Checking between SLAs", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_between_minutes' => $gap,
+                        //     'current_sla_end' => $currentEnd->format('H:i'),
+                        //     'next_sla_start' => $nextStart->format('H:i'),
+                        //     'left_duration' => $leftDuration
+                        // ]);
 
                         if ($leftStart >= $currentEnd && $leftEnd <= $nextStart && $gap >= $leftDuration) {
                             $overlapWithPrev = max(0, min($leftEnd, $currentEnd)->diffInMinutes(max($leftStart, Carbon::parse($rowSLAs[$i]->sla_time_in))));
@@ -8693,16 +8704,16 @@ class StaffWatchController extends Controller
                             $prevTerminal = $rowSLAs[$i]->terminal_name;
                             $nextTerminal = $rowSLAs[$i + 1]->terminal_name;
 
-                            Log::info("📐 Overlap analysis", [
-                                'sla_id' => $left->id,
-                                'row' => $row,
-                                'overlap_with_prev' => $overlapWithPrev,
-                                'overlap_with_next' => $overlapWithNext,
-                                'max_allowed_overlap' => $maxOverlap,
-                                'prev_terminal' => $prevTerminal,
-                                'next_terminal' => $nextTerminal,
-                                'left_terminal' => $left->terminal_name
-                            ]);
+                            // Log::info("📐 Overlap analysis", [
+                            //     'sla_id' => $left->id,
+                            //     'row' => $row,
+                            //     'overlap_with_prev' => $overlapWithPrev,
+                            //     'overlap_with_next' => $overlapWithNext,
+                            //     'max_allowed_overlap' => $maxOverlap,
+                            //     'prev_terminal' => $prevTerminal,
+                            //     'next_terminal' => $nextTerminal,
+                            //     'left_terminal' => $left->terminal_name
+                            // ]);
 
                             if (
                                 $left->terminal_name === $prevTerminal ||
@@ -8711,11 +8722,11 @@ class StaffWatchController extends Controller
                                 if ($overlapWithPrev <= $maxOverlap && $overlapWithNext <= $maxOverlap) {
                                     $canFit = true;
                                     $fitReason = 'between_slas';
-                                    Log::info("✅ Can fit between SLAs", [
-                                        'sla_id' => $left->id,
-                                        'row' => $row,
-                                        'position' => $i
-                                    ]);
+                                    // Log::info("✅ Can fit between SLAs", [
+                                    //     'sla_id' => $left->id,
+                                    //     'row' => $row,
+                                    //     'position' => $i
+                                    // ]);
                                     break;
                                 }
                             }
@@ -8728,22 +8739,22 @@ class StaffWatchController extends Controller
                     $referenceShift = $rowSLAs->first();
                     if ($referenceShift && $referenceShift->shift_id) {
                         $left->shift_id = $referenceShift->shift_id;
-                        Log::info("🔄 Matching shift", [
-                            'sla_id' => $left->id,
-                            'new_shift_id' => $referenceShift->shift_id
-                        ]);
+                        // Log::info("🔄 Matching shift", [
+                        //     'sla_id' => $left->id,
+                        //     'new_shift_id' => $referenceShift->shift_id
+                        // ]);
                     }
 
                     $left->row = $row;
                     $success = $left->save();
 
                     if ($success) {
-                        Log::info("✅ Successfully reassigned", [
-                            'sla_id' => $left->id,
-                            'old_row' => 498,
-                            'new_row' => $row,
-                            'fit_reason' => $fitReason
-                        ]);
+                        // Log::info("✅ Successfully reassigned", [
+                        //     'sla_id' => $left->id,
+                        //     'old_row' => 498,
+                        //     'new_row' => $row,
+                        //     'fit_reason' => $fitReason
+                        // ]);
 
                         $existingData[$row]->push($left);
                         $rowDurations[$row] += $leftDuration;
@@ -8751,22 +8762,22 @@ class StaffWatchController extends Controller
                         $assigned = true;
                         break;
                     } else {
-                        Log::error("❌ Failed to save reassignment", ['sla_id' => $left->id]);
+                        // Log::error("❌ Failed to save reassignment", ['sla_id' => $left->id]);
                     }
                 }
             }
 
             if (!$assigned) {
-                Log::info("⏭️ Could not find suitable row", ['sla_id' => $left->id]);
+                // Log::info("⏭️ Could not find suitable row", ['sla_id' => $left->id]);
                 $skippedCount++;
             }
         }
 
-        Log::info("🎯 fitLeftData completed", [
-            'total_processed' => $leftData->count(),
-            'reassigned' => $reassignedCount,
-            'skipped' => $skippedCount
-        ]);
+        // Log::info("🎯 fitLeftData completed", [
+        //     'total_processed' => $leftData->count(),
+        //     'reassigned' => $reassignedCount,
+        //     'skipped' => $skippedCount
+        // ]);
 
         return response()->json([
             'message' => 'Smart reassignment complete with 8h and overlap/gap rules',
@@ -10561,14 +10572,14 @@ class StaffWatchController extends Controller
         $rows = [498];
         $excludedServices = $rosterSetting?->exclude_services ? json_decode($rosterSetting->exclude_services, true) : [];
 
-        Log::info("🔧 Starting fitLeftData", [
-            'airport_id' => $airportId,
-            'date' => $date,
-            'maxOverlap' => $maxOverlap,
-            'maxRowDuration' => $maxRowDuration,
-            'maxGapToFit' => $maxGapToFit,
-            'excludedServices' => $excludedServices
-        ]);
+        // Log::info("🔧 Starting fitLeftData", [
+        //     'airport_id' => $airportId,
+        //     'date' => $date,
+        //     'maxOverlap' => $maxOverlap,
+        //     'maxRowDuration' => $maxRowDuration,
+        //     'maxGapToFit' => $maxGapToFit,
+        //     'excludedServices' => $excludedServices
+        // ]);
 
         $leftData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -10577,25 +10588,25 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
 
-        Log::info("📊 Left data (from row 498)", [
-            'count' => $leftData->count(),
-            'sla_ids' => $leftData->pluck('id')->toArray()
-        ]);
+        // Log::info("📊 Left data (from row 498)", [
+        //     'count' => $leftData->count(),
+        //     'sla_ids' => $leftData->pluck('id')->toArray()
+        // ]);
 
         $leftData = $leftData->filter(function ($leftData) use ($excludedServices) {
             $isExcluded = in_array($leftData->slaService?->airlineSla?->service_id, $excludedServices);
             if ($isExcluded) {
-                Log::info("❌ Excluded from left data", [
-                    'sla_id' => $leftData->id,
-                    'service_id' => $leftData->slaService?->airlineSla?->service_id
-                ]);
+                // Log::info("❌ Excluded from left data", [
+                //     'sla_id' => $leftData->id,
+                //     'service_id' => $leftData->slaService?->airlineSla?->service_id
+                // ]);
             }
             return !$isExcluded;
         });
-        Log::info("✅ Left data after exclusion filter", [
-            'count' => $leftData->count(),
-            'sla_ids' => $leftData->pluck('id')->toArray()
-        ]);
+        // Log::info("✅ Left data after exclusion filter", [
+        //     'count' => $leftData->count(),
+        //     'sla_ids' => $leftData->pluck('id')->toArray()
+        // ]);
 
         $existingData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -10605,11 +10616,11 @@ class StaffWatchController extends Controller
             ->get()
             ->groupBy('row');
 
-        Log::info("📋 Existing data (non-498 rows)", [
-            'row_count' => $existingData->count(),
-            'rows' => array_keys($existingData->toArray()),
-            'total_slas' => $existingData->flatten(1)->count()
-        ]);
+        // Log::info("📋 Existing data (non-498 rows)", [
+        //     'row_count' => $existingData->count(),
+        //     'rows' => array_keys($existingData->toArray()),
+        //     'total_slas' => $existingData->flatten(1)->count()
+        // ]);
 
         // Precalculate total row durations
         $rowDurations = [];
@@ -10627,13 +10638,13 @@ class StaffWatchController extends Controller
 
             $rowDurations[$row] = $firstStart->diffInMinutes($lastEnd);
 
-            Log::info("⏱️ Row duration calculation", [
-                'row' => $row,
-                'duration_minutes' => $rowDurations[$row],
-                'first_sla_time' => $firstStart->format('H:i'),
-                'last_sla_time' => $lastEnd->format('H:i'),
-                'sla_count' => $sorted->count()
-            ]);
+            // Log::info("⏱️ Row duration calculation", [
+            //     'row' => $row,
+            //     'duration_minutes' => $rowDurations[$row],
+            //     'first_sla_time' => $firstStart->format('H:i'),
+            //     'last_sla_time' => $lastEnd->format('H:i'),
+            //     'sla_count' => $sorted->count()
+            // ]);
 
             // Detect terminal switches in this row
             for ($i = 0; $i < $sorted->count() - 1; $i++) {
@@ -10641,18 +10652,18 @@ class StaffWatchController extends Controller
                 $nextTerminal = $sorted[$i + 1]->terminal_name;
 
                 if ($currentTerminal !== null && $nextTerminal !== null && $currentTerminal !== $nextTerminal) {
-                    Log::info("🔄 Terminal switch detected", [
-                        'row' => $row,
-                        'sla_id_1' => $sorted[$i]->id,
-                        'terminal_1' => $currentTerminal,
-                        'sla_id_2' => $sorted[$i + 1]->id,
-                        'terminal_2' => $nextTerminal
-                    ]);
+                    // Log::info("🔄 Terminal switch detected", [
+                    //     'row' => $row,
+                    //     'sla_id_1' => $sorted[$i]->id,
+                    //     'terminal_1' => $currentTerminal,
+                    //     'sla_id_2' => $sorted[$i + 1]->id,
+                    //     'terminal_2' => $nextTerminal
+                    // ]);
                 }
             }
         }
 
-        Log::info("📈 Row durations", $rowDurations);
+        // Log::info("📈 Row durations", $rowDurations);
 
         $reassignedCount = 0;
         $skippedCount = 0;
@@ -10660,18 +10671,18 @@ class StaffWatchController extends Controller
         foreach ($leftData as $left) {
             $serviceId = optional($left->slaService->airlineSla)->service_id;
 
-            Log::info("🔍 Processing left SLA", [
-                'sla_id' => $left->id,
-                'flight' => $left->flight_no,
-                'service_id' => $serviceId,
-                'time_in' => $left->sla_time_in,
-                'time_out' => $left->sla_time_out,
-                'terminal' => $left->terminal_name,
-                'current_row' => $left->row
-            ]);
+            // Log::info("🔍 Processing left SLA", [
+            //     'sla_id' => $left->id,
+            //     'flight' => $left->flight_no,
+            //     'service_id' => $serviceId,
+            //     'time_in' => $left->sla_time_in,
+            //     'time_out' => $left->sla_time_out,
+            //     'terminal' => $left->terminal_name,
+            //     'current_row' => $left->row
+            // ]);
 
             if (!$left->sla_time_in || !$left->sla_time_out) {
-                Log::info("⏭️ Skipping SLA - missing time data", ['sla_id' => $left->id]);
+                // Log::info("⏭️ Skipping SLA - missing time data", ['sla_id' => $left->id]);
                 $skippedCount++;
                 continue;
             }
@@ -10680,12 +10691,12 @@ class StaffWatchController extends Controller
             $leftEnd   = Carbon::parse($left->sla_time_out);
             $leftDuration = $leftStart->diffInMinutes($leftEnd);
 
-            Log::info("📏 SLA details", [
-                'sla_id' => $left->id,
-                'duration_minutes' => $leftDuration,
-                'start_time' => $leftStart->format('H:i'),
-                'end_time' => $leftEnd->format('H:i')
-            ]);
+            // Log::info("📏 SLA details", [
+            //     'sla_id' => $left->id,
+            //     'duration_minutes' => $leftDuration,
+            //     'start_time' => $leftStart->format('H:i'),
+            //     'end_time' => $leftEnd->format('H:i')
+            // ]);
 
             $assigned = false;
 
@@ -10695,21 +10706,21 @@ class StaffWatchController extends Controller
 
                 // Dump all the IDs in the $rowSLAs collection
 
-                Log::info("📊 Checking row", [
-                    'sla_id' => $left->id,
-                    'row' => $row,
-                    'current_row_duration' => $rowDurations[$row] ?? 0,
-                    'proposed_total_duration' => $totalDuration,
-                    'max_allowed_duration' => $maxRowDuration
-                ]);
+                // Log::info("📊 Checking row", [
+                //     'sla_id' => $left->id,
+                //     'row' => $row,
+                //     'current_row_duration' => $rowDurations[$row] ?? 0,
+                //     'proposed_total_duration' => $totalDuration,
+                //     'max_allowed_duration' => $maxRowDuration
+                // ]);
 
                 if ($totalDuration > $maxRowDuration) {
-                    Log::info("⏹️ Skipping row - duration exceeded", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'total_duration' => $totalDuration,
-                        'max_duration' => $maxRowDuration
-                    ]);
+                    // Log::info("⏹️ Skipping row - duration exceeded", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'total_duration' => $totalDuration,
+                    //     'max_duration' => $maxRowDuration
+                    // ]);
                     continue;
                 }
 
@@ -10722,13 +10733,13 @@ class StaffWatchController extends Controller
                     $firstStart = Carbon::parse($firstSLA->sla_time_in);
                     $gapBefore = $firstStart->diffInMinutes($leftEnd);
 
-                    Log::info("🔍 Checking before first SLA lofo", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'gap_before_minutes' => $gapBefore,
-                        'first_sla_time' => $firstStart->format('H:i'),
-                        'left_sla_end' => $leftEnd->format('H:i')
-                    ]);
+                    // Log::info("🔍 Checking before first SLA lofo", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'gap_before_minutes' => $gapBefore,
+                    //     'first_sla_time' => $firstStart->format('H:i'),
+                    //     'left_sla_end' => $leftEnd->format('H:i')
+                    // ]);
 
                     if (
                         $leftEnd <= $firstStart &&
@@ -10739,11 +10750,11 @@ class StaffWatchController extends Controller
                     ) {
                         $canFit = true;
                         $fitReason = 'before_first_sla';
-                        Log::info("✅ Can fit before first SLA", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_before' => $gapBefore
-                        ]);
+                        // Log::info("✅ Can fit before first SLA", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_before' => $gapBefore
+                        // ]);
                     }
                 }
 
@@ -10753,14 +10764,14 @@ class StaffWatchController extends Controller
                     $lastEnd = Carbon::parse($lastSLA->sla_time_out);
                     $gapAfter = $leftStart->diffInMinutes($lastEnd);
 
-                    Log::info("🔍 Checking after last SLA", [
-                        'sla_id' => $left->id,
-                        'row' => $row,
-                        'gap_after_minutes' => $gapAfter,
-                        'last_sla_time' => $lastEnd->format('H:i'),
-                        'left_sla_start' => $leftStart->format('H:i'),
-                        'terminal_match' => $left->terminal_name === $lastSLA->terminal_name
-                    ]);
+                    // Log::info("🔍 Checking after last SLA", [
+                    //     'sla_id' => $left->id,
+                    //     'row' => $row,
+                    //     'gap_after_minutes' => $gapAfter,
+                    //     'last_sla_time' => $lastEnd->format('H:i'),
+                    //     'left_sla_start' => $leftStart->format('H:i'),
+                    //     'terminal_match' => $left->terminal_name === $lastSLA->terminal_name
+                    // ]);
 
                     if (
                         $leftStart >= $lastEnd &&
@@ -10772,11 +10783,11 @@ class StaffWatchController extends Controller
                     ) {
                         $canFit = true;
                         $fitReason = 'after_last_sla';
-                        Log::info("✅ Can fit after last SLA", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_after' => $gapAfter
-                        ]);
+                        // Log::info("✅ Can fit after last SLA", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_after' => $gapAfter
+                        // ]);
                     }
                 }
 
@@ -10788,14 +10799,14 @@ class StaffWatchController extends Controller
 
                         $gap = $nextStart->diffInMinutes($currentEnd);
 
-                        Log::info("🔍 Checking between SLAs", [
-                            'sla_id' => $left->id,
-                            'row' => $row,
-                            'gap_between_minutes' => $gap,
-                            'current_sla_end' => $currentEnd->format('H:i'),
-                            'next_sla_start' => $nextStart->format('H:i'),
-                            'left_duration' => $leftDuration
-                        ]);
+                        // Log::info("🔍 Checking between SLAs", [
+                        //     'sla_id' => $left->id,
+                        //     'row' => $row,
+                        //     'gap_between_minutes' => $gap,
+                        //     'current_sla_end' => $currentEnd->format('H:i'),
+                        //     'next_sla_start' => $nextStart->format('H:i'),
+                        //     'left_duration' => $leftDuration
+                        // ]);
 
                         if ($leftStart >= $currentEnd && $leftEnd <= $nextStart && $gap >= $leftDuration) {
                             $overlapWithPrev = max(0, min($leftEnd, $currentEnd)->diffInMinutes(max($leftStart, Carbon::parse($rowSLAs[$i]->sla_time_in))));
@@ -10803,16 +10814,16 @@ class StaffWatchController extends Controller
                             $prevTerminal = $rowSLAs[$i]->terminal_name;
                             $nextTerminal = $rowSLAs[$i + 1]->terminal_name;
 
-                            Log::info("📐 Overlap analysis", [
-                                'sla_id' => $left->id,
-                                'row' => $row,
-                                'overlap_with_prev' => $overlapWithPrev,
-                                'overlap_with_next' => $overlapWithNext,
-                                'max_allowed_overlap' => $maxOverlap,
-                                'prev_terminal' => $prevTerminal,
-                                'next_terminal' => $nextTerminal,
-                                'left_terminal' => $left->terminal_name
-                            ]);
+                            // Log::info("📐 Overlap analysis", [
+                            //     'sla_id' => $left->id,
+                            //     'row' => $row,
+                            //     'overlap_with_prev' => $overlapWithPrev,
+                            //     'overlap_with_next' => $overlapWithNext,
+                            //     'max_allowed_overlap' => $maxOverlap,
+                            //     'prev_terminal' => $prevTerminal,
+                            //     'next_terminal' => $nextTerminal,
+                            //     'left_terminal' => $left->terminal_name
+                            // ]);
 
                             if (
                                 $left->terminal_name === $prevTerminal ||
@@ -10821,11 +10832,11 @@ class StaffWatchController extends Controller
                                 if ($overlapWithPrev <= $maxOverlap && $overlapWithNext <= $maxOverlap) {
                                     $canFit = true;
                                     $fitReason = 'between_slas';
-                                    Log::info("✅ Can fit between SLAs", [
-                                        'sla_id' => $left->id,
-                                        'row' => $row,
-                                        'position' => $i
-                                    ]);
+                                    // Log::info("✅ Can fit between SLAs", [
+                                    //     'sla_id' => $left->id,
+                                    //     'row' => $row,
+                                    //     'position' => $i
+                                    // ]);
                                     break;
                                 }
                             }
@@ -10848,12 +10859,12 @@ class StaffWatchController extends Controller
                     $success = $left->save();
 
                     if ($success) {
-                        Log::info("✅ Successfully reassigned", [
-                            'sla_id' => $left->id,
-                            'old_row' => 498,
-                            'new_row' => $row,
-                            'fit_reason' => $fitReason
-                        ]);
+                        // Log::info("✅ Successfully reassigned", [
+                        //     'sla_id' => $left->id,
+                        //     'old_row' => 498,
+                        //     'new_row' => $row,
+                        //     'fit_reason' => $fitReason
+                        // ]);
 
                         $existingData[$row]->push($left);
                         $rowDurations[$row] += $leftDuration;
@@ -10861,22 +10872,22 @@ class StaffWatchController extends Controller
                         $assigned = true;
                         break;
                     } else {
-                        Log::error("❌ Failed to save reassignment", ['sla_id' => $left->id]);
+                        // Log::error("❌ Failed to save reassignment", ['sla_id' => $left->id]);
                     }
                 }
             }
 
             if (!$assigned) {
-                Log::info("⏭️ Could not find suitable row", ['sla_id' => $left->id]);
+                // Log::info("⏭️ Could not find suitable row", ['sla_id' => $left->id]);
                 $skippedCount++;
             }
         }
 
-        Log::info("🎯 fitLeftData completed", [
-            'total_processed' => $leftData->count(),
-            'reassigned' => $reassignedCount,
-            'skipped' => $skippedCount
-        ]);
+        // Log::info("🎯 fitLeftData completed", [
+        //     'total_processed' => $leftData->count(),
+        //     'reassigned' => $reassignedCount,
+        //     'skipped' => $skippedCount
+        // ]);
 
         return response()->json([
             'message' => 'Smart reassignment complete with 8h and overlap/gap rules',

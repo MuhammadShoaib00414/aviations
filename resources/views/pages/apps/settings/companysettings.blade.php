@@ -130,6 +130,56 @@
             </div>
         @endcan
     </div>
+
+
+</form>
+
+<form id="auto-day-off-form">
+    @csrf
+    <div class="row ps-3">
+        <h3 class="mt-3 mb-0 ms-2">Auto Day Off Setting</h3>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="min_work_day">Minimum Work Day</label>
+            <input class="input rounded h-25px w-200px" type="number" id="min_work_day" name="min_work_day"
+                value="{{ $dayOffSetting?->min_work_days }}">
+        </div>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="max_work_day">Maximum Work Day</label>
+            <input class="input rounded h-25px w-200px" type="number" id="max_work_day" name="max_work_day"
+                value="{{ $dayOffSetting?->max_work_days }}">
+        </div>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px">Weekend Days</label>
+            <select autocomplete="off" class="input rounded h-25px" id="weekend_days" name="weekend_days[]"
+                data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Days"
+                multiple="multiple">
+                <option value="select-all">Select all</option>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="7">Sunday</option>
+
+            </select>
+
+        </div>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px">Off Day Cycle Pattern</label>
+            <input class="input rounded h-25px w-200px" type="number" id="first_week_days" name="first_week_days"
+                value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[0] ?? '' : '' }}">
+            <input class="input rounded h-25px w-200px" type="number" id="second_week_days" name="second_week_days"
+                value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[1] ?? '' : '' }}">
+        </div>
+        <div class="col">
+            <div class="d-flex justify-content-end">
+                <button type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save<i
+                        class="fa-save fa-solid"></i></button>
+            </div>
+        </div>
+    </div>
 </form>
 
 <div id="response-message" style="margin-top: 10px;"></div>
@@ -175,8 +225,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
 
     <script>
-
-
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"
         });
@@ -201,6 +249,95 @@
                 }
             });
         });
+
+        function MultiSelect2(element) {
+            $(element).select2({
+                dropdownAutoWidth: true,
+                closeOnSelect: false,
+                templateSelection: function(data) {
+                    if (data.id === 'select-all') return data.text; // don't show × for select-all
+                    return data.text;
+                }
+            });
+
+            $(element).on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $(element).on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                    .length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text(
+                        "Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                // Show count like "3 selected"
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
+        }
+        MultiSelect2('#weekend_days')
+
+
+
+        let CompanySettings = false;
+        $('a[href="#Companysettings"]').on('shown.bs.tab', function() {
+            if (!CompanySettings) {
+                let weekendDays = @json($dayOffSetting->weekend_days);
+                CompanySettings = true;
+                console.log(weekendDays)
+                $('#weekend_days').val(weekendDays).trigger('change')
+            }
+        });
+        $(document).ready(function() {
+
+            $('#auto-day-off-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+
+                $.ajax({
+                    url: "{{ route('client.dayOff.update.all') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+                    },
+                    error: function(xhr) {
+                        $('#response-message').text('Something went wrong.').css('color',
+                        'red');
+                    }
+                });
+            });
+        })
         //         $("#country_selector").countrySelect({
         //             defaultCountry: "{{ strtolower($logo->country_code) }}"
         //         });

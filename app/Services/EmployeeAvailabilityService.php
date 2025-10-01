@@ -5,6 +5,7 @@ namespace App\Services;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\HRM\StaffSequence;
+use App\Models\EmployeeAvailability;
 use Illuminate\Support\Facades\Crypt;
 
 class EmployeeAvailabilityService
@@ -204,65 +205,90 @@ class EmployeeAvailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
-    {
+    public function employeeOffDay(
+        $employee,
+        $startDate,
+        $endDate,
+        $employeeId,
+        $employee_name,
+        $airport_name,
+        $department_id,
+        $is_unassigned,
+        $airport_id,
+        $department
+    ) {
         $jsonData = [];
-
-        // $is_unassigned = true;
-        $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
-        $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
-
-        if ($employee->offDays && !empty($employee->offDays->off_days)) {
-            $offDays = $employee->offDays->off_days;
-
-            $period = CarbonPeriod::create($startDate, $endDate);
-            foreach ($period as $date) {
+    
+        $period = CarbonPeriod::create($startDate, $endDate);
+    
+        foreach ($period as $date) {
+            $availability = EmployeeAvailability::where('employee_id', $employee->id)
+                ->whereDate('date', $date->toDateString())
+                ->where('status', 'off')
+                ->first();
+    
+            if ($availability) {
+                $na_start = $date->copy()->setTime(0, 0, 0);
+                $na_end   = $date->copy()->setTime(23, 59, 59);
+    
                 $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-
-                if (in_array($date->format('l'), $offDays)) {
-                    $na_start = $date->copy()->setTime(0, 0, 0);
-                    $na_end = $date->copy()->setTime(23, 59, 59);
-
-                    $jsonData[] = [
-                        'start_date' => [
-                            (string)$na_start->year,
-                            $na_start->month - 1,
-                            (string)$na_start->day,
-                            (string)$na_start->hour,
-                            $na_start->minute,
-                            0
-                        ],
-                        'end_date' => [
-                            (string)$na_end->year,
-                            $na_end->month - 1,
-                            (string)$na_end->day,
-                            (string)$na_end->hour,
-                            $na_end->minute,
-                            0
-                        ],
-                        "group" => " <span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
-                            . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
+    
+                $jsonData[] = [
+                    'start_date' => [
+                        (string) $na_start->year,
+                        $na_start->month - 1,
+                        (string) $na_start->day,
+                        (string) $na_start->hour,
+                        $na_start->minute,
+                        0
+                    ],
+                    'end_date' => [
+                        (string) $na_end->year,
+                        $na_end->month - 1,
+                        (string) $na_end->day,
+                        (string) $na_end->hour,
+                        $na_end->minute,
+                        0
+                    ],
+                    "group" => " <span class='tooltip-wrapper' tabindex='0'>
+                        <a {$group} class='color-green' target='_blank'
+                            href='" . route('hr.profile.user', [
+                                "id" => Crypt::encrypt($employeeId),
+                                "source" => 'service_tab'
+                            ]) . "'>
+                            <span>{$employee_name}</span>
+                            <a class='view-trigger' target='_blank'
+                                href='" . route('hr.profile.user', [
+                                    "id" => Crypt::encrypt($employeeId),
+                                    "source" => 'service_tab'
+                                ]) . "'>
                                 <i class='fa fa-user'></i>
-                                </a>
-                                <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$startDate}' class='tooltip-trigger un-employee-modal'>i</button>
-                                </a></span>",
-                        'className' => "day_off",
-                        'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-item='employee' 
-                                    data-location='{$airport_name}' data-department_id='{$department_id}' 
-                                    data-name='{$employee_name}' data-leave='OFF DAY' 
-                                    data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
-                                    data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)'>
+                            </a>
+                            <button data-id='{$employee->id}' data-airport_id='{$airport_id}'
+                                    data-date='{$date->toDateString()}'
+                                    class='tooltip-trigger un-employee-modal'>i</button>
+                        </a></span>",
+                    'className' => "day_off",
+                    'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}'
+                                    data-item='employee' data-location='{$airport_name}'
+                                    data-department_id='{$department_id}'
+                                    data-name='{$employee_name}'
+                                    data-leave='OFF DAY'
+                                    data-from='{$na_start->toDateTimeString()}'
+                                    data-to='{$na_end->toDateTimeString()}'
+                                    data-rmks='-' data-airline=''
+                                    class='row fw-flight-item' data-employee='1' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
                                         {$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
                                 </div>"
-                    ];
-                    $is_unassigned = false;
-                }
+                ];
+    
+                $is_unassigned = false;
             }
         }
-
+    
         return [$jsonData, $is_unassigned];
     }
 

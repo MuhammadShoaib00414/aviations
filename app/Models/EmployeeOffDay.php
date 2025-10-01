@@ -15,6 +15,7 @@ class EmployeeOffDay extends Model
     protected $fillable = [
         'employee_id',
         'off_days',
+        'priority'
     ];
 
     // Automatically cast `off_days` to and from an array

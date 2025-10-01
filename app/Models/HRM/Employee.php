@@ -535,4 +535,9 @@ class Employee extends Model
     {
         return $this->hasMany(Leave::class, 'employee_id');
     }
+
+    public function employeeOffDays()
+    {
+        return $this->hasMany(EmployeeOffDay::class, 'employee_id', 'id');
+    }
 }

@@ -824,6 +824,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         // Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
         // Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
         Route::post('/client/config/update-all', [ClientconfigrationController::class, 'updateAllClientConfig'])->name('client.config.update.all');
+        Route::post('/client/autoDayOff/update-all', [ClientconfigrationController::class, 'updateDayOff'])->name('client.dayOff.update.all');
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
