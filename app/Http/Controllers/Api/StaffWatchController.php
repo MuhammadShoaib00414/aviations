@@ -45,6 +45,7 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Services\EmployeeAvailabilityService;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\EmployeeAvailability;
 use App\Services\EmployeeShiftRosterService;
 
 
@@ -150,7 +151,7 @@ class StaffWatchController extends Controller
         //     ->whereNotIn('name', $excludedNames)
         //     ->get();
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'dayOff'])
             ->when(!empty($IncludeEmployeeId), function ($query) use ($IncludeEmployeeId, $airportId_id) {
                 return $query->whereIn('id', $IncludeEmployeeId)
                     ->orWhere('airport_id', $airportId_id);
@@ -177,7 +178,7 @@ class StaffWatchController extends Controller
             $roster_service = null;
             $employeeId = Crypt::encrypt($employee->id);
 
-            if ($employee->offDays && !empty($employee->offDays->off_days)) {
+            if ($employee->dayOff && $employee->dayOff->isNotEmpty()) {
                 [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
@@ -1448,35 +1449,35 @@ class StaffWatchController extends Controller
 
     //     return $regularOffDays;
     // }
-    private function generateRegularOffDays($monthYear, $employee_id, $offDays, $rosterDates)
+    private function generateRegularOffDays($monthYear, $employee_id)
     {
         $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
         $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
 
         $regularOffDays = [];
 
-        foreach ($offDays as $dayName) {
-            $currentDay = $startDate->copy();
 
-            while ($currentDay <= $endDate) {
-                $formattedDate = $currentDay->format('Y-m-d');
+        $currentDay = $startDate->copy();
 
-                // Only add as off day if it's not a roster date
-                if ($currentDay->englishDayOfWeek === $dayName && !in_array($formattedDate, $rosterDates)) {
-                    $regularOffDays[] = [
-                        'employee_id' => $employee_id,
-                        'date' => $formattedDate,
-                        'is_off' => 1,
-                        'is_leave' => 0,
-                        'is_not_available' => 0,
-                        'is_partially_available' => 0,
-                        'created_at' => now(),
-                        'updated_at' => now()
-                    ];
-                }
-                $currentDay->addDay();
+        while ($currentDay <= $endDate) {
+            $formattedDate = $currentDay->format('Y-m-d');
+            $isDayOff = EmployeeAvailability::where('employee_id', $employee_id)->where('status', 'off')->whereDate('date', $formattedDate)->first();
+            // Only add as off day if it's not a roster date
+            if ($isDayOff) {
+                $regularOffDays[] = [
+                    'employee_id' => $employee_id,
+                    'date' => $formattedDate,
+                    'is_off' => 1,
+                    'is_leave' => 0,
+                    'is_not_available' => 0,
+                    'is_partially_available' => 0,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ];
             }
+            $currentDay->addDay();
         }
+
 
         return $regularOffDays;
     }
@@ -1587,8 +1588,8 @@ class StaffWatchController extends Controller
             })
             ->toArray();
         // Generate regular off days (excluding roster dates)
-        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays, $rosterDates);
-        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays, $rosterDates);
+        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id);
+        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id);
         // $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays);
         // $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays);
 
@@ -2387,13 +2388,13 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 // if (isset($roster_services) && $roster_services->count() == 0) {
-                    $conut = $a + 1;
-                    $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
-                    $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
-                    $jsonData[] = [
-                        'start_date'    => $start_datetime,
-                        'end_date'      => $unassigned_end_datetime,
-                        "group"         => "<span class='tooltip-wrapper' tabindex='0'>
+                $conut = $a + 1;
+                $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+                $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
+                $jsonData[] = [
+                    'start_date'    => $start_datetime,
+                    'end_date'      => $unassigned_end_datetime,
+                    "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
@@ -2403,10 +2404,10 @@ class StaffWatchController extends Controller
                                
                             </span>
                             ",
-                        'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
-                    ];
-                    $a++;
+                    'className'     => "unassigned",
+                    'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                ];
+                $a++;
                 // }
             }
         }
@@ -12658,7 +12659,7 @@ class StaffWatchController extends Controller
             $dateObj = Carbon::parse($date);
 
             $employeeTypes = [
-                'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'full_time')
                     ->where('is_active', 1)
@@ -12685,11 +12686,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'part_time')
                     ->where('is_active', 1)
@@ -12716,11 +12717,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'mini_jobber')
                     ->where('is_active', 1)
@@ -12747,11 +12748,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'student')
                     ->where('is_active', 1)
@@ -12778,7 +12779,7 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
             ];
