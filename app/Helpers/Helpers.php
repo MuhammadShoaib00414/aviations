@@ -9866,7 +9866,7 @@ if (!function_exists("flightDiverted")) {
                     }
 
                     $std = $stdParse->format('Y-m-d H:i:s');
-                    $sta = $staParse->format('Y-m-d H:i:s')
+                    $sta = $staParse->format('Y-m-d H:i:s');
 
 
                     $flight_datetime = $flight_date;
