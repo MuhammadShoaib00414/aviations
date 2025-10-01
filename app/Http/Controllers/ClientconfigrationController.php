@@ -73,7 +73,7 @@ class ClientconfigrationController extends Controller
     {
 
 
-        $request->validate([
+        $validation = Validator::make($request->all(), [
             'company_name' => 'required|string|max:255',
             'country_name' => 'required|string|max:255',
             'company_phone' => 'nullable|numeric',
@@ -81,7 +81,24 @@ class ClientconfigrationController extends Controller
             'company_address' => 'nullable|string|max:255',
             'country_code' => 'required|string|max:5',
             'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
+            'min_work_day' => 'required|numeric|max:6',
+            'max_work_day' => 'required|numeric|max:6',
+            'first_week_days' => 'required|numeric|max:6',
+            'second_week_days' => 'required|numeric|max:6',
+
+
         ]);
+
+        if ($validation->fails()) {
+            $firstErrorMessage = $validation->errors()->first();
+            Flasher::addError($firstErrorMessage);
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $validation->errors(),
+            ]);
+        }
+
 
         $config = ClientConfiguration::firstOrNew();
 
@@ -110,35 +127,6 @@ class ClientconfigrationController extends Controller
             ]);
         }
 
-        Flasher::addSuccess("Client configuration updated");
-
-        return response()->json([
-            'status' => true,
-            'flasher' => Flasher::render(),
-        ]);
-    }
-
-    public function updateDayOff(Request $request)
-    {
-
-        $validation = Validator::make($request->all(), [
-            'min_work_day' => 'required|numeric|max:6',
-            'max_work_day' => 'required|numeric|max:6',
-            'first_week_days' => 'required|numeric|max:6',
-            'second_week_days' => 'required|numeric|max:6',
-
-        ]);
-
-        if ($validation->fails()) {
-            $firstErrorMessage = $validation->errors()->first();
-            Flasher::addError($firstErrorMessage);
-            return response()->json([
-                'status' => false,
-                'flasher' => Flasher::render(),
-                'errors' => $validation->errors(),
-            ]);
-        }
-
         $off_cycle_pattern = [
             $request->first_week_days,
             $request->second_week_days,
@@ -151,7 +139,9 @@ class ClientconfigrationController extends Controller
         $setting->weekend_days  = $request->weekend_days;
         $setting->save();
 
-        Flasher::addSuccess("Auto DayOff setting updated");
+        
+
+        Flasher::addSuccess("Company Setting updated");
 
         return response()->json([
             'status' => true,

@@ -120,22 +120,7 @@
             <input class="input rounded h-25px w-200px" type="file" id="notification_audio"
                 name="notification_audio" accept="audio/*">
         </div>
-        @can('Company Settings Create')
-            <div class="col">
-                <div class="d-flex justify-content-end">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
-            </div>
-        @endcan
     </div>
-
-
-</form>
-
-<form id="auto-day-off-form">
-    @csrf
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Auto Day Off Setting</h3>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
@@ -167,20 +152,17 @@
         </div>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px">Off Day Cycle Pattern</label>
-            <input class="input rounded h-25px w-80px me-3 ms-n1" type="number" id="first_week_days" name="first_week_days"
+            <input class="input rounded h-25px w-80px me-3 ms-n1" type="number" id="first_week_days"
+                name="first_week_days"
                 value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[0] ?? '' : '' }}">
             <input class="input rounded h-25px w-80px" type="number" id="second_week_days" name="second_week_days"
                 value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[1] ?? '' : '' }}">
         </div>
-        <div class="col">
-            <div class="d-flex justify-content-end">
-                <button type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save<i
-                        class="fa-save fa-solid"></i></button>
-            </div>
-        </div>
     </div>
+
 </form>
+
+
 
 <div id="response-message" style="margin-top: 10px;"></div>
 
@@ -316,28 +298,7 @@
                 $('#weekend_days').val(weekendDays).trigger('change')
             }
         });
-        $(document).ready(function() {
-
-            $('#auto-day-off-form').on('submit', function(e) {
-                e.preventDefault();
-                let formData = new FormData(this);
-
-                $.ajax({
-                    url: "{{ route('client.dayOff.update.all') }}",
-                    method: 'POST',
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        $('#flash-message-container').html(response.flasher);
-                    },
-                    error: function(xhr) {
-                        $('#response-message').text('Something went wrong.').css('color',
-                        'red');
-                    }
-                });
-            });
-        })
+       
         //         $("#country_selector").countrySelect({
         //             defaultCountry: "{{ strtolower($logo->country_code) }}"
         //         });
