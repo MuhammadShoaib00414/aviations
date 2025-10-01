@@ -7,19 +7,24 @@
 
     // ==== Departure Section ====
     if (in_array($flight_details['departure_airport_id'], $h_airports)) {
-        $std = (!empty($flight_details['flight']['std']['day_time']) && $flight_details['flight']['std']['day_time'] != '--')
-            ? $flight_details['flight']['std']['day_time'] : '';
+        $std =
+            !empty($flight_details['flight']['std']['day_time']) && $flight_details['flight']['std']['day_time'] != '--'
+                ? $flight_details['flight']['std']['day_time']
+                : '';
 
-        $etd = (!empty($flight_details['flight']['etd']['day_time']) && $flight_details['flight']['etd']['day_time'] != '--')
-            ? $flight_details['flight']['etd']['day_time'] : '';
+        $etd =
+            !empty($flight_details['flight']['etd']['day_time']) && $flight_details['flight']['etd']['day_time'] != '--'
+                ? $flight_details['flight']['etd']['day_time']
+                : '';
 
-        $atd = (!empty($flight_details['flight']['atd']['day_time']) && $flight_details['flight']['atd']['day_time'] != '--')
-            ? $flight_details['flight']['atd']['day_time'] : '';
+        $atd =
+            !empty($flight_details['flight']['atd']['day_time']) && $flight_details['flight']['atd']['day_time'] != '--'
+                ? $flight_details['flight']['atd']['day_time']
+                : '';
 
         $std_show = $std; // 👈 STD always show for departure
 
         if (!empty($atd)) {
-
             $time_label = 'ATD';
             $date_time = $atd;
             if (!empty($std) && $std != '--') {
@@ -41,8 +46,7 @@
             $time_label = 'ETD';
             $date_time = $etd;
             $time_label_color = 'yellowBtn';
-        }
-        elseif (!empty($std)) {
+        } elseif (!empty($std)) {
             $time_label = 'STA';
             $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time'])
                 ->format('d H:i');
@@ -51,14 +55,20 @@
 
     // ==== Arrival Section ====
     elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
-        $sta = (!empty($flight_details['flight']['sta']['day_time']) && $flight_details['flight']['sta']['day_time'] != '--')
-            ? $flight_details['flight']['sta']['day_time'] : '';
+        $sta =
+            !empty($flight_details['flight']['sta']['day_time']) && $flight_details['flight']['sta']['day_time'] != '--'
+                ? $flight_details['flight']['sta']['day_time']
+                : '';
 
-        $eta = (!empty($flight_details['flight']['eta']['day_time']) && $flight_details['flight']['eta']['day_time'] != '--')
-            ? $flight_details['flight']['eta']['day_time'] : '';
+        $eta =
+            !empty($flight_details['flight']['eta']['day_time']) && $flight_details['flight']['eta']['day_time'] != '--'
+                ? $flight_details['flight']['eta']['day_time']
+                : '';
 
-        $ata = (!empty($flight_details['flight']['ata']['day_time']) && $flight_details['flight']['ata']['day_time'] != '--')
-            ? $flight_details['flight']['ata']['day_time'] : '';
+        $ata =
+            !empty($flight_details['flight']['ata']['day_time']) && $flight_details['flight']['ata']['day_time'] != '--'
+                ? $flight_details['flight']['ata']['day_time']
+                : '';
 
         $sta_show = $sta; // 👈 STA always show for arrival
 
@@ -87,8 +97,7 @@
             $time_label = 'ETA';
             $date_time = $eta;
             $time_label_color = 'yellowBtn';
-        }
-        elseif (!empty($sta)) {
+        } elseif (!empty($sta)) {
             $time_label = 'STD';
             $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
         }
@@ -112,28 +121,30 @@
             <div class="col-lg-10 ps-5 d-flex">
                 <div class="w-100">
                     @php
-                            $gate = $flight_details['flight']['gate'] ?? null;
-                            $pos = $flight_details['flight']['pos'] ?? null;
-                        @endphp
-                        <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                        $gate = $flight_details['flight']['gate'] ?? null;
+                        $pos = $flight_details['flight']['pos'] ?? null;
+                    @endphp
+                    <a class="rightPanelAirlineNo fweight500 fs-2 mt-2 w-200px d-inline-flex me-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                        <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comm_aircraft'] !!}</span>
-                        <a class="gatePost ps-5">
-                            @if ($gate)
-                                GATE: {{ $gate }}
-                            @endif
+                    <span style="color:#11769e !important" class="w-115px d-inline-flex me-3">{!! $flight_details['flight_comm_aircraft'] !!}</span>
+                    <span style="color:#11769e !important" class="w-115px d-inline-flex gap-1">{!! $flight_details['flight_com_capacity'] !!}</span>
 
-                            @if ($gate && $pos)
-                                &nbsp;|&nbsp;
-                            @endif
+                    <a class="gatePost ps-5">
+                        @if ($gate)
+                            GATE: {{ $gate }}
+                        @endif
 
-                            @if ($pos)
-                                POS: {{ $pos }}
-                            @endif
-                        </a>
-                    </div>
-                    <div class="d-flex w-25">
+                        @if ($gate && $pos)
+                            &nbsp;|&nbsp;
+                        @endif
+
+                        @if ($pos)
+                            POS: {{ $pos }}
+                        @endif
+                    </a>
+                </div>
+                <div class="d-flex w-25">
                     @if ($status == 'Cancelled')
                         <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
                     @endif
@@ -160,31 +171,30 @@
             <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
 
-                    @if(!empty($std_show))
+                    @if (!empty($std_show))
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
-                        <span class="ms-3 w-90px d-inline-flex"> {{  $std_show }}</span>
+                        <span class="ms-3 w-100px d-inline-flex"> {{ $std_show }}</span>
                     @endif
 
                     {{-- ==== Arrival STA Badge ==== --}}
-                    @if(!empty($sta_show))
+                    @if (!empty($sta_show))
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STA
                         </div>
-                        <span class="ms-3 w-90px d-inline-flex"> {{ $sta_show  }}</span>
+                        <span class="ms-3 w-100px d-inline-flex"> {{ $sta_show }}</span>
                     @endif
 
                     {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
-                    @if(!empty($time_label))
+                    @if (!empty($time_label))
                         <div class="badge h-20px ms-1 {{ $time_label_color }}" style="font-size:12px!important">
                             {{ $time_label }}
                         </div>
                     @endif
                     <span class="ms-3 w-100px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                        <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_com_capacity'] !!}</span>
-                    <span style="margin-left: 53px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    <span style="margin-left: 55px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
                 </div>
             </div>
@@ -1451,10 +1461,14 @@
                                             <td class="border-0 text-center">
                                                 @php
                                                     $inf_total = 0;
-                                                    $std_meal_inf = is_numeric($flight_details['flight']['catering']['std_meal_inf'])
+                                                    $std_meal_inf = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_inf'],
+                                                    )
                                                         ? $flight_details['flight']['catering']['std_meal_inf']
                                                         : 0;
-                                                    $spcl_meal_inf = is_numeric($flight_details['flight']['catering']['spcl_meal_inf'])
+                                                    $spcl_meal_inf = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_inf'],
+                                                    )
                                                         ? $flight_details['flight']['catering']['spcl_meal_inf']
                                                         : 0;
                                                     $inf_total = $std_meal_inf + $spcl_meal_inf;
@@ -4053,7 +4067,7 @@
                 (parseFloat(group9Data.eic_pcs) || 0) +
                 (parseFloat(group9Data.transit_pcs) || 0)
             );
-            const totalWt =(
+            const totalWt = (
                 (parseFloat(group9Data.cargo) || 0) +
                 (parseFloat(group9Data.baggage) || 0) +
                 (parseFloat(group9Data.mail) || 0) +

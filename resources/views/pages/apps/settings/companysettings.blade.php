@@ -115,7 +115,7 @@
     </div>
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Notification Setting</h3>
-        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+        <div class="col-lg-5 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px" for="notification_audio">Upload Notification Sound</label>
             <input class="input rounded h-25px w-200px" type="file" id="notification_audio"
                 name="notification_audio" accept="audio/*">

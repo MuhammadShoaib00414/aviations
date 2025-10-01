@@ -167,7 +167,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link = '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -430,7 +430,7 @@ class BillingReportController extends Controller
             };
 
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link = '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
             });

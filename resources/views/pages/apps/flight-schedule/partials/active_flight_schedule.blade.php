@@ -53,7 +53,7 @@
             <th class="px-5">From</th>
             <th class="px-5">To </th>
             <th class="px-5">User</th>
-            <th class="px-5">Date</th>
+            <th class="px-5">Time </th>
         </tr>
     </thead>
     <tbody>
