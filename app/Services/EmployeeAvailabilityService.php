@@ -214,7 +214,8 @@ class EmployeeAvailabilityService
         $airport_name,
         $department_id,
         $is_unassigned,
-        $airport_id
+        $airport_id,
+        $department
     ) {
         $jsonData = [];
     
