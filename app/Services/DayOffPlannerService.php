@@ -77,16 +77,16 @@ class DayOffPlannerService
                 'max_work_days' => $this->settings->max_work_days
             ]);
 
-            // NEW: Check minimum work days requirement
-            if ($streak < $this->settings->min_work_days) {
-                Log::info('Employee does not meet minimum work days requirement', [
-                    'employee_id' => $emp->id,
-                    'current_streak' => $streak,
-                    'min_work_days' => $this->settings->min_work_days
-                ]);
-                $summary['insufficient_work_days'][] = $emp->id;
-                continue; // Skip this employee entirely
-            }
+            // // NEW: Check minimum work days requirement
+            // if ($streak < $this->settings->min_work_days) {
+            //     Log::info('Employee does not meet minimum work days requirement', [
+            //         'employee_id' => $emp->id,
+            //         'current_streak' => $streak,
+            //         'min_work_days' => $this->settings->min_work_days
+            //     ]);
+            //     $summary['insufficient_work_days'][] = $emp->id;
+            //     continue; // Skip this employee entirely
+            // }
 
             // decide if off is required now
             $mustOff = $this->shouldAssignDayOff($streak, $emp->id, $targetDate);
@@ -145,7 +145,6 @@ class DayOffPlannerService
 
         return $summary;
     }
-
     protected function assignOffForEmployee($employee, Carbon $startDate, int $offCount): bool
     {
         Log::info('Assigning mandatory off day for exceeded work limit', [
@@ -178,7 +177,7 @@ class DayOffPlannerService
             'min_work_days' => $this->settings->min_work_days,
             'max_work_days' => $this->settings->max_work_days
         ]);
-
+    
         // FIRST: Must meet minimum work days requirement
         if ($streak < $this->settings->min_work_days) {
             Log::debug('Cannot assign off - minimum work days not met', [
@@ -188,8 +187,8 @@ class DayOffPlannerService
             ]);
             return false;
         }
-
-        // If streak exceeds max work days, must assign off
+    
+        // SECOND: If streak exceeds max work days, must assign off (SAFETY REQUIREMENT)
         if ($streak >= $this->settings->max_work_days) {
             Log::debug('Must assign off - exceeded max work days', [
                 'employee_id' => $employeeId,
@@ -198,38 +197,76 @@ class DayOffPlannerService
             ]);
             return true;
         }
-
-        // If streak meets minimum work days, check if we should assign off (for balancing)
-        if ($streak >= $this->settings->min_work_days) {
+    
+        // THIRD: For balancing, check if we have excess staff first
+        $hasExcessStaff = $this->hasExcessStaff($employeeId, $targetDate);
+        
+        if ($streak >= $this->settings->min_work_days && $hasExcessStaff) {
             // Check if this employee has had recent off days
             $recentOffCount = $this->getRecentOffDayCount($employeeId, $targetDate);
             $totalWorkDays = $this->getTotalWorkDaysThisMonth($employeeId, $targetDate);
-
-            Log::debug('Eligible for optional off - met minimum work days', [
+    
+            Log::debug('Eligible for optional off - met minimum work days with excess staff', [
                 'employee_id' => $employeeId,
                 'streak' => $streak,
                 'min_work_days' => $this->settings->min_work_days,
                 'recent_off_count' => $recentOffCount,
-                'total_work_days_this_month' => $totalWorkDays
+                'total_work_days_this_month' => $totalWorkDays,
+                'has_excess_staff' => $hasExcessStaff
             ]);
-
-            // Consider assigning off if employee has been working a lot recently
-            // This helps distribute off days more evenly
-            if ($recentOffCount < 2 && $totalWorkDays > 10) {
-                Log::debug('Should assign off - working consistently with few recent off days', [
+    
+            // Only assign for balancing if we have excess staff AND employee has been working consistently
+            if ($recentOffCount < 2 && $totalWorkDays > 10 && $hasExcessStaff) {
+                Log::debug('Should assign off - working consistently with excess staff available', [
                     'employee_id' => $employeeId,
                     'recent_off_count' => $recentOffCount,
-                    'total_work_days' => $totalWorkDays
+                    'total_work_days' => $totalWorkDays,
+                    'has_excess_staff' => $hasExcessStaff
                 ]);
                 return true;
             }
         }
+    
         Log::debug('No need to assign off yet', [
             'employee_id' => $employeeId,
             'streak' => $streak,
-            'min_work_days' => $this->settings->min_work_days
+            'min_work_days' => $this->settings->min_work_days,
+            'has_excess_staff' => $hasExcessStaff ?? false
         ]);
         return false;
+    }
+    protected function hasExcessStaff(int $employeeId, Carbon $date): bool
+    {
+        $employee = Employee::find($employeeId);
+        if (!$employee) {
+            return false;
+        }
+    
+        $requiredStaff = $this->getRequiredStaff($employee->airport_id, $employee->department_id, $date);
+        $totalStaff = Employee::where('airport_id', $employee->airport_id)
+            ->where('is_active', 1)
+            ->count();
+    
+        $unavailableStaff = EmployeeAvailability::where('airport_id', $employee->airport_id)
+            ->whereDate('date', $date->toDateString())
+            ->whereIn('status', ['off', 'leave', 'holiday'])
+            ->count();
+    
+        $availableStaff = $totalStaff - $unavailableStaff;
+        $excessStaff = $availableStaff - $requiredStaff;
+    
+        // We need at least 2 excess staff to consider optional offs
+        $hasExcess = $excessStaff >= 2;
+    
+        Log::debug('Excess staff check', [
+            'employee_id' => $employeeId,
+            'required_staff' => $requiredStaff,
+            'available_staff' => $availableStaff,
+            'excess_staff' => $excessStaff,
+            'has_excess_staff' => $hasExcess
+        ]);
+    
+        return $hasExcess;
     }
     protected function getRecentOffDayCount(int $employeeId, Carbon $date): int
     {
@@ -350,7 +387,6 @@ class DayOffPlannerService
                 'last_offs_count' => $lastTwoOffs->count(),
                 'last_cycles' => $lastTwoOffs->pluck('cycle_week')->toArray()
             ]);
-    
             $this->upsertOffRow($employee, $date, $reason, $cycleWeek, false);
     
             Log::info('Single off day persisted successfully', [
@@ -369,22 +405,7 @@ class DayOffPlannerService
             return false;
         }
     }
-    
 
-    protected function isPreferredDay(int $employeeId, Carbon $date): bool
-    {
-        $preferences = $this->getEmployeePreferences($employeeId);
-        $dayOfWeek = $date->format('l');
-        // dd($preferences,$dayOfWeek);
-
-        foreach ($preferences as $pref) {
-            if ($pref->day_of_week === $dayOfWeek) {
-                return true;
-            }
-        }
-
-        return false;
-    }
     protected function isWeekend(Carbon $date): bool
     {
         // Get weekend days from settings, default to Saturday(6) and Sunday(0) if not set
@@ -411,22 +432,6 @@ class DayOffPlannerService
             ->whereDate('date', '>=', $monthStart->toDateString())
             ->whereDate('date', '<=', $date->toDateString())
             ->count();
-    }
-    protected function getRecentWorkLoad(int $employeeId, Carbon $date): float
-    {
-        $startDate = $date->copy()->subDays(14);
-        $totalDays = 14;
-
-        $workDays = EmployeeAvailability::where('employee_id', $employeeId)
-            ->whereDate('date', '>=', $startDate->toDateString())
-            ->whereDate('date', '<', $date->toDateString())
-            ->where(function ($query) {
-                $query->where('status', 'duty')
-                    ->orWhere('status', 'na');
-            })
-            ->count();
-
-        return $workDays / $totalDays;
     }
     protected function getRequiredStaff(int $airportId, ?int $departmentId, Carbon $date): int
     {
@@ -559,7 +564,6 @@ class DayOffPlannerService
         ]);
         return $streak;
     }
-
     protected function nextCycleCountForEmployee(int $employeeId): int
     {
         Log::debug('Determining next cycle count', ['employee_id' => $employeeId]);
@@ -631,7 +635,6 @@ class DayOffPlannerService
             'employee_id' => $employee->id,
             'date' => $date->toDateString()
         ]);
-
         // 1. Check minimum work days requirement
         $streak = $this->computeConsecutiveWorkStreak($employee->id, $date->copy()->subDay());
         if ($streak < $this->settings->min_work_days) {
@@ -701,6 +704,7 @@ class DayOffPlannerService
 
             return $this->persistSingleOffDay($employee, $date, 'balancing');
         }
+       
         Log::debug('Employee not in priority range for optional off', [
             'employee_id' => $employee->id,
             'priority_rank' => $employeeRank,
@@ -709,7 +713,6 @@ class DayOffPlannerService
 
         return false;
     }
-
     protected function calculatePriorityScore($employee, Carbon $date): int
     {
         $score = 0;
@@ -844,7 +847,6 @@ class DayOffPlannerService
 
         return $score;
     }
-
     // New helper methods
     protected function gotOffYesterday(int $employeeId, Carbon $date): bool
     {
@@ -855,7 +857,6 @@ class DayOffPlannerService
             ->where('status', 'off')
             ->exists();
     }
-
     protected function needsConsecutiveOff(int $employeeId, Carbon $date): bool
     {
         $lastOff = EmployeeAvailability::where('employee_id', $employeeId)
@@ -871,7 +872,6 @@ class DayOffPlannerService
         // If last cycle was 2, they need consecutive off days
         return $lastOff->cycle_week === 2;
     }
-
     protected function needsToCompleteCycle(int $employeeId): bool
     {
         $lastTwoOffs = EmployeeAvailability::where('employee_id', $employeeId)
@@ -946,7 +946,6 @@ class DayOffPlannerService
 
         return false;
     }
-
     protected function hasCompletedRequiredOffs(int $employeeId, Carbon $date): bool
     {
         $monthStart = $date->copy()->startOfMonth();
@@ -977,7 +976,6 @@ class DayOffPlannerService
 
         return $hasEnough;
     }
-
     protected function getPreferredDayScore(int $employeeId, Carbon $date): int
     {
         $preferences = $this->getEmployeePreferences($employeeId);
@@ -1107,33 +1105,6 @@ class DayOffPlannerService
 
         return $eligibleEmployees;
     }
-
-    protected function getLastOffCycle(int $employeeId): ?int
-    {
-        $lastOff = EmployeeAvailability::where('employee_id', $employeeId)
-            ->where('status', 'off')
-            ->whereNotNull('cycle_week')
-            ->orderBy('date', 'desc')
-            ->first();
-
-        return $lastOff ? $lastOff->cycle_week : null;
-    }
-
-    protected function getDaysSinceLastOff(int $employeeId, Carbon $date): int
-    {
-        $lastOff = EmployeeAvailability::where('employee_id', $employeeId)
-            ->where('status', 'off')
-            ->whereDate('date', '<', $date->toDateString())
-            ->orderBy('date', 'desc')
-            ->first();
-
-        if (!$lastOff) {
-            return 30; // Large number if no previous off
-        }
-
-        return $date->diffInDays(Carbon::parse($lastOff->date));
-    }
-
     protected function getWeekendOffCountThisMonth(int $employeeId, Carbon $date): int
     {
         $monthStart = $date->copy()->startOfMonth();
@@ -1149,128 +1120,6 @@ class DayOffPlannerService
             })
             ->count();
     }
-    protected function assignOffForEmployee22($employee, Carbon $startDate, int $offCount): bool
-    {
-        Log::info('Attempting to assign off days', [
-            'employee_id' => $employee->id,
-            'start_date' => $startDate->toDateString(),
-            'off_count' => $offCount
-        ]);
-
-        // 1) Try to place preferred day inside [startDate..startDate + window]
-        $preferences = $this->getEmployeePreferences($employee->id);
-        $windowDays = 7; // search window
-        $candidateDates = [];
-        for ($d = 0; $d < $windowDays; $d++) {
-            $candidateDates[] = $startDate->copy()->addDays($d);
-        }
-
-        Log::debug('Candidate dates generated', [
-            'employee_id' => $employee->id,
-            'candidate_dates' => array_map(fn($d) => $d->toDateString(), $candidateDates),
-            'preference_count' => $preferences->count()
-        ]);
-
-        // Try preferences first
-        if ($this->settings->preferred_off_allowed && count($preferences)) {
-            Log::debug('Checking preferred days', ['employee_id' => $employee->id]);
-
-            foreach ($preferences as $pref) {
-                foreach ($candidateDates as $cd) {
-                    if ($cd->format('l') === $pref->day_of_week) {
-                        Log::debug('Preferred day match found', [
-                            'employee_id' => $employee->id,
-                            'preferred_day' => $pref->day_of_week,
-                            'candidate_date' => $cd->toDateString()
-                        ]);
-
-                        // check availability and head requirement
-                        if ($this->isDateAssignable($employee, $cd)) {
-                            Log::info('Preferred date is assignable', [
-                                'employee_id' => $employee->id,
-                                'date' => $cd->toDateString()
-                            ]);
-                            return $this->persistOffs($employee, $cd, $offCount);
-                        } else {
-                            Log::debug('Preferred date is not assignable', [
-                                'employee_id' => $employee->id,
-                                'date' => $cd->toDateString()
-                            ]);
-                        }
-                    }
-                }
-            }
-        }
-
-        // fallback: place starting on startDate (consecutive or split)
-        Log::debug('No preferred dates available, using fallback strategy', [
-            'employee_id' => $employee->id,
-            'off_mode' => $this->settings->off_mode
-        ]);
-
-        if ($this->settings->off_mode === 'consecutive') {
-            // try startDate and next day(s)
-            $dates = [];
-            for ($i = 0; $i < $offCount; $i++) {
-                $dates[] = $startDate->copy()->addDays($i);
-            }
-
-            Log::debug('Trying consecutive off days', [
-                'employee_id' => $employee->id,
-                'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-            ]);
-
-            if ($this->areDatesAssignable($employee, $dates)) {
-                Log::info('Consecutive dates are assignable', ['employee_id' => $employee->id]);
-                return $this->persistOffsOnDates($employee, $dates);
-            } else {
-                Log::debug('Consecutive dates are not assignable', ['employee_id' => $employee->id]);
-            }
-        } elseif ($this->settings->off_mode === 'split') {
-            // simple split attempt: give startDate and startDate + 2 (example)
-            $d1 = $startDate->copy();
-            $d2 = $startDate->copy()->addDays(2);
-            $dates = [$d1, $d2];
-            $dates = array_slice($dates, 0, $offCount);
-
-            Log::debug('Trying split off days', [
-                'employee_id' => $employee->id,
-                'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-            ]);
-
-            if ($this->areDatesAssignable($employee, $dates)) {
-                Log::info('Split dates are assignable', ['employee_id' => $employee->id]);
-                return $this->persistOffsOnDates($employee, $dates);
-            } else {
-                Log::debug('Split dates are not assignable', ['employee_id' => $employee->id]);
-            }
-        } else { // auto
-            // try to find days with light load - not implemented here (placeholder)
-            $dates = [$startDate];
-            if ($offCount == 2) $dates[] = $startDate->copy()->addDays(1);
-
-            Log::debug('Trying auto off days', [
-                'employee_id' => $employee->id,
-                'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-            ]);
-
-            if ($this->areDatesAssignable($employee, $dates)) {
-                Log::info('Auto dates are assignable', ['employee_id' => $employee->id]);
-                return $this->persistOffsOnDates($employee, $dates);
-            } else {
-                Log::debug('Auto dates are not assignable', ['employee_id' => $employee->id]);
-            }
-        }
-
-        // If we reach here, couldn't assign
-        Log::warning('Could not assign off days for employee', [
-            'employee_id' => $employee->id,
-            'off_count' => $offCount
-        ]);
-
-        return false;
-    }
-
     protected function getEmployeePreferences(int $employeeId)
     {
         Log::debug('Fetching employee preferences', ['employee_id' => $employeeId]);
@@ -1308,10 +1157,6 @@ class DayOffPlannerService
             return (object)['day_of_week' => $day, 'priority' => $index + 1];
         });
     }
-
-    /**
-     * Convert day index (0-6) to day name
-     */
     protected function dayIndexToName(int $dayIndex): ?string
     {
         $days = [
@@ -1326,8 +1171,6 @@ class DayOffPlannerService
 
         return $days[$dayIndex] ?? null;
     }
-
-
     protected function isDateAssignable($employee, Carbon $date): bool
     {
         Log::debug('Checking if date is assignable', [
@@ -1410,126 +1253,6 @@ class DayOffPlannerService
             'required_staff' => $requiredStaff
         ]);
         return false;
-    }
-
-    protected function areDatesAssignable($employee, array $dates): bool
-    {
-        Log::debug('Checking multiple dates assignability', [
-            'employee_id' => $employee->id,
-            'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-        ]);
-
-        foreach ($dates as $d) {
-            if (! $this->isDateAssignable($employee, $d)) {
-                Log::debug('Date in sequence is not assignable', [
-                    'employee_id' => $employee->id,
-                    'date' => $d->toDateString()
-                ]);
-                return false;
-            }
-        }
-
-        Log::debug('All dates in sequence are assignable', ['employee_id' => $employee->id]);
-        return true;
-    }
-
-    protected function persistOffs($employee, Carbon $startDate, int $offCount): bool
-    {
-        $dates = [];
-        for ($i = 0; $i < $offCount; $i++) {
-            $dates[] = $startDate->copy()->addDays($i);
-        }
-
-        Log::debug('Persisting off days sequence', [
-            'employee_id' => $employee->id,
-            'start_date' => $startDate->toDateString(),
-            'off_count' => $offCount,
-            'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-        ]);
-
-        return $this->persistOffsOnDates($employee, $dates);
-    }
-
-    protected function persistOffsOnDates($employee, array $dates): bool
-    {
-        Log::info('Persisting off days transaction started', [
-            'employee_id' => $employee->id,
-            'dates' => array_map(fn($d) => $d->toDateString(), $dates)
-        ]);
-
-        DB::beginTransaction();
-        try {
-            // Get the cycle week for this assignment
-            $cycleWeek = $this->nextCycleCountForEmployee($employee->id);
-
-            Log::debug('Using cycle week for off assignment', [
-                'employee_id' => $employee->id,
-                'cycle_week' => $cycleWeek,
-                'date_count' => count($dates)
-            ]);
-
-            foreach ($dates as $d) {
-                $reason = 'cycle';
-                $preferredMatch = false;
-
-                // Enhanced weekend handling
-                if ($this->isWeekend($d)) {
-                    if ($this->settings->merge_to_weekend) {
-                        Log::debug('Weekend date with merge enabled', [
-                            'employee_id' => $employee->id,
-                            'weekend_date' => $d->toDateString(),
-                            'day_name' => $d->format('l')
-                        ]);
-
-                        // If it's Saturday and merge_to_weekend is enabled, try to add Sunday
-                        if ($d->dayOfWeek === 6) { // Saturday
-                            $sunday = $d->copy()->addDay();
-                            if ($this->isDateAssignable($employee, $sunday)) {
-                                Log::info('Adding Sunday as weekend off (merge_to_weekend)', [
-                                    'employee_id' => $employee->id,
-                                    'sunday_date' => $sunday->toDateString()
-                                ]);
-                                $this->upsertOffRow($employee, $sunday, 'weekend', $cycleWeek, true);
-                            } else {
-                                Log::debug('Sunday is not assignable for weekend off', [
-                                    'employee_id' => $employee->id,
-                                    'sunday_date' => $sunday->toDateString()
-                                ]);
-                            }
-                        }
-                    }
-
-                    // Mark weekend offs with appropriate reason
-                    $reason = 'weekend';
-                    $preferredMatch = true;
-
-                    Log::debug('Marking as weekend off', [
-                        'employee_id' => $employee->id,
-                        'date' => $d->toDateString(),
-                        'reason' => $reason
-                    ]);
-                }
-
-                $this->upsertOffRow($employee, $d, $reason, $cycleWeek, $preferredMatch);
-            }
-
-            DB::commit();
-            Log::info('Off days persisted successfully', [
-                'employee_id' => $employee->id,
-                'dates' => array_map(fn($d) => $d->toDateString(), $dates),
-                'cycle_week' => $cycleWeek
-            ]);
-
-            return true;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error("persistOffsOnDates error: " . $e->getMessage(), [
-                'employee_id' => $employee->id,
-                'dates' => array_map(fn($d) => $d->toDateString(), $dates),
-                'exception' => $e->getTraceAsString()
-            ]);
-            return false;
-        }
     }
     protected function upsertOffRow($employee, Carbon $date, $reason = 'cycle', $cycleWeek = null, $preferredMatch = false)
     {
