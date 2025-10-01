@@ -318,7 +318,8 @@
 
     </div>
 
-    <input type="search" placeholder="search by name" oninput="filterChart(event)" />
+    <input type="search" placeholder="search by name" class="input rounded h-25px w-225px"
+        oninput="filterChart(event)" />
 
     <div class="main-chart-area"></div> {{-- <div class="flex space-x-5 overflow-x-auto" style="position: relative">
 
@@ -443,29 +444,29 @@
                         .nodeContent(function(d, i, arr, state) {
 
                             const color = '#FFFFFF';
-                            const imageDiffVert = 37 + 2;
-                             const doubleClickAction = `chart.clearHighlighting().render();`;
+                            const imageDiffVert = 20 + 2;
+                            const doubleClickAction = `chart.clearHighlighting().render();`;
                             return `
         <div style='width:${
             d.width
         }px;height:${d.height}px;padding-top:${imageDiffVert - 2}px;padding-left:1px;padding-right:1px'>
             <div style="font-family: 'Inter', sans-serif;background-color:${d.data.color};  margin-left:-1px;width:${d.width - 2}px;height:${d.height - imageDiffVert}px;border-radius:10px;border: 1px solid #E4E2E9">
-                
-                <div ondblclick="${doubleClickAction}"  style="display:flex;justify-content:flex-end;margin-top:5px;margin-right:8px">${
-                    d.data.airport ?? ''
-                }</div>
-                <div style="background-color:${color};margin-top:${-imageDiffVert - 20}px;margin-left:${15}px;border-radius:100px;width:50px;height:50px;" ></div>
-                
+
+                <div style="background-color:${color};margin-top:${-imageDiffVert - 8}px;margin-left:${15}px;border-radius:100px;width:50px;height:50px;" ></div>
+
                 <div style="margin-top:${
-                    -imageDiffVert - 20
-                }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
-                
-                <div style="font-size:13px;color:#08011E;margin-left:20px;margin-top:10px">  ${
-                    d.data.name
-                } </div>
-                <div style="color:#716E7B;margin-left:20px;margin-top:3px;font-size:10px;"> ${
-                    d.data.position
-                } </div>
+                    -imageDiffVert - 37
+                    }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
+
+                    <div class="text-dark ms-3 mt-2 fs-7"> ${
+                        d.data.name
+                        } </div>
+                        <div class="text-dark ms-3 mt-2 fs-8"> ${
+                            d.data.position
+                            } </div>
+                            <div class="text-dark ms-3 mt-2 fs-8" ondblclick="${doubleClickAction}">${
+                                d.data.airport ?? ''
+                            }</div>
 
             </div>
         </div>

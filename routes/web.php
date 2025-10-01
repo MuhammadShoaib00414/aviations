@@ -827,7 +827,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
-        Route::post('/org-chart-data', [HierarchyController::class, 'getOrgChartData'])->name('api.orgchart.data');    
+        Route::post('/org-chart-data', [HierarchyController::class, 'getOrgChartData'])->name('api.orgchart.data');
         Route::name('hr.')->group(function () {
             // Route::resource('/hr/staff', StaffController::class);
 
@@ -1289,7 +1289,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
             Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
             Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
-
+            Route::get('/admin/airlines/schedule', [AirlineController::class, 'AirlineSchedule'])->name('airlineSchedule');
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
 
@@ -1337,6 +1337,13 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/delaycodes/add-group', [DelayCodeController::class, 'addGroup'])->name('airline.delaycodes.addGroup');
 
             Route::post('/admin/airline/{airlineId}/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
+
+            // Airline Schedule
+            Route::get('/admin/airline-schedule', [AirlineController::class, 'airlineSchedule']);
+            Route::get('/schedule/{id}', [FlightScheduleController::class, 'deleteSchedule'])->name('schedule.destroy');
+            Route::get('/airline-schedule/bulk-delete', [FlightScheduleController::class, 'bulkScheduleDelete'])
+                ->name('airline.schedule.bulkDelete');
+
 
             Route::post('/admin/airline/delaycodes/update/{id}', [DelayCodeController::class, 'update'])->name('airline.delaycodes.update');
             Route::get('/admin/airline/delaycodes/fetch-data', [DelayCodeController::class, 'fetchData'])->name('airline.delaycodes.fetchData');
@@ -1392,7 +1399,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
             Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
             Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
-            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm'); 
+            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
             Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
             Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\AircraftType;
+use App\Models\ImportFlightScheduleDetail;
 use DB;
 use Auth;
 use Carbon\Carbon;
@@ -2623,47 +2624,6 @@ class AirlineController extends Controller
                                 $weekNumber++;
                             }
 
-                            /*foreach ($selectedYears as $year) {
-                                foreach ($selectedMonths as $month) {
-                                    $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
-                                    $firstDayOfMonth = Carbon::create($year, $month, 1);
-                                    $weeksInMonth = ceil(($daysInMonth + $firstDayOfMonth->dayOfWeek) / 7);
-
-                                    for ($week = 1; $week <= $weeksInMonth; $week++) {
-                                        $key = "week_{$month}_{$week}_{$year}";
-
-                                        $startOfWeek = $firstDayOfMonth->copy()->addWeeks($week - 1)->startOfWeek();
-                                        $endOfWeek = $startOfWeek->copy()->endOfWeek();
-
-                                        $startOfWeek = max($startOfWeek, $dateFrom); // Apply date_from constraint
-                                        $endOfWeek = min($endOfWeek, $dateTo); // Apply date_to constraint
-
-                                        $count = $airline->flights()
-                                            ->where(function ($query) use ($airport, $request) {
-                                                if ($request->get('type') === 'Departure') {
-                                                    $query->where('departure_airport_id', $airport->id);
-                                                } elseif ($request->get('type') === 'Arrival') {
-                                                    $query->where('arrival_airport_id', $airport->id);
-                                                } else {
-                                                    $query->where(function ($q) use ($airport) {
-                                                        $q->where('departure_airport_id', $airport->id)
-                                                            ->orWhere('arrival_airport_id', $airport->id);
-                                                    });
-                                                }
-                                            })
-                                            ->whereBetween('scheduled_arrival_time', [$startOfWeek, $endOfWeek])
-                                            ->where('status', 'Active')
-                                            ->whereNotNull('airline_id')
-                                            ->whereNull('deleted_at')
-                                            ->count();
-
-                                        $airportRow[$key] = $count;
-                                        $airportRow['flights_count'] += $count;
-                                        $totalFlightCount[$key] = ($totalFlightCount[$key] ?? 0) + $count;
-                                        $grandTotal[$key] += $count;
-                                    }
-                                }
-                            }*/
 
                             if ($airportRow['flights_count'] > 0) {
                                 $weeklyData[] = $airportRow;
@@ -4890,5 +4850,182 @@ $limitedFlights = $flights->take(10);
                 'airline' => $airline,
             ]
         ]);
+    }
+
+    // Airline Schedule
+
+    public function airlineSchedule(Request $request)
+    {
+//        dd("here");
+
+            $query = ImportFlightScheduleDetail::with('Origin','Destination','aircraft','AircraftType')
+                ->where('airline_id', $request->airline_id)
+                ->where('deleted_at', null)
+                ->orderBy('id', 'desc');
+
+            return DataTables::of($query)
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
+                })
+                ->addIndexColumn()
+                ->addColumn('actions', function ($row) {
+                    $actions    =   '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
+
+                            <button class="deleteBtn w-125px">Delete Flight</button>
+                             <button class="editBtn delScheduleBtn rounded-end w-125px" data-id="'.$row->id.'">
+                                Delete Schedule
+                            </button>
+                        </div>';
+
+                    //                    $actions = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
+                    //                    if (auth()->user()->can('Single Flight Detail Edit')) {
+                    //                        $actions .= ' <button class="blueBtn rounded-start w-125px editSchedule" data-id="' . $row->id . '">Edit Schedule</button>';
+                    //                    }
+                    //                    if (auth()->user()->can('Single Flight Detail Delete Delete')) {
+                    //                        $actions .= '<button class="deleteBtn w-125px">Delete Flight</button>';
+                    //                    }
+                    //                    if (auth()->user()->can('Single Flight Detail Delete')) {
+                    //                        $actions .= '<button class="editBtn rounded-end w-125px">Delete Schedule</button>';
+                    //                    }
+                    //                    $actions .= '</div>';
+
+
+                    return $actions;
+                })
+                ->addColumn('flight_number', function ($row) {
+                    return $row->flight_info;
+                })
+                ->addColumn('from_date', function ($row) {
+                    $from_date    =   $row->from_date;
+                    return $from_date;
+                })
+                ->addColumn('to_date', function ($row) {
+                    $to_date    =   $row->to_date;
+                    return $to_date;
+                })
+                ->addColumn('monday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+
+                    if (in_array(1, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox"
+                       checked
+                       disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return ''; // ya return '-' agar dash dikhana hai
+                    }
+                })
+
+                ->addColumn('tuesday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(2, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+                ->addColumn('wednesday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(3, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+                ->addColumn('thursday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(4, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+                ->addColumn('friday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(5, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+                ->addColumn('saturday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(6, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+                ->addColumn('sunday', function ($row) {
+                    $schedule_days_arry = explode(',', $row->schedule_days);
+                    if (in_array(7, $schedule_days_arry)) {
+                        return '<input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                       type="checkbox" checked disabled
+                       style="border-radius: 3px !important;" />';
+                    } else {
+                        return '';
+                    }
+                })
+
+
+
+                ->addColumn('flight_count', function ($row) {
+                    return $row->total_flights ?? 0;
+                })
+                ->addColumn('origin', function ($row) {
+                    return $row->Origin ? $row->Origin->iata_code : '-';
+                })
+                ->addColumn('departure_time', function ($row) {
+                    return $row->departure_time;
+                })
+                ->addColumn('destination', function ($row) {
+                    return $row->Destination ? $row->Destination->iata_code : '-';
+                })
+                ->addColumn('arrival_time', function ($row) {
+                    return $row->arrival_time;
+                })
+                ->addColumn('aircraft_type', function ($row) {
+                    $aircraft_type     =   "-";
+                    if (isset($row->AircraftType) && !empty($row->AircraftType)) {
+                        $aircraft_type     =   $row->AircraftType->icao;
+                        if (empty($aircraft_type)) {
+                            $aircraft_type     =   $row->AircraftType->iata_name;
+                        }
+                    }
+                    return $aircraft_type;
+                })
+                ->addColumn('aircraft', function ($row) {
+                    $aircraft     =   "-";
+                    if (isset($row->aircraft) && !empty($row->aircraft)) {
+                        $aircraft     =   $row->aircraft->icao_code;
+                    }
+                    return $aircraft;
+                })
+                ->addColumn('last_updated_user', function($row) {
+                    return $row->updated_by; // adjust relation/field
+                })
+                ->addColumn('last_updated_date', function($row) {
+                    return $row->updated_at ? $row->updated_at->format('Y-m-d H:i') : '-';
+                })
+                ->rawColumns(['sel', 'flight_number', 'from_date', 'to_date', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'flight_count', 'origin', 'departure_time', 'destination', 'arrival_time', 'aircraft_type', 'aircraft', 'actions'])
+                ->make(true);
+
     }
 }

@@ -45,7 +45,7 @@
             <th rowspan="2" class="text-nowrap px-5">Flights</th>
             <th colspan="2" class="text-nowrap text-center px-5">Period</th>
             <th rowspan="2" class="text-nowrap px-5">Created</th>
-            <th colspan="2" class="text-nowrap text-center px-5">Last Updated</th>
+            <th colspan="2" class="text-nowrap text-center px-5">Updated</th>
             <th rowspan="2" class="text-nowrap px-5">Status</th>
             <th rowspan="2" class="text-nowrap px-5">Actions</th>
         </tr>
@@ -53,7 +53,7 @@
             <th class="px-5">From</th>
             <th class="px-5">To </th>
             <th class="px-5">User</th>
-            <th class="px-5">Date</th>
+            <th class="px-5">Time </th>
         </tr>
     </thead>
     <tbody>

@@ -187,9 +187,9 @@
                     </tr>
                     <tr>
                         <th class="px-2 align-middle">By</th>
-                        <th class="px-2 align-middle">Datetime</th>
+                        <th class="px-2 align-middle">Time</th>
                         <th class="px-2 align-middle">By</th>
-                        <th class="px-2 align-middle">Datetime</th>
+                        <th class="px-2 align-middle">Time</th>
                     </tr>
                 </thead>
                 <tbody>
