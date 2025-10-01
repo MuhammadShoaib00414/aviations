@@ -313,6 +313,7 @@ class UserController extends Controller
     public function updateProfileData(Request $request)
     {
 
+
         $validator = \Validator::make(
             $request->all(),
             [
@@ -464,6 +465,45 @@ class UserController extends Controller
             );
         }
 
+        // Position Check
+        $position = Position::find($request['designation_id']);
+
+
+        $report_id = null;
+        $getEmpPositions =Employee::where('designation_id', $request['report_id'])
+            ->whereNull('deleted_at')
+            ->get();
+
+
+        $cross_report = $position->cross_reporting;
+
+        if ($cross_report == 1 && $getEmpPositions->count() > 0) {
+            $aiport_id = $request['airports_id'];
+
+            // Pehle same airport ka try karo
+            $matched = $getEmpPositions->firstWhere('airport_id', $aiport_id);
+
+            if ($matched) {
+                $report_id = $matched->id;
+            } else {
+                $fallback = $getEmpPositions->first();
+                if ($fallback) {
+                    $report_id = $fallback->id;
+                }
+            }
+        }else{
+
+            $stationCheckEmp = Employee::where('airport_id', $request['airports_id'])
+                 ->where('designation_id', $request['report_id'])
+                ->whereNull('deleted_at')
+                ->first();
+
+            if($stationCheckEmp != null){
+                $report_id = $stationCheckEmp->id;
+            }
+        }
+
+
 
         $employee->update([
             'name' => $request->input('name'),
@@ -483,7 +523,7 @@ class UserController extends Controller
             'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
             'contractor' => $request->input('contractor'),
             'gender' => $request->input('gender'),
-            'report_id' => $request->input('report_id'),
+            'report_id' => $report_id,
             'alternate_report_to' => $request->input('alternate_report_to'),
             'designated_approver' => $request->input('designated_approver'),
             'emergency_contact_name' => $request->input('emergency_contact_name'),

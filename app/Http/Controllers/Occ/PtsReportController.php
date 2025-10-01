@@ -92,6 +92,7 @@ class PtsReportController extends Controller
             ->whereHas('Pts');
 
 
+
         if ($request->has('type') && !empty($request->type)) {
             $depart = $request->type;
             if ($depart !== 'all') {
@@ -268,29 +269,87 @@ class PtsReportController extends Controller
 
                 'total_delay_time'      => $totalDelayTime, // Total delay time in HH:mm
                 'jetway_steps' => $flight->pts?->jetway_steps ?? '',
-                'jetway_on' => $flight->pts?->jetway_on ?? '',
-                'first_pax_off' => $flight->pts?->first_pax_off ?? '',
-                'last_pax_off' => $flight->pts?->last_pax_off ?? '',
-                'clearners_on_board' => $flight->pts?->clearners_on_board ?? '',
-                'fueling_start' => $flight->pts?->fueling_start ?? '',
-                'boarding_start_time' => $flight->pts?->boarding_start_time ?? '',
-                'clearners_off_board' => $flight->pts?->clearners_off_board ?? '',
-                'pilot_headset' => $flight->pts?->pilot_headset ?? '',
-                'board_pax' => $flight->pts?->first_pax_boarding_at_gate ?? '',
-                'accepted_pax' => $flight->pts?->accepted_pax ?? '',
-                'first_bag_loaded' => $flight->pts?->first_bag_loaded ?? '',
-                'loadsheet_on_board' => $flight->pts?->loadsheet_on_board ?? '',
-                'all_doors_closed' => $flight->pts?->all_doors_closed ?? '',
-                'tug_connected' => $flight->pts?->tug_connected ?? '',
-                'jetway_steps_off' => $flight->pts?->jetway_steps_off ?? '',
-                'pushback' => $flight->pts?->pushback ?? '',
-                'final_walk_around' => $flight->pts?->final_walk_around ?? '',
-                'all_doors_and_panels_are_closed' => $flight->pts?->all_doors_and_panels_are_closed ?? '',
+                'jetway_on' => $flight->pts?->jetway_on
+                    ? date('H:i', strtotime($flight->pts->jetway_on))
+                    : '',
+
+                'first_pax_off' => $flight->pts?->first_pax_off
+                    ? date('H:i', strtotime($flight->pts->first_pax_off))
+                    : '',
+
+                'last_pax_off' => $flight->pts?->last_pax_off
+                    ? date('H:i', strtotime($flight->pts->last_pax_off))
+                    : '',
+
+                'clearners_on_board' => $flight->pts?->clearners_on_board
+                    ? date('H:i', strtotime($flight->pts->clearners_on_board))
+                    : '',
+
+                'fueling_start' => $flight->pts?->fueling_start
+                    ? date('H:i', strtotime($flight->pts->fueling_start))
+                    : '',
+                'boarding_start_time' => $flight->pts?->boarding_start_time
+                    ? date('H:i', strtotime($flight->pts->boarding_start_time))
+                    : '',
+
+                'clearners_off_board' => $flight->pts?->clearners_off_board
+                    ? date('H:i', strtotime($flight->pts->clearners_off_board))
+                    : '',
+
+                'pilot_headset' => $flight->pts?->pilot_headset
+                    ? date('H:i', strtotime($flight->pts->pilot_headset))
+                    : '',
+
+                'board_pax' => $flight->pts?->first_pax_boarding_at_gate
+                    ? date('H:i', strtotime($flight->pts->first_pax_boarding_at_gate))
+                    : '',
+
+                'accepted_pax' => $flight->pts?->accepted_pax
+                    ? date('H:i', strtotime($flight->pts->accepted_pax))
+                    : '',
+
+                'first_bag_loaded' => $flight->pts?->first_bag_loaded
+                    ? date('H:i', strtotime($flight->pts->first_bag_loaded))
+                    : '',
+
+                'loadsheet_on_board' => $flight->pts?->loadsheet_on_board
+                    ? date('H:i', strtotime($flight->pts->loadsheet_on_board))
+                    : '',
+
+                'all_doors_closed' => $flight->pts?->all_doors_closed
+                    ? date('H:i', strtotime($flight->pts->all_doors_closed))
+                    : '',
+                'tug_connected' => $flight->pts?->tug_connected
+                    ? date('H:i', strtotime($flight->pts->tug_connected))
+                    : '',
+                'jetway_steps_off' => $flight->pts?->jetway_steps_off
+                    ? date('H:i', strtotime($flight->pts->jetway_steps_off))
+                    : '',
+
+                'pushback' => $flight->pts?->pushback
+                    ? date('H:i', strtotime($flight->pts->pushback))
+                    : '',
+
+                'final_walk_around' => $flight->pts?->final_walk_around
+                    ? date('H:i', strtotime($flight->pts->final_walk_around))
+                    : '',
+                'all_doors_and_panels_are_closed' => $flight->pts?->all_doors_and_panels_are_closed == 1 ? 'Yes' : 'No',
                 'back_steps_used' => $flight->pts?->back_steps_used ?? '',
-                'cabin_bags_at_checkin' => $flight->pts?->cabin_bags_at_checkin ?? '',
-                'cabin_bags_at_gate' => $flight->pts?->cabin_bags_at_gate ?? '',
-                'ckin_open' => $flight->pts?->ckin_open ?? '',
-                'ckin_closed' => $flight->pts?->ckin_closed ?? '',
+                'cabin_bags_at_checkin' => $flight->pts?->cabin_bags_at_checkin
+                    ? date('H:i', strtotime($flight->pts->cabin_bags_at_checkin))
+                    : '',
+
+                'cabin_bags_at_gate' => $flight->pts?->cabin_bags_at_gate
+                    ? date('H:i', strtotime($flight->pts->cabin_bags_at_gate))
+                    : '',
+
+                'ckin_open' => $flight->pts?->ckin_open
+                    ? date('H:i', strtotime($flight->pts->ckin_open))
+                    : '',
+
+                'ckin_closed' => $flight->pts?->ckin_closed
+                    ? date('H:i', strtotime($flight->pts->ckin_closed))
+                    : '',
                 'mhb_ahl' => $flight->pts?->mhb_ahl ?? '',
                 'mhb_ohd' => $flight->pts?->mhb_ohd ?? '',
                 'mhb_dhr' => $flight->pts?->mhb_dhr ?? '',

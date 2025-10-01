@@ -118,9 +118,9 @@
                     <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="airlineTelephoneTable">
                         <thead>
                             <tr>
-                                <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">No</th>
                                 <th class="text-center align-middle text-nowrap px-5">Airline </th>
-                                <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
+                                <th class="text-center align-middle text-nowrap px-2">IATA</th>
                                 <th class="text-center align-middle text-nowrap px-5">Location</th>
                                 <th class="text-center align-middle text-nowrap px-5">Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Department</th>
@@ -733,7 +733,12 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                     "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                 });
 
                 $('#addairlineNum').on('hidden.bs.modal', function() {

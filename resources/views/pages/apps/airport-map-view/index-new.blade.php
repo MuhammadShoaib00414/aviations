@@ -2878,6 +2878,8 @@
 
             // Airport data for displaying all airports
             var allAirportsData = JSON.parse('{!! addslashes(json_encode($allAirports)) !!}');
+            console.log('Online Airports Data:', allAirportsData);
+            console.log('Total Online Airports Count:', allAirportsData.length);
 
 
             var airportMarkers = {};

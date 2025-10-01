@@ -1375,7 +1375,7 @@ private function calculateFlightInfo($schedule)
         // Generate cache key for this specific flight popup
         $cacheKey = "flight_popup_{$flight_id}";
 
-        return Cache::remember($cacheKey, 300, function () use ($flight_id, $request) {
+        return Cache::remember($cacheKey, 120, function () use ($flight_id, $request) {
             $view = $this->fetchOptimizedFlightPopupData($flight_id, $request);
             // Render the view to HTML string to avoid serialization issues
             return $view->render();
@@ -1444,7 +1444,7 @@ private function calculateFlightInfo($schedule)
 
         // Optimized delays query with caching
         $delaysCacheKey = "flight_delays_{$flight_id}";
-        $flight_delays = Cache::remember($delaysCacheKey, 300, function () use ($flight_id) {
+        $flight_delays = Cache::remember($delaysCacheKey, 60, function () use ($flight_id) {
             $delays = FlightDelays::where('flight_id', $flight_id)->get();
             $processed = [];
 
@@ -1542,7 +1542,24 @@ private function calculateFlightInfo($schedule)
     /**
      * Clear flight popup cache for a specific flight
      */
-    public function clearFlightPopupCache(Request $request): JsonResponse
+    public function clearFlightPopupCache($flight_id)
+    {
+        if ($flight_id) {
+            Cache::forget("flight_popup_{$flight_id}");
+            Cache::forget("flight_messages_{$flight_id}");
+            Cache::forget("flight_delays_{$flight_id}");
+            Cache::forget("flight_sla_{$flight_id}_*");
+        } else {
+            // Clear all flight popup related cache
+            $keys = Cache::get('flight_popup_cache_keys', []);
+            foreach ($keys as $key) {
+                Cache::forget($key);
+            }
+            Cache::forget('flight_popup_cache_keys');
+        }
+
+    }
+    /*public function clearFlightPopupCache(Request $request): JsonResponse
     {
         $flight_id = $request->get('flightId');
 
@@ -1561,7 +1578,7 @@ private function calculateFlightInfo($schedule)
         }
 
         return response()->json(['success' => true, 'message' => 'Flight popup cache cleared']);
-    }
+    }*/
 
 
     public function addNewFormPopup(Request $request)
@@ -1754,6 +1771,11 @@ private function calculateFlightInfo($schedule)
 
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
+
+                $currentMonth = Carbon::now('UTC')->month;
+                $currentYear  = Carbon::now('UTC')->year;
+                $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
+
                 if ($mc_flight_id[$k] > 0) {
                     $flight_id = $mc_flight_id[$k];
                     $flight = Flight::where('id',$flight_id)->first();
@@ -1764,6 +1786,7 @@ private function calculateFlightInfo($schedule)
                             'flight_type_id'            => $flight_type_id??null,
                             'flight_info'              => $flight_number->flight_info,
                             'flight_day'               => $flight_day,
+                            'flight_identifier'         => $flight_identifier,
                             'aircraft_type_id'         => $aircraftTypeId,
                             'aircraft_id'              => $aircraftId,
                             'departure_airport_id'     => $departure_airport_id,
@@ -1799,8 +1822,9 @@ private function calculateFlightInfo($schedule)
                 } else {
                     // Prevent duplicate flights
                     $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                        ->where('flight_day', $flight_day)
+                        // ->where('flight_day', $flight_day)
                         ->whereDate('flight_datetime', $flight_datetime)
+                        ->where('flight_identifier', $flight_identifier)
                         ->where(function ($q) use ($departure_airport_id) {
                             $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                               ->orWhereNull('departure_airport_id');
@@ -1821,6 +1845,7 @@ private function calculateFlightInfo($schedule)
                         'master_id'                => $flight_number->id,
                         'flight_info'              => $flight_number->flight_info,
                         'flight_day'               => $flight_day,
+                        'flight_identifier'         => $flight_identifier,
                         'aircraft_type_id'         => $aircraftTypeId,
                         'aircraft_id'              => $aircraftId,
                         'flight_type_id'           => $flight_type_id??null,
@@ -1866,8 +1891,8 @@ private function calculateFlightInfo($schedule)
                             'departure_airport_id'     => $flight->departure_airport_id,
                             'aircraft_type_id'         => $flight->aircraft_type_id,
                             'aircraft_id'              => $flight->aircraft_id,
-                            'row'                      => $flightSequence->row ?? 0,
-                            'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
+                            'row'                      => $flightSequence->row ?($flightSequence->row+1): 1,
+                            'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 1,
                         ]);
 
                         $createdCount++;
@@ -1963,6 +1988,9 @@ private function calculateFlightInfo($schedule)
             $flightsToUpdate = [];
             $sequencesToInsert = [];
 
+            $currentMonth = Carbon::now('UTC')->month;
+            $currentYear  = Carbon::now('UTC')->year;
+
             if (count($from) > 0) {
                 for ($i = 0; $i < count($from); $i++) {
                     $periodDays     = $period[$i];
@@ -2016,9 +2044,12 @@ private function calculateFlightInfo($schedule)
                             }
                             // return $flight_number->flight_info.'=='.$flight_day.'=='.$flight_datetime;
 
+                            $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
+
                             $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                                ->where('flight_day', $flight_day)
+                                // ->where('flight_day', $flight_day)
                                 ->whereDate('flight_datetime', $flight_datetime)
+                                ->where('flight_identifier', $flight_identifier)
                                 ->where(function ($q) use ($departure_airport_id) {
                                     $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                                       ->orWhereNull('departure_airport_id');
@@ -2035,6 +2066,7 @@ private function calculateFlightInfo($schedule)
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2062,6 +2094,7 @@ private function calculateFlightInfo($schedule)
                                     'master_id'                => $flight_number->id,
                                     'flight_info'              => $flight_number->flight_info,
                                     'flight_day'               => $flight_day,
+                                    'flight_identifier'         =>  $flight_identifier,
                                     'aircraft_type_id'         => $aircraftTypeId,
                                     'aircraft_id'              => $aircraftId,
                                     'flight_type_id'            =>  $flight_type_id,
@@ -2160,7 +2193,7 @@ private function calculateFlightInfo($schedule)
                     ['id'],
                     [
                         'aircraft_type_id', 'aircraft_id', 'departure_airport_id', 'arrival_airport_id',
-                        'flight_datetime', 'scheduled_departure_time', 'scheduled_arrival_time',
+                        'flight_datetime','flight_day','flight_identifier', 'scheduled_departure_time', 'scheduled_arrival_time',
                         'departure_date', 'arrival_date', 'std', 'sta','std_offset','sta_offset','created_by_email','updated_at'
                     ]
                 );
@@ -5950,13 +5983,14 @@ private function calculateFlightInfo($schedule)
                 $first = 'Y';
                 $capacity_y = $first . $capacity_y;
             }
-
+            $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
             $flight = Flight::create([
                 'airline_id'                =>  $request->airline_id,
                 'flight_number_id'          =>  $request->flight_number,
                 'flight_info'               =>  $flight_number->flight_info,
                 'flight_day'                =>  $flight_day,
+                'flight_identifier'         =>  $flight_identifier,
                 'aircraft_type_id'          =>  $request->aircraft_type_id,
                 'aircraft_id'               =>  $request->aircraft_regn_id ?? null,
                 'departure_airport_id'      =>  $flight_number->departure_airport_id,
@@ -6244,11 +6278,13 @@ private function calculateFlightInfo($schedule)
 
     public function flightAwareJob(Request $request)
     {
+        $this->clearFlightPopupCache($request->id);
         dispatch(new \App\Jobs\ProcessFlightAwareJob($request->id))->onQueue('call-flight-aware-api');
     }
 
     public function flightRadarJob(Request $request)
     {
+        $this->clearFlightPopupCache($request->id);
         dispatch(new \App\Jobs\ProcessFlightRadarJob($request->id))->onQueue('call-flight-rad-api');
     }
 

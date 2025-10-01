@@ -233,6 +233,13 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-7">
+                                    <label class="w-175px">Cross Station Reporting Allowed</label>
+                                    <div class="input-group w-75 form-check">
+                                        <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                               type="checkbox" name="cross_reporting" value="1" id="editCrossReporting">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
                                         <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
@@ -316,6 +323,13 @@
                                                 <option value="{{ $role->id }}">{{ $role->name }}</option>
                                             @endforeach
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-7">
+                                    <label class="w-175px">Cross Station Reporting Allowed</label>
+                                    <div class="input-group w-75 form-check">
+                                        <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                               type="checkbox" name="cross_reporting" value="1" id="defaultCheck0">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-7">
@@ -559,6 +573,8 @@
                 $('#editPositionForm select[name="department_id"]').val(data.department_id)
                     .trigger('change');
                 $('#editPositionForm select[name="type"]').val(data.type);
+                $('#editCrossReporting').prop('checked', data.cross_reporting);
+                $('#EditRole').val(data.role_id).trigger('change');
                 $('#editIsHead').prop('checked', data.is_head);
                 $('#editPositionModal').modal('show');
             });

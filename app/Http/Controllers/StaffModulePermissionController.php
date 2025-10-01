@@ -431,24 +431,35 @@ class StaffModulePermissionController extends Controller
             ]);
         }
 
-        $staffAirports->update(['priority_level' => null]);
+        StaffAirlineSla::where('staff_id', $request->employeeId)->update(['priority_level' => null]);
 
         if (!empty($request->firstPriorityData)) {
-            StaffAirport::where('employee_id', $request->employeeId)
+            $records = StaffAirport::where('employee_id', $request->employeeId)
                 ->whereIn('id', $request->firstPriorityData)
-                ->update(['priority_level' => 1]);
+                ->get();
+            foreach ($records as $item) {
+                StaffAirlineSla::where(['staff_id' => $request->employeeId, 'airline_id' => $item->airline_id, 'airport_id' => $item->airport_id])->update(['priority_level' => 1]);
+            }
         }
 
         if (!empty($request->secondPriorityData)) {
-            StaffAirport::where('employee_id', $request->employeeId)
+            $records =  StaffAirport::where('employee_id', $request->employeeId)
                 ->whereIn('id', $request->secondPriorityData)
-                ->update(['priority_level' => 2]);
+                ->get();
+
+            foreach ($records as $item) {
+                StaffAirlineSla::where(['staff_id' => $request->employeeId, 'airline_id' => $item->airline_id, 'airport_id' => $item->airport_id])->update(['priority_level' => 2]);
+            }
         }
 
         if (!empty($request->thirdPriorityData)) {
-            StaffAirport::where('employee_id', $request->employeeId)
+            $records =  StaffAirport::where('employee_id', $request->employeeId)
                 ->whereIn('id', $request->thirdPriorityData)
-                ->update(['priority_level' => 3]);
+                ->get();
+
+            foreach ($records as $item) {
+                StaffAirlineSla::where(['staff_id' => $request->employeeId, 'airline_id' => $item->airline_id, 'airport_id' => $item->airport_id])->update(['priority_level' => 3]);
+            }
         }
 
         Flasher::addSuccess('Priority levels updated');

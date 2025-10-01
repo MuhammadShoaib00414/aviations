@@ -4030,20 +4030,38 @@
             group9Data.eic || group9Data.eic_pcs ||
             group9Data.transit || group9Data.transit_pcs
         ) {
-            const total = (
-                parseFloat(group9Data.cargo_pcs || 0) +
-                parseFloat(group9Data.cargo || 0) +
-                parseFloat(group9Data.baggage_pcs || 0) +
-                parseFloat(group9Data.baggage || 0) +
-                parseFloat(group9Data.mail_pcs || 0) +
-                parseFloat(group9Data.mail || 0) +
-                parseFloat(group9Data.eic_pcs || 0) +
-                parseFloat(group9Data.eic || 0) +
-                parseFloat(group9Data.transit_pcs || 0) +
-                parseFloat(group9Data.transit || 0)
+            // const total = (
+            //     parseFloat(group9Data.cargo_pcs || 0) +
+            //     parseFloat(group9Data.cargo || 0) +
+            //     parseFloat(group9Data.baggage_pcs || 0) +
+            //     parseFloat(group9Data.baggage || 0) +
+            //     parseFloat(group9Data.mail_pcs || 0) +
+            //     parseFloat(group9Data.mail || 0) +
+            //     parseFloat(group9Data.eic_pcs || 0) +
+            //     parseFloat(group9Data.eic || 0) +
+            //     parseFloat(group9Data.transit_pcs || 0) +
+            //     parseFloat(group9Data.transit || 0)
+            // );
+            //
+            // const formattedTotal = Number(total).toLocaleString();
+
+            const totalPcs = (
+                (parseFloat(group9Data.cargo_pcs) || 0) +
+                (parseFloat(group9Data.baggage_pcs) || 0) +
+                (parseFloat(group9Data.mail_pcs) || 0) +
+                (parseFloat(group9Data.eic_pcs) || 0) +
+                (parseFloat(group9Data.transit_pcs) || 0)
+            );
+            const totalWt =(
+                (parseFloat(group9Data.cargo) || 0) +
+                (parseFloat(group9Data.baggage) || 0) +
+                (parseFloat(group9Data.mail) || 0) +
+                (parseFloat(group9Data.eic) || 0) +
+                (parseFloat(group9Data.transit) || 0)
             );
 
-            const formattedTotal = Number(total).toLocaleString();
+            const formattedTotalPcs = Number(totalPcs).toLocaleString();
+            const formattedTotalWt = Number(totalWt).toLocaleString();
 
             group_9 += `<table class="table chat-table mb-0">
                         <thead>
@@ -4054,7 +4072,8 @@
                                 <th colspan="2" class="text-center">MAIL</th>
                                 <th colspan="2" class="text-center">EIC</th>
                                 <th colspan="2" class="text-center">TRANSIT</th>
-                                <th>TOTAL</th>
+                                <th colspan="2" class="text-center">TOTAL</th>
+
                             </tr>
                         </thead>
                         <tbody>
@@ -4070,7 +4089,8 @@
                                 <td>WT</td>
                                 <td>PCS</td>
                                 <td>WT</td>
-                                <td>Total</td>
+                                <td>PCS</td>
+                                <td>WT</td>
                             </tr>
                             <tr>
                                 <td class="text-nowrap">${group9Data.dep_iata}-${group9Data.arr_iata}</td>
@@ -4084,7 +4104,8 @@
                                 <td>${group9Data.eic}</td>
                                 <td>${group9Data.transit_pcs}</td>
                                 <td>${group9Data.transit}</td>
-                                <td>${formattedTotal}</td>
+                                <td>${formattedTotalPcs}</td>
+                                <td>${formattedTotalWt}</td>
                             </tr>
                         </tbody>
                     </table>`;

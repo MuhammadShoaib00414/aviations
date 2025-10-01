@@ -9,6 +9,9 @@ use App\Models\Department;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserActivity;
+use App\Models\Admin\Sla;
+use App\Models\Admin\AirlineSlaService;
+use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
@@ -25,6 +28,7 @@ class ServiceController extends Controller
 
         if ($request->ajax()) {
             $instance = Service::query()
+                ->whereNull('deleted_at')
                 ->orderBy('id', 'asc');
 
             return DataTables::of($instance)
@@ -34,6 +38,14 @@ class ServiceController extends Controller
                 })
                 ->editColumn('decode', function ($row) {
                     return $row->abbr ?: '  ';
+                })
+
+                ->editColumn('department', function ($row) {
+                    if ($row->department_id) {
+                        $department = Department::where('id', $row->department_id)->select('name')->first();
+                        return $department ? $department->name : '  ';
+                    }
+                    return '  ';
                 })
                 // ->editColumn('include_all_stations', function ($row) {
                 //     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
@@ -538,6 +550,7 @@ class ServiceController extends Controller
     public function delete($id)
     {
         $service = Service::find($id);
+//        dd($service);
 
         // Save User Activity Here
 
@@ -555,8 +568,24 @@ class ServiceController extends Controller
         if (!$service) {
             return redirect()->back()->with('error', 'Service not found');
         }
+//
+        $service->update(['deleted_at' => now()]);
 
-        $service->delete();
+        // Sla
+        $slas = Sla::where('service_id', $id)->get();
+
+        foreach ($slas as $sla) {
+            $sla->update(['is_deleted' => 1]);
+
+            // Airline SLA Services
+            AirlineSlaService::where('airline_sla_id', $sla->id)
+                ->update(['status' => 'Inactive']);
+        }
+
+        // Staff Airline Sla
+        StaffAirlineSla::where('service_id', $id)
+            ->update(['deleted_at' => now()]);
+
 
         return redirect()->back()->with('success', 'Service deleted.');
     }

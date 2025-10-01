@@ -92,7 +92,7 @@ class ArrivedFlightPosition extends Command
             ->toArray();
 
         
-        Log::info("ArrivedFlightPosition: Found " . json_encode($flights) . " flights for target minute {$targetMinute}");
+        // Log::info("ArrivedFlightPosition: Found " . json_encode($flights) . " flights for target minute {$targetMinute}");
         foreach ($flights as $flight) {
             if (!$flight || empty($flight->flight_info)) {
                 $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");

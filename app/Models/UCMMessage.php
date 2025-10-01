@@ -12,7 +12,7 @@ class UCMMessage extends Model
 
     protected $fillable = ['flight_id','flight_number', 
     'flight_date',
-    'flight_code',
+    'registration',
     'airport_name',
     'flight_name'
 

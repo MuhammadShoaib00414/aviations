@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Department;
 use App\Models\HRM\Employee;
 use App\Models\Module;
 use App\Models\User;
@@ -31,10 +33,13 @@ class LogsController extends Controller
         $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
 
         $modules = Module::where('parent_id', 0)->orderBy('subname')->get();
+        $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+        $departments = Department::orderBy('name', 'asc')->get();
         $submodules = Module::orderBy('subname')->get();
-        $users = User::orderBy('name')->whereIn('airport_id',$AuthEmployeeAirportIds)->get();
+        $users = User::orderBy('name')->whereIn('airport_id', $AuthEmployeeAirportIds)->get();
+        // dd($departments->pluck('name')->toArray(),$airports->pluck('iata_code')->toArray());
 
-        return view('pages.apps.log.index', compact('modules', 'users', 'submodules'));
+        return view('pages.apps.log.index', compact('modules', 'users', 'submodules', 'airports', 'departments'));
     }
 
     public function LogData(Request $request)
@@ -372,6 +377,18 @@ class LogsController extends Controller
 
         if ($request->has('user_id')) {
             $query->whereIn('user_id', $request->user_id);
+        }
+
+        if ($request->has('department_id')) {
+            $query->whereHas('user.employee', function ($q) use ($request) {
+                return $q->whereIn('department_id', $request->department_id);
+            });
+        }
+
+        if ($request->has('station_id')) {
+            $query->whereHas('user.employee', function ($q) use ($request) {
+                return $q->whereIn('airport_id', $request->station_id);
+            });
         }
 
         if ($request->filled('action')) {

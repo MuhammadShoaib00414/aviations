@@ -150,7 +150,7 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-0">Sel</th>
+                    <th class="px-0 align-middle">Sel</th>
                     <th class="px-5 align-middle">No.</th>
                     <th class="px-5 align-middle">Airline</th>
                     <th class="px-5 align-middle">Flight Number</th>
@@ -578,6 +578,11 @@
                                 class: 'text-nowrap'
                             },
                         ],
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         initComplete: function() {
                             const $tableWrapper = $('#flightNumberTable').closest(
                                 '.dataTables_wrapper');

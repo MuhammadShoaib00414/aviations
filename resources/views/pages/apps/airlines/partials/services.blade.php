@@ -91,6 +91,7 @@
                             <th nowrap="nowrap" class="px-5" rowspan="2">Service</th>
                             <th nowrap="nowrap" class="px-5" rowspan="2">Decode</th>
                             <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
+                            <th nowrap="nowrap" class="px-5" rowspan="2">Department</th>
                             <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
                                 Services
                             </th>
@@ -252,6 +253,7 @@
                             data: 'name',
                             class: 'text-nowrap  text-start'
                         },
+
                         {
                             data: 'include_all_stations',
                             render: function(data) {
@@ -259,6 +261,10 @@
                                     '✔️' :
                                     '❌';
                             }
+                        },
+                        {
+                            data: 'department',
+                            class: 'text-nowrap  text-start'
                         },
                         {
                             data: 'turn_staff_req'
@@ -420,6 +426,7 @@
                             data: 'actions'
                         },
                     ],
+                    "order": [],
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');
@@ -431,6 +438,7 @@
                         targets: 1,
                         orderable: true,
                         type: 'data-attribute',
+                        "sorting": false
                     }],
                     drawCallback: function(settings) {
                         var table = this.api();

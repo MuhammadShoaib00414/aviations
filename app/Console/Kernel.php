@@ -72,7 +72,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("app:future-flight-sequences {$startDate3} {$endDate3}")
                  ->everyThreeHours();
 
-        
+        // $schedule->command('app:update-flight-identifier')->everyMinute();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyThirtyMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyThirtyMinutes();
@@ -122,6 +122,9 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
         $schedule->command('loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('ucm-loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('cpm-loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('ldm-loadsheet:process')->everyFifteenMinutes();
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
         // $schedule->command('send:delay-notifications')->everyMinute();

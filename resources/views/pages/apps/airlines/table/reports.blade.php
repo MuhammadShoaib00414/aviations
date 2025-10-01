@@ -1,21 +1,21 @@
 <table class="table mt-4 align-middle tableStandard" id="report_table">
     <thead>
         <tr>
-            <th class="text-center px-3 align-middle">No.</th>
-            <th class="text-center px-3 align-middle">Airline</th>
-            <th class="text-center px-3 align-middle">IATA</th>
-            <th class="text-center px-3 align-middle">ICAO</th>
+            <th class="text-center px-3 align-middle text-nowrap">No.</th>
+            <th class="text-center px-3 align-middle text-nowrap">Airline</th>
+            <th class="text-center px-3 align-middle text-nowrap">IATA</th>
+            <th class="text-center px-3 align-middle text-nowrap">ICAO</th>
             @if($groupByAirport)
                 @foreach($headers as $header)
-                    <th class="text-center px-3 align-middle">{{ ($header == 'Total')?' ':$header }}</th>
+                    <th class="text-center px-3 align-middle text-nowrap">{{ ($header == 'Total')?' ':$header }}</th>
                 @endforeach
             @else
-                <th class="text-center px-3 align-middle">Total Flights</th>
+                <th class="text-center px-3 align-middle text-nowrap">Total Flights</th>
                 @foreach($headers as $header)
-                    <th class="text-center px-3 align-middle">{{ $header }}</th>
+                    <th class="text-center px-3 align-middle text-nowrap">{{ $header }}</th>
                 @endforeach
             @endif
-            
+
         </tr>
     </thead>
     <tbody>
@@ -30,12 +30,12 @@
             @if($groupByAirport)
                 @foreach ($headers as $header)
                     <td class="text-center">{!! $record[$header] ?? '0' !!}</td>
-                @endforeach     
+                @endforeach
             @else
                 <td class="text-center">{!! $record['flights_count'] !!}</td>
                 @foreach ($headers as $header)
                     <td class="text-center">{!! $record[$header] ?? '0' !!}</td>
-                @endforeach                     
+                @endforeach
             @endif
         </tr>
         @endforeach

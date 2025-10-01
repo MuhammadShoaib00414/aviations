@@ -127,6 +127,17 @@ span.label.bg-color-grayDark {
     padding: 0px 6px !important;
     border-radius: 5px;
 }
+.py-1.w-50px.label.text-center.bg-color-grayDark {
+    font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 16px;
+    margin: 2px;
+    color: white;
+    background: #6f6f6f;
+    padding: 0px 6px !important;
+    border-radius: 5px;
+}
 span.label.bg-color-red {
     font-size: 0.6rem;
     height: 20px;
@@ -271,7 +282,7 @@ tr.ops-body.odd {
 }
 .submitBtn {
     background-color: #3378b9 !important;
-    padding: calc(0.25rem + 1px) calc(0.5rem + 1px) !important;
+    padding: calc(0.25rem + 1px) calc(0.35rem + 1px) !important;
     height: 34px;
 }
 th.table-heading {
@@ -1507,4 +1518,10 @@ div.dataTables_wrapper .bottom .dataTables_length {
 }
 #ticketTable_wrapper .dataTables_length {
     padding-right: 0.75rem !important;
+}
+.whitespace-nowrap {
+    white-space: nowrap;
+}
+.text-ellipsis {
+    text-overflow: ellipsis;
 }
