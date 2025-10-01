@@ -66,7 +66,7 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Notes</th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="2">
-                    Last Update
+                    Updated
                 </th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
@@ -101,13 +101,13 @@
                 </th> --}}
                 <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13 py-0">Date
+                <th nowrap="nowrap" class="px-13 py-0">Time
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">Schedule
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13 py-0">Date
+                <th nowrap="nowrap" class="px-13 py-0">Time
                 </th>
             </tr>
         </thead>

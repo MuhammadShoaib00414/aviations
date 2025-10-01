@@ -1725,6 +1725,7 @@ div.timeline-frame div.day_off,
     background: rgb(240, 166, 64);
     padding: 0 !important;
     border-width: 0 !important;
+    padding-left: 8px !important;
 }
 
 div.timeline-frame div.reported_sick,

@@ -3,7 +3,7 @@
     {{-- Section 1: Licence Expiry --}}
     <div class="col-6">
         <h3 class="p-2 shadow-sm bg-light mb-5 d-flex justify-content-between">
-            Licence Expiry
+            License Expiry
             <button class="button ms-1 border-0 bg-transparent expand-toggle cursor-pointer"
                 onclick="toggleSection('LicenceExpiry')">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
