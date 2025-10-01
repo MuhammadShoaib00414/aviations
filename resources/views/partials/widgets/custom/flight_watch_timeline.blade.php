@@ -2125,7 +2125,7 @@
                         if (typeof renderFlasher === 'function') {
                             renderFlasher('success', 'Success', "A request has been generated to fetch data from AF.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from AF.", "");
+                            toastr.success("", "A request has been generated to fetch data from AOBT/AIBT.", "");
                         }
                     },
                     error: function(xhr, status, error) {
@@ -2150,7 +2150,7 @@
                         if (typeof renderFlasher === 'function') {
                             renderFlasher('success', 'Success', "A request has been generated to fetch data from RF.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from RF.", "");
+                            toastr.success("", "A request has been generated to fetch data from FLT INFO.", "");
                         }
                     },
                     error: function(xhr, status, error) {
