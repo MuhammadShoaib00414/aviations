@@ -1338,7 +1338,11 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::post('/admin/airline/{airlineId}/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
 
+            // Airline Schedule
             Route::get('/admin/airline-schedule', [AirlineController::class, 'airlineSchedule']);
+            Route::get('/schedule/{id}', [FlightScheduleController::class, 'deleteSchedule'])->name('schedule.destroy');
+            Route::get('/airline-schedule/bulk-delete', [FlightScheduleController::class, 'bulkScheduleDelete'])
+                ->name('airline.schedule.bulkDelete');
 
 
             Route::post('/admin/airline/delaycodes/update/{id}', [DelayCodeController::class, 'update'])->name('airline.delaycodes.update');
