@@ -226,7 +226,7 @@
                                 <th class="text-center align-middle text-nowrap px-5">Staff Count</th>
                                 <th class="text-center align-middle text-nowrap px-5">Sub Department</th>
                                 <th class="text-center align-middle text-nowrap px-5">Library</th>
-                                <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
+                                <th class="text-center align-middle text-nowrap px-5">Updated</th>
                                 <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
