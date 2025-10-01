@@ -187,10 +187,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Airline</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Service</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Note</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Start Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Start Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Release Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Release Time</th>
                 <th class="px-5 align-middle text-center" colspan="2">Created</th>
                 <th class="px-5 align-middle text-center" colspan="2">Updated</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Actions</th>

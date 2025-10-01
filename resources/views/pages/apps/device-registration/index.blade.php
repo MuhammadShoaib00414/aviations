@@ -111,7 +111,7 @@
                             </tr>
                             <tr>
                                 <th class="text-center align-middle px-5">By</th>
-                                <th class="text-center align-middle px-5">Datetime</th>
+                                <th class="text-center align-middle px-5">Time</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -173,7 +173,7 @@
                             </tr>
                             <tr>
                                 <th class="text-center align-middle px-5">By</th>
-                                <th class="text-center align-middle px-5">Datetime</th>
+                                <th class="text-center align-middle px-5">Time</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -237,7 +237,7 @@
                             </tr>
                             <tr>
                                 <th class="text-center align-middle px-5">By</th>
-                                <th class="text-center align-middle px-5">Datetime</th>
+                                <th class="text-center align-middle px-5">Time</th>
                             </tr>
                         </thead>
                         <tbody>

@@ -437,17 +437,17 @@
                                             <th class="px-5 align-middle" rowspan="2">Sector</th>
                                             <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Service Type</th>
                                             <th class="px-5 align-middle" rowspan="2">Type</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Time</th>
                                             <th class="px-5 align-middle" rowspan="2">Type</th>
-                                            <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Date Time</th>
+                                            <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Time</th>
                                             <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
                                             <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
                                             <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
                                             <th class="px-5 align-middle" rowspan="2">Department</th>
                                             <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
                                             <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time
+                                            <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Time
                                             </th>
                                             <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Total Duration</th>
                                         </tr>

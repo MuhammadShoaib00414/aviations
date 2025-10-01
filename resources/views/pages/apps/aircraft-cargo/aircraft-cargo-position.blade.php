@@ -144,18 +144,16 @@
         .uld-box>div {
             position: relative;
             z-index: 1;
-            /* background: rgba(255, 255, 255, 0.9); */
             padding: 2px;
             border-radius: 2px;
             margin: 1px;
             color: #333 !important;
-            /* Force dark text for readability */
         }
 
         /* Split L/R box */
         .split-box {
             height: 170px;
-            width: 130px;
+            width: 80px;
             border: 1px solid #000;
             display: flex;
             flex-direction: column;
@@ -183,12 +181,10 @@
         .split-half>* {
             position: relative;
             z-index: 1;
-            /* background: rgba(255, 255, 255, 0.9); */
             padding: 1px;
             border-radius: 2px;
             margin: 1px;
             color: #333 !important;
-            /* Force dark text for readability */
         }
 
         .split-half:last-child {
@@ -216,14 +212,14 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="card">
-                <div class="card-header">
+                <div class="card-header p-4">
                     <h3 class="card-title">Select Flight for Current Month</h3>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label for="flightSelect" class="form-label">Available Flights</label>
-                            <select id="flightSelect" class="form-select" style="width: 100%;">
+                            <select id="flightSelect" class="input rounded h-25px">
                                 <option value="">Select Flight</option>
                                 @foreach ($flights as $flight)
                                     @php
@@ -235,12 +231,13 @@
                                             '%s - %s (%s)',
                                             $flight->flight_info,
                                             $flight->flight_datetime
-                                            ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i')
-                                            : 'N/A',
+                                                ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i')
+                                                : 'N/A',
                                             $messageTypes ?: 'N/A',
                                         );
                                     @endphp
-                                    <option value="{{ $flight->id }}" {{ request('flight_id') == $flight->id ? 'selected' : '' }}>
+                                    <option value="{{ $flight->id }}"
+                                        {{ request('flight_id') == $flight->id ? 'selected' : '' }}>
                                         {{ $displayName }}
                                     </option>
                                 @endforeach
@@ -258,228 +255,237 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-12">
-            <div id="mainLoader" class="d-none text-center py-5">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="mt-3">Loading cargo visualization...</p>
-            </div>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div id="mainLoader" class="d-none text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-3">Loading cargo visualization...</p>
+                            </div>
 
-            @if (empty($flight_data['cpm']))
-                <div id="noFlightMessage" class="alert alert-info text-center">
-                    <h4>No Flight Selected</h4>
-                    <p>Please select a flight from the dropdown above to view the cargo visualization.</p>
-                </div>
-            @else
-                <div class="table-responsive">
+                            @if (empty($flight_data['cpm']))
+                                <div id="noFlightMessage" class="alert alert-info text-center">
+                                    <h4>No Flight Selected</h4>
+                                    <p>Please select a flight from the dropdown above to view the cargo visualization.
+                                    </p>
+                                </div>
+                            @else
+                                <div class="table-responsive">
+                                    <table class="table table-borderless">
 
-                    <table class="table table-borderless">
+                                        {{-- CPT headers --}}
+                                        <tr>
+                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                                @php
+                                                    $colspan_stats = $cpt['uld_count'];
+                                                    // Set fixed column counts for alignment
+                                                @endphp
+                                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-25"
+                                                    colspan="{{ $colspan_stats }}">
+                                                    {{ $cptKey }}
+                                                </td>
+                                            @endforeach
+                                        </tr>
 
-                        {{-- CPT headers --}}
-                        <tr>
-                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
-                                @php
-                                    $colspan_stats = $cpt['uld_count'];
-                                    // Set fixed column counts for alignment
-                                @endphp
-                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-25"
-                                    colspan="{{ $colspan_stats }}">
-                                    {{ $cptKey }}
-                                </td>
-                            @endforeach
-                        </tr>
+                                        {{-- Stats row --}}
+                                        <tr>
+                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                                @php
+                                                    $colspan_stats = $cpt['uld_count'];
+                                                    // Match colspans for stats row
+                                                @endphp
+                                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-25"
+                                                    colspan="{{ $colspan_stats }}">
+                                                    <p>Weight (KGs)</p>
+                                                    <p>CPM: {{ $cpt['CPM'] }}</p>
+                                                    <p>LDM: 0 </p>
+                                                </td>
+                                            @endforeach
+                                        </tr>
 
-                        {{-- Stats row --}}
-                        <tr>
-                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
-                                @php
-                                    $colspan_stats = $cpt['uld_count'];
-                                    // Match colspans for stats row
-                                @endphp
-                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-25"
-                                    colspan="{{ $colspan_stats }}">
-                                    <p>Weight (KGs)</p>
-                                    <p>CPM: {{ $cpt['CPM'] }}</p>
-                                    <p>LDM: 0 </p>
-                                </td>
-                            @endforeach
-                        </tr>
+                                        {{-- ULD positions --}}
+                                        <tr>
+                                            <td><img src="{{ asset(path: 'storage/uploads/sample/tail.png') }}"></td>
+                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                                @php $rendered = []; @endphp
 
-                        {{-- ULD positions --}}
-                        <tr>
-                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
-                                @php $rendered = []; @endphp
-
-                                @foreach ($cpt['ulds'] as $uld)
-                                    @if (in_array($uld['position'], $rendered))
-                                        @continue
-                                    @endif
-
-                                    @php
-                                        $pos = $uld['position'];
-                                        $pairPos = null;
-
-                                        if (Str::endsWith($pos, 'L')) {
-                                            $pairPos = Str::replaceLast('L', 'R', $pos);
-                                        } elseif (Str::endsWith($pos, 'R')) {
-                                            $pairPos = Str::replaceLast('R', 'L', $pos);
-                                        }
-
-                                        $pairUld = $pairPos
-                                            ? collect($cpt['ulds'])->firstWhere('position', $pairPos)
-                                            : null;
-                                        $isPair = $pairUld !== null;
-
-                                        $rendered[] = $pos;
-                                        if ($isPair) {
-                                            $rendered[] = $pairPos;
-                                        }
-
-                                        // Color and fill logic
-                                        $getColorAndFill = function ($u) {
-                                            if (!$u) {
-                                                return ['color' => 'gray', 'fill' => 'fill-full'];
-                                            }
-
-                                            if ($u['type'] === 'bulk') {
-                                                return ['color' => 'caramel', 'fill' => 'fill-full'];
-                                            }
-
-                                            $compartment = $u['compartment'] ?? '';
-                                            $color = 'gray';
-                                            $fill = 'fill-full';
-
-                                            // Determine color based on compartment
-                                            if ($compartment === 'C') {
-                                                $color = 'blue';
-                                            } elseif (Str::startsWith($compartment, 'BT')) {
-                                                $color = 'purple'; // BT compartments are purple/pink in the image
-                                            } elseif (
-                                                Str::startsWith($compartment, 'BY') ||
-                                                Str::startsWith($compartment, 'BU') ||
-                                                Str::startsWith($compartment, 'BB')
-                                            ) {
-                                                $color = 'green'; // BY/BU compartments are green
-                                            } elseif ($compartment === 'D' || $compartment === 'X') {
-                                                $color = 'gray';
-                                            }
-
-                                            // Special logic for BT*, BU*, BY* , BB* based on number rules
-                                            if (preg_match('/^([A-Z]+)(\d+)$/', $compartment, $matches)) {
-                                                $prefix = $matches[1];
-
-                                                $number = (int) $matches[2];
-
-                                                // Apply fill logic based on number for BT, BU, and BY compartments
-                                                if (in_array($prefix, ['BT', 'BU', 'BY', 'BB'])) {
-                                                    if ($number === 0) {
-                                                        $fill = 'fill-full'; // fully filled
-                                                    } elseif ($number === 1) {
-                                                        $fill = 'fill-half-bottom'; //  filled
-                                                    } elseif ($number === 2) {
-                                                        $fill = 'fill-half'; // half filled
-                                                    } elseif ($number === 3) {
-                                                        $fill = 'fill-quarter'; // quarter filled
-                                                    } else {
-                                                        $fill = 'fill-full'; // default full
-                                                    }
-                                                } else {
-                                                    $fill = 'fill-full'; // default for other prefixes
-                                                }
-                                            } else {
-                                                // If no number (like "X") or other cases, always full
-                                                $fill = 'fill-full';
-                                            }
-
-                                            // Debug output (remove in production)
-                                            // echo "<!-- Debug: Compartment: {$compartment}, Color: {$color}, Fill: {$fill} -->";
-
-                                            return ['color' => $color, 'fill' => $fill];
-                                        };
-
-                                    @endphp
-
-                                    {{-- Render split L/R --}}
-                                    @if ($isPair && Str::endsWith($pos, 'L'))
-                                        @php
-                                            $leftStyle = $getColorAndFill($uld);
-                                            $rightStyle = $getColorAndFill($pairUld);
-                                        @endphp
-                                        <td>
-                                            <div class="split-box">
-
-                                                <div class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
-                                                    <small class="fw-bold">{{ $uld['position'] }}</small>
-                                                    <span>{{ $uld['container'] ?? '-' }}</span>
-                                                    <span>
-                                                        @if (empty($uld['weight_kgs']))
-                                                            N
-                                                        @else
-                                                            {{ $uld['weight_kgs'] }} KGs
-                                                        @endif
-                                                    </span>
-                                                    <small>{{ $uld['compartment'] ?? '' }}</small>
-                                                </div>
-                                                <div class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
-                                                    <small class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
-                                                    <span>{{ $pairUld['container'] ?? '-' }}</span>
-                                                    <span>
-                                                        @if (empty($uld['weight_kgs']))
-                                                            N
-                                                        @else
-                                                            {{ $uld['weight_kgs'] }} KGs
-                                                        @endif
-                                                    </span>
-                                                    <small>{{ $pairUld['compartment'] ?? '' }}</small>
-                                                </div>
-                                            </div>
-                                        </td>
-                                    @elseif(!$isPair)
-                                        {{-- Normal ULD box --}}
-                                        @php
-                                            $style = $getColorAndFill($uld);
-                                        @endphp
-                                        <td>
-                                            <div class="uld-box {{ $style['fill'] }} {{ $style['color'] }}">
-                                                <div><strong>{{ $uld['position'] }}</strong></div>
-                                                <div class="text-center">
-                                                    {{ $uld['container'] ?? '-' }}<br>
-                                                    @if (empty($uld['weight_kgs']))
-                                                        N
-                                                    @else
-                                                        {{ $uld['weight_kgs'] }} KGs
+                                                @foreach ($cpt['ulds'] as $uld)
+                                                    @if (in_array($uld['position'], $rendered))
+                                                        @continue
                                                     @endif
 
+                                                    @php
+                                                        $pos = $uld['position'];
+                                                        $pairPos = null;
 
-                                                </div>
-                                                <div class="text-end"><small>{{ $uld['compartment'] }}</small></div>
-                                            </div>
-                                        </td>
-                                    @endif
-                                @endforeach
-                            @endforeach
-                        </tr>
+                                                        if (Str::endsWith($pos, 'L')) {
+                                                            $pairPos = Str::replaceLast('L', 'R', $pos);
+                                                        } elseif (Str::endsWith($pos, 'R')) {
+                                                            $pairPos = Str::replaceLast('R', 'L', $pos);
+                                                        }
+
+                                                        $pairUld = $pairPos
+                                                            ? collect($cpt['ulds'])->firstWhere('position', $pairPos)
+                                                            : null;
+                                                        $isPair = $pairUld !== null;
+
+                                                        $rendered[] = $pos;
+                                                        if ($isPair) {
+                                                            $rendered[] = $pairPos;
+                                                        }
+
+                                                        // Color and fill logic
+                                                        $getColorAndFill = function ($u) {
+                                                            if (!$u) {
+                                                                return ['color' => 'gray', 'fill' => 'fill-full'];
+                                                            }
+
+                                                            if ($u['type'] === 'bulk') {
+                                                                return ['color' => 'caramel', 'fill' => 'fill-full'];
+                                                            }
+
+                                                            $compartment = $u['compartment'] ?? '';
+                                                            $color = 'gray';
+                                                            $fill = 'fill-full';
+
+                                                            // Determine color based on compartment
+                                                            if ($compartment === 'C') {
+                                                                $color = 'blue';
+                                                            } elseif (Str::startsWith($compartment, 'BT')) {
+                                                                $color = 'purple'; // BT compartments are purple/pink in the image
+                                                            } elseif (
+                                                                Str::startsWith($compartment, 'BY') ||
+                                                                Str::startsWith($compartment, 'BU') ||
+                                                                Str::startsWith($compartment, 'BB')
+                                                            ) {
+                                                                $color = 'green'; // BY/BU compartments are green
+                                                            } elseif ($compartment === 'D' || $compartment === 'X') {
+                                                                $color = 'gray';
+                                                            }
+
+                                                            // Special logic for BT*, BU*, BY* , BB* based on number rules
+                                                            if (
+                                                                preg_match('/^([A-Z]+)(\d+)$/', $compartment, $matches)
+                                                            ) {
+                                                                $prefix = $matches[1];
+
+                                                                $number = (int) $matches[2];
+
+                                                                // Apply fill logic based on number for BT, BU, and BY compartments
+                                                                if (in_array($prefix, ['BT', 'BU', 'BY', 'BB'])) {
+                                                                    if ($number === 0) {
+                                                                        $fill = 'fill-full'; // fully filled
+                                                                    } elseif ($number === 1) {
+                                                                        $fill = 'fill-half-bottom'; //  filled
+                                                                    } elseif ($number === 2) {
+                                                                        $fill = 'fill-half'; // half filled
+                                                                    } elseif ($number === 3) {
+                                                                        $fill = 'fill-quarter'; // quarter filled
+                                                                    } else {
+                                                                        $fill = 'fill-full'; // default full
+                                                                    }
+                                                                } else {
+                                                                    $fill = 'fill-full'; // default for other prefixes
+                                                                }
+                                                            } else {
+                                                                // If no number (like "X") or other cases, always full
+                                                                $fill = 'fill-full';
+                                                            }
+
+                                                            // Debug output (remove in production)
+                                                            // echo "<!-- Debug: Compartment: {$compartment}, Color: {$color}, Fill: {$fill} -->";
+
+                                                            return ['color' => $color, 'fill' => $fill];
+                                                        };
+
+                                                    @endphp
+
+                                                    {{-- Render split L/R --}}
+                                                    @if ($isPair && Str::endsWith($pos, 'L'))
+                                                        @php
+                                                            $leftStyle = $getColorAndFill($uld);
+                                                            $rightStyle = $getColorAndFill($pairUld);
+                                                        @endphp
+                                                        <td>
+                                                            <div class="split-box">
+
+                                                                <div
+                                                                    class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
+                                                                    <small
+                                                                        class="fw-bold">{{ $uld['position'] }}</small>
+                                                                    <span>{{ $uld['container'] ?? '-' }}</span>
+                                                                    <span>
+                                                                        @if (empty($uld['weight_kgs']))
+                                                                            N
+                                                                        @else
+                                                                            {{ $uld['weight_kgs'] }} KGs
+                                                                        @endif
+                                                                    </span>
+                                                                    <small>{{ $uld['compartment'] ?? '' }}</small>
+                                                                </div>
+                                                                <div
+                                                                    class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
+                                                                    <small
+                                                                        class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
+                                                                    <span>{{ $pairUld['container'] ?? '-' }}</span>
+                                                                    <span>
+                                                                        @if (empty($uld['weight_kgs']))
+                                                                            N
+                                                                        @else
+                                                                            {{ $uld['weight_kgs'] }} KGs
+                                                                        @endif
+                                                                    </span>
+                                                                    <small>{{ $pairUld['compartment'] ?? '' }}</small>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    @elseif(!$isPair)
+                                                        {{-- Normal ULD box --}}
+                                                        @php
+                                                            $style = $getColorAndFill($uld);
+                                                        @endphp
+                                                        <td>
+                                                            <div
+                                                                class="uld-box {{ $style['fill'] }} {{ $style['color'] }}">
+                                                                <div><strong>{{ $uld['position'] }}</strong></div>
+                                                                <div class="text-center">
+                                                                    {{ $uld['container'] ?? '-' }}<br>
+                                                                    @if (empty($uld['weight_kgs']))
+                                                                        N
+                                                                    @else
+                                                                        {{ $uld['weight_kgs'] }} KGs
+                                                                    @endif
 
 
-                    </table>
+                                                                </div>
+                                                                <div class="text-end">
+                                                                    <small>{{ $uld['compartment'] }}</small>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    @endif
+                                                @endforeach
+                                            @endforeach
+                                            <td><img src="{{ asset(path: 'storage/uploads/sample/nose.png') }}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 
     <div class="row mt-4">
         <div class="col-12">
             <div class="card">
-                <div class="card-header">
+                <div class="card-header p-4">
                     <h5 class="card-title">Cargo Type Legend</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4">
                     <div class="row">
                         <div class="col-md-2 mb-2">
                             <div class="d-flex align-items-center">
@@ -531,7 +537,7 @@
             <p class="mt-3">Loading cargo visualization...</p>
         </div>
         <div class="card-body p-4">
-            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner me-3" role="presentation">
                     <a role="tab" aria-selected="true" href="#List" data-bs-toggle="tab"
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-3 text-dark rounded border-0 active"
@@ -558,9 +564,11 @@
                 </li>
             </ul>
             <div class="tab-content mt-4">
-                <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active" id="List" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="">
+                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
+                            id="">
                             <thead class="text-center h-20px">
                                 <tr>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
@@ -583,8 +591,8 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if($cpm_data && $cpm_data->details)
-                                    @foreach($cpm_data->details as $index => $detail)
+                                @if ($cpm_data && $cpm_data->details)
+                                    @foreach ($cpm_data->details as $index => $detail)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>✅</td>
@@ -598,13 +606,14 @@
                                             <td>{{ $detail->weight ?? 0 }}</td>
                                             <td>{{ $detail->remarks ?? '-' }}</td>
                                             <td> -
-                                            <!-- {{ $detail->is_bulk ? 'Bulk' : 'ULD' }} -->
-                                        </td>
+                                                <!-- {{ $detail->is_bulk ? 'Bulk' : 'ULD' }} -->
+                                            </td>
                                         </tr>
                                     @endforeach
                                 @else
                                     <tr>
-                                        <td colspan="12" class="text-center">No CPM data available for this flight</td>
+                                        <td colspan="12" class="text-center">No CPM data available for this flight
+                                        </td>
                                     </tr>
                                 @endif
                             </tbody>
@@ -612,9 +621,9 @@
                     </div>
                 </div>
                 <div class="tab-pane fade" id="CPM" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    @if($cpm_data)
+                    @if ($cpm_data)
                         <div class="row">
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <h5>CPM Message Details</h5>
                                 <div class="table-responsive">
                                     <table class="table table-bordered">
@@ -644,12 +653,12 @@
                                         </tr>
                                     </table>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
+                            </div> --}}
+                            <div class="col-md-12">
                                 <h5>Raw CPM Message</h5>
                                 <div class="bg-light p-3 rounded"
                                     style="font-family: monospace; white-space: pre-wrap; max-height: 400px; overflow-y: auto;">
-                                    @if($cpm_data->flight && $cpm_data->flight->messages->where('message_type', 'CPM')->first())
+                                    @if ($cpm_data->flight && $cpm_data->flight->messages->where('message_type', 'CPM')->first())
                                         {{ $cpm_data->flight->messages->where('message_type', 'CPM')->first()->message }}
                                     @else
                                         CPM message content not available
@@ -696,7 +705,7 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Initialize Select2
             $('#flightSelect').select2({
                 theme: 'bootstrap-5',
@@ -713,7 +722,7 @@
             // Flight data from backend
             const flightsData = {!! json_encode($flights) !!};
 
-            $('#flightSelect').on('change', function () {
+            $('#flightSelect').on('change', function() {
                 const selectedFlightId = this.value;
 
                 if (!selectedFlightId) {
@@ -763,7 +772,8 @@
                 if (selectedFlight) {
                     // Reload page with selected flight data after showing loader
                     setTimeout(() => {
-                        window.location.href = window.location.pathname + '?flight_id=' + selectedFlightId;
+                        window.location.href = window.location.pathname + '?flight_id=' +
+                            selectedFlightId;
                     }, 1000);
                 } else {
                     // Hide loader and show error

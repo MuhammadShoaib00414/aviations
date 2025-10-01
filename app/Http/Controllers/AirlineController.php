@@ -2624,47 +2624,6 @@ class AirlineController extends Controller
                                 $weekNumber++;
                             }
 
-                            /*foreach ($selectedYears as $year) {
-                                foreach ($selectedMonths as $month) {
-                                    $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
-                                    $firstDayOfMonth = Carbon::create($year, $month, 1);
-                                    $weeksInMonth = ceil(($daysInMonth + $firstDayOfMonth->dayOfWeek) / 7);
-
-                                    for ($week = 1; $week <= $weeksInMonth; $week++) {
-                                        $key = "week_{$month}_{$week}_{$year}";
-
-                                        $startOfWeek = $firstDayOfMonth->copy()->addWeeks($week - 1)->startOfWeek();
-                                        $endOfWeek = $startOfWeek->copy()->endOfWeek();
-
-                                        $startOfWeek = max($startOfWeek, $dateFrom); // Apply date_from constraint
-                                        $endOfWeek = min($endOfWeek, $dateTo); // Apply date_to constraint
-
-                                        $count = $airline->flights()
-                                            ->where(function ($query) use ($airport, $request) {
-                                                if ($request->get('type') === 'Departure') {
-                                                    $query->where('departure_airport_id', $airport->id);
-                                                } elseif ($request->get('type') === 'Arrival') {
-                                                    $query->where('arrival_airport_id', $airport->id);
-                                                } else {
-                                                    $query->where(function ($q) use ($airport) {
-                                                        $q->where('departure_airport_id', $airport->id)
-                                                            ->orWhere('arrival_airport_id', $airport->id);
-                                                    });
-                                                }
-                                            })
-                                            ->whereBetween('scheduled_arrival_time', [$startOfWeek, $endOfWeek])
-                                            ->where('status', 'Active')
-                                            ->whereNotNull('airline_id')
-                                            ->whereNull('deleted_at')
-                                            ->count();
-
-                                        $airportRow[$key] = $count;
-                                        $airportRow['flights_count'] += $count;
-                                        $totalFlightCount[$key] = ($totalFlightCount[$key] ?? 0) + $count;
-                                        $grandTotal[$key] += $count;
-                                    }
-                                }
-                            }*/
 
                             if ($airportRow['flights_count'] > 0) {
                                 $weeklyData[] = $airportRow;
@@ -4899,7 +4858,10 @@ $limitedFlights = $flights->take(10);
     {
 //        dd("here");
 
-            $query = ImportFlightScheduleDetail::with('Origin','Destination','aircraft','AircraftType')->where('airline_id', $request->airline_id)->orderBy('id', 'desc');
+            $query = ImportFlightScheduleDetail::with('Origin','Destination','aircraft','AircraftType')
+                ->where('airline_id', $request->airline_id)
+                ->where('deleted_at', null)
+                ->orderBy('id', 'desc');
 
             return DataTables::of($query)
                 ->addColumn('sel', function ($row) {
@@ -4911,7 +4873,9 @@ $limitedFlights = $flights->take(10);
                             <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
 
                             <button class="deleteBtn w-125px">Delete Flight</button>
-                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
+                             <button class="editBtn delScheduleBtn rounded-end w-125px" data-id="'.$row->id.'">
+                                Delete Schedule
+                            </button>
                         </div>';
 
                     //                    $actions = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
@@ -4930,12 +4894,6 @@ $limitedFlights = $flights->take(10);
                     return $actions;
                 })
                 ->addColumn('flight_number', function ($row) {
-                    /*$flight_number    =   "";
-                    if (!empty($row->Flight)) {
-                        $flight_number  =   $row->Flight->flight_info;
-                    } else {
-                        $flight_number  =   "-";
-                    }*/
                     return $row->flight_info;
                 })
                 ->addColumn('from_date', function ($row) {
