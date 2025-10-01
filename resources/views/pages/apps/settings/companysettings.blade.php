@@ -140,12 +140,12 @@
         <h3 class="mt-3 mb-0 ms-2">Auto Day Off Setting</h3>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px" for="min_work_day">Minimum Work Day</label>
-            <input class="input rounded h-25px w-200px" type="number" id="min_work_day" name="min_work_day"
+            <input class="input rounded h-25px w-175px" type="number" id="min_work_day" name="min_work_day"
                 value="{{ $dayOffSetting?->min_work_days }}">
         </div>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px" for="max_work_day">Maximum Work Day</label>
-            <input class="input rounded h-25px w-200px" type="number" id="max_work_day" name="max_work_day"
+            <input class="input rounded h-25px w-175px" type="number" id="max_work_day" name="max_work_day"
                 value="{{ $dayOffSetting?->max_work_days }}">
         </div>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
@@ -167,9 +167,9 @@
         </div>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px">Off Day Cycle Pattern</label>
-            <input class="input rounded h-25px w-200px" type="number" id="first_week_days" name="first_week_days"
+            <input class="input rounded h-25px w-80px me-3 ms-n1" type="number" id="first_week_days" name="first_week_days"
                 value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[0] ?? '' : '' }}">
-            <input class="input rounded h-25px w-200px" type="number" id="second_week_days" name="second_week_days"
+            <input class="input rounded h-25px w-80px" type="number" id="second_week_days" name="second_week_days"
                 value="{{ isset($dayOffSetting->off_cycle_pattern) ? $dayOffSetting->off_cycle_pattern[1] ?? '' : '' }}">
         </div>
         <div class="col">
