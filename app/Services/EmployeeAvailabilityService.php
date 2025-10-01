@@ -7,11 +7,12 @@ use Carbon\CarbonPeriod;
 use App\Models\HRM\StaffSequence;
 use App\Models\EmployeeAvailability;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
 
 class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id, $department)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -97,7 +98,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id,$department)
+    private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id, $department)
     {
         return [
             'start_date' => [
@@ -136,7 +137,7 @@ class EmployeeAvailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id,$department)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $airport_id, $department)
     {
         $jsonData = [];
         // $is_unassigned = true;
@@ -218,21 +219,21 @@ class EmployeeAvailabilityService
         $department
     ) {
         $jsonData = [];
-    
+
         $period = CarbonPeriod::create($startDate, $endDate);
-    
+
         foreach ($period as $date) {
             $availability = EmployeeAvailability::where('employee_id', $employee->id)
                 ->whereDate('date', $date->toDateString())
                 ->where('status', 'off')
                 ->first();
-    
+
             if ($availability) {
                 $na_start = $date->copy()->setTime(0, 0, 0);
                 $na_end   = $date->copy()->setTime(23, 59, 59);
-    
+
                 $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-    
+
                 $jsonData[] = [
                     'start_date' => [
                         (string) $na_start->year,
@@ -253,15 +254,15 @@ class EmployeeAvailabilityService
                     "group" => " <span class='tooltip-wrapper' tabindex='0'>
                         <a {$group} class='color-green' target='_blank'
                             href='" . route('hr.profile.user', [
-                                "id" => Crypt::encrypt($employeeId),
-                                "source" => 'service_tab'
-                            ]) . "'>
+                        "id" => Crypt::encrypt($employeeId),
+                        "source" => 'service_tab'
+                    ]) . "'>
                             <span>{$employee_name}</span>
                             <a class='view-trigger' target='_blank'
                                 href='" . route('hr.profile.user', [
-                                    "id" => Crypt::encrypt($employeeId),
-                                    "source" => 'service_tab'
-                                ]) . "'>
+                        "id" => Crypt::encrypt($employeeId),
+                        "source" => 'service_tab'
+                    ]) . "'>
                                 <i class='fa fa-user'></i>
                             </a>
                             <button data-id='{$employee->id}' data-airport_id='{$airport_id}'
@@ -284,11 +285,11 @@ class EmployeeAvailabilityService
                                     </div>
                                 </div>"
                 ];
-    
+
                 $is_unassigned = false;
             }
         }
-    
+
         return [$jsonData, $is_unassigned];
     }
 
@@ -466,38 +467,43 @@ class EmployeeAvailabilityService
         $jsonData = [];
         // $is_unassigned = true;
 
-        if ($employee->offDays && !empty($employee->offDays->off_days)) {
-            $offDays = $employee->offDays->off_days;
+        $period = CarbonPeriod::create($startDate, $endDate);
+        foreach ($period as $date) {
+            $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
-            $period = CarbonPeriod::create($startDate, $endDate);
-            foreach ($period as $date) {
-                $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+            $isDayOff  = EmployeeAvailability::where('employee_id', $employee->id)
+                ->whereDate('date', $date->toDateString())
+                ->where('status', 'off')
+                ->first();
+            Log::info($employee_name);     
+            Log::info($isDayOff);
 
-                if (in_array($date->format('l'), $offDays)) {
-                    $na_start = $date->copy()->setTime(0, 0, 0);
-                    $na_end = $date->copy()->setTime(23, 59, 59);
 
-                    $jsonData[] = [
-                        'start_date' => [
-                            (string)$na_start->year,
-                            $na_start->month - 1,
-                            (string)$na_start->day,
-                            (string)$na_start->hour,
-                            $na_start->minute,
-                            0
-                        ],
-                        'end_date' => [
-                            (string)$na_end->year,
-                            $na_end->month - 1,
-                            (string)$na_end->day,
-                            (string)$na_end->hour,
-                            $na_end->minute,
-                            0
-                        ],
-                        "group" => "<a {$group} class='color-green' target='_blank' href="
-                            . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-                        'className' => "day_off",
-                        'content' => "<div id='employee-{$employee->id}' data-item='employee' 
+            if ($isDayOff) {
+                $na_start = $date->copy()->setTime(0, 0, 0);
+                $na_end = $date->copy()->setTime(23, 59, 59);
+
+                $jsonData[] = [
+                    'start_date' => [
+                        (string)$na_start->year,
+                        $na_start->month - 1,
+                        (string)$na_start->day,
+                        (string)$na_start->hour,
+                        $na_start->minute,
+                        0
+                    ],
+                    'end_date' => [
+                        (string)$na_end->year,
+                        $na_end->month - 1,
+                        (string)$na_end->day,
+                        (string)$na_end->hour,
+                        $na_end->minute,
+                        0
+                    ],
+                    "group" => "<a {$group} class='color-green' target='_blank' href="
+                        . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                    'className' => "day_off",
+                    'content' => "<div id='employee-{$employee->id}' data-item='employee' 
                                     data-location='{$airport_name}' data-department_id='{$department_id}' 
                                     data-name='{$employee_name}' data-leave='OFF DAY' 
                                     data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
@@ -506,9 +512,8 @@ class EmployeeAvailabilityService
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
                                 </div>"
-                    ];
-                    $is_unassigned = false;
-                }
+                ];
+                $is_unassigned = false;
             }
         }
 
