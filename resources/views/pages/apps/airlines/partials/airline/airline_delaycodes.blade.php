@@ -522,7 +522,8 @@
                                     },
                                     type: "GET",
                                 },
-                                columns: [{
+                                columns: [
+                                    {
                                         data: 'sel',
                                         name: 'sel',
                                         orderable: false,

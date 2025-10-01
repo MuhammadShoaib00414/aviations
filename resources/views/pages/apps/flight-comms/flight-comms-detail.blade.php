@@ -48,7 +48,8 @@
             $time_label_color = 'yellowBtn';
         } elseif (!empty($std)) {
             $time_label = 'STA';
-            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time'])
+                ->format('d H:i');
         }
     }
 

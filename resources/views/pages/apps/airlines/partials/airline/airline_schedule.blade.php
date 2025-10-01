@@ -1,13 +1,13 @@
 <div class="row">
     @can('Airline Detail Flight Schedule')
         @if ($mode === 'edit')
-            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
-                        data-target="#editflightnumbermodal">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Flight No.
-                </button>
-            </div>
+{{--            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">--}}
+{{--                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"--}}
+{{--                        data-target="#editflightnumbermodal">--}}
+{{--                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>--}}
+{{--                    Add New Flight No.--}}
+{{--                </button>--}}
+{{--            </div>--}}
         @endif
     @endCan
     <div class="col mt-1 m-t-1">
@@ -45,11 +45,12 @@
             <div class="w-100 d-flex ">
                 <div class="col-sm-1 w-90px ps-1 d-flex">
                     <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live"
-                           type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                    <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+                           type="checkbox" id="selectAllScheduleCheckbox" aria-label="Select All">
+                    <label class="mt-6" for="selectAllScheduleCheckbox">Select All</label>
+
                 </div>
                 <div class="col-sm-4 ps-1 mt-4">
-                    <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected scheduled flight</button>
+                    <button type="button" id="deleteScheduleButton" class="deleteBtn rounded fs-7 py-1">Delete selected scheduled flight</button>
                 </div>
             </div>
         </div>
@@ -161,6 +162,9 @@
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
+                fixedColumns: {
+                    leftColumns: 5
+                },
                 reportName: "Active Flight Schedule",
                 info: true,
                 language: {
@@ -175,12 +179,16 @@
                         airline_id: airlineId,
                     },
                 },
-                columns: [{
-                    data: 'sel',
-                    searchable: false,
-                    sortable: false,
-                    class: 'fw-bold'
-                },
+                columns: [
+                    {
+                        data: 'sel',
+                        name: 'sel',
+                        orderable: false,
+                        searchable: false,
+                        className: 'text-center',
+                        render: function(data, type, full, meta)
+                            { return '<input type="checkbox" class="select-checkbox scheduleSelect" data-id="' + data + ''; }
+                    },
                     {
                         data: 'DT_RowIndex',
                         searchable: false,
@@ -263,181 +271,7 @@
             });
         }
 
-
-
-        function initializeFlightNumberDataTable() {
-            if ($.fn.DataTable.isDataTable('#kt_table_flights_schedules')) {
-                $('#kt_table_flights_schedules').DataTable().destroy();
-            }
-            let FlightType = $('#flight_filter_field').val();
-
-            scheduleTable = $('#kt_table_flights_schedules').DataTable({
-                fixedColumns: {
-                    leftColumns: 3
-                },
-                processing: true,
-                serverSide: true,
-                searching: true,
-                enableExport: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_flightNum').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
-                dom: 'lfrtip',
-                info: true,
-                language: {
-                    info: "Showing _START_ to _END_ of _TOTAL_ Flights",
-                    infoEmpty: "No Flights Available",
-                    infoFiltered: "(filtered from _MAX_ total flights)"
-                },
-                buttons: [{
-                    extend: 'excelHtml5',
-                    title: () => "Flight-Number",
-                    filename: 'Flight-Number_' + new Date().toISOString().slice(0, 10),
-                    exportOptions: {
-                        columns: ':visible' // Export only visible columns
-                    }
-                },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Flight-Number"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Flight-Number",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
-                fixedHeader: true,
-                scrollX: true,
-                ajax: {
-                    url: "{{ url('/admin/airline-schedule') }}",
-                    data: {
-                        airline_id: airlineId,
-                    },
-                    data1: function(d) {
-                        d.airline_id = airlineId;
-
-                    },
-                    type: "GET",
-                },
-                columns: [
-
-                    {
-                        data: 'sel',
-                        class: 'w-1',
-                        searchable: false,
-                        sortable: false
-                    },
-                    {
-                        data: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false,
-                    },
-                    // {
-                    //     data: 'airline_name',
-                    //     class: 'text-nowrap'
-                    // },
-                    {
-                        data: 'flight_info',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'flight_type',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'call_sign',
-                        class: 'text-nowrap'
-                    },
-                    {
-
-                        data: 'departure_airport',
-                        class: 'text-nowrap text-start'
-                    },
-                    {
-                        data: 'arrival_airport',
-                        class: 'text-nowrap text-start'
-                    },
-                    {
-                        data: 'bound',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'duration',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'distance',
-                        class: 'text-nowrap'
-                    },
-                        @if ($mode == 'edit')
-                    {
-                        data: 'actions',
-                        class: 'text-nowrap'
-                    }
-                        @elseif ($mode == 'view') {
-                        data: 'actions',
-                        visible: false
-                    }
-                    @endif
-
-                ],
-                "order": [],
-                "columnDefs": [{
-                    "orderable": true, // Columns sortable hain
-                    "sorting": false, // Initial state me sorting off
-                }],
-            });
-
-            // Export to CSV
-            $('.exportCsvFlight').on('click', function() {
-                scheduleTable.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
-
-            // Export to Excel
-            $('.exportExcelFlight').on('click', function() {
-                scheduleTable.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
-
-            // Export to PDF
-            $('.exportPdfFlight').on('click', function() {
-                scheduleTable.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
-
-            // Trigger Copy to Clipboard
-            $('.copyToClipboardFlight').on('click', function() {
-                scheduleTable.button('.buttons-copy').trigger();
-            });
-        }
-
+        // Edit Flight Schedule
         $(document).on('click','.editSchedule',function(){
             var id = $(this).attr('data-id');
             $.ajax({
@@ -451,6 +285,80 @@
                 }
             });
         });
+
+      // Delete  Flight Schedule
+
+        $(document).on('click', '.delScheduleBtn', function() {
+            let id = $(this).data('id');
+
+            if (confirm("Are you sure you want to delete this schedule?")) {
+                $.ajax({
+                    url: '/schedule/' + id,
+                    type: 'GET',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        if (data.success) {
+                            $('#kt_table_handling_active_flights_schedules').DataTable().ajax.reload();
+                            $('#flash-message-container').html(data.flasher);
+                        }else {
+                            $('#flash-message-container').html(data.flasher);
+                        }
+
+                    },
+                    error: function(err) {
+                        alert("Error deleting schedule");
+                    }
+                });
+            }
+        });
+
+     // Delete Bulk Selected Flight Schedule
+
+        $("#selectAllScheduleCheckbox").on("change", function() {
+            var isChecked = $(this).prop("checked");
+
+            $('.scheduleSelect').prop("checked", isChecked);
+        })
+
+        $('#deleteScheduleButton').click(function() {
+            var selectedIds = $('.scheduleSelect:checked').map(function() {
+                return $(this).val();
+            }).get();
+
+            if (selectedIds.length > 0) {
+                if (confirm('Are you sure you want to delete the selected items?')) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.schedule.bulkDelete') }}", // 👈 naya route
+                        type: "POST",
+                        data: {
+                            ids: selectedIds,
+                            airlineId: airlineId,
+                            _method: 'GET', // method spoofing
+                            _token: "{{ csrf_token() }}"
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#kt_table_handling_active_flights_schedules').DataTable().ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+                            }else{
+                                $('#flash-message-container').html(response.flasher);
+
+                            }
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                            renderFlasher('error', 'Error', 'An error occurred while deleting schedules');
+                        }
+                    });
+                }
+            } else {
+                renderFlasher('error', 'Error', 'Please select items to delete');
+            }
+        });
+
+
     </script>
 
 @endpush
