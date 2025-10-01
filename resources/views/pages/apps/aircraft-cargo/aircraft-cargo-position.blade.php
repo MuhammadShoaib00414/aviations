@@ -604,7 +604,7 @@
                                             <td>{{ substr($detail->uld, -2) ?? '-' }}</td>
                                             <td>{{ $detail->status ?? '-' }}</td>
                                             <td>{{ $detail->weight ?? 0 }}</td>
-                                            <td>{{ $detail->remarks ?? '-' }}</td>
+                                            <td>{{ $detail->compartment ?? '-' }}</td>
                                             <td> -
                                                 <!-- {{ $detail->is_bulk ? 'Bulk' : 'ULD' }} -->
                                             </td>
@@ -623,37 +623,6 @@
                 <div class="tab-pane fade" id="CPM" role="tabpanel" aria-labelledby="flightsTab-tab">
                     @if ($cpm_data)
                         <div class="row">
-                            {{-- <div class="col-md-6">
-                                <h5>CPM Message Details</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered">
-                                        <tr>
-                                            <th>Flight Number</th>
-                                            <td>{{ $cpm_data->flight_no ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Day</th>
-                                            <td>{{ $cpm_data->day ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Airport</th>
-                                            <td>{{ $cpm_data->airport ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Special Instructions</th>
-                                            <td>{{ $cpm_data->special_instructions ?? 'None' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total Positions</th>
-                                            <td>{{ $cpm_data->details->count() ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total Weight</th>
-                                            <td>{{ $cpm_data->details->sum('weight') ?? 0 }} KGs</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div> --}}
                             <div class="col-md-12">
                                 <h5>Raw CPM Message</h5>
                                 <div class="bg-light p-3 rounded"
@@ -674,19 +643,25 @@
                     @endif
                 </div>
                 <div class="tab-pane fade" id="LDM" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="alert alert-info text-center">
-                        <div class="spinner-border text-info me-2" role="status">
+                    <div id="ldmLoader" class="d-none text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
+                        <p class="mt-3">Loading LDM data...</p>
+                    </div>
+                    <div id="ldmContent" class="alert alert-info text-center">
                         <h5>In Progress</h5>
                         <p>LDM data processing is currently in development.</p>
                     </div>
                 </div>
                 <div class="tab-pane fade" id="UCM" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="alert alert-info text-center">
-                        <div class="spinner-border text-info me-2" role="status">
+                    <div id="ucmLoader" class="d-none text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
+                        <p class="mt-3">Loading UCM data...</p>
+                    </div>
+                    <div id="ucmContent" class="alert alert-info text-center">
                         <h5>In Progress</h5>
                         <p>UCM data processing is currently in development.</p>
                     </div>
@@ -783,6 +758,44 @@
                     selectedDateTime.textContent = 'N/A';
                 }
             });
+
+            // Handle LDM tab click
+            const ldmTab = document.querySelector('a[href="#LDM"]');
+            const ldmLoader = document.getElementById('ldmLoader');
+            const ldmContent = document.getElementById('ldmContent');
+
+            if (ldmTab) {
+                ldmTab.addEventListener('shown.bs.tab', function() {
+                    // Show loader and hide content
+                    ldmLoader.classList.remove('d-none');
+                    ldmContent.classList.add('d-none');
+
+                    // Hide loader and show content after 3 seconds
+                    setTimeout(() => {
+                        ldmLoader.classList.add('d-none');
+                        ldmContent.classList.remove('d-none');
+                    }, 2000);
+                });
+            }
+
+            // Handle UCM tab click
+            const ucmTab = document.querySelector('a[href="#UCM"]');
+            const ucmLoader = document.getElementById('ucmLoader');
+            const ucmContent = document.getElementById('ucmContent');
+
+            if (ucmTab) {
+                ucmTab.addEventListener('shown.bs.tab', function() {
+                    // Show loader and hide content
+                    ucmLoader.classList.remove('d-none');
+                    ucmContent.classList.add('d-none');
+
+                    // Hide loader and show content after 3 seconds
+                    setTimeout(() => {
+                        ucmLoader.classList.add('d-none');
+                        ucmContent.classList.remove('d-none');
+                    }, 2000);
+                });
+            }
         });
     </script>
 
