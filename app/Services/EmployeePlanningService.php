@@ -4,11 +4,13 @@ namespace App\Services;
 
 use App\Models\Admin\Airline;
 use App\Models\AirportTerminal;
+use App\Models\EmployeeAvailability;
 use App\Models\HRM\Leave;
 use App\Models\HRM\StaffSequence;
 use App\Models\StaffPlanningEvent;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class EmployeePlanningService
 {
@@ -59,34 +61,34 @@ class EmployeePlanningService
         return $sequences;
     }
 
-    private function generateRegularOffDays($monthYear, $employee_id, $offDays, $rosterDates)
+    private function generateRegularOffDays($monthYear, $employee_id)
     {
         $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
         $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
 
         $regularOffDays = [];
 
-        foreach ($offDays as $dayName) {
-            $currentDay = $startDate->copy();
+        $currentDay = $startDate->copy();
 
-            while ($currentDay <= $endDate) {
-                $formattedDate = $currentDay->format('Y-m-d');
+        while ($currentDay <= $endDate) {
+            $formattedDate = $currentDay->format('Y-m-d');
 
-                // Only add as off day if it's not a roster date
-                if ($currentDay->englishDayOfWeek === $dayName && !in_array($formattedDate, $rosterDates)) {
-                    $regularOffDays[] = [
-                        'employee_id' => $employee_id,
-                        'date' => $formattedDate,
-                        'is_off' => 1,
-                        'is_leave' => 0,
-                        'is_not_available' => 0,
-                        'is_partially_available' => 0,
-                        'created_at' => now(),
-                        'updated_at' => now()
-                    ];
-                }
-                $currentDay->addDay();
+            $isDayOff = EmployeeAvailability::where('employee_id', $employee_id)->where('status', 'off')->whereDate('date', $formattedDate)->first();
+            
+            // Only add as off day if it's not a roster date
+            if ($isDayOff) {
+                $regularOffDays[] = [
+                    'employee_id' => $employee_id,
+                    'date' => $formattedDate,
+                    'is_off' => 1,
+                    'is_leave' => 0,
+                    'is_not_available' => 0,
+                    'is_partially_available' => 0,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ];
             }
+            $currentDay->addDay();
         }
 
         return $regularOffDays;
@@ -193,8 +195,8 @@ class EmployeePlanningService
             })
             ->toArray();
 
-        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays, $rosterDates);
-        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays, $rosterDates);
+        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id);
+        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id);
         $employeeAvailability = $this->getAvailabilityAndLeave($employee_id, $startOfMonth);
 
 
