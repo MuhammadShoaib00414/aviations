@@ -712,18 +712,18 @@ class ApiTestingController extends Controller
         //     $flight->forceDelete();
         // }
         // die();
-        $message = "CRF
-EY128";
-        $raw_msg = $message;
+//         $message = "CRF
+// EY128";
+//         $raw_msg = $message;
 
-        $lines = explode("\n", $raw_msg);
+//         $lines = explode("\n", $raw_msg);
 
-        if (isset($lines[1]) and !empty($lines[1])) {
-            insertCRFFlight($lines[1], $message, $raw_msg);
-        }
-        die();
+//         if (isset($lines[1]) and !empty($lines[1])) {
+//             insertCRFFlight($lines[1], $message, $raw_msg);
+//         }
+//         die();
 
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',4396)->first();
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',30)->first();
         createFlightSchedule($new_message);
         die();
 

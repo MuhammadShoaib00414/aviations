@@ -1820,7 +1820,7 @@ private function calculateFlightInfo($schedule)
                 } else {
                     // Prevent duplicate flights
                     $flightExist = Flight::where('flight_identifier', $flight_identifier)
-                        ->whereDate('scheduled_departure_time', $flight_datetime)
+                        ->whereDate('scheduled_departure_time', Carbon::parse($flight_datetime)->toDateString())
                         ->where(function ($q) use ($departure_airport_id) {
                             $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                               ->orWhereNull('departure_airport_id');
@@ -2043,7 +2043,7 @@ private function calculateFlightInfo($schedule)
                             $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
                             $flightExist = Flight::where('flight_identifier', $flight_identifier)
-                                ->whereDate('scheduled_departure_time', $flight_datetime)
+                                ->whereDate('scheduled_departure_time',Carbon::parse($flight_datetime)->toDateString())
                                 ->where(function ($q) use ($departure_airport_id) {
                                     $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                                       ->orWhereNull('departure_airport_id');
@@ -2527,7 +2527,7 @@ private function calculateFlightInfo($schedule)
         }
 
         $flight = $flight_q->where('master_id', $master_id)
-            ->whereDate('flight_datetime', $flight_datetime)
+            ->whereDate('flight_datetime', Carbon::parse($flight_datetime)->toDateString())
             ->select(
                 'id',
                 'flight_datetime',
@@ -4047,7 +4047,7 @@ private function calculateFlightInfo($schedule)
 
             return $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                ->whereDate('flight_datetime', Carbon::parse($flightDate)->toDateString())
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)
