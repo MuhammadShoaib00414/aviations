@@ -12658,7 +12658,7 @@ class StaffWatchController extends Controller
             $dateObj = Carbon::parse($date);
 
             $employeeTypes = [
-                'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Full Time (F)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'full_time')
                     ->where('is_active', 1)
@@ -12685,11 +12685,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status','off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Part Time (P)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'part_time')
                     ->where('is_active', 1)
@@ -12716,11 +12716,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status','off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'mini_jobber')
                     ->where('is_active', 1)
@@ -12747,11 +12747,11 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status','off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
 
-                'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays'])
+                'Student (S)' => Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff'])
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'student')
                     ->where('is_active', 1)
@@ -12778,7 +12778,7 @@ class StaffWatchController extends Controller
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
                             // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
-                            || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                            || $employee->dayOff->where('status','off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
             ];
