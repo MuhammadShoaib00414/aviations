@@ -231,29 +231,19 @@
                                             '%s - %s (%s)',
                                             $flight->flight_info,
                                             $flight->flight_datetime
-                                                ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i')
-                                                : 'N/A',
+                                            ? \Carbon\Carbon::parse($flight->flight_datetime)->format('M d, Y H:i')
+                                            : 'N/A',
                                             $messageTypes ?: 'N/A',
                                         );
                                     @endphp
-                                    <option value="{{ $flight->id }}"
-                                        {{ request('flight_id') == $flight->id ? 'selected' : '' }}>
+                                    <option value="{{ $flight->id }}" {{ request('flight_id') == $flight->id ? 'selected' : '' }}>
                                         {{ $displayName }}
                                     </option>
                                 @endforeach
                             </select>
 
                         </div>
-                        <div class="col-md-6">
-                            <div id="flightInfo" class="{{ !empty($flight_data['cpm']) ? '' : 'd-none' }}">
-                                <div class="alert alert-info">
-                                    <strong>Selected Flight:</strong> <span
-                                        id="selectedFlightInfo">{{ $flight_data['flight']['flight_info'] ?? '' }}</span><br>
-                                    <strong>Date/Time:</strong> <span
-                                        id="selectedDateTime">{{ isset($flight_data['flight']['flight_datetime']) ? \Carbon\Carbon::parse($flight_data['flight']['flight_datetime'])->format('M d, Y H:i') : '' }}</span>
-                                </div>
-                            </div>
-                        </div>
+                       
                     </div>
                     <div class="row mt-4">
                         <div class="col-12">
@@ -264,7 +254,7 @@
                                 <p class="mt-3">Loading cargo visualization...</p>
                             </div>
 
-                            @if (empty($flight_data['cpm']))
+                            @if (empty($flight_data['cpm']) || empty($flight_data['cpm']['compartments']))
                                 <div id="noFlightMessage" class="alert alert-info text-center">
                                     <h4>No Flight Selected</h4>
                                     <p>Please select a flight from the dropdown above to view the cargo visualization.
@@ -276,7 +266,7 @@
 
                                         {{-- CPT headers --}}
                                         <tr>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Set fixed column counts for alignment
@@ -290,7 +280,7 @@
 
                                         {{-- Stats row --}}
                                         <tr>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Match colspans for stats row
@@ -307,7 +297,7 @@
                                         {{-- ULD positions --}}
                                         <tr>
                                             <td><img src="{{ asset(path: 'storage/uploads/sample/tail.png') }}"></td>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php $rendered = []; @endphp
 
                                                 @foreach ($cpt['ulds'] as $uld)
@@ -412,8 +402,7 @@
 
                                                                 <div
                                                                     class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
-                                                                    <small
-                                                                        class="fw-bold">{{ $uld['position'] }}</small>
+                                                                    <small class="fw-bold">{{ $uld['position'] }}</small>
                                                                     <span>{{ $uld['container'] ?? '-' }}</span>
                                                                     <span>
                                                                         @if (empty($uld['weight_kgs']))
@@ -426,8 +415,7 @@
                                                                 </div>
                                                                 <div
                                                                     class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
-                                                                    <small
-                                                                        class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
+                                                                    <small class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
                                                                     <span>{{ $pairUld['container'] ?? '-' }}</span>
                                                                     <span>
                                                                         @if (empty($uld['weight_kgs']))
@@ -446,8 +434,7 @@
                                                             $style = $getColorAndFill($uld);
                                                         @endphp
                                                         <td>
-                                                            <div
-                                                                class="uld-box {{ $style['fill'] }} {{ $style['color'] }}">
+                                                            <div class="uld-box {{ $style['fill'] }} {{ $style['color'] }}">
                                                                 <div><strong>{{ $uld['position'] }}</strong></div>
                                                                 <div class="text-center">
                                                                     {{ $uld['container'] ?? '-' }}<br>
@@ -479,9 +466,11 @@
         </div>
     </div>
 
+    <!-- CPM Total Weight Summary -->
     <div class="row mt-4">
         <div class="col-12">
             <div class="card">
+
                 <div class="card-header p-4">
                     <h5 class="card-title">Cargo Type Legend</h5>
                 </div>
@@ -524,8 +513,86 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
+                @if (!empty($flight_data['cpm']) && !empty($flight_data['cpm']['compartments']))
+
+                    <div class="card-header p-4">
+                        <h5 class="card-title">Weight Summary</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-primary bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-primary">CPM Total Weight</h6>
+                                        <small class="text-muted">Container Position Message</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h4 class="mb-0 text-primary fw-bold">
+                                            {{ number_format($flight_data['cpm']['total_weight']) }} KGs
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-success bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-success">LDM Total Weight</h6>
+                                        <small class="text-muted">Load Distribution Message</small>
+                                    </div>
+                                    <div class="text-end">
+                                        @php
+                                            $ldmTotal = 0;
+                                            foreach ($flight_data['cpm']['compartments'] as $cpt) {
+                                                $ldmTotal += $cpt['LDM'];
+                                            }
+                                        @endphp
+                                        <h4 class="mb-0 text-success fw-bold"> 0
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-info bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-info">Total Compartments</h6>
+                                        <small class="text-muted">Active compartments</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h4 class="mb-0 text-info fw-bold">
+                                            {{ count($flight_data['cpm']['compartments']) }}
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-3">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-warning bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-warning">Total ULDs</h6>
+                                        <small class="text-muted">Unit Load Devices</small>
+                                    </div>
+                                    <div class="text-end">
+                                        @php
+                                            $totalUlds = 0;
+                                            foreach ($flight_data['cpm']['compartments'] as $cpt) {
+                                                $totalUlds += count($cpt['ulds']);
+                                            }
+                                        @endphp
+                                        <h4 class="mb-0 text-warning fw-bold">{{ $totalUlds }}</h4>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                @endif
             </div>
+
         </div>
     </div>
 
@@ -564,11 +631,9 @@
                 </li>
             </ul>
             <div class="tab-content mt-4">
-                <div class="tab-pane fade show active" id="List" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                            id="">
+                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="">
                             <thead class="text-center h-20px">
                                 <tr>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
@@ -680,7 +745,7 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Initialize Select2
             $('#flightSelect').select2({
                 theme: 'bootstrap-5',
@@ -697,7 +762,7 @@
             // Flight data from backend
             const flightsData = {!! json_encode($flights) !!};
 
-            $('#flightSelect').on('change', function() {
+            $('#flightSelect').on('change', function () {
                 const selectedFlightId = this.value;
 
                 if (!selectedFlightId) {
@@ -765,7 +830,7 @@
             const ldmContent = document.getElementById('ldmContent');
 
             if (ldmTab) {
-                ldmTab.addEventListener('shown.bs.tab', function() {
+                ldmTab.addEventListener('shown.bs.tab', function () {
                     // Show loader and hide content
                     ldmLoader.classList.remove('d-none');
                     ldmContent.classList.add('d-none');
@@ -784,7 +849,7 @@
             const ucmContent = document.getElementById('ucmContent');
 
             if (ucmTab) {
-                ucmTab.addEventListener('shown.bs.tab', function() {
+                ucmTab.addEventListener('shown.bs.tab', function () {
                     // Show loader and hide content
                     ucmLoader.classList.remove('d-none');
                     ucmContent.classList.add('d-none');
