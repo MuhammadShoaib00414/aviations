@@ -253,7 +253,16 @@ class AircraftCargoPositionController extends Controller
 
         unset($compartment);
 
-        return $cptData;
+        // Calculate total CPM weight
+        $totalCpmWeight = 0;
+        foreach ($cptData as $compartment) {
+            $totalCpmWeight += $compartment['CPM'];
+        }
+
+        return [
+            'compartments' => $cptData,
+            'total_weight' => $totalCpmWeight
+        ];
     }
 
 
