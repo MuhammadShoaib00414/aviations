@@ -27,9 +27,20 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             $flight->saveQuietly();
         }else if(!empty($flight_dates['arrival']) and empty($flight_dates['departure'])) {
             $newArrivalTime = Carbon::parse($flight_dates['arrival']);
-            $flight->scheduled_arrival_time     = $flight_dates['arrival'];
-            $flight->scheduled_departure_time   = $newArrivalTime->subHours(2);
+            $flight->scheduled_arrival_time = $newArrivalTime->toDateTimeString();
+            $departureTime = $newArrivalTime->copy()->subHours(2);
+            if ($departureTime->isSameDay($newArrivalTime)) {
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                // Agar previous date ban rahi ho to bas utna hi minus karo jitna same date me possible ho
+                $midnight = $newArrivalTime->copy()->startOfDay();
+                $diffInMinutes = $newArrivalTime->diffInMinutes($midnight); 
+
+                $flight->scheduled_departure_time = $newArrivalTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
+
             $flight->saveQuietly();
+            
         }else if(empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
             $newDepartureTime = Carbon::parse($flight_dates['departure']);
             $flight->scheduled_arrival_time     = $newDepartureTime->addHours(2);
@@ -41,12 +52,34 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             $flight->saveQuietly();
         }else if(!empty($arrival_datetime) and empty($departure_datetime)) {
             $arrivalTime                        = Carbon::parse($arrival_datetime);
-            $flight->scheduled_departure_time   = $arrivalTime->subHours(2);
+            $departureTime = $arrivalTime->copy()->subHours(2);
+            // $flight->scheduled_departure_time   = $arrivalTime->subHours(2);
+            if ($departureTime->isSameDay($arrivalTime)) {
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                $midnight = $arrivalTime->copy()->startOfDay();
+                $diffInMinutes = $arrivalTime->diffInMinutes($midnight);
+                $flight->scheduled_departure_time = $arrivalTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
             $flight->saveQuietly();
         }else if(empty($arrival_datetime) and empty($departure_datetime) and !empty($flight_datetime)) {
             $flightTime                         = Carbon::parse($flight_datetime);
             $flight->scheduled_arrival_time     = $flightTime->toDateTimeString();
-            $flight->scheduled_departure_time   = $flightTime->subHours(2);
+            // $flight->scheduled_departure_time   = $flightTime->subHours(2);
+            $departureTime = $flightTime->copy()->subHours(2);
+
+            // Agar subHours(2) karne se date previous din me chali gayi ho
+            if ($departureTime->isSameDay($flightTime)) {
+                // Safe hai, 2 hours subtract kar do
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                // Agar previous day ho gaya to midnight se zyada subtract na karo
+                $midnight = $flightTime->copy()->startOfDay();
+                $diffInMinutes = $flightTime->diffInMinutes($midnight); // jitna same din me peechay available hai
+                
+                $flight->scheduled_departure_time = $flightTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
+
             $flight->saveQuietly();
         }
     }
@@ -68,8 +101,18 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             $flight->saveQuietly();
         }else if(!empty($flight_dates['arrival']) and empty($flight_dates['departure'])) {
             $newArrivalTime = Carbon::parse($flight_dates['arrival']);
-            $flight->scheduled_arrival_time     = $flight_dates['arrival'];
-            $flight->scheduled_departure_time   = $newArrivalTime->subHours(2);
+            $flight->scheduled_arrival_time = $newArrivalTime->toDateTimeString();
+            $departureTime = $newArrivalTime->copy()->subHours(2);
+            if ($departureTime->isSameDay($newArrivalTime)) {
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                // Agar previous date ban rahi ho to bas utna hi minus karo jitna same date me possible ho
+                $midnight = $newArrivalTime->copy()->startOfDay();
+                $diffInMinutes = $newArrivalTime->diffInMinutes($midnight); 
+
+                $flight->scheduled_departure_time = $newArrivalTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
+
             $flight->saveQuietly();
         }else if(empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
             $newDepartureTime = Carbon::parse($flight_dates['departure']);
@@ -82,12 +125,33 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             $flight->saveQuietly();
         }else if(!empty($arrival_datetime) and empty($departure_datetime)) {
             $arrivalTime                        = Carbon::parse($arrival_datetime);
-            $flight->scheduled_departure_time   = $arrivalTime->subHours(2);
+            $departureTime = $arrivalTime->copy()->subHours(2);
+            if ($departureTime->isSameDay($arrivalTime)) {
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                $midnight = $arrivalTime->copy()->startOfDay();
+                $diffInMinutes = $arrivalTime->diffInMinutes($midnight);
+                $flight->scheduled_departure_time = $arrivalTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
             $flight->saveQuietly();
         }else if(empty($arrival_datetime) and empty($departure_datetime) and !empty($flight_datetime)) {
             $flightTime                         = Carbon::parse($flight_datetime);
             $flight->scheduled_arrival_time     = $flightTime->toDateTimeString();
-            $flight->scheduled_departure_time   = $flightTime->subHours(2);
+            // $flight->scheduled_departure_time   = $flightTime->subHours(2);
+            $departureTime = $flightTime->copy()->subHours(2);
+
+            // Agar subHours(2) karne se date previous din me chali gayi ho
+            if ($departureTime->isSameDay($flightTime)) {
+                // Safe hai, 2 hours subtract kar do
+                $flight->scheduled_departure_time = $departureTime->toDateTimeString();
+            } else {
+                // Agar previous day ho gaya to midnight se zyada subtract na karo
+                $midnight = $flightTime->copy()->startOfDay();
+                $diffInMinutes = $flightTime->diffInMinutes($midnight); // jitna same din me peechay available hai
+                
+                $flight->scheduled_departure_time = $flightTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
+            }
+
             $flight->saveQuietly();
         }
     }
