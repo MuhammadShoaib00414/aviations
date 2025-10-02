@@ -161,25 +161,25 @@
         <h4>Documents View</h4>
     </div>
     <div id="documentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Document Viewer</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <img id="documentImage" src="" alt="Document" class="img-fluid">
-                    <p id="documentComment" class="text-muted"></p>
-                </div>
-                <div class="modal-footer">
-
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+            <div class="modal-dialog modal-sm"> <!-- yahan modal-sm -->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">Document Viewer</h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img id="documentImage" src="" alt="Document" class="img-fluid rounded">
+                        <p id="documentComment" class="text-muted small mt-2"></p>
+                    </div>
+                    <div class="modal-footer p-2">
+                        <button type="button" class="btn btn-dark btn-sm" data-bs-dismiss="modal">Close</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="modal fade" id="addNewComment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+
+        <div class="modal fade" id="addNewComment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -947,38 +947,31 @@
 
         $('#commentsTable').on('click', '.deleteasset', function() {
             const id = $(this).data('id');
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'This action cannot be undone!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: `/comments-assign/${id}/delete`,
-                        type: 'DELETE',
-                        data: {
-                            _token: $('meta[name="csrf-token"]').attr('content'),
-                        },
-                        success: function(response) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
+            var result = confirm("Are you sure you want to delete this comment?");
+
+            if (result) {
+                $.ajax({
+                    url: `/comments-assign/${id}/delete`,
+                    type: 'DELETE',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        if (response.success) {
                             $('#commentsTable').DataTable().ajax.reload(); // Reload DataTable
-                        },
-                        error: function(xhr) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: 'Failed to delete document.',
-                            });
-                        },
-                    });
-                }
-            });
+                            $('#flash-message-container').html(response.flasher);
+                        }else {
+                            $('#flash-message-container').html(response.flasher);
+                        }
+
+
+                    },
+                    error: function(xhr) {
+
+                    },
+                });
+            }
+
         });
 
         $(document).on('click', '.viewDocument', function() {
@@ -992,14 +985,9 @@
         $('#commentsTable').on('click', '.deleteDocument', function() {
             const id = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'This action cannot be undone!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
+            var result = confirm("Are you sure you want to delete this document?");
+
+            if (result) {
 
                     $.ajax({
                         url: `/comments-assign/${id}/delete-document`, // Your API endpoint for deleting assets
@@ -1008,21 +996,19 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            // alert(response.message); // Show success message
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
-                            $('#commentsTable').DataTable().ajax
-                                .reload(); // Reload the DataTable
+                            if (response.success) {
+                                $('#commentsTable').DataTable().ajax.reload(); // Reload DataTable
+                                $('#flash-message-container').html(response.flasher);
+                            }else {
+                                $('#flash-message-container').html(response.flasher);
+                            }
                         },
                         error: function(xhr) {
                             alert('Error: Unable to delete the asset.');
                         }
                     });
                 }
-            });
+
         });
     </script>
 
