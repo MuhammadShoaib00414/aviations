@@ -60,7 +60,7 @@ class FetchIMAPData extends ImapIdleCommand
         // $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
         $attachments        = $message->getAttachments();
 
-        \Log::info("FetchIMAPData  ".$message->getDate()." ".$message_subject);
+        // \Log::info("FetchIMAPData  ".$message->getDate()." ".$message_subject);
 
         if ($attachments->count() > 0) {
             foreach ($attachments as $attachment) {
@@ -92,10 +92,10 @@ class FetchIMAPData extends ImapIdleCommand
                     //     'file_name' => $attachmentName,
                     // ]);
 
-                    Log::info("Attachment saved successfully: " . $uniqueFileName);
+                    // Log::info("Attachment saved successfully: " . $uniqueFileName);
                 } catch (\Exception $e) {
                     // Log the error
-                    Log::error("Failed to save attachment: " . $e->getMessage());
+                    // Log::error("Failed to save attachment: " . $e->getMessage());
 
                     // Optionally, you can handle the error further (e.g., notify the admin)
                 }

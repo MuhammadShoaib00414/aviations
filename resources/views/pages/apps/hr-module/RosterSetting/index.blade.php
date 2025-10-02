@@ -389,7 +389,7 @@
             </div>
         </div>
         <div class="row px-1">
-            <div class="col-lg-4 col-12">
+            <div class="col-lg-6 col-12">
                 <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Department Filter Criteria</label>
@@ -417,31 +417,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-12">
-                <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
-                    <div class="w-250px d-block">
-                        <label class="serviceHeading">Shift Roster</label>
-                    </div>
-                    <div class="row">
-                        <div class="col-8 my-3">
-                            <div class="">
-                                <label class="fs-7 mb-0 ms-2" for="">Shift Department</label>
-                                <select autocomplete="off" class="input rounded h-25px" id="shift_department"
-                                    name="shift_department[]" data-allow-clear="true" data-close-on-select="false"
-                                    data-placeholder="Select Department" multiple="multiple">
-                                    <option value="select-all">Select all</option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}</option>
-                                    @endforeach
-
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-12">
+            <div class="col-lg-6 col-12">
                 <div class="tabLowerTrc1 rounded my-1 px-4 py-1 h-100">
                     <div class="w-250px d-block">
                         <label class="serviceHeading">Airline Filter Criteria</label>
@@ -468,6 +444,33 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
+            <div class="w-250px d-block">
+                <label class="serviceHeading">Shift Roster</label>
+            </div>
+            <div class="row">
+                <div class="col-3 my-3">
+                    <div class="">
+                        <label class="fs-7 mb-0 ms-2" for="">Shift Department</label>
+                        <select autocomplete="off" class="input rounded h-25px" id="shift_department"
+                            name="shift_department[]" data-allow-clear="true" data-close-on-select="false"
+                            data-placeholder="Select Department" multiple="multiple">
+                            <option value="select-all">Select all</option>
+                            @foreach ($departments as $department)
+                                <option data-id="{{ $department->id }}" data-name="{{ $department->abbr }}"
+                                    value="{{ $department->id }}">
+                                    {{ $department->name }}</option>
+                            @endforeach
+
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="main-shift-container">
+
+            </div>
+
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
             <div class="w-250px d-block">
@@ -518,38 +521,34 @@
         </div>
         <div class="tabLowerTrc1 rounded my-5 mx-1 px-4 py-1">
             <div class="w-250px d-block">
-                <label class="serviceHeading">Auto Dayoff</label>
+                <label class="serviceHeading">Position Setting</label>
             </div>
-            <div class="d-flex mt-4">
-                <div class="h-25px me-4 w-10px"></div>
-                <div>
-                    <label class="fs-7 mb-0 ms-2 d-block" for="">Mandatory Days Off After</label>
-                    <input type="number" autocomplete="off" class="input rounded h-25px w-100px" placeholder=""
-                        name="mandatory_days_off" id="mandatory_days_off">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Hidden Position</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="hidden_position_id"
+                        name="hidden_position_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Position" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($positions as $position)
+                            <option value="{{ $position->id }}">
+                                {{ $position->name }}</option>
+                        @endforeach
+
+                    </select>
                 </div>
-            </div>
-            <div class="d-flex my-4">
-                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_alternative" name="auto_day_off_type"
-                    type="radio" value="alternative">
-                <div id="" class="d-inline-grid">
-                    <div class="w-100">
-                        <label class="fs-7 mb-0 ms-2" for="">Alternative Days Off (Days Count)</label>
-                        <div class="d-flex align-items-center gap-2">
-                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
-                                placeholder="Week 1" name="first_week" id="first_week">
-                            <input type="number" autocomplete="off" class="input rounded h-25px w-100px"
-                                placeholder="Week 2" name="second_week" id="second_week">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="d-flex align-items-center mb-4">
-                <input class="h-25px me-3 day_off_type" id="auto_day_off_type_default" name="auto_day_off_type"
-                    type="radio" value="default">
-                <div>
-                    <label class="fs-7 mb-0 ms-2 d-block" for="">Default Days Off (Days Count) </label>
-                    <input type="text" autocomplete="off" name="default_day" id="default_day"
-                        class="input rounded h-25px w-100px" placeholder="">
+                <div class="col-lg-3 col-sm-6 my-3">
+                    <label class="fs-7 mb-0 ms-2" for="">Exempt Position</label>
+                    <select autocomplete="off" class="input rounded h-25px" id="exempt_position_id"
+                        name="exempt_position_id[]" data-allow-clear="true" data-close-on-select="false"
+                        data-placeholder="Select Position" multiple="multiple">
+                        <option value="select-all">Select all</option>
+                        @foreach ($positions as $position)
+                            <option value="{{ $position->id }}">
+                                {{ $position->name }}</option>
+                        @endforeach
+
+                    </select>
                 </div>
             </div>
         </div>
@@ -557,7 +556,53 @@
 
     @push('scripts')
         <script>
+            let departments = @json($department->pluck('abbr', 'id'));
+            let shifts = @json($shifts);
+            // Global tracking object
+            let shiftDepartmentTracker = {
+                previousValues: [],
+                currentValues: [],
+                initialized: false,
+
+                init: function() {
+                    this.previousValues = $('#shift_department').val() || [];
+                    this.currentValues = [...this.previousValues];
+                    this.initialized = true;
+                },
+
+                getChanges: function() {
+                    const added = this.currentValues.filter(val =>
+                        !this.previousValues.includes(val)
+                    );
+                    const removed = this.previousValues.filter(val =>
+                        !this.currentValues.includes(val)
+                    );
+
+                    return {
+                        added: added,
+                        removed: removed,
+                        previous: [...this.previousValues],
+                        current: [...this.currentValues]
+                    };
+                },
+
+                update: function(newValues) {
+                    this.previousValues = [...this.currentValues];
+                    this.currentValues = newValues || [];
+
+                    const changes = this.getChanges();
+
+                    return changes;
+                }
+            };
+
             $(document).ready(function() {
+                let departmentsShifts = {};
+
+                // Initialize tracker
+
+
+
                 function MultiSelect2(element) {
                     $(element).select2({
                         dropdownAutoWidth: true,
@@ -615,6 +660,8 @@
                 MultiSelect2('#exclude_service_id')
                 MultiSelect2('#single_line_service_id')
                 MultiSelect2('#shift_department')
+                MultiSelect2('#hidden_position_id')
+                MultiSelect2('#exempt_position_id')
 
                 setTimeout(() => {
                     $('#exclude_service_id').trigger('change')
@@ -1013,40 +1060,7 @@
                 })
 
 
-                $(document).on('change', '.day_off_type', function() {
-                    let val = $(this).val()
-                    if (val == 'alternative') {
-                        $('#first_week').prop('readonly', false)
-                        $('#second_week').prop('readonly', false)
 
-                        $('#default_day').val('')
-                        $('#default_day').prop('readonly', true)
-                    } else {
-                        $('#first_week').val('')
-                        $('#first_week').prop('readonly', true)
-                        $('#second_week').val('')
-                        $('#second_week').prop('readonly', true)
-
-                        $('#default_day').prop('readonly', false)
-                    }
-                })
-
-                function AutoDayOff(val) {
-                    if (val == 'alternative') {
-                        $('#first_week').prop('readonly', false)
-                        $('#second_week').prop('readonly', false)
-
-                        $('#default_day').val('')
-                        $('#default_day').prop('readonly', true)
-                    } else {
-                        $('#first_week').val('')
-                        $('#first_week').prop('readonly', true)
-                        $('#second_week').val('')
-                        $('#second_week').prop('readonly', true)
-
-                        $('#default_day').prop('readonly', false)
-                    }
-                }
 
 
 
@@ -1173,11 +1187,25 @@
                                     .trigger('change');
                             }
 
+                            if (response['setting']?.department_shifts) {
+                                let shiftData = JSON.parse(response['setting']?.department_shifts);
+
+                                departmentsShifts = shiftData.reduce((acc, item) => {
+                                    acc[item.department_id] = item.shifts;
+                                    return acc;
+                                }, {});
+
+                            } else {
+                                departmentsShifts = {};
+                            }
+
                             if (response['setting']
                                 ?.shift_department) {
+                                shiftDepartmentTracker.init();
                                 $('#shift_department').val(JSON.parse(response['setting']
                                         ?.shift_department))
                                     .trigger('change');
+
                             }
 
                             if (response['setting']?.assigned_services) {
@@ -1314,25 +1342,20 @@
 
                             AirportTerminal = response['airportTerminals'];
 
-                            $('#mandatory_days_off').val(response['setting']?.mandatory_days_off)
-
-                            if (response['setting']?.auto_day_off_type == 'alternative') {
-                                $('#auto_day_off_type_alternative').prop('checked', true)
-
-                                let data = response['setting']?.alternative_days ? JSON.parse(response[
-                                    'setting']?.alternative_days) : null;
-
-                                if (data) {
-                                    $('#first_week').val(data[0]);
-                                    $('#second_week').val(data[1]);
-                                }
-                            } else if (response['setting']?.auto_day_off_type == 'default') {
-                                $('#auto_day_off_type_default').prop('checked', true)
-                                $('#default_day').val(response['setting']?.default_days)
-
+                            if (response['setting']
+                                ?.hidden_positions) {
+                                $('#hidden_position_id').val(JSON.parse(response['setting']
+                                        ?.hidden_positions))
+                                    .trigger('change');
+                            }
+                            if (response['setting']
+                                ?.exempt_positions) {
+                                $('#exempt_position_id').val(JSON.parse(response['setting']
+                                        ?.exempt_positions))
+                                    .trigger('change');
                             }
 
-                            AutoDayOff(response['setting']?.auto_day_off_type)
+
                         },
                         error: function(xhr) {
                             console.error("Error fetching airport fields:", xhr.responseText);
@@ -1425,6 +1448,12 @@
                         });
                     }
 
+                    let result = prepareDepartmentData();
+                    if (!result.isValid) {
+                        return;
+                    }
+                    formData.append('departments', JSON.stringify(result.data.departments))
+
                     $.ajax({
                         url: "{{ route('hr.roster.settings.store') }}",
                         method: 'POST',
@@ -1440,6 +1469,341 @@
                         }
                     });
                 });
+
+                function prepareDepartmentData() {
+                    let data = {
+                        'departments': []
+                    };
+
+                    let isValid = true;
+                    let elements = $('.shift-department');
+
+                    elements.each(function(index, el) {
+                        let $dept = $(el);
+                        let departmentId = $dept.find('input[name="shift_department_ids[]"]').val();
+                        let departmentName = $dept.find('.department-name').text() ||
+                            `Department ${departmentId}`;
+
+                        let shiftRows = $dept.find('.shift-row');
+                        let shifts = [];
+                        let usedShifts = new Set();
+
+                        if (shiftRows.length === 0) {
+                            isValid = false;
+                            renderFlasher('error', 'Error',
+                                `Department ${departmentName} must have at least one shift`);
+                            return false;
+                        }
+
+                        shiftRows.each(function(shiftIndex, shiftEl) {
+                            let $shift = $(shiftEl);
+                            let shiftId = $shift.find('select[name^="department_shift_select[]"]')
+                                .val();
+                            let shiftName = $shift.find('select[name^="department_shift_select[]"]')
+                                .find('option:selected')
+                                .data(
+                                    'name');
+                            let requiredStaff = $shift.find(
+                                    'input[name^="shift_required_staff"][type="number"]')
+                                .val();
+
+
+                            if (!shiftName || !requiredStaff) {
+                                isValid = false;
+                                renderFlasher('error', 'Error',
+                                    `Department ${departmentName}: Shift ${shiftIndex + 1} must have both shift type and staff count`
+                                );
+                                return false;
+
+                            }
+
+                            if (usedShifts.has(shiftName)) {
+                                isValid = false;
+                                renderFlasher('error', 'Error',
+                                    `Department ${departmentName}: Shift "${shiftName}" cannot be added multiple times`
+                                );
+                                return false;
+
+                            }
+
+                            usedShifts.add(shiftName);
+
+                            // Remove error class if valid
+                            $shift.removeClass('error');
+
+                            shifts.push({
+                                'shift_id': shiftId,
+                                'required_staff': parseInt(requiredStaff)
+                            });
+                        });
+
+                        if (!isValid) {
+                            return false;
+                        }
+                        if (shifts.length > 0) {
+                            data.departments.push({
+                                'department_id': departmentId,
+                                'department_name': departmentName,
+                                'shifts': shifts
+                            });
+                        }
+                    });
+
+                    return {
+                        data: data,
+                        isValid: isValid,
+                    };
+                }
+
+                function removeDepartmentContainer(departmentId) {
+                    const $container = $(`#shift-department-${departmentId}`);
+                    if ($container.length > 0) {
+                        $container.remove();
+                    }
+                }
+
+                // SHift Department Work Here
+
+                function MainShiftDepartmentContainerHTML(departmentId, departmentName) {
+
+
+                    let ShiftElement = '';
+
+                    if (Object.keys(departmentsShifts).length > 0 && departmentsShifts[parseInt(departmentId)]) {
+                        let allShifts = departmentsShifts[parseInt(departmentId)] ?? [];
+                        allShifts.forEach((data) => {
+                            let optionHtml = '';
+
+                            if (shifts.length > 0) {
+                                shifts.forEach((item) => {
+                                    optionHtml +=
+                                        `<option data-name="${item.shift_name}" ${(item.id == data.shift_id) ? 'selected' : ''} value="${item.id}">${item.shift_name}</option>`;
+                                })
+                            }
+
+                            ShiftElement += `<div class="shift-row row"> 
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Shift</label>
+                                            <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
+                                                name="department_shift_select[]" data-placeholder="Select Shift">
+                                                <option value="">Select Shift</option>
+                                                ${optionHtml}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
+                                            <input class="input rounded h-25px" name="shift_required_staff" type="number" value="${data.required_staff}">
+                                        </div>
+                                    </div>
+                                    <div class="col-2 mt-5 d-flex">
+                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${departmentId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 remove-shift-btn" data-dep-id="${departmentId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>`
+                        })
+
+                    } else {
+                        let optionHtml = '';
+                        if (shifts.length > 0) {
+                            shifts.forEach((item) => {
+                                optionHtml +=
+                                    `<option data-name="${item.shift_name}"  value="${item.id}">${item.shift_name}</option>`;
+                            })
+                        }
+
+                        ShiftElement += `<div class="shift-row row"> 
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Shift</label>
+                                            <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
+                                                name="department_shift_select[]" data-placeholder="Select Shift">
+                                                <option value="">Select Shift</option>
+                                                ${optionHtml}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
+                                            <input class="input rounded h-25px" name="shift_required_staff" type="number" value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-2 mt-5 d-flex">
+                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${departmentId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 remove-shift-btn" data-dep-id="${departmentId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>`
+                        console.log("departmentsShifts object empty hai");
+                    }
+
+
+
+                    $html = `<div id="shift-department-${departmentId}" class="shift-department">
+                            <p class="ps-2 mb-0 mt-3 fw-semibold department-name">${departmentName}</p>
+                            <input class="input rounded h-25px" name="shift_department_ids[]" type="hidden" value="${departmentId}">
+                            <div class="child-shift-container">
+                               ${ShiftElement}
+                            </div>
+                    </div>`;
+
+                    $('.main-shift-container').append($html)
+                    ApplySelect2OnShiftSelect();
+                }
+
+                $('#shift_department').on('change', function() {
+                    const currentValues = $(this).val() || [];
+
+                    const changes = shiftDepartmentTracker.update(currentValues);
+
+
+
+                    if (changes.added.length > 0) {
+                        handleAddedDepartments(changes.added);
+                    }
+
+                    if (changes.removed.length > 0) {
+                        handleRemovedDepartments(changes.removed);
+                    }
+                    if (currentValues.length > 0) {
+                        ShiftDepartment = [...currentValues];
+
+                    }
+                });
+
+                function handleAddedDepartments(addedValues) {
+                    addedValues.forEach(deptId => {
+
+
+                        console.log(departments[deptId])
+                        if (departments[deptId]) {
+                            const deptName = departments[deptId];
+                            MainShiftDepartmentContainerHTML(deptId, deptName);
+
+                        }
+                    });
+                }
+
+                // Handle removed departments
+                function handleRemovedDepartments(removedValues) {
+                    removedValues.forEach(deptId => {
+                        removeDepartmentContainer(deptId);
+                    });
+                }
+
+                function ApplySelect2OnShiftSelect() {
+                    $('select[name="department_shift_select[]"]').each(function() {
+                        $(this).select2({
+                            placeholder: 'Select Shift',
+                            dropdownAutoWidth: true,
+                        });
+                    })
+                }
+
+                function DepartmentShiftRowHTML(deptId) {
+                    let optionHtml = '';
+
+                    if (shifts.length > 0) {
+                        shifts.forEach((item) => {
+                            optionHtml +=
+                                `<option data-name="${item.shift_name}" value="${item.id}">${item.shift_name}</option>`;
+                        })
+                    }
+
+                    return `<div class="shift-row row"> 
+                                <div class="col-2 my-3">
+                                    <div class="">
+                                        <label class="fs-7 mb-0 ms-2" for="">Shift</label>
+                                        <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
+                                            name="department_shift_select[]" data-placeholder="Select Shift">
+                                            <option value="">Select Shift</option>
+                                            ${optionHtml}
+                                        </select>
+                                    </div>
+                                </div>
+                                    <div class="col-2 my-3">
+                                        <div class="">
+                                            <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
+                                            <input class="input rounded h-25px" name="shift_required_staff" type="number">
+                                        </div>
+                                    </div>
+                                    <div class="col-2 mt-5 d-flex">
+                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${deptId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="button border-0 bg-transparent px-0 remove-shift-btn" data-dep-id="${deptId}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>`;
+
+
+                }
+
+                $(document).on('click', '.add-shift-btn', function() {
+                    const deptId = $(this).data('dep-id');
+                    const currentShiftCount = $(`#shift-department-${deptId} .child-shift-container .shift-row`)
+                        .length
+                    if (currentShiftCount >= shifts.length) {
+                        renderFlasher('error', 'Error',
+                            `You can only add maximum ${shifts.length} shifts per department!`)
+                        return;
+
+                    }
+                    let shiftHTML = DepartmentShiftRowHTML(deptId);
+                    $(`#shift-department-${deptId} .child-shift-container`).append(shiftHTML);
+                    ApplySelect2OnShiftSelect();
+                })
+
+                $(document).on('click', '.remove-shift-btn', function() {
+                    const deptId = $(this).data('dep-id');
+                    const currentShiftCount = $(`#shift-department-${deptId} .child-shift-container .shift-row`)
+                        .length
+                    if (currentShiftCount > 1) {
+                        $(this).closest('.shift-row').remove();
+                    }
+                })
+
+
+
+
             })
         </script>
     @endpush

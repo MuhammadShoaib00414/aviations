@@ -66,7 +66,7 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Notes</th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="2">
-                    Last Update
+                    Updated
                 </th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
@@ -101,13 +101,13 @@
                 </th> --}}
                 <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13 py-0">Date
+                <th nowrap="nowrap" class="px-13 py-0">Time
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">Schedule
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13 py-0">Date
+                <th nowrap="nowrap" class="px-13 py-0">Time
                 </th>
             </tr>
         </thead>
@@ -329,22 +329,27 @@
                         data: 'created_at',
                         class: 'text-nowrap'
                     },
-                      {
+                    {
                         data: 'actions',
                         searchable: false,
                         sortable: false,
                         class: 'text-start text-nowrap'
                     }
                 ],
+                "order": [],
+                "columnDefs": [{
+                    "orderable": true, // Columns sortable hain
+                    "sorting": false, // Initial state me sorting off
+                }],
                 drawCallback: function(settings) {
-                        // Force renumbering after every draw (sorting, pagination, etc.)
-                        var api = this.api();
-                        api.column(1, {
-                            page: 'current'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
+                    // Force renumbering after every draw (sorting, pagination, etc.)
+                    var api = this.api();
+                    api.column(1, {
+                        page: 'current'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
             });
             // Export to CSV
             $('.exportCsv1').on('click', function() {

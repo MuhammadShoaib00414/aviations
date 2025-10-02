@@ -130,7 +130,7 @@ class AdjustFlightTimings extends Command
                 }
             }
             $flight->save();
-            Log::info('Timings adjusted for flight#'.$flight->id);
+            // Log::info('Timings adjusted for flight#'.$flight->id);
         } else {
             $flight = Flight::where(function($query) {
                         $query->whereNotNull('scheduled_arrival_time')
@@ -140,7 +140,7 @@ class AdjustFlightTimings extends Command
                             ->whereRaw('scheduled_arrival_time < scheduled_departure_time');
                         })
                         ->first();
-            \Log::info(json_encode($flight));
+            // \Log::info(json_encode($flight));
             if (!empty($flight)) {
                 $flight->scheduled_arrival_time = Carbon::parse($flight->scheduled_arrival_time)->addDay();
                 $flight->save();

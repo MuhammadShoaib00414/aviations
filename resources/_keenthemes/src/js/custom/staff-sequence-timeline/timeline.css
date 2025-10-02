@@ -791,6 +791,7 @@ div.timeline-frame div.unassigned {
     background: #79d579;
     border-width: 0 !important;
     padding: 0 !important;
+    padding-left: 8px !important;
 }
 .table tr.day_off > td,
 .table tr.reported_sick > td {
@@ -801,6 +802,7 @@ div.timeline-frame div.day_off {
     background: rgb(240, 166, 64);
     border-width: 0 !important;
     padding: 0 !important;
+    padding-left: 8px !important;
 }
 .Break,
 div.timeline-frame div.Break {

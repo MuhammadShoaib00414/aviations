@@ -193,7 +193,7 @@ class StaffServiceController extends Controller
         }
         $orderByCase .= "ELSE 999 END"; // other services go to the end
 
-        $services = Service::orderByRaw($orderByCase)->get();
+        $services = Service::orderByRaw($orderByCase)->where('deleted_at', null)->get();
 
         // dd($services);
         // Get all assigned rows for this employee
@@ -203,7 +203,7 @@ class StaffServiceController extends Controller
             ->where('employee_id', $employeeId)
             ->get();
 
-        $staffSlas = StaffAirlineSla::where('staff_id', $employeeId)->get();
+        $staffSlas = StaffAirlineSla::where('staff_id', $employeeId)->where('deleted_at', null)->get();
         // dd($staffSlas);
         $direction = 'airline';
         if ($request->has('sort_column') && $request->sort_column === 'airport') {

@@ -712,10 +712,20 @@ class ApiTestingController extends Controller
         //     $flight->forceDelete();
         // }
         // die();
+//         $message = "CRF
+// EY128";
+//         $raw_msg = $message;
 
-        // $new_message = \App\Models\Admin\IMAPMsgs::where('id',198067)->first();
-        // createFlightSchedule($new_message);
-        // die();
+//         $lines = explode("\n", $raw_msg);
+
+//         if (isset($lines[1]) and !empty($lines[1])) {
+//             insertCRFFlight($lines[1], $message, $raw_msg);
+//         }
+//         die();
+
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',30)->first();
+        createFlightSchedule($new_message);
+        die();
 
         $message_body = "MVT
 BA921/22.GEUYJ.STR

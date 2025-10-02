@@ -795,7 +795,7 @@
 
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let rowId = $(this).attr('id');
                                 let airport_id = $('#airport').find(":selected").val();
 
@@ -961,7 +961,7 @@
                             if (key === "swap") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
@@ -1008,7 +1008,7 @@
                             if (key === "terminal") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
 
@@ -1043,7 +1043,7 @@
                             if (key === "break") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
 
@@ -1078,7 +1078,7 @@
                             if (key === "remove_break") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
 
@@ -1113,7 +1113,7 @@
                             if (key === "remove_terminal") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
 
@@ -1148,7 +1148,7 @@
                             if (key === "add") {
                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
                                 let row = $(this).attr('id');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
@@ -1247,7 +1247,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 ...fromItemPayLoad,
                                 test: "box-to-line"
                             };
@@ -1308,7 +1308,7 @@
                             let payload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 ...fromItemPayLoad,
                                 test: "member-to-line (sidebar only)"
                             };
@@ -1356,7 +1356,7 @@
                             let pastePayload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
+                                date: $(".dateFilter").val().split(' - ')[0],
                                 ...fromItemPayLoad,
                                 test: "line-to-member 1"
                             };
@@ -1630,7 +1630,7 @@
                                 let row = $(this).attr('id');
                                 let employee_id = $(this).attr('data-employee_id');
                                 let add_line = $(this).attr('data-add_line');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
@@ -1768,7 +1768,7 @@
                             }
                             if (key === "duplicate") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let rowId = $(this).attr('id');
                                 let airport_id = $('#airport').find(":selected").val();
 
@@ -1877,7 +1877,7 @@
                                 let row = $(this).attr('id');
                                 let employee_id = $(this).attr('data-employee_id');
                                 // let add_line = $(this).attr('data-add_line');
-                                let date = $('.dateFilter').val();
+                                let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({

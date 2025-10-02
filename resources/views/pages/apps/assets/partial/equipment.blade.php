@@ -1294,7 +1294,7 @@
             </div>
             <div class="modal-footer">
                 <button type="submit" class="submitButton submitButton-green"
-                    id="EQuploadDocumentButton">Upload</button>
+                    id="EQuploadDocumentButton">Save</button>
             </div>
         </div>
     </div>
@@ -2409,7 +2409,7 @@
         });
 
 
-        // Edit Equipment  Work Here 
+        // Edit Equipment  Work Here
 
 
         // Edit Radio Button Here
@@ -3398,11 +3398,11 @@
                             return `
                                                     <div class="btn-group btn-group-sm" role="group">
                                                         @can('Equipment List Edit')
-                                                            
+
                                                         <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
                                                         @endcan
                                                         @can('Equipment List Delete')
-                                                            
+
                                                         <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
                                                         @endcan
                                                     </div>`;
@@ -3410,11 +3410,11 @@
                             return `
                                                     <div class="btn-group btn-group-sm" role="group">
                                                         @can('Equipment List Edit')
-                                                            
+
                                                         <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
                                                         @endcan
                                                         @can('Equipment List Delete')
-                                                            
+
                                                         <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
                                                         @endcan
                                                     </div>`;

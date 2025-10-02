@@ -49,10 +49,10 @@ class FlightDataByAircraftReg extends Command
             $arrival_airport_id = $flight->arrival_airport_id;
             $isValid = airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id);
             if ($isValid) {
-                \Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
+                // \Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
                 getFlightDataByAircraftReg($flight->id);
             } else {
-                \Log::info("No handling flight. (Auto Removed): ".$flight->id.' '.$flight->flight_info);
+                // \Log::info("No handling flight. (Auto Removed): ".$flight->id.' '.$flight->flight_info);
                 $flight->update([
                     'status'    =>  'Removed',
                     'removal_reason'    =>  'No handling flight. (Auto Removed)',

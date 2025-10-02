@@ -321,7 +321,7 @@
                         @can('Airline Detail Flight Schedule View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab me-3 text-dark rounded border-0"
-                                    data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
+                                    data-bs-toggle="tab" id="scheduleTab" href="#tabschedule" aria-selected="false" tabindex="-1"
                                     role="tab">Schedule</a>
                             </li>
                         @endCan

@@ -16,7 +16,7 @@ use App\Models\TempFlightSchedule;
 class ImportFlightScheduleDetail extends Model
 {
     use HasFactory,SoftDeletes;
-    
+
     protected $table="import_flight_schedule_details";
 
     protected $fillable = [
@@ -39,7 +39,8 @@ class ImportFlightScheduleDetail extends Model
         'notes',
         'total_flights',
         'status',
-        'updated_by_id'
+        'updated_by_id',
+        'deleted_at'
     ];
 
     public function Flight(): BelongsTo

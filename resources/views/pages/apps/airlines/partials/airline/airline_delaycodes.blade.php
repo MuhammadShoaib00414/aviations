@@ -522,7 +522,8 @@
                                     },
                                     type: "GET",
                                 },
-                                columns: [{
+                                columns: [
+                                    {
                                         data: 'sel',
                                         name: 'sel',
                                         orderable: false,
@@ -630,6 +631,11 @@
 
 
                         ],
+                         "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     createdRow: function(row, data, dataIndex) {
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },

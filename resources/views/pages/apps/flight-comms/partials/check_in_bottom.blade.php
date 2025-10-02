@@ -3442,7 +3442,7 @@
 
                             <input type="text" name="cargo"
                                    value="{{ $flight_details['flight']['cargo'] }}" autocomplete="off"
-                                   class="payload-input cargo_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   class="payload-input-wt cargo_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    id="cargo" placeholder="-" oninput="formatNumber(this)">
                             @php
                                 $payload_total += is_numeric($flight_details['flight']['cargo'])
@@ -3468,7 +3468,7 @@
 
                             <input type="text" name="baggage"
                                    value="{{ $flight_details['flight']['baggage'] }}" autocomplete="off"
-                                   class="payload-input bag_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   class="payload-input-wt bag_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    id="baggage" placeholder="-" oninput="formatNumber(this)">
                             @php
                                 $payload_total += is_numeric($flight_details['flight']['baggage'])
@@ -3494,7 +3494,7 @@
 
                             <input type="text" name="mail" autocomplete="off"
                                    value="{{ $flight_details['flight']['mail'] }}"
-                                   class="payload-input mail_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   class="payload-input-wt mail_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    id="mail" placeholder="-" oninput="formatNumber(this)">
                             @php
                                 $payload_total += is_numeric($flight_details['flight']['mail'])
@@ -3521,7 +3521,7 @@
 
                             <input type="text" name="eic" autocomplete="off"
                                    value="{{ $flight_details['flight']['eic'] }}"
-                                   class="payload-input  eic_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   class="payload-input-wt  eic_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    id="eic" placeholder="-" oninput="formatNumber(this)">
                             @php
                                 $payload_total += is_numeric($flight_details['flight']['eic'])
@@ -3548,7 +3548,7 @@
 
                             <input type="text" name="transit" autocomplete="off"
                                    value="{{ $flight_details['flight']['transit'] }}"
-                                   class="payload-input transit_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   class="payload-input-wt transit_wt border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    id="transit" placeholder="-" oninput="formatNumber(this)">
                             @php
                                 $payload_total += is_numeric($flight_details['flight']['transit'])
@@ -3601,7 +3601,7 @@
                                 $formatted_WTtotal = number_format($total);
                             @endphp
                             <input type="text" name="text" autocomplete="off"
-                                   value="{{ $formatted_WTtotal }}" id="payload_total"
+                                   value="{{ $formatted_WTtotal }}" id="payloadWT_total"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    disabled oninput="formatNumber(this)">
                         </td>
@@ -4072,7 +4072,7 @@
                                 // Format total with commas
                                 $formatted_WTtotal = number_format($total);
                             @endphp
-                            <input type="text" name="text" autocomplete="off" id="all_payload_total"
+                            <input type="text" name="text" autocomplete="off" id="all_payloadWT_total"
                                    value="{{ $formatted_WTtotal }}"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
                                    disabled oninput="formatNumber(this)">
@@ -4420,6 +4420,7 @@
     // Paylod Total Calculation
     function calculatePayloadTotal() {
         let payloadTotal = 0;
+        let payloadWTTotal = 0;
         let cargo_pcstotal = 0;
         let cargo_wttotal = 0;
         let bag_pcstotal = 0;
@@ -4435,6 +4436,12 @@
             let rawValue = input.value.replace(/,/g, ''); // Remove commas before parsing
             let value = parseFloat(rawValue) || 0;
             payloadTotal += value;
+        });
+
+        document.querySelectorAll('.payload-input-wt').forEach(input => {
+            let rawValue = input.value.replace(/,/g, '');
+            let value = parseFloat(rawValue) || 0;
+            payloadWTTotal += value;
         });
 
 
@@ -4492,6 +4499,7 @@
 
         // Update the total field
         document.getElementById('payload_total').value = payloadTotal.toLocaleString();
+        document.getElementById('payloadWT_total').value = payloadWTTotal.toLocaleString();
         document.getElementById('cargo_pcs_total').value = cargo_pcstotal.toLocaleString();
         document.getElementById('cargo_wt_total').value = cargo_wttotal.toLocaleString();
         document.getElementById('bag_pcs_total').value = bag_pcstotal.toLocaleString();
@@ -4503,6 +4511,7 @@
         document.getElementById('transit_pcs_total').value = transit_pcstotal.toLocaleString();
         document.getElementById('transit_wt_total').value = transit_wttotal.toLocaleString();
         document.getElementById('all_payload_total').value = payloadTotal.toLocaleString();
+        document.getElementById('all_payloadWT_total').value = payloadWTTotal.toLocaleString();
 
     }
 

@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\FlightPositionController;
+use App\Http\Controllers\AircraftCargoPositionController;
 
 //For APIs
 use App\Http\Controllers\Api\V1\AuthController;
@@ -36,6 +37,10 @@ Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFligh
 
 
 Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightPositionData']);
+
+// Aircraft Demo API endpoints
+Route::get('/flight-data', [AircraftCargoPositionController::class, 'getFlightData']);
+Route::post('/reprocess-cpm', [AircraftCargoPositionController::class, 'reprocessCpmMessage']);
 
 
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Occ;
 
 use App\Http\Controllers\Controller;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Flight;
@@ -2042,6 +2043,73 @@ class FlightScheduleController extends Controller
             return redirect()->back()->with('error', $msg)->withInput();
         }
     }
+
+    // Delete Scheduled  Flight
+
+    public function deleteSchedule($id)
+    {
+
+        try {
+            $schedule = ImportFlightScheduleDetail::findOrFail($id);
+            $schedule->deleted_at = now();
+            $schedule->save();
+
+            Flasher::addSuccess('Schedule deleted');
+
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
+        } catch (\Exception $e) {
+            Flasher::addError('Failed to delete Schedule');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
+        }
+    }
+
+    // Schdule Bulk  Delete
+
+    public function bulkScheduleDelete(Request $request)
+    {
+        $ids = $request->input('ids', []);
+
+
+        if (!empty($ids)) {
+            try {
+                ImportFlightScheduleDetail::whereIn('id', $ids)->update(['deleted_at' => now()]);
+
+                Flasher::addSuccess('Selected schedules deleted');
+
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => true,
+                ];
+                return response()->json($response);
+
+            } catch (\Exception $e) {
+                Flasher::addError('Failed to delete selected schedules');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
+        }
+
+        Flasher::addError('No schedules selected for deletion');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => false,
+        ];
+        return response()->json($response);
+    }
+
+
 
     /*public function sinlgeFlightDetailUpdate(Request $request)
     {

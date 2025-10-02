@@ -72,9 +72,25 @@ class FlightPositionNewController extends Controller
             ->select('id', 'iata_code')
             ->get();
 
-        // Cache allAirports for 24 hours since airport data rarely changes
-        $allAirports = Cache::remember('all_airports_map_static', 86400, function () {
-            return Airport::whereNotNull('latitude')
+        // Cache allAirports - only show airports that are actually used in flights
+        $allAirports = Cache::remember('online_airports_from_flights', 3600, function () {
+            // Get unique airport IDs from flights table (both departure and arrival)
+            $usedAirportIds = DB::table('flights')
+                ->select('departure_airport_id as airport_id')
+                ->whereNotNull('departure_airport_id')
+                ->union(
+                    DB::table('flights')
+                        ->select('arrival_airport_id as airport_id')
+                        ->whereNotNull('arrival_airport_id')
+                )
+                ->distinct()
+                ->pluck('airport_id')
+                ->filter()
+                ->toArray();
+
+            // Get airports that are used in flights and have valid coordinates
+            return Airport::whereIn('id', $usedAirportIds)
+                ->whereNotNull('latitude')
                 ->whereNotNull('longitude')
                 ->whereNotNull('iata_code')
                 ->select([

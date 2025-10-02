@@ -990,7 +990,7 @@
                         render: function(data, type, row) {
                             if (type === 'display' && data) {
 
-                                return `<span class="text-danger">${data}</span>`;
+                                return `<span>${data}</span>`;
                             }
                             return data;
                         }
