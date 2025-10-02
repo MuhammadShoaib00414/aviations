@@ -2388,13 +2388,13 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
-                $conut = $a + 1;
-                $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
-                $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
-                $jsonData[] = [
-                    'start_date'    => $start_datetime,
-                    'end_date'      => $unassigned_end_datetime,
-                    "group"         => "<span class='tooltip-wrapper' tabindex='0'>
+                    $conut = $a + 1;
+                    $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+                    $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
+                    $jsonData[] = [
+                        'start_date'    => $start_datetime,
+                        'end_date'      => $unassigned_end_datetime,
+                        "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
@@ -2404,10 +2404,10 @@ class StaffWatchController extends Controller
                                
                             </span>
                             ",
-                    'className'     => "unassigned",
-                    'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
-                ];
-                $a++;
+                        'className'     => "unassigned",
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                    ];
+                    $a++;
                 }
             }
         }
@@ -12778,7 +12778,7 @@ class StaffWatchController extends Controller
                             })->isNotEmpty()
                             // Not available check
                             || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
-                            // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                            // Day off check
                             || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                         );
                     }),
@@ -12830,91 +12830,255 @@ class StaffWatchController extends Controller
                     });
 
                     if (isset($rosterSetting) && isset($rosterSetting?->airline_type) && $rosterSetting?->airline_type == 'with_staff') {
-                        $employeesWithAllServices = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
-                            foreach ($requiredServices as $service) {
-                                $hasService = $employee->staffAirlineServices
-                                    ->where('airport_id', $airportId)
-                                    ->where('airline_id', $service['airline_id'])
-                                    ->where('service_id', $service['service_id'])
-                                    ->isNotEmpty();
+                        Log::info("=== WITH_STAFF ASSIGNMENT STARTED ===");
+                        Log::info("Date: {$date}, Airport ID: {$airportId}, Row: {$row}");
+                        Log::info("Total Available Employees: " . $availableEmployees->count());
+                        Log::info("Total Grouped Rows: " . count($groupedRows));
 
-                                if (!$hasService) {
-                                    return false;
+                        $employeeRowScores = [];
+
+                        foreach ($availableEmployees as $employee) {
+                            Log::info("--- Processing Employee: {$employee->name} (ID: {$employee->id}) ---");
+                            $employeeRowScores[$employee->id] = [];
+
+                            // Check all rows for this employee
+                            foreach ($groupedRows as $checkRow => $checkRowGroup) {
+                                $checkRequiredServices = $checkRowGroup->map(function ($sequence) use ($checkRow) {
+                                    return [
+                                        'airline_id' => $sequence->slaService->airlineSla->airline_id,
+                                        'service_id' => $sequence->slaService->airlineSla->service_id,
+                                    ];
+                                })->unique();
+
+                                Log::info("Checking Row {$checkRow} for Employee {$employee->name}");
+                                Log::info("Required Services for Row {$checkRow}:", $checkRequiredServices->toArray());
+
+                                $rowScore = 0;
+                                $hasAllServices = true;
+                                $authorizedServicesCount = 0;
+                                $priorityServicesCount = 0; // NEW: Count priority services
+                                $serviceDetails = [];
+
+                                foreach ($checkRequiredServices as $service) {
+                                    $employeeService = $employee->staffAirlineServices
+                                        ->where('airport_id', $airportId)
+                                        ->where('airline_id', $service['airline_id'])
+                                        ->where('service_id', $service['service_id'])
+                                        ->first();
+
+                                    if ($employeeService) {
+                                        $priorityScore = match ($employeeService->priority_level) {
+                                            1 => 3,
+                                            2 => 2,
+                                            3 => 1,
+                                            default => 0
+                                        };
+                                        $rowScore += $priorityScore;
+                                        $authorizedServicesCount++;
+
+                                        // NEW: Count priority services (level 1, 2, 3)
+                                        if ($employeeService->priority_level) {
+                                            $priorityServicesCount++;
+                                        }
+
+                                        $serviceDetails[] = [
+                                            'airline_id' => $service['airline_id'],
+                                            'service_id' => $service['service_id'],
+                                            'priority_level' => $employeeService->priority_level,
+                                            'priority_score' => $priorityScore,
+                                            'status' => 'AUTHORIZED'
+                                        ];
+                                    } else {
+                                        $hasAllServices = false;
+                                        $serviceDetails[] = [
+                                            'airline_id' => $service['airline_id'],
+                                            'service_id' => $service['service_id'],
+                                            'priority_level' => null,
+                                            'priority_score' => 0,
+                                            'status' => 'NOT_AUTHORIZED'
+                                        ];
+                                    }
+                                }
+
+                                Log::info("Employee {$employee->name} - Row {$checkRow} Results:", [
+                                    'hasAllServices' => $hasAllServices,
+                                    'authorizedServicesCount' => $authorizedServicesCount,
+                                    'priorityServicesCount' => $priorityServicesCount, // NEW
+                                    'totalServices' => count($checkRequiredServices),
+                                    'rowScore' => $rowScore,
+                                    'serviceDetails' => $serviceDetails
+                                ]);
+
+                                // IMPROVED SCORING LOGIC:
+                                if ($hasAllServices) {
+                                    // Priority-based scoring with higher weightage for priority services
+                                    $priorityWeight = $priorityServicesCount * 100; // Priority services ko zyada weight
+                                    $finalScore = $rowScore + 1000 + $priorityWeight;
+
+                                    $employeeRowScores[$employee->id][$checkRow] = [
+                                        'score' => $finalScore,
+                                        'total_services' => count($checkRequiredServices),
+                                        'authorized_services' => $authorizedServicesCount,
+                                        'priority_services' => $priorityServicesCount, // NEW
+                                        'has_priority' => true,
+                                        'base_score' => $rowScore,
+                                        'priority_weight' => $priorityWeight
+                                    ];
+                                    Log::info("✅ Employee {$employee->name} - Row {$checkRow}: HAS ALL SERVICES + PRIORITY, Priority Services: {$priorityServicesCount}, Final Score: {$finalScore}");
+                                } else if ($authorizedServicesCount > 0) {
+                                    // Non-priority employees - but still consider priority services count
+                                    $priorityBonus = $priorityServicesCount * 50; // Priority services bonus
+                                    $finalScore = $authorizedServicesCount + $priorityBonus;
+
+                                    $employeeRowScores[$employee->id][$checkRow] = [
+                                        'score' => $finalScore,
+                                        'total_services' => count($checkRequiredServices),
+                                        'authorized_services' => $authorizedServicesCount,
+                                        'priority_services' => $priorityServicesCount, // NEW
+                                        'has_priority' => false,
+                                        'base_score' => $rowScore,
+                                        'priority_bonus' => $priorityBonus
+                                    ];
+                                    Log::info("⚠️ Employee {$employee->name} - Row {$checkRow}: PARTIAL SERVICES ({$authorizedServicesCount}/{$checkRequiredServices->count()}), Priority Services: {$priorityServicesCount}, Final Score: {$finalScore}");
+                                } else {
+                                    Log::info("❌ Employee {$employee->name} - Row {$checkRow}: NO AUTHORIZED SERVICES");
                                 }
                             }
-                            return true;
-                        });
+                        }
 
-                        $employeesWithRowPriority = $employeesWithAllServices->map(function ($employee) use ($requiredServices, $airportId, $row) {
+                        // Log all employee scores
+                        Log::info("=== ALL EMPLOYEE SCORES SUMMARY ===");
+                        foreach ($employeeRowScores as $employeeId => $rowScores) {
+                            $employee = $availableEmployees->firstWhere('id', $employeeId);
+                            Log::info("Employee: {$employee->name} (ID: {$employeeId})");
+                            foreach ($rowScores as $rowNumber => $scoreData) {
+                                Log::info("  Row {$rowNumber}: Score={$scoreData['score']}, AuthServices={$scoreData['authorized_services']}/{$scoreData['total_services']}, PriorityServices={$scoreData['priority_services']}, HasPriority=" . ($scoreData['has_priority'] ? 'Yes' : 'No'));
+                            }
+                        }
 
-                            $rowSpecificPriority = 0;
-                            $matchedServices = [];
+                        // IMPROVED: Best combination finding with priority consideration
+                        $bestCombination = null;
+                        $bestScore = -1;
 
-                            foreach ($requiredServices as $service) {
-                                $employeeService = $employee->staffAirlineServices
-                                    ->where('airport_id', $airportId)
-                                    ->where('airline_id', $service['airline_id'])
-                                    ->where('service_id', $service['service_id'])
-                                    ->first();
+                        foreach ($employeeRowScores as $employeeId => $rowScores) {
+                            foreach ($rowScores as $rowNumber => $scoreData) {
+                                // NEW: Priority-based selection - prioritize rows with more priority services
+                                $adjustedScore = $scoreData['score'];
 
-                                if ($employeeService) {
-                                    $priorityScore = match ($employeeService->priority_level) {
-                                        1 => 3,
-                                        2 => 2,
-                                        3 => 1,
-                                        default => 0
-                                    };
-                                    $rowSpecificPriority += $priorityScore;
-                                    $matchedServices[] = [
-                                        'service' => $service['service_name'],
-                                        'airline' => $service['airline_name'],
-                                        'priority' => $employeeService->priority_level,
-                                        'priority_score' => $priorityScore
+                                // Additional bonus for employees with priority in this specific row
+                                if ($scoreData['priority_services'] > 0) {
+                                    $adjustedScore += $scoreData['priority_services'] * 200;
+                                }
+
+                                if ($adjustedScore > $bestScore) {
+                                    $bestScore = $adjustedScore;
+                                    $bestCombination = [
+                                        'employee_id' => $employeeId,
+                                        'row' => $rowNumber,
+                                        'score' => $scoreData['score'],
+                                        'adjusted_score' => $adjustedScore, // NEW
+                                        'total_services' => $scoreData['total_services'],
+                                        'authorized_services' => $scoreData['authorized_services'],
+                                        'priority_services' => $scoreData['priority_services'], // NEW
+                                        'has_priority' => $scoreData['has_priority'],
+                                        'base_score' => $scoreData['base_score']
                                     ];
                                 }
                             }
-
-                            return [
-                                'employee' => $employee,
-                                'row_priority_score' => $rowSpecificPriority,
-                                'matched_services' => $matchedServices,
-                                'total_required_services' => count($requiredServices),
-                                'has_all_services' => count($matchedServices) === count($requiredServices) // Verification
-                            ];
-                        })->filter(function ($data) use ($requiredServices) {
-                            return $data['has_all_services'] === true;
-                        });
-
-                        $sorted = $employeesWithRowPriority->sortByDesc('row_priority_score');
-
-                        if ($sorted->isNotEmpty()) {
-                            $bestEmployeeData = $sorted->first();
-                            $bestEmployee = $bestEmployeeData['employee'];
-
-                            StaffSequence::where('row', $row)
-                                ->where('airport_id', $airportId)
-                                ->whereDate('date', $date)
-                                ->update(['employee_id' => $bestEmployee->id]);
-
-                            $assignments[$item->format('Y-m-d')][] = [
-                                'row' => $row,
-                                'total_hours' => $totalHours,
-                                'employee_id' => $bestEmployee->id,
-                                'employee_name' => $bestEmployee->name,
-                                'work_type' => $type,
-                                'row_priority_score' => $bestEmployeeData['row_priority_score'],
-                                'matched_services' => $bestEmployeeData['matched_services'],
-                                'required_services' => $requiredServices->toArray(),
-                                'has_all_services' => true // Confirmation
-                            ];
-
-                            $employeeTypes[$type] = $employeeTypes[$type]->filter(function ($emp) use ($bestEmployee) {
-                                return $emp->id !== $bestEmployee->id;
-                            });
-
-                            $assigned = true;
-                            break;
                         }
+
+                        Log::info("=== BEST COMBINATION FOUND ===");
+                        if ($bestCombination) {
+                            $bestEmployee = $availableEmployees->firstWhere('id', $bestCombination['employee_id']);
+                            Log::info("🏆 BEST EMPLOYEE: {$bestEmployee->name} (ID: {$bestCombination['employee_id']})");
+                            Log::info("🏆 BEST ROW: {$bestCombination['row']}");
+                            Log::info("🏆 SCORE DETAILS:", $bestCombination);
+
+                            // IMPROVED: Check if this assignment makes sense
+                            $shouldAssign = false;
+                            $assignReason = '';
+
+                            // Case 1: Best row matches current row - ALWAYS ASSIGN
+                            if ($bestCombination['row'] == $row) {
+                                $shouldAssign = true;
+                                $assignReason = "Best combination row matches current row";
+                            }
+                            // Case 2: Employee has priority services in current row
+                            elseif ($bestCombination['priority_services'] > 0) {
+                                $shouldAssign = true;
+                                $assignReason = "Employee has priority services in current row ({$bestCombination['priority_services']} priority services)";
+                            }
+                            // Case 3: Sufficient authorized services (only if no priority conflicts)
+                            else {
+                                $currentRowAuthorizedCount = 0;
+                                $currentRowPriorityCount = 0;
+
+                                foreach ($requiredServices as $service) {
+                                    $employeeService = $bestEmployee->staffAirlineServices
+                                        ->where('airport_id', $airportId)
+                                        ->where('airline_id', $service['airline_id'])
+                                        ->where('service_id', $service['service_id'])
+                                        ->first();
+
+                                    if ($employeeService) {
+                                        $currentRowAuthorizedCount++;
+                                        if ($employeeService->priority_level) {
+                                            $currentRowPriorityCount++;
+                                        }
+                                    }
+                                }
+
+                                $requiredThreshold = ceil(count($requiredServices) / 2);
+
+                                // Only assign if no priority services in current row and sufficient authorization
+                                if ($currentRowPriorityCount == 0 && $currentRowAuthorizedCount >= $requiredThreshold) {
+                                    $shouldAssign = true;
+                                    $assignReason = "Sufficient authorized services in current row ({$currentRowAuthorizedCount} >= {$requiredThreshold}) with no priority conflicts";
+                                } else {
+                                    $assignReason = "Not qualified - Priority conflicts or insufficient authorization";
+                                }
+                            }
+
+                            Log::info("Assignment Decision: {$assignReason}");
+
+                            if ($shouldAssign) {
+                                StaffSequence::where('row', $row)
+                                    ->where('airport_id', $airportId)
+                                    ->whereDate('date', $date)
+                                    ->update(['employee_id' => $bestEmployee->id]);
+
+                                Log::info("✅ ASSIGNMENT SUCCESSFUL: Employee {$bestEmployee->name} assigned to Row {$row}");
+
+                                $assignments[$item->format('Y-m-d')][] = [
+                                    'row' => $row,
+                                    'total_hours' => $totalHours,
+                                    'employee_id' => $bestEmployee->id,
+                                    'employee_name' => $bestEmployee->name,
+                                    'work_type' => $type,
+                                    'priority_score' => $bestCombination['score'],
+                                    'total_services' => $bestCombination['total_services'],
+                                    'authorized_services' => $bestCombination['authorized_services'],
+                                    'priority_services' => $bestCombination['priority_services'], // NEW
+                                    'has_priority' => $bestCombination['has_priority'],
+                                    'base_score' => $bestCombination['base_score'],
+                                    'required_services' => $requiredServices->toArray(),
+                                    'assign_reason' => $assignReason
+                                ];
+
+                                $employeeTypes[$type] = $employeeTypes[$type]->filter(function ($emp) use ($bestEmployee) {
+                                    return $emp->id !== $bestEmployee->id;
+                                });
+
+                                $assigned = true;
+                                break;
+                            } else {
+                                Log::info("❌ ASSIGNMENT SKIPPED: " . $assignReason);
+                            }
+                        } else {
+                            Log::warning("🚫 NO BEST COMBINATION FOUND - No suitable employee for any row");
+                        }
+
+                        Log::info("=== WITH_STAFF ASSIGNMENT COMPLETED ===");
                     } else {
                         $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                             foreach ($requiredServices as $service) {
