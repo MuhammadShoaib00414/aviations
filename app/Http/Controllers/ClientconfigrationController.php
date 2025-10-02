@@ -83,6 +83,7 @@ class ClientconfigrationController extends Controller
             'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
             'min_work_day' => 'required|numeric|max:6',
             'max_work_day' => 'required|numeric|max:6',
+            'streak_consider_leave' => 'nullable|numeric',
             'first_week_days' => 'required|numeric|max:6',
             'second_week_days' => 'required|numeric|max:6',
 
@@ -135,6 +136,7 @@ class ClientconfigrationController extends Controller
         $setting = company_dayoff_settings::firstOrNew();
         $setting->min_work_days = $request->min_work_day;
         $setting->max_work_days = $request->max_work_day;
+        $setting->streak_consider_leave = $request->streak_consider_leave;
         $setting->off_cycle_pattern = $off_cycle_pattern;
         $setting->weekend_days  = $request->weekend_days;
         $setting->save();
