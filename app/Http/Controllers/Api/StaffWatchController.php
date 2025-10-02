@@ -2387,7 +2387,7 @@ class StaffWatchController extends Controller
             }
 
             if ($is_unassigned === true) {
-                // if (isset($roster_services) && $roster_services->count() == 0) {
+                if (isset($roster_services) && $roster_services->count() == 0) {
                 $conut = $a + 1;
                 $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
                 $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
@@ -2408,7 +2408,7 @@ class StaffWatchController extends Controller
                     'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                 ];
                 $a++;
-                // }
+                }
             }
         }
         // $css = '';
