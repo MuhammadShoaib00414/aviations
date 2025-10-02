@@ -240,14 +240,14 @@ class StaffController extends Controller
 
                 // Delete Button with permission check
                 if (auth()->user()->can('All Current Staff Delete')) {
-                    $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline'>
-            " . csrf_field() . method_field('DELETE') . "
-            <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                    data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                    data-form-id='{$employee->id}' title='Delete'>
-                Delete
-            </button>
-        </form>";
+                    $actionButtons .= "
+                        <button type='button'
+                                class='bs-pass-para staffDelBtn  deleteBtn text-white rounded-end w-50px text-center'
+                                data-id='{$employee->id}'>
+                            Delete
+                        </button>
+                    ";
+
                 }
 
                 $actionButtons .= "</div>";
@@ -2844,13 +2844,12 @@ class StaffController extends Controller
     public function destroy($id)
     {
 
-
         // if (Auth::user()->can('Delete Employee')) {
         $employee = Employee::findOrFail($id);
         $user = User::where('id', '=', $employee->user_id)->first();
         $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
         $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
-        $payslips = PaySlip::where('created_by', $id)->get();
+//        $payslips = PaySlip::where('created_by', $id)->get();
 
         $employee->deleted_at =  now();
         $user->deleted_at =  now();
@@ -2863,9 +2862,9 @@ class StaffController extends Controller
             $contractdelete->delete();
         }
 
-        foreach ($payslips as $payslip) {
-            $payslip->delete();
-        }
+//        foreach ($payslips as $payslip) {
+//            $payslip->delete();
+//        }
 
         $dir = storage_path('uploads/document/');
         foreach ($emp_documents as $emp_document) {
@@ -2881,7 +2880,15 @@ class StaffController extends Controller
             }
         }
 
-        return redirect('/hr/staff')->with('success', 'Employee deleted.');
+        Flasher::addSuccess('Employee deleted.');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+
+//        return redirect('/hr/staff')->with('success', 'Employee deleted.');
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
