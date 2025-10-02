@@ -12,7 +12,7 @@ class Position extends Model
     // use HasFactory;
     use SoftDeletes;
     protected $fillable = [
-        'name','color','report_to','alternate_report_to' ,'department_id', 'type', 'is_head' , 'role_id','parent_id'
+        'name','color','report_to','alternate_report_to','cross_reporting' ,'department_id', 'type', 'is_head' , 'role_id','parent_id'
         // Add any other fields here that you want to allow mass assignment for
     ];
 
@@ -29,7 +29,7 @@ class Position extends Model
     {
         return $this->hasMany(Employee::class, 'designation_id');
     }
-    
+
     public function employee()
     {
         return $this->hasOne(Employee::class, 'designation_id');
@@ -52,7 +52,7 @@ class Position extends Model
     // public function employees() {
     //     return $this->hasMany(Employee::class);
     // }
-    
+
     public function user() {
         return $this->belongsTo(User::class);
     }

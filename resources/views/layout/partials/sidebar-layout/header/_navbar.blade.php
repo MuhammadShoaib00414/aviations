@@ -1,3 +1,9 @@
+@php
+
+    $userId = Auth::user()->id;
+    $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
+
+@endphp
 <!--begin::Navbar-->
 <div class="app-navbar flex-shrink-0">
     <div class="app-navbar-item ms-1 ms-md-4">
@@ -35,20 +41,35 @@
             <span class="text-black fs-8 fw-bold lh-1">{{ Auth::user()->type ?? 'N/A' }}</span>
         </div>
 
-        <div class="cursor-pointer symbol symbol-35px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+        <!-- Avatar trigger -->
+        <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
+            id="user-avatar" class="cursor-pointer symbol symbol-35px" data-kt-menu-trigger="hover"
             data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
             @if (Auth::user()->profile_photo_url)
                 <img src="{{ \Auth::user()->profile_photo_url }}" class="rounded-3" alt="user" />
             @else
+                @php
+                    $parts = explode(' ', trim(Auth::user()->name));
+                    $initials = '';
+                    if (isset($parts[0])) {
+                        $initials .= strtoupper(substr($parts[0], 0, 1));
+                    }
+                    if (isset($parts[1])) {
+                        $initials .= strtoupper(substr($parts[1], 0, 1));
+                    }
+                @endphp
+
                 <div
                     class="symbol-label fs-3 {{ app(\App\Actions\GetThemeType::class)->handle('bg-primary text-white', Auth::user()->name) }}">
-                    {{ substr(Auth::user()->name, 0, 1) }}
+                    {{ $initials }}
                 </div>
             @endif
+        </a>
 
-        </div>
+        <!-- Dropdown -->
         @include('partials/menus/_user-account-menu')
     </div>
+
 
     <div class="app-navbar-item d-lg-none ms-2 me-n2" title="Show header menu">
         <div class="btn btn-flex btn-icon btn-active-color-primary w-30px h-30px" id="kt_app_header_menu_toggle">
@@ -57,6 +78,15 @@
 </div>
 <!--end::Navbar-->
 <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const avatar = document.getElementById("user-avatar");
+        if (avatar) {
+            avatar.addEventListener("click", function(e) {
+                // Make sure click always goes to profile
+                window.location.href = avatar.getAttribute("href");
+            });
+        }
+    });
     const MyApp = (function() {
         // Notification initialization on page load
         window.initialNotificationCount = {{ session('notifications_read', 0) }};

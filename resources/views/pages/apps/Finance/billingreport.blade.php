@@ -962,7 +962,7 @@
                         render: function(data, type, row) {
                             if (type === 'display' && data) {
                                 // Return the formatted HTML with styled text
-                                return `<span class="text-danger">${data}</span>`;
+                                return `<span>${data}</span>`;
                             }
                             return data; // Fallback for other types or if data is missing
                         }

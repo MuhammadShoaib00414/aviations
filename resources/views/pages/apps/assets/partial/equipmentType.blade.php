@@ -52,9 +52,9 @@
             </tr>
             <tr>
                 <th>User</th>
-                <th>Datetime</th>
+                <th>Time</th>
                 <th>User</th>
-                <th>Datetime</th>
+                <th>Time</th>
             </tr>
         </thead>
         <tbody>

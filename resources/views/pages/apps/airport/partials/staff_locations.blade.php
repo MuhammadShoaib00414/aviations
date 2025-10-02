@@ -297,6 +297,11 @@
                         searchable: false
                     },
                 ],
+                  "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                 drawCallback: function(settings) {
                     var table = this.api();
                     table.column(0, {

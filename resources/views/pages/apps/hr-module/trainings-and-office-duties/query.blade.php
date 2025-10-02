@@ -187,10 +187,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Airline</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Service</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Note</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Start Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Start Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Release Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Release Time</th>
                 <th class="px-5 align-middle text-center" colspan="2">Created</th>
                 <th class="px-5 align-middle text-center" colspan="2">Updated</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Actions</th>
@@ -612,14 +612,14 @@
                                     @can('Query Edit')
                                         buttons.push(
                                             `<button class="editBtn editQueryModel w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`
-                                            );
+                                        );
                                     @endcan
 
                                     // Delete button
                                     @can('Query Delete')
                                         buttons.push(
                                             `<button class="deleteBtn delQueryData w-45px" data-id="${row.id}">Delete</button>`
-                                            );
+                                        );
                                     @endcan
 
                                     // Apply rounded classes dynamically
@@ -638,6 +638,11 @@
                             }
 
                         ],
+                        "order": [],
+                        "columnDefs": [{
+                            "orderable": true, // Columns sortable hain
+                            "sorting": false, // Initial state me sorting off
+                        }],
                         drawCallback: function(settings) {
                             var table = this.api();
                             table.column(0, {

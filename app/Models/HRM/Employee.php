@@ -5,6 +5,7 @@ namespace App\Models\HRM;
 use App\Models\Position;
 use App\Models\HRM\Leave;
 use App\Models\Department;
+use App\Models\EmployeeAvailability;
 use App\Models\StaffAirport;
 use App\Models\EmployeeOffDay;
 use App\Models\Scopes\ExcludeSystemAdminScope;
@@ -437,6 +438,12 @@ class Employee extends Model
         // ->whereNotNull('to');
     }
 
+    public function dayOff(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EmployeeAvailability::class, 'employee_id')
+            ->whereNotNull('employee_id');
+    }
+
     public function employeeNotAvailable(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
@@ -534,5 +541,10 @@ class Employee extends Model
     public function leave()
     {
         return $this->hasMany(Leave::class, 'employee_id');
+    }
+
+    public function employeeOffDays()
+    {
+        return $this->hasMany(EmployeeOffDay::class, 'employee_id', 'id');
     }
 }

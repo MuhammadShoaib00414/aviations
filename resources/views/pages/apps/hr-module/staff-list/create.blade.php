@@ -213,24 +213,7 @@
                                                                 for="g_{{ strtolower($gender->name) }}">{{ __($gender->name) }}</label>
                                                         </div>
                                                     @endforeach
-                                                    {{-- <div class="form-check d-flex ps-2">
-                                                        <input type="radio" id="g_male" value="Male"
-                                                            name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
-                                                            for="g_male">{{ __('Male') }}</label>
-                                                    </div>
-                                                    <div class="form-check d-flex ps-5">
-                                                        <input type="radio" id="g_female" value="Female"
-                                                            name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
-                                                            for="g_female">{{ __('Female') }}</label>
-                                                    </div>
-                                                    <div class="form-check d-flex ps-5">
-                                                        <input type="radio" id="g_diver" value="Diver"
-                                                            name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-4 fs-5"
-                                                            for="g_diver">{{ __('Diver') }}</label>
-                                                    </div> --}}
+
                                                 </div>
                                             </div>
                                         </div>
@@ -486,18 +469,7 @@
                                     </div>
                                     <input type="hidden" id="role_name" name="role_name" value="">
 
-                                    <!-- <div class="col-md-12 px-6 mt-6">
-                                        <div class="row">
-                                            <div class="col-lg-5 col-sm-12">
-                                                {{ Form::label('designation_id', __('Position Role'), ['class' => 'text-dark']) }}
-                                            </div>
-                                            <div class="col-lg-7 col-sm-12 px-0">
-                                                <div class="form-icon-user">
-                                                <div id="role_display">Role will appear here</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> -->
+
 
 
                                     <div class="col-md-12 px-6 mt-6">
@@ -634,7 +606,7 @@
                                         </div>
                                     </div>
 
-                                </div>
+                                </d>
                             </div>
                         </div>
                     </div>

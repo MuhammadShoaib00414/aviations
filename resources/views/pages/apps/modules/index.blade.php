@@ -408,7 +408,7 @@
                             $parent_module = DB::table('modules')->get(); // Fetch all records from 'modules' table
                         @endphp
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Parent Module</label>
                             <div class="input-group">
                                 <select id="parentmoduleInput" class="input rounded"
@@ -428,13 +428,13 @@
                                 <input type="hidden" id="permission_name" class="input rounded" placeholder="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Subname</label>
                             <div class="input-group">
                                 <input type="text" id="subname" class="input rounded" placeholder="">
                             </div>
                         </div>
-                        <!-- <div class="col-sm-12 d-flex mt-4">
+                        <!-- <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
                                 <input required="" type="text" id="iconInput" autocomplete="off" class="input rounded"
@@ -442,7 +442,7 @@
                             </div>
                         </div> -->
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
                                 <select id="iconInput" class="input rounded multiselect h-25px">
@@ -481,21 +481,21 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">Hidden Menu</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
                                     id="hiddenMenuCheckbox">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
                                     id="newTabCheckbox">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
@@ -541,7 +541,7 @@
                             $parent_module = DB::table('modules')->get(); // Fetch all records from 'modules' table
                         @endphp
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Parent Module</label>
                             <div class="input-group">
                                 <select id="parentmoduleInputsss" class="input rounded">
@@ -558,14 +558,14 @@
                                     readonly>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Subname</label>
                             <div class="input-group">
                                 <input required="" type="text" id="subnames" autocomplete="off"
                                     class="input rounded" value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
                                 <input required="" type="text" id="moduleIcon" autocomplete="off"
@@ -573,21 +573,21 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">Hidden</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
                                     id="moduleHidden">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
                                     id="moduleNewTab">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-3">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
                                 <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"

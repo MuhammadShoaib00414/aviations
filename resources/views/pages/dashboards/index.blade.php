@@ -2480,7 +2480,7 @@
             }
 
             let locationRequired =
-                "{{ $config->location_required }}"; // Blade variable passed from controller
+                "{{ $config?->location_required }}"; // Blade variable passed from controller
 
             if (locationRequired === "yes") {
                 if (!navigator.geolocation) {

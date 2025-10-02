@@ -48,7 +48,7 @@ class ETDAdjustFlightTimings extends Command
                 $eta = $etd->copy()->addMinutes($minutes_diff);
                 $flight->eta = $eta;
                 $flight->save();
-                Log::info('ETA add for flight# '.$flight->id);
+                // Log::info('ETA add for flight# '.$flight->id);
             }
             
         return Command::SUCCESS;

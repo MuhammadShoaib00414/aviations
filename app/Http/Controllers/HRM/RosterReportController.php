@@ -235,7 +235,7 @@ class RosterReportController extends Controller
             'department:id,name',
             'position:id,name',
             'airport:id,iata_code',
-            'offDays',
+            'dayOff',
             'leaves' => function ($q) use ($startDate, $endDate, $request) {
                 $q->where(function ($query) use ($startDate, $endDate) {
                     $query->whereBetween('start_date', [$startDate, $endDate])
@@ -277,7 +277,7 @@ class RosterReportController extends Controller
             $end = Carbon::parse($endDate);
 
             // dd($employee);
-            $weeklyOffDays = $employee?->offDays?->off_days != null ? $employee?->offDays?->off_days : [];
+
 
             // Get Duties 
 
@@ -314,7 +314,6 @@ class RosterReportController extends Controller
 
             $AllServiceData = $RosterServices->concat($RosterServicesEvent)->sortBy('time_in')->values();
 
-            $weeklyOffDays = array_map('strtolower', $weeklyOffDays);
             $leaves = $employee->leaves ?? collect();
             $duties = $AllServiceData ?? collect();
 
@@ -345,12 +344,18 @@ class RosterReportController extends Controller
             for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
                 $dateStr = $date->format('Y-m-d');
                 $dayOfWeek = strtolower($date->format('l'));
+                $isDayOff = $employee->dayOff
+                    ->where('status', 'off')
+                    ->filter(function ($dayOff) use ($dateStr) {
+                        return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
+                    })
+                    ->isNotEmpty();
 
                 $dateWiseData[$dateStr] = [
                     'leave_type' => null,
                     'leave_id' => null,
                     'leave_status' => null,
-                    'is_day_off' => in_array($dayOfWeek, $weeklyOffDays),
+                    'is_day_off' => $isDayOff,
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
@@ -361,7 +366,13 @@ class RosterReportController extends Controller
             for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
                 $dateStr = $date->format('Y-m-d');
                 $dayOfWeek = strtolower($date->format('l'));
-                $isDayOff = in_array($dayOfWeek, $weeklyOffDays);
+                $isDayOff = $employee->dayOff
+                    ->where('status', 'off')
+                    ->filter(function ($dayOff) use ($dateStr) {
+                        return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
+                    })
+                    ->isNotEmpty();
+
 
                 if ($isDayOff) {
                     $totalDaysOff++;
@@ -695,7 +706,7 @@ class RosterReportController extends Controller
                 'department:id,name',
                 'position:id,name',
                 'airport:id,iata_code',
-                'offDays',
+                'dayOff',
                 // 'rosterServices' => fn($q) => $q
                 //     ->whereBetween('date', [$startDate, $endDate])
                 //     ->whereIn('airline_id', $AuthEmployeeAirlineIds)
@@ -717,9 +728,7 @@ class RosterReportController extends Controller
 
     protected function processEmployeeData($employee, $startDate, $endDate)
     {
-        $weeklyOffDays = $employee->offDays?->off_days
-            ? array_map('strtolower', $employee->offDays->off_days)
-            : [];
+
 
         $result = [
             'employee_id' => $employee->id,
@@ -741,7 +750,12 @@ class RosterReportController extends Controller
         $current = $startDate->copy();
         while ($current <= $endDate) {
             $dateStr = $current->format('Y-m-d');
-            $isDayOff = in_array(strtolower($current->format('l')), $weeklyOffDays);
+            $isDayOff = $employee->dayOff
+                ->where('status', 'off')
+                ->filter(function ($dayOff) use ($dateStr) {
+                    return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
+                })
+                ->isNotEmpty();
 
             $result['date_wise_data'][$dateStr] = [
                 'is_day_off' => $isDayOff,

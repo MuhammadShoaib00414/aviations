@@ -282,7 +282,7 @@ tr.ops-body.odd {
 }
 .submitBtn {
     background-color: #3378b9 !important;
-    padding: calc(0.25rem + 1px) calc(0.5rem + 1px) !important;
+    padding: calc(0.25rem + 1px) calc(0.35rem + 1px) !important;
     height: 34px;
 }
 th.table-heading {
@@ -1518,4 +1518,10 @@ div.dataTables_wrapper .bottom .dataTables_length {
 }
 #ticketTable_wrapper .dataTables_length {
     padding-right: 0.75rem !important;
+}
+.whitespace-nowrap {
+    white-space: nowrap;
+}
+.text-ellipsis {
+    text-overflow: ellipsis;
 }

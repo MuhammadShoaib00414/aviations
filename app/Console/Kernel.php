@@ -58,21 +58,23 @@ class Kernel extends ConsoleKernel
         // }
         
         // $schedule->command('app:future-flight-sequences')->dailyAt('00:01');
-        $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
-        $startDate1 = Carbon::now()->addDays(2)->format('Y-m-d');
-        $endDate1   = Carbon::now()->addDays(30)->format('Y-m-d'); 
-        $schedule->command("app:future-flight-sequences {$startDate1} {$endDate1}")->hourly();
+        $schedule->command('app:future-flight-sequences')->everyFourHours();
+        //2-Oct-2025
+        // $startDate1 = Carbon::now()->addDays(2)->format('Y-m-d');
+        // $endDate1   = Carbon::now()->addDays(30)->format('Y-m-d'); 
+        // $schedule->command("app:future-flight-sequences {$startDate1} {$endDate1}")->hourly();
 
-        $startDate2 = Carbon::now()->addMonthNoOverflow()->startOfMonth()->format('Y-m-d');
-        $endDate2   = Carbon::now()->addMonthNoOverflow()->endOfMonth()->format('Y-m-d'); 
-        $schedule->command("app:future-flight-sequences {$startDate2} {$endDate2}")->everyTwoHours();
+        // $startDate2 = Carbon::now()->addMonthNoOverflow()->startOfMonth()->format('Y-m-d');
+        // $endDate2   = Carbon::now()->addMonthNoOverflow()->endOfMonth()->format('Y-m-d'); 
+        // $schedule->command("app:future-flight-sequences {$startDate2} {$endDate2}")->everyTwoHours();
 
-        $startDate3 = Carbon::now()->addMonthsNoOverflow(2)->startOfMonth()->format('Y-m-d');
-        $endDate3   = Carbon::now()->addMonthsNoOverflow(2)->endOfMonth()->format('Y-m-d');
-        $schedule->command("app:future-flight-sequences {$startDate3} {$endDate3}")
-                 ->everyThreeHours();
+        // $startDate3 = Carbon::now()->addMonthsNoOverflow(2)->startOfMonth()->format('Y-m-d');
+        // $endDate3   = Carbon::now()->addMonthsNoOverflow(2)->endOfMonth()->format('Y-m-d');
+        // $schedule->command("app:future-flight-sequences {$startDate3} {$endDate3}")
+        //          ->everyThreeHours();
+        //2-Oct-2025
 
-        
+        // $schedule->command('app:update-flight-identifier')->everyMinute();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyThirtyMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyThirtyMinutes();
@@ -121,9 +123,10 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-number-verify')->everyTwoHours();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
-        $schedule->command('loadsheet:process')->everyFifteenMinutes();
-        $schedule->command('ucm-loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('ucm-loadsheet:process')->everyFifteenMinutes();
         $schedule->command('cpm-loadsheet:process')->everyFifteenMinutes();
+        // $schedule->command('ldm-loadsheet:process')->everyFifteenMinutes();
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
         // $schedule->command('send:delay-notifications')->everyMinute();

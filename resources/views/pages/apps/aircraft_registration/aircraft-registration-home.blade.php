@@ -1393,7 +1393,11 @@
                         }
 
                     ],
-
+  "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                     stateSave: false,
                     retrieve: false,
                     destroy: false,

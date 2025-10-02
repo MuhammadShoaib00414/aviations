@@ -516,7 +516,12 @@
                             }
                         @endif
 
-                    ]
+                    ],
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                 });
 
                 FlightNumberTable.fixedHeader.adjust();
