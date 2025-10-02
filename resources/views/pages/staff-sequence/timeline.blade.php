@@ -126,7 +126,7 @@
     div.timeline-frame div.OFFICEDUTY {
         background: #70b700 !important;
         border-width: 0 !important;
-        padding: 0 !important;
+        padding: 0px 8px !important;
     }
 
     .RT,
@@ -964,7 +964,7 @@
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val().split(' - ')[0];
-                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[1] : $('.dateFilter').val().split(' - ')[0]; 
+                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[1] : $('.dateFilter').val().split(' - ')[0];
 
                 if (!airport_id) {
                     // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
