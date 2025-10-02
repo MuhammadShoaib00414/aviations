@@ -3491,6 +3491,7 @@ class AirlineController extends Controller
      $aircraft = Aircraft::with([
     'airline:id,name,iata,icao,picture',
     'airline.setting.cabins:id,cabin_type,symbol',
+    'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
     'aircraft_type.sub_fleet:id,name',
     'engine:id,name'
 ])->findOrFail($id);
