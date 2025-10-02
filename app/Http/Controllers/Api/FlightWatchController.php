@@ -216,7 +216,7 @@ class FlightWatchController extends Controller
                 $q->where('status', '!=', 'Removed');
             })
             ->whereHas('airline')
-             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                       ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
@@ -231,6 +231,7 @@ class FlightWatchController extends Controller
                              ->orWhereIn('arrival_airport_id', $airport_id);
                 });
             })
+            ->whereColumn('scheduled_arrival_time', '>', 'scheduled_departure_time')
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
