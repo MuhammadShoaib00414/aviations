@@ -223,7 +223,7 @@ class StaffWatchController extends Controller
                         'roster_service_events.time_out',
                         'roster_service_events.terminal_name',
                         DB::raw('(
-                                SELECT employee_id 
+                                SELECT employee_id
                                  FROM roster_service_employee
                                  WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                                    AND roster_service_employee.employee_id IS NOT NULL
@@ -267,15 +267,15 @@ class StaffWatchController extends Controller
                                     "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                     'className' => $abbr,
                                     'time_in'   => $roster_service_data->time_in ?? $roster_service_data->sla_time_in,
-                                    'content' => "<div id='employee-{$employee->id}' 
-                                        data-departureTime='{$flight_start}'  
-                                        data-arrivalTime='{$flight_end}' 
+                                    'content' => "<div id='employee-{$employee->id}'
+                                        data-departureTime='{$flight_start}'
+                                        data-arrivalTime='{$flight_end}'
                                         data-department_id='{$department_id}'
                                         data-department_id='{$department_id}'
                                         data-reporting_type='{$reporting_type}'
                                         data-item='employee'
-                                        data-name='{$employee_name}' 
-                                        data-roster_service_client_id='{$roster_service_data->id}' 
+                                        data-name='{$employee_name}'
+                                        data-roster_service_client_id='{$roster_service_data->id}'
                                         class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                                 ];
                                 $is_unassigned = false;
@@ -422,23 +422,23 @@ class StaffWatchController extends Controller
                                 // 'content' => "<div id='employee-{$employee->id}'
                                 //  data-item='employee' data-airline_id='{$airline_id}'
                                 //   data-department_id='{$department_id}'
-                                //    data-name='{$employee_name}' 
+                                //    data-name='{$employee_name}'
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
-                                //     class='row fw-flight-item context-menu-three' 
+                                //     class='row fw-flight-item context-menu-three'
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                'content' => "<div id='employee-{$employee->id}' 
-                                    data-departureTime='{$flight_start}'  
-                                    data-arrivalTime='{$flight_end}' 
-                                    data-flight_id='employee-{$flight_id}' 
+                                'content' => "<div id='employee-{$employee->id}'
+                                    data-departureTime='{$flight_start}'
+                                    data-arrivalTime='{$flight_end}'
+                                    data-flight_id='employee-{$flight_id}'
                                     data-is_break='{$is_break}'
                                     data-is_travel='{$is_travel}'
-                                    data-item='employee' data-airline_id='{$airline_id}' 
+                                    data-item='employee' data-airline_id='{$airline_id}'
                                     data-sla_id='{$roster_service_data?->servicesairline?->airlineSla?->services->id}'
-                                     data-service_id='{$roster_service->service_id}' 
+                                     data-service_id='{$roster_service->service_id}'
                                      data-type='{$flight_service_type}'
                                       data-department_id='{$department_id}'
-                                       data-name='{$employee_name}' 
-                                       data-roster_service_client_id='{$roster_service_data->id}' 
+                                       data-name='{$employee_name}'
+                                       data-roster_service_client_id='{$roster_service_data->id}'
                                        class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
                             $is_unassigned = false;
@@ -613,7 +613,7 @@ class StaffWatchController extends Controller
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
         } else if ($displayStdSta && $department) {
-            $display = "<span></span><span>{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
+            $display = "<span>{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}";
         } elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
         } else {
@@ -657,10 +657,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             }
             //  elseif($minutesDifference <= 60 ){
@@ -692,10 +692,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 90 && $minutesDifference > 50) {
                 $display = "<span style='font-size: 8px;'>
@@ -704,18 +704,18 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 50 && $minutesDifference > 40) {
                 $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                
+
                             </div>
                                 <span  class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 40 && $minutesDifference > 30) {
                 $display = "<span style='font-size: 8px;width: 100%;'>
@@ -723,7 +723,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-0.5 mt-1 ps-1 pe-1 d-block text-end fw-bold'>{$flight_info}</span>
                             </div>
-                                
+
                                  <div class='d-flex justify-content-between px-2'>
                                     <span >{$abbr}{$isTraining} </span>
                                     <span >{$aircraft_type_name}</span>
@@ -775,10 +775,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             }
             //  elseif($minutesDifference <= 60 ){
@@ -811,10 +811,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 90 && $minutesDifference > 50) {
                 $display = "<span style='font-size: 8px;'>
@@ -823,18 +823,18 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 50 && $minutesDifference > 40) {
                 $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                
+
                             </div>
                                 <span  class='ms-2'>{$abbr}{$isTraining}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 40 && $minutesDifference > 30) {
                 $display = "<span style='font-size: 8px;width: 100%;'>
@@ -842,7 +842,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-0.5 mt-1 ps-1 pe-1 d-block text-end fw-bold'>{$flight_info}</span>
                             </div>
-                                
+
                                  <div class='d-flex justify-content-between px-2'>
                                     <span >{$abbr}{$isTraining} </span>
                                     <span >{$aircraft_type_name}</span>
@@ -1668,7 +1668,7 @@ class StaffWatchController extends Controller
             'roster_service_events.time_out',
             'roster_service_events.terminal_name',
             DB::raw('(
-                 SELECT employee_id 
+                 SELECT employee_id
                  FROM roster_service_employee
                  WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                  AND roster_service_employee.employee_id IS NOT NULL
@@ -1795,7 +1795,7 @@ class StaffWatchController extends Controller
             'roster_service_events.time_out',
             'roster_service_events.terminal_name',
             DB::raw('(
-                 SELECT employee_id 
+                 SELECT employee_id
                  FROM roster_service_employee
                  WHERE roster_service_employee.roster_id = roster_service_events.roster_id
                  AND roster_service_employee.employee_id IS NOT NULL
@@ -1953,8 +1953,8 @@ class StaffWatchController extends Controller
                 'staff_planning_events.sla_time_in',
                 'staff_planning_events.sla_time_out',
                 DB::raw('(
-                    SELECT employee_id 
-                    FROM staff_sequences 
+                    SELECT employee_id
+                    FROM staff_sequences
                     WHERE staff_sequences.row = staff_planning_events.row
                       AND staff_sequences.airport_id = staff_planning_events.airport_id
                       AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
@@ -2216,11 +2216,11 @@ class StaffWatchController extends Controller
                     $employee_name = $abbr;
                 }
                 // $group = `"<span class='tooltip-wrapper' tabindex='0'>
-                //             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>     
+                //             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>
                 //                 {$employee_link}
                 //                 <button data-id='{$row_id}' data-associate='{$line_type}' data-airport_id='{$roster_service->airport_id}' data-date='{$roster_service->date}' class='tooltip-trigger api-line-data-get'>i</button>
 
-                //             </span> 
+                //             </span>
                 //             "`;
                 if ($roster_service->row ==  498 && $roster_service->employee_id == null) {
                     $group = "<span class='tooltip-wrapper' tabindex='0'>"
@@ -2241,7 +2241,7 @@ class StaffWatchController extends Controller
                     // "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>",
                     "group"         => $group,
                     // "group"         => "<span class='tooltip-wrapper' tabindex='0'>
-                    // <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>  
+                    // <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>
                     // ",
 
                     'className'  => !$roster_service->is_training ? $abbr : "trainingSLA",
@@ -2395,13 +2395,13 @@ class StaffWatchController extends Controller
                     'start_date'    => $start_datetime,
                     'end_date'      => $unassigned_end_datetime,
                     "group"         => "<span class='tooltip-wrapper' tabindex='0'>
-                            <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
-                                
+                            <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>
+
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button data-id='{$employee->id}' data-airport_id='{$airport_id}' data-date='{$newStart}'  class='tooltip-trigger un-employee-modal'>i</button>
-                               
+
                             </span>
                             ",
                     'className'     => "unassigned",
@@ -2847,8 +2847,8 @@ class StaffWatchController extends Controller
                 'staff_planning_events.sla_time_in',
                 'staff_planning_events.sla_time_out',
                 DB::raw('(
-                    SELECT employee_id 
-                    FROM staff_sequences 
+                    SELECT employee_id
+                    FROM staff_sequences
                     WHERE staff_sequences.row = staff_planning_events.row
                       AND staff_sequences.airport_id = staff_planning_events.airport_id
                       AND DATE(staff_sequences.date) = DATE(staff_planning_events.date)
@@ -13597,7 +13597,7 @@ class StaffWatchController extends Controller
         //     ->where('airport_id', $airportId)
         //     ->whereDate('date', $date)
         //     ->whereNotIn('row', [498])
-        //     ->where('is_info', false) 
+        //     ->where('is_info', false)
         //     ->orderBy('row')
         //     ->orderBy('sla_time_in')
         //     ->get()
@@ -13782,7 +13782,7 @@ class StaffWatchController extends Controller
     //                             $continuousWorkSinceLastBreak = 0;
     //                         }
     //                         // Case 2: Exactly after 6h continuous (including short gaps)
-    //                         elseif ($continuousWorkSinceLastBreak >= 360 && 
+    //                         elseif ($continuousWorkSinceLastBreak >= 360 &&
     //                                $continuousWorkSinceLastBreak - $slaDuration <= 360) {
     //                             $hasBreak = true;
     //                             Log::info("Eligible: Break exactly after 6h continuous work");
@@ -14412,7 +14412,7 @@ class StaffWatchController extends Controller
     //     //     $service_id = $service->slaService->airlineSla->service_id;
 
     //     //     $availableEmployee = $get_new_emp->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees) {
-    //     //         return !in_array($emp->id, $assignedEmployees) && 
+    //     //         return !in_array($emp->id, $assignedEmployees) &&
     //     //             $emp->user->staffAirlineServices()
     //     //                 ->where('airline_id', $airline_id)
     //     //                 ->where('service_id', $service_id)
@@ -15593,7 +15593,7 @@ class StaffWatchController extends Controller
     {
         $user = User::find($request->user_id); // or auth()->user()
         $device_token = $user->fcm_token;
-        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';        
+        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';
         $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.', $device_token);
         return response()->json($response);
     }

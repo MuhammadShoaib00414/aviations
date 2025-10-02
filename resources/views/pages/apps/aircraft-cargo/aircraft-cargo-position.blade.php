@@ -243,7 +243,7 @@
                             </select>
 
                         </div>
-                       
+
                     </div>
                     <div class="row mt-4">
                         <div class="col-12">
@@ -262,7 +262,7 @@
                                 </div>
                             @else
                                 <div class="table-responsive">
-                                    <table class="table table-borderless">
+                                    <table class="table border border-dark border-opacity-50">
 
                                         {{-- CPT headers --}}
                                         <tr>
@@ -271,7 +271,7 @@
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Set fixed column counts for alignment
                                                 @endphp
-                                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-25"
+                                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-50 py-1"
                                                     colspan="{{ $colspan_stats }}">
                                                     {{ $cptKey }}
                                                 </td>
@@ -285,11 +285,11 @@
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Match colspans for stats row
                                                 @endphp
-                                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-25"
+                                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-50"
                                                     colspan="{{ $colspan_stats }}">
-                                                    <p>Weight (KGs)</p>
-                                                    <p>CPM: {{ $cpt['CPM'] }}</p>
-                                                    <p>LDM: 0 </p>
+                                                    <p class="my-1">Weight (KGs)</p>
+                                                    <p class="mb-1">CPM: {{ $cpt['CPM'] }}</p>
+                                                    <p class="mb-1">LDM: 0 </p>
                                                 </td>
                                             @endforeach
                                         </tr>
