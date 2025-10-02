@@ -150,11 +150,15 @@
             color: #333 !important;
         }
 
+        .uld-box:first-of-type {
+            border-left: none;
+        }
+
         /* Split L/R box */
         .split-box {
             height: 170px;
             width: 80px;
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             display: flex;
             flex-direction: column;
             box-sizing: border-box;
@@ -162,7 +166,7 @@
 
         .split-half {
             flex: 1;
-            border-bottom: 1px solid #000;
+            border: 1px solid #000;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -187,9 +191,6 @@
             color: #333 !important;
         }
 
-        .split-half:last-child {
-            border-bottom: none;
-        }
 
         /* CPT headers & stats */
         .cpt-header {
@@ -205,6 +206,11 @@
             text-align: center;
             font-size: 0.75rem;
             padding: 6px;
+        }
+
+        .mainBox:hover {
+            border-color: orange !important;
+            cursor: pointer
         }
     </style>
 
@@ -244,16 +250,7 @@
                             </select>
 
                         </div>
-                        <div class="col-md-6">
-                            <div id="flightInfo" class="{{ !empty($flight_data['cpm']) ? '' : 'd-none' }}">
-                                <div class="alert alert-info">
-                                    <strong>Selected Flight:</strong> <span
-                                        id="selectedFlightInfo">{{ $flight_data['flight']['flight_info'] ?? '' }}</span><br>
-                                    <strong>Date/Time:</strong> <span
-                                        id="selectedDateTime">{{ isset($flight_data['flight']['flight_datetime']) ? \Carbon\Carbon::parse($flight_data['flight']['flight_datetime'])->format('M d, Y H:i') : '' }}</span>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
                     <div class="row mt-4">
                         <div class="col-12">
@@ -264,7 +261,7 @@
                                 <p class="mt-3">Loading cargo visualization...</p>
                             </div>
 
-                            @if (empty($flight_data['cpm']))
+                            @if (empty($flight_data['cpm']) || empty($flight_data['cpm']['compartments']))
                                 <div id="noFlightMessage" class="alert alert-info text-center">
                                     <h4>No Flight Selected</h4>
                                     <p>Please select a flight from the dropdown above to view the cargo visualization.
@@ -272,16 +269,16 @@
                                 </div>
                             @else
                                 <div class="table-responsive">
-                                    <table class="table table-borderless">
+                                    <table class="table border border-dark border-opacity-50">
 
                                         {{-- CPT headers --}}
                                         <tr>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Set fixed column counts for alignment
                                                 @endphp
-                                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-25"
+                                                <td class="cpt-header text-center border-end border-bottom border-dark border-opacity-50 py-1"
                                                     colspan="{{ $colspan_stats }}">
                                                     {{ $cptKey }}
                                                 </td>
@@ -290,16 +287,16 @@
 
                                         {{-- Stats row --}}
                                         <tr>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php
                                                     $colspan_stats = $cpt['uld_count'];
                                                     // Match colspans for stats row
                                                 @endphp
-                                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-25"
+                                                <td class="stats-box text-center border-end border-bottom border-dark border-opacity-50"
                                                     colspan="{{ $colspan_stats }}">
-                                                    <p>Weight (KGs)</p>
-                                                    <p>CPM: {{ $cpt['CPM'] }}</p>
-                                                    <p>LDM: 0 </p>
+                                                    <p class="my-1">Weight (KGs)</p>
+                                                    <p class="mb-1">CPM: {{ $cpt['CPM'] }}</p>
+                                                    <p class="mb-1">LDM: 0 </p>
                                                 </td>
                                             @endforeach
                                         </tr>
@@ -307,7 +304,7 @@
                                         {{-- ULD positions --}}
                                         <tr>
                                             <td><img src="{{ asset(path: 'storage/uploads/sample/tail.png') }}"></td>
-                                            @foreach (array_reverse($flight_data['cpm'], true) as $cptKey => $cpt)
+                                            @foreach (array_reverse($flight_data['cpm']['compartments'], true) as $cptKey => $cpt)
                                                 @php $rendered = []; @endphp
 
                                                 @foreach ($cpt['ulds'] as $uld)
@@ -408,37 +405,39 @@
                                                             $rightStyle = $getColorAndFill($pairUld);
                                                         @endphp
                                                         <td>
-                                                            <div class="split-box">
+                                                            <a data-bs-toggle="modal" data-bs-target="#cabinDetails">
+                                                                <div class="split-box">
 
-                                                                <div
-                                                                    class="split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
-                                                                    <small
-                                                                        class="fw-bold">{{ $uld['position'] }}</small>
-                                                                    <span>{{ $uld['container'] ?? '-' }}</span>
-                                                                    <span>
-                                                                        @if (empty($uld['weight_kgs']))
-                                                                            N
-                                                                        @else
-                                                                            {{ $uld['weight_kgs'] }} KGs
-                                                                        @endif
-                                                                    </span>
-                                                                    <small>{{ $uld['compartment'] ?? '' }}</small>
+                                                                    <div
+                                                                        class="mainBox split-half {{ $leftStyle['fill'] }} {{ $leftStyle['color'] }}">
+                                                                        <small
+                                                                            class="fw-bold">{{ $uld['position'] }}</small>
+                                                                        <span>{{ $uld['container'] ?? '-' }}</span>
+                                                                        <span>
+                                                                            @if (empty($uld['weight_kgs']))
+                                                                                N
+                                                                            @else
+                                                                                {{ $uld['weight_kgs'] }} KGs
+                                                                            @endif
+                                                                        </span>
+                                                                        <small>{{ $uld['compartment'] ?? '' }}</small>
+                                                                    </div>
+                                                                    <div
+                                                                        class="mainBox split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
+                                                                        <small
+                                                                            class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
+                                                                        <span>{{ $pairUld['container'] ?? '-' }}</span>
+                                                                        <span>
+                                                                            @if (empty($uld['weight_kgs']))
+                                                                                N
+                                                                            @else
+                                                                                {{ $uld['weight_kgs'] }} KGs
+                                                                            @endif
+                                                                        </span>
+                                                                        <small>{{ $pairUld['compartment'] ?? '' }}</small>
+                                                                    </div>
                                                                 </div>
-                                                                <div
-                                                                    class="split-half {{ $rightStyle['fill'] }} {{ $rightStyle['color'] }}">
-                                                                    <small
-                                                                        class="fw-bold">{{ $pairUld['position'] ?? '' }}</small>
-                                                                    <span>{{ $pairUld['container'] ?? '-' }}</span>
-                                                                    <span>
-                                                                        @if (empty($uld['weight_kgs']))
-                                                                            N
-                                                                        @else
-                                                                            {{ $uld['weight_kgs'] }} KGs
-                                                                        @endif
-                                                                    </span>
-                                                                    <small>{{ $pairUld['compartment'] ?? '' }}</small>
-                                                                </div>
-                                                            </div>
+                                                            </a>
                                                         </td>
                                                     @elseif(!$isPair)
                                                         {{-- Normal ULD box --}}
@@ -446,23 +445,25 @@
                                                             $style = $getColorAndFill($uld);
                                                         @endphp
                                                         <td>
-                                                            <div
-                                                                class="uld-box {{ $style['fill'] }} {{ $style['color'] }}">
-                                                                <div><strong>{{ $uld['position'] }}</strong></div>
-                                                                <div class="text-center">
-                                                                    {{ $uld['container'] ?? '-' }}<br>
-                                                                    @if (empty($uld['weight_kgs']))
-                                                                        N
-                                                                    @else
-                                                                        {{ $uld['weight_kgs'] }} KGs
-                                                                    @endif
+                                                            <a data-bs-toggle="modal" data-bs-target="#cabinDetails">
+                                                                <div
+                                                                    class="mainBox uld-box {{ $style['fill'] }} {{ $style['color'] }}">
+                                                                    <div><strong>{{ $uld['position'] }}</strong></div>
+                                                                    <div class="text-center">
+                                                                        {{ $uld['container'] ?? '-' }}<br>
+                                                                        @if (empty($uld['weight_kgs']))
+                                                                            N
+                                                                        @else
+                                                                            {{ $uld['weight_kgs'] }} KGs
+                                                                        @endif
 
 
+                                                                    </div>
+                                                                    <div class="text-end">
+                                                                        <small>{{ $uld['compartment'] }}</small>
+                                                                    </div>
                                                                 </div>
-                                                                <div class="text-end">
-                                                                    <small>{{ $uld['compartment'] }}</small>
-                                                                </div>
-                                                            </div>
+                                                            </a>
                                                         </td>
                                                     @endif
                                                 @endforeach
@@ -479,9 +480,11 @@
         </div>
     </div>
 
+    <!-- CPM Total Weight Summary -->
     <div class="row mt-4">
         <div class="col-12">
             <div class="card">
+
                 <div class="card-header p-4">
                     <h5 class="card-title">Cargo Type Legend</h5>
                 </div>
@@ -524,8 +527,84 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
+                @if (!empty($flight_data['cpm']) && !empty($flight_data['cpm']['compartments']))
+                    <div class="card-header p-4">
+                        <h5 class="card-title">Weight Summary</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-primary bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-primary">CPM Total Weight</h6>
+                                        <small class="text-muted">Container Position Message</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h4 class="mb-0 text-primary fw-bold">
+                                            {{ number_format($flight_data['cpm']['total_weight']) }} KGs
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-success bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-success">LDM Total Weight</h6>
+                                        <small class="text-muted">Load Distribution Message</small>
+                                    </div>
+                                    <div class="text-end">
+                                        @php
+                                            $ldmTotal = 0;
+                                            foreach ($flight_data['cpm']['compartments'] as $cpt) {
+                                                $ldmTotal += $cpt['LDM'];
+                                            }
+                                        @endphp
+                                        <h4 class="mb-0 text-success fw-bold"> 0
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-info bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-info">Total Compartments</h6>
+                                        <small class="text-muted">Active compartments</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h4 class="mb-0 text-info fw-bold">
+                                            {{ count($flight_data['cpm']['compartments']) }}
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-3">
+                                <div
+                                    class="d-flex align-items-center justify-content-between p-3 bg-warning bg-opacity-10 rounded">
+                                    <div>
+                                        <h6 class="mb-0 text-warning">Total ULDs</h6>
+                                        <small class="text-muted">Unit Load Devices</small>
+                                    </div>
+                                    <div class="text-end">
+                                        @php
+                                            $totalUlds = 0;
+                                            foreach ($flight_data['cpm']['compartments'] as $cpt) {
+                                                $totalUlds += count($cpt['ulds']);
+                                            }
+                                        @endphp
+                                        <h4 class="mb-0 text-warning fw-bold">{{ $totalUlds }}</h4>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                @endif
             </div>
+
         </div>
     </div>
 
@@ -604,7 +683,7 @@
                                             <td>{{ substr($detail->uld, -2) ?? '-' }}</td>
                                             <td>{{ $detail->status ?? '-' }}</td>
                                             <td>{{ $detail->weight ?? 0 }}</td>
-                                            <td>{{ $detail->remarks ?? '-' }}</td>
+                                            <td>{{ $detail->compartment ?? '-' }}</td>
                                             <td> -
                                                 <!-- {{ $detail->is_bulk ? 'Bulk' : 'ULD' }} -->
                                             </td>
@@ -623,37 +702,6 @@
                 <div class="tab-pane fade" id="CPM" role="tabpanel" aria-labelledby="flightsTab-tab">
                     @if ($cpm_data)
                         <div class="row">
-                            {{-- <div class="col-md-6">
-                                <h5>CPM Message Details</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered">
-                                        <tr>
-                                            <th>Flight Number</th>
-                                            <td>{{ $cpm_data->flight_no ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Day</th>
-                                            <td>{{ $cpm_data->day ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Airport</th>
-                                            <td>{{ $cpm_data->airport ?? 'N/A' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Special Instructions</th>
-                                            <td>{{ $cpm_data->special_instructions ?? 'None' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total Positions</th>
-                                            <td>{{ $cpm_data->details->count() ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total Weight</th>
-                                            <td>{{ $cpm_data->details->sum('weight') ?? 0 }} KGs</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div> --}}
                             <div class="col-md-12">
                                 <h5>Raw CPM Message</h5>
                                 <div class="bg-light p-3 rounded"
@@ -674,19 +722,25 @@
                     @endif
                 </div>
                 <div class="tab-pane fade" id="LDM" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="alert alert-info text-center">
-                        <div class="spinner-border text-info me-2" role="status">
+                    <div id="ldmLoader" class="d-none text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
+                        <p class="mt-3">Loading LDM data...</p>
+                    </div>
+                    <div id="ldmContent" class="alert alert-info text-center">
                         <h5>In Progress</h5>
                         <p>LDM data processing is currently in development.</p>
                     </div>
                 </div>
                 <div class="tab-pane fade" id="UCM" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="alert alert-info text-center">
-                        <div class="spinner-border text-info me-2" role="status">
+                    <div id="ucmLoader" class="d-none text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
+                        <p class="mt-3">Loading UCM data...</p>
+                    </div>
+                    <div id="ucmContent" class="alert alert-info text-center">
                         <h5>In Progress</h5>
                         <p>UCM data processing is currently in development.</p>
                     </div>
@@ -694,7 +748,39 @@
             </div>
         </div>
     </div>
-
+    <div class="modal fade" id="cabinDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        44L
+                    </h5>
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        AKE19696R7
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-5">
+                            <label class="w-100px">Weight:</label>
+                            <label>666 KGs</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-7 mb-3">
+                            <label class="w-100px">Content</label>
+                            <label>C.PEP</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Select2 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -783,6 +869,44 @@
                     selectedDateTime.textContent = 'N/A';
                 }
             });
+
+            // Handle LDM tab click
+            const ldmTab = document.querySelector('a[href="#LDM"]');
+            const ldmLoader = document.getElementById('ldmLoader');
+            const ldmContent = document.getElementById('ldmContent');
+
+            if (ldmTab) {
+                ldmTab.addEventListener('shown.bs.tab', function() {
+                    // Show loader and hide content
+                    ldmLoader.classList.remove('d-none');
+                    ldmContent.classList.add('d-none');
+
+                    // Hide loader and show content after 3 seconds
+                    setTimeout(() => {
+                        ldmLoader.classList.add('d-none');
+                        ldmContent.classList.remove('d-none');
+                    }, 2000);
+                });
+            }
+
+            // Handle UCM tab click
+            const ucmTab = document.querySelector('a[href="#UCM"]');
+            const ucmLoader = document.getElementById('ucmLoader');
+            const ucmContent = document.getElementById('ucmContent');
+
+            if (ucmTab) {
+                ucmTab.addEventListener('shown.bs.tab', function() {
+                    // Show loader and hide content
+                    ucmLoader.classList.remove('d-none');
+                    ucmContent.classList.add('d-none');
+
+                    // Hide loader and show content after 3 seconds
+                    setTimeout(() => {
+                        ucmLoader.classList.add('d-none');
+                        ucmContent.classList.remove('d-none');
+                    }, 2000);
+                });
+            }
         });
     </script>
 

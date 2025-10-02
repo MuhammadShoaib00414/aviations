@@ -76,7 +76,7 @@
                     <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Time</th>
                     <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Time
                     </th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release Date
+                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release
                         Time
                     </th>
                     <th class="px-5 align-middle text-nowrap" scope="col" colspan="2">Break Time</th>

@@ -68,6 +68,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
+use App\Models\EmployeeAvailability;
 use App\Models\Gender;
 use App\Models\Module;
 use App\Models\RosterServiceEvent;
@@ -1489,7 +1490,7 @@ class StaffController extends Controller
 
         // dd(\Auth::user()->can('Staff List Create'));
         // if (\Auth::user()->can('Staff List Create')) {
-//         dd($request->all());
+        //         dd($request->all());
 
         $validator = \Validator::make(
             $request->all(),
@@ -1546,14 +1547,14 @@ class StaffController extends Controller
                     $report_id = $fallback->id;
                 }
             }
-        }else{
+        } else {
 
             $stationCheckEmp = Employee::where('airport_id', $request['airports_id'])
                 ->where('designation_id', $request['report_id'])
                 ->whereNull('deleted_at')
                 ->first();
 
-            if($stationCheckEmp != null){
+            if ($stationCheckEmp != null) {
                 $report_id = $stationCheckEmp->id;
             }
         }
@@ -2817,8 +2818,6 @@ class StaffController extends Controller
                             return redirect()->back()->with('error', __($path['msg']));
                         }
                     }
-
-
                 }
             }
         }
@@ -3633,14 +3632,14 @@ class StaffController extends Controller
         $reportToPositionId = $userDetail->report_id;
 
         //   Fetch employees reporting to these positions
-//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
-//            'id',
-//            'user_id',
-//            'name',
-//            'designation_id',
-//            'email',
-//            'airport_id'
-//        )->first();
+        //        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
+        //            'id',
+        //            'user_id',
+        //            'name',
+        //            'designation_id',
+        //            'email',
+        //            'airport_id'
+        //        )->first();
         $employeesReportingTo = Employee::where('id', $reportToPositionId)->select(
             'id',
             'user_id',
@@ -3752,8 +3751,9 @@ class StaffController extends Controller
             ->exists();
 
 
-        $EmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-            ->whereJsonContains('off_days', $todayDayName)
+        $EmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
+            ->where('status', 'off')
+            ->whereDate('date', $todayDate)
             ->exists();
 
 
@@ -4033,8 +4033,9 @@ class StaffController extends Controller
                     ->exists();
 
                 // Check not availability for the day
-                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee_id)
-                    ->whereJsonContains('off_days', $dayName)
+                $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee_id)
+                    ->where('status', 'off')
+                    ->whereDate('date', $dateStr)
                     ->exists();
 
 
@@ -4224,8 +4225,9 @@ class StaffController extends Controller
                     ->where('status', 'Approved')
                     ->exists();
 
-                $isDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-                    ->whereJsonContains('off_days', $dayName)
+                $isDayOff = EmployeeAvailability::where('employee_id', $employee->id)
+                    ->where('status', 'off')
+                    ->whereDate('date', $dateStr)
                     ->exists();
 
 
@@ -5924,8 +5926,9 @@ class StaffController extends Controller
             ->exists();
 
 
-        $EmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-            ->whereJsonContains('off_days', $todayDayName)
+        $EmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
+            ->where('status', 'off')
+            ->whereDate('date', $todayDate)
             ->exists();
 
 
@@ -6076,8 +6079,9 @@ class StaffController extends Controller
                     ->exists();
 
                 // Check not availability for the day
-                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-                    ->whereJsonContains('off_days', $dayName)
+                $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
+                    ->where('status', 'off')
+                    ->whereDate('date', $dateStr)
                     ->exists();
 
 
@@ -6271,8 +6275,9 @@ class StaffController extends Controller
                     ->where('status', 'Approved')
                     ->exists();
 
-                $isDayOff = EmployeeOffDay::where('employee_id', $employee->id)
-                    ->whereJsonContains('off_days', $dayName)
+                $isDayOff = EmployeeAvailability::where('employee_id', $employee->id)
+                    ->where('status', 'off')
+                    ->whereDate('date', $dateStr)
                     ->exists();
 
 

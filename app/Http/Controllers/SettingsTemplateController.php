@@ -6,6 +6,7 @@ use App\Models\Role;
 use Illuminate\Http\Request;
 use App\Models\SettingsTemplate;
 use App\Models\ClientConfiguration;
+use App\Models\company_dayoff_settings;
 use App\Models\HRM\Employee;
 use App\Models\Module;
 use App\Models\User;
@@ -49,10 +50,12 @@ class SettingsTemplateController extends Controller
         $templates = $query->get();
 
         $logo = ClientConfiguration::first();
+        $dayOffSetting = company_dayoff_settings::getSettings();
         return view('pages.apps.settings.index', [
             'templates' => $templates,
             'logo' => $logo,
             'permissionData' => $permissionData,
+            'dayOffSetting' => $dayOffSetting,
         ]);
     }
 

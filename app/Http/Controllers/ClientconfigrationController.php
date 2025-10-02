@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\NotificationSound;
 use App\Models\ClientConfiguration;
+use App\Models\company_dayoff_settings;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class ClientconfigrationController extends Controller
 {
@@ -68,53 +70,84 @@ class ClientconfigrationController extends Controller
     }
 
     public function updateAllClientConfig(Request $request)
-{
+    {
 
 
-    $request->validate([
-        'company_name' => 'required|string|max:255',
-        'country_name' => 'required|string|max:255',
-        'company_phone' => 'nullable|numeric',
-        'company_email' => 'nullable|email|max:255',
-        'company_address' => 'nullable|string|max:255',
-        'country_code' => 'required|string|max:5',
-        'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
-    ]);
+        $validation = Validator::make($request->all(), [
+            'company_name' => 'required|string|max:255',
+            'country_name' => 'required|string|max:255',
+            'company_phone' => 'nullable|numeric',
+            'company_email' => 'nullable|email|max:255',
+            'company_address' => 'nullable|string|max:255',
+            'country_code' => 'required|string|max:5',
+            'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
+            'min_work_day' => 'required|numeric|max:6',
+            'max_work_day' => 'required|numeric|max:6',
+            'first_week_days' => 'required|numeric|max:6',
+            'second_week_days' => 'required|numeric|max:6',
 
-    $config = ClientConfiguration::firstOrNew();
 
-    $config->company_name = $request->company_name;
-    $config->country_name = $request->country_name;
-    $config->company_phone = $request->company_phone;
-    $config->company_email = $request->company_email;
-    $config->company_address = $request->company_address;
-    $config->legal_name = $request->company_legal_name;
-    $config->company_abbr = $request->company_abbr;
-    $config->company_billing_currency = $request->company_billing_currency;
-    $config->company_color = $request->company_color;
-    $config->country_code = strtoupper($request->country_code);
+        ]);
 
-  
-    $config->save();
+        if ($validation->fails()) {
+            $firstErrorMessage = $validation->errors()->first();
+            Flasher::addError($firstErrorMessage);
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $validation->errors(),
+            ]);
+        }
 
-    if ($request->hasFile('notification_audio')) {
-        $file = $request->file('notification_audio');
-        $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-        $file->move(public_path('sounds'), $filename);
 
-        NotificationSound::create([
-            'name' => $file->getClientOriginalName(),
-            'file_path' => '/sounds/' . $filename,
+        $config = ClientConfiguration::firstOrNew();
+
+        $config->company_name = $request->company_name;
+        $config->country_name = $request->country_name;
+        $config->company_phone = $request->company_phone;
+        $config->company_email = $request->company_email;
+        $config->company_address = $request->company_address;
+        $config->legal_name = $request->company_legal_name;
+        $config->company_abbr = $request->company_abbr;
+        $config->company_billing_currency = $request->company_billing_currency;
+        $config->company_color = $request->company_color;
+        $config->country_code = strtoupper($request->country_code);
+
+
+        $config->save();
+
+        if ($request->hasFile('notification_audio')) {
+            $file = $request->file('notification_audio');
+            $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('sounds'), $filename);
+
+            NotificationSound::create([
+                'name' => $file->getClientOriginalName(),
+                'file_path' => '/sounds/' . $filename,
+            ]);
+        }
+
+        $off_cycle_pattern = [
+            $request->first_week_days,
+            $request->second_week_days,
+        ];
+
+        $setting = company_dayoff_settings::firstOrNew();
+        $setting->min_work_days = $request->min_work_day;
+        $setting->max_work_days = $request->max_work_day;
+        $setting->off_cycle_pattern = $off_cycle_pattern;
+        $setting->weekend_days  = $request->weekend_days;
+        $setting->save();
+
+        
+
+        Flasher::addSuccess("Company Setting updated");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
         ]);
     }
-
-    Flasher::addSuccess("Client configuration updated");
-
-    return response()->json([
-        'status' => true,
-        'flasher' => Flasher::render(),
-    ]);
-}
     // public function updateCountry(Request $request)
     // {
     //     // dd($request->all());
