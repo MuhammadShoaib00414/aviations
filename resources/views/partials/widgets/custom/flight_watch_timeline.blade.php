@@ -2123,7 +2123,7 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from AF.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch data from AOBT/AIBT.");
                         } else {
                             toastr.success("", "A request has been generated to fetch data from AOBT/AIBT.", "");
                         }
@@ -2148,7 +2148,7 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from RF.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch data from FLT INFO.");
                         } else {
                             toastr.success("", "A request has been generated to fetch data from FLT INFO.", "");
                         }
