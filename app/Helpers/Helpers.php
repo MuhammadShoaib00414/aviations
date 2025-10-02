@@ -3093,7 +3093,7 @@ if (!function_exists('PALHandler')) {
                 ->first();
         }*/
 
-        if ($flight_exist and $flight_exist->std) {
+        /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
@@ -3136,7 +3136,7 @@ if (!function_exists('PALHandler')) {
                     })
                     ->first();
             }
-        }
+        }*/
 
         if ($flight_exist) {
             if ($final_destination_airport_id) {
