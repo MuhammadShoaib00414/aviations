@@ -216,7 +216,7 @@ class FlightWatchController extends Controller
                 $q->where('status', '!=', 'Removed');
             })
             ->whereHas('airline')
-             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
+            ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                       ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
@@ -231,6 +231,7 @@ class FlightWatchController extends Controller
                              ->orWhereIn('arrival_airport_id', $airport_id);
                 });
             })
+            ->whereColumn('scheduled_arrival_time', '>', 'scheduled_departure_time')
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
@@ -1772,8 +1773,6 @@ private function calculateFlightInfo($schedule)
                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
 
-                $currentMonth = Carbon::now('UTC')->month;
-                $currentYear  = Carbon::now('UTC')->year;
                 $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
                 if ($mc_flight_id[$k] > 0) {
@@ -1821,10 +1820,8 @@ private function calculateFlightInfo($schedule)
                     }
                 } else {
                     // Prevent duplicate flights
-                    $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                        // ->where('flight_day', $flight_day)
-                        ->whereDate('flight_datetime', $flight_datetime)
-                        ->where('flight_identifier', $flight_identifier)
+                    $flightExist = Flight::where('flight_identifier', $flight_identifier)
+                        ->whereDate('scheduled_departure_time', Carbon::parse($flight_datetime)->toDateString())
                         ->where(function ($q) use ($departure_airport_id) {
                             $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                               ->orWhereNull('departure_airport_id');
@@ -2046,10 +2043,8 @@ private function calculateFlightInfo($schedule)
 
                             $flight_identifier = preg_replace('/\s+/', '', $flight_number->flight_info).'/'.$flight_day;
 
-                            $flightExist = Flight::where('flight_info', $flight_number->flight_info)
-                                // ->where('flight_day', $flight_day)
-                                ->whereDate('flight_datetime', $flight_datetime)
-                                ->where('flight_identifier', $flight_identifier)
+                            $flightExist = Flight::where('flight_identifier', $flight_identifier)
+                                ->whereDate('scheduled_departure_time',Carbon::parse($flight_datetime)->toDateString())
                                 ->where(function ($q) use ($departure_airport_id) {
                                     $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                                       ->orWhereNull('departure_airport_id');
@@ -2533,7 +2528,7 @@ private function calculateFlightInfo($schedule)
         }
 
         $flight = $flight_q->where('master_id', $master_id)
-            ->whereDate('flight_datetime', $flight_datetime)
+            ->whereDate('flight_datetime', Carbon::parse($flight_datetime)->toDateString())
             ->select(
                 'id',
                 'flight_datetime',
@@ -4053,7 +4048,7 @@ private function calculateFlightInfo($schedule)
 
             return $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
+                ->whereDate('flight_datetime', Carbon::parse($flightDate)->toDateString())
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
                         $query->where('departure_airport_id', $destination_airport_id)

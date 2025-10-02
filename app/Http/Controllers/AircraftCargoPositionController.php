@@ -40,10 +40,11 @@ class AircraftCargoPositionController extends Controller
      */
     public function showCPM(Request $request)
     {
-        $currentMonth = Carbon::now()->format('Y-m');
-
+        $previousMonth = Carbon::now()->subMonth()->format('Y-m');
+        // $currentMonth = Carbon::now()->format('Y-m');
         $flights = Flight::query()
-            ->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth])
+            // ->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth])
+            ->orWhereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$previousMonth])
             ->whereHas('cpmMessages') // must have CPM
             // ->whereHas('ldmMessages') // must have LDM
             ->with([
@@ -59,23 +60,26 @@ class AircraftCargoPositionController extends Controller
 
         $flight_data = ['cpm' => []];
         $cpm_data = null;
-        
+
         // If flight_id is provided, get the flight data
         if ($request->has('flight_id') && $request->input('flight_id')) {
             $flightId = $request->input('flight_id');
             $data = $this->getFlightData($request);
-            
+
             // Check if the response is successful
             if ($data->getStatusCode() === 200) {
                 // Decode JSON response into array
                 $flight_data = json_decode($data->getContent(), true);
             }
-            
+
             // Get CPM data using the flight_id from request
             $cpm_data = CpmParsedMessage::where('flight_id', $flightId)
-                ->with(['details', 'flight.messages' => function($query) {
-                    $query->where('message_type', 'CPM');
-                }])
+                ->with([
+                    'details',
+                    'flight.messages' => function ($query) {
+                        $query->where('message_type', 'CPM');
+                    }
+                ])
                 ->first();
         }
         return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact('flights', 'flight_data', 'cpm_data'));
@@ -110,7 +114,7 @@ class AircraftCargoPositionController extends Controller
 
             // Get CPM data
             $cpmData = $this->getCPMData($flightId);
-
+           
             // Get LDM data
             $ldmData = $this->getLDMData($flightId);
 
@@ -131,26 +135,26 @@ class AircraftCargoPositionController extends Controller
         }
     }
 
-    
+
     private function getCPMData($flightId)
     {
         $cpmMessage = CpmParsedMessage::where('flight_id', $flightId)
             ->with('details')
             ->first();
-    
+
         if (!$cpmMessage) {
             return [];
         }
-    
+
         $cptData = [];
-    
+
         foreach ($cpmMessage->details as $detail) {
             $position = $detail->position;
-    
+
             // Extract numeric part of position (e.g., '11P' → 11)
             preg_match('/\d+/', $position, $matches);
             $positionNumber = isset($matches[0]) ? (int) $matches[0] : 0;
-    
+
             // Map to CPT based on position ranges
             if ($position === "5") {
                 $compartmentKey = 'CPT-5'; // bulk
@@ -167,7 +171,7 @@ class AircraftCargoPositionController extends Controller
             } else {
                 $compartmentKey = 'CPT-Unknown';
             }
-    
+
             if (!isset($cptData[$compartmentKey])) {
                 $cptData[$compartmentKey] = [
                     'weight_kgs' => 0,
@@ -177,13 +181,13 @@ class AircraftCargoPositionController extends Controller
                     'uld_count' => 0 // <-- new field
                 ];
             }
-    
+
             $weight = $detail->weight ?? 0;
-    
+
             $cptData[$compartmentKey]['weight_kgs'] += $weight;
             $cptData[$compartmentKey]['CPM'] += $weight;
             $cptData[$compartmentKey]['LDM'] += $weight;
-    
+
             $cptData[$compartmentKey]['ulds'][] = [
                 'position' => $position,
                 'container' => $detail->uld,
@@ -193,7 +197,7 @@ class AircraftCargoPositionController extends Controller
                 'type' => $this->determineCargoType($detail)
             ];
         }
-    
+
         // 🔥 Sort & Count ULDs
         foreach ($cptData as $compartmentKey => &$compartment) {
             // Sort by numeric position desc
@@ -202,17 +206,17 @@ class AircraftCargoPositionController extends Controller
                 preg_match('/\d+/', $b['position'], $bMatches);
                 $aNum = $aMatches[0] ?? 0;
                 $bNum = $bMatches[0] ?? 0;
-                return (int)$bNum <=> (int)$aNum;
+                return (int) $bNum <=> (int) $aNum;
             });
-    
+
             // Count ULDs:
             // P positions count as 1, L+R pair count as 1
             $seen = [];
             $count = 0;
-    
+
             foreach ($compartment['ulds'] as $uld) {
                 $pos = $uld['position'];
-    
+
                 if (str_ends_with($pos, 'P')) {
                     // Each P position is a unique container
                     $count++;
@@ -223,7 +227,7 @@ class AircraftCargoPositionController extends Controller
                         $seen[$num] = true;
                         $count++;
                     }
-                }elseif($pos == 5) {
+                } elseif ($pos == 5) {
                     // NIL or N positions → count as 0
                     $count = 1;
                 } else {
@@ -231,14 +235,36 @@ class AircraftCargoPositionController extends Controller
                     $count++;
                 }
             }
-    
+
             $compartment['uld_count'] = $count;
         }
+        unset($compartment); // break reference
+
+        // Add +1 to first and last compartment uld_count
+        if (!empty($cptData)) {
+            $firstKey = array_key_first($cptData);
+            $lastKey = array_key_last($cptData);
+
+            $cptData[$firstKey]['uld_count'] += 1;
+            if ($lastKey !== $firstKey) {
+                $cptData[$lastKey]['uld_count'] += 1;
+            }
+        }
+
         unset($compartment);
-    
-        return $cptData;
+
+        // Calculate total CPM weight
+        $totalCpmWeight = 0;
+        foreach ($cptData as $compartment) {
+            $totalCpmWeight += $compartment['CPM'];
+        }
+
+        return [
+            'compartments' => $cptData,
+            'total_weight' => $totalCpmWeight
+        ];
     }
-    
+
 
     /**
      * Get compartment number from compartment string
