@@ -3637,10 +3637,10 @@ class AirlineController extends Controller
     {
         $airline = Airline::findOrFail($id);
         $default_map = ClientConfiguration::first();
-        $country_name = $default_map->country_name;
+       $country_name = $default_map?->country_name;
 
         // Remove anything in parentheses, e.g. "Germany (Deutschland)" → "Germany"
-        $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
+        $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name ?? '');
 
 
         // Get all aircraft types for this airline with aircraft count
