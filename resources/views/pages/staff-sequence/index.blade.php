@@ -653,8 +653,8 @@
             $.contextMenu({
                 selector: '.context-menu-one',
                 build: function($triggerElement, e) {
-                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
-                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
+                    const isBreak = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
 
@@ -670,76 +670,92 @@
                             }
                         };
                     } else {
-                      items = {
-                        ...(!isBreak && !isTerminal ? {"view": {
-                            name: "View All SLA",
-                            icon: "paste"
-                        }} : {}),
-                        ...(!isTraining && !isBreak && !isTerminal ? {
-                            "duplicate": {
-                                name: "Add New SLA",
-                                icon: "add"
-                            },
-                        } : {}),
+                        items = {
+                            ...(!isBreak && !isTerminal ? {
+                                "view": {
+                                    name: "View All SLA",
+                                    icon: "paste"
+                                }
+                            } : {}),
+                            ...(!isTraining && !isBreak && !isTerminal ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
 
-                        ...(!isTraining && !isBreak && !isTerminal ? {
-                            "training": {
-                                name: "Add Training SLA",
-                                icon: "add"
-                            },
-                        } : {}),
+                            ...(!isTraining && !isBreak && !isTerminal ? {
+                                "training": {
+                                    name: "Add Training SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
 
 
-                        ...(isBreak  ? {
-                            "remove_break": {
-                                name: "Remove Break",
-                                icon: "delete"
-                            }
-                        } : {
-                            ...(!isTerminal ? {"break": {
-                                name: "Add Break",
-                                icon: "add"
-                            }} : {})
-                        }),
+                            ...(isBreak ? {
+                                "remove_break": {
+                                    name: "Remove Break",
+                                    icon: "delete"
+                                }
+                            } : {
+                                ...(!isTerminal ? {
+                                    "break": {
+                                        name: "Add Break",
+                                        icon: "add"
+                                    }
+                                } : {})
+                            }),
 
-                        ...(isTerminal ? {
-                            "remove_terminal": {
-                                name: "Remove Terminal",
-                                icon: "delete"
-                            }
-                        } : {
-                            ...(!isBreak ? {"terminal": {
-                                name: "Add Terminal Gap",
-                                icon: "add"
-                            }} : {})
-                        }),
+                            ...(isTerminal ? {
+                                "remove_terminal": {
+                                    name: "Remove Terminal",
+                                    icon: "delete"
+                                }
+                            } : {
+                                ...(!isBreak ? {
+                                    "terminal": {
+                                        name: "Add Terminal Gap",
+                                        icon: "add"
+                                    }
+                                } : {})
+                            }),
 
-                        ...(!isBreak && !isTerminal ? {"swap": {
-                            name: "Swap Row",
-                            icon: "add"
-                        }} : {}),
-                        ...(!isBreak && !isTerminal ? {"add": {
-                            name: "Add New",
-                            icon: "paste"
-                        }} : {}),
-                        ...(!isBreak && !isTerminal ? {"cut": {
-                            name: "Cut",
-                            icon: "copy"
-                        }} : {}),
-                        ...(!isBreak && !isTerminal ? {"clear": {
-                            name: "Clear",
-                            icon: "copy"
-                        }} : {}),
-                        ...(!isBreak && !isTerminal ? {"paste": {
-                            name: "Paste",
-                            icon: "copy"
-                        }} : {})
+                            ...(!isBreak && !isTerminal ? {
+                                "swap": {
+                                    name: "Swap Row",
+                                    icon: "add"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "add": {
+                                    name: "Add New",
+                                    icon: "paste"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "cut": {
+                                    name: "Cut",
+                                    icon: "copy"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "clear": {
+                                    name: "Clear",
+                                    icon: "copy"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "paste": {
+                                    name: "Paste",
+                                    icon: "copy"
+                                }
+                            } : {})
+                        }
+                    };
+
+                    if (isEvent) {
+                        return;
                     }
-                };
-
-                if(isEvent){
-                    return;
-                }
 
 
                     return {
@@ -750,7 +766,7 @@
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
                             let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
-                            
+
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
                             // console.log(isBreak);
 
@@ -801,17 +817,17 @@
 
                                 if (staff_sequence_id) {
                                     $('#loader').show();
-                                    
+
 
                                     $.ajax({
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
-                                            'after_row' : rowId,
-                                            'date' : date,
-                                            'airport_id' : airport_id,
-                                            'isNew' : 1,
+                                            'after_row': rowId,
+                                            'date': date,
+                                            'airport_id': airport_id,
+                                            'isNew': 1,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1483,12 +1499,12 @@
             $.contextMenu({
                 selector: '.context-menu-three',
                 build: function($triggerElement, e) {
-                    const isBreak    = $triggerElement.attr('data-is_break') === "1";
-                    const isEvent    = $triggerElement.attr('data-is_event') == "1";
+                    const isBreak = $triggerElement.attr('data-is_break') === "1";
+                    const isEvent = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
-
+                    const leave = $triggerElement.attr('data-leave') === "OFF DAY";
                     let items;
                     if (shift_type) {
                         // Only show Remove Duty when shift_type is 1
@@ -1501,53 +1517,68 @@
                     } else {
                         // Show all as before
                         items = {
-                            ...(!isBreak && !isTerminal ? {"view": {
-                                name: "View All SLA",
-                                icon: "paste"
-                            }} : {}),
+                            // ...(!isBreak && !isTerminal ? {"view": {
+                            //     name: "View All SLA",
+                            //     icon: "paste"
+                            // }} : {}),
 
-                            ...(!isTraining && !isBreak && !isTerminal ? {
-                                "duplicate": {
-                                    name: "Add New SLA",
-                                    icon: "add"
+                            // ...(!isTraining && !isBreak && !isTerminal ? {
+                            //     "duplicate": {
+                            //         name: "Add New SLA",
+                            //         icon: "add"
+                            //     },
+                            // } : {}),
+                            ...(!leave ? {
+                                "day-off": {
+                                    name: "Assign Day Off",
+                                    icon: "delete"
+                                },
+                            } : {}),
+                            ...(leave ? {
+                                "day-off": {
+                                    name: "Remove Day Off",
+                                    icon: "delete"
                                 },
                             } : {}),
 
-                            ...(!isTraining && !isBreak && !isTerminal ? {
-                                "training": {
-                                    name: "Add Training SLA",
+                            // "remove": {
+                            //     name: "Remove Duty",
+                            //     icon: "delete"
+                            // },
+                            ...(!isBreak && !isTerminal ? {
+                                "assign-line": {
+                                    name: "Assign Line",
                                     icon: "add"
-                                },
+                                }
                             } : {}),
-
-                            "remove": {
-                                name: "Remove Duty",
-                                icon: "delete"
-                            },
-                            ...(!isBreak && !isTerminal ? {"assign-line": {
-                                name: "Assign Line",
-                                icon: "add"
-                            }} : {}),
-                            ...(!isBreak && !isTerminal ? {"sla-detail": {
-                                name: "Details",
-                                icon: "add"
-                            }} : {}),
-                            ...(!isBreak && !isTerminal ? {"cut": {
-                                name: "Cut",
-                                icon: "copy"
-                            }}  : {}),
-                            ...(!isBreak && !isTerminal ? {"clear": {
-                                name: "Clear",
-                                icon: "copy"
-                            }} : {}),
-                            ...(!isBreak && !isTerminal ? {"paste": {
-                                name: "Paste",
-                                icon: "copy"
-                            }} : {})
+                            ...(!isBreak && !isTerminal ? {
+                                "sla-detail": {
+                                    name: "Details",
+                                    icon: "add"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "cut": {
+                                    name: "Cut",
+                                    icon: "copy"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "clear": {
+                                    name: "Clear",
+                                    icon: "copy"
+                                }
+                            } : {}),
+                            ...(!isBreak && !isTerminal ? {
+                                "paste": {
+                                    name: "Paste",
+                                    icon: "copy"
+                                }
+                            } : {})
                         }
                     }
 
-                    if(isEvent){
+                    if (isEvent) {
                         return;
                     }
 
@@ -1700,7 +1731,7 @@
                                     },
                                     success: function(data) {
                                         $("#dialog").addClass('modal-xl');
-                                        
+
                                         $("#viewModalBody").html(data);
                                         // $('select[data-control="select2"]').each(function () {
                                         //     $(this).select2({
@@ -1780,12 +1811,12 @@
                                         url: "{{ url('api/add-duplicate-sla') }}",
                                         method: 'POST',
                                         data: {
-                                           'staff_sequence_id': staff_sequence_id,
-                                           'after_row' : rowId,
-                                           'date' : date,
-                                           'airport_id' : airport_id,
-                                           'isNew' : 1,
-                                            
+                                            'staff_sequence_id': staff_sequence_id,
+                                            'after_row': rowId,
+                                            'date': date,
+                                            'airport_id': airport_id,
+                                            'isNew': 1,
+
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1914,6 +1945,77 @@
                                             errorMessage
                                         );
                                         // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                            if (key === "day-off" && !leave) {
+                                $('#loader').show();
+                                let employee_id = $(this).attr('data-employee_id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+
+                                $.ajax({
+                                    url: "{{ url('api/employee-day-off') }}",
+                                    method: 'POST',
+                                    data: {
+                                        'employee_id': employee_id,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                        'action' : 'assign'
+                                    },
+                                    success: function(data) {
+                                        $('#loader').hide();
+                                        // Refresh and show success
+                                        var inputDate = $(".dateFilter").val();
+                                        var airlines = jQuery('#airline').val();
+                                        var airport = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+
+                                        renderFlasher('success', 'Day Off',
+                                            'Day off assigned successfully');
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON?.message ||
+                                            "Failed to assign day off";
+                                        renderFlasher('error', 'Error', errorMessage);
+                                    }
+                                });
+                            }
+
+                            // For removing day off
+                            if (key === "day-off" && leave) {
+                                $('#loader').show();
+                                let employee_id = $(this).attr('data-employee_id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+
+                                $.ajax({
+                                    url: "{{ url('api/employee-day-off') }}",
+                                    method: 'POST',
+                                    data: {
+                                        'employee_id': employee_id,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                        'action' : 'remove'
+
+                                    },
+                                    success: function(data) {
+                                        $('#loader').hide();
+                                        // Refresh and show success
+                                        var inputDate = $(".dateFilter").val();
+                                        var airlines = jQuery('#airline').val();
+                                        var airport = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+
+                                        renderFlasher('success', 'Day Off',
+                                            'Day off removed successfully');
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON?.message ||
+                                            "Failed to remove day off";
+                                        renderFlasher('error', 'Error', errorMessage);
                                     }
                                 });
                             }
