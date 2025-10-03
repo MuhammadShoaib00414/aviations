@@ -1238,7 +1238,7 @@
 
                 // decide interval speed based on days range
                 let intervalTime = 200;
-                if (days = 1) {
+                if (days >= 1 && days <= 2) {
                     intervalTime = 50;
                 }else if (days >= 2 && days <= 3) {
                     intervalTime = 100;
