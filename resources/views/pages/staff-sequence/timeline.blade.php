@@ -194,6 +194,67 @@
     .calendar-table .available {
         background: white !important;
     }
+
+  /* Modal background */
+#loaderModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65); /* dark glass */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Content box */
+.loader-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  animation: popIn 0.4s ease;
+}
+
+/* Circle progress */
+.circular-progress {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(#0d6efd 0deg, #c0c0c0 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+/* Progress text */
+#progressValue {
+  position: absolute;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Sub text */
+.loader-text {
+  font-size: 16px;
+  color: #555;
+  margin-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* Pop animation */
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 </style>
 
 <script>
@@ -208,7 +269,14 @@
         });
     };
 </script>
-
+<div id="loaderModal" style="display:none;">
+    <div class="loader-content">
+        <div class="circular-progress">
+            <span id="progressValue">0%</span>
+        </div>
+        <p class="loader-text">Generating roster...</p>
+    </div>
+</div>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
@@ -964,7 +1032,8 @@
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val().split(' - ')[0];
-                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[1] : $('.dateFilter').val().split(' - ')[0];
+                let endDate = $('.dateFilter').val().split(' - ')[1] ? $('.dateFilter').val().split(' - ')[
+                    1] : $('.dateFilter').val().split(' - ')[0];
 
                 if (!airport_id) {
                     // toastr.error("Error", "Please select an airport first", MESSAGE_ERROR);
@@ -1110,7 +1179,7 @@
                     return;
                 }
 
-                $('#loader').show();
+                // $('#loader').show();
 
                 // Step 1: Check if roster already exists
                 $.ajax({
@@ -1145,6 +1214,7 @@
                                 dates,
                                 'fresh');
                         }
+
                     },
                     error: function(xhr) {
                         $('#loader').hide();
@@ -1154,12 +1224,96 @@
                     }
                 });
             });
+            let loaderInterval = null;
+
+            function startModalLoader(startDate, endDate) {
+                $('#loaderModal').fadeIn();
+                let progressValue = $('#progressValue');
+                let progress = 0;
+
+                // calculate days difference
+                let start = moment(startDate, "DD-MMM-YYYY");
+                let end = moment(endDate, "DD-MMM-YYYY");
+                let days = end.diff(start, 'days') + 1;
+
+                // decide interval speed based on days range
+                let intervalTime = 200;
+                if (days >= 1 && days <= 2) {
+                    intervalTime = 50;
+                }else if (days >= 2 && days <= 3) {
+                    intervalTime = 100;
+                } else if (days >= 4 && days <= 6) {
+                    intervalTime = 150;
+                } else if (days >= 7 && days <= 9) {
+                    intervalTime = 220;
+                } else {
+                    intervalTime = 250; // optional fallback
+                }
+
+                loaderInterval = setInterval(() => {
+                    if (progress < 95) {
+                        progress += 1; // fake increase
+                        if (progress > 95) progress = 95;
+
+                        let deg = (progress / 100) * 360;
+                        $('.circular-progress').css(
+                            'background',
+                            `conic-gradient(#0d6efd ${deg}deg, #e6e6e6 ${deg}deg)`
+                        );
+                        progressValue.text(progress + '%');
+                    }
+                }, intervalTime); // use dynamic timing
+            }
+
+            function finishModalLoader() {
+                if (loaderInterval) {
+                    clearInterval(loaderInterval);
+                    loaderInterval = null;
+                }
+
+                // Animate quickly to 100
+                let currentProgress = parseInt($('#progressValue').text());
+                let target = 100;
+                let step = (100 - currentProgress) / 10;
+                let progress = currentProgress;
+
+                let anim = setInterval(() => {
+                    progress += step;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(anim);
+
+                        // update UI and fade out
+                        $('.circular-progress').css(
+                            'background',
+                            `conic-gradient(#0d6efd 360deg, #e6e6e6 0deg)`
+                        );
+                        $('#progressValue').text('100%');
+
+                        $('#loaderModal').fadeOut('fast');
+                    } else {
+                        let deg = (progress / 100) * 360;
+                        $('.circular-progress').css(
+                            'background',
+                            `conic-gradient(#0d6efd ${deg}deg, #e6e6e6 ${deg}deg)`
+                        );
+                        $('#progressValue').text(Math.floor(progress) + '%');
+                    }
+                }, 30);
+            }
+
+
+
+
+
+
 
             // Separate function for generating roster
             function generateRoster(airport_id, airline_id, group_id, flight_group, dates, roster_type) {
-                $('#loader').show();
+                // $('#loader').show();
                 let date = dates[0];
                 let endDate = dates[1] ? dates[1] : dates[0];
+                let fakeInterval = startModalLoader(date, endDate);
 
                 $.ajax({
                     url: "{{ url('api/staff-sequence-auto-generate') }}",
@@ -1174,6 +1328,8 @@
                         'roster_type': roster_type,
                     },
                     success: function(data) {
+                        finishModalLoader(fakeInterval);
+
                         var inputDate = $(".dateFilter").val();
                         var airlines = jQuery('#airline').val();
                         var airport = jQuery('#airport').val();
@@ -1183,6 +1339,7 @@
                         renderFlasher('success', 'Success',
                             `Staff Planning has been generated successfully`);
                         $('#loader').hide();
+
                     },
                     error: function(xhr) {
                         $('#loader').hide();

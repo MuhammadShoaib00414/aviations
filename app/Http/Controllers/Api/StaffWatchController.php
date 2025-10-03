@@ -15589,6 +15589,113 @@ class StaffWatchController extends Controller
 
     // }
 
+public function manageEmployeeDayOff(Request $request)
+{
+    try {
+        $request->validate([
+            'employee_id' => 'required|integer|exists:hrm_employees,id',
+            'date' => 'required|date',
+            'airport_id' => 'required|integer|exists:airports,id',
+            'action' => 'required|in:assign,remove'
+        ]);
+
+        $employeeId = $request->employee_id;
+        $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+
+
+        $airportId = $request->airport_id;
+        $action = $request->action;
+        // Get employee details
+        $employee = Employee::find($employeeId);
+        if (!$employee) {
+            return response()->json(['message' => 'Employee not found'], 404);
+        }
+
+        if ($action === 'assign') {
+            // Assign day off - update or create
+            $availability = EmployeeAvailability::updateOrCreate(
+                [
+                    'employee_id' => $employeeId,
+                    'date' => $date
+                ],
+                [
+                    'airport_id' => $airportId,
+                    'department_id' => $employee->department_id,
+                    'status' => 'off',
+                    'off_reason' => 'manual',
+                    'published' => false,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            );
+
+            Log::info('Manual day off assigned', [
+                'employee_id' => $employeeId,
+                'date' => $date,
+                'airport_id' => $airportId
+            ]);
+
+            return response()->json([
+                'message' => 'Day off assigned successfully',
+                'data' => $availability
+            ]);
+
+        } else {
+            // Remove day off - set status to 'na' (not assigned) or delete
+            $availability = EmployeeAvailability::where('employee_id', $employeeId)
+                ->where('date', $date)
+                ->first();
+
+            if ($availability) {
+                    // For system-assigned off days, just change status to 'na'
+                    $availability->update([
+                        'status' => 'na',
+                        'off_reason' => null,
+                        'cycle_week' => null,
+                        'updated_at' => now()
+                    ]);
+
+                    Log::info('System day off changed to NA', [
+                        'employee_id' => $employeeId,
+                        'date' => $date
+                    ]);
+
+                    return response()->json([
+                        'message' => 'Day off status changed to available',
+                        'data' => $availability
+                    ]);
+                
+            } else {
+                // Create NA record if doesn't exist
+                EmployeeAvailability::create([
+                    'employee_id' => $employeeId,
+                    'airport_id' => $airportId,
+                    'department_id' => $employee->department_id,
+                    'date' => $date,
+                    'status' => 'na',
+                    'published' => false
+                ]);
+
+                return response()->json([
+                    'message' => 'Employee set as available',
+                    'data' => null
+                ]);
+            }
+        }
+
+    } catch (\Exception $e) {
+        Log::error('Day off management error: ' . $e->getMessage(), [
+            'employee_id' => $request->employee_id,
+            'date' => $request->date,
+            'action' => $request->action
+        ]);
+
+        return response()->json([
+            'message' => 'Failed to process day off request: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
     public function send(Request $request)
     {
         $user = User::find($request->user_id); // or auth()->user()

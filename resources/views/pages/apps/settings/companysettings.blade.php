@@ -135,6 +135,15 @@
                 value="{{ $dayOffSetting?->max_work_days }}">
         </div>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <div class="form-check ms-2">
+                <input class="form-check-input" type="checkbox" id="streak_consider_leave" name="streak_consider_leave"
+                    value="1" {{ !empty($dayOffSetting?->streak_consider_leave) ? 'checked' : '' }}>
+                <label class="form-check-label fs-7 mb-0 ms-1" for="streak_consider_leave">
+                    Count leave as work day
+                </label>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px">Weekend Days</label>
             <select autocomplete="off" class="input rounded h-25px" id="weekend_days" name="weekend_days[]"
                 data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Days"
