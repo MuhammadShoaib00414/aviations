@@ -2,40 +2,41 @@
 
 namespace App\Http\Controllers\HRM;
 
+use DatePeriod;
+use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Module;
 use App\Models\Utility;
 use App\Models\Employee;
 use App\Models\LeaveLog;
 use App\Models\Position;
 use Carbon\CarbonPeriod;
+use App\Models\HRM\Leave;
+use Illuminate\Support\Str;
 use App\Exports\LeaveExport;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
 use App\Models\HRM\LeaveType;
-use App\Models\HRM\Leave;
 use App\Models\LeaveApproval;
 use App\Models\LeaveHierarchy;
 use App\Models\ReviewRequired;
 use App\Imports\EmployeesImport;
+use App\Models\Admin\Department;
 use App\Services\FirebaseService;
 use Illuminate\Support\Facades\DB;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
-use App\Models\Admin\Department;
+use App\Models\EmployeeAvailability;
 use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\HRM\Leave as LocalLeave;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\HRM\Employee as HRMEmployee;
+use App\Services\EmployeePermissionService;
 use App\Services\EmployeeServiceTransection;
 use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
-use App\Models\Module;
-use App\Services\EmployeePermissionService;
-use Carbon\Carbon;
-use DatePeriod;
-use Illuminate\Support\Str;
 
 class LeaveController extends Controller
 {
@@ -2007,6 +2008,28 @@ class LeaveController extends Controller
                         }
                     }
                 }
+                // Inserting Employee Availablity data for leave
+                $period = \Carbon\CarbonPeriod::create($start_date, $end_date);
+                foreach ($period as $date) {
+                    $existing = EmployeeAvailability::where('employee_id', $emp_id)
+                        ->where('date', $date->toDateString())
+                        ->first();
+                    // If there is existing data with status 'off', don't change it
+                    if ($existing && $existing->status === 'off') {
+                        continue;
+                    }
+                    EmployeeAvailability::updateOrCreate([
+                        'employee_id' => $emp_id,
+                        'date' => $date->toDateString(),
+                    ], [
+                        'status' => 'leave',
+                        'off_reason' => 'leave',
+                    ]);
+                }
+
+
+
+
             } else {
 
                 if ($currentApproval) {
