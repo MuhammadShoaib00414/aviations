@@ -313,33 +313,33 @@
                                 <thead>
                                     <tr>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 12%" scope="col">Date</th>
-                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                             scope="col">
                                             Flight</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 22%" scope="col">Departing</th>
+                                            style="width: 12%" scope="col">Date</th>
+                                        <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                            style="width: 22%" scope="col">Departures</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                             style="width: 16%" scope="col">From</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                             style="width: 16%" scope="col">To</th>
                                         <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                            style="width: 22%" scope="col">Arriving</th>
+                                            style="width: 22%" scope="col">Arrivals</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @forelse($limitedFlights as $flight)
                                         <tr class=" border-bottom border-dark border-opacity-25">
                                             <td class="p-3 border-0">
-                                                {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
-                                            </td>
-
-
-                                            <td class="p-3 border-0">
                                                 <a href="{{ url('/data/flight/' . $flight->flight_info) }}">
                                                     {{ $flight->flight_info }}
                                                 </a>
                                             </td>
+                                            <td class="p-3 border-0">
+                                                {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
+                                            </td>
+
+
                                             <td class="p-3 border-0">
                                                 <div class="d-inline-flex align-items-center">
 
@@ -359,8 +359,7 @@
                                                         {{ $flight->departure_time ?? '' }}
                                                         @if (!empty($flight->departure_delay_title))
                                                             <span class="{{ $flight->departure_delay_color }} ms-2">
-                                                                ({{ $flight->departure_delay_title }}
-                                                                {{ $flight->departure_delay }})
+                                                                {{ $flight->departure_delay }}
                                                             </span>
                                                         @endif
                                                     @endif
@@ -373,8 +372,7 @@
                                                         {{ $flight->departure_time ?? '' }}
                                                         @if (!empty($flight->departure_delay_title))
                                                             <span class="{{ $flight->departure_delay_color }} ms-2">
-                                                                ({{ $flight->departure_delay_title }}
-                                                                {{ $flight->departure_delay }})
+                                                                {{ $flight->departure_delay }}
                                                             </span>
                                                         @endif
                                                     @endif
@@ -385,14 +383,16 @@
 
                                             <td class="p-3 border-0">
                                                 <div class="d-flex align-items-center">
-                                                    {{ $flight->departureAirport->city }}
-                                                    <a class="tag">{{ $flight->departureAirport->iata_code }}</a>
+                                                    {{ $flight->departureAirport->iata_code }} |
+                                                    {{ $flight->departureAirport->icao_code }}
+                                                    {{-- <a class="tag">{{ $flight->departureAirport->iata_code }}</a> --}}
                                                 </div>
                                             </td>
                                             <td class="p-3 border-0">
                                                 <div class="d-flex align-items-center">
-                                                    {{ $flight->arrivalAirport->city }}
-                                                    <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a>
+                                                    {{ $flight->arrivalAirport->iata_code }} |
+                                                    {{ $flight->arrivalAirport->icao_code }}
+                                                    {{-- <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a> --}}
                                                 </div>
                                             </td>
                                             <td class="p-3 border-0">
@@ -459,30 +459,30 @@
                         <thead>
                             <tr>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                    style="width: 12%" scope="col">Date</th>
-                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                     scope="col">
                                     Flight</th>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                    style="width: 18%" scope="col">Departing</th>
+                                    style="width: 12%" scope="col">Date</th>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                    style="width: 20%" scope="col">From</th>
+                                    style="width: 22%" scope="col">Departures</th>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                    style="width: 20%" scope="col">To</th>
+                                    style="width: 16%" scope="col">From</th>
                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                    style="width: 16%" scope="col">Arriving</th>
+                                    style="width: 16%" scope="col">To</th>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    style="width: 22%" scope="col">Arrivals</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($flights as $flight)
                                 <tr class=" border-bottom border-dark border-opacity-25">
                                     <td class="p-3 border-0">
-                                        {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
-                                    </td>
-                                    <td class="p-3 border-0">
                                         <a href="{{ url('/data/flight/' . $flight->flight_info) }}">
                                             {{ $flight->flight_info }}
                                         </a>
+                                    </td>
+                                    <td class="p-3 border-0">
+                                        {{ $flight->scheduled_departure_time ? \Carbon\Carbon::parse($flight->scheduled_departure_time)->format('d M Y') : '' }}
                                     </td>
                                     <td class="p-3 border-0">
                                         <div class="d-inline-flex align-items-center">
@@ -503,12 +503,10 @@
                                                 {{ $flight->departure_time ?? '' }}
                                                 @if (!empty($flight->departure_delay_title))
                                                     <span class="{{ $flight->departure_delay_color }} ms-2">
-                                                        ({{ $flight->departure_delay_title }}
-                                                        {{ $flight->departure_delay }})
+                                                        {{ $flight->departure_delay }}
                                                     </span>
                                                 @endif
                                             @endif
-
                                             {{-- Estimated Departure (ETD) --}}
                                             @if (!empty($flight->departure_title) && $flight->departure_title === 'ETD')
                                                 <span class="mx-3 fw-bold yellowBtn">
@@ -517,24 +515,24 @@
                                                 {{ $flight->departure_time ?? '' }}
                                                 @if (!empty($flight->departure_delay_title))
                                                     <span class="{{ $flight->departure_delay_color }} ms-2">
-                                                        ({{ $flight->departure_delay_title }}
-                                                        {{ $flight->departure_delay }})
+                                                        {{ $flight->departure_delay }}
                                                     </span>
                                                 @endif
                                             @endif
-
                                         </div>
                                     </td>
                                     <td class="p-3 border-0">
                                         <div class="d-flex align-items-center">
-                                            {{ $flight->departureAirport->city }}
-                                            <a class="tag">{{ $flight->departureAirport->iata_code }}</a>
+                                            {{ $flight->departureAirport->iata_code }} |
+                                            {{ $flight->departureAirport->icao_code }}
+                                            {{-- <a class="tag">{{ $flight->departureAirport->iata_code }}</a> --}}
                                         </div>
                                     </td>
                                     <td class="p-3 border-0">
                                         <div class="d-flex align-items-center">
-                                            {{ $flight->arrivalAirport->city }}
-                                            <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a>
+                                            {{ $flight->arrivalAirport->iata_code }} |
+                                            {{ $flight->arrivalAirport->icao_code }}
+                                            {{-- <a class="tag">{{ $flight->arrivalAirport->iata_code }}</a> --}}
                                         </div>
                                     </td>
                                     <td class="p-3 border-0">
@@ -578,6 +576,7 @@
 
                                         </div>
                                     </td>
+
                                 </tr>
                             @empty
                                 <tr>

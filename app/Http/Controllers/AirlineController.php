@@ -3660,6 +3660,7 @@ class AirlineController extends Controller
                         });
                 }
             ])
+            ->orderByDesc('count')
             ->get();
         $limitedAircrafts = $aircraft_types->take(8);
         $aircraft_regs = Aircraft::with([
@@ -3723,8 +3724,8 @@ class AirlineController extends Controller
         )
             ->with([
                 'airline:id,picture,mobile_logo',
-                'departureAirport:id,iata_code,city',
-                'arrivalAirport:id,iata_code,city',
+                'departureAirport:id,iata_code,icao_code,city',
+                'arrivalAirport:id,iata_code,icao_code,city',
                 'aircraft:id,name,aircraft_type_id',
                 'aircraftType:id,icao',
                 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
