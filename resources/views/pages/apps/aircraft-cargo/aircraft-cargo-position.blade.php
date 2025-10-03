@@ -351,7 +351,10 @@
                                                                 $color = 'blue';
                                                             } elseif (Str::startsWith($compartment, 'BT')) {
                                                                 $color = 'purple'; // BT compartments are purple/pink in the image
-                                                            } elseif (
+                                                            }elseif (Str::startsWith($compartment, 'BM')) {
+                                                                $color = 'purple';
+                                                            }
+                                                             elseif (
                                                                 Str::startsWith($compartment, 'BY') ||
                                                                 Str::startsWith($compartment, 'BU') ||
                                                                 Str::startsWith($compartment, 'BB')
@@ -370,7 +373,7 @@
                                                                 $number = (int) $matches[2];
 
                                                                 // Apply fill logic based on number for BT, BU, and BY compartments
-                                                                if (in_array($prefix, ['BT', 'BU', 'BY', 'BB'])) {
+                                                                if (in_array($prefix, ['BT', 'BU', 'BY', 'BB', 'BM'])) {
                                                                     if ($number === 0) {
                                                                         $fill = 'fill-full'; // fully filled
                                                                     } elseif ($number === 1) {
@@ -405,7 +408,19 @@
                                                             $rightStyle = $getColorAndFill($pairUld);
                                                         @endphp
                                                         <td>
-                                                            <a data-bs-toggle="modal" data-bs-target="#cabinDetails">
+                                                            <a href="#" class="cabin-detail-trigger" 
+                                                               data-bs-toggle="modal" 
+                                                               data-bs-target="#cabinDetails"
+                                                               data-position="{{ $uld['position'] }}"
+                                                               data-container="{{ $uld['container'] ?? '-' }}"
+                                                               data-weight="{{ $uld['weight_kgs'] ?? 0 }}"
+                                                               data-compartment="{{ $uld['compartment'] ?? '' }}"
+                                                               data-type="{{ $uld['type'] ?? '' }}"
+                                                               data-status="{{ $uld['status'] ?? '' }}"
+                                                               data-pair-position="{{ $pairUld['position'] ?? '' }}"
+                                                               data-pair-container="{{ $pairUld['container'] ?? '-' }}"
+                                                               data-pair-weight="{{ $pairUld['weight_kgs'] ?? 0 }}"
+                                                               data-pair-compartment="{{ $pairUld['compartment'] ?? '' }}">
                                                                 <div class="split-box">
 
                                                                     <div
@@ -445,7 +460,15 @@
                                                             $style = $getColorAndFill($uld);
                                                         @endphp
                                                         <td>
-                                                            <a data-bs-toggle="modal" data-bs-target="#cabinDetails">
+                                                            <a href="#" class="cabin-detail-trigger" 
+                                                               data-bs-toggle="modal" 
+                                                               data-bs-target="#cabinDetails"
+                                                               data-position="{{ $uld['position'] }}"
+                                                               data-container="{{ $uld['container'] ?? '-' }}"
+                                                               data-weight="{{ $uld['weight_kgs'] ?? 0 }}"
+                                                               data-compartment="{{ $uld['compartment'] ?? '' }}"
+                                                               data-type="{{ $uld['type'] ?? '' }}"
+                                                               data-status="{{ $uld['status'] ?? '' }}">
                                                                 <div
                                                                     class="mainBox uld-box {{ $style['fill'] }} {{ $style['color'] }}">
                                                                     <div><strong>{{ $uld['position'] }}</strong></div>
@@ -663,8 +686,8 @@
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 pt-1">CPM</th>
                                     <th nowrap="nowrap" class="px-5">UCM</th>
-                                    <th nowrap="nowrap" class="px-5">ID</th>
                                     <th nowrap="nowrap" class="px-5">Type</th>
+                                    <th nowrap="nowrap" class="px-5">ID</th>
                                     <th nowrap="nowrap" class="px-5">Owner</th>
                                     <th nowrap="nowrap" class="px-5">Status</th>
                                 </tr>
@@ -672,19 +695,19 @@
                             <tbody>
                                 @if ($cpm_data && $cpm_data->details)
                                     @foreach ($cpm_data->details as $index => $detail)
-                                        <tr>
-                                            <td>{{ $index + 1 }}</td>
-                                            <td>✅</td>
-                                            <td>{{ $detail->status !== 'NIL' ? '-' : '❌' }}</td>
-                                            <td>{{ substr($detail->position, 0, 1) }}</td>
-                                            <td>{{ $detail->position }}</td>
-                                            <td>{{ $detail->uld ?? '-' }}</td>
-                                            <td>{{ substr($detail->uld ?? '', 0, 3) }}</td> {{-- 3 digit ULD type --}}
-                                            <td>{{ substr($detail->uld, -2) ?? '-' }}</td>
-                                            <td>{{ $detail->status ?? '-' }}</td>
-                                            <td>{{ $detail->weight ?? 0 }}</td>
-                                            <td>{{ $detail->compartment ?? '-' }}</td>
-                                            <td> -
+                                        <tr >
+                                            <td  class="text-center">{{ $index + 1 }}</td>
+                                            <td  class="text-center">✅</td>
+                                            <td  class="text-center">{{ $detail->status !== 'NIL' ? '-' : '❌' }}</td>
+                                            <td  class="text-center">{{ substr($detail->position, 0, 1) }}</td>
+                                            <td  class="text-center">{{ $detail->position }}</td>
+                                            <td  class="text-center">{{ substr($detail->uld ?? '', 0, 3) }}</td> {{-- 3 digit ULD type --}}
+                                            <td  class="text-center">{{ $detail->uld ?? '-' }}</td>
+                                            <td  class="text-center">{{ substr($detail->uld, -2) ?? '-' }}</td>
+                                            <td  class="text-center">{{ $detail->status ?? '-' }}</td>
+                                            <td  class="text-center">{{ $detail->weight ?? 0 }}</td>
+                                            <td  class="text-center">{{ $detail->compartment ?? ' ' }}-{{ mapCompartmentCode($detail->compartment) }}</td>
+                                            <td  class="text-center"> -
                                                 <!-- {{ $detail->is_bulk ? 'Bulk' : 'ULD' }} -->
                                             </td>
                                         </tr>
@@ -755,10 +778,10 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        44L
+                        <span id="modal-position">44L</span>
                     </h5>
                     <h5 class="modal-title fs-6 text-white fw-bold">
-                        AKE19696R7
+                        <span id="modal-container">AKE19696R7</span>
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -770,11 +793,39 @@
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-5">
                             <label class="w-100px">Weight:</label>
-                            <label>666 KGs</label>
+                            <label id="modal-weight">666 KGs</label>
                         </div>
                         <div class="col-sm-12 d-flex mt-7 mb-3">
-                            <label class="w-100px">Content</label>
-                            <label>C.PEP</label>
+                            <label class="w-100px">Content:</label>
+                            <label id="modal-compartment">C.PEP</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-3 mb-3">
+                            <label class="w-100px">Type:</label>
+                            <label id="modal-type">-</label>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-3 mb-3">
+                            <label class="w-100px">Status:</label>
+                            <label id="modal-status">-</label>
+                        </div>
+                        <div id="pair-info" class="col-sm-12 mt-4" style="display: none;">
+                            <hr>
+                            <h6 class="fw-bold">Pair Information:</h6>
+                            <div class="d-flex mt-3">
+                                <label class="w-100px">Position:</label>
+                                <label id="modal-pair-position">-</label>
+                            </div>
+                            <div class="d-flex mt-3">
+                                <label class="w-100px">Container:</label>
+                                <label id="modal-pair-container">-</label>
+                            </div>
+                            <div class="d-flex mt-3">
+                                <label class="w-100px">Weight:</label>
+                                <label id="modal-pair-weight">-</label>
+                            </div>
+                            <div class="d-flex mt-3 mb-3">
+                                <label class="w-100px">Content:</label>
+                                <label id="modal-pair-compartment">-</label>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -907,6 +958,49 @@
                     }, 2000);
                 });
             }
+
+            // Handle cabin detail modal
+            document.querySelectorAll('.cabin-detail-trigger').forEach(function(trigger) {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get data attributes
+                    const position = this.getAttribute('data-position');
+                    const container = this.getAttribute('data-container');
+                    const weight = this.getAttribute('data-weight');
+                    const compartment = this.getAttribute('data-compartment');
+                    const type = this.getAttribute('data-type');
+                    const status = this.getAttribute('data-status');
+                    
+                    // Pair data (if exists)
+                    const pairPosition = this.getAttribute('data-pair-position');
+                    const pairContainer = this.getAttribute('data-pair-container');
+                    const pairWeight = this.getAttribute('data-pair-weight');
+                    const pairCompartment = this.getAttribute('data-pair-compartment');
+                    
+                    // Update modal content
+                    document.getElementById('modal-position').textContent = position || '-';
+                    document.getElementById('modal-container').textContent = container || '-';
+                    document.getElementById('modal-weight').textContent = weight ? weight + ' KGs' : 'N';
+                    document.getElementById('modal-compartment').textContent = compartment || '-';
+                    document.getElementById('modal-type').textContent = type || '-';
+                    document.getElementById('modal-status').textContent = status || '-';
+                    
+                    // Handle pair information
+                    const pairInfo = document.getElementById('pair-info');
+                    if (pairPosition && pairPosition !== '') {
+                        // Show pair information
+                        pairInfo.style.display = 'block';
+                        document.getElementById('modal-pair-position').textContent = pairPosition;
+                        document.getElementById('modal-pair-container').textContent = pairContainer || '-';
+                        document.getElementById('modal-pair-weight').textContent = pairWeight ? pairWeight + ' KGs' : 'N';
+                        document.getElementById('modal-pair-compartment').textContent = pairCompartment || '-';
+                    } else {
+                        // Hide pair information
+                        pairInfo.style.display = 'none';
+                    }
+                });
+            });
         });
     </script>
 
