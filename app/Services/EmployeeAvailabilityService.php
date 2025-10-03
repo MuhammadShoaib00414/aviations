@@ -278,7 +278,7 @@ class EmployeeAvailabilityService
                                     data-from='{$na_start->toDateTimeString()}'
                                     data-to='{$na_end->toDateTimeString()}'
                                     data-rmks='-' data-airline=''
-                                    class='row fw-flight-item' data-employee='1' onclick='openModal(this)'>
+                                    class='row fw-flight-item context-menu-three' data-employee='1' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
                                         {$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
