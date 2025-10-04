@@ -195,66 +195,73 @@
         background: white !important;
     }
 
-  /* Modal background */
-#loaderModal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(15, 23, 42, 0.65); /* dark glass */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
+    /* Modal background */
+    #loaderModal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.65);
+        /* dark glass */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
 
-/* Content box */
-.loader-content {
-  background: #fff;
-  padding: 30px 40px;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  animation: popIn 0.4s ease;
-}
+    /* Content box */
+    .loader-content {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        animation: popIn 0.4s ease;
+    }
 
-/* Circle progress */
-.circular-progress {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: conic-gradient(#0d6efd 0deg, #c0c0c0 0deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 15px auto;
-  position: relative;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
-}
+    /* Circle progress */
+    .circular-progress {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(#0d6efd 0deg, #c0c0c0 0deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px auto;
+        position: relative;
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+    }
 
-/* Progress text */
-#progressValue {
-  position: absolute;
-  font-size: 20px;
-  font-weight: 600;
-  color: #ffffff;
-}
+    /* Progress text */
+    #progressValue {
+        position: absolute;
+        font-size: 20px;
+        font-weight: 600;
+        color: #ffffff;
+    }
 
-/* Sub text */
-.loader-text {
-  font-size: 16px;
-  color: #555;
-  margin-top: 10px;
-  letter-spacing: 0.3px;
-}
+    /* Sub text */
+    .loader-text {
+        font-size: 16px;
+        color: #555;
+        margin-top: 10px;
+        letter-spacing: 0.3px;
+    }
 
-/* Pop animation */
-@keyframes popIn {
-  0% { transform: scale(0.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
+    /* Pop animation */
+    @keyframes popIn {
+        0% {
+            transform: scale(0.9);
+            opacity: 0;
+        }
 
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
 </style>
 
 <script>
@@ -1045,8 +1052,21 @@
 
                 $('#confirmPublishBtn').off('click').on('click', function() {
                     $('#publishConfirmModal').modal('hide');
-                    $('#loader').show();
-
+                    // $('#loader').show();
+                    let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
+                        speedMap: [{
+                                range: [1,10],
+                                time: 30
+                            },{
+                                range: [1,20],
+                                time: 40
+                            },{
+                                range: [21, 40],
+                                time: 60
+                            }
+                        ],
+                        defaultTime: 200 
+                    });
                     $.ajax({
                         url: '{{ route('admin.staffSequencePublishData') }}',
                         method: 'post',
@@ -1056,6 +1076,8 @@
                             'endDate': endDate,
                         },
                         success: function(data) {
+                            finishModalLoader(fakeInterval);
+
                             $('#loader').hide();
 
                             var inputDate = $(".dateFilter").val();
@@ -1226,7 +1248,7 @@
             });
             let loaderInterval = null;
 
-            function startModalLoader(startDate, endDate) {
+            function startModalLoader(startDate, endDate, config = {}) {
                 $('#loaderModal').fadeIn();
                 let progressValue = $('#progressValue');
                 let progress = 0;
@@ -1236,23 +1258,40 @@
                 let end = moment(endDate, "DD-MMM-YYYY");
                 let days = end.diff(start, 'days') + 1;
 
-                // decide interval speed based on days range
-                let intervalTime = 200;
-                if (days >= 1 && days <= 2) {
-                    intervalTime = 50;
-                }else if (days >= 2 && days <= 3) {
-                    intervalTime = 100;
-                } else if (days >= 4 && days <= 6) {
-                    intervalTime = 150;
-                } else if (days >= 7 && days <= 9) {
-                    intervalTime = 220;
-                } else {
-                    intervalTime = 250; // optional fallback
-                }
+                // default config (can be overridden when calling function)
+                let speedMap = config.speedMap || [{
+                        range: [1, 2],
+                        time: 50
+                    }, // 1–2 days → very fast
+                    {
+                        range: [3, 5],
+                        time: 100
+                    }, // 3–5 days → fast
+                    {
+                        range: [6, 9],
+                        time: 250
+                    }, // 6–9 days → medium
+                    {
+                        range: [10, 15],
+                        time: 300
+                    } // 10–30 days → slow
+                ];
 
+                // fallback interval if no range matches
+                let intervalTime = config.defaultTime || 400;
+                // find matching interval from speedMap
+                for (let s of speedMap) {
+                    if (days >= s.range[0] && days <= s.range[1]) {
+                        intervalTime = s.time;
+                        break;
+                    }
+                }
+                console.log(intervalTime);
+
+                // run the loader
                 loaderInterval = setInterval(() => {
                     if (progress < 95) {
-                        progress += 1; // fake increase
+                        progress += 1;
                         if (progress > 95) progress = 95;
 
                         let deg = (progress / 100) * 360;
@@ -1262,7 +1301,7 @@
                         );
                         progressValue.text(progress + '%');
                     }
-                }, intervalTime); // use dynamic timing
+                }, intervalTime);
             }
 
             function finishModalLoader() {
@@ -1273,9 +1312,8 @@
 
                 // Animate quickly to 100
                 let currentProgress = parseInt($('#progressValue').text());
-                let target = 100;
-                let step = (100 - currentProgress) / 10;
                 let progress = currentProgress;
+                let step = (100 - currentProgress) / 10;
 
                 let anim = setInterval(() => {
                     progress += step;
@@ -1301,6 +1339,7 @@
                     }
                 }, 30);
             }
+
 
 
 
@@ -1418,7 +1457,27 @@
                 let group_id = jQuery('#group_id').val();
 
                 if (airport_id) {
-                    $('#loader').show()
+                    let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
+                        speedMap: [{
+                                range: [1, 3],
+                                time: 20
+                            }, //for minimum Range
+                            {
+                                range: [4, 7],
+                                time: 40
+                            },
+                            {
+                                range: [8, 20],
+                                time: 80
+                            },
+                            {
+                                range: [21, 40],
+                                time: 120
+                            } //for Maximum Range
+                        ],
+                        defaultTime: 200 
+                    });
+                    // $('#loader').show()
                     $.ajax({
                         url: "{{ url('api/staff-sequence-auto-employee') }}",
                         method: 'post',
@@ -1429,6 +1488,8 @@
                             'group_id': group_id,
                         },
                         success: function(response) {
+                            finishModalLoader(fakeInterval);
+
                             $('#loader').hide();
                             const totalUnassignedRows = Object.values(response.unassigned_rows)
                                 .reduce((total, dateRows) =>
