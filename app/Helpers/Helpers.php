@@ -3336,7 +3336,7 @@ if (!function_exists('CALHandler')) {
                 })
                 ->first();
         }*/
-        if ($flight_exist and $flight_exist->std) {
+        /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'timezone', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
@@ -3383,7 +3383,7 @@ if (!function_exists('CALHandler')) {
                     })
                     ->first();
             }
-        }
+        }*/
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
@@ -3582,7 +3582,12 @@ if (!function_exists('PSMHandler')) {
             ]);
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
-            $flight_exist = Flight::where('flight_identifier', $flight_identifier)
+            if (!empty($message)) {
+                IMAPMsgs::where("id",$message->id)->delete();
+            }
+            $message->delete();
+            return true;
+            /*$flight_exist = Flight::where('flight_identifier', $flight_identifier)
                 ->whereDate('scheduled_departure_time',Carbon::parse($flightDate)->toDateString())
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
@@ -3598,7 +3603,7 @@ if (!function_exists('PSMHandler')) {
                             ->orWhereNull('arrival_airport_id');
                     }
                 })
-                ->first();
+                ->first();*/
         }
         /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
