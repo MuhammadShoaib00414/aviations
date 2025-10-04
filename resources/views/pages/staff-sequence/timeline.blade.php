@@ -202,8 +202,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(15, 23, 42, 0.65);
-        /* dark glass */
+        background: rgba(15, 23, 42, 0.65);/* dark glass */
         display: flex;
         justify-content: center;
         align-items: center;
