@@ -26,6 +26,7 @@ class UpdateMissingData extends Command
     /**
      * Execute the console command.
      */
+    
     public function handle()
     {
         $flight = Flight::where('scrapper_failed', 0)
