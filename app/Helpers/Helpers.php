@@ -3093,7 +3093,7 @@ if (!function_exists('PALHandler')) {
                 ->first();
         }*/
 
-        if ($flight_exist and $flight_exist->std) {
+        /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
@@ -3136,7 +3136,7 @@ if (!function_exists('PALHandler')) {
                     })
                     ->first();
             }
-        }
+        }*/
 
         if ($flight_exist) {
             if ($final_destination_airport_id) {
@@ -15803,5 +15803,147 @@ if (!function_exists('getCompartmentColor')){
         }
     }
 }
-// Example usage:
+
+if (!function_exists('mapCompartmentCode')) {
+    /**
+     * Map compartment codes to human-readable descriptions
+     * 
+     * @param string|null $compartmentCode
+     * @return string
+     */
+    function mapCompartmentCode($compartmentCode)
+    {
+        if (empty($compartmentCode) || $compartmentCode === '-') {
+            return '-';
+        }
+
+        // Handle complex codes with multiple parts (e.g., "BT/218/BU1", "BC/313/BSO")
+        $parts = explode('/', $compartmentCode);
+        $mainCode = $parts[0];
+        
+        // Extract base code and number for numbered codes (e.g., BY2 -> BY, BS2 -> BS)
+        $baseCode = preg_replace('/\d+$/', '', $mainCode);
+        
+        // Primary code mappings
+        $primaryMappings = [
+            'C' => 'Cargo',
+            'B' => 'Baggage',
+            'M' => 'Mail',
+            'X' => 'Empty',
+            'S' => 'Stores/Catering',
+            'U' => 'Unaccompanied Baggage',
+            'D' => 'Deadload',
+            'E' => 'Excess Baggage',
+            'L' => 'Live Animals',
+            'R' => 'Dangerous Goods',
+            'H' => 'Human Remains',
+            'V' => 'Valuable Cargo',
+            'F' => 'Freight',
+        ];
+
+        // Sub-code mappings for baggage types
+        $subCodeMappings = [
+            'BC' => 'Cabin Baggage',
+            'BS' => 'Standard Baggage',
+            'BT' => 'Transfer Baggage',
+            'BTe' => 'Transfer Baggage (Excess)',
+            'BU' => 'Unaccompanied Baggage',
+            'BY' => 'Beyond Baggage',
+            'BX' => 'Excess Baggage',
+            'BB' => 'Bulk Baggage',
+            'BOM' => 'Baggage on Manifest',
+            'BYO' => 'Beyond Baggage (Outbound)',
+            'BSO' => 'Standard Baggage (Outbound)',
+            'BTO' => 'Transfer Baggage (Outbound)',
+            'BTeO' => 'Transfer Baggage (Outbound) (Excess)',
+            'BM2' => 'Bulk Mail',
+        ];
+
+        // Cargo sub-codes
+        $cargoSubCodes = [
+            'CC' => 'Consolidated Cargo',
+            'CP' => 'Priority Cargo',
+            'CV' => 'Valuable Cargo',
+            'CR' => 'Radioactive Cargo',
+            'CM' => 'Mail in Cargo',
+            'CB' => 'Bulk Cargo',
+        ];
+
+        // Mail sub-codes
+        $mailSubCodes = [
+            'MP' => 'Priority Mail',
+            'MR' => 'Registered Mail',
+            'MS' => 'Standard Mail',
+            'MX' => 'Express Mail',
+        ];
+
+        // Check for exact matches first
+        if (isset($primaryMappings[$mainCode])) {
+            return $primaryMappings[$mainCode];
+        }
+
+        // Check sub-codes
+        if (isset($subCodeMappings[$mainCode])) {
+            return $subCodeMappings[$mainCode];
+        }
+
+        if (isset($cargoSubCodes[$mainCode])) {
+            return $cargoSubCodes[$mainCode];
+        }
+
+        if (isset($mailSubCodes[$mainCode])) {
+            return $mailSubCodes[$mainCode];
+        }
+
+        // Check base codes for numbered variants (BY0, BY1, BY2, etc.)
+        if (isset($subCodeMappings[$baseCode])) {
+            $number = str_replace($baseCode, '', $mainCode);
+            return $subCodeMappings[$baseCode] . ($number !== '' ? " (Group $number)" : '');
+        }
+
+        if (isset($primaryMappings[$baseCode])) {
+            $number = str_replace($baseCode, '', $mainCode);
+            return $primaryMappings[$baseCode] . ($number !== '' ? " (Group $number)" : '');
+        }
+
+        // Handle special patterns
+        if (preg_match('/^VR\d+$/', $mainCode)) {
+            return 'Version/Revision';
+        }
+
+        if ($mainCode === 'SI') {
+            return 'Supplementary Info';
+        }
+
+        // Handle codes with special suffixes like .HUM, .VR
+        if (strpos($mainCode, '.') !== false) {
+            $codeParts = explode('.', $mainCode);
+            $baseCodePart = $codeParts[0];
+            $suffix = $codeParts[1] ?? '';
+            
+            $baseMeaning = mapCompartmentCode($baseCodePart);
+            
+            $suffixMappings = [
+                'HUM' => 'Human Remains',
+                'VR' => 'Version/Revision',
+                'PEP' => 'Priority/Express',
+            ];
+            
+            $suffixMeaning = $suffixMappings[$suffix] ?? $suffix;
+            
+            return $baseMeaning !== $baseCodePart ? "$baseMeaning ($suffixMeaning)" : "$mainCode";
+        }
+
+        // For complex codes with multiple parts, try to decode the first meaningful part
+        if (count($parts) > 1) {
+            $firstPartMeaning = mapCompartmentCode($parts[0]);
+            if ($firstPartMeaning !== $parts[0]) {
+                return $firstPartMeaning . ' (Complex)';
+            }
+        }
+
+        // Return original code if no mapping found
+        return $compartmentCode;
+    }
+}
 

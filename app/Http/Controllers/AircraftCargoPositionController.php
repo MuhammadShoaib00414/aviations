@@ -114,7 +114,7 @@ class AircraftCargoPositionController extends Controller
 
             // Get CPM data
             $cpmData = $this->getCPMData($flightId);
-           
+            // dd($cpmData);
             // Get LDM data
             $ldmData = $this->getLDMData($flightId);
 
@@ -250,9 +250,27 @@ class AircraftCargoPositionController extends Controller
                 $cptData[$lastKey]['uld_count'] += 1;
             }
         }
-
         unset($compartment);
 
+       // ✅ Ensure CPT-5 exists even if no ULDs mapped there
+        if (!isset($cptData['CPT-5'])) {
+            $cptData['CPT-5'] = [
+                'weight_kgs' => 0,
+                'CPM' => 0,
+                'LDM' => 0,
+                'ulds' => [
+                    [
+                        "position" => "6",
+                        "container" => "",
+                        "weight_kgs" => 0,
+                        "compartment" => "NIL",
+                        "status" => null,
+                        "type" => "cargo"
+                    ]
+                ],
+                'uld_count' => 2
+            ];
+        }
         // Calculate total CPM weight
         $totalCpmWeight = 0;
         foreach ($cptData as $compartment) {
@@ -401,14 +419,14 @@ class AircraftCargoPositionController extends Controller
         }
 
         try {
-            $message = \App\Models\Admin\Messages::find($messageId);
+            $message = Messages::find($messageId);
 
             if (!$message) {
                 return response()->json(['error' => 'Message not found'], 404);
             }
 
             // Parse the message with enhanced parser
-            $parser = new \App\Libraries\CPMMessageParser($message->message);
+            $parser = new CPMMessageParser($message->message);
             $parsedData = $parser->parse();
 
             // Process and store the parsed data
