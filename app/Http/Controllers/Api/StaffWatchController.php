@@ -13361,8 +13361,8 @@ class StaffWatchController extends Controller
         StaffPlanningEvent::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->delete();
-        $reportType        = $rosterSetting->reporting_type;
-        $reportSla         = $rosterSetting->reporting_slas;
+        $reportType        = $rosterSetting->reporting_type ?? null;
+        $reportSla         = $rosterSetting->reporting_slas ?? null;
         $releaseType       = $rosterSetting->release_type;
         $releaseSlas       = $rosterSetting->release_slas;
         $release_minutes   = $rosterSetting->release_minutes;

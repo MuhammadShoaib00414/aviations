@@ -488,23 +488,12 @@ class DayOffPlannerService
                 ->first();
 
             if (!$row) {
-                if ($this->settings->streak_consider_leave) {
-                    // count as work
-                    $streak++;
-                    Log::debug('No availability row found, counting as work (streak_consider_leave=true)', [
-                        'employee_id' => $employeeId,
-                        'date' => $date->toDateString(),
-                        'current_streak' => $streak
-                    ]);
-                    continue;
-                } else {
                     // reset
                     Log::debug('No availability row found, breaking streak (streak_consider_leave=false)', [
                         'employee_id' => $employeeId,
                         'date' => $date->toDateString()
                     ]);
                     break;
-                }
             }
 
             switch ($row->status) {
@@ -546,16 +535,6 @@ class DayOffPlannerService
                     ]);
                     break;
                 default:
-                    if ($this->settings->streak_consider_leave) {
-                        $streak++;
-                        Log::debug('Leave/NA day found, counting as work', [
-                            'employee_id' => $employeeId,
-                            'date' => $date->toDateString(),
-                            'status' => $row->status,
-                            'current_streak' => $streak
-                        ]);
-                        break;
-                    } else {
                         // reset / break
                         Log::debug('Leave/NA day found, breaking streak', [
                             'employee_id' => $employeeId,
@@ -564,7 +543,7 @@ class DayOffPlannerService
                             'final_streak' => $streak
                         ]);
                         return $streak;
-                    }
+                    
             }
         }
 
