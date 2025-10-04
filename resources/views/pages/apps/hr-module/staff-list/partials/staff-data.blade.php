@@ -342,6 +342,36 @@
                 }
             });
 
+            // Delete Single Staff
+            $(document).on('click', '.staffDelBtn', function() {
+                let id = $(this).data('id');
+
+                if (confirm("Are you sure you want to delete this schedule?")) {
+                    $.ajax({
+                        url: '/hr/staff/' + id,
+                        type: 'GET',
+                        data: {
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(data) {
+                            if (data.success) {
+                                $('#flash-message-container').html(data.flasher);
+                                window.location.reload();
+                            }else {
+                                $('#flash-message-container').html(data.flasher);
+                            }
+
+                        },
+                        error: function(err) {
+                            alert("Error deleting schedule");
+                        }
+                    });
+                }
+            });
+
+
+            //Delete Selected Staff
+
             $('#deleteAllCheckedCurrentStaff').on('click', function() {
                 var selectedIds = [];
 

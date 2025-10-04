@@ -26,6 +26,7 @@ class UpdateMissingData extends Command
     /**
      * Execute the console command.
      */
+    
     public function handle()
     {
         $flight = Flight::where('scrapper_failed', 0)
@@ -40,7 +41,7 @@ class UpdateMissingData extends Command
             })
             ->whereBetween('scheduled_arrival_time', [
                 Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
-                Carbon::tomorrow()->endOfDay()->toDateTimeString()
+                Carbon::now()->addDays(6)->endOfDay()->toDateTimeString()
             ])
             // ->where('scheduled_arrival_time', '>=', Carbon::today()->startOfDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
