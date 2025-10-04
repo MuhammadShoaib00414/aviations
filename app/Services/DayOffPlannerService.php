@@ -29,7 +29,7 @@ class DayOffPlannerService
      * @return array summary
      */
 
-    public function run(string $date, int $airportId, int $departmentId = null): array
+    public function run(string $date, int $airportId, $departmentId = null): array
     {
         Log::info('DayOffPlannerService started', [
             'date' => $date,

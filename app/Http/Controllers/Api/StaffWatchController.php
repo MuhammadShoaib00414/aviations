@@ -5825,7 +5825,209 @@ class StaffWatchController extends Controller
             'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
         ]);
     }
-    public function repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting, $department, $department_id, $airline_id)
+    // public function repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting, $department, $department_id, $airline_id)
+    // {
+    //     $maxGapMinutes = $rosterSetting->allowed_gap ?? 0;
+    //     $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+    //     $allowedOverlap = $rosterSetting->allowed_overlapping_minutes ?? 0;
+    //     // $maxGapMinutes = 120; // 2 hours max between SLAs
+    //     // $maxRowDuration = 600; // 10 hours total duration
+    //     // $allowedOverlap = 5; // 5 minutes max allowed overlap
+    //     // $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+
+    //     $department_type = $rosterSetting->department_type ?? null;
+    //     $department = is_array($department) ? $department : (is_null($department) ? [] : [$department]);
+
+    //     $excludedServices = [];
+
+    //     $priorityServices = [34, 35, 39];
+
+    //     $ignoredRows = [498];
+
+    //     $singleLineSlas = $singleLineSlas ? json_decode($singleLineSlas) : [];
+    //     $lastRow = StaffSequence::where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotIn('row', $ignoredRows)
+    //         ->max('row');
+    //     $newRowStart = $lastRow + 1;
+    //     foreach ($singleLineSlas as $singleLine) {
+    //         // $singleLine[];
+
+    //         if ((empty($department) || $department === [null]) && !empty($department_id)) {
+    //             $slas = collect();
+    //         } else {
+    //             $slas = StaffSequence::where('airport_id', $airportId)
+    //                 ->whereNull('employee_id')
+    //                 ->where('row', 498)
+    //                 ->when($airline_id, function ($query) use ($airline_id) {
+    //                     $query->whereIn('airline_id', $airline_id);
+    //                 })
+    //                 ->whereDate('date', $date)
+    //                 ->where('row', null)
+    //                 ->whereNotNull('sla_id')
+    //                 ->with(['slaService.airlineSla'])
+    //                 ->orderBy('sla_time_in')
+    //                 ->get();
+
+    //             $slas = $slas->filter(function ($sla) use ($singleLine) {
+    //                 return $sla->slaService?->airlineSla?->service_id == $singleLine;
+    //             });
+
+    //             if (!empty($department) && $department_type == "by_sla") {
+    //                 $slas = $slas->filter(function ($sla) use ($department) {
+    //                     return in_array($sla->slaService?->airlineSla?->service_id, $department);
+    //                 });
+    //             }
+    //             if (!empty($department) && $department_type == "by_staff") {
+    //                 $slas = $slas->filter(function ($sla) use ($department) {
+    //                     $airlineId = $sla->airline_id;
+    //                     $serviceId = $sla->slaService?->airlineSla?->service_id;
+    //                     // If this airline exists in $department AND the service_id is allowed
+    //                     return isset($department[$airlineId]) && in_array($serviceId, $department[$airlineId]);
+    //                 });
+    //             }
+    //         }
+    //         // $slas = StaffSequence::where('airport_id', $airportId)
+    //         //     ->whereDate('date', $date)
+    //         //     ->where('row', 498)
+    //         //     ->whereNotNull('sla_id')
+    //         //     ->with(['slaService.airlineSla'])
+    //         //     ->orderBy('sla_time_in')
+    //         //     ->get();
+    //         // $slas = $slas->filter(function ($sla) use ($singleLine) {
+    //         //     return $sla->slaService?->airlineSla?->service_id == $singleLine;
+    //         // });
+
+    //         foreach ($slas as $seq) {
+    //             $serviceId = optional($seq->slaService->airlineSla)->service_id;
+
+    //             if (in_array($serviceId, $excludedServices)) {
+    //                 $seq->row = 498;
+    //                 $seq->save();
+    //             }
+    //         }
+
+    //         $remainingSlas = $slas->filter(function ($s) use ($excludedServices) {
+    //             $serviceId = optional($s->slaService->airlineSla)->service_id;
+    //             return !in_array($serviceId, $excludedServices);
+    //         });
+
+    //         $rows = [];
+
+    //         foreach ($remainingSlas as $sla) {
+    //             $inserted = false;
+
+    //             foreach ($rows as &$row) {
+    //                 $conflict = false;
+
+    //                 foreach ($row as $existingSla) {
+    //                     $startA = Carbon::parse($sla->sla_time_in);
+    //                     $endA = Carbon::parse($sla->sla_time_out);
+    //                     $startB = Carbon::parse($existingSla->sla_time_in);
+    //                     $endB = Carbon::parse($existingSla->sla_time_out);
+
+    //                     $overlap = $endA->lt($startB) || $startA->gt($endB)
+    //                         ? 0
+    //                         : min($endA->diffInMinutes($startB, false), $endB->diffInMinutes($startA, false)) * -1;
+
+    //                     if ($overlap > $allowedOverlap) {
+    //                         $conflict = true;
+    //                         break;
+    //                     }
+    //                 }
+
+    //                 if (!$conflict) {
+    //                     $sortedRow = collect($row)->sortBy('sla_time_in')->values();
+    //                     $lastSla = $sortedRow->last();
+
+    //                     $gap = Carbon::parse($sla->sla_time_in)->diffInMinutes($lastSla->sla_time_out);
+
+    //                     $earliest = Carbon::parse($sortedRow->first()->sla_time_in);
+    //                     $latest = Carbon::parse($sortedRow->last()->sla_time_out);
+
+    //                     // Simulate new total duration if current SLA is added
+    //                     $newStart = min($earliest, Carbon::parse($sla->sla_time_in));
+    //                     $newEnd = max($latest, Carbon::parse($sla->sla_time_out));
+    //                     $newDuration = $newStart->diffInMinutes($newEnd);
+
+    //                     $lastTerminal = $lastSla->terminal_name;
+    //                     $currentTerminal = $sla->terminal_name;
+
+    //                     $terminalGapOkay = true;
+    //                     $terminalConsistent = true;
+
+    //                     $rowTerminals = collect($row)->pluck('terminal_name')->unique()->values();
+
+    //                     if ($rowTerminals->count() === 1) {
+    //                         // Same terminal so far
+    //                         if ($rowTerminals[0] !== $currentTerminal) {
+    //                             // Terminal switch – check gap with previous SLA
+    //                             $terminalGap = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($lastSla->sla_time_out));
+    //                             if ($terminalGap < 25) {
+    //                                 $terminalGapOkay = false;
+    //                             }
+    //                         }
+    //                     } elseif ($rowTerminals->count() > 1) {
+    //                         // Already a switch occurred – ensure SLA matches new terminal
+    //                         if ($currentTerminal !== $rowTerminals->last()) {
+    //                             $terminalConsistent = false;
+    //                         }
+    //                     }
+
+    //                     if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
+    //                         $row[] = $sla;
+    //                         $inserted = true;
+    //                         break;
+    //                     }
+    //                 }
+    //             }
+
+    //             if (!$inserted) {
+    //                 $rows[] = [$sla];
+    //             }
+    //         }
+
+    //         $toReprocess = [];
+
+    //         foreach ($rows as &$rowSlas) {
+    //             $sorted = collect($rowSlas)->sortBy('sla_time_in')->values();
+
+    //             if ($sorted->count() >= 2) {
+    //                 $last = Carbon::parse($sorted->last()->sla_time_in);
+    //                 $secondLast = Carbon::parse($sorted->get($sorted->count() - 2)->sla_time_out);
+    //                 $gap = $last->diffInMinutes($secondLast);
+
+    //                 if ($gap > 120) {
+    //                     // Remove last SLA and mark for reprocessing
+    //                     $toReprocess[] = $sorted->last();
+    //                     $rowSlas = $sorted->slice(0, -1)->all();
+    //                 }
+    //             }
+    //         }
+
+    //         // Assign rows
+    //         foreach ($rows as $rowSlas) {
+    //             $rowNum = $newRowStart++;
+
+    //             foreach ($rowSlas as $s) {
+    //                 $s->row = $rowNum;
+    //                 $s->save();
+    //             }
+    //         }
+
+    //         // Reprocess removed SLAs
+    //         foreach ($toReprocess as $s) {
+    //             $s->row = 498;
+    //             $s->save();
+    //         }
+    //     }
+    //     return response()->json([
+    //         'success' => true,
+    //         'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
+    //     ]);
+    // }
+
+    public function repackSlasFromTRC($airportId, $date, $singleLineSlas, $rosterSetting)
     {
         $maxGapMinutes = $rosterSetting->allowed_gap ?? 0;
         $maxRowDuration = $rosterSetting->maximum_duty_hours ?? 0; // 10 hours
@@ -5833,11 +6035,8 @@ class StaffWatchController extends Controller
         // $maxGapMinutes = 120; // 2 hours max between SLAs
         // $maxRowDuration = 600; // 10 hours total duration
         // $allowedOverlap = 5; // 5 minutes max allowed overlap
+
         // $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
-
-        $department_type = $rosterSetting->department_type ?? null;
-        $department = is_array($department) ? $department : (is_null($department) ? [] : [$department]);
-
         $excludedServices = [];
 
         $priorityServices = [34, 35, 39];
@@ -5853,50 +6052,17 @@ class StaffWatchController extends Controller
         foreach ($singleLineSlas as $singleLine) {
             // $singleLine[];
 
-            if ((empty($department) || $department === [null]) && !empty($department_id)) {
-                $slas = collect();
-            } else {
-                $slas = StaffSequence::where('airport_id', $airportId)
-                    ->whereNull('employee_id')
-                    ->where('row', 498)
-                    ->when($airline_id, function ($query) use ($airline_id) {
-                        $query->whereIn('airline_id', $airline_id);
-                    })
-                    ->whereDate('date', $date)
-                    ->where('row', null)
-                    ->whereNotNull('sla_id')
-                    ->with(['slaService.airlineSla'])
-                    ->orderBy('sla_time_in')
-                    ->get();
 
-                $slas = $slas->filter(function ($sla) use ($singleLine) {
-                    return $sla->slaService?->airlineSla?->service_id == $singleLine;
-                });
-
-                if (!empty($department) && $department_type == "by_sla") {
-                    $slas = $slas->filter(function ($sla) use ($department) {
-                        return in_array($sla->slaService?->airlineSla?->service_id, $department);
-                    });
-                }
-                if (!empty($department) && $department_type == "by_staff") {
-                    $slas = $slas->filter(function ($sla) use ($department) {
-                        $airlineId = $sla->airline_id;
-                        $serviceId = $sla->slaService?->airlineSla?->service_id;
-                        // If this airline exists in $department AND the service_id is allowed
-                        return isset($department[$airlineId]) && in_array($serviceId, $department[$airlineId]);
-                    });
-                }
-            }
-            // $slas = StaffSequence::where('airport_id', $airportId)
-            //     ->whereDate('date', $date)
-            //     ->where('row', 498)
-            //     ->whereNotNull('sla_id')
-            //     ->with(['slaService.airlineSla'])
-            //     ->orderBy('sla_time_in')
-            //     ->get();
-            // $slas = $slas->filter(function ($sla) use ($singleLine) {
-            //     return $sla->slaService?->airlineSla?->service_id == $singleLine;
-            // });
+            $slas = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->where('row', 498)
+                ->whereNotNull('sla_id')
+                ->with(['slaService.airlineSla'])
+                ->orderBy('sla_time_in')
+                ->get();
+            $slas = $slas->filter(function ($sla) use ($singleLine) {
+                return $sla->slaService?->airlineSla?->service_id == $singleLine;
+            });
 
             foreach ($slas as $seq) {
                 $serviceId = optional($seq->slaService->airlineSla)->service_id;
@@ -12786,474 +12952,434 @@ class StaffWatchController extends Controller
                     }),
             ];
 
-            $allEmployees = collect($employeeTypes)
-                ->flatMap(fn($employees) => $employees) // saare employees ek array me
-                ->values(); // index reset
+            if (isset($rosterSetting) && isset($rosterSetting?->airline_type) && $rosterSetting?->airline_type == 'with_staff') {
+                $allEmployees = collect($employeeTypes)
+                    ->flatMap(fn($employees) => $employees) // saare employees ek array me
+                    ->values(); // index reset
 
 
 
-            $employeeServiceMap = [];
+                $employeeServiceMap = [];
 
-            foreach ($allEmployees as $employee) {
-                $allServices = $employee['staffAirlineServices']
-                    ->where('airport_id', $airportId)
-                    ->map(function ($s) use ($employee) {
+                foreach ($allEmployees as $employee) {
+                    $allServices = $employee['staffAirlineServices']
+                        ->where('airport_id', $airportId)
+                        ->map(function ($s) use ($employee) {
+                            return [
+                                'airline_id'     => $s->airline_id,
+                                'service_id'     => $s->service_id,
+                                'priority_level' => $s->priority_level,
+                                'name'           => $employee['name'],
+                                'employee_id'    => $employee['id'],
+                            ];
+                        });
+
+                    $priorityServices = $allServices->filter(fn($s) => $s['priority_level'] != null);
+                    $nonPriorityServices = $allServices->filter(fn($s) => $s['priority_level'] == null);
+                    $employeeServiceMap[$employee['id']] = [
+                        'priority_services' => $priorityServices->groupBy(fn($s) => $s['airline_id'] . '_' . $s['service_id']),
+                        'non_priority_services' => $nonPriorityServices->groupBy(fn($s) => $s['airline_id'] . '_' . $s['service_id']),
+                        'employee_data' => $employee
+                    ];
+                }
+
+
+                $rowRequirements = [];
+
+                // Pehle har row ki requirements collect karo
+                foreach ($groupedRows as $row => $rowGroup) {
+                    $totalHours = $rowGroup->first()->total_hours;
+
+                    $requiredServices = $rowGroup->map(function ($sequence) {
                         return [
-                            'airline_id'     => $s->airline_id,
-                            'service_id'     => $s->service_id,
-                            'priority_level' => $s->priority_level,
-                            'name'           => $employee['name'],
-                            'employee_id'    => $employee['id'],
+                            'airline_id' => $sequence->slaService->airlineSla->airline_id,
+                            'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
+                            'service_id' => $sequence->slaService->airlineSla->service_id,
+                            'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                         ];
-                    });
+                    })->unique();
 
-                $priorityServices = $allServices->filter(fn($s) => $s['priority_level'] != null);
-                $nonPriorityServices = $allServices->filter(fn($s) => $s['priority_level'] == null);
-                $employeeServiceMap[$employee['id']] = [
-                    'priority_services' => $priorityServices->groupBy(fn($s) => $s['airline_id'] . '_' . $s['service_id']),
-                    'non_priority_services' => $nonPriorityServices->groupBy(fn($s) => $s['airline_id'] . '_' . $s['service_id']),
-                    'employee_data' => $employee
-                ];
-            }
-            // Log::info($employeeServiceMap);
-            // dd($employeeServiceMap);
-
-            $rowRequirements = [];
-
-            // Pehle har row ki requirements collect karo
-            foreach ($groupedRows as $row => $rowGroup) {
-                $totalHours = $rowGroup->first()->total_hours;
-
-                $requiredServices = $rowGroup->map(function ($sequence) {
-                    return [
-                        'airline_id' => $sequence->slaService->airlineSla->airline_id,
-                        'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
-                        'service_id' => $sequence->slaService->airlineSla->service_id,
-                        'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
-                    ];
-                })->unique();
-
-                $rowRequirements[$row] = [
-                    'total_hours' => $totalHours,
-                    'required_services' => $requiredServices->toArray(),
-                    'row_group' => $rowGroup
-                ];
-            }
-
-            $employeeBestRow = [];
-
-            foreach ($employeeServiceMap as $employeeId => $employeeServices) {
-                $employee = $employeeServices['employee_data'];
-
-                // Availability check
-                $isAvailable = true;
-                foreach ($employee->notAvailable as $na) {
-                    if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
-                        if (Carbon::parse($date)->between(Carbon::parse($na->from_date_time), Carbon::parse($na->to_date_time))) {
-                            $isAvailable = false;
-                            break;
-                        }
-                    }
-                    if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
-                        $currentDay = strtolower(Carbon::parse($date)->format('l'));
-                        if (strtolower($na->days) === $currentDay) {
-                            $isAvailable = false;
-                            break;
-                        }
-                    }
-                }
-
-                if (!$isAvailable || !is_null($employee->shift_id)) {
-                    continue;
-                }
-
-                $bestRow = null;
-                $bestScore = -1;
-                $bestScoreDetails = null;
-
-                // Har row check karo aur sirf best wala store karo
-                foreach ($rowRequirements as $row => $requirement) {
-                    $score = $this->calculateRowScoreForEmployee($requirement['required_services'], $employeeServices);
-                    Log::info("Employee {$employee->name}");
-                    Log::info("Row {$row}");
-                    Log::info($score);
-
-                    if ($score['total_score'] > $bestScore) {
-                        $bestScore = $score['total_score'];
-                        $bestRow = $row;
-                        $bestScoreDetails = $score;
-                    }
-                }
-                // dd("STOP");
-
-                if ($bestRow && $bestScore > 0) {
-                    $employeeBestRow[$employeeId] = [
-                        'employee' => $employee,
-                        'best_row' => $bestRow,
-                        'best_score' => $bestScore,
-                        'score_details' => $bestScoreDetails,
-                        'total_hours' => $rowRequirements[$bestRow]['total_hours']
+                    $rowRequirements[$row] = [
+                        'total_hours' => $totalHours,
+                        'required_services' => $requiredServices->toArray(),
+                        'row_group' => $rowGroup
                     ];
                 }
-            }
 
-            // Step 3: Har Row ke liye Best Employee Select Karo
-            // Step 3: Employees ko score ke hisab se sort karo aur assign karo
-            $rowAssignments = [];
-            $assignedEmployees = [];
-            $assignedRows = [];
+                $employeeBestRow = [];
 
-            // Employees ko best score ke hisab se sort karo (descending order)
-            uasort($employeeBestRow, function ($a, $b) {
-                return $b['best_score'] <=> $a['best_score'];
-            });
+                foreach ($employeeServiceMap as $employeeId => $employeeServices) {
+                    $employee = $employeeServices['employee_data'];
 
-            foreach ($employeeBestRow as $employeeId => $employeeData) {
-                $bestRow = $employeeData['best_row'];
-                $employee = $employeeData['employee'];
+                    // Availability check
+                    $isAvailable = true;
+                    foreach ($employee->notAvailable as $na) {
+                        if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                            if (Carbon::parse($date)->between(Carbon::parse($na->from_date_time), Carbon::parse($na->to_date_time))) {
+                                $isAvailable = false;
+                                break;
+                            }
+                        }
+                        if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                            $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                            if (strtolower($na->days) === $currentDay) {
+                                $isAvailable = false;
+                                break;
+                            }
+                        }
+                    }
 
-                // Agar yeh row already assigned hai, skip karo
-                if (in_array($bestRow, $assignedRows)) {
-                    continue;
+                    if (!$isAvailable || !is_null($employee->shift_id)) {
+                        continue;
+                    }
+
+                    $bestRow = null;
+                    $bestScore = -1;
+                    $bestScoreDetails = null;
+
+                    // Har row check karo aur sirf best wala store karo
+                    foreach ($rowRequirements as $row => $requirement) {
+                        $score = $this->calculateRowScoreForEmployee($requirement['required_services'], $employeeServices);
+
+                        if ($score['total_score'] > $bestScore) {
+                            $bestScore = $score['total_score'];
+                            $bestRow = $row;
+                            $bestScoreDetails = $score;
+                        }
+                    }
+
+                    if ($bestRow && $bestScore > 0) {
+                        $employeeBestRow[$employeeId] = [
+                            'employee' => $employee,
+                            'best_row' => $bestRow,
+                            'best_score' => $bestScore,
+                            'score_details' => $bestScoreDetails,
+                            'total_hours' => $rowRequirements[$bestRow]['total_hours']
+                        ];
+                    }
                 }
 
-                // Agar employee already assigned hai, skip karo
-                if (in_array($employeeId, $assignedEmployees)) {
-                    continue;
-                }
+                // Step 3: Har Row ke liye Best Employee Select Karo
+                // Step 3: Employees ko score ke hisab se sort karo aur assign karo
+                $rowAssignments = [];
+                $assignedEmployees = [];
+                $assignedRows = [];
 
-                // Assign the employee to their best row
-                StaffSequence::where('row', $bestRow)
-                    ->where('airport_id', $airportId)
-                    ->whereDate('date', $date)
-                    ->update(['employee_id' => $employee->id]);
-
-                $rowAssignments[$bestRow] = [
-                    'employee_id' => $employee->id,
-                    'employee_name' => $employee->name,
-                    'total_hours' => $employeeData['total_hours'],
-                    'score' => $employeeData['best_score'],
-                    'score_details' => $employeeData['score_details'],
-                    'required_services' => $rowRequirements[$bestRow]['required_services'],
-                    'assignment_reason' => 'Best match for employee'
-                ];
-
-                $assignedEmployees[] = $employeeId;
-                $assignedRows[] = $bestRow;
-
-                // Employee ko pool se remove karo
-                foreach ($employeeTypes as $type => $employees) {
-                    $employeeTypes[$type] = $employees->filter(function ($emp) use ($employee) {
-                        return $emp->id !== $employee->id;
-                    });
-                }
-            }
-
-            foreach ($rowRequirements as $row => $requirement) {
-                if (in_array($row, $assignedRows)) {
-                    continue;
-                }
-
-                $bestEmployeeForRow = null;
-                $bestScoreForRow = -1;
-                $bestScoreDetails = null;
+                // Employees ko best score ke hisab se sort karo (descending order)
+                uasort($employeeBestRow, function ($a, $b) {
+                    return $b['best_score'] <=> $a['best_score'];
+                });
 
                 foreach ($employeeBestRow as $employeeId => $employeeData) {
+                    $bestRow = $employeeData['best_row'];
+                    $employee = $employeeData['employee'];
+
+                    // Agar yeh row already assigned hai, skip karo
+                    if (in_array($bestRow, $assignedRows)) {
+                        continue;
+                    }
+
+                    // Agar employee already assigned hai, skip karo
                     if (in_array($employeeId, $assignedEmployees)) {
                         continue;
                     }
 
-                    $score = $this->calculateRowScoreForEmployee(
-                        $requirement['required_services'],
-                        $employeeServiceMap[$employeeId]
-                    );
-
-                    if ($score['total_score'] > $bestScoreForRow) {
-                        $bestScoreForRow = $score['total_score'];
-                        $bestEmployeeForRow = $employeeData['employee'];
-                        $bestScoreDetails = $score;
-                    }
-                }
-
-                if ($bestEmployeeForRow && $bestScoreForRow > 0) {
-                    StaffSequence::where('row', $row)
+                    // Assign the employee to their best row
+                    StaffSequence::where('row', $bestRow)
                         ->where('airport_id', $airportId)
                         ->whereDate('date', $date)
-                        ->update(['employee_id' => $bestEmployeeForRow->id]);
+                        ->update(['employee_id' => $employee->id]);
 
-                    $rowAssignments[$row] = [
-                        'employee_id' => $bestEmployeeForRow->id,
-                        'employee_name' => $bestEmployeeForRow->name,
-                        'total_hours' => $requirement['total_hours'],
-                        'score' => $bestScoreForRow,
-                        'score_details' => $bestScoreDetails,
-                        'required_services' => $requirement['required_services'],
-                        'assignment_reason' => 'Best available for row'
+                    $rowAssignments[$bestRow] = [
+                        'employee_id' => $employee->id,
+                        'employee_name' => $employee->name,
+                        'total_hours' => $employeeData['total_hours'],
+                        'score' => $employeeData['best_score'],
+                        'score_details' => $employeeData['score_details'],
+                        'required_services' => $rowRequirements[$bestRow]['required_services'],
+                        'assignment_reason' => 'Best match for employee'
                     ];
 
-                    $assignedEmployees[] = $bestEmployeeForRow->id;
+                    $assignedEmployees[] = $employeeId;
+                    $assignedRows[] = $bestRow;
 
+                    // Employee ko pool se remove karo
                     foreach ($employeeTypes as $type => $employees) {
-                        $employeeTypes[$type] = $employees->filter(function ($emp) use ($bestEmployeeForRow) {
-                            return $emp->id !== $bestEmployeeForRow->id;
+                        $employeeTypes[$type] = $employees->filter(function ($emp) use ($employee) {
+                            return $emp->id !== $employee->id;
                         });
                     }
-                } else {
-                    $unassignedRows[$item->format('Y-m-d')][] = [
+                }
+
+                foreach ($rowRequirements as $row => $requirement) {
+                    if (in_array($row, $assignedRows)) {
+                        continue;
+                    }
+
+                    $bestEmployeeForRow = null;
+                    $bestScoreForRow = -1;
+                    $bestScoreDetails = null;
+                    $bestPossibleEmployee = null;
+                    $assigned = false;
+
+                    foreach ($employeeBestRow as $employeeId => $employeeData) {
+                        if (in_array($employeeId, $assignedEmployees)) {
+                            continue;
+                        }
+
+                        $score = $this->calculateRowScoreForEmployee(
+                            $requirement['required_services'],
+                            $employeeServiceMap[$employeeId]
+                        );
+
+                        if ($score['total_score'] > $bestScoreForRow) {
+                            $bestScoreForRow = $score['total_score'];
+                            $bestEmployeeForRow = $employeeData['employee'];
+                            $bestScoreDetails = $score;
+                            $assigned = true;
+                            $bestPossibleEmployee = [ // ✅ Best possible employee ka data store karo
+                                'employee' => $employeeData['employee'],
+                                'score_details' => $score
+                            ];
+                        }
+                    }
+
+                    if ($bestEmployeeForRow && $bestScoreForRow > 0) {
+                        StaffSequence::where('row', $row)
+                            ->where('airport_id', $airportId)
+                            ->whereDate('date', $date)
+                            ->update(['employee_id' => $bestEmployeeForRow->id]);
+
+                        $rowAssignments[$row] = [
+                            'employee_id' => $bestEmployeeForRow->id,
+                            'employee_name' => $bestEmployeeForRow->name,
+                            'total_hours' => $requirement['total_hours'],
+                            'score' => $bestScoreForRow,
+                            'score_details' => $bestScoreDetails,
+                            'required_services' => $requirement['required_services'],
+                            'assignment_reason' => 'Best available for row'
+                        ];
+
+                        $assignedEmployees[] = $bestEmployeeForRow->id;
+
+                        foreach ($employeeTypes as $type => $employees) {
+                            $employeeTypes[$type] = $employees->filter(function ($emp) use ($bestEmployeeForRow) {
+                                return $emp->id !== $bestEmployeeForRow->id;
+                            });
+                        }
+                    } else {
+                        
+                        if ($assigned) {
+                    
+                            $bestMatch = null;
+                            $bestMatchCount = 0;
+                            $missingServices = [];
+                            // dd($requiredServices);
+
+                            foreach ($employeeTypes as $type => $employees) {
+                                foreach ($employees as $employee) {
+                                    // Count how many required services this employee can do
+                                    $matchCount = 0;
+                                    $employeeMissing = [];
+
+                                    foreach ($requirement['required_services'] as $service) {
+                                        $hasService = $employee->staffAirlineServices
+                                            ->where('airport_id', $airportId)
+                                            ->where('airline_id', $service['airline_id'])
+                                            ->where('service_id', $service['service_id'])
+                                            ->isNotEmpty();
+
+                                        if ($hasService) {
+                                            $matchCount++;
+                                        } else {
+                                            $employeeMissing[] = $service; // Missing service detail
+                                        }
+                                    }
+
+                                    // If this employee matches more than previous best, update best
+                                    if ($matchCount > $bestMatchCount) {
+                                        $bestMatchCount = $matchCount;
+                                        $bestMatch = $employee;
+                                        $missingServices = $employeeMissing;
+                                    }
+                                }
+                            }
+
+                            $unassignedRows[$item->format('Y-m-d')][] = [
+                                'row' => $row,
+                                'total_hours' => $totalHours,
+                                'reason' => 'No available employees with all required services',
+                                'best_possible_employee' => $bestMatch ? $bestMatch->name : 'Not Found',
+                                'matched_services_count' => $bestMatchCount,
+                                'missing_services' => collect($missingServices)->map(function ($service) {
+                                    return "{$service['airline_name']} - {$service['service_name']}";
+                                })->values()->all()
+                            ];
+                        } 
+                    }
+                }
+
+                // Assignments ko final array mein add karo
+                // Step 5: Final assignments array banaye
+                foreach ($rowAssignments as $row => $assignment) {
+                    $assignments[$item->format('Y-m-d')][] = [
                         'row' => $row,
-                        'total_hours' => $requirement['total_hours'],
-                        'reason' => 'No suitable employee found',
-                        'required_services' => $requirement['required_services']
+                        'total_hours' => $assignment['total_hours'],
+                        'employee_id' => $assignment['employee_id'],
+                        'employee_name' => $assignment['employee_name'],
+                        'work_type' => $assignment['employee']->type ?? 'Unknown',
+                        'priority_score' => $assignment['score'],
+                        'score_details' => $assignment['score_details'],
+                        'required_services' => $assignment['required_services'],
+                        'assignment_reason' => $assignment['assignment_reason'],
+                        'has_all_services' => $assignment['score_details']['has_all_services'] ?? false
                     ];
                 }
+            } else {
+
+                foreach ($groupedRows as $row => $rowGroup) {
+                    $totalHours = $rowGroup->first()->total_hours;
+                    $assigned = false;
+
+                    $requiredServices = $rowGroup->map(function ($sequence) {
+                        return [
+                            'airline_id' => $sequence->slaService->airlineSla->airline_id,
+                            'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
+                            'service_id' => $sequence->slaService->airlineSla->service_id,
+                            'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
+                        ];
+                    })->unique();
+
+                    $typesToTry = $totalHours > 6
+                        ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
+                        : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
+                    foreach ($typesToTry as $type) {
+                        $eligibleEmployees = $employeeTypes[$type];
+
+                        $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
+                            foreach ($employee->notAvailable as $na) {
+                                if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                                    if (
+                                        Carbon::parse($date)->between(
+                                            Carbon::parse($na->from_date_time),
+                                            Carbon::parse($na->to_date_time)
+                                        )
+                                    ) {
+                                        return false;
+                                    }
+                                }
+                                if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                                    $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                                    if (strtolower($na->days) === $currentDay) {
+                                        return false;
+                                    }
+                                }
+                            }
+                            return true;
+                        });
+                        $availableEmployees = $availableEmployees->filter(function ($employee) {
+                            return is_null($employee->shift_id);
+                        });
+
+
+
+                        $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
+                            foreach ($requiredServices as $service) {
+                                $match = $employee->staffAirlineServices
+                                    ->where('airport_id', $airportId)
+                                    ->where('airline_id', $service['airline_id'])
+                                    ->where('service_id', $service['service_id'])
+                                    ->isNotEmpty();
+                                if (!$match) {
+                                    return false;
+                                }
+                            }
+                            return true;
+                        });
+
+                        // Sort by the number of services the employee has — least first
+                        $sorted = $filtered->sortBy(function ($employee) use ($airportId) {
+                            return $employee->staffAirlineServices
+                                ->where('airport_id', $airportId)
+                                ->count(); // fewer = better
+                        });
+
+                        foreach ($sorted as $index => $employee) {
+                            StaffSequence::where('row', $row)
+                                ->where('airport_id', $airportId)
+                                ->whereDate('date', $date)
+                                ->update(['employee_id' => $employee->id]);
+
+                            $assignments[$item->format('Y-m-d')][] = [
+                                'row' => $row,
+                                'total_hours' => $totalHours,
+                                'employee_id' => $employee->id,
+                                'employee_name' => $employee->name,
+                                'work_type' => $type
+                            ];
+
+                            // Remove from pool
+                            $employeeTypes[$type]->forget($index);
+                            $assigned = true;
+                            break 2; // Exit both loops
+                        }
+                    }
+                    // if (!$assigned) {
+                    //     $unassignedRows[] = [
+                    //         'row' => $row,
+                    //         'total_hours' => $totalHours,
+                    //         'reason' => 'No available employees with required service permissions'
+                    //     ];
+                    // }
+                    if (!$assigned) {
+                        // Find best matching employee
+                        $bestMatch = null;
+                        $bestMatchCount = 0;
+                        $missingServices = [];
+                        // dd($requiredServices);
+
+                        foreach ($employeeTypes as $type => $employees) {
+                            foreach ($employees as $employee) {
+                                // Count how many required services this employee can do
+                                $matchCount = 0;
+                                $employeeMissing = [];
+
+                                foreach ($requiredServices as $service) {
+                                    $hasService = $employee->staffAirlineServices
+                                        ->where('airport_id', $airportId)
+                                        ->where('airline_id', $service['airline_id'])
+                                        ->where('service_id', $service['service_id'])
+                                        ->isNotEmpty();
+
+                                    if ($hasService) {
+                                        $matchCount++;
+                                    } else {
+                                        $employeeMissing[] = $service; // Missing service detail
+                                    }
+                                }
+
+                                // If this employee matches more than previous best, update best
+                                if ($matchCount > $bestMatchCount) {
+                                    $bestMatchCount = $matchCount;
+                                    $bestMatch = $employee;
+                                    $missingServices = $employeeMissing;
+                                }
+                            }
+                        }
+
+                        $unassignedRows[$item->format('Y-m-d')][] = [
+                            'row' => $row,
+                            'total_hours' => $totalHours,
+                            'reason' => 'No available employees with all required services',
+                            'best_possible_employee' => $bestMatch ? $bestMatch->name : 'Not Found',
+                            'matched_services_count' => $bestMatchCount,
+                            'missing_services' => collect($missingServices)->map(function ($service) {
+                                return "{$service['airline_name']} - {$service['service_name']}";
+                            })->values()->all()
+                        ];
+                    }
+                }
             }
-
-            // Assignments ko final array mein add karo
-            // Step 5: Final assignments array banaye
-            foreach ($rowAssignments as $row => $assignment) {
-                $assignments[$item->format('Y-m-d')][] = [
-                    'row' => $row,
-                    'total_hours' => $assignment['total_hours'],
-                    'employee_id' => $assignment['employee_id'],
-                    'employee_name' => $assignment['employee_name'],
-                    'work_type' => $assignment['employee']->type ?? 'Unknown',
-                    'priority_score' => $assignment['score'],
-                    'score_details' => $assignment['score_details'],
-                    'required_services' => $assignment['required_services'],
-                    'assignment_reason' => $assignment['assignment_reason'],
-                    'has_all_services' => $assignment['score_details']['has_all_services'] ?? false
-                ];
-            }
-
-            // $rowMessage = [];
-            // foreach ($groupedRows as $row => $rowGroup) {
-            //     $totalHours = $rowGroup->first()->total_hours;
-            //     $assigned = false;
-
-            //     $requiredServices = $rowGroup->map(function ($sequence) {
-            //         return [
-            //             'airline_id' => $sequence->slaService->airlineSla->airline_id,
-            //             'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
-            //             'service_id' => $sequence->slaService->airlineSla->service_id,
-            //             'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
-            //         ];
-            //     })->unique();
-
-            //     $typesToTry = $totalHours > 6
-            //         ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
-            //         : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
-            //     foreach ($typesToTry as $type) {
-            //         $eligibleEmployees = $employeeTypes[$type];
-
-            //         $availableEmployees = $eligibleEmployees->filter(function ($employee) use ($date) {
-            //             foreach ($employee->notAvailable as $na) {
-            //                 if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
-            //                     if (
-            //                         Carbon::parse($date)->between(
-            //                             Carbon::parse($na->from_date_time),
-            //                             Carbon::parse($na->to_date_time)
-            //                         )
-            //                     ) {
-            //                         return false;
-            //                     }
-            //                 }
-            //                 if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
-            //                     $currentDay = strtolower(Carbon::parse($date)->format('l'));
-            //                     if (strtolower($na->days) === $currentDay) {
-            //                         return false;
-            //                     }
-            //                 }
-            //             }
-            //             return true;
-            //         });
-            //         $availableEmployees = $availableEmployees->filter(function ($employee) {
-            //             return is_null($employee->shift_id);
-            //         });
-
-            //         if (isset($rosterSetting) && isset($rosterSetting?->airline_type) && $rosterSetting?->airline_type == 'with_staff') {
-            //             $employeesWithAllServices = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
-            //                 foreach ($requiredServices as $service) {
-            //                     $hasService = $employee->staffAirlineServices
-            //                         ->where('airport_id', $airportId)
-            //                         ->where('airline_id', $service['airline_id'])
-            //                         ->where('service_id', $service['service_id'])
-            //                         ->isNotEmpty();
-
-            //                     if (!$hasService) {
-            //                         return false;
-            //                     }
-            //                 }
-            //                 return true;
-            //             });
-
-            //             $employeesWithRowPriority = $employeesWithAllServices->map(function ($employee) use ($requiredServices, $airportId, $row) {
-
-            //                 $rowSpecificPriority = 0;
-            //                 $matchedServices = [];
-
-            //                 foreach ($requiredServices as $service) {
-            //                     $employeeService = $employee->staffAirlineServices
-            //                         ->where('airport_id', $airportId)
-            //                         ->where('airline_id', $service['airline_id'])
-            //                         ->where('service_id', $service['service_id'])
-            //                         ->first();
-
-            //                     if ($employeeService) {
-            //                         $priorityScore = match ($employeeService->priority_level) {
-            //                             1 => 3,
-            //                             2 => 2,
-            //                             3 => 1,
-            //                             default => 0
-            //                         };
-            //                         $rowSpecificPriority += $priorityScore;
-            //                         $matchedServices[] = [
-            //                             'service' => $service['service_name'],
-            //                             'airline' => $service['airline_name'],
-            //                             'priority' => $employeeService->priority_level,
-            //                             'priority_score' => $priorityScore
-            //                         ];
-            //                     }
-            //                 }
-
-            //                 return [
-            //                     'employee' => $employee,
-            //                     'row_priority_score' => $rowSpecificPriority,
-            //                     'matched_services' => $matchedServices,
-            //                     'total_required_services' => count($requiredServices),
-            //                     'has_all_services' => count($matchedServices) === count($requiredServices) // Verification
-            //                 ];
-            //             })->filter(function ($data) use ($requiredServices) {
-            //                 return $data['has_all_services'] === true;
-            //             });
-
-            //             $sorted = $employeesWithRowPriority->sortByDesc('row_priority_score');
-
-            //             if ($sorted->isNotEmpty()) {
-            //                 $bestEmployeeData = $sorted->first();
-            //                 $bestEmployee = $bestEmployeeData['employee'];
-
-            //                 StaffSequence::where('row', $row)
-            //                     ->where('airport_id', $airportId)
-            //                     ->whereDate('date', $date)
-            //                     ->update(['employee_id' => $bestEmployee->id]);
-
-            //                 $assignments[$item->format('Y-m-d')][] = [
-            //                     'row' => $row,
-            //                     'total_hours' => $totalHours,
-            //                     'employee_id' => $bestEmployee->id,
-            //                     'employee_name' => $bestEmployee->name,
-            //                     'work_type' => $type,
-            //                     'row_priority_score' => $bestEmployeeData['row_priority_score'],
-            //                     'matched_services' => $bestEmployeeData['matched_services'],
-            //                     'required_services' => $requiredServices->toArray(),
-            //                     'has_all_services' => true // Confirmation
-            //                 ];
-
-            //                 $employeeTypes[$type] = $employeeTypes[$type]->filter(function ($emp) use ($bestEmployee) {
-            //                     return $emp->id !== $bestEmployee->id;
-            //                 });
-
-            //                 $assigned = true;
-            //                 break;
-            //             }
-            //         } else {
-            //             $filtered = $availableEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
-            //                 foreach ($requiredServices as $service) {
-            //                     $match = $employee->staffAirlineServices
-            //                         ->where('airport_id', $airportId)
-            //                         ->where('airline_id', $service['airline_id'])
-            //                         ->where('service_id', $service['service_id'])
-            //                         ->isNotEmpty();
-            //                     if (!$match) {
-            //                         return false;
-            //                     }
-            //                 }
-            //                 return true;
-            //             });
-
-            //             // Sort by the number of services the employee has — least first
-            //             $sorted = $filtered->sortBy(function ($employee) use ($airportId) {
-            //                 return $employee->staffAirlineServices
-            //                     ->where('airport_id', $airportId)
-            //                     ->count(); // fewer = better
-            //             });
-
-            //             foreach ($sorted as $index => $employee) {
-            //                 StaffSequence::where('row', $row)
-            //                     ->where('airport_id', $airportId)
-            //                     ->whereDate('date', $date)
-            //                     ->update(['employee_id' => $employee->id]);
-
-            //                 $assignments[$item->format('Y-m-d')][] = [
-            //                     'row' => $row,
-            //                     'total_hours' => $totalHours,
-            //                     'employee_id' => $employee->id,
-            //                     'employee_name' => $employee->name,
-            //                     'work_type' => $type
-            //                 ];
-
-            //                 // Remove from pool
-            //                 $employeeTypes[$type]->forget($index);
-            //                 $assigned = true;
-            //                 break 2; // Exit both loops
-            //             }
-            //         }
-            //     }
-            //     // if (!$assigned) {
-            //     //     $unassignedRows[] = [
-            //     //         'row' => $row,
-            //     //         'total_hours' => $totalHours,
-            //     //         'reason' => 'No available employees with required service permissions'
-            //     //     ];
-            //     // }
-            //     if (!$assigned) {
-            //         // Find best matching employee
-            //         $bestMatch = null;
-            //         $bestMatchCount = 0;
-            //         $missingServices = [];
-            //         // dd($requiredServices);
-
-            //         foreach ($employeeTypes as $type => $employees) {
-            //             foreach ($employees as $employee) {
-            //                 // Count how many required services this employee can do
-            //                 $matchCount = 0;
-            //                 $employeeMissing = [];
-
-            //                 foreach ($requiredServices as $service) {
-            //                     $hasService = $employee->staffAirlineServices
-            //                         ->where('airport_id', $airportId)
-            //                         ->where('airline_id', $service['airline_id'])
-            //                         ->where('service_id', $service['service_id'])
-            //                         ->isNotEmpty();
-
-            //                     if ($hasService) {
-            //                         $matchCount++;
-            //                     } else {
-            //                         $employeeMissing[] = $service; // Missing service detail
-            //                     }
-            //                 }
-
-            //                 // If this employee matches more than previous best, update best
-            //                 if ($matchCount > $bestMatchCount) {
-            //                     $bestMatchCount = $matchCount;
-            //                     $bestMatch = $employee;
-            //                     $missingServices = $employeeMissing;
-            //                 }
-            //             }
-            //         }
-
-            //         $unassignedRows[$item->format('Y-m-d')][] = [
-            //             'row' => $row,
-            //             'total_hours' => $totalHours,
-            //             'reason' => 'No available employees with all required services',
-            //             'best_possible_employee' => $bestMatch ? $bestMatch->name : 'Not Found',
-            //             'matched_services_count' => $bestMatchCount,
-            //             'missing_services' => collect($missingServices)->map(function ($service) {
-            //                 return "{$service['airline_name']} - {$service['service_name']}";
-            //             })->values()->all()
-            //         ];
-            //     }
-            // }
         }
 
 
@@ -13335,6 +13461,7 @@ class StaffWatchController extends Controller
                 'matched_services' => $matchedServices,
                 'missing_services' => $missingServices,
                 'has_all_services' => false,
+                'required_services_count' => count($requiredServices),
                 'matched_count' => count($matchedServices),
                 'missing_count' => count($missingServices),
                 'match_percentage' => (count($matchedServices) / count($requiredServices)) * 100,
