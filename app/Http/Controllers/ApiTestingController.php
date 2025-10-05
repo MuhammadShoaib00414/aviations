@@ -831,7 +831,7 @@ DLRA/0009s";
 
     public function futureFlightSequences()
     {
-        futureFlightSequenceByFlightNumber('2025-08-01','2025-10-30');
+        futureFlightSequenceByFlightNumber('2025-10-07','2026-04-05');
     }
 
     public function syncAircraftTypes()

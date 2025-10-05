@@ -2123,9 +2123,9 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from AOBT/AIBT.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch AOBT/AIBT.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from AOBT/AIBT.", "");
+                            toastr.success("", "A request has been generated to fetch AOBT/AIBT.", "");
                         }
                     },
                     error: function(xhr, status, error) {
@@ -2148,9 +2148,9 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from FLT INFO.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch FLT INFO.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from FLT INFO.", "");
+                            toastr.success("", "A request has been generated to fetch FLT INFO.", "");
                         }
                     },
                     error: function(xhr, status, error) {
