@@ -280,7 +280,7 @@
         <div class="circular-progress">
             <span id="progressValue">0%</span>
         </div>
-        <p class="loader-text">Generating roster...</p>
+        <p class="loader-text" id="loaderText"></p>
     </div>
 </div>
 <div class="flight_watch_container">
@@ -1051,6 +1051,7 @@
 
                 $('#confirmPublishBtn').off('click').on('click', function() {
                     $('#publishConfirmModal').modal('hide');
+                    $('#loaderText').text('Publishing roster...');
                     // $('#loader').show();
                     let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
                         speedMap: [{
@@ -1351,6 +1352,7 @@
                 // $('#loader').show();
                 let date = dates[0];
                 let endDate = dates[1] ? dates[1] : dates[0];
+                $('#loaderText').text('Generating roster...');
                 let fakeInterval = startModalLoader(date, endDate);
 
                 $.ajax({
@@ -1456,6 +1458,7 @@
                 let group_id = jQuery('#group_id').val();
 
                 if (airport_id) {
+                    $('#loaderText').text('Allocating employee...');
                     let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
                         speedMap: [{
                                 range: [1, 3],
