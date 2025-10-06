@@ -937,13 +937,11 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 }
-                // else if (trim($message->message_type) === 'LDS') {
-
-                //     $raw_msg = $message->message ?? null;
-                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
-
-                //     LDSHandler($parsed_lds, $message, $raw_msg);
-                // } 
+                else if (trim($message->message_type) === 'LDS') {
+                    $raw_msg = $message->message ?? null;
+                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                    LDSHandler($parsed_lds, $message, $raw_msg);
+                } 
                 else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -4392,32 +4390,40 @@ if (!function_exists('LDSHandler')) {
             return true;
         }
 
-        $flight = Flight::find($message->flight_id);
-        if (!$flight) {
-            \Log::info('Flight not found in LDS message ' . json_encode($message));
-            return true;
-        }
+        // $flight = Flight::find($message->flight_id);
+        // if (!$flight) {
+        //     \Log::info('Flight not found in LDS message ' . json_encode($message));
+        //     return true;
+        // }
         $flight_sector_id = 0;
         $airline_iata = $parsed_LDS['airline_code'] ?? '';
         $flight_number = $parsed_LDS['flight'] ?? '';
         $flight_day = (int) $parsed_LDS['flight_day'] ?? '';
-        $flight_date = $parsed_LDS['flight_date'] ?? date('Y-m-d');
+        $flight_date = $parsed_LDS['flight_date'] ?? '';
 
         $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
 
         $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
         $flight_datetime = $flight_datetime_carbon->toDateTimeString();
 
-        $flightIdentifier = $flight_number . '/' . $flight_day;
-        $flightInfo = $flight_number;
-        $destination = $parsed_LDS['to'] ?? '';
 
+        // $flightIdentifier = $flight_number . '/' . $flight_day;
+        $flightInfo = $flight_number;
+
+        $destination = $parsed_LDS['to'] ?? '';
         $arrival_airportId = getAirportIdByIataCode($destination);
         $departure_airportId = getAirportIdByIataCode($parsed_LDS['from']);
 
         $airline_iata = substr($flightInfo, 0, 2);
         $airline_icao = substr($flightInfo, 0, 3) ?? null;
         $airline = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+
+        //AC Reg
+        $aircraft = "";
+        if (isset($parsed_LDS['a_c_reg'])) {
+            $aircraft = registerAircraft($parsed_LDS['a_c_reg'], $airline->id);
+        }
+        //AC Reg
 
         $db_airline_icao = $airline ? $airline->icao : null;
         $db_airline_iata = $airline ? $airline->iata : $airline_iata;
@@ -4428,100 +4434,106 @@ if (!function_exists('LDSHandler')) {
         $flight_info_new = trim($db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
         $airline_iata = $airline ? $airline->iata : null;
 
-        // $flight = Flight::where('flight_info', $flight_info_new)
-        //     ->where('flight_day', $flight_day)
-        //     ->whereDate('flight_datetime', $flight_datetime)
-        //     ->where(function ($query) use ($arrival_airportId) {
-        //         if ($arrival_airportId) {
-        //             $query->where('arrival_airport_id', $arrival_airportId)
+        $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flight_day;
+        
+        $flight = Flight::where('flight_identifier', $flight_identifier)
+            ->whereDate('flight_datetime', Carbon::parse($flight_datetime)->toDateString())
+            ->where(function ($query) use ($departure_airportId) {
+                if ($departure_airportId) {
+                    $query->where('departure_airport_id', $departure_airportId)
+                        ->orWhere('departure_airport_id', 0)
+                        ->orWhereNull('departure_airport_id');
+                }
+            })
+            ->where(function ($query) use ($arrival_airportId) {
+                if ($arrival_airportId) {
+                    $query->where('arrival_airport_id', $arrival_airportId)
+                        ->orWhere('arrival_airport_id', 0)
+                        ->orWhereNull('arrival_airport_id');
+                }
+            })
+            ->first();
 
-        //                 ->orWhere('arrival_airport_id', 0)
-        //                 ->orWhereNull('arrival_airport_id');
-        //         }
-        //     })
-        //     ->where(function ($query) use ($departure_airportId) {
-        //         if ($departure_airportId) {
-        //             $query->where('departure_airport_id', $departure_airportId)
-        //                 ->orWhere('departure_airport_id', 0)
-        //                 ->orWhereNull('departure_airport_id');
-        //         }
-        //     })
-        //     ->first();
+        if ($flight) {
+            //Update existing flight with LDS data
+            if (isset($parsed_LDS['pax_adults_actual'])) {
+                $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
+            }
+            if (isset($parsed_LDS['cargo'])) {
+                $flight->cargo = $parsed_LDS['cargo'];
+            }
+            if (isset($parsed_LDS['baggage'])) {
+                $flight->baggage = $parsed_LDS['baggage'];
+            }
+            if (isset($parsed_LDS['crew'])) {
+                $flight->baggage = $parsed_LDS['crew'];
+            }
 
-        // if ($flight) {
-        // Update existing flight with LDS data
-        // if (isset($parsed_LDS['pax_adults_actual'])) {
-        //     $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
-        // }
-        // if (isset($parsed_LDS['cargo'])) {
-        //     $flight->cargo = $parsed_LDS['cargo'];
-        // }
-        // if (isset($parsed_LDS['baggage'])) {
-        //     $flight->baggage = $parsed_LDS['baggage'];
-        // }
-        // if (isset($parsed_LDS['crew'])) {
-        //     $flight->baggage = $parsed_LDS['crew'];
-        // }
+            if (isset($aircraft) && !empty($aircraft)) {
+                $flight->aircraft_id = $aircraft->id;
+            }
 
-        // if ($flight->created_by_email == 0) {
-        //     $flight->created_by_email = 13;
-        // } else if ($flight->created_by_email == 1) {
-        //     $flight->created_by_email = 13;
-        // }
+            if ($flight->created_by_email == 0) {
+                $flight->created_by_email = 13;
+            } else if ($flight->created_by_email == 1) {
+                $flight->created_by_email = 13;
+            }
 
-        // $flight->save();
-        // } else {
-        // Create new flight record
-        // $airline_id = getAirlineIdByIataCode($airline_iata);
+            $flight->save();
+        } else {
+            //Create new flight record
+            $airline_id = $airline->id;
 
-        // $flight = Flight::create([
-        //     'flight_info' => $flight_info_new,
-        //     'flight_day' => $flight_day,
-        //     'lds' => 1,
-        //     'created_by_email' => 1,
-        //     'flight_datetime' => $flight_datetime,
-        //     'airline_id' => $airline_id,
-        //     'arrival_airport_id' => $arrival_airportId,
-        //     'departure_airport_id' => $departure_airportId,
-        //     'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
-        //     'cargo' => $parsed_LDS['cargo'] ?? null,
-        //     'baggage' => $parsed_LDS['baggage'] ?? null,
-        //     'creation_source' => 'LDS',
-        //     'created_at' => now()->toDateString(),
-        // ]);
+            $isValid = airlineHandlingAirport($airline_id, $departure_airportId, $arrival_airportId);
+            if (!$isValid) {
+                \Log::info("Not handling flight in LDSHandler");
+                return false;
+            }
 
-        // $master_id = __get_flight_number($flight);
-        // // dd($master_id); 
-        // $flight->master_id = $master_id;
-        // $flight->save();
-        // }
+            $flight = Flight::create([
+                'airline_id' => $airline_id,
+                'flight_info' => $flight_info_new,
+                'flight_identifier' => $flight_identifier,
+                'flight_day' => $flight_day,
+                'lds' => 1,
+                'created_by_email' => 1,
+                'flight_datetime' => $flight_datetime,
+                'arrival_airport_id' => $arrival_airportId,
+                'departure_airport_id' => $departure_airportId,
+                'departure_date' => $flight_datetime,
+                'arrival_date' => $flight_datetime,
+                'aircraft_id'   =>  !empty($aircraft)?$aircraft->id:null,
+                'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
+                'cargo' => $parsed_LDS['cargo'] ?? null,
+                'baggage' => $parsed_LDS['baggage'] ?? null,
+                'crew'  =>  $parsed_LDS['crew']??null,
+                'creation_source' => 'LDS',
+                'created_at' => now()->toDateString(),
+            ]);
 
-        // flightSequenceByFlightNumber($flight->flight_datetime);
+            $master_id = __get_flight_number($flight);
+            // dd($master_id); 
+            $flight->master_id = $master_id;
+            $flight->save();
+        }
 
-        // $attribute_message = [
-        //     'flight_id' => $flight->id,
-        //     'message_type' => $message->message_type,
-        //     'message_id' => $message->id,
-        //     'message' => $message->message,
-        //     'is_arrival' => 0,
-        //     'subject' => $message->subject ?? '',
-        //     'source' => $message->source ?? '',
-        //     'received_datetime' => $message->received_datetime,
-        //     'created_at' => Carbon::now()->toDateTimeString(),
-        //     'updated_at' => Carbon::now()->toDateTimeString()
-        // ];
+        $attribute_message = [
+            'flight_id' => $flight->id,
+            'message_type' => $message->message_type,
+            'message_id' => $message->id,
+            'message' => $message->message,
+            'is_arrival' => 0,
+            'subject' => $message->subject ?? '',
+            'source' => $message->source ?? '',
+            'received_datetime' => $message->received_datetime,
+            'created_at' => Carbon::now()->toDateTimeString(),
+            'updated_at' => Carbon::now()->toDateTimeString()
+        ];
 
-        // $messageRecord = Messages::updateOrCreate(
-        //     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
-        //     $attribute_message
-        // );
-
-        // $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-        // updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
-
-        // Update flight crew
-        $flight->crew = $parsed_LDS['crew'] ?? null;
-        $flight->save();
+        $messageRecord = Messages::updateOrCreate(
+            ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+            $attribute_message
+        );
 
         if ($flight) {
             // Handle Loadsheet record
@@ -4603,7 +4615,6 @@ if (!function_exists('LDSHandler')) {
                     'processed_at' => now(),
                 ];
 
-
                 // Update existing record
                 $existingRecord->update($parsed_LDS);
             } else {
@@ -4684,7 +4695,6 @@ if (!function_exists('LDSHandler')) {
                     'processed_at' => now(),
                 ];
 
-
                 Loadsheet::create($loadsheetData);
             }
 
@@ -4730,7 +4740,6 @@ if (!function_exists('LDSHandler')) {
                 ZoneSeating::create($zoneData);
             }
         }
-
 
 
         return true;
