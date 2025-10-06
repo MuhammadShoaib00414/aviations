@@ -43,6 +43,14 @@
                 </div>
             </div>
         </div>
+
+        <div class="d-flex justify-content-end exportBtns mt-2">
+            <a href="{{ url('occ/flight-schedule/history/' . $import_flight_schedule->id) }}"
+               target="_blank"
+               class="btn btn-primary btn-sm btn-filter-apply ms-3 w-75px">
+                History
+            </a>
+        </div>
     </div>
 </div>
 <!-- Delete selected schedule -->
