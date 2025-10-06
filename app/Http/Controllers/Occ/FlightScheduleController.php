@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Occ;
 
 use App\Http\Controllers\Controller;
+use App\Models\FlightScheduleHistory;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
@@ -316,7 +317,7 @@ class FlightScheduleController extends Controller
                                         if (!empty($aircraft_type_id) && $flightExist->aircraft_type_id != $aircraft_type_id) {
                                             $history_data['old_aircraft_type_id'] =   $flightExist->aircraft_type_id;
                                             $history_data['aircraft_type_id']     =   $aircraft_type_id;
-                                            
+
                                             $update_history['old_aircraft_type']  =   $flightExist->aircraftType?->iata_name;
                                             $update_history['aircraft_type']  =   $ifsd->AircraftType?->iata_name;
                                         }
@@ -346,7 +347,7 @@ class FlightScheduleController extends Controller
                                         }
                                     //Crawler History
 
-                                    
+
 
                                     $importFlightHistory[]    =   [
                                         'import_flight_schedule_id' => $ifs->id,
@@ -566,7 +567,7 @@ class FlightScheduleController extends Controller
                     }
 
                     if (!empty($importFlightHistory)) {
-                        ImportFlightHistory::insert($importFlightHistory); 
+                        ImportFlightHistory::insert($importFlightHistory);
                     }
 
                     $ifs->update(['status' => 'Approved']);
@@ -979,6 +980,53 @@ class FlightScheduleController extends Controller
         }
     }
 
+    // Flight Schedule History
+    public function flightScheduleHistory(Request $request, $id)
+    {
+        $import_flight_schedule = ImportFlightSchedule::where('id', $id)->select('id', 'airline_id')->first();
+
+        if ($request->ajax()) {
+            $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
+                 ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
+                ->get();
+
+            return DataTables::of($histories)
+                ->addColumn('flight', function ($row) {
+                    return $row->flight ? $row->flight->flight_info : '-';
+                })
+                ->addColumn('departure', function ($row) {
+                    return $row->flight ? $row->flight->departureAirport->iata_code : '-';
+                })
+                ->addColumn('arrival', function ($row) {
+                    return $row->flight ? $row->flight->arrivalAirport->iata_code : '-';
+                })
+                ->addColumn('std', function ($row) {
+                    if ($row->flight && $row->flight->std) {
+                        return \Carbon\Carbon::parse($row->flight->std)->format('d-M-Y H:i');
+                    }
+                    return '-';
+                })
+                ->addColumn('sta', function ($row) {
+                    if ($row->flight && $row->flight->sta) {
+                        return \Carbon\Carbon::parse($row->flight->sta)->format('d-M-Y H:i');
+                    }
+                    return '-';
+                })
+                ->addColumn('history', function ($row) {
+                    return '-';
+                })
+                ->addColumn('status', function ($row) {
+                    $color = $row->status == 'update' ? 'warning' : ($row->status == 'create' ? 'success' : 'danger');
+                    return '<span class="badge bg-' . $color . '">' . ucfirst($row->status) . '</span>';
+                })
+                ->rawColumns([ 'status'])
+                ->make(true);
+        }
+
+        return view('pages.apps.flight-schedule.partials.flight-history', compact('id','import_flight_schedule'));
+
+    }
+
     private function calculateFlightCount($from_date, $to_date, $schedule_days) {
         if (empty($schedule_days)) {
             return 0;
@@ -1002,6 +1050,7 @@ class FlightScheduleController extends Controller
 
         return $count;
     }
+
 
     /**
      * Helper: get Flight Type and cache result.

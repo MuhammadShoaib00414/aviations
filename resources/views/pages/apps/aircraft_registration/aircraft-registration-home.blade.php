@@ -1515,8 +1515,8 @@
                                 $('#kt_table_aircraft_registration').DataTable().ajax
                                     .reload();
                                 $('#flash-message-container').html(response.flasher);
-                                $('#kt_table_other_operator').DataTable().ajax
-                                    .reload();
+                                // $('#kt_table_other_operator').DataTable().ajax
+                                //     .reload();
                             } else {
                                 alert("Failed to delete records.");
                             }
