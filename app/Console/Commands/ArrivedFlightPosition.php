@@ -73,7 +73,7 @@ class ArrivedFlightPosition extends Command
         } else {
             $airlineIds = []; // fallback
         }
-        Log::info("ArrivedFlightPosition: Running for date {$date}, target arrival minute {$targetMinute}, current instance {$currentUrl}");
+        // Log::info("ArrivedFlightPosition: Running for date {$date}, target arrival minute {$targetMinute}, current instance {$currentUrl}");
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->where(function ($query) use ($targetMinute) {
