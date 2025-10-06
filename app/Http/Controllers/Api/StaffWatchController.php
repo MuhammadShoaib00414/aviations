@@ -181,13 +181,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->dayOff && $employee->dayOff->isNotEmpty()) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $department);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $department);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -333,7 +333,6 @@ class StaffWatchController extends Controller
                                     $abbr = "Office Duty";
                                     $flight_service_type = 0;
                                     $isOfficeDuty = true;
-
                                 }
                             }
                             if ($roster_service_data->dep_service > 0) {
@@ -412,7 +411,7 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0,$department);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
                             }
@@ -452,7 +451,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned, $department);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -2394,13 +2393,13 @@ class StaffWatchController extends Controller
 
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
-                $conut = $a + 1;
-                $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
-                $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
-                $jsonData[] = [
-                    'start_date'    => $start_datetime,
-                    'end_date'      => $unassigned_end_datetime,
-                    "group"         => "<span class='tooltip-wrapper' tabindex='0'>
+                    $conut = $a + 1;
+                    $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+                    $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
+                    $jsonData[] = [
+                        'start_date'    => $start_datetime,
+                        'end_date'      => $unassigned_end_datetime,
+                        "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>
 
                                 <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
@@ -13090,6 +13089,15 @@ class StaffWatchController extends Controller
                         continue;
                     }
 
+                    $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                        ->where('airport_id', $airportId)
+                        ->whereDate('date', $date)
+                        ->exists();
+
+                    if ($isAlreadyAssigned) {
+                        continue;
+                    }
+
                     // Assign the employee to their best row
                     StaffSequence::where('row', $bestRow)
                         ->where('airport_id', $airportId)
@@ -13130,6 +13138,15 @@ class StaffWatchController extends Controller
 
                     foreach ($employeeBestRow as $employeeId => $employeeData) {
                         if (in_array($employeeId, $assignedEmployees)) {
+                            continue;
+                        }
+
+                        $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                            ->where('airport_id', $airportId)
+                            ->whereDate('date', $date)
+                            ->exists();
+
+                        if ($isAlreadyAssigned) {
                             continue;
                         }
 
@@ -13174,9 +13191,9 @@ class StaffWatchController extends Controller
                             });
                         }
                     } else {
-                        
+
                         if ($assigned) {
-                    
+
                             $bestMatch = null;
                             $bestMatchCount = 0;
                             $missingServices = [];
@@ -13221,7 +13238,7 @@ class StaffWatchController extends Controller
                                     return "{$service['airline_name']} - {$service['service_name']}";
                                 })->values()->all()
                             ];
-                        } 
+                        }
                     }
                 }
 
@@ -13311,6 +13328,15 @@ class StaffWatchController extends Controller
                         });
 
                         foreach ($sorted as $index => $employee) {
+                            $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                                ->where('airport_id', $airportId)
+                                ->whereDate('date', $date)
+                                ->exists();
+
+                            if ($isAlreadyAssigned) {
+                                continue;
+                            }
+
                             StaffSequence::where('row', $row)
                                 ->where('airport_id', $airportId)
                                 ->whereDate('date', $date)
@@ -16056,64 +16082,63 @@ class StaffWatchController extends Controller
 
     // }
 
-public function manageEmployeeDayOff(Request $request)
-{
-    try {
-        $request->validate([
-            'employee_id' => 'required|integer|exists:hrm_employees,id',
-            'date' => 'required|date',
-            'airport_id' => 'required|integer|exists:airports,id',
-            'action' => 'required|in:assign,remove'
-        ]);
+    public function manageEmployeeDayOff(Request $request)
+    {
+        try {
+            $request->validate([
+                'employee_id' => 'required|integer|exists:hrm_employees,id',
+                'date' => 'required|date',
+                'airport_id' => 'required|integer|exists:airports,id',
+                'action' => 'required|in:assign,remove'
+            ]);
 
-        $employeeId = $request->employee_id;
-        $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+            $employeeId = $request->employee_id;
+            $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
 
 
-        $airportId = $request->airport_id;
-        $action = $request->action;
-        // Get employee details
-        $employee = Employee::find($employeeId);
-        if (!$employee) {
-            return response()->json(['message' => 'Employee not found'], 404);
-        }
+            $airportId = $request->airport_id;
+            $action = $request->action;
+            // Get employee details
+            $employee = Employee::find($employeeId);
+            if (!$employee) {
+                return response()->json(['message' => 'Employee not found'], 404);
+            }
 
-        if ($action === 'assign') {
-            // Assign day off - update or create
-            $availability = EmployeeAvailability::updateOrCreate(
-                [
+            if ($action === 'assign') {
+                // Assign day off - update or create
+                $availability = EmployeeAvailability::updateOrCreate(
+                    [
+                        'employee_id' => $employeeId,
+                        'date' => $date
+                    ],
+                    [
+                        'airport_id' => $airportId,
+                        'department_id' => $employee->department_id,
+                        'status' => 'off',
+                        'off_reason' => 'manual',
+                        'published' => false,
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ]
+                );
+
+                Log::info('Manual day off assigned', [
                     'employee_id' => $employeeId,
-                    'date' => $date
-                ],
-                [
-                    'airport_id' => $airportId,
-                    'department_id' => $employee->department_id,
-                    'status' => 'off',
-                    'off_reason' => 'manual',
-                    'published' => false,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            );
+                    'date' => $date,
+                    'airport_id' => $airportId
+                ]);
 
-            Log::info('Manual day off assigned', [
-                'employee_id' => $employeeId,
-                'date' => $date,
-                'airport_id' => $airportId
-            ]);
+                return response()->json([
+                    'message' => 'Day off assigned successfully',
+                    'data' => $availability
+                ]);
+            } else {
+                // Remove day off - set status to 'na' (not assigned) or delete
+                $availability = EmployeeAvailability::where('employee_id', $employeeId)
+                    ->where('date', $date)
+                    ->first();
 
-            return response()->json([
-                'message' => 'Day off assigned successfully',
-                'data' => $availability
-            ]);
-
-        } else {
-            // Remove day off - set status to 'na' (not assigned) or delete
-            $availability = EmployeeAvailability::where('employee_id', $employeeId)
-                ->where('date', $date)
-                ->first();
-
-            if ($availability) {
+                if ($availability) {
                     // For system-assigned off days, just change status to 'na'
                     $availability->update([
                         'status' => 'na',
@@ -16131,37 +16156,35 @@ public function manageEmployeeDayOff(Request $request)
                         'message' => 'Day off status changed to available',
                         'data' => $availability
                     ]);
-                
-            } else {
-                // Create NA record if doesn't exist
-                EmployeeAvailability::create([
-                    'employee_id' => $employeeId,
-                    'airport_id' => $airportId,
-                    'department_id' => $employee->department_id,
-                    'date' => $date,
-                    'status' => 'na',
-                    'published' => false
-                ]);
+                } else {
+                    // Create NA record if doesn't exist
+                    EmployeeAvailability::create([
+                        'employee_id' => $employeeId,
+                        'airport_id' => $airportId,
+                        'department_id' => $employee->department_id,
+                        'date' => $date,
+                        'status' => 'na',
+                        'published' => false
+                    ]);
 
-                return response()->json([
-                    'message' => 'Employee set as available',
-                    'data' => null
-                ]);
+                    return response()->json([
+                        'message' => 'Employee set as available',
+                        'data' => null
+                    ]);
+                }
             }
+        } catch (\Exception $e) {
+            Log::error('Day off management error: ' . $e->getMessage(), [
+                'employee_id' => $request->employee_id,
+                'date' => $request->date,
+                'action' => $request->action
+            ]);
+
+            return response()->json([
+                'message' => 'Failed to process day off request: ' . $e->getMessage()
+            ], 500);
         }
-
-    } catch (\Exception $e) {
-        Log::error('Day off management error: ' . $e->getMessage(), [
-            'employee_id' => $request->employee_id,
-            'date' => $request->date,
-            'action' => $request->action
-        ]);
-
-        return response()->json([
-            'message' => 'Failed to process day off request: ' . $e->getMessage()
-        ], 500);
     }
-}
 
     public function send(Request $request)
     {
