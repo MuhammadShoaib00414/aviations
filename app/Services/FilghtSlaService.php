@@ -68,6 +68,7 @@ class FilghtSlaService
         $departure_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla_services.airline_sla_id',
                 'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
@@ -86,6 +87,7 @@ class FilghtSlaService
                 'airline_sla_services.turn_release_type',
                 'airline_sla_services.turn_release_time',
                 'airline_sla_services.turn_report_time',
+                'airline_sla_services.type',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
@@ -97,6 +99,7 @@ class FilghtSlaService
                 'flights.scheduled_departure_time',
                 'flights.std',
                 'flights.sta',
+                'flights.aircraft_type_id',
                 'available_staff.staff_count',
                 'aircraft_types.icao as aircraft_type_name',
                 'services.color'
@@ -142,6 +145,7 @@ class FilghtSlaService
         $arrival_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla_services.airline_sla_id',
                 'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
@@ -160,6 +164,7 @@ class FilghtSlaService
                 'airline_sla_services.turn_release_type',
                 'airline_sla_services.turn_release_time',
                 'airline_sla_services.turn_report_time',
+                'airline_sla_services.type',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
@@ -171,6 +176,7 @@ class FilghtSlaService
                 'flights.scheduled_departure_time',
                 'flights.std',
                 'flights.sta',
+                'flights.aircraft_type_id',
                 'available_staff.staff_count',
                 'aircraft_types.icao as aircraft_type_name',
                 'services.color'
@@ -217,6 +223,7 @@ class FilghtSlaService
         $turnaround_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla_services.airline_sla_id',
                 'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
@@ -235,6 +242,7 @@ class FilghtSlaService
                 'airline_sla_services.turn_release_type',
                 'airline_sla_services.turn_release_time',
                 'airline_sla_services.turn_report_time',
+                'airline_sla_services.type',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
@@ -246,6 +254,7 @@ class FilghtSlaService
                 'flights.scheduled_departure_time',
                 'flights.std',
                 'flights.sta',
+                'flights.aircraft_type_id',
                 'available_staff.staff_count',
                 'aircraft_types.icao as aircraft_type_name',
                 'services.color'
@@ -293,5 +302,24 @@ class FilghtSlaService
             return $query->whereIn('airline_id', $airline_id);
         });
         return $sla_flights;
+    }
+
+    public function getSLAType($airline_sla_id)
+    {
+
+        $data = DB::table('airline_sla_service_configs')
+            ->where('airline_sla_service_id', $airline_sla_id)
+            ->select('aircraft_type_id')
+            ->first();
+
+        return $data;
+    }
+
+    public function airlineSlaServicesCounts($airline_sla_id)
+    {
+
+        return DB::table('airline_sla_services')
+            ->where('airline_sla_id', $airline_sla_id)
+            ->count();
     }
 }
