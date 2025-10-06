@@ -66,7 +66,13 @@ class CommentController extends Controller
                 'document' => $validated['document'] ?? $comment->document,
             ]);
 
-            return response()->json(['message' => 'Comment updated'], 200);
+            Flasher::addSuccess('Comment updated');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         } else {
             // Create a new comment
             Comment::create([
@@ -79,7 +85,13 @@ class CommentController extends Controller
                 'document' => $validated['document'] ?? null,
             ]);
 
-            return response()->json(['message' => 'Comment assigned'], 201);
+            Flasher::addSuccess('Comment assigned');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         }
     }
 
@@ -99,13 +111,29 @@ class CommentController extends Controller
                 $Comment->document = null; // Remove the file reference in the database
                 $Comment->save();
 
-                return response()->json(['message' => 'Document deleted.']);
+                Flasher::addSuccess('Document deleted');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => true,
+                ];
+                return response()->json($response);
+
             } else {
-                return response()->json(['message' => 'File not found on server.'], 404);
+                 Flasher::addError('File not found on server.');
+                 $response = [
+                     'flasher' => Flasher::render(),
+                     'success' => false,
+                 ];
+                 return response()->json($response, 404);
             }
         }
 
-        return response()->json(['message' => 'No document found to delete.'], 404);
+         Flasher::addError('No document found to delete.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response, 404);
     }
 
     public function updateDocument(Request $request)
@@ -136,7 +164,13 @@ class CommentController extends Controller
         // Save the updated assignment
         $Comment->save();
 
-        return response()->json(['message' => 'Document updated.']);
+        Flasher::addSuccess('Document updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
     }
 
     public function uploadDocument(Request $request)
@@ -283,7 +317,12 @@ class CommentController extends Controller
         }
         $comment->delete();
 
-        return response()->json(['message' => 'Asset deleted']);
+        Flasher::addSuccess('Data deleted successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
     }
 
     // Ticket Open

@@ -3420,7 +3420,7 @@ class AirlineController extends Controller
 
         return view('pages.apps.airlines.partials.list', compact('airline'));
     }
-    public function AirlineView(Request $request)
+       public function AirlineView(Request $request)
     {
         $airlines = Airline::all();
         return view('pages.apps.airlines.partials.airline.airline_view', compact('airlines'));
@@ -3446,202 +3446,481 @@ class AirlineController extends Controller
 
         return view('pages.apps.airlines.index', $data);
     }
-public function AirlineDetail(Request $request, $id)
-{
-    $airline = Airline::findOrFail($id);
-$default_map = ClientConfiguration::first();
-$country_name = $default_map->country_name;
+    public function AircraftDetail($id)
+    {
+     $aircraft = Aircraft::with([
+    'airline:id,name,iata,icao,picture',
+    'airline.setting.cabins:id,cabin_type,symbol',
+    'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
+    'aircraft_type.sub_fleet:id,name',
+    'engine:id,name'
+])->findOrFail($id);
 
-// Remove anything in parentheses, e.g. "Germany (Deutschland)" → "Germany"
-$country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name);
 
+        $h_airports   = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate  = now();
+        $startDate    = $currentDate->copy()->startOfDay();
+        $endDate      = $currentDate->copy()->endOfDay();
 
-    // Get all aircraft types for this airline with aircraft count
-    $aircraft_types = AircraftType::where('airline_id', $id)
-        ->whereNotNull('name')
-        ->addSelect([
-            'count' => function ($q) use ($id) {
-                $q->selectRaw('COUNT(*)')
-                    ->from('aircraft')
-                    ->where('airline_id', $id)
-                    ->whereNull('deleted_at')
-                    ->whereIn('aircraft_type_id', function ($sub) {
-                        $sub->select('id')
-                            ->from('aircraft_types as at2')
-                            ->whereColumn('at2.parent', 'aircraft_types.id')
-                            ->orWhereColumn('at2.id', 'aircraft_types.id');
-                    });
-            }
-        ])
-        ->get();
-
-    // Handle date (default today, or request date)
-    $h_airports   = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $currentDate  = $request->date ? Carbon::parse($request->date) : now();
-    $startDate    = $currentDate->copy()->startOfDay();
-    $endDate      = $currentDate->copy()->endOfDay();
-
-    // Get airline flights using advanced tracker logic
-    $flightsQuery = Flight::select(
-            'id', 'flight_info', 'airline_id', 'departure_airport_id',
-            'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time','departure_date',
-            'status', 'aircraft_id','aircraft_type_id', 'std', 'atd', 'sta', 'ata','eta','etd'
+        $flights = Flight::select(
+            'id',
+            'flight_info',
+            'airline_id',
+            'departure_airport_id',
+            'arrival_airport_id',
+            'scheduled_departure_time',
+            'scheduled_arrival_time',
+            'departure_date',
+            'status',
+            'aircraft_id',
+            'aircraft_type_id',
+            'std',
+            'atd',
+            'sta',
+            'ata',
+            'eta',
+            'etd'
         )
-        ->with([
-            'airline:id,picture,mobile_logo',
-            'departureAirport:id,iata_code,city',
-            'arrivalAirport:id,iata_code,city',
-            'aircraft:id,name,aircraft_type_id',
-            'aircraftType:id,icao',
-            'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
-        ])
-        ->where('airline_id', $id)
-        ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
-        ->where('status', '<>', 'Removed')
-        ->where(function ($query) use ($startDate, $endDate) {
-            $query->where('scheduled_arrival_time', '>=', $startDate)
-                  ->where('scheduled_departure_time', '<=', $endDate);
-        })
-        ->where(function ($query) use ($h_airports) {
-            $query->whereIn('departure_airport_id', $h_airports)
-                  ->orWhereIn('arrival_airport_id', $h_airports);
-        });
+            ->with([
+                'airline:id,picture,mobile_logo',
+                'departureAirport:id,iata_code,city',
+                'arrivalAirport:id,iata_code,city'
+            ])
+            ->where('aircraft_id', $id)
+            ->whereNotNull(['arrival_airport_id', 'departure_airport_id'])
+            ->where('status', '<>', 'Removed')
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->orderBy('scheduled_departure_time', 'asc')
+            ->get();
 
-    $flights = $flightsQuery
-        ->orderByRaw("
+        // 🔥 Apply the same STD/ATD/ETD/STA/ATA/ETA mapping logic from AirlineDetail
+        $flights = $flights->map(function ($item) {
+            try {
+                $std = $item->std ? Carbon::parse($item->std) : null;
+                $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
+
+                $sta = $item->sta ? Carbon::parse($item->sta) : null;
+                $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
+
+                // Departure handling
+                if ($std) {
+                    $item->std_title = 'STD';
+                    $item->std_time = $std->format('H:i');
+                    $item->std_day_time = $std->format('d-M H:i');
+                }
+
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_time = $atd->format('H:i');
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+
+                    $item->departure_delay = $diff;
+                    if ($std) {
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+                } elseif ($etd) {
+                    $item->departure_title = 'ETD';
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
+                    }
+                }
+
+                // Arrival handling
+                if ($sta) {
+                    $item->sta_title = 'STA';
+                    $item->sta_time = $sta->format('H:i');
+                    $item->sta_day_time = $sta->format('d-M H:i');
+                }
+
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+                    $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
+
+                    $item->arrival_delay = $diff;
+                    if ($sta) {
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+                } elseif ($eta) {
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+                    $item->arrival_color = 'yellowBtn';
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                $item->departure_delay = null;
+                $item->arrival_delay = null;
+                $item->departure_delay_title = null;
+                $item->arrival_delay_title = null;
+                $item->departure_color = null;
+                $item->arrival_color = null;
+            }
+
+            return $item;
+        });
+        $limitedFlights = $flights->filter(
+            fn($f) =>
+            $f->scheduled_departure_time >= $startDate &&
+                $f->scheduled_departure_time <= $endDate
+        );
+
+        $upcomingFlights = $flights->filter(
+            fn($f) =>
+            $f->scheduled_departure_time > $startDate
+        );
+
+        $pastFlights = $flights->filter(
+            fn($f) =>
+            $f->scheduled_arrival_time < $startDate
+        );
+
+        return view('pages.apps.airlines.partials.airline.airlines_aircraft_detail', compact(
+            'aircraft',
+            'limitedFlights',
+            'upcomingFlights',
+            'pastFlights'
+        ));
+    }
+
+    public function AirlineDetail(Request $request, $id)
+    {
+        $airline = Airline::findOrFail($id);
+        $default_map = ClientConfiguration::first();
+       $country_name = $default_map?->country_name;
+
+        // Remove anything in parentheses, e.g. "Germany (Deutschland)" → "Germany"
+        $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name ?? '');
+
+
+        // Get all aircraft types for this airline with aircraft count
+        $aircraft_types = AircraftType::where('airline_id', $id)
+            ->whereNotNull('name')
+            ->addSelect([
+                'count' => function ($q) use ($id) {
+                    $q->selectRaw('COUNT(*)')
+                        ->from('aircraft')
+                        ->where('airline_id', $id)
+                        ->whereNull('deleted_at')
+                        ->whereIn('aircraft_type_id', function ($sub) {
+                            $sub->select('id')
+                                ->from('aircraft_types as at2')
+                                ->whereColumn('at2.parent', 'aircraft_types.id')
+                                ->orWhereColumn('at2.id', 'aircraft_types.id');
+                        });
+                }
+            ])
+            ->get();
+        $limitedAircrafts = $aircraft_types->take(8);
+        $aircraft_regs = Aircraft::with([
+            'airline:id,name,iata,icao',
+            'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
+            'aircraft_type.sub_fleet:id,name',
+            'engine:id,name'
+        ])
+            ->select(
+                'id',
+                'name',
+                'airline_id',
+                'aircraft_type_id',
+                'engine_id',
+                'mvt_name',
+                'hex_code',
+                'delivery_date',
+                'line_number',
+                'first_flight',
+                'msn',
+                'config_a',
+                'config_c',
+                'config_w',
+                'config_y',
+                'flexi_config',
+                'airframe_status',
+                'body_type',
+                'email_recipients',
+                'stop_emails'
+            )
+            ->where('airline_id', $id)
+            ->whereNull('type')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        // Handle date (default today, or request date)
+        $h_airports   = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate  = $request->date ? Carbon::parse($request->date) : now();
+        $startDate    = $currentDate->copy()->startOfDay();
+        $endDate      = $currentDate->copy()->endOfDay();
+
+        // Get airline flights using advanced tracker logic
+        $flightsQuery = Flight::select(
+            'id',
+            'flight_info',
+            'airline_id',
+            'departure_airport_id',
+            'arrival_airport_id',
+            'scheduled_departure_time',
+            'scheduled_arrival_time',
+            'departure_date',
+            'status',
+            'aircraft_id',
+            'aircraft_type_id',
+            'std',
+            'atd',
+            'sta',
+            'ata',
+            'eta',
+            'etd'
+        )
+            ->with([
+                'airline:id,picture,mobile_logo',
+                'departureAirport:id,iata_code,city',
+                'arrivalAirport:id,iata_code,city',
+                'aircraft:id,name,aircraft_type_id',
+                'aircraftType:id,icao',
+                'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
+            ])
+            ->where('airline_id', $id)
+            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+            ->where('status', '<>', 'Removed')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            })
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+
+        $flights = $flightsQuery
+            ->orderByRaw("
             CASE
                 WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
                 WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
             END ASC
         ")
-        ->get();
-        // dd($flights->pluck('departure_date'));
-// dd($flightsQuery);
-    // Map flight delays / colors / time logic
-    $flights = $flights->map(function ($item) use ($h_airports, $startDate, $endDate) {
-        if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
-            return null;
-        }
-
-        try {
-            $std = $item->std ? Carbon::parse($item->std) : null;
-            $atd = $item->atd ? Carbon::parse($item->atd) : null;
-            $etd = $item->etd ? Carbon::parse($item->etd) : null;
-
-            $sta = $item->sta ? Carbon::parse($item->sta) : null;
-            $ata = $item->ata ? Carbon::parse($item->ata) : null;
-            $eta = $item->eta ? Carbon::parse($item->eta) : null;
-
-            // Departure calculation
-            if ($std) {
-                $item->std_title = 'STD';
-                $item->std_time = $std->format('H:i');
-                $item->std_day_time = $std->format('d-M H:i');
+            ->get();
+        $flights = $flights->map(function ($item) use ($h_airports, $startDate, $endDate) {
+            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                return null;
             }
 
-            if ($atd) {
-                $item->departure_title = 'ATD';
-                $item->departure_time = $atd->format('H:i');
-                $item->departure_day_time = $atd->format('d-M H:i');
-                $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+            try {
+                $std = $item->std ? Carbon::parse($item->std) : null;
+                $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
 
-                $item->departure_delay = $diff;
+                $sta = $item->sta ? Carbon::parse($item->sta) : null;
+                $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
+
+                // Departure calculation
                 if ($std) {
-                    if ($atd->greaterThan($std)) {
-                        $item->departure_delay_title = 'DL';
-                        $item->departure_delay_color = 'text-danger';
-                        $item->departure_color = 'redBtn';
-                    } elseif ($diff != '00:00') {
-                        $item->departure_delay_title = 'ED';
-                        $item->departure_delay_color = 'text-success';
-                        $item->departure_color = 'greenBtn';
-                    } else {
-                        $item->departure_color = 'greenBtn';
-                    }
+                    $item->std_title = 'STD';
+                    $item->std_time = $std->format('H:i');
+                    $item->std_day_time = $std->format('d-M H:i');
                 }
-            } elseif ($etd) {
-                $item->departure_title = 'ETD';
-                $item->departure_time = $etd->format('H:i');
-                $item->departure_day_time = $etd->format('d-M H:i');
-                $item->departure_color = 'yellowBtn';
 
-                if ($std) {
-                    $diff = $etd->diff($std)->format('%H:%I');
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_time = $atd->format('H:i');
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+
                     $item->departure_delay = $diff;
-                    if ($etd->greaterThan($std)) {
-                        $item->departure_delay_title = 'DL';
-                        $item->departure_delay_color = 'text-danger';
-                    } elseif ($diff != '00:00') {
-                        $item->departure_delay_title = 'ED';
-                        $item->departure_delay_color = 'text-success';
+                    if ($std) {
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+                } elseif ($etd) {
+                    $item->departure_title = 'ETD';
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
                     }
                 }
-            }
 
-            // Arrival calculation
-            if ($sta) {
-                $item->sta_title = 'STA';
-                $item->sta_time = $sta->format('H:i');
-                $item->sta_day_time = $sta->format('d-M H:i');
-            }
-
-            if ($ata) {
-                $item->arrival_title = 'ATA';
-                $item->arrival_time = $ata->format('H:i');
-                $item->arrival_day_time = $ata->format('d-M H:i');
-                $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
-
-                $item->arrival_delay = $diff;
+                // Arrival calculation
                 if ($sta) {
-                    if ($ata->greaterThan($sta)) {
-                        $item->arrival_delay_title = 'LIB';
-                        $item->arrival_delay_color = 'text-danger';
-                        $item->arrival_color = 'redBtn';
-                    } elseif ($diff != '00:00') {
-                        $item->arrival_delay_title = 'EIB';
-                        $item->arrival_delay_color = 'text-success';
-                        $item->arrival_color = 'greenBtn';
-                    } else {
-                        $item->arrival_color = 'greenBtn';
-                    }
+                    $item->sta_title = 'STA';
+                    $item->sta_time = $sta->format('H:i');
+                    $item->sta_day_time = $sta->format('d-M H:i');
                 }
-            } elseif ($eta) {
-                $item->arrival_title = 'ETA';
-                $item->arrival_time = $eta->format('H:i');
-                $item->arrival_day_time = $eta->format('d-M H:i');
-                $item->arrival_color = 'yellowBtn';
 
-                if ($sta) {
-                    $diff = $eta->diff($sta)->format('%H:%I');
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+                    $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
+
                     $item->arrival_delay = $diff;
-                    if ($eta->greaterThan($sta)) {
-                        $item->arrival_delay_title = 'LIB';
-                        $item->arrival_delay_color = 'text-danger';
-                    } elseif ($diff != '00:00') {
-                        $item->arrival_delay_title = 'EIB';
-                        $item->arrival_delay_color = 'text-success';
+                    if ($sta) {
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+                } elseif ($eta) {
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+                    $item->arrival_color = 'yellowBtn';
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        }
                     }
                 }
+            } catch (\Exception $e) {
+                // Fallback
+                $item->departure_delay = null;
+                $item->arrival_delay = null;
+                $item->departure_delay_title = null;
+                $item->arrival_delay_title = null;
+                $item->departure_color = null;
+                $item->arrival_color = null;
             }
-        } catch (\Exception $e) {
-            // Fallback
-            $item->departure_delay = null;
-            $item->arrival_delay = null;
-            $item->departure_delay_title = null;
-            $item->arrival_delay_title = null;
-            $item->departure_color = null;
-            $item->arrival_color = null;
+
+            return $item;
+        })->filter()->values();
+        $limitedFlights = $flights->take(10);
+// Keep your existing flights query (with date filter)
+// $flights = Flight::with(['departureAirport', 'arrivalAirport'])
+//     ->whereDate('scheduled_departure_time', '>=', now()->toDateString())
+//     ->get();
+
+$allFlights = Flight::with(['departureAirport', 'arrivalAirport'])
+    ->where('airline_id', $airline->id) // 🔑 Only flights for this airline
+    ->get();
+
+$handlingAirportsWithDestinations = $allFlights
+    ->flatMap(function ($flight) use ($h_airports) {
+        $pairs = [];
+
+        // Departure airport is handling → destination is arrival
+        if ($flight->departureAirport && in_array($flight->departure_airport_id, $h_airports)) {
+            $pairs[] = [
+                'from' => $flight->departureAirport->iata_code,
+                'to'   => optional($flight->arrivalAirport)->iata_code,
+            ];
         }
 
-        return $item;
-    })->filter()->values();
-$limitedFlights = $flights->take(10);
+        // Arrival airport is handling → destination is departure
+        if ($flight->arrivalAirport && in_array($flight->arrival_airport_id, $h_airports)) {
+            $pairs[] = [
+                'from' => $flight->arrivalAirport->iata_code,
+                'to'   => optional($flight->departureAirport)->iata_code,
+            ];
+        }
 
-    return view(
-        'pages.apps.airlines.partials.airline.airline_detail',
-        compact('airline', 'aircraft_types', 'flights', 'country_name','limitedFlights')
-    );
-}
+        return $pairs;
+    })
+    ->filter(fn($p) => $p['to'] && $p['from'] !== $p['to']) // remove null + self loops (HAM->HAM)
+    ->groupBy('from')
+    ->map(function ($group, $from) {
+        $destinations = collect($group)
+            ->pluck('to')
+            ->unique()
+            ->sort() // ✅ alphabetic order
+            ->values()
+            ->toArray();
+
+        return [
+            'airport' => $from,
+            'pairs'   => $destinations,
+        ];
+    })
+    ->sortBy('airport') // ✅ also sort airports alphabetically if needed
+    ->values();
+
+        return view(
+            'pages.apps.airlines.partials.airline.airline_detail',
+            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts','handlingAirportsWithDestinations')
+        );
+    }
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)
     {
         if (in_array($item->departure_airport_id, $h_airports)) {

@@ -29,9 +29,9 @@ class UpdateFlightIdentifier extends Command
     public function handle()
     {
         $flights = Flight::with('departureAirport','arrivalAirport')
-                    ->whereDate('created_at', '<=', '2025-09-24')
+                    ->whereDate('created_at', '>=', '2025-10-06')
                     ->whereNull('flight_identifier')
-                    ->orderBy('id','DESC')
+                    ->orderBy('id','ASC')
                     ->limit(30)
                     ->get();
         if (count($flights) > 0) {

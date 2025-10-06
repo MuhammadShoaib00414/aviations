@@ -846,7 +846,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
                 Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
                 Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
-                Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
+                Route::get('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
                 Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
                 Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
                 Route::resource('leave-type', LeaveTypeController::class);
@@ -1289,6 +1289,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/view', [AirlineController::class, 'AirlineView'])->name('airline-view');
             Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
             Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
+            Route::get('/aircraft/{id}', [AirlineController::class, 'AircraftDetail'])->name('aircraft.detail');
             Route::get('/admin/airlines/schedule', [AirlineController::class, 'AirlineSchedule'])->name('airlineSchedule');
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');

@@ -6,6 +6,7 @@ use App\Models\Admin\Flight;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class UpdateMissingData extends Command
 {
@@ -26,8 +27,34 @@ class UpdateMissingData extends Command
     /**
      * Execute the console command.
      */
+    
     public function handle()
     {
+        DB::transaction(function () {
+            // Step 1: Soft delete flights (set deleted_at)
+            DB::statement("
+                UPDATE flights f
+                LEFT JOIN (
+                  SELECT MIN(id) AS keep_id
+                  FROM flights
+                  GROUP BY flight_identifier, DATE(flight_datetime)
+                ) k ON f.id = k.keep_id
+                SET f.deleted_at = NOW()
+                WHERE k.keep_id IS NULL
+                  AND f.rtr IS NULL
+                  AND f.fr IS NULL
+                  AND f.frb IS NULL;
+            ");
+
+            // Step 2: Delete related flight_sequences
+            DB::statement("
+                DELETE fs
+                FROM flight_sequences fs
+                JOIN flights f ON fs.flight_id = f.id
+                WHERE f.deleted_at IS NOT NULL;
+            ");
+        });
+        
         $flight = Flight::where('scrapper_failed', 0)
             ->whereNotNull('airline_id')
             ->where(function ($query) {
@@ -40,7 +67,7 @@ class UpdateMissingData extends Command
             })
             ->whereBetween('scheduled_arrival_time', [
                 Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
-                Carbon::tomorrow()->endOfDay()->toDateTimeString()
+                Carbon::now()->addDays(6)->endOfDay()->toDateTimeString()
             ])
             // ->where('scheduled_arrival_time', '>=', Carbon::today()->startOfDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
