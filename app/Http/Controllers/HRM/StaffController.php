@@ -3825,16 +3825,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeFirstPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeFirstPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeFirstPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeFirstPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3848,16 +3852,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeSecondPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeSecondPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeSecondPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeSecondPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3872,16 +3880,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeThirdPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeThirdPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeThirdPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeThirdPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
