@@ -55,9 +55,9 @@ class ScrapFlightPositionJob implements ShouldQueue
             CURLOPT_HTTPHEADER => [
                 "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
                 // paid key
-                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
                 // free key
-                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
+                "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
             ],
         ]);
        
@@ -70,7 +70,7 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
         $data = json_decode($response, true);
 
-        // Log::info("Flight scraping response for {$this->name}: " . json_encode($data));
+        Log::info("Flight scraping response for {$this->name}: " . json_encode($data));
     
         if (!isset($data['results']) || !is_array($data['results'])) {
             // Log::warning("Unexpected API response for {$this->name}: " . $response);
@@ -297,9 +297,9 @@ class ScrapFlightPositionJob implements ShouldQueue
             CURLOPT_HTTPHEADER => [
                 "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
                 // paid key
-                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
                 // free key
-                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
+                "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
             ],
         ]);
        
@@ -313,7 +313,8 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
         
         $data = json_decode($response, true);
-    
+        Log::info("Flight scraping response for {$this->callSign}: " . json_encode($data));
+
         if (!isset($data['results']) || !is_array($data['results'])) {
             // Log::warning("Unexpected API response for callsign {$this->callSign}: " . $response);
             return;
