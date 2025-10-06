@@ -174,18 +174,20 @@ class StaffWatchController extends Controller
             $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
             $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
+            $department = $employee->department->abbr ?? '';
             $is_unassigned  = true;
+            $isOfficeDuty = false;
             $roster_service = null;
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->dayOff && $employee->dayOff->isNotEmpty()) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -326,9 +328,12 @@ class StaffWatchController extends Controller
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
                                     $flight_service_type = 0;
+                                    $isOfficeDuty = true;
                                 } else {
                                     $abbr = "Office Duty";
                                     $flight_service_type = 0;
+                                    $isOfficeDuty = true;
+
                                 }
                             }
                             if ($roster_service_data->dep_service > 0) {
@@ -407,10 +412,9 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0,$department);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
-                                Log::info("Terminal on Shift Duty: {$terminal_name}");
                             }
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
@@ -448,7 +452,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchEmployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -468,6 +472,7 @@ class StaffWatchController extends Controller
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
+                                        {$department}
                                         <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
                                 </div>"
@@ -743,12 +748,13 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '')
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
         $is_end_grace = $grace['is_end_grace'] ?? 0;
         $isTraining = $is_training ? '-T' : '';
+        Log::info("Condition: {$condition_name}");
 
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
@@ -762,7 +768,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$condition_name}</span>
+                                <span class='ms-1'>{$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -798,7 +804,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$condition_name}</span>
+                                <span class='ms-1'>{$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -2325,7 +2331,7 @@ class StaffWatchController extends Controller
         foreach ($employees  as $key => $employee) {
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
-            $department = $employee->department->abbr ?? 0;
+            $department = $employee->department->abbr ?? '';
             $is_unassigned  = true;
             $employeeId = $employee->id;
             $roster_services = StaffSequence::where('is_active', 1)
