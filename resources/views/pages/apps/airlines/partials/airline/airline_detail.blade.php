@@ -68,6 +68,43 @@
         .tab-pane#airlineFleet {
             scroll-margin-top: 250px;
         }
+
+        .handling-airport-icon .airport-marker.handling {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: #0077b6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .paired-airport-icon .airport-marker.paired {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: #000cb6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .aircraft-img {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -647,86 +684,201 @@
                 }
             });
 
+            // var countryName = @json($country_name);
+
+            // var locationCoordinates = {
+            //     'Germany': {
+            //         lat: 51.1657,
+            //         lng: 10.4515,
+            //         zoom: 5
+            //     },
+            //     'France': {
+            //         lat: 46.2276,
+            //         lng: 2.2137,
+            //         zoom: 6
+            //     },
+            //     'Italy': {
+            //         lat: 41.8719,
+            //         lng: 12.5674,
+            //         zoom: 6
+            //     },
+            //     'Spain': {
+            //         lat: 40.4637,
+            //         lng: -3.7492,
+            //         zoom: 6
+            //     },
+            //     'United Kingdom': {
+            //         lat: 55.3781,
+            //         lng: -3.4360,
+            //         zoom: 5
+            //     },
+            //     'Netherlands': {
+            //         lat: 52.1326,
+            //         lng: 5.2913,
+            //         zoom: 7
+            //     },
+            //     'Belgium': {
+            //         lat: 50.8503,
+            //         lng: 4.3517,
+            //         zoom: 7
+            //     },
+            //     'Switzerland': {
+            //         lat: 46.8182,
+            //         lng: 8.2275,
+            //         zoom: 7
+            //     },
+            //     'Austria': {
+            //         lat: 47.5162,
+            //         lng: 14.5501,
+            //         zoom: 7
+            //     },
+            //     'Poland': {
+            //         lat: 51.9194,
+            //         lng: 19.1451,
+            //         zoom: 6
+            //     },
+            //     'Czech Republic': {
+            //         lat: 49.8175,
+            //         lng: 15.4730,
+            //         zoom: 7
+            //     },
+            //     'Portugal': {
+            //         lat: 39.3999,
+            //         lng: -8.2245,
+            //         zoom: 6
+            //     }
+            // };
+
+            // var mapConfig = locationCoordinates[countryName] || {
+            //     lat: 20,
+            //     lng: 0,
+            //     zoom: 2
+            // };
+
+            // map = L.map('map', {
+            //     attributionControl: false,
+            //     minZoom: 2,
+            //     maxZoom: 18
+            // }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
+
+            // L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            //     maxZoom: 19,
+            //     attribution: '&copy; OpenStreetMap contributors'
+            // }).addTo(map);
+            // Data from controller
             var countryName = @json($country_name);
+            var handlingAirportsData = @json($handlingAirportsWithDestinations); // filtered for this airline
+            var airports = @json($allMapAirports); // contains both handling + destination airports
 
-            var locationCoordinates = {
-                'Germany': {
-                    lat: 51.1657,
-                    lng: 10.4515,
-                    zoom: 5
-                },
-                'France': {
-                    lat: 46.2276,
-                    lng: 2.2137,
-                    zoom: 6
-                },
-                'Italy': {
-                    lat: 41.8719,
-                    lng: 12.5674,
-                    zoom: 6
-                },
-                'Spain': {
-                    lat: 40.4637,
-                    lng: -3.7492,
-                    zoom: 6
-                },
-                'United Kingdom': {
-                    lat: 55.3781,
-                    lng: -3.4360,
-                    zoom: 5
-                },
-                'Netherlands': {
-                    lat: 52.1326,
-                    lng: 5.2913,
-                    zoom: 7
-                },
-                'Belgium': {
-                    lat: 50.8503,
-                    lng: 4.3517,
-                    zoom: 7
-                },
-                'Switzerland': {
-                    lat: 46.8182,
-                    lng: 8.2275,
-                    zoom: 7
-                },
-                'Austria': {
-                    lat: 47.5162,
-                    lng: 14.5501,
-                    zoom: 7
-                },
-                'Poland': {
-                    lat: 51.9194,
-                    lng: 19.1451,
-                    zoom: 6
-                },
-                'Czech Republic': {
-                    lat: 49.8175,
-                    lng: 15.4730,
-                    zoom: 7
-                },
-                'Portugal': {
-                    lat: 39.3999,
-                    lng: -8.2245,
-                    zoom: 6
-                }
-            };
-
-            var mapConfig = locationCoordinates[countryName] || {
-                lat: 20,
-                lng: 0,
-                zoom: 2
-            };
-
-            map = L.map('map', {
-                attributionControl: false,
-                minZoom: 2,
-                maxZoom: 18
-            }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
+            // Initialize map
+            var map = L.map('map').setView([51.1657, 10.4515], 5);
 
             L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
                 maxZoom: 19,
                 attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Layer groups
+            var handlingGroup = L.layerGroup().addTo(map);
+            var destinationGroup = L.layerGroup().addTo(map);
+            var routeGroup = L.layerGroup().addTo(map);
+
+            // Helper: find airport by IATA
+            function findAirportByCode(code) {
+                return airports.find(a => a.iata_code === code);
+            }
+
+            // Collect all coordinates to auto-fit bounds later
+            var allCoords = [];
+
+            // Custom Handling Airport Icon
+            const handlingAirportIcon = L.divIcon({
+                className: 'handling-airport-icon',
+                html: `
+        <div class="airport-marker handling">
+            <span>✈</span>
+        </div>
+    `,
+                iconSize: [35, 35],
+                iconAnchor: [17, 17],
+            });
+            const pairedAirportIcon = L.divIcon({
+                className: 'paired-airport-icon',
+                html: `
+        <div class="airport-marker paired">
+            <span>✈</span>
+        </div>
+    `,
+                iconSize: [35, 35],
+                iconAnchor: [17, 17],
+            });
+            // Loop through handling airports of this airline
+            handlingAirportsData.forEach(function(item) {
+                var from = findAirportByCode(item.airport);
+                if (!from || !from.latitude || !from.longitude) return;
+
+                // 🟦 Replace circleMarker with custom icon marker
+                var fromMarker = L.marker([from.latitude, from.longitude], {
+                        icon: handlingAirportIcon
+                    })
+                    .bindPopup(`
+            <strong>${from.name}</strong><br>
+            ${from.iata_code} | ${from.icao_code}<br>
+            ${from.city ?? 'N/A'}<br>
+            <strong>Handling Airport</strong>
+        `)
+                    .addTo(handlingGroup);
+
+                allCoords.push([from.latitude, from.longitude]);
+
+                // Add connected destinations
+                item.pairs.forEach(function(toCode) {
+                    var to = findAirportByCode(toCode);
+                    if (!to || !to.latitude || !to.longitude) return;
+
+                    // Destination marker (keep as circle)
+                    // 🟢 Destination marker with aircraft icon
+                    var toMarker = L.marker([to.latitude, to.longitude], {
+                            icon: pairedAirportIcon
+                        })
+                        .bindPopup(`
+        <strong>${to.name}</strong><br>
+        ${to.iata_code} | ${to.icao_code}<br>
+        ${to.city ?? 'N/A'}<br>
+        Destination Airport
+    `)
+                        .addTo(destinationGroup);
+
+
+                    allCoords.push([to.latitude, to.longitude]);
+
+                    // Route line
+                    L.polyline(
+                        [
+                            [from.latitude, from.longitude],
+                            [to.latitude, to.longitude]
+                        ], {
+                            color: 'blue',
+                            weight: 1,
+                            opacity: 0.6
+                        }
+                    ).addTo(routeGroup);
+                });
+            });
+
+            // Auto fit map to show all visible airports
+            if (allCoords.length > 0) {
+                var bounds = L.latLngBounds(allCoords);
+                map.fitBounds(bounds, {
+                    padding: [50, 50]
+                });
+            }
+
+            // Layer control
+            L.control.layers(null, {
+                "Handling Airports": handlingGroup,
+                "Destinations": destinationGroup,
+                "Routes": routeGroup
             }).addTo(map);
         </script>
     @endpush
