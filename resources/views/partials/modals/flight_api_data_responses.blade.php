@@ -1,13 +1,13 @@
 @foreach($records AS $k => $record)
 	<div class="row">
 		<div class="col-md-4">
-			<stron>{{$record->flight_info}}</stron>
+			<span>{{$record->flight_info}}</span>
 		</div>
-		<div class="col-md-4">
-			<stron>{{$record->created_at}}</stron>
+		<div class="col-md-4 text-center">
+			<span>{{$record->created_at}}</span>
 		</div>
-		<div class="col-md-4">
-			<stron>{{$record->type}}</stron>
+		<div class="col-md-4" style="text-align:right;">
+			<span>{{ $record->type == 'AF' ? 'AOBT/AIBT' : ($record->type == 'RF' ? 'FLT INFO' : $record->type) }}</span>
 		</div>
 	</div>
 	<div class="row">

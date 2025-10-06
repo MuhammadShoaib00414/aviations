@@ -66,7 +66,13 @@ class CommentController extends Controller
                 'document' => $validated['document'] ?? $comment->document,
             ]);
 
-            return response()->json(['message' => 'Comment updated'], 200);
+            Flasher::addSuccess('Comment updated');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         } else {
             // Create a new comment
             Comment::create([
@@ -79,7 +85,13 @@ class CommentController extends Controller
                 'document' => $validated['document'] ?? null,
             ]);
 
-            return response()->json(['message' => 'Comment assigned'], 201);
+            Flasher::addSuccess('Comment assigned');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         }
     }
 
@@ -152,7 +164,13 @@ class CommentController extends Controller
         // Save the updated assignment
         $Comment->save();
 
-        return response()->json(['message' => 'Document updated.']);
+        Flasher::addSuccess('Document updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
     }
 
     public function uploadDocument(Request $request)
