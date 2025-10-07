@@ -70,7 +70,7 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
         $data = json_decode($response, true);
 
-        // Log::info("Flight scraping response for {$this->name}: " . json_encode($data));
+        Log::info("Flight scraping response for flight_info {$this->name}: " . json_encode($data)); 
     
         if (!isset($data['results']) || !is_array($data['results'])) {
             // Log::warning("Unexpected API response for {$this->name}: " . $response);
@@ -313,6 +313,7 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
         
         $data = json_decode($response, true);
+        Log::info("Flight scraping response for callsign {$this->callSign}: " . json_encode($data)); 
     
         if (!isset($data['results']) || !is_array($data['results'])) {
             // Log::warning("Unexpected API response for callsign {$this->callSign}: " . $response);

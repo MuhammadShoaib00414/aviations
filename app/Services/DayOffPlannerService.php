@@ -29,7 +29,7 @@ class DayOffPlannerService
      * @return array summary
      */
 
-    public function run(string $date, int $airportId, int $departmentId = null): array
+    public function run(string $date, int $airportId, $departmentId = null): array
     {
         Log::info('DayOffPlannerService started', [
             'date' => $date,
@@ -527,6 +527,16 @@ class DayOffPlannerService
                     ]);
                     return $streak;
                 case 'leave':
+                    if ($this->settings->streak_consider_leave) {
+                        $streak++;
+                        Log::debug('Leave/NA day found, counting as work', [
+                            'employee_id' => $employeeId,
+                            'date' => $date->toDateString(),
+                            'status' => $row->status,
+                            'current_streak' => $streak
+                        ]);
+                        return $streak;
+                    }
                 case 'na':
                     $streak++;
                     Log::debug('NA day found, incrementing streak', [

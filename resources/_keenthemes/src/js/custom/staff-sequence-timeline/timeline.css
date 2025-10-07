@@ -815,7 +815,7 @@ div.timeline-frame div.Break {
 div.timeline-frame div.OFFICEDUTY {
     background: #70b700 !important;
     border-width: 0 !important;
-    padding: 0 !important;
+    padding: 0px 8px !important;
 }
 .reported_sick,
 div.timeline-frame div.reported_sick {

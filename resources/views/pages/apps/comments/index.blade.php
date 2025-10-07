@@ -157,29 +157,55 @@
             </thead>
         </table>
     </div>
-    <div class="card mt-4 p-5">
-        <h4>Documents View</h4>
-    </div>
-    <div id="documentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Document Viewer</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <img id="documentImage" src="" alt="Document" class="img-fluid">
-                    <p id="documentComment" class="text-muted"></p>
-                </div>
-                <div class="modal-footer">
+{{--    <div class="card mt-4 p-5">--}}
+{{--        <h4>Documents View</h4>--}}
+{{--    </div>--}}
+{{--    <div id="documentModal" class="modal" tabindex="-1">--}}
+{{--            <div class="modal-dialog modal-sm"> <!-- yahan modal-sm -->--}}
+{{--                <div class="modal-content">--}}
+{{--                    <div class="modal-header">--}}
+{{--                        <h6 class="modal-title">Document Viewer</h6>--}}
+{{--                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>--}}
+{{--                    </div>--}}
+{{--                    <div class="modal-body text-center">--}}
+{{--                        <img id="documentImage" src="" alt="Document" class="img-fluid rounded">--}}
+{{--                        <p id="documentComment" class="text-muted small mt-2"></p>--}}
+{{--                    </div>--}}
+{{--                    <div class="modal-footer p-2">--}}
+{{--                        <button type="button" class="btn btn-dark btn-sm" data-bs-dismiss="modal">Close</button>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
 
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+        <div class="modal fade" id="LeaveViewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            <span id="LeaveViewerTitle"></span>
+                        </h5>
+                        <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex my-5" id="LeaveViewerModalBody">
+
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="modal fade" id="addNewComment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+
+        <div class="modal fade" id="addNewComment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -338,7 +364,7 @@
                     </form>
                 </div>
                 <div class="modal-footer py-4">
-                    <button type="submit"
+                    <button type="button" id="saveDocument"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>
                 </div>
@@ -374,20 +400,19 @@
                     processData: false,
                     contentType: false,
                     success: function(response) {
-                        // Display success feedback
-                        Swal.fire({
-                            icon: 'success',
-                            title: commentId ? 'Updated!' : 'Added!',
-                            text: response.message,
-                        });
-
-                        // Hide modal and reload DataTable
                         $('#addNewComment').modal('hide');
-                        $('#commentsTable').DataTable().ajax.reload(null, false);
+                        if (response.success) {
 
-                        // Reset form and re-enable submit button
-                        $('#comments')[0].reset();
-                        $("#btnsubmit").prop("disabled", false);
+                            $('#commentsTable').DataTable().ajax.reload(null, false);
+
+                            // Reset form and re-enable submit button
+                            $('#comments')[0].reset();
+                            $("#btnsubmit").prop("disabled", false);
+                            $('#flash-message-container').html(response.flasher);
+                        }else {
+                            $('#flash-message-container').html(response.flasher);
+                        }
+
                     },
                     error: function(xhr) {
                         $("#btnsubmit").prop("disabled", false);
@@ -399,18 +424,10 @@
                                 $('#commentError').text(errors.comment[
                                     0]); // Example error handling for 'comment'
                             }
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Validation Error',
-                                text: xhr.responseJSON.message ||
-                                    'Please check the form fields.',
-                            });
+                            // Add similar error handling for other fields as needed
+                             alert('Please fill all required fields correctly.');
                         } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: xhr.responseJSON.message || 'An error occurred.',
-                            });
+                            alert('An error occurred. Please try again.');
                         }
                         $("#btnsubmit").prop("disabled", false);
                     },
@@ -493,14 +510,13 @@
                 processData: false,
                 contentType: false,
                 success: function(response) {
-                    $('#editDocumentModal').modal('hide');
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'updated!',
-                        text: response.message,
-                    });
-                    $('#commentsTable').DataTable().ajax.reload();
-                    // location.reload(); // Optionally refresh the table
+                    if (response.success) {
+                        $('#editDocumentModal').modal('hide');
+                        $('#commentsTable').DataTable().ajax.reload();
+                        $('#flash-message-container').html(response.flasher);
+                    }else {
+                        $('#flash-message-container').html(response.flasher);
+                    }
                 },
                 error: function(xhr) {
                     alert('Error updating the document.');
@@ -947,59 +963,137 @@
 
         $('#commentsTable').on('click', '.deleteasset', function() {
             const id = $(this).data('id');
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'This action cannot be undone!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: `/comments-assign/${id}/delete`,
-                        type: 'DELETE',
-                        data: {
-                            _token: $('meta[name="csrf-token"]').attr('content'),
-                        },
-                        success: function(response) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
+            var result = confirm("Are you sure you want to delete this comment?");
+
+            if (result) {
+                $.ajax({
+                    url: `/comments-assign/${id}/delete`,
+                    type: 'DELETE',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        if (response.success) {
                             $('#commentsTable').DataTable().ajax.reload(); // Reload DataTable
-                        },
-                        error: function(xhr) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: 'Failed to delete document.',
-                            });
-                        },
-                    });
-                }
-            });
+                            $('#flash-message-container').html(response.flasher);
+                        }else {
+                            $('#flash-message-container').html(response.flasher);
+                        }
+
+
+                    },
+                    error: function(xhr) {
+
+                    },
+                });
+            }
+
         });
 
-        $(document).on('click', '.viewDocument', function() {
-            const url = $(this).data('url');
-            const comment = $(this).data('comment'); // Comment text
-            $('#documentComment').text(comment || 'No comments available'); // Show comment or default text
-            $('#documentImage').attr('src', url);
-            $('#documentModal').modal('show');
+        // $(document).on('click', '.viewDocument', function() {
+        //     const url = $(this).data('url');
+        //     const comment = $(this).data('comment'); // Comment text
+        //     $('#documentComment').text(comment || 'No comments available'); // Show comment or default text
+        //     $('#documentImage').attr('src', url);
+        //     $('#documentModal').modal('show');
+        // });
+
+        $(document).on("click", ".viewDocument", function() {
+            let FileName = $(this).data("url") || '';
+            let FileNameTitle = $(this).data("comment") || '';
+
+            $("#LeaveViewerTitle").text(FileNameTitle);
+
+            if (!FileName || typeof FileName !== 'string') {
+                $("#LeaveViewerModalBody").html(
+                    `<div class="alert alert-warning">No file available to preview</div>`
+                );
+                $("#LeaveViewDocument").modal("show");
+                return;
+            }
+
+            // Make sure it's a string and safe
+            FileName = FileName.toString();
+            let ext = FileName.split('.').pop().toLowerCase();
+            let fileUrl = `/attachments/${FileName.split('/').pop()}`;
+            let html = "";
+
+            if (ext === "pdf") {
+                html = `<object data="${fileUrl}" type="application/pdf" style="width:100%; height:550px;"></object>`;
+            } else if (["jpg","jpeg","png","gif"].includes(ext)) {
+                html = `<img src="${fileUrl}" alt="Attachment File" style="width:100%; height:550px; object-fit:contain;">`;
+            } else if (ext === "txt") {
+                html = `<div class="txt-preview-container"
+                style="width:100%; height:550px; overflow:auto; white-space:pre-wrap;
+                       padding:10px; background:#f8f9fa; border:1px solid #ddd;"></div>`;
+                $.ajax({
+                    url: fileUrl,
+                    dataType: "text",
+                    success: function(data) {
+                        $(".txt-preview-container").text(data);
+                    },
+                    error: function() {
+                        $(".txt-preview-container").text("Error: File could not be loaded.");
+                    }
+                });
+            } else if (["doc","docx","xls","xlsx","ppt","pptx"].includes(ext)) {
+                html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(location.origin + fileUrl)}"
+                        style="width:100%; height:550px;" frameborder="0"></iframe>`;
+            } else if (ext === "csv") {
+                html = `<div class="csv-preview-container" style="max-height:550px; overflow:auto;">
+                  <table class="table table-striped table-hover table-bordered" id="csvTable">
+                      <thead></thead><tbody></tbody>
+                  </table>
+                  <div class="csv-info mt-2 text-muted small"></div>
+                </div>`;
+                $.ajax({
+                    url: fileUrl,
+                    dataType: "text",
+                    success: function(data) {
+                        let lines = data.split('\n').filter(line => line.trim() !== '');
+                        let tableHead = '', tableBody = '';
+                        let rowCount = 0, colCount = 0;
+
+                        if (lines.length > 0) {
+                            let headers = lines[0].split(',');
+                            colCount = headers.length;
+                            tableHead = '<tr>' + headers.map(h => `<th style="position:sticky;top:0;background:#7DD7FF;color:white;">${h.trim()}</th>`).join('') + '</tr>';
+
+                            for (let i = 1; i < lines.length; i++) {
+                                let cells = lines[i].split(',');
+                                if (cells.length === colCount) {
+                                    rowCount++;
+                                    tableBody += '<tr>' + cells.map(c => `<td title="${c.trim()}">${c.trim()}</td>`).join('') + '</tr>';
+                                }
+                            }
+                        }
+                        $("#csvTable thead").html(tableHead);
+                        $("#csvTable tbody").html(tableBody);
+                        $(".csv-info").html(`Showing ${rowCount} rows × ${colCount} columns`);
+                    },
+                    error: function() {
+                        $("#csvTable").html('<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>');
+                    }
+                });
+            } else {
+                html = `<div class="alert alert-warning d-flex justify-content-center align-items-center"
+                     style="width:100%; height:550px;">
+                  <h4>Preview not available for .${ext} files</h4>
+                </div>`;
+            }
+
+            $("#LeaveViewerModalBody").html(html);
+            $("#LeaveViewDocument").modal("show");
         });
+
+
 
         $('#commentsTable').on('click', '.deleteDocument', function() {
             const id = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'This action cannot be undone!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
+            var result = confirm("Are you sure you want to delete this document?");
+
+            if (result) {
 
                     $.ajax({
                         url: `/comments-assign/${id}/delete-document`, // Your API endpoint for deleting assets
@@ -1008,21 +1102,19 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            // alert(response.message); // Show success message
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
-                            $('#commentsTable').DataTable().ajax
-                                .reload(); // Reload the DataTable
+                            if (response.success) {
+                                $('#commentsTable').DataTable().ajax.reload(); // Reload DataTable
+                                $('#flash-message-container').html(response.flasher);
+                            }else {
+                                $('#flash-message-container').html(response.flasher);
+                            }
                         },
                         error: function(xhr) {
                             alert('Error: Unable to delete the asset.');
                         }
                     });
                 }
-            });
+
         });
     </script>
 

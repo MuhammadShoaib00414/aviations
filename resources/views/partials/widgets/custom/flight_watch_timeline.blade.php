@@ -176,8 +176,8 @@
 <!-- Flight Info Modals Begin -->
 
 <!-- Add Aircraft Type Modal Begin -->
-<div class="modal fade" id="flightDataApiResponsesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl mobileModal" style="width: 800px;" role="document">
+<div class="modal fade" id="flightDataApiResponsesModal" data-bs-backdrop="false" data-bs-keyboard="true" style="z-index: 9999;">
+    <div class="modal-dialog  modal-dialog-scrollable modal-xl mobileModal" style="width: 800px;" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header" style="padding:10px 10px!important">
                 <h5 class="modal-title" id="exampleModalLongTitle"></h5>
@@ -2123,9 +2123,9 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from AOBT/AIBT.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch AOBT/AIBT.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from AOBT/AIBT.", "");
+                            toastr.success("", "A request has been generated to fetch AOBT/AIBT.", "");
                         }
                     },
                     error: function(xhr, status, error) {
@@ -2148,9 +2148,9 @@
                     data: {id:id},
                     success: function(response) {
                         if (typeof renderFlasher === 'function') {
-                            renderFlasher('success', 'Success', "A request has been generated to fetch data from FLT INFO.");
+                            renderFlasher('success', 'Success', "A request has been generated to fetch FLT INFO.");
                         } else {
-                            toastr.success("", "A request has been generated to fetch data from FLT INFO.", "");
+                            toastr.success("", "A request has been generated to fetch FLT INFO.", "");
                         }
                     },
                     error: function(xhr, status, error) {

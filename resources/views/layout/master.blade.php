@@ -29,6 +29,19 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    <style>
+        .modal {
+          position: absolute !important; /* Make modal scroll with page */
+        }
+
+        .modal-backdrop {
+          display: none !important; /* Hide overlay */
+        }
+
+        body.modal-open {
+          overflow: auto !important; /* Allow background scroll */
+        }
+    </style>
     @stack('styles')
     @livewireStyles
 </head>

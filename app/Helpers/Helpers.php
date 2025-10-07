@@ -937,13 +937,11 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 }
-                // else if (trim($message->message_type) === 'LDS') {
-
-                //     $raw_msg = $message->message ?? null;
-                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
-
-                //     LDSHandler($parsed_lds, $message, $raw_msg);
-                // } 
+                else if (trim($message->message_type) === 'LDS') {
+                    $raw_msg = $message->message ?? null;
+                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                    LDSHandler($parsed_lds, $message, $raw_msg);
+                } 
                 else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -3093,7 +3091,7 @@ if (!function_exists('PALHandler')) {
                 ->first();
         }*/
 
-        if ($flight_exist and $flight_exist->std) {
+        /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
@@ -3136,7 +3134,7 @@ if (!function_exists('PALHandler')) {
                     })
                     ->first();
             }
-        }
+        }*/
 
         if ($flight_exist) {
             if ($final_destination_airport_id) {
@@ -3336,7 +3334,7 @@ if (!function_exists('CALHandler')) {
                 })
                 ->first();
         }*/
-        if ($flight_exist and $flight_exist->std) {
+        /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'timezone', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
@@ -3383,7 +3381,7 @@ if (!function_exists('CALHandler')) {
                     })
                     ->first();
             }
-        }
+        }*/
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
@@ -3582,7 +3580,12 @@ if (!function_exists('PSMHandler')) {
             ]);
             $raw_crf_msg = $new_message->message ?? null;
             CRFHandler($new_message, $raw_crf_msg);
-            $flight_exist = Flight::where('flight_identifier', $flight_identifier)
+            if (!empty($message)) {
+                IMAPMsgs::where("id",$message->id)->delete();
+            }
+            $message->delete();
+            return true;
+            /*$flight_exist = Flight::where('flight_identifier', $flight_identifier)
                 ->whereDate('scheduled_departure_time',Carbon::parse($flightDate)->toDateString())
                 ->where(function ($query) use ($destination_airport_id) {
                     if ($destination_airport_id) {
@@ -3598,7 +3601,7 @@ if (!function_exists('PSMHandler')) {
                             ->orWhereNull('arrival_airport_id');
                     }
                 })
-                ->first();
+                ->first();*/
         }
         /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
@@ -4387,32 +4390,40 @@ if (!function_exists('LDSHandler')) {
             return true;
         }
 
-        $flight = Flight::find($message->flight_id);
-        if (!$flight) {
-            \Log::info('Flight not found in LDS message ' . json_encode($message));
-            return true;
-        }
+        // $flight = Flight::find($message->flight_id);
+        // if (!$flight) {
+        //     \Log::info('Flight not found in LDS message ' . json_encode($message));
+        //     return true;
+        // }
         $flight_sector_id = 0;
         $airline_iata = $parsed_LDS['airline_code'] ?? '';
         $flight_number = $parsed_LDS['flight'] ?? '';
         $flight_day = (int) $parsed_LDS['flight_day'] ?? '';
-        $flight_date = $parsed_LDS['flight_date'] ?? date('Y-m-d');
+        $flight_date = $parsed_LDS['flight_date'] ?? '';
 
         $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
 
         $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
         $flight_datetime = $flight_datetime_carbon->toDateTimeString();
 
-        $flightIdentifier = $flight_number . '/' . $flight_day;
-        $flightInfo = $flight_number;
-        $destination = $parsed_LDS['to'] ?? '';
 
+        // $flightIdentifier = $flight_number . '/' . $flight_day;
+        $flightInfo = $flight_number;
+
+        $destination = $parsed_LDS['to'] ?? '';
         $arrival_airportId = getAirportIdByIataCode($destination);
         $departure_airportId = getAirportIdByIataCode($parsed_LDS['from']);
 
         $airline_iata = substr($flightInfo, 0, 2);
         $airline_icao = substr($flightInfo, 0, 3) ?? null;
         $airline = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+
+        //AC Reg
+        $aircraft = "";
+        if (isset($parsed_LDS['a_c_reg'])) {
+            $aircraft = registerAircraft($parsed_LDS['a_c_reg'], $airline->id);
+        }
+        //AC Reg
 
         $db_airline_icao = $airline ? $airline->icao : null;
         $db_airline_iata = $airline ? $airline->iata : $airline_iata;
@@ -4423,100 +4434,106 @@ if (!function_exists('LDSHandler')) {
         $flight_info_new = trim($db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
         $airline_iata = $airline ? $airline->iata : null;
 
-        // $flight = Flight::where('flight_info', $flight_info_new)
-        //     ->where('flight_day', $flight_day)
-        //     ->whereDate('flight_datetime', $flight_datetime)
-        //     ->where(function ($query) use ($arrival_airportId) {
-        //         if ($arrival_airportId) {
-        //             $query->where('arrival_airport_id', $arrival_airportId)
+        $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flight_day;
+        
+        $flight = Flight::where('flight_identifier', $flight_identifier)
+            ->whereDate('flight_datetime', Carbon::parse($flight_datetime)->toDateString())
+            ->where(function ($query) use ($departure_airportId) {
+                if ($departure_airportId) {
+                    $query->where('departure_airport_id', $departure_airportId)
+                        ->orWhere('departure_airport_id', 0)
+                        ->orWhereNull('departure_airport_id');
+                }
+            })
+            ->where(function ($query) use ($arrival_airportId) {
+                if ($arrival_airportId) {
+                    $query->where('arrival_airport_id', $arrival_airportId)
+                        ->orWhere('arrival_airport_id', 0)
+                        ->orWhereNull('arrival_airport_id');
+                }
+            })
+            ->first();
 
-        //                 ->orWhere('arrival_airport_id', 0)
-        //                 ->orWhereNull('arrival_airport_id');
-        //         }
-        //     })
-        //     ->where(function ($query) use ($departure_airportId) {
-        //         if ($departure_airportId) {
-        //             $query->where('departure_airport_id', $departure_airportId)
-        //                 ->orWhere('departure_airport_id', 0)
-        //                 ->orWhereNull('departure_airport_id');
-        //         }
-        //     })
-        //     ->first();
+        if ($flight) {
+            //Update existing flight with LDS data
+            if (isset($parsed_LDS['pax_adults_actual'])) {
+                $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
+            }
+            if (isset($parsed_LDS['cargo'])) {
+                $flight->cargo = $parsed_LDS['cargo'];
+            }
+            if (isset($parsed_LDS['baggage'])) {
+                $flight->baggage = $parsed_LDS['baggage'];
+            }
+            if (isset($parsed_LDS['crew'])) {
+                $flight->baggage = $parsed_LDS['crew'];
+            }
 
-        // if ($flight) {
-        // Update existing flight with LDS data
-        // if (isset($parsed_LDS['pax_adults_actual'])) {
-        //     $flight->pax_adults_actual = $parsed_LDS['pax_adults_actual'];
-        // }
-        // if (isset($parsed_LDS['cargo'])) {
-        //     $flight->cargo = $parsed_LDS['cargo'];
-        // }
-        // if (isset($parsed_LDS['baggage'])) {
-        //     $flight->baggage = $parsed_LDS['baggage'];
-        // }
-        // if (isset($parsed_LDS['crew'])) {
-        //     $flight->baggage = $parsed_LDS['crew'];
-        // }
+            if (isset($aircraft) && !empty($aircraft)) {
+                $flight->aircraft_id = $aircraft->id;
+            }
 
-        // if ($flight->created_by_email == 0) {
-        //     $flight->created_by_email = 13;
-        // } else if ($flight->created_by_email == 1) {
-        //     $flight->created_by_email = 13;
-        // }
+            if ($flight->created_by_email == 0) {
+                $flight->created_by_email = 13;
+            } else if ($flight->created_by_email == 1) {
+                $flight->created_by_email = 13;
+            }
 
-        // $flight->save();
-        // } else {
-        // Create new flight record
-        // $airline_id = getAirlineIdByIataCode($airline_iata);
+            $flight->save();
+        } else {
+            //Create new flight record
+            $airline_id = $airline->id;
 
-        // $flight = Flight::create([
-        //     'flight_info' => $flight_info_new,
-        //     'flight_day' => $flight_day,
-        //     'lds' => 1,
-        //     'created_by_email' => 1,
-        //     'flight_datetime' => $flight_datetime,
-        //     'airline_id' => $airline_id,
-        //     'arrival_airport_id' => $arrival_airportId,
-        //     'departure_airport_id' => $departure_airportId,
-        //     'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
-        //     'cargo' => $parsed_LDS['cargo'] ?? null,
-        //     'baggage' => $parsed_LDS['baggage'] ?? null,
-        //     'creation_source' => 'LDS',
-        //     'created_at' => now()->toDateString(),
-        // ]);
+            $isValid = airlineHandlingAirport($airline_id, $departure_airportId, $arrival_airportId);
+            if (!$isValid) {
+                \Log::info("Not handling flight in LDSHandler");
+                return false;
+            }
 
-        // $master_id = __get_flight_number($flight);
-        // // dd($master_id); 
-        // $flight->master_id = $master_id;
-        // $flight->save();
-        // }
+            $flight = Flight::create([
+                'airline_id' => $airline_id,
+                'flight_info' => $flight_info_new,
+                'flight_identifier' => $flight_identifier,
+                'flight_day' => $flight_day,
+                'lds' => 1,
+                'created_by_email' => 1,
+                'flight_datetime' => $flight_datetime,
+                'arrival_airport_id' => $arrival_airportId,
+                'departure_airport_id' => $departure_airportId,
+                'departure_date' => $flight_datetime,
+                'arrival_date' => $flight_datetime,
+                'aircraft_id'   =>  !empty($aircraft)?$aircraft->id:null,
+                'pax_adults_actual' => $parsed_LDS['pax_adults_actual'] ?? null,
+                'cargo' => $parsed_LDS['cargo'] ?? null,
+                'baggage' => $parsed_LDS['baggage'] ?? null,
+                'crew'  =>  $parsed_LDS['crew']??null,
+                'creation_source' => 'LDS',
+                'created_at' => now()->toDateString(),
+            ]);
 
-        // flightSequenceByFlightNumber($flight->flight_datetime);
+            $master_id = __get_flight_number($flight);
+            // dd($master_id); 
+            $flight->master_id = $master_id;
+            $flight->save();
+        }
 
-        // $attribute_message = [
-        //     'flight_id' => $flight->id,
-        //     'message_type' => $message->message_type,
-        //     'message_id' => $message->id,
-        //     'message' => $message->message,
-        //     'is_arrival' => 0,
-        //     'subject' => $message->subject ?? '',
-        //     'source' => $message->source ?? '',
-        //     'received_datetime' => $message->received_datetime,
-        //     'created_at' => Carbon::now()->toDateTimeString(),
-        //     'updated_at' => Carbon::now()->toDateTimeString()
-        // ];
+        $attribute_message = [
+            'flight_id' => $flight->id,
+            'message_type' => $message->message_type,
+            'message_id' => $message->id,
+            'message' => $message->message,
+            'is_arrival' => 0,
+            'subject' => $message->subject ?? '',
+            'source' => $message->source ?? '',
+            'received_datetime' => $message->received_datetime,
+            'created_at' => Carbon::now()->toDateTimeString(),
+            'updated_at' => Carbon::now()->toDateTimeString()
+        ];
 
-        // $messageRecord = Messages::updateOrCreate(
-        //     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
-        //     $attribute_message
-        // );
-
-        // $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-        // updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
-
-        // Update flight crew
-        $flight->crew = $parsed_LDS['crew'] ?? null;
-        $flight->save();
+        $messageRecord = Messages::updateOrCreate(
+            ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+            $attribute_message
+        );
 
         if ($flight) {
             // Handle Loadsheet record
@@ -4598,7 +4615,6 @@ if (!function_exists('LDSHandler')) {
                     'processed_at' => now(),
                 ];
 
-
                 // Update existing record
                 $existingRecord->update($parsed_LDS);
             } else {
@@ -4679,7 +4695,6 @@ if (!function_exists('LDSHandler')) {
                     'processed_at' => now(),
                 ];
 
-
                 Loadsheet::create($loadsheetData);
             }
 
@@ -4725,7 +4740,6 @@ if (!function_exists('LDSHandler')) {
                 ZoneSeating::create($zoneData);
             }
         }
-
 
 
         return true;
@@ -15803,5 +15817,147 @@ if (!function_exists('getCompartmentColor')){
         }
     }
 }
-// Example usage:
+
+if (!function_exists('mapCompartmentCode')) {
+    /**
+     * Map compartment codes to human-readable descriptions
+     * 
+     * @param string|null $compartmentCode
+     * @return string
+     */
+    function mapCompartmentCode($compartmentCode)
+    {
+        if (empty($compartmentCode) || $compartmentCode === '-') {
+            return '-';
+        }
+
+        // Handle complex codes with multiple parts (e.g., "BT/218/BU1", "BC/313/BSO")
+        $parts = explode('/', $compartmentCode);
+        $mainCode = $parts[0];
+        
+        // Extract base code and number for numbered codes (e.g., BY2 -> BY, BS2 -> BS)
+        $baseCode = preg_replace('/\d+$/', '', $mainCode);
+        
+        // Primary code mappings
+        $primaryMappings = [
+            'C' => 'Cargo',
+            'B' => 'Baggage',
+            'M' => 'Mail',
+            'X' => 'Empty',
+            'S' => 'Stores/Catering',
+            'U' => 'Unaccompanied Baggage',
+            'D' => 'Deadload',
+            'E' => 'Excess Baggage',
+            'L' => 'Live Animals',
+            'R' => 'Dangerous Goods',
+            'H' => 'Human Remains',
+            'V' => 'Valuable Cargo',
+            'F' => 'Freight',
+        ];
+
+        // Sub-code mappings for baggage types
+        $subCodeMappings = [
+            'BC' => 'Cabin Baggage',
+            'BS' => 'Standard Baggage',
+            'BT' => 'Transfer Baggage',
+            'BTe' => 'Transfer Baggage (Excess)',
+            'BU' => 'Unaccompanied Baggage',
+            'BY' => 'Beyond Baggage',
+            'BX' => 'Excess Baggage',
+            'BB' => 'Bulk Baggage',
+            'BOM' => 'Baggage on Manifest',
+            'BYO' => 'Beyond Baggage (Outbound)',
+            'BSO' => 'Standard Baggage (Outbound)',
+            'BTO' => 'Transfer Baggage (Outbound)',
+            'BTeO' => 'Transfer Baggage (Outbound) (Excess)',
+            'BM2' => 'Bulk Mail',
+        ];
+
+        // Cargo sub-codes
+        $cargoSubCodes = [
+            'CC' => 'Consolidated Cargo',
+            'CP' => 'Priority Cargo',
+            'CV' => 'Valuable Cargo',
+            'CR' => 'Radioactive Cargo',
+            'CM' => 'Mail in Cargo',
+            'CB' => 'Bulk Cargo',
+        ];
+
+        // Mail sub-codes
+        $mailSubCodes = [
+            'MP' => 'Priority Mail',
+            'MR' => 'Registered Mail',
+            'MS' => 'Standard Mail',
+            'MX' => 'Express Mail',
+        ];
+
+        // Check for exact matches first
+        if (isset($primaryMappings[$mainCode])) {
+            return $primaryMappings[$mainCode];
+        }
+
+        // Check sub-codes
+        if (isset($subCodeMappings[$mainCode])) {
+            return $subCodeMappings[$mainCode];
+        }
+
+        if (isset($cargoSubCodes[$mainCode])) {
+            return $cargoSubCodes[$mainCode];
+        }
+
+        if (isset($mailSubCodes[$mainCode])) {
+            return $mailSubCodes[$mainCode];
+        }
+
+        // Check base codes for numbered variants (BY0, BY1, BY2, etc.)
+        if (isset($subCodeMappings[$baseCode])) {
+            $number = str_replace($baseCode, '', $mainCode);
+            return $subCodeMappings[$baseCode] . ($number !== '' ? " (Group $number)" : '');
+        }
+
+        if (isset($primaryMappings[$baseCode])) {
+            $number = str_replace($baseCode, '', $mainCode);
+            return $primaryMappings[$baseCode] . ($number !== '' ? " (Group $number)" : '');
+        }
+
+        // Handle special patterns
+        if (preg_match('/^VR\d+$/', $mainCode)) {
+            return 'Version/Revision';
+        }
+
+        if ($mainCode === 'SI') {
+            return 'Supplementary Info';
+        }
+
+        // Handle codes with special suffixes like .HUM, .VR
+        if (strpos($mainCode, '.') !== false) {
+            $codeParts = explode('.', $mainCode);
+            $baseCodePart = $codeParts[0];
+            $suffix = $codeParts[1] ?? '';
+            
+            $baseMeaning = mapCompartmentCode($baseCodePart);
+            
+            $suffixMappings = [
+                'HUM' => 'Human Remains',
+                'VR' => 'Version/Revision',
+                'PEP' => 'Priority/Express',
+            ];
+            
+            $suffixMeaning = $suffixMappings[$suffix] ?? $suffix;
+            
+            return $baseMeaning !== $baseCodePart ? "$baseMeaning ($suffixMeaning)" : "$mainCode";
+        }
+
+        // For complex codes with multiple parts, try to decode the first meaningful part
+        if (count($parts) > 1) {
+            $firstPartMeaning = mapCompartmentCode($parts[0]);
+            if ($firstPartMeaning !== $parts[0]) {
+                return $firstPartMeaning . ' (Complex)';
+            }
+        }
+
+        // Return original code if no mapping found
+        return $compartmentCode;
+    }
+}
 

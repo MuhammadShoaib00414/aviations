@@ -437,6 +437,7 @@ class StaffModulePermissionController extends Controller
             $records = StaffAirport::where('employee_id', $request->employeeId)
                 ->whereIn('id', $request->firstPriorityData)
                 ->get();
+            // dd($records->pluck('id')->toArray());
             foreach ($records as $item) {
                 StaffAirlineSla::where(['staff_id' => $request->employeeId, 'airline_id' => $item->airline_id, 'airport_id' => $item->airport_id])->update(['priority_level' => 1]);
             }

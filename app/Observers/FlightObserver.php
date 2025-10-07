@@ -22,8 +22,10 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         $departure_datetime = $flight->scheduled_departure_time;
 
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
-            $flight->scheduled_arrival_time     = $flight_dates['arrival'];
-            $flight->scheduled_departure_time   = $flight_dates['departure'];
+            // $flight->scheduled_arrival_time     = $flight_dates['arrival'];
+            // $flight->scheduled_departure_time   = $flight_dates['departure'];
+            $flight->scheduled_arrival_time     = Carbon::parse($flight_dates['arrival'])->toDateTimeString();
+            $flight->scheduled_departure_time   = Carbon::parse($flight_dates['departure'])->toDateTimeString();
             $flight->saveQuietly();
         }else if(!empty($flight_dates['arrival']) and empty($flight_dates['departure'])) {
             $newArrivalTime = Carbon::parse($flight_dates['arrival']);
