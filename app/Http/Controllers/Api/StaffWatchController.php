@@ -5212,6 +5212,7 @@ class StaffWatchController extends Controller
                 $startDate,
                 $airportId,
                 $department_id,
+                $departmentShifts
             );
         }
     }
@@ -13856,12 +13857,12 @@ class StaffWatchController extends Controller
         StaffPlanningEvent::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->delete();
-        $reportType        = $rosterSetting->reporting_type;
-        $reportSla         = $rosterSetting->reporting_slas;
-        $releaseType       = $rosterSetting->release_type;
-        $releaseSlas       = $rosterSetting->release_slas;
-        $release_minutes   = $rosterSetting->release_minutes;
-        $reporting_minutes = $rosterSetting->reporting_minutes;
+        $reportType        = $rosterSetting->reporting_type ?? null;
+        $reportSla         = $rosterSetting->reporting_slas ?? null;
+        $releaseType       = $rosterSetting->release_type ?? null;
+        $releaseSlas       = $rosterSetting->release_slas ?? null;
+        $release_minutes   = $rosterSetting->release_minutes ?? null;
+        $reporting_minutes = $rosterSetting->reporting_minutes ?? null;
         //Reporting Time Code
         if ($reportType == "by_sla") {
             $originalData = $reportSla;
