@@ -988,6 +988,7 @@ class FlightScheduleController extends Controller
         if ($request->ajax()) {
             $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
                  ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
+                  ->where('status', 'create')
                 ->get();
 
             return DataTables::of($histories)
@@ -1025,6 +1026,128 @@ class FlightScheduleController extends Controller
 
         return view('pages.apps.flight-schedule.partials.flight-history', compact('id','import_flight_schedule'));
 
+    }
+
+    // Flight Scedule Update History
+
+    public function flightScheduleUpdateHistory($id, Request $request)
+    {
+        $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
+            ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
+            ->where('status', 'update')
+            ->get();
+
+        return DataTables::of($histories)
+            ->addColumn('flight', function ($row) {
+                return $row->flight ? $row->flight->flight_info : '-';
+            })
+            ->addColumn('departure', function ($row) {
+                return $row->flight ? $row->flight->departureAirport->iata_code : '-';
+            })
+            ->addColumn('arrival', function ($row) {
+                return $row->flight ? $row->flight->arrivalAirport->iata_code : '-';
+            })
+            ->addColumn('std', function ($row) {
+                if ($row->flight && $row->flight->std) {
+                    return \Carbon\Carbon::parse($row->flight->std)->format('d-M-Y H:i');
+                }
+                return '-';
+            })
+            ->addColumn('sta', function ($row) {
+                if ($row->flight && $row->flight->sta) {
+                    return \Carbon\Carbon::parse($row->flight->sta)->format('d-M-Y H:i');
+                }
+                return '-';
+            })
+            ->addColumn('history', function ($row) {
+                return '-';
+            })
+            ->addColumn('status', function ($row) {
+                $color = $row->status == 'update' ? 'warning' : ($row->status == 'create' ? 'success' : 'danger');
+                return '<span class="badge bg-' . $color . '">' . ucfirst($row->status) . '</span>';
+            })
+            ->rawColumns([ 'status'])
+            ->make(true);
+    }
+
+   // Removed Flight Schedule History
+    public function flightScheduleRemovedHistory($id, Request $request)
+    {
+        $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
+            ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
+            ->where('status', 'missing')
+            ->get();
+
+        return DataTables::of($histories)
+            ->addColumn('sel', function ($row) {
+                return '<input type="checkbox" class="scheduleSelect" value="' . $row->flight_id . '">';
+            })
+            ->addColumn('flight', function ($row) {
+                return $row->flight ? $row->flight->flight_info : '-';
+            })
+            ->addColumn('departure', function ($row) {
+                return $row->flight ? $row->flight->departureAirport->iata_code : '-';
+            })
+            ->addColumn('arrival', function ($row) {
+                return $row->flight ? $row->flight->arrivalAirport->iata_code : '-';
+            })
+            ->addColumn('std', function ($row) {
+                if ($row->flight && $row->flight->std) {
+                    return \Carbon\Carbon::parse($row->flight->std)->format('d-M-Y H:i');
+                }
+                return '-';
+            })
+            ->addColumn('sta', function ($row) {
+                if ($row->flight && $row->flight->sta) {
+                    return \Carbon\Carbon::parse($row->flight->sta)->format('d-M-Y H:i');
+                }
+                return '-';
+            })
+            ->addColumn('history', function ($row) {
+                return '-';
+            })
+            ->addColumn('status', function ($row) {
+                $color = match ($row->status) {
+                    'update' => 'warning',
+                    'create' => 'success',
+                    'missing' => 'danger',
+                    default => 'secondary',
+                };
+
+                $label = $row->status === 'missing' ? 'To Be Removed' : ucfirst($row->status);
+
+                return '<span class="badge bg-' . $color . '">' . $label . '</span>';
+            })
+            ->rawColumns([ 'sel' ,'status'])
+            ->make(true);
+    }
+
+   // Delete Bulk Flight  Schedule
+
+    public function deleteBulkSchedule(Request $request)
+    {
+        $ids = $request->ids;
+
+        if (!empty($ids)) {
+            Flight::whereIn('id', $ids)->update(['deleted_at' => now()]);
+            FlightSequences::whereIn('flight_id', $ids)->delete();
+
+            FlightScheduleHistory::whereIn('flight_id', $ids)->delete();
+
+            Flasher::addSuccess('Selected flight schedule deleted successfully.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+        }
+
+        Flasher::addError('No flight schedule selected for deletion.');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => false,
+        ];
+        return response()->json($response);
     }
 
     private function calculateFlightCount($from_date, $to_date, $schedule_days) {
