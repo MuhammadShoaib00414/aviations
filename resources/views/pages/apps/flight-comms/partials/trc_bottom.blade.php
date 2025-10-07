@@ -61,7 +61,7 @@
 
                         @foreach ($aircraftTypes as $aircraftType)
                             <option {{ $aircraftType->id == $flight_details['aircraft_type_id'] ? 'selected' : '' }}
-                                value="{{ $aircraftType->id }}" disabled>
+                                value="{{ $aircraftType->id }}">
                                 {{ $aircraftType->icao }}
                             </option>
                         @endforeach
@@ -81,7 +81,7 @@
 
                         @foreach ($aircrafts as $aircraft)
                             <option {{ $aircraft->id == $flight_details['aircraft_id'] ? 'selected' : '' }}
-                                value="{{ $aircraft->id }}" disabled>
+                                value="{{ $aircraft->id }}">
                                 {{ $aircraft->name }}</option>
                         @endforeach
                     </select>
@@ -158,7 +158,7 @@
         </div>
         <div class="col-lg-4 col-sm-6 mt-3 ">
             <div class="tables-structure tabLowerTrc1 min-h-100px py-3 ms-2 me-0">
-                {{-- <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div> --}}
+{{--                 <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div> --}}
                 <table class="tabLowerTrc2 float-start w-100 ms-3">
                     <tbody>
                         <tr>
@@ -166,25 +166,25 @@
                                 <label class="w-90px">TSAT</label>
                             </td>
                             <td class="border-0 text-center">
-                                <input type="input" value="12:30" name="" autocomplete="off"
+                                <input type="input" value="" name="tsat" autocomplete="off"
                                     class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    id="">
+                                    id="tsat">
                             </td>
                         </tr>
                         <tr>
                             <td class="fs-9 text-dark"><label class="w-90px">TOBT</label> </td>
                             <td class="border-0 text-center">
-                                <input type="input" value="12:33" name="" autocomplete="off"
+                                <input type="input" value="" name="tobt" autocomplete="off"
                                     class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    id="">
+                                    id="tobt">
                             </td>
                         </tr>
                         <tr>
                             <td class="fs-9 text-dark"><label class="w-90px">CTOT</label> </td>
                             <td class="border-0 text-center">
-                                <input type="input" value="12:45" name="" autocomplete="off"
+                                <input type="input" value="" name="ctot" autocomplete="off"
                                     class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    id="">
+                                    id="ctot">
                             </td>
                         </tr>
                     </tbody>
