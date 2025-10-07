@@ -417,13 +417,11 @@
 
             #loader {
                 text-align: center;
-                background: rgb(0 0 0 / 31%);
                 position: fixed;
                 z-index: 100000;
                 height: 100vh;
                 width: 100%;
                 top: 0px;
-                backdrop-filter: blur(3px);
                 left: 0;
                 display: none;
             }
@@ -521,8 +519,7 @@
 
     @can('Staff Watch Create')
         <!-- Add new flight modal Begin -->
-        <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-            aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" rdata-bs-backdrop="false" data-bs-keyboard="true" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -546,8 +543,8 @@
             </div>
         </div>
 
-        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel"
-            aria-modal="true">
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" data-bs-backdrop="false" data-bs-keyboard="true"
+            aria-hidden="true">
             <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">

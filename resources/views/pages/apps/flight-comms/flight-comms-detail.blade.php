@@ -796,7 +796,7 @@
 
     </div>
 
-    <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="attchmentModal" data-bs-backdrop="false" data-bs-keyboard="true"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
             <div class="modal-content bg-light w-75">
@@ -842,7 +842,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="cateringModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">

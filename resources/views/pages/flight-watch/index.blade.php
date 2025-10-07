@@ -135,7 +135,7 @@
     </div>
 
     <!--  Remove Flight Modal Begin -->
-    <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="removeFlightModalMain" role="dialog"
         aria-modal="true">
         <div class="modal-dialog modal-lg w-lg-600px  " role="document">
             <div class="modal-content bg-light">
@@ -165,8 +165,8 @@
     <!--  Remove Flight Modal End -->
 
     <!-- Cancel Flight modal Begin -->
-    <div class="modal fade" id="cancelFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="cancelFlightModalMain" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document" style="width: 45%;">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -197,7 +197,7 @@
     <!-- Cancel Flight modal End -->
 
     <!-- Add new flight modal Begin -->
-    <div class="modal fade" id="addNewFlightModalMain" data-bs-backdrop="false" data-bs-keyboard="true" style="z-index: 9999;">
+    <div class="modal fade" id="addNewFlightModalMain" role="dialog"  style="z-index: 9999;">
         <div class="modal-dialog modal-width-1000 modal-lg mobileModal" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -221,8 +221,8 @@
     <!-- Add new flight modal End -->
 
     <!-- Edit new flight modal Begin -->
-    <div class="modal fade" id="editFlightPopupFormModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="editFlightPopupFormModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -246,8 +246,8 @@
     <!-- Edit new flight modal End -->
 
     <!-- Merge flight modal Begin -->
-    <div class="modal fade" id="mergeFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="mergeFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -274,8 +274,8 @@
     <!-- Merge flight modal End -->
 
     <!-- Copy flight modal Begin -->
-    <div class="modal fade" id="copyFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="copyFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -331,8 +331,8 @@
     <!-- Copy flight modal End -->
 
     <!-- Paired Flight modal Begin -->
-    <div class="modal fade" id="pairedFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="pairedFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -357,7 +357,7 @@
     <!-- Paired Flight modal End -->
 
     @push('scripts')
-    
+
     <script>
         var currentAjaxRequests = [];
         function clearAjaxRequests() {
@@ -381,7 +381,7 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
-            
+
             $(".modal .modal-content").draggable({
                 handle: ".modal-header"
             });
@@ -1044,7 +1044,7 @@
                             initTimePicker();
 
                             let airline_id = selectors[0].airline_id;
-                            
+
                             //Airlines
                                 var mc_airline_id = $("#airline_id_main");
                                 mc_airline_id.empty();
@@ -1076,7 +1076,7 @@
                                 }
                             //Airlines
 
-                            //Airports 
+                            //Airports
                                 var mc_departure_airport_id_main = $("#departure_airport_id_main");
                                 mc_departure_airport_id_main.empty();
                                 mc_departure_airport_id_main.append(
@@ -1098,7 +1098,7 @@
 
                                     departure_airport_id_ms.append(
                                         $("<option>", { value: airport.id, text: optionText })
-                                    ); 
+                                    );
                                 });
 
                                 var mc_arrival_airport_id_main = $("#arrival_airport_id_main");
@@ -1125,7 +1125,7 @@
                                         $("<option>", { value: airport.id, text: optionText })
                                     );
                                 });
-                            //Airports 
+                            //Airports
 
                             //Flight Type
                                 var svc_type_main = $("#svc_type_main");
@@ -1685,16 +1685,16 @@
 
             $(document).on('submit','#manualCreatedFormMain',function(e){
                 e.preventDefault();
-                
+
 
                 let flag = true;
-                
+
                 let airline = $(this).find('select[name="airline_id_main"]').val();
                 if (!airline){
                     renderFlasher('error', 'Failed', "Airline ir required.");
                     flag = false;
                     return false;
-                } 
+                }
 
                 let flightNo = $(this).find('select[name="flight_number_id_main"]').val();
                 let timezone = $(this).find('select[name="timezone_mc"]').val();
@@ -1704,7 +1704,7 @@
                     let newFlightNo = $(this).find('input[name="flight_number_main"]').val();
                     let depAir   = $(this).find('select[name="departure_airport_id_main"]').val();
                     let arrAir   = $(this).find('select[name="arrival_airport_id_main"]').val();
-                    
+
                     if (!newFlightNo || !depAir || !arrAir) {
                         renderFlasher('error', 'Failed', "Either Flight Number OR New Flight Number, Departure & Arrival Airports are required.");
                         flag = false;
@@ -1715,7 +1715,7 @@
 
                 $(".mc-multiple-rows").each(function(rowIndex) {
                     let rowNum = rowIndex + 1; // row number (1-based)
-                    
+
                     let errorMsg = "";
 
                     let flight_datetime = $(this).find('input[name="flight_datetime_main[]"]').val();
@@ -1726,7 +1726,7 @@
                     if (!flight_datetime)  errorMsg += "Date, ";
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
-                    
+
                     if(errorMsg != ""){
                         renderFlasher('error', 'Failed', "Rwo# "+rowNum+" "+errorMsg+" is required.");
                         flag = false;
@@ -1815,7 +1815,7 @@
                     $("#error_flight_number_id_main").text("");
                 }
 
-                let flight_datetime = $("input[name='flight_datetime_main[]']").map(function(){ 
+                let flight_datetime = $("input[name='flight_datetime_main[]']").map(function(){
                     return $(this).val();
                 }).get();
 
@@ -1879,7 +1879,7 @@
                         }
                     });
                 } --}}
-                
+
             });
 
             //Manual flight date multiple
@@ -1894,7 +1894,7 @@
                             ❌
                         </a>
                     </div>`;
-                
+
                 $("#flight_datetime_main").closest(".d-flex").parent().append(newInput);
 
                 $('.dmyDatepicker').datetimepicker({
@@ -1942,7 +1942,7 @@
 
                                 self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val(response.scheduled_departure_time)
                                 self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val(response.scheduled_arrival_time)
-                                
+
                                 if(response.aircraft_type_id > 0){
                                     self.closest(".mc-multiple-rows")
                                         .find('select[name="aircraft_type_id_main[]"]')
@@ -1968,7 +1968,7 @@
 
                                 self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val("")
                                 self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val("")
-                                
+
                                 self.closest(".mc-multiple-rows")
                                     .find('select[name="aircraft_type_id_main[]"]')
                                     .val("")
@@ -1979,7 +1979,7 @@
                                     .val("")
                                     .trigger("change");
                             }
-                            
+
                             $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                             $(".manualCreatedMainSubmitBtn").text('Submit');
                         },
@@ -2368,7 +2368,7 @@
                 let firstPeriodRow = $('.multiple-rows').first().find(".period");
                 setPeriodLable(firstPeriodRow);
                 renumberPeriods();
-                
+
 
                 initTimePicker();
             });
@@ -2382,13 +2382,13 @@
                 e.preventDefault();
 
                 let flag = true;
-                
+
                 let airline = $(this).find('select[name="airline_id_ms"]').val();
                 if (!airline){
                     renderFlasher('error', 'Failed', "Airline ir required.");
                     flag = false;
                     return false;
-                } 
+                }
 
                 let flightNo = $(this).find('select[name="flight_number_id_ms"]').val();
                 let timezone = $(this).find('select[name="timezone_ms"]').val();
@@ -2398,7 +2398,7 @@
                     let newFlightNo = $(this).find('input[name="flight_number_ms"]').val();
                     let depAir   = $(this).find('select[name="departure_airport_id_ms"]').val();
                     let arrAir   = $(this).find('select[name="arrival_airport_id_ms"]').val();
-                    
+
                     if (!newFlightNo || !depAir || !arrAir) {
                         renderFlasher('error', 'Failed', "Either Flight Number OR New Flight Number, Departure & Arrival Airports are required.");
                         flag = false;
@@ -2406,10 +2406,10 @@
                         return false;
                     }
                 }
-                
+
                 $(".multiple-rows").each(function(rowIndex) {
                     let rowNum = rowIndex + 1; // row number (1-based)
-                    
+
                     let errorMsg = "";
 
                     let from = $(this).find('input[name="from_ms[]"]').val();
@@ -2419,7 +2419,7 @@
 
                     if (!from)  errorMsg += "Start Date, ";
                     if (!to)    errorMsg += "End Date, ";
-                    
+
                     let period = $(this).find('select.period').val();
                     if (!period || period.length === 0) {
                         errorMsg += "Days, ";
@@ -2427,7 +2427,7 @@
 
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
-                    
+
                     if(errorMsg != ""){
                         "Row " + rowNum + ": Either Flight Number OR both Departure & Arrival Airports are required"
                         renderFlasher('error', 'Failed', "Schedule# "+rowNum+" "+errorMsg+" is required.");
