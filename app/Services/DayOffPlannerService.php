@@ -4,12 +4,13 @@ namespace App\Services;
 
 use Carbon\Carbon;
 use App\Models\HRM\Employee;
+use App\Models\RosterSetting;
+use App\Models\EmployeeOffDay;
 use App\Models\HRM\StaffSequence;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\EmployeeAvailability;
 use App\Models\company_dayoff_settings;
-use App\Models\EmployeeOffDay;
 
 class DayOffPlannerService
 {
@@ -29,82 +30,54 @@ class DayOffPlannerService
      * @return array summary
      */
 
-    public function run(string $date, int $airportId, int $departmentId = null): array
+    public function run(string $date, int $airportId, array|int|null $departmentId = null, $departmentShifts): array
     {
-        Log::info('DayOffPlannerService started', [
-            'date' => $date,
-            'airport_id' => $airportId,
-            'department_id' => $departmentId
-        ]);
-
+        Log::info('DayOffPlannerService started', ['date' => $date, 'airport_id' => $airportId, 'department_id' => $departmentId]);
+        $shiftDepartments = $this->getShiftDepartments($airportId);
         $targetDate = Carbon::parse($date);
         $summary = ['assigned' => [], 'skipped' => [], 'balanced' => [], 'insufficient_work_days' => []];
 
         // Fetch employees in scope
         $employees = Employee::where('airport_id', $airportId)
             ->when($departmentId, fn($q) => $q->where('department_id', $departmentId))
+            ->whereNotIn('department_id', $shiftDepartments) // Exclude shift departments
             ->where('is_active', 1)
             ->get();
 
-        Log::info('Employees fetched for processing', [
-            'employee_count' => $employees->count(),
-            'employee_ids' => $employees->pluck('id')->toArray()
-        ]);
+        $shiftEmployees = Employee::where('airport_id', $airportId)
+            ->when($departmentId, fn($q) => $q->where('department_id', $departmentId))
+            ->where('is_active', 1)
+            ->whereIn('department_id', $shiftDepartments)
+            ->get();
 
+        Log::info('Employees fetched for processing', ['employee_count' => $employees->count(), 'employee_ids' => $employees->pluck('id')->toArray()]);
         // Get staffing requirements for the target date
         $requiredStaff = $this->getRequiredStaff($airportId, null, $targetDate);
         $availableStaff = $this->getAvailableStaffCount($airportId, null, $targetDate);
-        Log::info('Staffing analysis', [
-            'date' => $targetDate->toDateString(),
-            'required_staff' => $requiredStaff,
-            'available_staff' => $availableStaff,
-            'total_employees' => $employees->count()
-        ]);
+        Log::info('Staffing analysis', ['date' => $targetDate->toDateString(), 'required_staff' => $requiredStaff, 'available_staff' => $availableStaff, 'total_employees' => $employees->count()]);
 
         foreach ($employees as $emp) {
-            Log::debug('Processing employee', ['employee_id' => $emp->id, 'employee_name' => $emp->name]);
-
-            // hydrate availability (create rows from planning/roster if not exist) - optional step
             $this->ensureAvailabilityRow($emp->id, $airportId, $emp->department_id, $targetDate);
-
-            // analyze streak up to yesterday
             $streak = $this->computeConsecutiveWorkStreak($emp->id, $targetDate->copy()->subDay());
-
             Log::debug('Work streak calculated', [
                 'employee_id' => $emp->id,
                 'streak' => $streak,
                 'min_work_days' => $this->settings->min_work_days,
                 'max_work_days' => $this->settings->max_work_days
             ]);
-
-            // // NEW: Check minimum work days requirement
-            // if ($streak < $this->settings->min_work_days) {
-            //     Log::info('Employee does not meet minimum work days requirement', [
-            //         'employee_id' => $emp->id,
-            //         'current_streak' => $streak,
-            //         'min_work_days' => $this->settings->min_work_days
-            //     ]);
-            //     $summary['insufficient_work_days'][] = $emp->id;
-            //     continue; // Skip this employee entirely
-            // }
-
             // decide if off is required now
             $mustOff = $this->shouldAssignDayOff($streak, $emp->id, $targetDate);
-
             // also consult off-cycle (1/2) rules
             $nextCycleCount = $this->nextCycleCountForEmployee($emp->id);
-
             Log::debug('Cycle analysis', [
                 'employee_id' => $emp->id,
                 'must_off' => $mustOff,
                 'next_cycle_count' => $nextCycleCount,
                 'off_cycle_enabled' => $this->settings->off_cycle_enabled
             ]);
-
             // final decision
             if ($mustOff) {
                 Log::info('Employee requires day off assignment', ['employee_id' => $emp->id]);
-
                 $assigned = $this->assignOffForEmployee($emp, $targetDate, $nextCycleCount);
                 if ($assigned) {
                     $summary['assigned'][] = $emp->id;
@@ -130,6 +103,42 @@ class DayOffPlannerService
                 }
             }
         }
+        if (empty($departmentShifts)) {
+            return [];
+        }
+
+        // STEP 1: Build required staff map once
+        $departmentTotalRequiredStaff = [];
+        foreach ($departmentShifts as $deptShift) {
+            $deptId = $deptShift['department_id'];
+            $totalRequired = 0;
+            foreach ($deptShift['shifts'] as $shift) {
+                $totalRequired += $shift['required_staff'];
+            }
+            $departmentTotalRequiredStaff[$deptId] = $totalRequired;
+        }
+
+        // STEP 2: Build available staff per department once
+        $departmentIds = array_keys($departmentTotalRequiredStaff);
+        $availableStaffMap = $this->getAvailableStaffCountByDepartment($airportId, $targetDate, $departmentIds);
+
+        // STEP 3: Get employees
+        $shiftEmployees = Employee::with('offDays')->where('airport_id', $airportId)
+            ->when($departmentId, fn($q) => $q->where('department_id', $departmentId))
+            ->where('is_active', 1)
+            ->whereIn('department_id', $departmentIds)
+            ->get();
+
+        // STEP 4: Process employees one by one
+        foreach ($shiftEmployees as $emp) {
+            $this->processShiftEmployee(
+                $emp,
+                $targetDate,
+                $departmentTotalRequiredStaff,
+                $availableStaffMap,
+                $summary
+            );
+        }
 
         Log::info('DayOffPlannerService completed', [
             'total_employees' => $employees->count(),
@@ -145,6 +154,246 @@ class DayOffPlannerService
 
         return $summary;
     }
+
+    protected function processShiftEmployee($employee, Carbon $date, &$requiredStaffMap, &$availableStaffMap, &$summary)
+    {
+        $deptId = $employee->department_id;
+
+        Log::debug('Processing shift employee', [
+            'employee_id'   => $employee->id,
+            'department_id' => $deptId
+        ]);
+
+        // Ensure availability row exists
+        $this->ensureAvailabilityRow($employee->id, $employee->airport_id, $deptId, $date);
+
+        $streak = $this->computeConsecutiveWorkStreak($employee->id, $date->copy()->subDay());
+
+        // ✅ Rule 1: mandatory off if streak exceeded
+        if ($streak >= $this->settings->max_work_days) {
+            $this->assignMandatoryOffForShiftEmployee($employee, $date);
+            $summary['mandatory_off'][] = $employee->id;
+            return;
+        }
+
+        // ✅ Rule 2: check department requirement vs available
+        $required  = $requiredStaffMap[$deptId]  ?? 0;
+        $available = $availableStaffMap[$deptId] ?? 0;
+
+        if ($available > $required) {
+            // This block determines if the current shift employee should be assigned an optional (balancing) day off based on their priority.
+            // 1. Calculate the employee's priority score for a day off.
+            $priorityScore = $this->calculatePriorityScore($employee, $date);
+
+            // 2. Get a list of all eligible employees for an optional day off, sorted by priority.
+            $eligibleEmployees = $this->getEligibleEmployeesByPriority($employee->airport_id, $employee->department_id, $date);
+
+            // 3. Find the current employee's rank in the priority list.
+            $employeeRank = $eligibleEmployees->search(function ($employeeId) use ($employee) {
+                return $employeeId === $employee->id;
+            });
+            // 4. If the employee is within the top N (where N = available staff above requirement), assign them an optional day off.
+            if ($employeeRank !== false && $employeeRank < $available) {
+                Log::info('Assigning optional day off - high priority employee', [
+                    'employee_id' => $employee->id,
+                    'priority_rank' => $employeeRank,
+                    'excess_staff' => $required,
+                    'priority_score' => $priorityScore
+                ]);
+
+                return $this->persistSingleOffDay($employee, $date, 'balancing');
+            }
+            else {
+                // No preferred off today → keep them working
+                $summary['working'][] = $employee->id;
+                $requiredStaffMap[$deptId]--;
+                $availableStaffMap[$deptId]--;
+            }
+        } else {
+            // Keep working
+            $summary['working'][] = $employee->id;
+            $requiredStaffMap[$deptId]--;  // reduce requirement slot
+            $availableStaffMap[$deptId]--; // reduce available pool
+        }
+    }
+
+    // protected function assignShiftOptionalDayOff($employee, Carbon $date, $departmentShifts): bool
+    // {
+    //     // 1. Check minimum work days requirement
+    //     $streak = $this->computeConsecutiveWorkStreak($employee->id, $date->copy()->subDay());
+    //     if ($streak < $this->settings->min_work_days) {
+    //         Log::debug('Cannot assign optional off - minimum work days not met', [
+    //             'employee_id' => $employee->id,
+    //             'streak' => $streak,
+    //             'min_work_days' => $this->settings->min_work_days
+    //         ]);
+    //         return false;
+    //     }
+
+    //     // Calculate total required staff department-wise
+    //     $requiredStaffMap = [];
+    //     foreach ($departmentShifts as $deptShift) {
+    //         $deptId = $deptShift['department_id'];
+    //         $totalRequired = 0;
+    //         foreach ($deptShift['shifts'] as $shift) {
+    //             $totalRequired += $shift['required_staff'];
+    //         }
+    //         $requiredStaffMap[$deptId] = $totalRequired;
+    //     }
+    //     $departmentIds = array_keys($requiredStaffMap);
+
+    //     $availableStaffMap = $this->getAvailableStaffCountByDepartment($employee->airport_id, $date, $departmentIds);
+    //     foreach ($requiredStaffMap as $deptId => $required) {
+    //         $available = $availableStaffMap[$deptId] ?? 0;
+
+    //         Log::info("Dept {$deptId}: Required = {$required}, Available = {$available}");
+
+    //         if ($available <= $required) {
+    //             // ✅ All available staff will keep working (no extra offs needed)
+    //             Log::info("Dept {$deptId}: Keep all {$available} staff working, none forced off.");
+    //         } else {
+    //             // ✅ Department has extra staff
+    //             $extra = $available - $required;
+    //             Log::info("Dept {$deptId}: {$extra} staff must be assigned day off.");
+
+    //             // Here you can actually pick which employees to off
+    //             $employees = Employee::where('airport_id', $airportId)
+    //                 ->where('department_id', $deptId)
+    //                 ->where('is_active', 1)
+    //                 ->get();
+
+    //             // Example: simple first-come-first-serve day off
+    //             $toOff = $employees->take($extra); // pick extra staff
+    //             foreach ($toOff as $emp) {
+    //                 $this->assignMandatoryOffForShiftEmployee($emp, $date);
+    //                 $summary['assigned'][] = $emp->id;
+    //             }
+    //         }
+    //     }
+
+    //     // 2. Calculate staff availability
+    //     $requiredStaff = $this->getRequiredStaff($employee->airport_id, $employee->department_id, $date);
+
+    //     $totalStaff = Employee::where('airport_id', $employee->airport_id)
+    //         ->where('is_active', 1)
+    //         ->count();
+
+    //     $unavailableStaff = EmployeeAvailability::where('airport_id', $employee->airport_id)
+    //         ->whereDate('date', $date->toDateString())
+    //         ->whereIn('status', ['off', 'leave', 'holiday'])
+    //         ->count();
+
+    //     $availableStaff = $totalStaff - $unavailableStaff;
+    //     $excessStaff = $availableStaff - $requiredStaff;
+    //     $excessStaff = $excessStaff - 2;
+    //     Log::debug('Staff calculation for optional off', [
+    //         'employee_id' => $employee->id,
+    //         'total_staff' => $totalStaff,
+    //         'unavailable_staff' => $unavailableStaff,
+    //         'available_staff' => $availableStaff,
+    //         'required_staff' => $requiredStaff,
+    //         'excess_staff' => $excessStaff
+    //     ]);
+
+    //     // 3. Check if we have enough excess staff
+    //     if ($excessStaff <= 0) {
+    //         Log::debug('No excess staff for optional off', ['employee_id' => $employee->id]);
+    //         return false;
+    //     }
+    //     // 4. Calculate priority score for this employee
+    //     $priorityScore = $this->calculatePriorityScore($employee, $date);
+    //     Log::debug('Priority score calculated', [
+    //         'employee_id' => $employee->id,
+    //         'priority_score' => $priorityScore,
+    //         'date' => $date->toDateString()
+    //     ]);
+    //     // 5. Get all employees sorted by priority for this date
+    //     $eligibleEmployees = $this->getEligibleEmployeesByPriority($employee->airport_id, $employee->department_id, $date);
+    //     // 6. Find this employee's rank in priority list
+    //     $employeeRank = $eligibleEmployees->search(function ($employeeId) use ($employee) {
+    //         return $employeeId === $employee->id;
+    //     });
+    //     Log::debug('Employee priority ranking', [
+    //         'employee_id' => $employee->id,
+    //         'employee_rank' => $employeeRank,
+    //         'total_eligible' => $eligibleEmployees->count(),
+    //         'excess_staff' => $excessStaff
+    //     ]);
+    //     // 7. Only assign if employee is in top N by priority (N = excess staff)
+    //     if ($employeeRank !== false && $employeeRank < $excessStaff) {
+    //         Log::info('Assigning optional day off - high priority employee', [
+    //             'employee_id' => $employee->id,
+    //             'priority_rank' => $employeeRank,
+    //             'excess_staff' => $excessStaff,
+    //             'priority_score' => $priorityScore
+    //         ]);
+
+    //         return $this->persistSingleOffDay($employee, $date, 'balancing');
+    //     }
+
+    //     Log::debug('Employee not in priority range for optional off', [
+    //         'employee_id' => $employee->id,
+    //         'priority_rank' => $employeeRank,
+    //         'excess_staff' => $excessStaff
+    //     ]);
+
+    //     return false;
+    // }
+    protected function assignMandatoryOffForShiftEmployee($employee, Carbon $date): bool
+    {
+        Log::info('Assigning mandatory off day for shift employee', [
+            'employee_id' => $employee->id,
+            'date' => $date->toDateString(),
+            'reason' => 'exceeded_max_work_days'
+        ]);
+        try {
+            $employeeCycle = $this->ShiftEmployeeWeekCycle($employee->id);
+            // Use cycle week 1 for shift employees (single day off)
+            $cycleWeek = $employeeCycle;
+            $this->upsertOffRow($employee, $date, 'must_off_shift', $cycleWeek, false);
+            Log::info('Mandatory off day assigned successfully for shift employee', ['employee_id' => $employee->id, 'date' => $date->toDateString(), 'cycle_week' => $cycleWeek]);
+            return true;
+        } catch (\Exception $e) {
+            Log::error("Failed to assign mandatory off for shift employee: " . $e->getMessage(), ['employee_id' => $employee->id, 'date' => $date->toDateString(), 'exception' => $e->getTraceAsString()]);
+            return false;
+        }
+    }
+
+    public function ShiftEmployeeWeekCycle($employeeId)
+    {
+        $lastTwoOffs = EmployeeAvailability::where('employee_id', $employeeId)
+            ->where('status', 'off')
+            ->whereNotNull('cycle_week')
+            ->orderBy('date', 'desc')
+            ->take(2)
+            ->get();
+
+        $cycleWeek = 1;
+
+        if ($lastTwoOffs->count() === 0) {
+            $cycleWeek = 1;
+        } elseif ($lastTwoOffs->count() === 1) {
+            $lastCycle = $lastTwoOffs[0]->cycle_week;
+            if ($lastCycle === 1) {
+                $cycleWeek = 2;
+            } else {
+                $cycleWeek = 2;
+            }
+        } elseif ($lastTwoOffs->count() === 2) {
+            $lastCycle = $lastTwoOffs[0]->cycle_week;
+            $secondLastCycle = $lastTwoOffs[1]->cycle_week;
+            if ($lastCycle === 2 && $secondLastCycle === 2) {
+                $cycleWeek = 1;
+            } elseif ($lastCycle === 1 && $secondLastCycle === 2) {
+                $cycleWeek = 2;
+            } elseif ($lastCycle === 2 && $secondLastCycle === 1) {
+                $cycleWeek = 2;
+            }
+        }
+        return $cycleWeek;
+    }
+
+
     protected function assignOffForEmployee($employee, Carbon $startDate, int $offCount): bool
     {
         Log::info('Assigning mandatory off day for exceeded work limit', [
@@ -177,7 +426,7 @@ class DayOffPlannerService
             'min_work_days' => $this->settings->min_work_days,
             'max_work_days' => $this->settings->max_work_days
         ]);
-    
+
         // FIRST: Must meet minimum work days requirement
         if ($streak < $this->settings->min_work_days) {
             Log::debug('Cannot assign off - minimum work days not met', [
@@ -187,7 +436,7 @@ class DayOffPlannerService
             ]);
             return false;
         }
-    
+
         // SECOND: If streak exceeds max work days, must assign off (SAFETY REQUIREMENT)
         if ($streak >= $this->settings->max_work_days) {
             Log::debug('Must assign off - exceeded max work days', [
@@ -197,15 +446,15 @@ class DayOffPlannerService
             ]);
             return true;
         }
-    
+
         // THIRD: For balancing, check if we have excess staff first
         $hasExcessStaff = $this->hasExcessStaff($employeeId, $targetDate);
-        
+
         if ($streak >= $this->settings->min_work_days && $hasExcessStaff) {
             // Check if this employee has had recent off days
             $recentOffCount = $this->getRecentOffDayCount($employeeId, $targetDate);
             $totalWorkDays = $this->getTotalWorkDaysThisMonth($employeeId, $targetDate);
-    
+
             Log::debug('Eligible for optional off - met minimum work days with excess staff', [
                 'employee_id' => $employeeId,
                 'streak' => $streak,
@@ -214,7 +463,7 @@ class DayOffPlannerService
                 'total_work_days_this_month' => $totalWorkDays,
                 'has_excess_staff' => $hasExcessStaff
             ]);
-    
+
             // Only assign for balancing if we have excess staff AND employee has been working consistently
             if ($recentOffCount < 2 && $totalWorkDays > 10 && $hasExcessStaff) {
                 Log::debug('Should assign off - working consistently with excess staff available', [
@@ -226,7 +475,7 @@ class DayOffPlannerService
                 return true;
             }
         }
-    
+
         Log::debug('No need to assign off yet', [
             'employee_id' => $employeeId,
             'streak' => $streak,
@@ -241,23 +490,26 @@ class DayOffPlannerService
         if (!$employee) {
             return false;
         }
-    
+        $shiftDepartments = $this->getShiftDepartments($employee->airport_id);
+
         $requiredStaff = $this->getRequiredStaff($employee->airport_id, $employee->department_id, $date);
         $totalStaff = Employee::where('airport_id', $employee->airport_id)
+            ->whereNotIn('department_id', $shiftDepartments)
             ->where('is_active', 1)
             ->count();
-    
+
         $unavailableStaff = EmployeeAvailability::where('airport_id', $employee->airport_id)
             ->whereDate('date', $date->toDateString())
             ->whereIn('status', ['off', 'leave', 'holiday'])
+            ->whereNotIn('department_id', $shiftDepartments)
             ->count();
-    
+
         $availableStaff = $totalStaff - $unavailableStaff;
         $excessStaff = $availableStaff - $requiredStaff;
-    
+
         // We need at least 2 excess staff to consider optional offs
         $hasExcess = $excessStaff >= 2;
-    
+
         Log::debug('Excess staff check', [
             'employee_id' => $employeeId,
             'required_staff' => $requiredStaff,
@@ -265,7 +517,7 @@ class DayOffPlannerService
             'excess_staff' => $excessStaff,
             'has_excess_staff' => $hasExcess
         ]);
-    
+
         return $hasExcess;
     }
     protected function getRecentOffDayCount(int $employeeId, Carbon $date): int
@@ -294,12 +546,16 @@ class DayOffPlannerService
     protected function getAvailableStaffCount(int $airportId, ?int $departmentId, Carbon $date): int
     {
         // Count employees who are NOT scheduled off/leave/holiday
+        $shiftDepartments = $this->getShiftDepartments($airportId);
+
         $totalStaff = Employee::where('airport_id', $airportId)
+            ->whereNotIn('department_id', $shiftDepartments)
             ->where('is_active', 1)
             ->count();
         $unavailableStaff = EmployeeAvailability::where('airport_id', $airportId)
             ->whereDate('date', $date->toDateString())
             ->whereIn('status', ['off', 'leave', 'holiday'])
+            ->whereNotIn('department_id', $shiftDepartments)
             ->count();
         $availableStaff = $totalStaff - $unavailableStaff;
         Log::debug('Available staff calculation', [
@@ -309,6 +565,37 @@ class DayOffPlannerService
         ]);
 
         return $availableStaff;
+    }
+    protected function getAvailableStaffCountByDepartment($airportId, Carbon $date, array $shiftDepartments): array
+    {
+        $availableStaffMap = [];
+        foreach ($shiftDepartments as $deptId) {
+            // Total active staff in this department
+            $totalStaff = Employee::where('airport_id', $airportId)
+                ->where('department_id', $deptId)
+                ->where('is_active', 1)
+                ->count();
+
+            // Staff unavailable (off/leave/holiday) in this department
+            $unavailableStaff = EmployeeAvailability::where('airport_id', $airportId)
+                ->where('department_id', $deptId)
+                ->whereDate('date', $date->toDateString())
+                ->whereIn('status', ['off', 'leave', 'holiday'])
+                ->count();
+
+            $availableStaff = $totalStaff - $unavailableStaff;
+
+            $availableStaffMap[$deptId] = $availableStaff;
+
+            Log::debug('Available staff calculation (by dept)', [
+                'department_id'    => $deptId,
+                'total_staff'      => $totalStaff,
+                'unavailable_staff' => $unavailableStaff,
+                'available_staff'  => $availableStaff
+            ]);
+        }
+
+        return $availableStaffMap;
     }
     protected function needsWeekendOff(int $employeeId, Carbon $date): bool
     {
@@ -343,16 +630,15 @@ class DayOffPlannerService
                 ->orderBy('date', 'desc')
                 ->take(2)
                 ->get();
-    
+
             $cycleWeek = 1; // Default to cycle 1
-            
+
             if ($lastTwoOffs->count() === 0) {
                 // No off days yet - start with cycle 1
                 $cycleWeek = 1;
-            } 
-            elseif ($lastTwoOffs->count() === 1) {
+            } elseif ($lastTwoOffs->count() === 1) {
                 $lastCycle = $lastTwoOffs[0]->cycle_week;
-                
+
                 if ($lastCycle === 1) {
                     // Last was cycle 1 - now start cycle 2
                     $cycleWeek = 2;
@@ -360,25 +646,22 @@ class DayOffPlannerService
                     // Last was cycle 2 but only one record - this should be the second off day of cycle 2
                     $cycleWeek = 2;
                 }
-            }
-            elseif ($lastTwoOffs->count() === 2) {
+            } elseif ($lastTwoOffs->count() === 2) {
                 $lastCycle = $lastTwoOffs[0]->cycle_week;
                 $secondLastCycle = $lastTwoOffs[1]->cycle_week;
-                
+
                 if ($lastCycle === 2 && $secondLastCycle === 2) {
                     // Completed cycle 2 (two consecutive 2's) - now start cycle 1
                     $cycleWeek = 1;
-                }
-                elseif ($lastCycle === 1 && $secondLastCycle === 2) {
+                } elseif ($lastCycle === 1 && $secondLastCycle === 2) {
                     // Currently in cycle 1 - continue with cycle 1
-                    $cycleWeek = 1;
-                }
-                elseif ($lastCycle === 2 && $secondLastCycle === 1) {
+                    $cycleWeek = 2;
+                } elseif ($lastCycle === 2 && $secondLastCycle === 1) {
                     // This should not happen - cycle 2 after cycle 1? Continue with cycle 2
                     $cycleWeek = 2;
                 }
             }
-    
+
             Log::debug('Persisting off day with cycle assignment', [
                 'employee_id' => $employee->id,
                 'date' => $date->toDateString(),
@@ -388,7 +671,7 @@ class DayOffPlannerService
                 'last_cycles' => $lastTwoOffs->pluck('cycle_week')->toArray()
             ]);
             $this->upsertOffRow($employee, $date, $reason, $cycleWeek, false);
-    
+
             Log::info('Single off day persisted successfully', [
                 'employee_id' => $employee->id,
                 'date' => $date->toDateString(),
@@ -488,12 +771,12 @@ class DayOffPlannerService
                 ->first();
 
             if (!$row) {
-                    // reset
-                    Log::debug('No availability row found, breaking streak (streak_consider_leave=false)', [
-                        'employee_id' => $employeeId,
-                        'date' => $date->toDateString()
-                    ]);
-                    break;
+                // reset
+                Log::debug('No availability row found, breaking streak (streak_consider_leave=false)', [
+                    'employee_id' => $employeeId,
+                    'date' => $date->toDateString()
+                ]);
+                break;
             }
 
             switch ($row->status) {
@@ -535,15 +818,14 @@ class DayOffPlannerService
                     ]);
                     break;
                 default:
-                        // reset / break
-                        Log::debug('Leave/NA day found, breaking streak', [
-                            'employee_id' => $employeeId,
-                            'date' => $date->toDateString(),
-                            'status' => $row->status,
-                            'final_streak' => $streak
-                        ]);
-                        return $streak;
-                    
+                    // reset / break
+                    Log::debug('Leave/NA day found, breaking streak', [
+                        'employee_id' => $employeeId,
+                        'date' => $date->toDateString(),
+                        'status' => $row->status,
+                        'final_streak' => $streak
+                    ]);
+                    return $streak;
             }
         }
 
@@ -553,6 +835,45 @@ class DayOffPlannerService
         ]);
         return $streak;
     }
+    // protected function nextCycleCountForEmployee($employeeId)
+    // {
+    //     // Get last 2 weekcycles for this employee
+    //     $lastCycles = EmployeeAvailability::where('employee_id', $employeeId)
+    //         ->orderByDesc('id')
+    //         ->whereIn('status', 'off')
+    //         ->limit(2)
+    //         ->pluck('cycle_week')
+    //         ->toArray();
+
+    //     if (empty($lastCycles)) {
+    //         return 1; // No data → start with 1
+    //     }
+
+    //     // Only one record
+    //     if (count($lastCycles) === 1) {
+    //         return $lastCycles[0] == 1 ? 2 : 1;
+    //     }
+
+    //     // Two records → check patterns
+    //     [$last, $secondLast] = $lastCycles; // note: order is [latest, previous]
+
+    //     if ($last == 1 && $secondLast == 2) {
+    //         return 2;
+    //     }
+
+    //     if ($last == 2 && $secondLast == 2) {
+    //         return 1;
+    //     }
+
+    //     if ($last == 2 && $secondLast == 1) {
+    //         return 2;
+    //     }
+
+    //     // Default fallback
+    //     return 1;
+    // }
+
+
     protected function nextCycleCountForEmployee(int $employeeId): int
     {
         Log::debug('Determining next cycle count', ['employee_id' => $employeeId]);
@@ -693,7 +1014,7 @@ class DayOffPlannerService
 
             return $this->persistSingleOffDay($employee, $date, 'balancing');
         }
-       
+
         Log::debug('Employee not in priority range for optional off', [
             'employee_id' => $employee->id,
             'priority_rank' => $employeeRank,
@@ -955,7 +1276,7 @@ class DayOffPlannerService
         // If employee has accumulated 3 or more cycle points this month, they've had enough
         // (1+2 cycle or multiple 1 cycles)
         $hasEnough = $totalCyclePoints >= 5;
-// dd($totalCyclePoints);
+        // dd($totalCyclePoints);
         Log::debug('Required offs completion check', [
             'employee_id' => $employeeId,
             'total_cycle_points' => $totalCyclePoints,
@@ -1053,7 +1374,6 @@ class DayOffPlannerService
             ->when($departmentId, fn($q) => $q->where('department_id', $departmentId))
             ->where('is_active', 1)
             ->get();
-
         // Calculate priority score for each employee
         $employeesWithScores = $employees->map(function ($employee) use ($date) {
             $score = $this->calculatePriorityScore($employee, $date);
@@ -1270,5 +1590,43 @@ class DayOffPlannerService
             'date' => $date->toDateString(),
             'cycle_week' => $cycleWeek
         ]);
+    }
+
+    protected function getShiftDepartments($airport_id): array
+    {
+        try {
+            // Get roster settings from your settings model or configuration
+            $rosterSettings = RosterSetting::where('airport_id', $airport_id)->first() ?? null;
+
+            if (!$rosterSettings || !isset($rosterSettings['shift_department'])) {
+                Log::warning('No shift departments configured in roster settings');
+                return [];
+            }
+
+            $shiftDepartments = $rosterSettings['shift_department'];
+
+            // Ensure it's an array and convert to integers
+            if (is_string($shiftDepartments)) {
+                $shiftDepartments = json_decode($shiftDepartments, true) ?? [];
+            }
+
+            if (!is_array($shiftDepartments)) {
+                Log::warning('Invalid shift departments format', [
+                    'shift_departments' => $shiftDepartments
+                ]);
+                return [];
+            }
+
+            $shiftDepartments = array_map('intval', $shiftDepartments);
+
+            Log::debug('Shift departments retrieved', [
+                'shift_departments' => $shiftDepartments
+            ]);
+
+            return $shiftDepartments;
+        } catch (\Exception $e) {
+            Log::error('Error retrieving shift departments: ' . $e->getMessage());
+            return [];
+        }
     }
 }
