@@ -411,7 +411,7 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department,$airportname);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
                             }
@@ -471,7 +471,7 @@ class StaffWatchController extends Controller
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
-                                        {$department}
+                                        {$airportname}-{$department}
                                         <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
                                 </div>"
@@ -612,12 +612,12 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
+    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport= null)
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
         } else if ($displayStdSta && $department) {
-            $display = "<span>{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}";
+            $display = "<span>{$airport}-{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}";
         } elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
         } else {
@@ -747,7 +747,7 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '')
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '' , $airport = '')
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
@@ -767,7 +767,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$department}</span>
+                                <span class='ms-1'>{$airport}-{$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -803,7 +803,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$department}</span>
+                                <span class='ms-1'>{$airport}-{$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -2172,7 +2172,8 @@ class StaffWatchController extends Controller
                     $display  = $this->sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0, $is_break ?? 0, $is_travel ?? 0, $is_info ?? 0, $total_time ?? 0, $total_gap ?? 0, $total_working_Hours ?? 0, $infoData, $staff_sequence, $grace, $is_training ?? 0);
                 } elseif ($shift_type) {
                     $department = $employee?->department?->abbr ? $employee?->department?->abbr : null;
-                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department);
+                    $employeeAirport = $employee?->airport?->iata_code ? $employee?->airport?->iata_code : null;
+                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department,$employeeAirport);
                     $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
@@ -2331,6 +2332,7 @@ class StaffWatchController extends Controller
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $department = $employee->department->abbr ?? '';
+            $employeeAirport = $employee->airport->iata_code ?? '';
             $is_unassigned  = true;
             $employeeId = $employee->id;
             $roster_services = StaffSequence::where('is_active', 1)
@@ -2410,7 +2412,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$employeeAirport}-{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }

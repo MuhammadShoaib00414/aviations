@@ -100,6 +100,7 @@ class EmployeeAvailabilityService
 
     private function notAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id, $startDate, $airport_id, $department)
     {
+        $airport = $employee?->airport?->iata_code ?? "";
         return [
             'start_date' => [
                 (string)$na_start->year,
@@ -129,7 +130,7 @@ class EmployeeAvailabilityService
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                 data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
-                    {$department}
+                    {$airport}-{$department}
                     <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                 </div>
             </div>"
@@ -143,6 +144,7 @@ class EmployeeAvailabilityService
         // $is_unassigned = true;
         $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
         $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
+        $airport = $employee?->airport?->iata_code ?? "";
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
 
@@ -194,7 +196,7 @@ class EmployeeAvailabilityService
                                         data-employee='1'
                                         onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
-                                            {$department}
+                                            {$airport}-{$department}
                                             <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
                                     </div>"
@@ -221,6 +223,7 @@ class EmployeeAvailabilityService
         $jsonData = [];
 
         $period = CarbonPeriod::create($startDate, $endDate);
+        $airport = $employee?->airport?->iata_code ?? "";
 
         foreach ($period as $date) {
             $availability = EmployeeAvailability::where('employee_id', $employee->id)
@@ -280,7 +283,7 @@ class EmployeeAvailabilityService
                                     data-rmks='-' data-airline=''
                                     class='row fw-flight-item context-menu-three' data-employee='1' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
-                                        {$department}
+                                        {$airport}-{$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
                                 </div>"
@@ -372,6 +375,7 @@ class EmployeeAvailabilityService
 
     private function staffWatchNotAvailableDataFormatting($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id,$department)
     {
+        $airport = $employee?->airport?->iata_code ?? "";
         return [
             'start_date' => [
                 (string)$na_start->year,
@@ -396,7 +400,7 @@ class EmployeeAvailabilityService
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                 data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
-                    {$department}
+                    {$airport}-{$department}
                     <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                 </div>
             </div>"
@@ -407,6 +411,8 @@ class EmployeeAvailabilityService
     public function staffWatchEmployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department)
     {
         $jsonData = [];
+        $airport = $employee?->airport?->iata_code ?? "";
+
         // $is_unassigned = true;
 
         foreach ($employee->approvedLeaves as $leave) {
@@ -454,7 +460,7 @@ class EmployeeAvailabilityService
                                         onclick='openModal(this)'
                                         data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            {$department}
+                                            {$airport}-{$department}
                                             <span class='staff_watch_box_center_100'>{$leaveTypeTitle}</span>
                                         </div>
                                     </div>"
@@ -469,6 +475,8 @@ class EmployeeAvailabilityService
     public function staffWatchEmployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id, $is_unassigned,$department)
     {
         $jsonData = [];
+        $airport = $employee?->airport?->iata_code ?? "";
+
         // $is_unassigned = true;
 
         $period = CarbonPeriod::create($startDate, $endDate);
@@ -513,7 +521,7 @@ class EmployeeAvailabilityService
                                     data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                                     data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
-                                        {$department}
+                                        {$airport}-{$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>
                                     </div>
                                 </div>"
