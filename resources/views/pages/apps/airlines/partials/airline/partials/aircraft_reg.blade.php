@@ -845,7 +845,7 @@
                                 <label class=" w-125px">Flexi Config
                                 </label>
                                 <div class="form-check form-switch ms-4">
-                                    <input class="form-check-input " id="f_flexi_config" type="checkbox"
+                                    <input class="form-check-input " id="flexi_config" type="checkbox"
                                         role="switch" id="flexSwitchCheckDefault">
                                 </div>
                             </div>

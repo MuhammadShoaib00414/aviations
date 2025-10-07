@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
 
     <style>
-    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-p_outbound_flight_id-results .select2-results__option--selected,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-up_outbound_flight_id-results .select2-results__option--selected{background:#90ee90}#all_flights1_filter,#arrival_all_filter,#departure_all_filter,#flightMessages_filter,#loader,.buttons-copy,.buttons-csv,.buttons-excel,.buttons-pdf,ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after{display:none}.ldm-body,.pnl-body{background-color:#fff9cf;min-height:100px;font-size:.8rem}#input_date{width:135px}.timeline-event.timeline-event-range.ui-widget.ui-state-default{min-width:auto!important}.timeline-event.timeline-event-range{border-radius:5px!important}.form-select{--bs-form-select-bg-img:none!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option{padding:.25rem .5rem!important}.select2-container--bootstrap5 .select2-selection__clear{right:.5rem!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after{right:.75rem!important}.user-label{font-size:.8rem!important;line-height:2px}.greenBtn,.lightBlueBtn,.redBtn,.yellowBtn{color:var(--bs-primary-inverse)!important;padding:2px 4px!important;border-radius:.2rem;font-size:.65rem!important}@media (min-width:992px){.w-lg-140px{width:138px}}.showAddFlightFields{display:flex!important}div#mergeFlightPopupModal .fade:not(.show){display:none!important;opacity:0}.cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}.mh-21px{max-height:21px!important}.lightBlueBtn{background:#075aaa!important}.redBtn{background:#eb2226!important}.greenBtn{background:#0caf55!important}.yellowBtn{background:#f0a00b!important}.custom-spinner,.dataTables_wrapper .dataTables_scrollHead{background-color:#fff}.dataTables_wrapper .dataTables_scrollHeadInner{width:100%!important}.dataTables_scrollBody thead{visibility:collapse}.fade,.tab-pane{transition:none!important}.text-white{color:#ffff!important}.dtfh-floatingparenthead{top:0!important}#tabgeneral td,.airlineDetailsTable td,.tableStandard td{padding:3px 11px!important}#flightMessagesTab_1 tr{height:35px!important}.row_fixed.fixed{position:fixed!important;top:0!important;left:160px!important;z-index:100!important}.flight_number_box_left,.flight_number_box_right{width:30%!important;display:flex;place-items:center}.airline-option span,.airport-option span,.custom-spinner,.custom-spinner-dark{display:inline-block}.flight_number_box_left{justify-content:flex-start}.flight_number_box_right{justify-content:flex-end}.flight_number_box_center{width:40%!important}.airline-option,.airport-option{font-size:11px;font-weight:400 !important}.airline-option span.airline-option-iata{width:20px}.airline-option span.airline-option-icao{width:27px}span.airport-option-iata{width:26px}#timeline_range{color:#1b5088}#timeline_range option{color:#000}.custom-spinner{width:5px;height:5px;border-radius:50%;margin-bottom:1px}.custom-spinner-dark{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid #075aaa;margin-right:2px;position:relative;margin-top:-1px}.flight_number_box_center{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}.flight_info_top{color:#fff;font-size:9px;font-weight:700}.flight_info_bottom{font-size:8px;font-weight:400}#loader{text-align:center;background:rgb(0 0 0 / 31%);position:fixed;z-index:100000;height:100vh;width:100%;top:0;backdrop-filter:blur(3px);left:0}.stLoader{width:85px;padding:17px;aspect-ratio:1;border-radius:50%;background:#3378b9;--_m:conic-gradient(#0000 10%, #000),linear-gradient(#000 0 0) content-box;-webkit-mask:var(--_m);mask:var(--_m);-webkit-mask-composite:source-out;mask-composite:subtract;animation:1s linear infinite l3;margin:auto;position:relative;top:50%}@keyframes l3{to{transform:rotate(1turn)}}
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-p_outbound_flight_id-results .select2-results__option--selected,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-up_outbound_flight_id-results .select2-results__option--selected{background:#90ee90}#all_flights1_filter,#arrival_all_filter,#departure_all_filter,#flightMessages_filter,#loader,.buttons-copy,.buttons-csv,.buttons-excel,.buttons-pdf,ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after{display:none}.ldm-body,.pnl-body{background-color:#fff9cf;min-height:100px;font-size:.8rem}#input_date{width:135px}.timeline-event.timeline-event-range.ui-widget.ui-state-default{min-width:auto!important}.timeline-event.timeline-event-range{border-radius:5px!important}.form-select{--bs-form-select-bg-img:none!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option{padding:.25rem .5rem!important}.select2-container--bootstrap5 .select2-selection__clear{right:.5rem!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after{right:.75rem!important}.user-label{font-size:.8rem!important;line-height:2px}.greenBtn,.lightBlueBtn,.redBtn,.yellowBtn{color:var(--bs-primary-inverse)!important;padding:2px 4px!important;border-radius:.2rem;font-size:.65rem!important}@media (min-width:992px){.w-lg-140px{width:138px}}.showAddFlightFields{display:flex!important}div#mergeFlightPopupModal .fade:not(.show){display:none!important;opacity:0}.cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}.mh-21px{max-height:21px!important}.lightBlueBtn{background:#075aaa!important}.redBtn{background:#eb2226!important}.greenBtn{background:#0caf55!important}.yellowBtn{background:#f0a00b!important}.custom-spinner,.dataTables_wrapper .dataTables_scrollHead{background-color:#fff}.dataTables_wrapper .dataTables_scrollHeadInner{width:100%!important}.dataTables_scrollBody thead{visibility:collapse}.fade,.tab-pane{transition:none!important}.text-white{color:#ffff!important}.dtfh-floatingparenthead{top:0!important}#tabgeneral td,.airlineDetailsTable td,.tableStandard td{padding:3px 11px!important}#flightMessagesTab_1 tr{height:35px!important}.row_fixed.fixed{position:fixed!important;top:0!important;left:160px!important;z-index:100!important}.flight_number_box_left,.flight_number_box_right{width:30%!important;display:flex;place-items:center}.airline-option span,.airport-option span,.custom-spinner,.custom-spinner-dark{display:inline-block}.flight_number_box_left{justify-content:flex-start}.flight_number_box_right{justify-content:flex-end}.flight_number_box_center{width:40%!important}.airline-option,.airport-option{font-size:11px;font-weight:400 !important}.airline-option span.airline-option-iata{width:20px}.airline-option span.airline-option-icao{width:27px}span.airport-option-iata{width:26px}#timeline_range{color:#1b5088}#timeline_range option{color:#000}.custom-spinner{width:5px;height:5px;border-radius:50%;margin-bottom:1px}.custom-spinner-dark{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid #075aaa;margin-right:2px;position:relative;margin-top:-1px}.flight_number_box_center{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}.flight_info_top{color:#fff;font-size:9px;font-weight:700}.flight_info_bottom{font-size:8px;font-weight:400}#loader{text-align:center;position:fixed;z-index:100000;height:100vh;width:100%;top:0;left:0}.stLoader{width:85px;padding:17px;aspect-ratio:1;border-radius:50%;background:#3378b9;--_m:conic-gradient(#0000 10%, #000),linear-gradient(#000 0 0) content-box;-webkit-mask:var(--_m);mask:var(--_m);-webkit-mask-composite:source-out;mask-composite:subtract;animation:1s linear infinite l3;margin:auto;position:relative;top:50%}@keyframes l3{to{transform:rotate(1turn)}}
 
     </style>
 
@@ -109,6 +109,16 @@
     .modal-dialog.modal-width-1000.modal-lg{max-width: 1000px !important;;margin:auto;margin-top:25px;}
     .w-72px{width: 72px;}
     .timezone-sb{width:80px;}
+
+    #flightDataApiResponsesModal .modal-dialog {
+      max-width: 800px; /* tum already use kar rahe ho */
+      margin: 1.75rem auto;
+    }
+
+    #flightDataApiResponsesModal .modal-body {
+      max-height: 75vh;   /* Limit modal height */
+      overflow-y: auto;   /* Enable scroll inside modal */
+    }
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -125,7 +135,7 @@
     </div>
 
     <!--  Remove Flight Modal Begin -->
-    <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="removeFlightModalMain" role="dialog"
         aria-modal="true">
         <div class="modal-dialog modal-lg w-lg-600px  " role="document">
             <div class="modal-content bg-light">
@@ -155,8 +165,8 @@
     <!--  Remove Flight Modal End -->
 
     <!-- Cancel Flight modal Begin -->
-    <div class="modal fade" id="cancelFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="cancelFlightModalMain" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document" style="width: 45%;">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -187,9 +197,8 @@
     <!-- Cancel Flight modal End -->
 
     <!-- Add new flight modal Begin -->
-    <div class="modal fade" id="addNewFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
-        <div class="modal-dialog modal-width-1000 modal-lg" role="document">
+    <div class="modal fade" id="addNewFlightModalMain" role="dialog"  style="z-index: 9999;">
+        <div class="modal-dialog modal-width-1000 modal-lg mobileModal" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -212,8 +221,8 @@
     <!-- Add new flight modal End -->
 
     <!-- Edit new flight modal Begin -->
-    <div class="modal fade" id="editFlightPopupFormModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="editFlightPopupFormModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -237,8 +246,8 @@
     <!-- Edit new flight modal End -->
 
     <!-- Merge flight modal Begin -->
-    <div class="modal fade" id="mergeFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="mergeFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -265,8 +274,8 @@
     <!-- Merge flight modal End -->
 
     <!-- Copy flight modal Begin -->
-    <div class="modal fade" id="copyFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="copyFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -322,8 +331,8 @@
     <!-- Copy flight modal End -->
 
     <!-- Paired Flight modal Begin -->
-    <div class="modal fade" id="pairedFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
-        aria-modal="true">
+    <div class="modal fade" id="pairedFlightPopupModal" role="dialog"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -348,7 +357,7 @@
     <!-- Paired Flight modal End -->
 
     @push('scripts')
-    
+
     <script>
         var currentAjaxRequests = [];
         function clearAjaxRequests() {
@@ -372,7 +381,7 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
-            
+
             $(".modal .modal-content").draggable({
                 handle: ".modal-header"
             });
@@ -1035,7 +1044,7 @@
                             initTimePicker();
 
                             let airline_id = selectors[0].airline_id;
-                            
+
                             //Airlines
                                 var mc_airline_id = $("#airline_id_main");
                                 mc_airline_id.empty();
@@ -1067,7 +1076,7 @@
                                 }
                             //Airlines
 
-                            //Airports 
+                            //Airports
                                 var mc_departure_airport_id_main = $("#departure_airport_id_main");
                                 mc_departure_airport_id_main.empty();
                                 mc_departure_airport_id_main.append(
@@ -1089,7 +1098,7 @@
 
                                     departure_airport_id_ms.append(
                                         $("<option>", { value: airport.id, text: optionText })
-                                    ); 
+                                    );
                                 });
 
                                 var mc_arrival_airport_id_main = $("#arrival_airport_id_main");
@@ -1116,7 +1125,7 @@
                                         $("<option>", { value: airport.id, text: optionText })
                                     );
                                 });
-                            //Airports 
+                            //Airports
 
                             //Flight Type
                                 var svc_type_main = $("#svc_type_main");
@@ -1676,16 +1685,16 @@
 
             $(document).on('submit','#manualCreatedFormMain',function(e){
                 e.preventDefault();
-                
+
 
                 let flag = true;
-                
+
                 let airline = $(this).find('select[name="airline_id_main"]').val();
                 if (!airline){
                     renderFlasher('error', 'Failed', "Airline ir required.");
                     flag = false;
                     return false;
-                } 
+                }
 
                 let flightNo = $(this).find('select[name="flight_number_id_main"]').val();
                 let timezone = $(this).find('select[name="timezone_mc"]').val();
@@ -1695,7 +1704,7 @@
                     let newFlightNo = $(this).find('input[name="flight_number_main"]').val();
                     let depAir   = $(this).find('select[name="departure_airport_id_main"]').val();
                     let arrAir   = $(this).find('select[name="arrival_airport_id_main"]').val();
-                    
+
                     if (!newFlightNo || !depAir || !arrAir) {
                         renderFlasher('error', 'Failed', "Either Flight Number OR New Flight Number, Departure & Arrival Airports are required.");
                         flag = false;
@@ -1706,7 +1715,7 @@
 
                 $(".mc-multiple-rows").each(function(rowIndex) {
                     let rowNum = rowIndex + 1; // row number (1-based)
-                    
+
                     let errorMsg = "";
 
                     let flight_datetime = $(this).find('input[name="flight_datetime_main[]"]').val();
@@ -1717,7 +1726,7 @@
                     if (!flight_datetime)  errorMsg += "Date, ";
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
-                    
+
                     if(errorMsg != ""){
                         renderFlasher('error', 'Failed', "Rwo# "+rowNum+" "+errorMsg+" is required.");
                         flag = false;
@@ -1806,7 +1815,7 @@
                     $("#error_flight_number_id_main").text("");
                 }
 
-                let flight_datetime = $("input[name='flight_datetime_main[]']").map(function(){ 
+                let flight_datetime = $("input[name='flight_datetime_main[]']").map(function(){
                     return $(this).val();
                 }).get();
 
@@ -1870,7 +1879,7 @@
                         }
                     });
                 } --}}
-                
+
             });
 
             //Manual flight date multiple
@@ -1885,7 +1894,7 @@
                             ❌
                         </a>
                     </div>`;
-                
+
                 $("#flight_datetime_main").closest(".d-flex").parent().append(newInput);
 
                 $('.dmyDatepicker').datetimepicker({
@@ -1933,7 +1942,7 @@
 
                                 self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val(response.scheduled_departure_time)
                                 self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val(response.scheduled_arrival_time)
-                                
+
                                 if(response.aircraft_type_id > 0){
                                     self.closest(".mc-multiple-rows")
                                         .find('select[name="aircraft_type_id_main[]"]')
@@ -1959,7 +1968,7 @@
 
                                 self.closest(".mc-multiple-rows").find('input[name="std_main[]"]').val("")
                                 self.closest(".mc-multiple-rows").find('input[name="sta_main[]"]').val("")
-                                
+
                                 self.closest(".mc-multiple-rows")
                                     .find('select[name="aircraft_type_id_main[]"]')
                                     .val("")
@@ -1970,7 +1979,7 @@
                                     .val("")
                                     .trigger("change");
                             }
-                            
+
                             $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                             $(".manualCreatedMainSubmitBtn").text('Submit');
                         },
@@ -2359,7 +2368,7 @@
                 let firstPeriodRow = $('.multiple-rows').first().find(".period");
                 setPeriodLable(firstPeriodRow);
                 renumberPeriods();
-                
+
 
                 initTimePicker();
             });
@@ -2373,13 +2382,13 @@
                 e.preventDefault();
 
                 let flag = true;
-                
+
                 let airline = $(this).find('select[name="airline_id_ms"]').val();
                 if (!airline){
                     renderFlasher('error', 'Failed', "Airline ir required.");
                     flag = false;
                     return false;
-                } 
+                }
 
                 let flightNo = $(this).find('select[name="flight_number_id_ms"]').val();
                 let timezone = $(this).find('select[name="timezone_ms"]').val();
@@ -2389,7 +2398,7 @@
                     let newFlightNo = $(this).find('input[name="flight_number_ms"]').val();
                     let depAir   = $(this).find('select[name="departure_airport_id_ms"]').val();
                     let arrAir   = $(this).find('select[name="arrival_airport_id_ms"]').val();
-                    
+
                     if (!newFlightNo || !depAir || !arrAir) {
                         renderFlasher('error', 'Failed', "Either Flight Number OR New Flight Number, Departure & Arrival Airports are required.");
                         flag = false;
@@ -2397,10 +2406,10 @@
                         return false;
                     }
                 }
-                
+
                 $(".multiple-rows").each(function(rowIndex) {
                     let rowNum = rowIndex + 1; // row number (1-based)
-                    
+
                     let errorMsg = "";
 
                     let from = $(this).find('input[name="from_ms[]"]').val();
@@ -2410,7 +2419,7 @@
 
                     if (!from)  errorMsg += "Start Date, ";
                     if (!to)    errorMsg += "End Date, ";
-                    
+
                     let period = $(this).find('select.period').val();
                     if (!period || period.length === 0) {
                         errorMsg += "Days, ";
@@ -2418,7 +2427,7 @@
 
                     if (!std)   errorMsg += "STD, ";
                     if (!sta)   errorMsg += "STA, ";
-                    
+
                     if(errorMsg != ""){
                         "Row " + rowNum + ": Either Flight Number OR both Departure & Arrival Airports are required"
                         renderFlasher('error', 'Failed', "Schedule# "+rowNum+" "+errorMsg+" is required.");

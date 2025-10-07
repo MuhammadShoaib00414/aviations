@@ -98,7 +98,9 @@ class StaffController extends Controller
             $departments = Department::get()->pluck('abbr', 'id');
         } else {
             $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user', 'gender'])->get();
-            $airports = Airport::where('handling_airport', 1)->whereIn('id', $AuthEmployeeAirportIds)->pluck('iata_code', 'id');
+            $airports = Airport::where('handling_airport', 1)
+                ->orWhere('handling_airport', 2)
+                ->whereIn('id', $AuthEmployeeAirportIds)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         }
 
@@ -291,6 +293,7 @@ class StaffController extends Controller
         });
 
         //   return response()->json(['data' => $data]);
+//        dd($airports);
 
         return view('pages.apps.hr-module.staff-list.index', compact('employees', 'airports', 'departments', 'data'));
         // } else {
@@ -743,12 +746,12 @@ class StaffController extends Controller
                     }
 
                     if (auth()->user()->can('Staff By Department Delete')) {
-                        $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-            " . csrf_field() . method_field('DELETE') . "
-            <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                data-form-id='{$employee->id}' title='Delete'>Delete</button>
-        </form>";
+                        $actionButtons .= "
+                            <button type='button'
+                                class='bs-pass-para staffDelBtn  deleteBtn text-white rounded-end w-50px text-center'
+                                data-id='{$employee->id}'>
+                                  Delete
+                            </button>";
                     }
                     $actionButtons .= "</div>";
                     $EditPermission = auth()->user()->can('Staff By Department Edit');
@@ -3822,16 +3825,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeFirstPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeFirstPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeFirstPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeFirstPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeFirstPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3845,16 +3852,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeSecondPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeSecondPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeSecondPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeSecondPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeSecondPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 
@@ -3869,16 +3880,20 @@ class StaffController extends Controller
             ->unique(function ($item) {
                 return $item->airline_id . '-' . $item->airport_id;
             })
-            ->mapWithKeys(function ($item) {
-                return [$item->airport_id => $item->airline_id];
+            ->map(function ($item) {
+                return [
+                    'airline_id' => $item->airline_id,
+                    'airport_id' => $item->airport_id
+                ];
             })
+            ->pluck('airport_id', 'airline_id')
             ->toArray();
 
         $employeeThirdPriorityAirlineAirport = StaffAirport::with('employee', 'airport', 'airline')
             ->whereIn('airline_id', $AuthEmployeeAirlineIds)
             ->whereIn('airport_id', $AuthEmployeeAirportIds)
-            ->whereIn('airport_id', array_keys($employeeThirdPriorityAirlineAndAirportIds))
-            ->whereIn('airline_id', array_values($employeeThirdPriorityAirlineAndAirportIds))
+            ->whereIn('airport_id',  array_values($employeeThirdPriorityAirlineAndAirportIds))
+            ->whereIn('airline_id', array_keys($employeeThirdPriorityAirlineAndAirportIds))
             ->where('employee_id', $employee->id)
             ->get();
 

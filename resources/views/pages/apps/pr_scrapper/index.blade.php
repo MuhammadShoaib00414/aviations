@@ -12,13 +12,11 @@
 
             #loader {
                 text-align: center;
-                background: rgb(0 0 0 / 31%);
                 position: fixed;
                 z-index: 100000;
                 height: 100vh;
                 width: 100%;
                 top: 0px;
-                backdrop-filter: blur(3px);
                 left: 0;
                 display: none;
             }
@@ -153,7 +151,7 @@
                         <label class="mb-0  ms-2" for="departure">Dep Airport</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="departure" name="departure">
-                                {{-- 
+                                {{--
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
@@ -171,7 +169,7 @@
                         <label class="mb-0 ms-2" for="arrival">Arr Airport</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input airport rounded" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="arrival" name="arrival">
-                            {{-- 
+                            {{--
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
@@ -251,7 +249,7 @@
                             </i>
                             Export
                         </button>
-                        
+
                         <div id="kt_datatable_export_menu"
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
@@ -292,7 +290,7 @@
         </div>
     </div>
 
-  
+
     @push('scripts')
     	<script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
@@ -355,7 +353,7 @@
                     success: function(response) {
                         $('#loader').hide();
                         renderFlashMessage();
-                       
+
                     },
                     error: function(xhr, status, error) {
                         $('#loader').hide();
@@ -490,7 +488,7 @@
                         tableData[index].checked = isChecked;
                     }
                 });
-            }); 
+            });
 
             $(document).on('change', '.row-checkbox', function () {
     var index = $(this).data('index');

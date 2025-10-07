@@ -579,6 +579,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate');//->middleware('can:Single Flight Detail Edit');
             Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule');//->middleware('can:Single Flight Detail Create');
             Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule');//->middleware('can:Create Schedule Create');
+            Route::get('flight-schedule/history/{id}',[FlightScheduleController::class, 'flightScheduleHistory'])->name('occ.flightScheduleHistory');//->middleware('can:Flight Schedule History View');
             Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
             // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
             Route::get('/pts-report', [PtsReportController::class, 'index'])->name('occ.PTS-report');
