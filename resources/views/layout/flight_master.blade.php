@@ -120,6 +120,31 @@
         </div>
     </div>
     @stack('scripts')
+    <style>
+        /*For Modal*/
+            .modal {
+              position: absolute !important; /* Make modal scroll with page */
+            }
+
+            .modal-backdrop {
+              display: none !important;
+            }
+
+            body.modal-open {
+              overflow: auto !important; /* Allow background scroll */
+              padding-right: 0 !important; /* Force override */
+            }
+
+            .modal,
+            .modal-dialog {
+              overflow: visible !important;
+            }
+
+            .modal-content {
+              overflow: visible !important;
+            }
+        /*For Modal*/
+    </style>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script class="flasher-js">
         (function() {
@@ -173,6 +198,23 @@
         })();
     </script>
     <script>
+        //For Modal
+            $(document).on('show.bs.modal', '.modal', function () {
+                var scrollTop = $(window).scrollTop();
+                $(this).css('top', scrollTop + 50 + 'px');
+            });
+            $(document).on('hidden.bs.modal', function () {
+                if ($('.modal.show').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
+        //For Modal
+
+        /*$(document).on('show.bs.modal hide.bs.modal', function () {
+          document.body.style.setProperty('--bs-body-padding-right', '0px');
+          document.body.style.paddingRight = '0px';
+        });*/
+
         document.addEventListener('livewire:load', () => {
             Livewire.on('success', (message) => {
                 toastr.success(message);
@@ -210,55 +252,55 @@
             });
         });
         document.addEventListener('DOMContentLoaded', function () {
-  const scrollTopBtn  = document.getElementById('kt_scrolltop');
-  const scrollDownBtn = document.getElementById('kt_scrolldown');
-  const buttons = [scrollTopBtn, scrollDownBtn];
+          const scrollTopBtn  = document.getElementById('kt_scrolltop');
+          const scrollDownBtn = document.getElementById('kt_scrolldown');
+          const buttons = [scrollTopBtn, scrollDownBtn];
 
-  // The actual scroller for the page (works cross-browser)
-  const scroller = document.scrollingElement || document.documentElement;
+          // The actual scroller for the page (works cross-browser)
+          const scroller = document.scrollingElement || document.documentElement;
 
-  function setButtonsVisible(visible) {
-    const v = visible ? 'flex' : 'none';
-    buttons.forEach(b => { if (b) b.style.display = v; });
-  }
+          function setButtonsVisible(visible) {
+            const v = visible ? 'flex' : 'none';
+            buttons.forEach(b => { if (b) b.style.display = v; });
+          }
 
-  function isWindowScrollable() {
-    // >1 avoids off-by-one due to rounding
-    return (scroller.scrollHeight - scroller.clientHeight) > 1;
-  }
+          function isWindowScrollable() {
+            // >1 avoids off-by-one due to rounding
+            return (scroller.scrollHeight - scroller.clientHeight) > 1;
+          }
 
-  function updateButtons() {
-    setButtonsVisible(isWindowScrollable());
-  }
+          function updateButtons() {
+            setButtonsVisible(isWindowScrollable());
+          }
 
-  // Initial checks (run twice: after DOM ready and after full load)
-  updateButtons();
-  window.addEventListener('load', updateButtons);
+          // Initial checks (run twice: after DOM ready and after full load)
+          updateButtons();
+          window.addEventListener('load', updateButtons);
 
-  // Recalculate on viewport changes
-  window.addEventListener('resize', updateButtons);
-  window.addEventListener('orientationchange', updateButtons);
+          // Recalculate on viewport changes
+          window.addEventListener('resize', updateButtons);
+          window.addEventListener('orientationchange', updateButtons);
 
-  // If you use Bootstrap tabs, re-check on tab switch
-  document.addEventListener('shown.bs.tab', updateButtons);
-  document.addEventListener('hidden.bs.tab', updateButtons);
+          // If you use Bootstrap tabs, re-check on tab switch
+          document.addEventListener('shown.bs.tab', updateButtons);
+          document.addEventListener('hidden.bs.tab', updateButtons);
 
-  // Watch for content size changes (expanding/collapsing sections, AJAX, tab swaps)
-  const ro = new ResizeObserver(updateButtons);
-  ro.observe(document.body);
+          // Watch for content size changes (expanding/collapsing sections, AJAX, tab swaps)
+          const ro = new ResizeObserver(updateButtons);
+          ro.observe(document.body);
 
-  // (Optional) If your app injects/removes DOM nodes, this catches structure changes
-  const mo = new MutationObserver(updateButtons);
-  mo.observe(document.body, { childList: true, subtree: true, attributes: true, characterData: false });
+          // (Optional) If your app injects/removes DOM nodes, this catches structure changes
+          const mo = new MutationObserver(updateButtons);
+          mo.observe(document.body, { childList: true, subtree: true, attributes: true, characterData: false });
 
-  // Scroll handlers
-  scrollDownBtn?.addEventListener('click', function () {
-    window.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
-  });
-  scrollTopBtn?.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
+          // Scroll handlers
+          scrollDownBtn?.addEventListener('click', function () {
+            window.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+          });
+          scrollTopBtn?.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
     </script>
     <script src="{{ asset('assets/js/custom/autologout/autologout.js') }}"></script>
     <script>

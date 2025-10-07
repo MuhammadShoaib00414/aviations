@@ -176,8 +176,8 @@
 <!-- Flight Info Modals Begin -->
 
 <!-- Add Aircraft Type Modal Begin -->
-<div class="modal fade" id="flightDataApiResponsesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl mobileModal" style="width: 800px;" role="document">
+<div class="modal fade" id="flightDataApiResponsesModal" role="dialog" style="z-index: 9999;">
+    <div class="modal-dialog  modal-dialog-scrollable modal-xl mobileModal" style="width: 800px;" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header" style="padding:10px 10px!important">
                 <h5 class="modal-title" id="exampleModalLongTitle"></h5>

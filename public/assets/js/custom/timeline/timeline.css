@@ -1154,6 +1154,7 @@ div.timeline-frame div.reported_sick,
     background: #ffe6cf;
     padding: 0 !important;
     border-width: 0 !important;
+    padding-left: 8px !important;
 }
 
 div.timeline-frame div.leave,
@@ -1161,6 +1162,7 @@ div.timeline-frame div.leave,
     background: rgb(231 127 127);
     padding: 0 !important;
     border-width: 0 !important;
+    padding-left: 8px !important;
 }
 
 div.timeline-frame div.GTMP,

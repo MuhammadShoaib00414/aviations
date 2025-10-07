@@ -144,9 +144,10 @@
     }
 
     .not-available {
-        background-color: #f04e51 !important;
+        background-color:#ffc700 !important;
         border-width: 0 !important;
         padding: 0 !important;
+        padding-left: 8px !important;
     }
 
     /* 👉 IMPORTANT: hover to show tooltip
@@ -184,6 +185,7 @@
         background: rgb(231 127 127);
         padding: 0 !important;
         border-width: 0 !important;
+        padding-left: 8px !important;
     }
 
     .current-date2 {
@@ -495,7 +497,7 @@
 </div>
 
 
-<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+<div class="modal fade" id="confirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -525,7 +527,7 @@
 </div>
 
 <!-- Unassigned Rows Modal -->
-<div class="modal fade" id="unassignedModal" tabindex="-1" role="dialog" aria-labelledby="unassignedModalLabel"
+<div class="modal fade" id="unassignedModal" data-bs-backdrop="false" data-bs-keyboard="true" role="dialog" aria-labelledby="unassignedModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
@@ -560,7 +562,7 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="empDetailsModal" tabindex="-1" aria-labelledby="empDetailsModalLabel"
+<div class="modal fade" id="empDetailsModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="empDetailsModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -589,7 +591,7 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="singleEmployeeModal" tabindex="-1" aria-labelledby="singleEmployeeModalLabel"
+<div class="modal fade" id="singleEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="singleEmployeeModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -619,7 +621,7 @@
     </div>
 </div>
 <!-- Publish Confirmation Modal -->
-<div class="modal fade" id="publishConfirmModal" tabindex="-1" aria-labelledby="publishConfirmModalLabel"
+<div class="modal fade" id="publishConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="publishConfirmModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -646,7 +648,7 @@
     </div>
 </div>
 <!-- Confirmation Modal -->
-<div class="modal fade" id="rosterConfirmModal" tabindex="-1" aria-labelledby="rosterConfirmModalLabel"
+<div class="modal fade" id="rosterConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="rosterConfirmModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -674,7 +676,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="UnEmployeeModal" tabindex="-1" aria-labelledby="UnEmployeeModalLabel"
+<div class="modal fade" id="UnEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="UnEmployeeModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -699,7 +701,7 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="singleLineModal" tabindex="-1" aria-labelledby="singleLineModalLabel"
+<div class="modal fade" id="singleLineModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="singleLineModalLabel"
     aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
@@ -1065,7 +1067,7 @@
                                 time: 60
                             }
                         ],
-                        defaultTime: 200 
+                        defaultTime: 200
                     });
                     $.ajax({
                         url: '{{ route('admin.staffSequencePublishData') }}',
@@ -1477,7 +1479,7 @@
                                 time: 120
                             } //for Maximum Range
                         ],
-                        defaultTime: 200 
+                        defaultTime: 200
                     });
                     // $('#loader').show()
                     $.ajax({

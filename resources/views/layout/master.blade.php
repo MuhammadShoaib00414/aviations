@@ -29,6 +29,30 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    <style>
+    .modal {
+              position: absolute !important; /* Make modal scroll with page */
+            }
+
+            .modal-backdrop {
+              display: none !important;
+            }
+
+            body.modal-open {
+              overflow: auto !important; /* Allow background scroll */
+              padding-right: 0 !important; /* Force override */
+            }
+
+            .modal,
+            .modal-dialog {
+              overflow: visible !important;
+            }
+
+            .modal-content {
+              overflow: visible !important;
+            }
+
+    </style>
     @stack('styles')
     @livewireStyles
 </head>
@@ -265,6 +289,15 @@
     </script>
     <script src="{{ asset('assets/js/custom/cropper/ua-parser.min.js') }}"></script>
     <script>
+        $(document).on('show.bs.modal', '.modal', function () {
+                var scrollTop = $(window).scrollTop();
+                $(this).css('top', scrollTop + 50 + 'px');
+            });
+            $(document).on('hidden.bs.modal', function () {
+                if ($('.modal.show').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
         $(document).ready(function() {
             $(".modal .modal-content").draggable({
                 handle: ".modal-header"
@@ -278,6 +311,7 @@
                 });
             });
         });
+
 document.addEventListener('DOMContentLoaded', function () {
   const scrollTopBtn  = document.getElementById('kt_scrolltop');
   const scrollDownBtn = document.getElementById('kt_scrolldown');
