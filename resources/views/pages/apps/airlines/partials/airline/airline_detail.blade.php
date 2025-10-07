@@ -247,7 +247,7 @@
                                                         <span class="ki-solid ki-arrow-right fs-5 mx-2"
                                                             style="color: black !important"></span>
                                                         <span class="fs-7 fw-normal small text-muted">
-                                                            {{ implode(' | ', $item['pairs']) }}
+                                                            {{ implode(' , ', $item['pairs']) }}
                                                         </span>
                                                     </div>
                                                 @empty
