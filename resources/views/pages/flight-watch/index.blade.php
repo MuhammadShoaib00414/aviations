@@ -135,7 +135,7 @@
     </div>
 
     <!--  Remove Flight Modal Begin -->
-    <div class="modal fade" id="removeFlightModalMain" role="dialog" 
+    <div class="modal fade" id="removeFlightModalMain" role="dialog"
         aria-modal="true">
         <div class="modal-dialog modal-lg w-lg-600px  " role="document">
             <div class="modal-content bg-light">
@@ -165,7 +165,7 @@
     <!--  Remove Flight Modal End -->
 
     <!-- Cancel Flight modal Begin -->
-    <div class="modal fade" id="cancelFlightModalMain" data-bs-backdrop="false" data-bs-keyboard="true"
+    <div class="modal fade" id="cancelFlightModalMain" role="dialog"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document" style="width: 45%;">
             <div class="modal-content bg-light">
@@ -197,7 +197,7 @@
     <!-- Cancel Flight modal End -->
 
     <!-- Add new flight modal Begin -->
-    <div class="modal fade" id="addNewFlightModalMain" data-bs-backdrop="false" data-bs-keyboard="true" style="z-index: 9999;">
+    <div class="modal fade" id="addNewFlightModalMain" role="dialog"  style="z-index: 9999;">
         <div class="modal-dialog modal-width-1000 modal-lg mobileModal" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -221,7 +221,7 @@
     <!-- Add new flight modal End -->
 
     <!-- Edit new flight modal Begin -->
-    <div class="modal fade" id="editFlightPopupFormModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    <div class="modal fade" id="editFlightPopupFormModal" role="dialog"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
@@ -246,7 +246,7 @@
     <!-- Edit new flight modal End -->
 
     <!-- Merge flight modal Begin -->
-    <div class="modal fade" id="mergeFlightPopupModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    <div class="modal fade" id="mergeFlightPopupModal" role="dialog"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
@@ -274,7 +274,7 @@
     <!-- Merge flight modal End -->
 
     <!-- Copy flight modal Begin -->
-    <div class="modal fade" id="copyFlightPopupModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    <div class="modal fade" id="copyFlightPopupModal" role="dialog"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -331,7 +331,7 @@
     <!-- Copy flight modal End -->
 
     <!-- Paired Flight modal Begin -->
-    <div class="modal fade" id="pairedFlightPopupModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    <div class="modal fade" id="pairedFlightPopupModal" role="dialog"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
