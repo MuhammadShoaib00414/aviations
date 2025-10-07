@@ -3045,9 +3045,9 @@ class AirlineController extends Controller
             ->orWhere('icao', $request->icao)
             ->first();
 
-//        if (!empty($airline)) {
-//            return redirect()->route('admin.airlines.index')->with('error', 'Airline already exists.');
-//        }
+        if (!empty($airline)) {
+            return redirect()->route('admin.airlines.index')->with('error', 'Airline already exists.');
+        }
 
         try {
             // ✅ External API request
