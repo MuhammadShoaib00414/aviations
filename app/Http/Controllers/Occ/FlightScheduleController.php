@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Occ;
 
 use App\Http\Controllers\Controller;
+use App\Models\FlightScheduleHistory;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
@@ -15,6 +16,8 @@ use App\Models\Admin\FlightSequences;
 // use App\Models\Admin\FlightSchedule;
 use App\Models\ImportFlightSchedule;
 use App\Models\ImportFlightScheduleDetail;
+use App\Models\Admin\ImportFlightHistory;
+
 use App\Models\TempFlightSchedule;
 use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
@@ -133,10 +136,13 @@ class FlightScheduleController extends Controller
                 $sequencesToInsert  =   [];
                 $crawlerHistoryInsert       =   [];
 
-                $ifsDetails =  ImportFlightScheduleDetail::with('FlightNumber','Origin','Destination')->where('import_flight_schedule_id',$request->id)->get();
+                $importFlightHistory     =   [];
+
+                $ifsDetails =  ImportFlightScheduleDetail::with('FlightNumber','Origin','Destination','aircraft','AircraftType')->where('import_flight_schedule_id',$request->id)->get();
                 if (count($ifsDetails) > 0) {
 
                     foreach ($ifsDetails as $key => $ifsd) {
+
                         $periodDays = explode(',', $ifsd->schedule_days);
                         $periodSchedules = CarbonPeriod::create($ifsd->from_date, $ifsd->to_date);
 
@@ -174,9 +180,15 @@ class FlightScheduleController extends Controller
                                 $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                                 $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
 
-                                $flightExist = Flight::where('flight_info', $ifsd?->FlightNumber?->flight_info)
-                                    ->where('flight_day', $flight_day)
-                                    ->whereDate('flight_datetime', $flight_datetime)
+                                $parseFlightDatetime = Carbon::parse($flight_datetime);
+                                if (!$parseFlightDatetime->isAfter(Carbon::today())) {
+                                    continue;
+                                }
+
+                                $flight_identifier = preg_replace('/\s+/', '', $ifsd?->FlightNumber?->flight_info).'/'.$flight_day;
+
+                                $flightExist = Flight::with('aircraftType','aircraft','departureAirport','arrivalAirport')->where('flight_identifier', $flight_identifier)
+                                    ->whereDate('scheduled_departure_time', Carbon::parse($flight_datetime)->toDateString())
                                     ->where(function ($q) use ($departure_airport_id) {
                                         $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
                                           ->orWhereNull('departure_airport_id');
@@ -192,6 +204,7 @@ class FlightScheduleController extends Controller
                                         'airline_id'               =>   $ifsd->airline_id,
                                         'master_id'                =>   $ifsd->flight_number_id,
                                         'flight_info'              =>   $ifsd?->FlightNumber?->flight_info,
+                                        'flight_identifier'        =>   $flight_identifier,
                                         'flight_day'               =>   $flight_day,
                                         'aircraft_type_id'         =>   $ifsd->aircraft_type_id,
                                         'aircraft_id'              =>   $ifsd->aircraft_id,
@@ -233,6 +246,7 @@ class FlightScheduleController extends Controller
                                         'airline_id'               => $ifsd->airline_id,
                                         'master_id'                => $ifsd->flight_number_id,
                                         'flight_info'              => $ifsd?->FlightNumber?->flight_info,
+                                        'flight_identifier'         => $flight_identifier,
                                         'flight_day'               => $flight_day,
                                         'aircraft_type_id'         => $aircraft_type_id,
                                         'aircraft_id'              => $aircraft_id,
@@ -256,25 +270,38 @@ class FlightScheduleController extends Controller
 
                                     //Crawler History
                                         $history_data   =   [];
+                                        $update_history =   [];
 
                                         if (!empty($departure_airport_id) && $flightExist->departure_airport_id != $departure_airport_id) {
                                             $history_data['old_departure_airport_id'] =   $flightExist->departure_airport_id;
                                             $history_data['departure_airport_id']     =   $departure_airport_id;
+
+                                            $update_history['old_departure_airport'] =   $flightExist->departureAirport?->iata_code;
+                                            $update_history['departure_airport']     =   $ifsd->Origin?->iata_code;
                                         }
 
                                         if (!empty($arrival_airport_id) && $flightExist->arrival_airport_id != $arrival_airport_id) {
                                             $history_data['old_arrival_airport_id'] =   $flightExist->arrival_airport_id;
                                             $history_data['arrival_airport_id']     =   $arrival_airport_id;
+
+                                            $update_history['old_arrival_airport'] =   $flightExist->arrivalAirport?->iata_code;
+                                            $update_history['arrival_airport']     =   $ifsd->Destination?->iata_code;
                                         }
 
                                         if ($flightExist->std != $scheduled_departure_time) {
                                             $history_data['old_std'] =   $flightExist->std;
                                             $history_data['std']     =   $scheduled_departure_time;
+
+                                            $update_history['old_std'] =   $flightExist->std;
+                                            $update_history['std']     =   $scheduled_departure_time;
                                         }
 
                                         if ($flightExist->sta != $scheduled_arrival_time) {
                                             $history_data['old_sta'] =   $flightExist->sta;
                                             $history_data['sta']     =   $scheduled_arrival_time;
+
+                                            $update_history['old_sta']  =   $flightExist->sta;
+                                            $update_history['sta']  =   $scheduled_arrival_time;
                                         }
 
                                         if ($flightExist->scheduled_departure_time != $scheduled_departure_time) {
@@ -290,17 +317,27 @@ class FlightScheduleController extends Controller
                                         if (!empty($aircraft_type_id) && $flightExist->aircraft_type_id != $aircraft_type_id) {
                                             $history_data['old_aircraft_type_id'] =   $flightExist->aircraft_type_id;
                                             $history_data['aircraft_type_id']     =   $aircraft_type_id;
+
+                                            $update_history['old_aircraft_type']  =   $flightExist->aircraftType?->iata_name;
+                                            $update_history['aircraft_type']  =   $ifsd->AircraftType?->iata_name;
                                         }
 
                                         if (!empty($aircraft_id) && $flightExist->aircraft_id != $aircraft_id) {
                                             $history_data['old_aircraft_id'] =   $flightExist->aircraft_id;
                                             $history_data['aircraft_id']     =   $aircraft_id;
+
+                                            $update_history['old_aircraft_reg']  =   $flightExist->aircraft?->name;
+                                            $update_history['aircraft_reg']  =   $ifsd->aircraft?->name;
                                         }
 
                                         if ($flightExist->status != "Active") {
                                             $history_data['old_status'] =   $flightExist->status;
                                             $history_data['status']     =   "Active";
+
+                                            $update_history['old_status']  =   $flightExist->status;
+                                            $update_history['status']  =   "Active";
                                         }
+
                                         if (count($history_data) > 0) {
                                             $history_data['flight_id'] = $flightExist->id;
                                             $history_data['created_at'] = now();
@@ -309,8 +346,49 @@ class FlightScheduleController extends Controller
                                             $crawlerHistoryInsert[] =   $history_data;
                                         }
                                     //Crawler History
+
+
+
+                                    $importFlightHistory[]    =   [
+                                        'import_flight_schedule_id' => $ifs->id,
+                                        'flight_id' =>  $flightExist->id,
+                                        'history'    =>  !empty($update_history)?json_encode($update_history):null,
+                                        'status'    =>  'update',
+                                        'created_by'    => auth()->user()->id,
+                                    ];
                                 }
 
+                            } else {
+                                $flight_datetime = $date->format('Y-m-d');
+                                $flight_day = $date->day;
+
+                                $parseFlightDatetime = Carbon::parse($flight_datetime);
+                                if (!$parseFlightDatetime->isAfter(Carbon::today())) {
+                                    continue;
+                                }
+
+                                $flight_identifier = preg_replace('/\s+/', '', $ifsd?->FlightNumber?->flight_info).'/'.$flight_day;
+
+                                $flightExist = Flight::where('flight_identifier', $flight_identifier)
+                                    ->whereDate('scheduled_departure_time', Carbon::parse($flight_datetime)->toDateString())
+                                    ->where(function ($q) use ($departure_airport_id) {
+                                        $q->whereIn('departure_airport_id', [$departure_airport_id, 0])
+                                          ->orWhereNull('departure_airport_id');
+                                    })
+                                    ->where(function ($q) use ($arrival_airport_id) {
+                                        $q->whereIn('arrival_airport_id', [$arrival_airport_id, 0])
+                                          ->orWhereNull('arrival_airport_id');
+                                    })
+                                    ->first();
+                                if (!empty($flightExist)) {
+                                    $importFlightHistory[]   =   [
+                                        'import_flight_schedule_id' => $ifs->id,
+                                        'flight_id' =>  $flightExist->id,
+                                        'history'    =>  null,
+                                        'status'    =>  'missing',
+                                        'created_by'    => auth()->user()->id,
+                                    ];
+                                }
                             }
                         }
                     }
@@ -327,7 +405,7 @@ class FlightScheduleController extends Controller
 
                     // nayi flights ke IDs nikalni hongi sequences banane ke liye
                     $newFlights = Flight::whereIn('flight_info', array_column($flightsToInsert, 'flight_info'))
-                        ->whereIn('flight_datetime', array_column($flightsToInsert, 'flight_datetime'))
+                        ->whereIn('flight_identifier', array_column($flightsToInsert, 'flight_identifier'))
                         ->whereIn('flight_day', array_column($flightsToInsert, 'flight_day'))
                         ->whereIn('create_type', array_column($flightsToInsert, 'create_type'))
                         ->get();
@@ -358,11 +436,20 @@ class FlightScheduleController extends Controller
                             'departure_airport_id'     => $flightCreate->departure_airport_id,
                             'aircraft_type_id'         => $flightCreate->aircraft_type_id,
                             'aircraft_id'              => $flightCreate->aircraft_id,
-                            'row'                      => $flightSequence->row ?? 0,
+                            'row'                      => isset($flightSequence)? $flightSequence->row+1 : 0,
                             'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
                             'created_at'               => now(),
                             'updated_at'               => now(),
                         ];
+
+                        $importFlightHistory[]   =   [
+                            'import_flight_schedule_id' => $ifs->id,
+                            'flight_id' =>  $flightCreate->id,
+                            'history'    =>  null,
+                            'status'    =>  'create',
+                            'created_by'    => auth()->user()->id,
+                        ];
+
                     }
                 }
 
@@ -445,7 +532,7 @@ class FlightScheduleController extends Controller
                                 'departure_airport_id'     => $flightSeqToUpdate['departure_airport_id'],
                                 'aircraft_type_id'         => $flightSeqToUpdate['aircraft_type_id'],
                                 'aircraft_id'              => $flightSeqToUpdate['aircraft_id'],
-                                'row'                      => $flightSequence->row ?? 0,
+                                'row'                      => isset($flightSequence)? $flightSequence->row + 1 : 0,
                                 'column'                   => isset($flightSequence) ? $flightSequence->column + 1 : 0,
                                 'created_at'               => now(),
                                 'updated_at'               => now(),
@@ -472,31 +559,17 @@ class FlightScheduleController extends Controller
                             ]
                         );
                     }
-
-                    // ✅ Bulk update existing sequences
-                    /*if (!empty($sequencesToUpdate)) {
-                        foreach ($sequencesToUpdate as $seqUpdate) {
-                            FlightSequences::where('id', $seqUpdate['id'])->update([
-                                'airline_id'               => $seqUpdate['airline_id'],
-                                'flight_date'              => $seqUpdate['flight_date'],
-                                'flight_day'               => $seqUpdate['flight_day'],
-                                'flight_info'              => $seqUpdate['flight_info'],
-                                'scheduled_departure_time' => $seqUpdate['scheduled_departure_time'],
-                                'scheduled_arrival_time'   => $seqUpdate['scheduled_arrival_time'],
-                                'arrival_airport_id'       => $seqUpdate['arrival_airport_id'],
-                                'departure_airport_id'     => $seqUpdate['departure_airport_id'],
-                                'aircraft_type_id'         => $seqUpdate['aircraft_type_id'],
-                                'aircraft_id'              => $seqUpdate['aircraft_id'],
-                                'updated_at'               => $seqUpdate['updated_at'],
-                            ]);
-                        }
-                    }*/
                 }
 
                 if ($createdCount > 0 || $updatedCount > 0) {
                     foreach ($crawlerHistoryInsert as $row) {
                         \App\Models\Admin\CrawlerHistory::create($row);
                     }
+
+                    if (!empty($importFlightHistory)) {
+                        ImportFlightHistory::insert($importFlightHistory);
+                    }
+
                     $ifs->update(['status' => 'Approved']);
                     DB::commit();
                     return ajax_form_response([], true, "Flight Created Total: {$createdCount}, Updated Total: {$updatedCount}");
@@ -907,6 +980,53 @@ class FlightScheduleController extends Controller
         }
     }
 
+    // Flight Schedule History
+    public function flightScheduleHistory(Request $request, $id)
+    {
+        $import_flight_schedule = ImportFlightSchedule::where('id', $id)->select('id', 'airline_id')->first();
+
+        if ($request->ajax()) {
+            $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
+                 ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
+                ->get();
+
+            return DataTables::of($histories)
+                ->addColumn('flight', function ($row) {
+                    return $row->flight ? $row->flight->flight_info : '-';
+                })
+                ->addColumn('departure', function ($row) {
+                    return $row->flight ? $row->flight->departureAirport->iata_code : '-';
+                })
+                ->addColumn('arrival', function ($row) {
+                    return $row->flight ? $row->flight->arrivalAirport->iata_code : '-';
+                })
+                ->addColumn('std', function ($row) {
+                    if ($row->flight && $row->flight->std) {
+                        return \Carbon\Carbon::parse($row->flight->std)->format('d-M-Y H:i');
+                    }
+                    return '-';
+                })
+                ->addColumn('sta', function ($row) {
+                    if ($row->flight && $row->flight->sta) {
+                        return \Carbon\Carbon::parse($row->flight->sta)->format('d-M-Y H:i');
+                    }
+                    return '-';
+                })
+                ->addColumn('history', function ($row) {
+                    return '-';
+                })
+                ->addColumn('status', function ($row) {
+                    $color = $row->status == 'update' ? 'warning' : ($row->status == 'create' ? 'success' : 'danger');
+                    return '<span class="badge bg-' . $color . '">' . ucfirst($row->status) . '</span>';
+                })
+                ->rawColumns([ 'status'])
+                ->make(true);
+        }
+
+        return view('pages.apps.flight-schedule.partials.flight-history', compact('id','import_flight_schedule'));
+
+    }
+
     private function calculateFlightCount($from_date, $to_date, $schedule_days) {
         if (empty($schedule_days)) {
             return 0;
@@ -930,6 +1050,7 @@ class FlightScheduleController extends Controller
 
         return $count;
     }
+
 
     /**
      * Helper: get Flight Type and cache result.

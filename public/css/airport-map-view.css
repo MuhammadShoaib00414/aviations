@@ -596,7 +596,6 @@ table#allDeparturesFlightTable.dataTable {
 /* // loder css */
 #loader {
     text-align: center;
-    background: rgb(0 0 0 / 40%);
     position: fixed;
     z-index: 100000;
     height: 100vh;
@@ -606,7 +605,6 @@ table#allDeparturesFlightTable.dataTable {
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(6px);
 }
 
 #loader::before {

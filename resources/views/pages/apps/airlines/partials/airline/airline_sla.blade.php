@@ -153,7 +153,7 @@
     </table>
 </div>
 
-<div class="modal fade" id="addServicesToAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="addServicesToAirportModal"  data-bs-backdrop="false" data-bs-keyboard="true"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">

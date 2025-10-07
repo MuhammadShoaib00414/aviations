@@ -317,8 +317,7 @@ class AircraftController extends Controller
 
     public function applyBulkChange(Request $request)
     {
-
-        try {
+//        dd($request->all());
 
             $ids = $request->input('ids');
             $airlineId = $request->input('airline_id');
@@ -345,8 +344,6 @@ class AircraftController extends Controller
                 'config_y' => null,
             ];
 
-
-
             $fInput = $request->input('f_input');
             $cInput = $request->input('c_input');
             $wInput = $request->input('w_input');
@@ -368,11 +365,11 @@ class AircraftController extends Controller
                     }
 
                     if ($iata != null) {
-                        $aircraft->iata_name = $iata;
+                        $aircraft->iata_code = $iata;
                     }
 
                     if ($icao != null) {
-                        $aircraft->icao = $icao;
+                        $aircraft->icao_code = $icao;
                     }
 
                     if ($owner_operator_id != null) {
@@ -430,7 +427,7 @@ class AircraftController extends Controller
 
                         if ($aircraft_type) {
                             $aircraft_type->body_type = $body_type;
-                            $aircraft_type->$sub_fleet_id = $subfleet_id;
+                            $aircraft_type->sub_fleet_id = $subfleet_id;
                             $aircraft_type->save();
 
                             if ($aircraft_type->aircraft_type_master_id) {
@@ -448,14 +445,8 @@ class AircraftController extends Controller
                 'success' => true,
             ];
             return response()->json($response);
-        } catch (\Exception $e) {
-            Flasher::addError('Failed to update aircraft');
-            $response = [
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ];
-            return response()->json($response);
-        }
+
+
     }
 
 
@@ -933,10 +924,10 @@ class AircraftController extends Controller
     public function updateFlexiConfig(Request $request)
     {
 
-        //        dd($request->all());
+//                dd($request->all());
 
         if ($request->aircraftType == 'aircraft_type') {
-            $aircraft = Aircraft::where('aircraft_type_id', $request->id)->first();
+            $aircraft = AircraftType::where('id', $request->id)->first();
         } else {
             $aircraft = Aircraft::find($request->id);
         }

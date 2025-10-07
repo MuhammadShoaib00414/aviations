@@ -1522,7 +1522,7 @@ class AirportController extends Controller
                 ->addColumn(
                     'flexi_config',
                     fn($row) =>
-                    $row->aircraft->contains('flexi_config', 1) ? 1 : 0
+                    $row->flexi_config
                 )
                 ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Airline Detail A/C Type Edit');
