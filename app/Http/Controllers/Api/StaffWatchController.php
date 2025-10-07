@@ -569,12 +569,12 @@ class StaffWatchController extends Controller
                     }
 
                     $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0);
-                    
+
                     $sla_service_count = $this->filghtSlaService->airlineSlaServicesCounts($sla_flight->airline_sla_id);
-                    
+
                     $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
-                    
-                    if($sla_service_count > 1 && $sla_flight->type == "A/C Type" && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id){
+
+                    if ($sla_service_count > 1 && $sla_flight->type == "A/C Type" && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -587,8 +587,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    }
-                    else if($sla_flight->type == "Default" && $sla_service_count == 1){
+                    } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -3352,25 +3351,50 @@ class StaffWatchController extends Controller
                     // $instance = Airline::query()->orderBy('name', 'asc');
                     // $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
                     if ($sla_flight->service_id !== null) {
-                        for ($i = 1; $i <= $loop_count; $i++) {
-                            $jsonData[] = [
-                                'date'                => $date,
-                                'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
-                                'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
-                                'sla_id'              => $sla_flight->service_id,
-                                'airline_id'          => $sla_flight->airline_id,
-                                'flight_no'           => $sla_flight->flight_info,
-                                'flight_id'           => $sla_flight->flight_id,
-                                'airport_id'          => $airport_id,
-                                'terminal_name'       => $terminal_name,
-                                'loop_count'          => $i,
-                                'dep_service'         => $sla_flight->departure_service ?? 0,
-                                'arr_service'         => $sla_flight->arrival_service ?? 0,
-                                'turn_around_service' => $sla_flight->turnaround_service ?? 0,
-                                'is_active'           => 1,
-                                'created_at'          => now(),
-                                'updated_at'          => now(),
-                            ];
+                        $sla_service_count = $this->filghtSlaService->airlineSlaServicesCounts($sla_flight->airline_sla_id);
+                        $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
+                        if ($sla_service_count > 1 && $sla_flight->type == "A/C Type" && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+                            for ($i = 1; $i <= $loop_count; $i++) {
+                                $jsonData[] = [
+                                    'date'                => $date,
+                                    'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
+                                    'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
+                                    'sla_id'              => $sla_flight->service_id,
+                                    'airline_id'          => $sla_flight->airline_id,
+                                    'flight_no'           => $sla_flight->flight_info,
+                                    'flight_id'           => $sla_flight->flight_id,
+                                    'airport_id'          => $airport_id,
+                                    'terminal_name'       => $terminal_name,
+                                    'loop_count'          => $i,
+                                    'dep_service'         => $sla_flight->departure_service ?? 0,
+                                    'arr_service'         => $sla_flight->arrival_service ?? 0,
+                                    'turn_around_service' => $sla_flight->turnaround_service ?? 0,
+                                    'is_active'           => 1,
+                                    'created_at'          => now(),
+                                    'updated_at'          => now(),
+                                ];
+                            }
+                        } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+                            for ($i = 1; $i <= $loop_count; $i++) {
+                                $jsonData[] = [
+                                    'date'                => $date,
+                                    'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
+                                    'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
+                                    'sla_id'              => $sla_flight->service_id,
+                                    'airline_id'          => $sla_flight->airline_id,
+                                    'flight_no'           => $sla_flight->flight_info,
+                                    'flight_id'           => $sla_flight->flight_id,
+                                    'airport_id'          => $airport_id,
+                                    'terminal_name'       => $terminal_name,
+                                    'loop_count'          => $i,
+                                    'dep_service'         => $sla_flight->departure_service ?? 0,
+                                    'arr_service'         => $sla_flight->arrival_service ?? 0,
+                                    'turn_around_service' => $sla_flight->turnaround_service ?? 0,
+                                    'is_active'           => 1,
+                                    'created_at'          => now(),
+                                    'updated_at'          => now(),
+                                ];
+                            }
                         }
                     }
                 }
