@@ -196,12 +196,14 @@
                     @endif
                 </div>
                 <div class="d-flex justify-content-between align-items-center">
-                    <span style="color:#11769e !important"  class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span><div class="h-30px"></div>
+                    <span style="color:#11769e !important"
+                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    <div class="h-30px"></div>
                 </div>
             </div>
         </div>
 
-        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
@@ -307,6 +309,9 @@
 
 
         </ul>
+        <a href=""
+            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">
+           A/C Limitations</a>
     </div>
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
