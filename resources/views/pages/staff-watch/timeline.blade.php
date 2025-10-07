@@ -50,6 +50,7 @@
         background: rgb(231 127 127);
         padding: 0 !important;
         border-width: 0 !important;
+        padding-left: 8px !important;
     }
 
     div.timeline-frame div.office-duty,
@@ -63,6 +64,7 @@
         background-color: #f04e51 !important;
         border-width: 0 !important;
         padding: 0 !important;
+        padding-left: 8px !important;
     }
     div.timeline-frame div.Travel,
     .Travel{
@@ -70,7 +72,6 @@
         padding: 0 !important;
         border-width: 0 !important;
     }
-    
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="my-0">
@@ -996,11 +997,11 @@
                  const item = element.querySelector('.fw-flight-item');
                  const notAllowed =
                       (item && (item.getAttribute('data-is_break') === '1' || item.getAttribute('data-reporting_type') === '1' || item.getAttribute('data-is_travel') === '1'));
-                 
+
                 if (notAllowed) {
                      e.stopPropagation();
                      e.preventDefault();
-                     return; 
+                     return;
                     }
                    isDragging = true;
                     activeElement = element;

@@ -184,6 +184,7 @@
         background: rgb(231 127 127);
         padding: 0 !important;
         border-width: 0 !important;
+        padding-left: 8px !important;
     }
 
     .current-date2 {
