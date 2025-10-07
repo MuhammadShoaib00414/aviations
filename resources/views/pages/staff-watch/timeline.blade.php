@@ -61,7 +61,7 @@
     }
 
     .not-available {
-        background-color: #f04e51 !important;
+        background-color: #ffc700 !important;
         border-width: 0 !important;
         padding: 0 !important;
         padding-left: 8px !important;
