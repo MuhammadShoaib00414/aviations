@@ -411,7 +411,7 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department,$airportname);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department, $airportname);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
                             }
@@ -612,7 +612,7 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport= null)
+    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport = null)
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
@@ -747,7 +747,7 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '' , $airport = '')
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '', $airport = '')
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
@@ -2173,7 +2173,7 @@ class StaffWatchController extends Controller
                 } elseif ($shift_type) {
                     $department = $employee?->department?->abbr ? $employee?->department?->abbr : null;
                     $employeeAirport = $employee?->airport?->iata_code ? $employee?->airport?->iata_code : null;
-                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department,$employeeAirport);
+                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department, $employeeAirport);
                     $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
@@ -4773,15 +4773,23 @@ class StaffWatchController extends Controller
             ], 404);
         }
 
-        $abbr = $staffSequence->slaService->abbr;
+        $rowValue = 0;
+
+        if ($staffSequence->shift_type == 1) {
+            $staffSequence->delete();
+        } else {
+            $abbr = $staffSequence->slaService->abbr;
 
 
-        $rowValue = 498;
+            $rowValue = 498;
 
-        $staffSequence->update([
-            'employee_id' => null,
-            'row'         => $rowValue
-        ]);
+            $staffSequence->update([
+                'employee_id' => null,
+                'row'         => $rowValue
+            ]);
+        }
+
+
 
         return response()->json([
             'success' => true,
