@@ -51,14 +51,26 @@
                             @php
                                 $airport_detail = "";
                                 $flight_info = "";
+                                $date = \Carbon\Carbon::parse($merging_flight->flight_datetime)->format('dM');
+                                $timings_arr = '';
 
                                 if(!empty($merging_flight->flightNumber)){
                                     $airport_detail = $merging_flight->departureAirport?->iata_code ?? null;
                                     $airport_detail .= ' - ' . $merging_flight->arrivalAirport?->iata_code ?? null;
                                     $flight_info = substr($merging_flight->flight_info, 2);
+
+                                    if(isset($merging_flight->ata) and !empty($merging_flight->ata) and $merging_flight->ata != "--") {
+                                        $timings_arr = 'ATA ' . formatTimestamps($merging_flight->ata)['time'];
+                                    }elseif(isset($merging_flight->eta) and !empty($merging_flight->eta) and $merging_flight->eta != "--") {
+                                        $timings_arr = 'ETA ' . formatTimestamps($merging_flight->eta)['time'];
+                                    }elseif(isset($merging_flight->pta) and !empty($merging_flight->pta) and $merging_flight->pta != "--") {
+                                        $timings_arr = 'PTA ' . formatTimestamps($merging_flight->pta)['time'];
+                                    }elseif(isset($merging_flight->sta) and !empty($merging_flight->sta) and $merging_flight->sta != "--") {
+                                        $timings_arr = 'STA ' . formatTimestamps($merging_flight->sta)['time'];
+                                    }
                                 }
                             @endphp
-                            <option {{($flight->master_id == $merging_flight->master_id)?"selected":""}} value="{{ $merging_flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
+                            <option {{($flight->master_id == $merging_flight->master_id)?"selected":""}} value="{{ $merging_flight->id }}">{{ $flight_info . ' ' . $airport_detail }} - {{$date}} - {{$timings_arr}}</option>
                         @endforeach
                     </select>
                 </div>
