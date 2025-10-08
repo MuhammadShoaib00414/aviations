@@ -1404,7 +1404,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
             Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
             Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
-            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
+            Route::get('/flight-info-handling', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
             Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
             Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');
