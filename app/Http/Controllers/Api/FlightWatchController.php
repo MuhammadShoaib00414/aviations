@@ -7305,12 +7305,11 @@ private function calculateFlightInfo($schedule)
 
         // Filter messages based on tab type
         $filteredMessages = $this->filterMessagesByTabType($flight_messages, $tabType);
-        $current_flight_id = $flightId;
         $flight_id = $flightId;
         // Render the specific tab content
         $view = view(
             'partials.modals.lazy_tab_content',
-            compact('filteredMessages', 'tabType','current_flight_id','flights','groupedFlightRosters','flight_id','startDate','endDate')
+            compact('filteredMessages', 'tabType','flights','groupedFlightRosters','flight_id','startDate','endDate')
         );
 
         return $view->render();
