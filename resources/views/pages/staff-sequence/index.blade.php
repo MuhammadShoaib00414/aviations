@@ -916,6 +916,8 @@
 
                             if (key === "remove-sla") {
                                 let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
                                 if (staff_sequence_id) {
                                     $('#loader').show();
 
@@ -924,6 +926,8 @@
                                         method: 'POST',
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
+                                            'date': date,
+                                            'airport_id': airport_id,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1590,8 +1594,19 @@
                                     icon: "delete"
                                 },
                             } : {}),
-                            
-                            ...(isAssigned ? {"remove": {
+                            ...(isBreak ? {
+                                "remove_break": {
+                                    name: "Remove Break",
+                                    icon: "delete"
+                                }
+                            } : {}),
+                            ...(isTerminal ? {
+                                "remove_terminal": {
+                                    name: "Remove Terminal",
+                                    icon: "delete"
+                                }
+                            } : {}),
+                            ...(isAssigned && !isBreak && !isTerminal ? {"remove": {
                                 name: "Remove Duty",
                                 icon: "delete"
                             },} : {}),
@@ -1989,6 +2004,76 @@
                                             .message ?
                                             xhr
                                             .responseJSON.message : "Failed to add Flight No ";
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                            
+                            if (key === "remove_break") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+
+                            if (key === "remove_terminal") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         renderFlasher(
                                             'error',
                                             'Error',

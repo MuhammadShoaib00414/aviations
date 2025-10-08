@@ -4239,6 +4239,22 @@ class StaffWatchController extends Controller
         return $newRow;
     }
 
+    private function rearrangeRow($after_row, $airport_id, $date)
+    {
+        $lines      = StaffSequence::where('row', '>', $after_row)
+            ->where('airport_id', $airport_id)
+            ->whereNotIn('row', [498])
+            ->where('date', $date)
+            ->get();
+
+        $lines->map(function ($lines) use ($after_row) {
+            if ($lines) {
+                $lines->row = $lines->row - 1;
+                $lines->save();
+            }
+        });
+    }
+
     public function addTerminalGap(Request $request)
     {
         $request->validate([
@@ -7886,11 +7902,23 @@ class StaffWatchController extends Controller
         $request->validate([
             'staff_sequence_id' => 'required|integer|exists:staff_sequences,id',
         ]);
- 
+
         try {
             $staff_sequences_id = $request->get('staff_sequence_id');
+            $date = Carbon::parse($request->get('date'));
+            $airport_id = $request->airport_id;
+
             $staffSequence = StaffSequence::find($staff_sequences_id);
+            $after_row = $staffSequence->row;
+            $staffSequencesCount = StaffSequence::where('airport_id', $airport_id)->whereDate('date', $date)->where('row', $after_row)->count();
+
             $staffSequence->delete();
+
+             if($staffSequencesCount == 1){
+                $this->rearrangeRow($after_row, $airport_id, $date);
+             }
+
+
             return response()->json(['status' => true, 'message' => 'SLA removed']);
         } catch (\Throwable $th) {
             return response()->json(['status' => false, 'message' => 'error', 'data' => $th]);
