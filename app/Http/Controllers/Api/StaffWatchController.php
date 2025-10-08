@@ -570,7 +570,7 @@ class StaffWatchController extends Controller
 
                     $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0);
                     $sla_service_count = $this->filghtSlaService->airlineSlaServicesCounts($sla_flight->airline_sla_id);
-                    if($sla_flight->airline_id == 43 && $sla_flight->sla_id == 34){
+                    if ($sla_flight->airline_id == 43 && $sla_flight->sla_id == 34) {
                         Log::info($sla_flight->type);
                         Log::info($sla_flight->flight_info);
                         Log::info($sla_flight->aircraft_type_name);
@@ -578,11 +578,10 @@ class StaffWatchController extends Controller
                         Log::info($sla_flight->airline_sla_id);
                         Log::info($sla_flight->abbr);
                         Log::info($sla_service_count);
-
                     }
 
                     $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
-                    $sla_flightType=$sla_flight->type;
+                    $sla_flightType = $this->getSLATypeValue($sla_flight, $slaType, $sla_service_count);
                     if ($sla_flightType == "Default") {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
@@ -596,7 +595,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    }elseif($sla_flightType == "A/C Type"){
+                    } elseif ($sla_flightType == "A/C Type") {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -642,7 +641,7 @@ class StaffWatchController extends Controller
                     //         }
                     //     }
                     // }
-                    
+
                 }
             }
         }
@@ -672,6 +671,26 @@ class StaffWatchController extends Controller
         $response['success']                    = true;
 
         return response()->json($response);
+    }
+
+    private function getSLATypeValue($sla_flight, $slaType, $sla_service_count)
+    {
+
+        if ($sla_flight->type == "A/C Type" && $sla_service_count > 1) {
+            if (isset($slaType) && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+                return "A/C Type";
+            } else {
+                return "Default";
+            }
+        }
+         else if ($sla_flight->type == "Default" && $sla_service_count > 1) {
+            return "Default";
+        }
+         else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+            return "Default";
+        }
+
+        // return "Default";
     }
     public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
     {
