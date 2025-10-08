@@ -140,7 +140,8 @@ class EmailNotificationFhrController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+//            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:email_notification_fhrs,name',
             'airline_id' => 'required|exists:airline,id',
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
@@ -227,7 +228,7 @@ class EmailNotificationFhrController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:email_notification_fhrs,name,' . $id,
             'airline_id' => 'required|exists:airline,id',
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
@@ -365,6 +366,7 @@ class EmailNotificationFhrController extends Controller
                     'atd_minutes' => $request->atd_minutes,
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
+                    'created_by' => $originalFhr->created_by,
                     'updated_by' => Auth::id(),
                     'updated_by_time' => now()
                 ]);
@@ -424,7 +426,10 @@ class EmailNotificationFhrController extends Controller
      */
     public function destroy(int $id)
     {
+
         $fhr = EmailNotificationFhr::where('id', $id)->first();
+
+
 
         // Save User Activity Here
 
@@ -439,7 +444,9 @@ class EmailNotificationFhrController extends Controller
         );
 
         try {
-            $fhr->forceDelete();
+            EmailNotificationFhr::where('name', $fhr->name)
+                ->delete();
+//            $fhr->forceDelete();
         } catch (\Exception $e) {
             dd($e->getMessage()); // This will show any database errors
         }
