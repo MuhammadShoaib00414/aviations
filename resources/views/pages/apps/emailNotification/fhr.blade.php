@@ -412,6 +412,8 @@
                         success: function(response) {
                             if (response.success) {
                                 $('#createFhr').modal('hide');
+                                $('#airline_id').val(null).trigger('change');
+                                $('#fhr-form')[0].reset();
                                 table.ajax.reload();
                                 $('#flash-message-container').html(response.flasher);
 
