@@ -596,7 +596,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    } else{
+                    } elseif($sla_flightType=='pickDefault'){
                         $loop_count=$defaultData->dep_staff_req ?? 0;
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
@@ -696,6 +696,9 @@ class StaffWatchController extends Controller
             return "A/C Type";
         }
          
+         else if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id != $slaType->aircraft_type_id) {
+            return "pickDefault";
+         }
          else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
             return "Default";
         }
