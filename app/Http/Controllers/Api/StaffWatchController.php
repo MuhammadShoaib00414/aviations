@@ -677,12 +677,8 @@ class StaffWatchController extends Controller
     private function getSLATypeValue($sla_flight, $slaType, $sla_service_count)
     {
 
-        if ($sla_flight->type == "A/C Type" && $sla_service_count > 1) {
-            if (isset($slaType) && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
-                return "A/C Type";
-            } else {
-                return "Default";
-            }
+        if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+            return "A/C Type";
         }
          
          else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
