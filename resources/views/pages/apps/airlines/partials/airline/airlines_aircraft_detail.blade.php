@@ -1,6 +1,6 @@
  <x-default-layout>
      @section('title')
-         Aircraft Detail View
+         Aircraft Flights History
      @endsection
      <style>
          .tag {
@@ -50,7 +50,7 @@
          <div aria-label="Breadcrumb" class="steps rounded">
              <ul class="d-flex mb-0 list-style-none ps-0">
                  <li><a href="#">Admin</a></li>
-                 <li><a href="#" class="secondStep">Aircraft Detail</a></li>
+                 <li><a href="#" class="secondStep">Aircraft Flight History</a></li>
              </ul>
          </div>
      </div>
@@ -66,7 +66,7 @@
                      <a> <img src="{{ $image_path }}" alt="{{ $aircraft->airline->iata }}" class="mw-100px w-100"
                              loading="lazy">
                      </a>
-                     <h3 class="text-title ms-3 me-3 mb-0">{{ $aircraft->name }} Aircraft History</h3>
+                     <h3 class="text-title ms-3 me-3 mb-0">{{ $aircraft->name }} </h3>
                  </div>
              </div>
              <div class="row">

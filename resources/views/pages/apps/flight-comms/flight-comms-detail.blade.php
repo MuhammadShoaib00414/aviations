@@ -48,8 +48,9 @@
             $time_label_color = 'yellowBtn';
         } elseif (!empty($std)) {
             $time_label = 'STA';
-            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time'])
-                ->format('d H:i');
+            $date_time = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time'])->format(
+                'd H:i',
+            );
         }
     }
 
@@ -118,64 +119,46 @@
 
 
 
-            <div class="col-lg-10 ps-5 d-flex">
-                <div class="w-100">
-                    @php
-                        $gate = $flight_details['flight']['gate'] ?? null;
-                        $pos = $flight_details['flight']['pos'] ?? null;
-                    @endphp
-                    <a class="rightPanelAirlineNo fweight500 fs-2 mt-2 w-200px d-inline-flex me-3" target="_blank"
-                        href="#">{{ $flight_details['flight']['flight_info'] }} |
-                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                    <span style="color:#11769e !important" class="w-115px d-inline-flex me-3">{!! $flight_details['flight_comm_aircraft'] !!}</span>
-                    <span style="color:#11769e !important" class="w-115px d-inline-flex gap-1">{!! $flight_details['flight_com_capacity'] !!}</span>
+            <div class="col-lg-8 ps-5">
+                <div class="d-flex">
+                    <div class="w-100 mt-1">
+                        @php
+                            $gate = $flight_details['flight']['gate'] ?? null;
+                            $pos = $flight_details['flight']['pos'] ?? null;
+                        @endphp
+                        <a class="rightPanelAirlineNo fweight500 fs-2 w-175px d-inline-flex me-1" target="_blank"
+                            href="#">{{ $flight_details['flight']['flight_info'] }} |
+                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
+                        <span style="color:#11769e !important"
+                            class="w-125px d-inline-flex me-1 fw-bold fs-5">{!! $flight_details['flight_comm_aircraft'] !!}</span>
+                        <span style="color:#11769e !important" class="w-115px d-inline-flex me-1 fw-bold">
+                            @if ($gate)
+                                GATE: {{ $gate }}
+                            @endif
 
-                    <a class="gatePost ps-5">
-                        @if ($gate)
-                            GATE: {{ $gate }}
+                            @if ($gate && $pos)
+                                &nbsp;|&nbsp;
+                            @endif
+
+                            @if ($pos)
+                                POS: {{ $pos }}
+                            @endif
+                        </span>
+
+                    </div>
+                    <div class="d-flex w-25">
+                        @if ($status == 'Cancelled')
+                            <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
                         @endif
-
-                        @if ($gate && $pos)
-                            &nbsp;|&nbsp;
-                        @endif
-
-                        @if ($pos)
-                            POS: {{ $pos }}
-                        @endif
-                    </a>
+                    </div>
                 </div>
-                <div class="d-flex w-25">
-                    @if ($status == 'Cancelled')
-                        <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
-                    @endif
-                </div>
-            </div>
-            <div class="col">
-                <div class="d-flex justify-content-end mt-2">
-                    @if (!empty($inbound_pairing_flight))
-                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B
-                            FLT
-                            {{ $inbound_pairing_flight->flight_info }}</a>
-                    @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
-                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B
-                            FLT
-                            {{ $outbound_pairing_flight->flight_info }}</a>
-                    @endif
-                </div>
-            </div>
-        </div>
-
-        <div class="row w-100">
-            <div class="col-lg-12 ps-5">
-                <div class="text-dark inline-flex -5fs">
+                <div class="text-dark inline-flex mt-2">
 
                     @if (!empty($std_show))
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
-                        <span class="ms-3 w-100px d-inline-flex"> {{ $std_show }}</span>
+                        <span class="ms-3 w-65px d-inline-flex"> {{ $std_show }}</span>
                     @endif
 
                     {{-- ==== Arrival STA Badge ==== --}}
@@ -183,7 +166,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STA
                         </div>
-                        <span class="ms-3 w-100px d-inline-flex"> {{ $sta_show }}</span>
+                        <span class="ms-3 w-65px d-inline-flex"> {{ $sta_show }}</span>
                     @endif
 
                     {{-- ==== Main Badge (ATD/ETD/ATA/ETA) ==== --}}
@@ -192,15 +175,54 @@
                             {{ $time_label }}
                         </div>
                     @endif
-                    <span class="ms-3 w-100px d-inline-flex"> {{ $date_time }}</span>
+                    <span class="ms-3 w-65px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
-                    <span style="margin-left: 55px;color:#11769e !important">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
 
+                        {{-- ==== TSAT / TOBT / CTOT ==== --}}
+                        @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt']) || !empty($flight_details['flight']['ctot']))
+                            <span class="ms-3" style="color:#11769e !important; font-weight:600">
+                                @if (!empty($flight_details['flight']['tsat']))
+                                    TSAT {{ $flight_details['flight']['tsat'] }}
+                                @endif
+
+                                @if (!empty($flight_details['flight']['tobt']))
+                                    @if (!empty($flight_details['flight']['tsat'])) | @endif
+                                    TOBT {{ $flight_details['flight']['tobt'] }}
+                                @endif
+
+                                @if (!empty($flight_details['flight']['ctot']))
+                                    @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt'])) | @endif
+                                    CTOT {{ $flight_details['flight']['ctot'] }}
+                                @endif
+                            </span>
+                        @endif
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span style="color:#11769e !important"
+                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_com_capacity'] !!}</span>
+                    @if (!empty($inbound_pairing_flight))
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
+                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn mt-2  btn-active-danger btn-active-color-white">I/B
+                            FLT
+                            {{ $inbound_pairing_flight->flight_info }}</a>
+                    @elseif(!empty($outbound_pairing_flight))
+                        <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $outbound_pairing_flight->flight_id . '&tab=departure') }}"
+                            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn mt-2  btn-active-danger btn-active-color-white">O/B
+                            FLT
+                            {{ $outbound_pairing_flight->flight_info }}</a>
+                    @endif
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span style="color:#11769e !important"
+                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                    <div class="h-30px"></div>
                 </div>
             </div>
         </div>
 
-        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
@@ -306,6 +328,9 @@
 
 
         </ul>
+        <a href=""
+            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">
+           A/C Limitations</a>
     </div>
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
@@ -796,7 +821,7 @@
 
     </div>
 
-    <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="attchmentModal" data-bs-backdrop="false" data-bs-keyboard="true"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
             <div class="modal-content bg-light w-75">
@@ -816,8 +841,8 @@
                     <input type="hidden" id="attach_flight_id" value="{{ $flight_details['flight']['id'] }}">
 
                     <select id="type" name="type" class="input rounded py-2">
-                        <option selected disabled>select type</option>
-                        <option value="Cargo">Cargo</option>
+                        <option selected disabled>Select Type</option>
+                        <option value="Cargo">CARGO</option>
                         <option value="Ckin">CKIN</option>
                         <option value="Docs">DOCS</option>
                         <option value="Fpln">FPLN</option>
@@ -826,6 +851,7 @@
                         <option value="Lds">LDS</option>
                         <option value="Lir">LIR</option>
                         <option value="Mics">MICS</option>
+                        <option value="Notoc">NOTOC</option>
                         <option value="Ramp">RAMP</option>
                     </select>
                     <input id="file" name="file" type="file" class="input rounded mt-7" />
@@ -842,7 +868,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="cateringModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1738,7 +1764,7 @@
     $(document).ready(function() {
 
         $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            "#aircraft_type_id_trc,#tsat,#tobt,#ctot, #uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
@@ -3431,9 +3457,52 @@
             </table>`;
         }
 
+        // Group 6 MVT Data
+
+        const group6Data = {
+            tsat: messageData.tsat || '',
+            tobt: messageData.tobt || '',
+            ctot: messageData.ctot || ''
+        };
 
 
-        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
+        let group_6 = '';
+        if (Object.values(group6Data).some(val => val !== '')) {
+            group_6 += `
+        <table class="table chat-table">
+
+            <tbody>`;
+
+            if (group6Data.tsat) {
+                group_6 += `
+            <tr>
+                <td>TSAT</td>
+                <th>${group6Data.tsat}</th>
+            </tr>`;
+            }
+
+            if (group6Data.tobt) {
+                group_6 += `
+            <tr>
+                <td>TOBT</td>
+                <th>${group6Data.tobt}</th>
+            </tr>`;
+            }
+
+            if (group6Data.ctot) {
+                group_6 += `
+            <tr>
+                <td>CTOT</td>
+                <th>${group6Data.ctot}</th>
+            </tr>`;
+            }
+
+            group_6 += `</tbody></table>`;
+        }
+
+
+
+        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5 + group_6;
 
         // if (msg.sender_id == userId) {
         //     html = `

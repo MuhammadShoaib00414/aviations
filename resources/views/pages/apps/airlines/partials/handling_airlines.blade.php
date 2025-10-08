@@ -94,7 +94,7 @@
     </div>
 
 </div>
-<div class="modal fade" id="addairline" data-bs-backdrop="false" data-bs-keyboard="true">>
+<div class="modal fade" id="addairline" data-bs-backdrop="false" data-bs-keyboard="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <form method="POST" action="{{ route('admin.airlines.store') }}">
