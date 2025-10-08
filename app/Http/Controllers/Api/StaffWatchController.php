@@ -597,7 +597,8 @@ class StaffWatchController extends Controller
                             ];
                         }
                     } else{
-                        for ($i = 1; $i <= $defaultData->dep_staff_req; $i++) {
+                        $loop_count=$defaultData->dep_staff_req ?? 0;
+                        for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
                                 'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
