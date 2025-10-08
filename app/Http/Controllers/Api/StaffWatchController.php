@@ -582,8 +582,8 @@ class StaffWatchController extends Controller
                     }
 
                     $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
-                   
-                    if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+                    $sla_flightType=$sla_flight->type;
+                    if ($sla_flightType == "Default") {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -596,7 +596,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    }elseif($sla_flight->type == "A/C Type"){
+                    }elseif($sla_flightType == "A/C Type"){
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
