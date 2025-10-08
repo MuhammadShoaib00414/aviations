@@ -321,4 +321,12 @@ class FilghtSlaService
             ->where('airline_sla_id', $airline_sla_id)
             ->count();
     }
+    
+    public function airlineSlaServicesGetDefault($sla_flight)
+    {
+        return DB::table('airline_sla_services')
+            ->where('airline_sla_id', $sla_flight->airline_sla_id)
+            ->where('type', 'Default')
+            ->first();
+    }
 }
