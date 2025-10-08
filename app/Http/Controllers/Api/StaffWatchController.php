@@ -6809,10 +6809,10 @@ class StaffWatchController extends Controller
                 $conflict = false;
 
                 foreach ($row as $existingSla) {
-                    $startA = Carbon::parse($sla->sla_time_in);
-                    $endA = Carbon::parse($sla->sla_time_out);
-                    $startB = Carbon::parse($existingSla->sla_time_in);
-                    $endB = Carbon::parse($existingSla->sla_time_out);
+                    $startA = Carbon::parse($sla->sla_time_in)->addSeconds(45);
+                    $endA = Carbon::parse($sla->sla_time_out)->subSeconds(45);
+                    $startB = Carbon::parse($existingSla->sla_time_in)->addSeconds(45);
+                    $endB = Carbon::parse($existingSla->sla_time_out)->subSeconds(45);
 
                     $overlap = $endA->lt($startB) || $startA->gt($endB)
                         ? 0
@@ -7889,10 +7889,6 @@ class StaffWatchController extends Controller
     }
     public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup, $airline_id, $rosterSetting, $department_id)
     {
-        // Step 1: Ensure shifts are assigned
-        // $this->assignShiftToStaffSequence($airportId, $date, $department, $airline_id);
-        // $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id);
-
         if ($flightGroup) {
             $this->repackSlasFromRow400($airportId, $date, $department, $airline_id, $rosterSetting, $department_id);
         } else {
@@ -7904,32 +7900,16 @@ class StaffWatchController extends Controller
 
         $newRows = $this->getNewlyCreatedRows();
 
-        // $this->markCompletedRowsBasedOnGap($airportId, $date, $department);
-        // if ($flightGroup) {
-        //     $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
-        // }
-        // // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
-
-        // // $this->generateBreaksForRows($airportId, $date, $department);
-
         $this->updateShortRowsTo498($airportId, $date, $rosterSetting);
-        // // $this->rowForEachSla($airportId, $date, $department);
-        // $this->rowForlofo($airportId, $date);
-        // // $this->moveLofosToOneRow($airportId, $date, $department);
-        // // // $this->informationSlaBar($airportId, $date);
-
+        
         $this->makingBreakTime($airportId, $date, $department, null, $rosterSetting);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department, $rosterSetting);
         // if ($flightGroup) {
         $this->fitLeftData($airportId, $date, $department, $rosterSetting);
-        // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         $this->assignLofoInRowGapsWithinShift($airportId, $date, $department, $rosterSetting);
         // }
 
-        // $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
-
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
-        // $this->updateTotalHoursByRow($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
