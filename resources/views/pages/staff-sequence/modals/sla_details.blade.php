@@ -27,12 +27,6 @@
         background-color: transparent !important;
         border: 0px !important;
     }
-
-    .form-check-input:checked {
-        background-color: #0075ff !important;
-        border-color: #0075ff !important;
-    }
-
     .form-check {
         margin-bottom: 0px !important;
         padding-left: 0 !important;
@@ -86,11 +80,11 @@
                 @php $i = 1; @endphp
                 @foreach($airlines as  $airline)
                     @if (in_array($airline->id, $staffairlineIds))
-                        @php  
+                        @php
                             $airports=staffAirports($employee_id, $airline->id);
                             $image_path = $airline->picture? asset('storage/airline_img/' . $airline->picture): asset('storage/airline_img/no_logo.png');
                         @endphp
-                        
+
                         @foreach ($airports as $airport)
                             <tr>
                                 <td class="text-center text-nowrap">{{ $i++ }}</td>
