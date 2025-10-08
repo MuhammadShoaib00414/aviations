@@ -2032,7 +2032,7 @@ private function calculateFlightInfo($schedule)
 
                             $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                             $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
-                            
+
                             $std_offset     =   null;
                             $sta_offset     =   null;
                             if (!empty($departureAirportTZ)) {
@@ -7218,7 +7218,7 @@ private function calculateFlightInfo($schedule)
     {
         $flightId = $request->get('flightId');
         $tabType = $request->get('tabType');
-        
+
         $date = $request->date;
         $airport_id = $request->get('airport_id')??null;
         if (!$flightId || !$tabType) {
@@ -7252,8 +7252,11 @@ private function calculateFlightInfo($schedule)
         }
 
         $flights = [];
+        $groupedFlightRosters = [];
+        $startDate = null;
+        $endDate = null;
         if ($tabType == 'sod') {
-            
+
 
             $flight_id = $flightId;
             $date = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
@@ -7295,15 +7298,19 @@ private function calculateFlightInfo($schedule)
                 ->whereNull('flights.deleted_at');
 
             $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
+
+            // if Roster Data exist
+            $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
         }
 
         // Filter messages based on tab type
         $filteredMessages = $this->filterMessagesByTabType($flight_messages, $tabType);
-        $current_flight_id = $flightId; 
+        $current_flight_id = $flightId;
+        $flight_id = $flightId;
         // Render the specific tab content
         $view = view(
             'partials.modals.lazy_tab_content',
-            compact('filteredMessages', 'tabType','current_flight_id','flights')
+            compact('filteredMessages', 'tabType','current_flight_id','flights','groupedFlightRosters','flight_id','startDate','endDate')
         );
 
         return $view->render();
