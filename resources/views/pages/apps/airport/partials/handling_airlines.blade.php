@@ -22,12 +22,6 @@
             background-color: transparent !important;
             border: 0px !important;
         }
-
-        .form-check-input:checked {
-            background-color: #0075ff !important;
-            border-color: #0075ff !important;
-        }
-
         .form-check {
             margin-bottom: 0px !important;
             padding-left: 0 !important;
