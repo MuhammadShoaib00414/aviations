@@ -655,7 +655,7 @@
                     const isEvent = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
-
+                    const isDuplicate = $triggerElement.attr('data-is_duplicate') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
                     let items;
@@ -688,8 +688,12 @@
                                     icon: "add"
                                 },
                             } : {}),
-
-
+                            ...(isDuplicate || isTraining ? {
+                                "remove-sla" : {
+                                    name: "Remove SLA",
+                                    icon: "delete",
+                                }
+                            } : {}),
                             ...(isBreak ? {
                                 "remove_break": {
                                     name: "Remove Break",
@@ -873,6 +877,53 @@
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
                                             'is_training': 1,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if (data.status == true) {
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    data.message
+
+                                                );
+                                            } else {
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+
+
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+
+                            if (key === "remove-sla") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+
+                                    $.ajax({
+                                        url: "{{ url('api/remove-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1516,21 +1567,21 @@
                     } else {
                         // Show all as before
                         items = {
-                            ...(!isBreak && !isTerminal ? {"view": {
+                            ...(!isBreak && !isTerminal && isAssigned ? {"view": {
                                 name: "View All SLA",
                                 icon: "paste"
                             }} : {}),
 
-                            ...(!isTraining && !isBreak && !isTerminal ? {
+                            ...(!isTraining && !isBreak && !isTerminal && isAssigned ? {
                                 "duplicate": {
                                     name: "Add New SLA",
                                     icon: "add"
                                 },
                             } : {}),
-                            ...(!leave ? {
+                            ...(!leave && !isAssigned ? {
                                 "day-off": {
                                     name: "Assign Day Off",
-                                    icon: "delete"
+                                    icon: "add"
                                 },
                             } : {}),
                             ...(leave ? {
