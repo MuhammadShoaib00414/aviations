@@ -3509,8 +3509,8 @@ class AirlineController extends Controller
         )
             ->with([
                 'airline:id,picture,mobile_logo',
-                'departureAirport:id,iata_code,city',
-                'arrivalAirport:id,iata_code,city'
+                'departureAirport:id,iata_code,icao_code,city',
+                'arrivalAirport:id,iata_code,icao_code,city'
             ])
             ->where('aircraft_id', $id)
             ->whereNotNull(['arrival_airport_id', 'departure_airport_id'])

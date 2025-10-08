@@ -156,7 +156,7 @@
                             <li class="nav-item-inner me-3" role="presentation">
                                 <a role="tab" aria-selected="true" href="#Upcoming" data-bs-toggle="tab"
                                     class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                                    tabindex="-1">Upcoming Flights
+                                    tabindex="-1">Today's Flights
                                     <span class="underline"></span>
                                 </a>
                             </li>
@@ -340,7 +340,7 @@
                 <div class="row mt-4">
                     <div class="col">
                         <div class="d-flex align-items-center mb-2">
-                            <h2 id="upcoming" class="text-subtitle-2 flex-fill mb-0 ms-6">Upcoming Flights</h2>
+                            <h2 id="upcoming" class="text-subtitle-2 flex-fill mb-0 ms-6">Today's Flights</h2>
                             <a href="javascript:void(0)" class="view-all-upcoming">
                                 View all
                             </a>
