@@ -4392,6 +4392,7 @@ if (!function_exists('LDSHandler')) {
             \Log::info('Flight details not found in LDS message ' . json_encode($message));
             return true;
         }
+        $allowed_insert = false;
 
         // $flight = Flight::find($message->flight_id);
         // if (!$flight) {
@@ -4487,7 +4488,8 @@ if (!function_exists('LDSHandler')) {
 
             $flight->save();
             log::info('LDS Flight Saved: ' . json_encode($flight));
-        } else {
+        } elseif ($allowed_insert ) {
+            
             //Create new flight record
             $airline_id = $airline->id;
 
@@ -4524,25 +4526,27 @@ if (!function_exists('LDSHandler')) {
             $flight->save();
         }
 
-        $attribute_message = [
-            'flight_id' => $flight->id,
-            'message_type' => $message->message_type,
-            'message_id' => $message->id,
-            'message' => $message->message,
-            'is_arrival' => 0,
-            'subject' => $message->subject ?? '',
-            'source' => $message->source ?? '',
-            'received_datetime' => $message->received_datetime,
-            'created_at' => Carbon::now()->toDateTimeString(),
-            'updated_at' => Carbon::now()->toDateTimeString()
-        ];
-
-        $messageRecord = Messages::updateOrCreate(
-            ['message' => $message->message, 'received_datetime' => $message->received_datetime],
-            $attribute_message
-        );
+        
         log::info('LDS Message Record: ' . json_encode($messageRecord));
         if ($flight) {
+            $attribute_message = [
+                'flight_id' => $flight->id,
+                'message_type' => $message->message_type,
+                'message_id' => $message->id,
+                'message' => $message->message,
+                'is_arrival' => 0,
+                'subject' => $message->subject ?? '',
+                'source' => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at' => Carbon::now()->toDateTimeString(),
+                'updated_at' => Carbon::now()->toDateTimeString()
+            ];
+
+            $messageRecord = Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+        
             // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
             log::info('LDS Existing Record: ' . json_encode($existingRecord));
