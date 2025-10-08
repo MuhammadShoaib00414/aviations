@@ -582,7 +582,7 @@ class StaffWatchController extends Controller
 
                     $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
                     $sla_flightType = $this->getSLATypeValue($sla_flight, $slaType, $sla_service_count);
-                    if ($sla_flightType == "Default") {
+                    if ($sla_flightType == $sla_flight->type) {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
                                 'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -595,20 +595,21 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    } elseif ($sla_flightType == "A/C Type") {
-                        for ($i = 1; $i <= $loop_count; $i++) {
-                            $jsonData[] = [
-                                'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
-                                'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
-                                "group"         => "<a data-pos='2' data-item='sla' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
-                                'time_in'       => Carbon::parse($startDate)->endOfDay(),
-                                'className'     => $sla_flight->abbr,
+                    } 
+                    // elseif ($sla_flightType == "A/C Type") {
+                    //     for ($i = 1; $i <= $loop_count; $i++) {
+                    //         $jsonData[] = [
+                    //             'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
+                    //             'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
+                    //             "group"         => "<a data-pos='2' data-item='sla' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
+                    //             'time_in'       => Carbon::parse($startDate)->endOfDay(),
+                    //             'className'     => $sla_flight->abbr,
 
-                                'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
-                                //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
-                            ];
-                        }
-                    }
+                    //             'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
+                    //             //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
+                    //         ];
+                    //     }
+                    // }
                     // else{
                     //     if ($sla_service_count > 1 && $sla_flight->type == "A/C Type" && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
                     //         for ($i = 1; $i <= $loop_count; $i++) {
