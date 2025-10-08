@@ -683,10 +683,10 @@ class StaffWatchController extends Controller
                 return "Default";
             }
         }
-         else if ($sla_flight->type == "Default" && $sla_service_count > 1) {
-            return "Default";
-        }
+         
          else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+            return "Default";
+        }else{
             return "Default";
         }
 
