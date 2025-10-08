@@ -309,7 +309,6 @@ class FilghtSlaService
 
         $data = DB::table('airline_sla_service_configs')
             ->where('airline_sla_service_id', $airline_sla_id)
-            ->select('aircraft_type_id')
             ->first();
 
         return $data;
