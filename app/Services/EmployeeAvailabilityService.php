@@ -126,7 +126,7 @@ class EmployeeAvailabilityService
                                 </a></span>",
             'className' => "not-available",
             'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
-                data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
+                data-name='{$employee_name}' data-is_assigned='false' data-leave='NOT AVAILABLE' 
                 data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
                 data-rmks='-' data-airline='' class='row fw-flight-item' data-employee='1' onclick='openModal(this)' >
                 <div class='col-12 flightStandard'>
@@ -188,6 +188,7 @@ class EmployeeAvailabilityService
                                         data-staff='{$employee_name}' 
                                         data-name='{$employee_name}'
                                         data-department_id='{$department_id}'
+                                        data-is_assigned='false'
                                         data-leave='DAY OFF' 
                                         data-from='{$leave->start_date} 00:00:00' 
                                         data-to='{$leave->end_date} 23:59:00' 
@@ -276,6 +277,7 @@ class EmployeeAvailabilityService
                     'content' => "<div id='employee-{$employee->id}' data-employee_id='{$employee->id}'
                                     data-item='employee' data-location='{$airport_name}'
                                     data-department_id='{$department_id}'
+                                    data-is_assigned='false'
                                     data-name='{$employee_name}'
                                     data-leave='OFF DAY'
                                     data-from='{$na_start->toDateTimeString()}'

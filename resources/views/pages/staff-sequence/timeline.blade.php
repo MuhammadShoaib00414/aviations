@@ -144,7 +144,7 @@
     }
 
     .not-available {
-        background-color:#ffc700 !important;
+        background-color: #ffc700 !important;
         border-width: 0 !important;
         padding: 0 !important;
         padding-left: 8px !important;
@@ -204,7 +204,8 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(15, 23, 42, 0.65);/* dark glass */
+        background: rgba(15, 23, 42, 0.65);
+        /* dark glass */
         display: flex;
         justify-content: center;
         align-items: center;
@@ -497,7 +498,8 @@
 </div>
 
 
-<div class="modal fade" id="confirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="confirmModalLabel" aria-hidden="true">
+<div class="modal fade" id="confirmModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -527,8 +529,8 @@
 </div>
 
 <!-- Unassigned Rows Modal -->
-<div class="modal fade" id="unassignedModal" data-bs-backdrop="false" data-bs-keyboard="true" role="dialog" aria-labelledby="unassignedModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="unassignedModal" data-bs-backdrop="false" data-bs-keyboard="true" role="dialog"
+    aria-labelledby="unassignedModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -562,8 +564,8 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="empDetailsModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="empDetailsModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="empDetailsModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="empDetailsModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
 
@@ -591,8 +593,8 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="singleEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="singleEmployeeModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="singleEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="singleEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
 
@@ -621,8 +623,8 @@
     </div>
 </div>
 <!-- Publish Confirmation Modal -->
-<div class="modal fade" id="publishConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="publishConfirmModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="publishConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="publishConfirmModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -648,8 +650,8 @@
     </div>
 </div>
 <!-- Confirmation Modal -->
-<div class="modal fade" id="rosterConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="rosterConfirmModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="rosterConfirmModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="rosterConfirmModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -676,8 +678,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="UnEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="UnEmployeeModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="UnEmployeeModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="UnEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
 
@@ -701,8 +703,8 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="singleLineModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-labelledby="singleLineModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="singleLineModal" data-bs-backdrop="false" data-bs-keyboard="true"
+    aria-labelledby="singleLineModalLabel" aria-hidden="true">
     <div class="modal-dialog min-w-500px">
         <div class="modal-content bg-light">
 
@@ -1057,16 +1059,15 @@
                     // $('#loader').show();
                     let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
                         speedMap: [{
-                                range: [1,10],
-                                time: 30
-                            },{
-                                range: [1,20],
-                                time: 40
-                            },{
-                                range: [21, 40],
-                                time: 60
-                            }
-                        ],
+                            range: [1, 10],
+                            time: 30
+                        }, {
+                            range: [1, 20],
+                            time: 40
+                        }, {
+                            range: [21, 40],
+                            time: 60
+                        }],
                         defaultTime: 200
                     });
                     $.ajax({
@@ -1355,8 +1356,26 @@
                 let date = dates[0];
                 let endDate = dates[1] ? dates[1] : dates[0];
                 $('#loaderText').text('Generating roster...');
-                let fakeInterval = startModalLoader(date, endDate);
-
+                let fakeInterval = startModalLoader(date, endDate, {
+                    speedMap: [{
+                            range: [1, 3],
+                            time: 120
+                        }, //for minimum Range
+                        {
+                            range: [4, 7],
+                            time: 340
+                        },
+                        {
+                            range: [8, 20],
+                            time: 580
+                        },
+                        {
+                            range: [21, 40],
+                            time: 420
+                        } //for Maximum Range
+                    ],
+                    defaultTime: 200
+                });
                 $.ajax({
                     url: "{{ url('api/staff-sequence-auto-generate') }}",
                     method: 'post',
@@ -1461,7 +1480,7 @@
 
                 if (airport_id) {
                     $('#loaderText').text('Allocating employee...');
-                    let fakeInterval = startModalLoader("01-Oct-2025", "15-Oct-2025", {
+                    let fakeInterval = startModalLoader(date, endDate, {
                         speedMap: [{
                                 range: [1, 3],
                                 time: 20

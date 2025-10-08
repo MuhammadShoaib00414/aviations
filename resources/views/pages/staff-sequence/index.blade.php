@@ -1503,6 +1503,7 @@
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
                     const leave = $triggerElement.attr('data-leave') === "OFF DAY";
+                    const isAssigned = $triggerElement.attr('data-is_assigned') == "true";
                     let items;
                     if (shift_type) {
                         // Only show Remove Duty when shift_type is 1
@@ -1515,17 +1516,17 @@
                     } else {
                         // Show all as before
                         items = {
-                            // ...(!isBreak && !isTerminal ? {"view": {
-                            //     name: "View All SLA",
-                            //     icon: "paste"
-                            // }} : {}),
+                            ...(!isBreak && !isTerminal ? {"view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            }} : {}),
 
-                            // ...(!isTraining && !isBreak && !isTerminal ? {
-                            //     "duplicate": {
-                            //         name: "Add New SLA",
-                            //         icon: "add"
-                            //     },
-                            // } : {}),
+                            ...(!isTraining && !isBreak && !isTerminal ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
                             ...(!leave ? {
                                 "day-off": {
                                     name: "Assign Day Off",
@@ -1538,11 +1539,11 @@
                                     icon: "delete"
                                 },
                             } : {}),
-
-                            // "remove": {
-                            //     name: "Remove Duty",
-                            //     icon: "delete"
-                            // },
+                            
+                            ...(isAssigned ? {"remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            },} : {}),
                             ...(!isBreak && !isTerminal ? {
                                 "assign-line": {
                                     name: "Assign Line",
