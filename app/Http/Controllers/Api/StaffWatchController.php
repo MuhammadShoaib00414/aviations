@@ -586,10 +586,10 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    } elseif($sla_flightType=='pickDefault'){
-                        $dep_req=$defaultData->dep_staff_req ?? 0;
-                        $arr_req=$defaultData->arr_staff_req ?? 0;
-                        $turn_req=$defaultData->turn_staff_req ?? 0;
+                    } elseif ($sla_flightType == 'pickDefault') {
+                        $dep_req = $defaultData->dep_staff_req ?? 0;
+                        $arr_req = $defaultData->arr_staff_req ?? 0;
+                        $turn_req = $defaultData->turn_staff_req ?? 0;
                         $loop_count         = $dep_req + $arr_req + $turn_req;
                         if ($loop_count > $staff_count) {
                             $loop_count     = $loop_count - $staff_count;
@@ -606,7 +606,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    }   
+                    }
                 }
             }
         }
@@ -643,12 +643,17 @@ class StaffWatchController extends Controller
 
         if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
             return "A/C Type";
-        }
-         
-         else if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id != $slaType->aircraft_type_id) {
+        } else if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id != $slaType->aircraft_type_id) {
             return "pickDefault";
-         }
-         else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+        } else if ($sla_flight->type == "Body Type" && $sla_service_count > 1) {
+            $flightDuration = Carbon::parse($sla_flight->std)->diffInMinutes($sla_flight->sta);
+            $flightBody = $flightDuration > 360 ? "Wide Body" : "Narrow Body";
+            if (isset($slaType) && $slaType->body_type == $flightBody) {
+                return "Body Type";
+            } else {
+                return "pickDefault";
+            }
+        } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
             return "Default";
         }
 
