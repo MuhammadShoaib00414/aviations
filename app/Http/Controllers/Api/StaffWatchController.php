@@ -4329,7 +4329,7 @@ class StaffWatchController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Terminal gap added successfully.',
+            'message' => 'Terminal gap added.',
             'gap'     => $terminalGap,
         ]);
     }
@@ -4391,7 +4391,7 @@ class StaffWatchController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Break sequence added successfully.',
+            'message' => 'Break added.',
             'break' => $breakSequence,
         ]);
     }
@@ -4420,7 +4420,7 @@ class StaffWatchController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => ($sequence->is_terminal_gap ? 'Terminal gap' : 'Break') . ' removed successfully.',
+            'message' => ($sequence->is_travel ? 'Terminal gap' : 'Break') . ' removed.',
         ]);
     }
 

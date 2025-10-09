@@ -1080,6 +1080,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/add-terminal') }}",
@@ -1093,6 +1095,19 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        if (data.success == true) {
+                                            renderFlasher(
+                                                'success',
+                                                'Success',
+                                                data.message
+                                            );
+                                        } else {
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                data.message
+                                            );
+                                        }
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1115,6 +1130,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/add-break') }}",
@@ -1128,6 +1145,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1150,6 +1172,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -1163,6 +1187,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1185,6 +1214,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -1198,6 +1229,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -2020,6 +2056,7 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -2033,6 +2070,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                         renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -2055,6 +2097,7 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -2068,6 +2111,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
