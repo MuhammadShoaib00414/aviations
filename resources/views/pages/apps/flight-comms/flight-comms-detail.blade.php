@@ -24,6 +24,7 @@
 
         $std_show = $std; // 👈 STD always show for departure
 
+
         if (!empty($atd)) {
             $time_label = 'ATD';
             $date_time = $atd;
@@ -158,6 +159,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
+
                         <span class="ms-3 w-65px d-inline-flex"> {{ $std_show }}</span>
                     @endif
 

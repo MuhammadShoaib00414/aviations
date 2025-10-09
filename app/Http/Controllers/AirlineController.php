@@ -3066,7 +3066,7 @@ class AirlineController extends Controller
                 $airlineData        = $data['data']['airline'];
                 $aircraftTypesData  = $airlineData['aircraft_types'] ?? [];
                 $aircraftData       = $airlineData['aircraft'] ?? [];
-                $airlineSettingData = $airlineData['airline_setting'] ?? null;
+                $airlineSettingData = $airlineData['setting'] ?? null;
                 $cabinData          = $airlineSettingData['cabins'] ?? [];
 
                 unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
@@ -3111,13 +3111,14 @@ class AirlineController extends Controller
                     }
 
                     // Insert Airline Settings
+
                     if (!empty($airlineSettingData)) {
 
                         unset(
                             $airlineSettingData['id'],
                             $airlineSettingData['created_at'],
                             $airlineSettingData['updated_at'],
-                            $airlineSettingData['cabins'] // remove nested data
+                            $airlineSettingData['cabins']
                         );
 
                         $airlineSettingData['airline_id'] = $airline->id;
@@ -3125,8 +3126,7 @@ class AirlineController extends Controller
 
                         $setting = AirlineSetting::create($airlineSettingData);
 
-                        // Insert related cabins
-                        if (!empty($cabinData) && count($cabinData) > 0) {
+                        if (!empty($cabinData)) {
                             $cabinsToInsert = [];
                             foreach ($cabinData as $cabin) {
                                 unset($cabin['id'], $cabin['created_at'], $cabin['updated_at'], $cabin['airline_setting_id']);
@@ -3509,8 +3509,8 @@ class AirlineController extends Controller
         )
             ->with([
                 'airline:id,picture,mobile_logo',
-                'departureAirport:id,iata_code,city',
-                'arrivalAirport:id,iata_code,city'
+                'departureAirport:id,iata_code,icao_code,city',
+                'arrivalAirport:id,iata_code,icao_code,city'
             ])
             ->where('aircraft_id', $id)
             ->whereNotNull(['arrival_airport_id', 'departure_airport_id'])
@@ -5154,13 +5154,16 @@ class AirlineController extends Controller
 
     public function pullAirlineMasterData(Request $request)
     {
+
         $iata = $request->input('iata'); // e.g. BA
         $icao = $request->input('icao'); // e.g. BAW
+
 
         $airline = Airline::with(['aircraftTypes', 'aircraft', 'setting.cabins'])
             ->where('iata', $iata)
             ->orWhere('icao', $icao)
             ->first();
+
 
         if (!$airline) {
             return response()->json([
