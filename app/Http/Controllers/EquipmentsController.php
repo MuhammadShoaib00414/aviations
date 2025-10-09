@@ -124,13 +124,13 @@ class EquipmentsController extends Controller
                     ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>'
                     : 'N/A',
                 'created_date' => $equipmentTypes->created_date
-                    ? Carbon::parse($equipmentTypes->created_date)->format('Y m d H:i')
+                    ? Carbon::parse($equipmentTypes->created_date)->format('Y-m-d H:i')
                     : 'N/A',
                 'updated_by' => $UpdatedByEmployee
                     ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>'
                     : 'N/A',
                 'updated_date' => $equipmentTypes->updated_date
-                    ? Carbon::parse($equipmentTypes->updated_date)->format('Y m d H:i')
+                    ? Carbon::parse($equipmentTypes->updated_date)->format('Y-m-d H:i')
                     : 'N/A',
                 'actions' => (function () use ($equipmentTypes) {
                     $buttons = [];
@@ -462,8 +462,8 @@ class EquipmentsController extends Controller
                 ['key' => 'Serial Number', 'value' =>  $request->filled('Serial_number') ? $request->input('Serial_number') : 'N/A'],
                 ['key' => 'Registration Number', 'value' =>  $request->filled('Registration_number') ? $request->input('Registration_number') : 'N/A'],
                 ['key' => 'QR Code', 'value' =>  $request->filled('QR_code') ? $request->input('QR_code') : 'N/A'],
-                ['key' => 'Purchase Date', 'value' =>  $request->filled('Purchase_date') ? Carbon::parse($request->input('Purchase_date'))->format('Y m d') : 'N/A'],
-                ['key' => 'Warranty Date', 'value' =>  $request->filled('Warranty_date') ? Carbon::parse($request->input('Warranty_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $request->filled('Purchase_date') ? Carbon::parse($request->input('Purchase_date'))->format('Y-m-d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $request->filled('Warranty_date') ? Carbon::parse($request->input('Warranty_date'))->format('Y-m-d') : 'N/A'],
                 ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
                 ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
                 ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
@@ -767,8 +767,8 @@ class EquipmentsController extends Controller
                 ['key' => 'Serial Number', 'value' =>  $ValidatedEquipmentData['Serial_number'] ? $ValidatedEquipmentData['Serial_number'] : 'N/A'],
                 ['key' => 'Registration Number', 'value' =>  $ValidatedEquipmentData['Registration_number'] ? $ValidatedEquipmentData['Registration_number'] : 'N/A'],
                 ['key' => 'QR Code', 'value' =>  $ValidatedEquipmentData['QR_code'] ? $ValidatedEquipmentData['QR_code'] : 'N/A'],
-                ['key' => 'Purchase Date', 'value' =>  $ValidatedEquipmentData['Purchase_date'] ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y m d') : 'N/A'],
-                ['key' => 'Warranty Date', 'value' =>  $ValidatedEquipmentData['Warranty_date'] ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $ValidatedEquipmentData['Purchase_date'] ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y-m-d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $ValidatedEquipmentData['Warranty_date'] ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y-m-d') : 'N/A'],
                 ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
                 ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
                 ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
@@ -786,7 +786,7 @@ class EquipmentsController extends Controller
                 ['key' => 'Asset Location', 'value' => $validated['assign_staff'] && $validated['asset_location'] ? $validated['asset_location'] : 'N/A'],
                 ['key' => 'Document', 'value' => $validated['assign_staff'] &&  $request->hasFile('attachment') ? 'Attached' : 'Unattached'],
                 ['key' => 'Authorized Users', 'value' => $validated['assign_staff'] && $Employees ? implode(', ', $Employees) : 'N/A'],
-                ['key' => 'Assignment Date', 'value' => $validated['assign_staff'] && $validated['assignment_date'] ? Carbon::parse($validated['assignment_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Assignment Date', 'value' => $validated['assign_staff'] && $validated['assignment_date'] ? Carbon::parse($validated['assignment_date'])->format('Y-m-d') : 'N/A'],
             ];
 
             $module = Module::where('name', 'Equipment List')->first();
@@ -948,8 +948,8 @@ class EquipmentsController extends Controller
                 'Serial Number' => $OldEquipment->serial_number ? $OldEquipment->serial_number : 'N/A',
                 'Registration Number' => $OldEquipment->registration_number ? $OldEquipment->registration_number : 'N/A',
                 'QR Code' => $OldEquipment->qr_code ? $OldEquipment->qr_code : 'N/A',
-                'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y m d') : 'N/A',
-                'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y m d') : 'N/A',
+                'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y-m-d') : 'N/A',
+                'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y-m-d') : 'N/A',
                 'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
                 'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
                 'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
@@ -968,7 +968,7 @@ class EquipmentsController extends Controller
                 'Asset Location' => $OldEquipmentAssign->asset_location ? $OldEquipmentAssign->asset_location : 'N/A',
                 'Assigned Document' => $OldEquipmentAssign != null && $OldEquipmentAssign->attachment != null ? 'Attached' : 'Unattached',
                 'Authorized Users' => !empty($OldEmployees) ? implode(' , ', $OldEmployees) : 'N/A',
-                'Assignment Date' => $OldEquipmentAssign != null && $OldEquipmentAssign->assignment_date != null ? Carbon::parse($OldEquipmentAssign->assignment_date)->format('Y m d') : 'N/A',
+                'Assignment Date' => $OldEquipmentAssign != null && $OldEquipmentAssign->assignment_date != null ? Carbon::parse($OldEquipmentAssign->assignment_date)->format('Y-m-d') : 'N/A',
             ];
 
             $NewEquipType = $ValidatedEquipmentData['equipment_type'] != null ? EquipmentType::find($ValidatedEquipmentData['equipment_type']) : null;
@@ -997,8 +997,8 @@ class EquipmentsController extends Controller
                 'Serial Number' => $ValidatedEquipmentData['Serial_number']  ? $ValidatedEquipmentData['Serial_number']  : 'N/A',
                 'Registration Number' => $ValidatedEquipmentData['Registration_number']  ? $ValidatedEquipmentData['Registration_number']  : 'N/A',
                 'QR Code' => $ValidatedEquipmentData['QR_code']  ? $ValidatedEquipmentData['QR_code']  : 'N/A',
-                'Purchase Date' => $ValidatedEquipmentData['Purchase_date']  ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y m d') : 'N/A',
-                'Warranty Date' => $ValidatedEquipmentData['Warranty_date']  ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y m d') : 'N/A',
+                'Purchase Date' => $ValidatedEquipmentData['Purchase_date']  ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y-m-d') : 'N/A',
+                'Warranty Date' => $ValidatedEquipmentData['Warranty_date']  ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y-m-d') : 'N/A',
                 'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
                 'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
                 'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',
@@ -1017,7 +1017,7 @@ class EquipmentsController extends Controller
                 'Asset Location' => $validated['asset_location'] ? $validated['asset_location'] : 'N/A',
                 'Assigned Document' =>  $request->hasFile('attachment') ? 'Attached' : 'Unattached',
                 'Authorized Users' => !empty($NewEmployees) ? implode(' , ', $NewEmployees) : 'N/A',
-                'Assignment Date' =>  $validated['assignment_date'] != null ? Carbon::parse($validated['assignment_date'])->format('Y m d') : 'N/A',
+                'Assignment Date' =>  $validated['assignment_date'] != null ? Carbon::parse($validated['assignment_date'])->format('Y-m-d') : 'N/A',
             ];
 
             $changedValues = [];
@@ -1635,8 +1635,8 @@ class EquipmentsController extends Controller
             'Serial Number' => $OldEquipment->serial_number ? $OldEquipment->serial_number : 'N/A',
             'Registration Number' => $OldEquipment->registration_number ? $OldEquipment->registration_number : 'N/A',
             'QR Code' => $OldEquipment->qr_code ? $OldEquipment->qr_code : 'N/A',
-            'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y m d') : 'N/A',
-            'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y m d') : 'N/A',
+            'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y-m-d') : 'N/A',
+            'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y-m-d') : 'N/A',
             'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
             'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
             'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
@@ -1666,8 +1666,8 @@ class EquipmentsController extends Controller
             'Serial Number' => $request->filled('Serial_number')  ? $request->input('Serial_number')  : 'N/A',
             'Registration Number' => $request->filled('Registration_number')  ? $request->input('Registration_number')  : 'N/A',
             'QR Code' => $request->filled('QR_code')  ? $request->input('QR_code')  : 'N/A',
-            'Purchase Date' => $request->filled('Purchase_date')  ? Carbon::parse($request->input('Purchase_date'))->format('Y m d') : 'N/A',
-            'Warranty Date' => $request->filled('Warranty_date')  ? Carbon::parse($request->input('Warranty_date'))->format('Y m d') : 'N/A',
+            'Purchase Date' => $request->filled('Purchase_date')  ? Carbon::parse($request->input('Purchase_date'))->format('Y-m-d') : 'N/A',
+            'Warranty Date' => $request->filled('Warranty_date')  ? Carbon::parse($request->input('Warranty_date'))->format('Y-m-d') : 'N/A',
             'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
             'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
             'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',

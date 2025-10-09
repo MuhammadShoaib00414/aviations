@@ -103,10 +103,10 @@ class EmailNotificationFhrController extends Controller
                     }
                 })
                 ->addColumn('created_at_formatted', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M y H:i') : '';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('updated_at_formatted', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M y H:i') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
                     $firstId = EmailNotificationFhr::where('name', $row->name)
@@ -367,6 +367,7 @@ class EmailNotificationFhrController extends Controller
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
                     'created_by' => $originalFhr->created_by,
+                    'created_by_time' => $originalFhr->created_by_time,
                     'updated_by' => Auth::id(),
                     'updated_by_time' => now()
                 ]);
