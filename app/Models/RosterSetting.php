@@ -21,6 +21,7 @@ class RosterSetting extends Model
         'single_line_services',
         'assigned_services',
         'shift_department',
+        'shift_employee',
         'min_duty_before_break',
         'break_type',
         'flight_group',

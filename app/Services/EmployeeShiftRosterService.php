@@ -114,6 +114,32 @@ class EmployeeShiftRosterService
             if (!isset($departmentRequirements[$deptId])) continue;
 
             foreach ($employees as $employee) {
+
+                $isAvailable = true;
+
+                foreach ($employee->notAvailable as $na) {
+                    if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                        if (
+                            Carbon::parse($date)->between(
+                                Carbon::parse($na->from_date_time),
+                                Carbon::parse($na->to_date_time)
+                            )
+                        ) {
+                            $isAvailable = false;
+                        }
+                    }
+                    if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                        $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                        if (strtolower($na->days) === $currentDay) {
+                            $isAvailable = true;
+                        }
+                    }
+                }
+
+                if (!$isAvailable) {
+                    continue;
+                }
+
                 $shift = $employee->shift;
                 $shiftId = $shift->id;
 
@@ -156,6 +182,31 @@ class EmployeeShiftRosterService
 
                 for ($i = 0; $i < $requiredStaff && $employeeIndex < count($availableEmployees); $i++) {
                     $employee = $availableEmployees[$employeeIndex];
+
+                    $isAvailable = true;
+                    foreach ($employee->notAvailable as $na) {
+                        if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                            if (
+                                Carbon::parse($date)->between(
+                                    Carbon::parse($na->from_date_time),
+                                    Carbon::parse($na->to_date_time)
+                                )
+                            ) {
+                                $isAvailable = false;
+                            }
+                        }
+                        if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                            $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                            if (strtolower($na->days) === $currentDay) {
+                                $isAvailable = true;
+                            }
+                        }
+                    }
+
+                    if (!$isAvailable) {
+                        break;
+                    }
+
                     $row++;
                     $record = $this->makeRecord($employee, $shift, $date, $airportId, $row);
 
@@ -246,6 +297,11 @@ class EmployeeShiftRosterService
 
     public function makeRosterForSelectedEmployees($airportId, $date, $group_id, $hiddenPosition, $exemptPosition, $employeeIds)
     {
+
+        if (empty($employeeIds)) {
+            return;
+        }
+
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $rawRows = StaffSequence::with(['slaService.airlineSla'])
@@ -332,6 +388,32 @@ class EmployeeShiftRosterService
                 continue;
             }
 
+            $isAvailable = true;
+
+            foreach ($employee->notAvailable as $na) {
+                if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                    if (
+                        Carbon::parse($date)->between(
+                            Carbon::parse($na->from_date_time),
+                            Carbon::parse($na->to_date_time)
+                        )
+                    ) {
+                        $isAvailable = false;
+                    }
+                }
+                if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                    $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                    if (strtolower($na->days) === $currentDay) {
+                        $isAvailable = true;
+                    }
+                }
+            }
+
+            if (!$isAvailable) {
+                continue;
+            }
+
+
             $shift = $employee->shift;
             $row++;
             $record = $this->makeRecord($employee, $shift, $date, $airportId, $row);
@@ -347,17 +429,40 @@ class EmployeeShiftRosterService
         }
 
         $shifts = Shift::where('status', 'active')->get();
-        if($shifts->isEmpty()) return;
+        if ($shifts->isEmpty()) return;
         $shiftCount = $shifts->count();
 
         foreach ($employeesWithoutShift as $empId => $employee) {
             $isAlreadyAssigned = StaffSequence::where('employee_id', $empId)
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->exists();
+                ->where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->exists();
 
             if ($isAlreadyAssigned) {
-            continue;
+                continue;
+            }
+            $isAvailable = true;
+            foreach ($employee->notAvailable as $na) {
+                if (!empty($na->from_date_time) && !empty($na->to_date_time)) {
+                    if (
+                        Carbon::parse($date)->between(
+                            Carbon::parse($na->from_date_time),
+                            Carbon::parse($na->to_date_time)
+                        )
+                    ) {
+                        $isAvailable = false;
+                    }
+                }
+                if (!empty($na->days) && !empty($na->from) && !empty($na->to)) {
+                    $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                    if (strtolower($na->days) === $currentDay) {
+                        $isAvailable = true;
+                    }
+                }
+            }
+
+            if (!$isAvailable) {
+                continue;
             }
 
             static $index = 0;
@@ -366,11 +471,11 @@ class EmployeeShiftRosterService
             $record = $this->makeRecord($employee, $assignedShift, $date, $airportId, $row);
 
             if (isset($record[0])) {
-            $data[] = $record[0];
-            $data[] = $record[1];
-            $row++;
+                $data[] = $record[0];
+                $data[] = $record[1];
+                $row++;
             } else {
-            $data[] = $record;
+                $data[] = $record;
             }
             $index++;
         }
