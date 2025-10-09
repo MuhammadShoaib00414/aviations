@@ -2059,7 +2059,7 @@ class StaffWatchController extends Controller
                         "group"         => $group,
                         'className'  => $abbr,
                         // 'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
-                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_event='{$isEvent}' data-is_reporting='{$isEvent}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                        'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_training='{$roster_service->is_training}' data-is_duplicate='{$roster_service->is_duplicate}' data-is_event='{$isEvent}' data-is_reporting='{$isEvent}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' data-is_assigned='true' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                     ];
                     continue;
                 } else if ($roster_service->employee_id) {
@@ -2251,7 +2251,7 @@ class StaffWatchController extends Controller
                     // ",
 
                     'className'  => !$roster_service->is_training ? $abbr : "trainingSLA",
-                    'content'    => "<div id='{$roster_service->row}'   data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_event='{$isEvent}' data-is_training='{$roster_service->is_training}' data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' data-shift_type='{$shift_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'   data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_event='{$isEvent}' data-is_training='{$roster_service->is_training}' data-is_duplicate='{$roster_service->is_duplicate}'  data-is_terminal='{$roster_service->is_travel}' data-airline_id='{$airline_id}' data-flight_id='{$flight_id}' associate='{$line_type}' data-shift_type='{$shift_type}' data-is_assigned='true' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -2412,7 +2412,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$employeeAirport}-{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' data-is_assigned='false' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$employeeAirport}-{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }
@@ -4239,6 +4239,22 @@ class StaffWatchController extends Controller
         return $newRow;
     }
 
+    private function rearrangeRow($after_row, $airport_id, $date)
+    {
+        $lines      = StaffSequence::where('row', '>', $after_row)
+            ->where('airport_id', $airport_id)
+            ->whereNotIn('row', [498])
+            ->where('date', $date)
+            ->get();
+
+        $lines->map(function ($lines) use ($after_row) {
+            if ($lines) {
+                $lines->row = $lines->row - 1;
+                $lines->save();
+            }
+        });
+    }
+
     public function addTerminalGap(Request $request)
     {
         $request->validate([
@@ -4313,7 +4329,7 @@ class StaffWatchController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Terminal gap added successfully.',
+            'message' => 'Terminal gap added.',
             'gap'     => $terminalGap,
         ]);
     }
@@ -4375,7 +4391,7 @@ class StaffWatchController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Break sequence added successfully.',
+            'message' => 'Break added.',
             'break' => $breakSequence,
         ]);
     }
@@ -4404,7 +4420,7 @@ class StaffWatchController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => ($sequence->is_terminal_gap ? 'Terminal gap' : 'Break') . ' removed successfully.',
+            'message' => ($sequence->is_travel ? 'Terminal gap' : 'Break') . ' removed.',
         ]);
     }
 
@@ -4773,15 +4789,23 @@ class StaffWatchController extends Controller
             ], 404);
         }
 
-        $abbr = $staffSequence->slaService->abbr;
+        $rowValue = 0;
+
+        if ($staffSequence->shift_type == 1) {
+            $staffSequence->delete();
+        } else {
+            $abbr = $staffSequence->slaService->abbr;
 
 
-        $rowValue = 498;
+            $rowValue = 498;
 
-        $staffSequence->update([
-            'employee_id' => null,
-            'row'         => $rowValue
-        ]);
+            $staffSequence->update([
+                'employee_id' => null,
+                'row'         => $rowValue
+            ]);
+        }
+
+
 
         return response()->json([
             'success' => true,
@@ -7843,6 +7867,7 @@ class StaffWatchController extends Controller
                     $data = $this->addNewRow($date, $airport_id, $after_row);
                     $newData['row'] = $data['row'];
                     $newData['employee_id'] = null;
+                    $newData['is_duplicate'] = true;
                     StaffSequence::where('id', $data->id)->where('row', $data->row)->update($newData);
                     $duplicate->row = $data['row'];
                 } else {
@@ -7867,6 +7892,34 @@ class StaffWatchController extends Controller
             $message = $request->filled('is_training') ? 'Training SLA added' : 'New SLA added';
 
             return response()->json(['status' => true, 'message' => $message, 'data' => $duplicate]);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => false, 'message' => 'error', 'data' => $th]);
+        }
+    }
+
+    public function removeSLA(Request $request)
+    {
+        $request->validate([
+            'staff_sequence_id' => 'required|integer|exists:staff_sequences,id',
+        ]);
+
+        try {
+            $staff_sequences_id = $request->get('staff_sequence_id');
+            $date = Carbon::parse($request->get('date'));
+            $airport_id = $request->airport_id;
+
+            $staffSequence = StaffSequence::find($staff_sequences_id);
+            $after_row = $staffSequence->row;
+            $staffSequencesCount = StaffSequence::where('airport_id', $airport_id)->whereDate('date', $date)->where('row', $after_row)->count();
+
+            $staffSequence->delete();
+
+             if($staffSequencesCount == 1){
+                $this->rearrangeRow($after_row, $airport_id, $date);
+             }
+
+
+            return response()->json(['status' => true, 'message' => 'SLA removed']);
         } catch (\Throwable $th) {
             return response()->json(['status' => false, 'message' => 'error', 'data' => $th]);
         }

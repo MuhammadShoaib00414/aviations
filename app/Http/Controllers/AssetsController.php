@@ -180,13 +180,13 @@ class AssetsController extends Controller
                     ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>'
                     : 'N/A',
                 'created_date' => $assettype->created_date
-                    ? Carbon::parse($assettype->created_date)->format('Y m d H:i')
+                    ? Carbon::parse($assettype->created_date)->format('Y-m-d H:i')
                     : 'N/A',
                 'updated_by' => $UpdatedByEmployee
                     ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>'
                     : 'N/A',
                 'updated_date' => $assettype->updated_date
-                    ? Carbon::parse($assettype->updated_date)->format('Y m d H:i')
+                    ? Carbon::parse($assettype->updated_date)->format('Y-m-d H:i')
                     : 'N/A',
                 'actions' => (function () use ($assettype) {
                     $buttons = [];
@@ -439,8 +439,8 @@ class AssetsController extends Controller
                 ['key' => 'Model', 'value' =>  $request->filled('model') ? $request->input('model') : 'N/A'],
                 ['key' => 'Serial Number', 'value' =>  $request->filled('serial_number') ? $request->input('serial_number') : 'N/A'],
                 ['key' => 'Details', 'value' =>  $request->filled('details') ? $request->input('details') : 'N/A'],
-                ['key' => 'Purchase Date', 'value' =>  $request->filled('purchase_date') ? Carbon::parse($request->input('purchase_date'))->format('Y m d') : 'N/A'],
-                ['key' => 'Warranty Date', 'value' =>  $request->filled('warranty_expiry_date') ? Carbon::parse($request->input('warranty_expiry_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $request->filled('purchase_date') ? Carbon::parse($request->input('purchase_date'))->format('Y-m-d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $request->filled('warranty_expiry_date') ? Carbon::parse($request->input('warranty_expiry_date'))->format('Y-m-d') : 'N/A'],
                 ['key' => 'Purchase Cost', 'value' =>  $request->filled('purchase_cost') ? $request->input('purchase_cost') : 'N/A'],
                 ['key' => 'Condition', 'value' =>  $request->filled('condition') ? $request->input('condition') : 'N/A'],
                 ['key' => 'Current Location', 'value' =>  $request->filled('current_location')  ? $request->input('current_location') : 'N/A'],
@@ -540,8 +540,8 @@ class AssetsController extends Controller
             'Model' => $asset->model ? $asset->model : 'N/A',
             'Serial Number' => $asset->serial_number ? $asset->serial_number : 'N/A',
             'Details' => $asset->details ? $asset->details : 'N/A',
-            'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y m d') : 'N/A',
-            'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y m d') : 'N/A',
+            'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y-m-d') : 'N/A',
+            'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y-m-d') : 'N/A',
             'Purchase Cost' => $asset->purchase_cost ? $asset->purchase_cost : 'N/A',
             'Condition' => $asset->condition ? $asset->condition : 'N/A',
             'Current Location' => $asset->current_location ? $asset->current_location : 'N/A',
@@ -565,8 +565,8 @@ class AssetsController extends Controller
             'Model' => $validatedData['model'] ? $validatedData['model'] : 'N/A',
             'Serial Number' => $validatedData['serial_number'] ? $validatedData['serial_number'] : 'N/A',
             'Details' => $validatedData['details'] ? $validatedData['details'] : 'N/A',
-            'Purchase Date' => $validatedData['purchase_date'] ? Carbon::parse($validatedData['purchase_date'])->format('Y m d') : 'N/A',
-            'Warranty Date' => $validatedData['warranty_expiry_date'] ? Carbon::parse($validatedData['warranty_expiry_date'])->format('Y m d') : 'N/A',
+            'Purchase Date' => $validatedData['purchase_date'] ? Carbon::parse($validatedData['purchase_date'])->format('Y-m-d') : 'N/A',
+            'Warranty Date' => $validatedData['warranty_expiry_date'] ? Carbon::parse($validatedData['warranty_expiry_date'])->format('Y-m-d') : 'N/A',
             'Purchase Cost' => $validatedData['purchase_cost'] ? $validatedData['purchase_cost'] : 'N/A',
             'Condition' => $validatedData['condition'] ? $validatedData['condition'] : 'N/A',
             'Current Location' => $validatedData['current_location'] ? $validatedData['current_location'] : 'N/A',
@@ -921,8 +921,8 @@ class AssetsController extends Controller
                 ['key' => 'Model', 'value' =>  $assetValidated['model'] ? $assetValidated['model'] : 'N/A'],
                 ['key' => 'Serial Number', 'value' =>  $assetValidated['serial_number'] ? $assetValidated['serial_number'] : 'N/A'],
                 ['key' => 'Details', 'value' =>  $assetData['details'] ? $assetData['details'] : 'N/A'],
-                ['key' => 'Purchase Date', 'value' =>  $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y m d') : 'N/A'],
-                ['key' => 'Warranty Date', 'value' =>  $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y-m-d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y-m-d') : 'N/A'],
                 ['key' => 'Purchase Cost', 'value' =>  $assetValidated['purchase_cost'] ? $assetValidated['purchase_cost'] : 'N/A'],
                 ['key' => 'Condition', 'value' =>  $assetValidated['condition'] ? $assetValidated['condition'] : 'N/A'],
                 ['key' => 'Current Location', 'value' =>  $assetData['current_location']  ? $assetData['current_location'] : 'N/A'],
@@ -936,8 +936,8 @@ class AssetsController extends Controller
                 ['key' => 'Asset assign to staff', 'value' =>  $request->filled('flexCheckstaff') && $request->flexCheckstaff ? '✅' : '❌'],
                 ['key' => 'Document', 'value' => $request->flexCheckstaff &&  $request->hasFile('attachmentE') ? 'Attached' : 'Unattached'],
                 ['key' => 'Employees', 'value' => $request->flexCheckstaff && $Employees ? implode(', ', $Employees) : 'N/A'],
-                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A'],
-                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y-m-d') : 'N/A'],
+                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y-m-d') : 'N/A'],
                 ['key' => 'Usage Purpose', 'value' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A'],
             ];
 
@@ -1056,8 +1056,8 @@ class AssetsController extends Controller
                 'Model' => $asset->model ? $asset->model : 'N/A',
                 'Serial Number' => $asset->serial_number ? $asset->serial_number : 'N/A',
                 'Details' => $asset->details ? $asset->details : 'N/A',
-                'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y m d') : 'N/A',
-                'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y m d') : 'N/A',
+                'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y-m-d') : 'N/A',
+                'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y-m-d') : 'N/A',
                 'Purchase Cost' => $asset->purchase_cost ? $asset->purchase_cost : 'N/A',
                 'Condition' => $asset->condition ? $asset->condition : 'N/A',
                 'Current Location' => $asset->current_location ? $asset->current_location : 'N/A',
@@ -1072,8 +1072,8 @@ class AssetsController extends Controller
                 'Asset assign to staff' => $OldAssetAssign != null && $OldAssetAssign->is_assigned  ? '✅' : '❌',
                 'Assigned Document' => $OldAssetAssign != null && $OldAssetAssign->attachmentE != null ? 'Attached' : 'Unattached',
                 'Employees' => !empty($OldEmployees) ? implode(' , ', $OldEmployees) : 'N/A',
-                'Assigning Date' => $OldAssetAssign != null && $OldAssetAssign->assigning_date != null ? Carbon::parse($OldAssetAssign->assigning_date)->format('Y m d') : 'N/A',
-                'Review Date' => $OldAssetAssign != null && $OldAssetAssign->review_date != null ? Carbon::parse($OldAssetAssign->review_date)->format('Y m d') : 'N/A',
+                'Assigning Date' => $OldAssetAssign != null && $OldAssetAssign->assigning_date != null ? Carbon::parse($OldAssetAssign->assigning_date)->format('Y-m-d') : 'N/A',
+                'Review Date' => $OldAssetAssign != null && $OldAssetAssign->review_date != null ? Carbon::parse($OldAssetAssign->review_date)->format('Y-m-d') : 'N/A',
                 'Usage Purpose' => $OldAssetAssign != null && $OldAssetAssign->usage_purpose != null ? $OldAssetAssign->usage_purpose : 'N/A',
             ];
 
@@ -1102,8 +1102,8 @@ class AssetsController extends Controller
                 'Model' => $assetValidated['model'] ? $assetValidated['model'] : 'N/A',
                 'Serial Number' => $assetValidated['serial_number'] ? $assetValidated['serial_number'] : 'N/A',
                 'Details' => $assetValidated['details'] ? $assetValidated['details'] : 'N/A',
-                'Purchase Date' => $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y m d') : 'N/A',
-                'Warranty Date' => $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y m d') : 'N/A',
+                'Purchase Date' => $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y-m-d') : 'N/A',
+                'Warranty Date' => $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y-m-d') : 'N/A',
                 'Purchase Cost' => $assetValidated['purchase_cost'] ? $assetValidated['purchase_cost'] : 'N/A',
                 'Condition' => $assetValidated['condition'] ? $assetValidated['condition'] : 'N/A',
                 'Current Location' => $assetValidated['current_location'] ? $assetValidated['current_location'] : 'N/A',
@@ -1117,8 +1117,8 @@ class AssetsController extends Controller
                 'Asset assign to staff' => $request->filled('flexCheckstaff') && $request->flexCheckstaff != null  ? '✅' : '❌',
                 'Assigned Document' => $request->flexCheckstaff && $request->hasFile('attachmentE') ? 'Attached' : 'Unattached',
                 'Employees' =>  $request->flexCheckstaff && !empty($NewEmployees) ? implode(' , ', $NewEmployees) : 'N/A',
-                'Assigning Date' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A',
-                'Review Date' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A',
+                'Assigning Date' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y-m-d') : 'N/A',
+                'Review Date' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y-m-d') : 'N/A',
                 'Usage Purpose' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A',
             ];
 
@@ -1456,8 +1456,8 @@ class AssetsController extends Controller
                 ['key' => 'Asset assign to staff', 'value' =>  $request->filled('flexCheckstaff') && $request->flexCheckstaff ? '✅' : '❌'],
                 ['key' => 'Document', 'value' =>  $request->flexCheckstaff && $request->hasFile('attachmentE') ? 'Attached' : 'Unattached'],
                 ['key' => 'Employees', 'value' => $request->flexCheckstaff &&  $Employees ? implode(', ', $Employees) : 'N/A'],
-                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A'],
-                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y-m-d') : 'N/A'],
+                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y-m-d') : 'N/A'],
                 ['key' => 'Usage Purpose', 'value' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A'],
             ];
 
@@ -2004,7 +2004,7 @@ class AssetsController extends Controller
             ['key' => 'Return Form', 'value' =>  $ReturnFrom != null ? ($ReturnFrom->airport?->iata_code ?? '') . ' | ' . ($ReturnFrom->position?->name ?? '') . ' | ' . $ReturnFrom->name : 'N/A'],
             ['key' => 'Document', 'value' =>  $request->hasFile('return_attachment') ? 'Attached' : 'Unattached'],
             ['key' => 'Employee Return To', 'value' =>  $ReturnTo != null ? ($ReturnTo->airport?->iata_code ?? '') . ' | ' . ($ReturnTo->position?->name ?? '') . ' | ' . $ReturnTo->name : 'N/A'],
-            ['key' => 'Return Date', 'value' =>  $request->filled('Return_Date') ? Carbon::parse($request->Return_Date)->format('Y m d') : 'N/A'],
+            ['key' => 'Return Date', 'value' =>  $request->filled('Return_Date') ? Carbon::parse($request->Return_Date)->format('Y-m-d') : 'N/A'],
             ['key' => 'Reason Of Return', 'value' =>  $request->filled('Return_Reason') ? $request->Return_Reason : 'N/A'],
         ];
 
@@ -2108,12 +2108,12 @@ class AssetsController extends Controller
             })
             ->addColumn('assignment_date', function ($row) {
                 return $row->assigning_date
-                    ? date('d-M-y', strtotime($row->assigning_date))
+                    ? date('Y-m-d', strtotime($row->assigning_date))
                     : '-';
             })
             ->addColumn('review_date', function ($row) {
                 return $row->review_date
-                    ? date('d-M-y', strtotime($row->review_date))
+                    ? date('Y-m-d', strtotime($row->review_date))
                     : '-';
             })
             ->addColumn('usage_purpose', function ($row) {
@@ -2175,12 +2175,12 @@ class AssetsController extends Controller
 
             ->addColumn('assignment_date', function ($row) {
                 return $row->assigning_date
-                    ? date('d-M-y', strtotime($row->assigning_date))
+                    ? date('Y-m-d', strtotime($row->assigning_date))
                     : '-';
             })
             ->addColumn('review_date', function ($row) {
                 return $row->review_date
-                    ? date('d-M-y', strtotime($row->review_date))
+                    ? date('Y-m-d', strtotime($row->review_date))
                     : '-';
             })
             ->addColumn('usage_purpose', function ($row) {
