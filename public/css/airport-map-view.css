@@ -311,8 +311,8 @@ table#allDeparturesFlightTable.dataTable {
     font-size: 0.75rem !important;
     margin-right: 0px !important;
 }
-.w-60px.mh-21px {
-    max-width: 55px !important;
+.mw-60px.mh-21px {
+    max-width: 52px !important;
 }
 .m-0.d-flex .w-70px {
     width: 55px !important;

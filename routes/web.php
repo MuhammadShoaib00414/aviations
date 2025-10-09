@@ -56,7 +56,6 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\ChoosePanelController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
-use App\Http\Controllers\AircraftCargoPositionController;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Api\ScrapperController;
@@ -71,8 +70,8 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PaxReportController;
-
 use App\Http\Controllers\Occ\PtsReportController;
+
 use App\Http\Controllers\Occ\SCMReportController;
 use App\Http\Controllers\Occ\ULDReportController;
 use App\Http\Controllers\RosterSettingController;
@@ -81,36 +80,36 @@ use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
-
 use App\Http\Controllers\AirlineSettingController;
+
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
-
 use App\Http\Controllers\FlightPositionController;
+
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
-
 use App\Http\Controllers\SystemSecurityController;
+
 use App\Http\Controllers\Admin\AttendaceController;
-
 use App\Http\Controllers\Admin\LeaveTypeController;
-use App\Http\Controllers\HRM\DesignationController;
 
+use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\PayRollHourController;
+
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\FlightNumberDataController;
-
-
 use App\Http\Controllers\HRM\BiddingLeaveController;
+
+
 use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
-
 use App\Http\Controllers\Admin\FlightStaffController;
+
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\FlightPositionNewController;
 use App\Http\Controllers\userdevicesaccessController;
@@ -129,11 +128,13 @@ use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
+use App\Http\Controllers\AircraftCargoPositionController;
 use App\Http\Controllers\Occ\PaxTransferReportController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
@@ -261,6 +262,10 @@ Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse
 Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
 Route::get('delete-duplicate/{id}', [ApiTestingController::class, 'deleteDuplicateFlight'])->name('deleteDuplicateFlight');
 Route::get('auto-schedule', [ApiTestingController::class, 'autoSchedule'])->name('autoSchedule');
+
+
+
+
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);

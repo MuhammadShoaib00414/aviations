@@ -4525,9 +4525,6 @@ if (!function_exists('LDSHandler')) {
             $flight->master_id = $master_id;
             $flight->save();
         }
-
-        
-        log::info('LDS Message Record: ' . json_encode($messageRecord));
         if ($flight) {
             $attribute_message = [
                 'flight_id' => $flight->id,
