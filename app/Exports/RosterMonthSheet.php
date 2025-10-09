@@ -62,6 +62,7 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
             // Log::info($employeeData);
             $row['Duties Hours'] = $employeeData['totals']['formatted_duty_time'];
             $row['Days Off'] = $employeeData['totals']['days_off'];
+            $row['Not Available'] = $employeeData['totals']['total_not_available'];
             $row['Leaves'] = $employeeData['totals']['approved_leaves'];
             if ($this->request['status'] == 'approved-pending') {
                 $row['Pending Leaves'] = $employeeData['totals']['pending_leaves'];
@@ -81,6 +82,10 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
 
         if ($dateData['is_day_off']) {
             return 'Day Off';
+        }
+
+        if ($dateData['is_not_available'] || $dateData['is_partial_available']) {
+            return 'Not Available';
         }
 
         if ($dateData['leave']) {
@@ -120,6 +125,7 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
 
         $headings[] = 'Duties Hours';
         $headings[] = 'Days Off';
+        $headings[] = 'Not Available';
         $headings[] = 'Leaves';
 
         if ($this->request['status'] == 'approved-pending') {
@@ -223,6 +229,14 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
         $dayOffConditional->getStyle()->getFill()->setFillType(Fill::FILL_SOLID);
         $dayOffConditional->getStyle()->getFill()->getStartColor()->setRGB('F0A640');
         $allConditionals[] = $dayOffConditional;
+
+        // 1. Rule for "Not Available"
+        $notAvailableConditional = new Conditional();
+        $notAvailableConditional->setConditionType(Conditional::CONDITION_EXPRESSION);
+        $notAvailableConditional->setConditions(['NOT(ISERROR(SEARCH("Not Available",F2)))']);
+        $notAvailableConditional->getStyle()->getFill()->setFillType(Fill::FILL_SOLID);
+        $notAvailableConditional->getStyle()->getFill()->getStartColor()->setRGB('FFC700');
+        $allConditionals[] = $notAvailableConditional;
 
         // 2. Rule for "Pending" status
         $pendingLeaveConditional = new Conditional();

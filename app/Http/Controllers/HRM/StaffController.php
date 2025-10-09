@@ -250,7 +250,6 @@ class StaffController extends Controller
                             Delete
                         </button>
                     ";
-
                 }
 
                 $actionButtons .= "</div>";
@@ -293,7 +292,7 @@ class StaffController extends Controller
         });
 
         //   return response()->json(['data' => $data]);
-//        dd($airports);
+        //        dd($airports);
 
         return view('pages.apps.hr-module.staff-list.index', compact('employees', 'airports', 'departments', 'data'));
         // } else {
@@ -2852,7 +2851,7 @@ class StaffController extends Controller
         $user = User::where('id', '=', $employee->user_id)->first();
         $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
         $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
-//        $payslips = PaySlip::where('created_by', $id)->get();
+        //        $payslips = PaySlip::where('created_by', $id)->get();
 
         $employee->deleted_at =  now();
         $user->deleted_at =  now();
@@ -2865,9 +2864,9 @@ class StaffController extends Controller
             $contractdelete->delete();
         }
 
-//        foreach ($payslips as $payslip) {
-//            $payslip->delete();
-//        }
+        //        foreach ($payslips as $payslip) {
+        //            $payslip->delete();
+        //        }
 
         $dir = storage_path('uploads/document/');
         foreach ($emp_documents as $emp_document) {
@@ -2891,7 +2890,7 @@ class StaffController extends Controller
         return response()->json($response);
 
 
-//        return redirect('/hr/staff')->with('success', 'Employee deleted.');
+        //        return redirect('/hr/staff')->with('success', 'Employee deleted.');
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -3760,9 +3759,19 @@ class StaffController extends Controller
             ->whereDate('date', $todayDate)
             ->exists();
 
-
-
-
+        $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
+            ->where(function ($query) use ($todayDate, $todayDayName) {
+                $query->where(function ($q) use ($todayDate) {
+                    $q->whereDate('from_date_time', '<=', $todayDate)
+                        ->whereDate('to_date_time', '>=', $todayDate);
+                })
+                    ->orWhere(function ($q) use ($todayDayName) {
+                        $q->where('days', $todayDayName)
+                            ->where('from_date_time', null)
+                            ->where('to_date_time', null);
+                    });
+            })
+            ->exists();
 
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
@@ -3809,6 +3818,7 @@ class StaffController extends Controller
             'TodayFormattedDutyTime' => $TodayformattedDutyTime,
             'isOnLeave' => $isonLeave,
             'EmployeeDayOff' => $EmployeeDayOff,
+            'EmployeeNotAvailable' => $employeeNotAvailable,
             'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
             'todayShiftFormattedTime' => $todayShiftFormattedTime,
         ];
@@ -4048,10 +4058,26 @@ class StaffController extends Controller
                     ->where('status', 'Approved')
                     ->exists();
 
-                // Check not availability for the day
+                // Check day Off for the day
                 $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee_id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
+                    ->exists();
+
+
+                // check not avaibility for the day
+                $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee_id)
+                    ->where(function ($query) use ($dateStr, $dayName) {
+                        $query->where(function ($q) use ($dateStr) {
+                            $q->whereDate('from_date_time', '<=', $dateStr)
+                                ->whereDate('to_date_time', '>=', $dateStr);
+                        })
+                            ->orWhere(function ($q) use ($dayName) {
+                                $q->where('days', $dayName)
+                                    ->where('from_date_time', null)
+                                    ->where('to_date_time', null);
+                            });
+                    })
                     ->exists();
 
 
@@ -4106,6 +4132,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
+                    'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
                     'shiftFormattedTime' => $shiftFormattedTime,
@@ -4246,6 +4273,21 @@ class StaffController extends Controller
                     ->whereDate('date', $dateStr)
                     ->exists();
 
+                // check not avaibility for the day
+                $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
+                    ->where(function ($query) use ($dateStr, $dayName) {
+                        $query->where(function ($q) use ($dateStr) {
+                            $q->whereDate('from_date_time', '<=', $dateStr)
+                                ->whereDate('to_date_time', '>=', $dateStr);
+                        })
+                            ->orWhere(function ($q) use ($dayName) {
+                                $q->where('days', $dayName)
+                                    ->where('from_date_time', null)
+                                    ->where('to_date_time', null);
+                            });
+                    })
+                    ->exists();
+
 
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
@@ -4293,6 +4335,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
+                    'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
                     'shiftFormattedTime' => $shiftFormattedTime,
@@ -5947,7 +5990,19 @@ class StaffController extends Controller
             ->whereDate('date', $todayDate)
             ->exists();
 
-
+        $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
+            ->where(function ($query) use ($todayDate, $todayDayName) {
+                $query->where(function ($q) use ($todayDate) {
+                    $q->whereDate('from_date_time', '<=', $todayDate)
+                        ->whereDate('to_date_time', '>=', $todayDate);
+                })
+                    ->orWhere(function ($q) use ($todayDayName) {
+                        $q->where('days', $todayDayName)
+                            ->where('from_date_time', null)
+                            ->where('to_date_time', null);
+                    });
+            })
+            ->exists();
 
 
 
@@ -5995,6 +6050,7 @@ class StaffController extends Controller
             'TodayFormattedDutyTime' => $TodayformattedDutyTime,
             'isOnLeave' => $isonLeave,
             'EmployeeDayOff' => $EmployeeDayOff,
+            'EmployeeNotAvailable' => $employeeNotAvailable,
             'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
             'todayShiftFormattedTime' => $todayShiftFormattedTime,
         ];
@@ -6094,12 +6150,26 @@ class StaffController extends Controller
                     ->where('status', 'Approved')
                     ->exists();
 
-                // Check not availability for the day
+                // Check day off for the day
                 $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
                     ->exists();
 
+                // check not avaibility for the day
+                $employeeNotAvailable = EmployeeNotAvailability::where('employee_id',  $employee->id)
+                    ->where(function ($query) use ($dateStr, $dayName) {
+                        $query->where(function ($q) use ($dateStr) {
+                            $q->whereDate('from_date_time', '<=', $dateStr)
+                                ->whereDate('to_date_time', '>=', $dateStr);
+                        })
+                            ->orWhere(function ($q) use ($dayName) {
+                                $q->where('days', $dayName)
+                                    ->where('from_date_time', null)
+                                    ->where('to_date_time', null);
+                            });
+                    })
+                    ->exists();
 
 
 
@@ -6153,6 +6223,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
+                    'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
                     'shiftFormattedTime' => $shiftFormattedTime,
@@ -6296,6 +6367,21 @@ class StaffController extends Controller
                     ->whereDate('date', $dateStr)
                     ->exists();
 
+                // check not avaibility for the day
+                $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
+                    ->where(function ($query) use ($dateStr, $dayName) {
+                        $query->where(function ($q) use ($dateStr) {
+                            $q->whereDate('from_date_time', '<=', $dateStr)
+                                ->whereDate('to_date_time', '>=', $dateStr);
+                        })
+                            ->orWhere(function ($q) use ($dayName) {
+                                $q->where('days', $dayName)
+                                    ->where('from_date_time', null)
+                                    ->where('to_date_time', null);
+                            });
+                    })
+                    ->exists();
+
 
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
@@ -6346,6 +6432,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
+                    'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
                     'shiftFormattedTime' => $shiftFormattedTime,
