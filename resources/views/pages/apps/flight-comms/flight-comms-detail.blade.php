@@ -127,11 +127,11 @@
                             $gate = $flight_details['flight']['gate'] ?? null;
                             $pos = $flight_details['flight']['pos'] ?? null;
                         @endphp
-                        <a class="rightPanelAirlineNo fweight500 fs-2 w-175px d-inline-flex me-1" target="_blank"
+                        <a class="rightPanelAirlineNo fweight500 fs-3 w-175px d-inline-flex me-1" target="_blank"
                             href="#">{{ $flight_details['flight']['flight_info'] }} |
                             {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
                         <span style="color:#11769e !important"
-                            class="w-125px d-inline-flex me-1 fw-bold fs-5">{!! $flight_details['flight_comm_aircraft'] !!}</span>
+                            class="w-125px d-inline-flex me-1 fw-bold fs-6">{!! $flight_details['flight_comm_aircraft'] !!}</span>
                         <span style="color:#11769e !important" class="w-115px d-inline-flex me-1 fw-bold">
                             @if ($gate)
                                 GATE: {{ $gate }}
@@ -182,7 +182,7 @@
 
                         {{-- ==== TSAT / TOBT / CTOT ==== --}}
                         @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt']) || !empty($flight_details['flight']['ctot']))
-                            <span class="ms-3" style="color:#11769e !important; font-weight:600">
+                            <span class="ms-3" style="color:#079bd6 !important; font-weight:600">
                                 @if (!empty($flight_details['flight']['tsat']))
                                     TSAT {{ $flight_details['flight']['tsat'] }}
                                 @endif
@@ -203,7 +203,7 @@
             <div class="col">
                 <div class="d-flex justify-content-between align-items-center">
                     <span style="color:#11769e !important"
-                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_com_capacity'] !!}</span>
+                        class="ps-5 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_com_capacity'] !!}</span>
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn mt-2  btn-active-danger btn-active-color-white">I/B
@@ -218,7 +218,7 @@
                 </div>
                 <div class="d-flex justify-content-between align-items-center">
                     <span style="color:#11769e !important"
-                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                        class="ps-5 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
                     <div class="h-30px"></div>
                 </div>
             </div>

@@ -158,7 +158,7 @@
         </div>
         <div class="col-lg-4 col-sm-6 mt-3 ">
             <div class="tables-structure tabLowerTrc1 min-h-100px py-3 ms-2 me-0">
-{{--                 <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div> --}}
+                {{--                 <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div> --}}
                 <table class="tabLowerTrc2 float-start w-100 ms-3">
                     <tbody>
                         <tr>
@@ -335,6 +335,41 @@
         </div>
         <div class="col-lg-4 col-sm-6">
             <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0">
+                <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div>
+                <table class="tabLowerTrc2 float-start w-100 ms-3">
+                    <tbody>
+                        <tr>
+                            <td class="fs-9 text-dark"><label class="w-90px">Before Arrival</label></td>
+                            <td class="border-0 text-center">
+                                <input type="input" value="{{ !empty($lastTrc) ? $lastTrc->before_arrival : '' }}"
+                                    name="before_arrival" autocomplete="off"
+                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
+                                    id="before_arrival">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fs-9 text-dark"><label class="w-90px">Before Departure</label></td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="before_departure" autocomplete="off"
+                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
+                                    value="{{ !empty($lastTrc) ? $lastTrc->before_departure : '' }}"
+                                    id="before_departure">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fs-9 text-dark"><label class="w-90px">After Departure</label></td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="after_departure" autocomplete="off"
+                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
+                                    value="{{ !empty($lastTrc) ? $lastTrc->after_departure : '' }}"
+                                    id="after_departure">
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0 mt-lg-7 mt-3">
                 <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-80px">Total Onboard</div>
                 <table class="w-100 border-0">
                     <tbody>
@@ -432,41 +467,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="tables-structure tabLowerTrc1 min-h-100px ms-2 me-0 mt-lg-7 mt-3">
-                <div class="mt-n6 ps-1 fw-semibold ms-2 bg-white fs-8 w-35px"> F.O.D</div>
-                <table class="tabLowerTrc2 float-start w-100 ms-3">
-                    <tbody>
-                        <tr>
-                            <td class="fs-9 text-dark"><label class="w-90px">Before Arrival</label></td>
-                            <td class="border-0 text-center">
-                                <input type="input" value="{{ !empty($lastTrc) ? $lastTrc->before_arrival : '' }}"
-                                    name="before_arrival" autocomplete="off"
-                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    id="before_arrival">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="fs-9 text-dark"><label class="w-90px">Before Departure</label></td>
-                            <td class="border-0 text-center">
-                                <input type="text" name="before_departure" autocomplete="off"
-                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    value="{{ !empty($lastTrc) ? $lastTrc->before_departure : '' }}"
-                                    id="before_departure">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="fs-9 text-dark"><label class="w-90px">After Departure</label></td>
-                            <td class="border-0 text-center">
-                                <input type="text" name="after_departure" autocomplete="off"
-                                    class="kt_datepicker_8 border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-2 w-55px fs-8"
-                                    value="{{ !empty($lastTrc) ? $lastTrc->after_departure : '' }}"
-                                    id="after_departure">
-                            </td>
 
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
         </div>
     </div>
 
