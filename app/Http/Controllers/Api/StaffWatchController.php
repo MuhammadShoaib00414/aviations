@@ -5229,15 +5229,19 @@ class StaffWatchController extends Controller
             $departmentShifts = $rosterSetting?->department_shifts ? json_decode($rosterSetting?->department_shifts, true) : [];
             $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
             $exemptPosition = (isset($rosterSetting) && isset($rosterSetting?->exempt_positions)) ? json_decode($rosterSetting?->exempt_positions) : [];
+            $shiftEmployeeIds = [66,339,106,109,118];
 
             // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
-            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
             $result = $this->dayOffPlanner->run(
                 $startDate,
                 $airportId,
                 $department_id,
                 $departmentShifts
             );
+
+            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
+            $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition,$shiftEmployeeIds);
+           
         }
     }
 

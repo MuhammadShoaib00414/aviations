@@ -243,4 +243,141 @@ class EmployeeShiftRosterService
             ];
         }
     }
+
+    public function makeRosterForSelectedEmployees($airportId, $date, $group_id, $hiddenPosition, $exemptPosition, $employeeIds)
+    {
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        $rawRows = StaffSequence::with(['slaService.airlineSla'])
+            ->where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotNull('sla_id')
+            ->whereNotNull('row')
+            ->whereNotIn('row', [498])
+            ->get();
+
+        $assignedEmpIds = [];
+
+        if ($rawRows->contains(function ($row) {
+            return !is_null($row->employee_id);
+        })) {
+            $assignedEmpIds = RosterServiceClient::where('date', $date)
+                ->where('airport_id', $airportId)
+                ->whereNotNull('employee_id')
+                ->pluck('employee_id')
+                ->unique()
+                ->values()
+                ->toArray();
+        }
+
+        $dateObj = Carbon::parse($date);
+
+        $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff', 'shift'])
+            ->where('airport_id', $airportId)
+            ->where('is_active', 1)
+            ->when($group_id, function ($query) use ($group_id) {
+                return $query->whereIn('department_id', $group_id);
+            })
+            ->whereNotIn('name', $excludedNames)
+            ->whereNotIn('id', $assignedEmpIds)
+            ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
+                return $query->whereNotIn('designation_id', $hiddenPosition);
+            })
+            ->when(isset($exemptPosition) && !empty($exemptPosition), function ($query) use ($exemptPosition) {
+                return $query->whereNotIn('designation_id', $exemptPosition);
+            })
+            ->whereIn('id', $employeeIds)
+            ->get()->filter(function ($employee) use ($dateObj) {
+                return !(
+                    // Leave check
+                    $employee->approvedLeaves->filter(function ($leave) use ($dateObj) {
+                        $startDate = \Carbon\Carbon::parse($leave->start_date);
+                        $endDate = \Carbon\Carbon::parse($leave->end_date);
+                        return $dateObj->between($startDate, $endDate);
+                    })->isNotEmpty()
+                    // Day off
+                    || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
+                );
+            });
+
+
+        $employeesWithShift = [];
+        $employeesWithoutShift = [];
+
+        foreach ($shiftEmployee as $employee) {
+            if (isset($departmentRequirements[$employee->id])) {
+                continue;
+            }
+
+            if ($employee->shift) {
+                $employeesWithShift[$employee->id] = $employee;
+            } else {
+                $employeesWithoutShift[$employee->id] = $employee;
+            }
+        }
+
+
+        $row = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', [498])
+            ->max('row') ?? 0;
+
+        foreach ($employeesWithShift as $empId => $employee) {
+            $isAlreadyAssigned = StaffSequence::where('employee_id', $empId)
+                ->where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->exists();
+
+            if ($isAlreadyAssigned) {
+                continue;
+            }
+
+            $shift = $employee->shift;
+            $row++;
+            $record = $this->makeRecord($employee, $shift, $date, $airportId, $row);
+
+            if (isset($record[0])) { // Midnight shift
+                $data[] = $record[0];
+                $data[] = $record[1];
+                $row++; // Extra row for second part of midnight shift
+
+            } else {
+                $data[] = $record;
+            }
+        }
+
+        $shifts = Shift::where('status', 'active')->get();
+        if($shifts->isEmpty()) return;
+        $shiftCount = $shifts->count();
+
+        foreach ($employeesWithoutShift as $empId => $employee) {
+            $isAlreadyAssigned = StaffSequence::where('employee_id', $empId)
+            ->where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->exists();
+
+            if ($isAlreadyAssigned) {
+            continue;
+            }
+
+            static $index = 0;
+            $assignedShift = $shifts[$index % $shiftCount];
+            $row++;
+            $record = $this->makeRecord($employee, $assignedShift, $date, $airportId, $row);
+
+            if (isset($record[0])) {
+            $data[] = $record[0];
+            $data[] = $record[1];
+            $row++;
+            } else {
+            $data[] = $record;
+            }
+            $index++;
+        }
+
+
+        if (!empty($data)) {
+            StaffSequence::insert($data);
+        }
+    }
 }
