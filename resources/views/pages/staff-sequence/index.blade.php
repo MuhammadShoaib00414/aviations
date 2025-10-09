@@ -666,6 +666,10 @@
                                 name: "Remove Duty",
                                 icon: "delete"
                             }
+                            // "Change Shift": {
+                            //     name: "Change Shift",
+                            //     icon: "exchange"
+                            // }
                         };
                     } else {
                         items = {
@@ -1602,6 +1606,10 @@
                             "remove": {
                                 name: "Remove Duty",
                                 icon: "delete"
+                            },
+                            "Change_Shift": {
+                                name: "Change Shift",
+                                icon: "edit"
                             }
                         };
                     } else {
@@ -1809,6 +1817,43 @@
                                     }
                                 });
                             }
+                            if (key === "Change_Shift") {
+                                 $("#viewModal").modal('show');
+                                 $('#loader').show();
+
+                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                 let employee_id = $(this).attr('data-employee_id');
+                                 let date = $('.dateFilter').val().split(' - ')[0];
+                                 let airport_id = $('#airport').find(":selected").val();
+     
+                                 $.ajax({
+                                     url: "{{ url('api/staff-sequence/change-shift') }}",
+                                     method: 'GET',
+                                     data: {
+                                         staff_sequences_id: staff_sequences_id,
+                                          employee_id: employee_id,
+                                         date: date,
+                                         airport_id: airport_id,
+                                     },
+                                     success: function(data) {
+                                         $("#viewModal").addClass('Width60');
+                                         $("#viewModalBody").html(data);
+                                         $('select[data-control="select2"]').each(function() {
+                                             $(this).select2({
+                                                 dropdownParent: $('#viewModal'),
+                                                 placeholder: $(this).data('placeholder'),
+                                                 allowClear: true
+                                             });
+                                         });
+                                         $('#loader').hide();
+                                     },
+                                     error: function(xhr) {
+                                         $('#loader').hide();
+                                         renderFlasher('error', 'Error', 'Failed to load Change Shift modal.');
+                                     }
+                            });
+                            }
+
                             if (key === "sla-detail") {
                                 $("#viewModal").modal('show');
                                 $('#loader').show()
