@@ -322,6 +322,7 @@ class RosterReportController extends Controller
             $totalPendingLeaves = 0;
             $totalApprovedLeaves = 0;
             $totalDaysOff = 0;
+            $totalNotAvailable = 0;
             $totalBalance = 0;
             $totalDutyHours = 0;
 
@@ -359,7 +360,50 @@ class RosterReportController extends Controller
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
+                ];
+
+                // Not Available Check
+
+                $notAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 2)
+                    ->whereDate('from_date_time', '<=', $dateStr)
+                    ->whereDate('to_date_time', '>=', $dateStr)
+                    ->exists();
+
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => false,
+                    'not_available' => $notAvailable,
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
+                ];
+
+                $partialAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 0)
+                    ->where('days', $dayOfWeek)
+                    ->exists();
+
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => false,
+                    'not_available' => false,
+                    'partial_available' => $partialAvailable,
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
             }
 
@@ -378,16 +422,44 @@ class RosterReportController extends Controller
                     $totalDaysOff++;
                 }
 
+
+                $notAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 2)
+                    ->whereDate('from_date_time', '<=', $dateStr)
+                    ->whereDate('to_date_time', '>=', $dateStr)
+                    ->exists();
+
+                if ($notAvailable) {
+                    $totalNotAvailable++;
+                }
+
+
+
+
+                $partialAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 0)
+                    ->where('days', $dayOfWeek)
+                    ->exists();
+
+
+                if ($partialAvailable) {
+                    $totalNotAvailable++;
+                }
+
                 $dateWiseData[$dateStr] = [
                     'leave_type' => null,
                     'leave_id' => null,
                     'leave_status' => null,
                     'is_day_off' => $isDayOff,
+                    'not_available' => $notAvailable,
+                    'partial_available' => $partialAvailable,
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
                     'has_duty' => false,
-                    'daily_duty_hours' => 0
+                    'daily_duty_hours' => 0,
                 ];
             }
 
@@ -480,6 +552,7 @@ class RosterReportController extends Controller
                 'position' => $employee->position->name ?? 'N/A',
                 'station' => $employee->airport->iata_code ?? 'N/A',
                 'total_days_off' => $totalDaysOff,
+                'total_not_available' => $totalNotAvailable,
                 'total_pending_leaves' => $totalPendingLeaves,
                 'total_approved_leaves' => $totalApprovedLeaves,
                 'date_wise_data' => $dateWiseData,
@@ -739,6 +812,7 @@ class RosterReportController extends Controller
             'date_wise_data' => [],
             'totals' => [
                 'days_off' => 0,
+                'total_not_available' => 0,
                 'pending_leaves' => 0,
                 'approved_leaves' => 0,
                 'duty_hours' => 0,
@@ -750,6 +824,7 @@ class RosterReportController extends Controller
         $current = $startDate->copy();
         while ($current <= $endDate) {
             $dateStr = $current->format('Y-m-d');
+            $dayOfWeek = strtolower($current->format('l'));
             $isDayOff = $employee->dayOff
                 ->where('status', 'off')
                 ->filter(function ($dayOff) use ($dateStr) {
@@ -757,8 +832,24 @@ class RosterReportController extends Controller
                 })
                 ->isNotEmpty();
 
+            $notAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee->id)
+                ->where('time_index', 2)
+                ->whereDate('from_date_time', '<=', $dateStr)
+                ->whereDate('to_date_time', '>=', $dateStr)
+                ->exists();
+
+
+            $partialAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee->id)
+                ->where('time_index', 0)
+                ->where('days', $dayOfWeek)
+                ->exists();
+
             $result['date_wise_data'][$dateStr] = [
                 'is_day_off' => $isDayOff,
+                'is_not_available' => $notAvailable,
+                'is_partial_available' => $partialAvailable,
                 'has_duty' => false,
                 'total_hours' => 0,
                 'duties' => [],
@@ -766,6 +857,8 @@ class RosterReportController extends Controller
             ];
 
             if ($isDayOff) $result['totals']['days_off']++;
+            if ($notAvailable) $result['totals']['total_not_available']++;
+            if ($partialAvailable) $result['totals']['total_not_available']++;
             $current->addDay();
         }
 
