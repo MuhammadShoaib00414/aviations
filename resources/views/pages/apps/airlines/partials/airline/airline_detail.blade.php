@@ -71,9 +71,11 @@
 
         .handling-airport-icon .airport-marker.handling {
             position: relative;
+            top: 5px;
+            left: 4px;
             width: 20px;
             height: 20px;
-            background: #0077b6;
+            background: #000cb6;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -85,9 +87,11 @@
 
         .paired-airport-icon .airport-marker.paired {
             position: relative;
+            top: 5px;
+            left: 4px;
             width: 20px;
             height: 20px;
-            background: #000cb6;
+            background: #0077b6;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -180,9 +184,9 @@
                     <div class="col-12 col-lg-4">
                         <div class="pane flex rounded-4 px-4 py-3 border border-dark border-opacity-25 fs-5 h-425px">
                             <div class="row text-center">
-                                <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center">
+                                <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center h-50px">
                                     <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
-                                        style="width: 100%; max-width: 128px" loading="lazy">
+                                        style="width: 100%; max-width: 128px;" loading="lazy">
                                 </div>
                                 <div class="col-3 col-lg-4 d-flex flex-column justify-content-center">
                                     <span class="text-muted mb-0 d-block order-2">IATA</span>
@@ -232,7 +236,7 @@
 
                             <div class="row mt-3">
                                 <div class="col">
-                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top flex-column">
+                                    <div class="d-flex pt-3 item border-dark border-opacity-25 border-top flex-column h-150px justify-content-center">
                                         <div class="d-flex align-items-center">
                                             <div
                                                 class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
@@ -627,10 +631,191 @@
         </div>
     </main>
     @push('scripts')
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <script src="{{ asset('js/leaflet.curve.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
         <script>
+            var countryName = @json($country_name);
+            var handlingAirportsData = @json($handlingAirportsWithDestinations); // filtered for this airline
+            var airports = @json($allMapAirports); // contains both handling + destination airports
+
+            // Initialize map
+            var map = L.map('map').setView([51.1657, 10.4515], 5);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Layer groups
+            var handlingGroup = L.layerGroup().addTo(map);
+            var destinationGroup = L.layerGroup().addTo(map);
+            var routeGroup = L.layerGroup().addTo(map);
+
+            // Helper: find airport by IATA
+            function findAirportByCode(code) {
+                return airports.find(a => a.iata_code === code);
+            }
+
+            // Collect all coordinates to auto-fit bounds later
+            var allCoords = [];
+
+            // Custom Handling Airport Icon
+            const handlingAirportIcon = L.divIcon({
+                className: 'handling-airport-icon',
+                html: `
+        <div class="airport-marker handling">
+            <span>✈</span>
+        </div>
+    `,
+                iconSize: [35, 35],
+                iconAnchor: [17, 17],
+            });
+            const pairedAirportIcon = L.divIcon({
+                className: 'paired-airport-icon',
+                html: `
+        <div class="airport-marker paired">
+            <span>✈</span>
+        </div>
+    `,
+                iconSize: [35, 35],
+                iconAnchor: [17, 17],
+            });
+            // === Store all route references and markers ===
+            const routeMap = {};
+            const markerMap = {};
+            const controlLayers = {}; // for per-airport controls
+
+            handlingAirportsData.forEach(function(item, index) {
+                const from = findAirportByCode(item.airport);
+                if (!from || !from.latitude || !from.longitude) return;
+
+                // === Marker for Handling Airport ===
+                const fromMarker = L.marker([from.latitude, from.longitude], {
+                        icon: handlingAirportIcon
+                    })
+                    .bindPopup(`
+        <strong>${from.name}</strong><br>
+        ${from.iata_code} | ${from.icao_code}<br>
+        Handling Airport
+    `)
+                    .addTo(handlingGroup);
+
+                allCoords.push([from.latitude, from.longitude]);
+                routeMap[from.iata_code] = [];
+                markerMap[from.iata_code] = fromMarker;
+
+                // === Routes and Destinations ===
+                if (Array.isArray(item.pairs) && item.pairs.length > 0) {
+                    item.pairs.forEach(function(toCode, j) {
+                        const to = findAirportByCode(toCode);
+                        if (!to || !to.latitude || !to.longitude) return;
+
+                        const toMarker = L.marker([to.latitude, to.longitude], {
+                                icon: pairedAirportIcon
+                            })
+                            .bindPopup(`
+                <strong>${to.name}</strong><br>
+                ${to.iata_code} | ${to.icao_code}<br>
+                Destination Airport
+            `)
+                            .addTo(destinationGroup);
+
+                        allCoords.push([to.latitude, to.longitude]);
+
+                        // === Smooth Curve Calculation (less overlap) ===
+                        const latlng1 = L.latLng(from.latitude, from.longitude);
+                        const latlng2 = L.latLng(to.latitude, to.longitude);
+                        const midLat = (latlng1.lat + latlng2.lat) / 2;
+                        const midLng = (latlng1.lng + latlng2.lng) / 2;
+                        const dLat = latlng2.lat - latlng1.lat;
+                        const dLng = latlng2.lng - latlng1.lng;
+                        const distance = Math.sqrt(dLat * dLat + dLng * dLng);
+                        const normX = -dLng / distance;
+                        const normY = dLat / distance;
+
+                        // Curvature based on index (reduce overlap)
+                        let curvature = 0.25 + (j * 0.05);
+                        if ((latlng1.lng + latlng2.lng) / 2 > 0) curvature *= -1;
+
+                        const offsetScale = Math.min(10, distance * 8);
+                        const controlLat = midLat + curvature * normY * offsetScale;
+                        const controlLng = midLng + curvature * normX * offsetScale;
+
+                        const path = [
+                            'M', [latlng1.lat, latlng1.lng],
+                            'Q', [controlLat, controlLng],
+                            [latlng2.lat, latlng2.lng]
+                        ];
+
+                        const curve = L.curve(path, {
+                            color: 'red',
+                            weight: 0.8,
+                            opacity: 1,
+                            dashArray: '4, 6'
+                        }).addTo(routeGroup);
+
+                        routeMap[from.iata_code].push(curve);
+                    });
+                }
+
+                // === Hover highlight effect ===
+                fromMarker.on('mouseover', function() {
+                    (routeMap[from.iata_code] || []).forEach(r => {
+                        r.setStyle({
+                            weight: 1.5,
+                            color: 'red',
+                            opacity: 1,
+                            dashArray: null
+                        });
+                    });
+                });
+                fromMarker.on('mouseout', function() {
+                    (routeMap[from.iata_code] || []).forEach(r => {
+                        r.setStyle({
+                            weight: 0.8,
+                            color: 'red',
+                            opacity: 1,
+                            dashArray: '4, 6'
+                        });
+                    });
+                });
+
+                // === Create LayerGroup for per-airport toggle ===
+                const airportGroup = L.layerGroup([
+                    fromMarker,
+                    ...(routeMap[from.iata_code] || [])
+                ]).addTo(map); // ✅ checked by default
+
+                const airportLabel = ` ${from.iata_code}`;
+                controlLayers[airportLabel] = airportGroup;
+            });
+
+            // === Fit map bounds ===
+            if (allCoords.length > 0) {
+                map.fitBounds(L.latLngBounds(allCoords), {
+                    padding: [50, 50]
+                });
+            }
+
+            // === Combine existing controls and per-airport controls ===
+            const baseLayers = null;
+            const overlays = {
+                "Handling Airports": handlingGroup,
+                "Destinations": destinationGroup,
+                "Routes": routeGroup,
+                ...controlLayers // append all handling airport controls
+            };
+
+            // === Add Control with all layers checked ===
+            L.control.layers(baseLayers, overlays, {
+                collapsed: false
+            }).addTo(map);
+
+
             document.addEventListener("DOMContentLoaded", function() {
                 // Handle "View all fleet" click
                 const fleetViewAll = document.querySelector(".view-all-fleet");
@@ -683,203 +868,6 @@
                     });
                 }
             });
-
-            // var countryName = @json($country_name);
-
-            // var locationCoordinates = {
-            //     'Germany': {
-            //         lat: 51.1657,
-            //         lng: 10.4515,
-            //         zoom: 5
-            //     },
-            //     'France': {
-            //         lat: 46.2276,
-            //         lng: 2.2137,
-            //         zoom: 6
-            //     },
-            //     'Italy': {
-            //         lat: 41.8719,
-            //         lng: 12.5674,
-            //         zoom: 6
-            //     },
-            //     'Spain': {
-            //         lat: 40.4637,
-            //         lng: -3.7492,
-            //         zoom: 6
-            //     },
-            //     'United Kingdom': {
-            //         lat: 55.3781,
-            //         lng: -3.4360,
-            //         zoom: 5
-            //     },
-            //     'Netherlands': {
-            //         lat: 52.1326,
-            //         lng: 5.2913,
-            //         zoom: 7
-            //     },
-            //     'Belgium': {
-            //         lat: 50.8503,
-            //         lng: 4.3517,
-            //         zoom: 7
-            //     },
-            //     'Switzerland': {
-            //         lat: 46.8182,
-            //         lng: 8.2275,
-            //         zoom: 7
-            //     },
-            //     'Austria': {
-            //         lat: 47.5162,
-            //         lng: 14.5501,
-            //         zoom: 7
-            //     },
-            //     'Poland': {
-            //         lat: 51.9194,
-            //         lng: 19.1451,
-            //         zoom: 6
-            //     },
-            //     'Czech Republic': {
-            //         lat: 49.8175,
-            //         lng: 15.4730,
-            //         zoom: 7
-            //     },
-            //     'Portugal': {
-            //         lat: 39.3999,
-            //         lng: -8.2245,
-            //         zoom: 6
-            //     }
-            // };
-
-            // var mapConfig = locationCoordinates[countryName] || {
-            //     lat: 20,
-            //     lng: 0,
-            //     zoom: 2
-            // };
-
-            // map = L.map('map', {
-            //     attributionControl: false,
-            //     minZoom: 2,
-            //     maxZoom: 18
-            // }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
-
-            // L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            //     maxZoom: 19,
-            //     attribution: '&copy; OpenStreetMap contributors'
-            // }).addTo(map);
-            // Data from controller
-            var countryName = @json($country_name);
-            var handlingAirportsData = @json($handlingAirportsWithDestinations); // filtered for this airline
-            var airports = @json($allMapAirports); // contains both handling + destination airports
-
-            // Initialize map
-            var map = L.map('map').setView([51.1657, 10.4515], 5);
-
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
-
-            // Layer groups
-            var handlingGroup = L.layerGroup().addTo(map);
-            var destinationGroup = L.layerGroup().addTo(map);
-            var routeGroup = L.layerGroup().addTo(map);
-
-            // Helper: find airport by IATA
-            function findAirportByCode(code) {
-                return airports.find(a => a.iata_code === code);
-            }
-
-            // Collect all coordinates to auto-fit bounds later
-            var allCoords = [];
-
-            // Custom Handling Airport Icon
-            const handlingAirportIcon = L.divIcon({
-                className: 'handling-airport-icon',
-                html: `
-        <div class="airport-marker handling">
-            <span>✈</span>
-        </div>
-    `,
-                iconSize: [35, 35],
-                iconAnchor: [17, 17],
-            });
-            const pairedAirportIcon = L.divIcon({
-                className: 'paired-airport-icon',
-                html: `
-        <div class="airport-marker paired">
-            <span>✈</span>
-        </div>
-    `,
-                iconSize: [35, 35],
-                iconAnchor: [17, 17],
-            });
-            // Loop through handling airports of this airline
-            handlingAirportsData.forEach(function(item) {
-                var from = findAirportByCode(item.airport);
-                if (!from || !from.latitude || !from.longitude) return;
-
-                // 🟦 Replace circleMarker with custom icon marker
-                var fromMarker = L.marker([from.latitude, from.longitude], {
-                        icon: handlingAirportIcon
-                    })
-                    .bindPopup(`
-            <strong>${from.name}</strong><br>
-            ${from.iata_code} | ${from.icao_code}<br>
-            ${from.city ?? 'N/A'}<br>
-            <strong>Handling Airport</strong>
-        `)
-                    .addTo(handlingGroup);
-
-                allCoords.push([from.latitude, from.longitude]);
-
-                // Add connected destinations
-                item.pairs.forEach(function(toCode) {
-                    var to = findAirportByCode(toCode);
-                    if (!to || !to.latitude || !to.longitude) return;
-
-                    // Destination marker (keep as circle)
-                    // 🟢 Destination marker with aircraft icon
-                    var toMarker = L.marker([to.latitude, to.longitude], {
-                            icon: pairedAirportIcon
-                        })
-                        .bindPopup(`
-        <strong>${to.name}</strong><br>
-        ${to.iata_code} | ${to.icao_code}<br>
-        ${to.city ?? 'N/A'}<br>
-        Destination Airport
-    `)
-                        .addTo(destinationGroup);
-
-
-                    allCoords.push([to.latitude, to.longitude]);
-
-                    // Route line
-                    L.polyline(
-                        [
-                            [from.latitude, from.longitude],
-                            [to.latitude, to.longitude]
-                        ], {
-                            color: 'blue',
-                            weight: 1,
-                            opacity: 0.6
-                        }
-                    ).addTo(routeGroup);
-                });
-            });
-
-            // Auto fit map to show all visible airports
-            if (allCoords.length > 0) {
-                var bounds = L.latLngBounds(allCoords);
-                map.fitBounds(bounds, {
-                    padding: [50, 50]
-                });
-            }
-
-            // Layer control
-            L.control.layers(null, {
-                "Handling Airports": handlingGroup,
-                "Destinations": destinationGroup,
-                "Routes": routeGroup
-            }).addTo(map);
         </script>
     @endpush
 </x-default-layout>
