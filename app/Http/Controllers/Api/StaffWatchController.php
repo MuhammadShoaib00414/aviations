@@ -411,7 +411,7 @@ class StaffWatchController extends Controller
                                 $grace = ['is_initial_grace' => $is_initial_grace, 'is_end_grace' => $is_end_grace];
                             }
 
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department,$airportname);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $isOfficeDuty ?? '', $timeline_range ?? 0, $grace, $roster_service_data->is_training, $is_travel ?? 0, $department, $airportname);
                             if ($roster_service_data->roster_type_id == 2) {
                                 $abbr = 'OFFICEDUTY';
                             }
@@ -612,7 +612,7 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport= null)
+    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport = null)
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
@@ -747,7 +747,7 @@ class StaffWatchController extends Controller
 
         return $display;
     }
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '' , $airport = '')
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $grace = 0, $is_training = 0, $is_travel = 0, $department = '', $airport = '')
     {
 
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
@@ -2173,7 +2173,7 @@ class StaffWatchController extends Controller
                 } elseif ($shift_type) {
                     $department = $employee?->department?->abbr ? $employee?->department?->abbr : null;
                     $employeeAirport = $employee?->airport?->iata_code ? $employee?->airport?->iata_code : null;
-                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department,$employeeAirport);
+                    $display  = $this->ExtraBars($abbr, $displayStdSta, $department, $employeeAirport);
                     $abbr     = 'OFFICEDUTY';
                 } elseif ($is_break || $is_travel) {
                     $display  = $this->ExtraBars($abbr, $displayStdSta);
@@ -6809,10 +6809,10 @@ class StaffWatchController extends Controller
                 $conflict = false;
 
                 foreach ($row as $existingSla) {
-                    $startA = Carbon::parse($sla->sla_time_in);
-                    $endA = Carbon::parse($sla->sla_time_out);
-                    $startB = Carbon::parse($existingSla->sla_time_in);
-                    $endB = Carbon::parse($existingSla->sla_time_out);
+                    $startA = Carbon::parse($sla->sla_time_in)->addSeconds(45);
+                    $endA = Carbon::parse($sla->sla_time_out)->subSeconds(45);
+                    $startB = Carbon::parse($existingSla->sla_time_in)->addSeconds(45);
+                    $endB = Carbon::parse($existingSla->sla_time_out)->subSeconds(45);
 
                     $overlap = $endA->lt($startB) || $startA->gt($endB)
                         ? 0
@@ -7889,10 +7889,6 @@ class StaffWatchController extends Controller
     }
     public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup, $airline_id, $rosterSetting, $department_id)
     {
-        // Step 1: Ensure shifts are assigned
-        // $this->assignShiftToStaffSequence($airportId, $date, $department, $airline_id);
-        // $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id);
-
         if ($flightGroup) {
             $this->repackSlasFromRow400($airportId, $date, $department, $airline_id, $rosterSetting, $department_id);
         } else {
@@ -7904,32 +7900,16 @@ class StaffWatchController extends Controller
 
         $newRows = $this->getNewlyCreatedRows();
 
-        // $this->markCompletedRowsBasedOnGap($airportId, $date, $department);
-        // if ($flightGroup) {
-        //     $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
-        // }
-        // // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
-
-        // // $this->generateBreaksForRows($airportId, $date, $department);
-
         $this->updateShortRowsTo498($airportId, $date, $rosterSetting);
-        // // $this->rowForEachSla($airportId, $date, $department);
-        // $this->rowForlofo($airportId, $date);
-        // // $this->moveLofosToOneRow($airportId, $date, $department);
-        // // // $this->informationSlaBar($airportId, $date);
 
         $this->makingBreakTime($airportId, $date, $department, null, $rosterSetting);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department, $rosterSetting);
         // if ($flightGroup) {
         $this->fitLeftData($airportId, $date, $department, $rosterSetting);
-        // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         $this->assignLofoInRowGapsWithinShift($airportId, $date, $department, $rosterSetting);
         // }
 
-        // $this->generateBreaksForRows($airportId, $date, $department, null, $rosterSetting);
-
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
-        // $this->updateTotalHoursByRow($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
@@ -11423,6 +11403,7 @@ class StaffWatchController extends Controller
     {
         // If no strategy provided, use default
         $selectedStrategy = $rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
+        $maxContinuousWork = $rosterSetting->max_continuous_work ?? 360; // 6 hours max
 
         // 1. Input Validation
         if (!$airportId || !$date) {
@@ -11438,7 +11419,7 @@ class StaffWatchController extends Controller
 
             // 2. Fetch Data
             $allSLAs = $this->fetchRelevantSLAs($airportId, $date, $department, $rosterSetting);
-            // Log::info("makingBreakTime: Fetched " . $allSLAs->count() . " SLAs.");
+            Log::info("makingBreakTime: Fetched " . $allSLAs->count() . " SLAs.");
 
             if ($allSLAs->isEmpty()) {
                 // Log::info("makingBreakTime: No SLAs to process.");
@@ -11452,19 +11433,19 @@ class StaffWatchController extends Controller
 
             foreach ($rows as $rowNumber => $slasInRow) {
                 // Skip rows that are already marked complete or don't meet minimum duty time
-                if ($this->shouldSkipRow($slasInRow, $rowNumber)) {
+                if ($this->shouldSkipRow($slasInRow, $rowNumber, $maxContinuousWork)) {
                     continue;
                 }
 
-                // Log::debug("makingBreakTime: Processing row $rowNumber", ['sla_count' => $slasInRow->count()]);
+                Log::debug("makingBreakTime: Processing row $rowNumber", ['sla_count' => $slasInRow->count()]);
 
                 // 4. Check if the row already has a valid break
                 if ($this->rowHasValidBreak($slasInRow, $airportId, $rosterSetting)) {
-                    // Log::debug("makingBreakTime: Row $rowNumber already has a valid break.");
+                    Log::debug("makingBreakTime: Row $rowNumber already has a valid break.");
                     continue;
                 }
 
-                // Log::info("makingBreakTime: Row $rowNumber has NO valid break. Attempting reassignment.");
+                Log::info("makingBreakTime: Row $rowNumber has NO valid break. Attempting reassignment.");
 
                 // 5. Try to fix the break by finding a candidate SLA to reassign
                 $reassignmentResult = $this->attemptReassignmentForRow(
@@ -11478,7 +11459,7 @@ class StaffWatchController extends Controller
                 );
                 if ($reassignmentResult['success']) {
                     $reassigned[] = $reassignmentResult['data'];
-                    // Log::info("makingBreakTime: Successfully reassigned SLA {$reassignmentResult['data']['sla_id']} from row $rowNumber to row {$reassignmentResult['data']['to_row']}.");
+                    Log::info("makingBreakTime: Successfully reassigned SLA {$reassignmentResult['data']['sla_id']} from row $rowNumber to row {$reassignmentResult['data']['to_row']}.");
                 } else {
                     $unfixableRows[] = $this->buildUnfixableRowData($rowNumber, $slasInRow);
                     // Log::warning("makingBreakTime: Could not find a valid reassignment for row $rowNumber.");
@@ -11596,13 +11577,13 @@ class StaffWatchController extends Controller
     /**
      * Determines if a row should be skipped (e.g., too short duty time).
      */
-    private function shouldSkipRow($slasInRow, $rowNumber): bool
+    private function shouldSkipRow($slasInRow, $rowNumber, $maxContinuousWork): bool
     {
         $totalDutyMinutes = $slasInRow->sum(function ($sla) {
             return Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($sla->sla_time_out));
         });
 
-        if ($totalDutyMinutes < 360) {
+        if ($totalDutyMinutes < $maxContinuousWork) {
             // Log::debug("makingBreakTime: Skipping row $rowNumber. Total duty time ($totalDutyMinutes mins) is less than 6 hours.");
             return true;
         }
@@ -11614,6 +11595,7 @@ class StaffWatchController extends Controller
      */
     private function rowHasValidBreak($slas, $airportId, $rosterSetting): bool
     {
+        $maxContinuousWork = $rosterSetting->max_continuous_work ?? 360;
         $slas = $slas->sortBy('sla_time_in')->unique(function ($s) {
             return $s->sla_time_in . '-' . $s->sla_time_out . '-' . $s->terminal_name;
         })->values();
@@ -11625,11 +11607,11 @@ class StaffWatchController extends Controller
             $continuousWork += $duration;
 
             // If we have worked more than 6 hours without a break, this row is invalid.
-            if ($continuousWork > 360) {
+            if ($continuousWork > $maxContinuousWork) {
                 return false;
             }
-
             // Check if the gap to the next SLA is a valid break
+            // if ($continuousWork >= 180 && $index < count($slas) - 1){
             if ($index < count($slas) - 1) {
                 $nextSla = $slas[$index + 1];
                 $gap = $this->calculateGap($sla, $nextSla);
@@ -11644,46 +11626,94 @@ class StaffWatchController extends Controller
         // If we get here, no valid break was found.
         return false;
     }
+    private function calculateRequiredBreaks($totalDutyMinutes, $maxContinuousWork): int
+    {
+        // If total duty is less than max continuous work, no break needed
+        if ($totalDutyMinutes < $maxContinuousWork) {
+            return 0;
+        }
 
-    /**
-     * Attempts to reassign an SLA from a row to create a valid break.
-     */
-    /**
-     * Attempts to reassign an SLA from a row to create a valid break.
-     */
+        // Simple calculation: every maxContinuousWork period requires one break
+        $requiredBreaks = floor($totalDutyMinutes / $maxContinuousWork);
+
+        return (int) $requiredBreaks;
+    }
     /**
      * Attempts to reassign an SLA from a row to create a valid break.
      */
     private function attemptReassignmentForRow($originalSlas, $originalRowNumber, $airportId, $date, &$allRows, $strategy = null, $rosterSetting)
     {
         $strategy = $rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
+        $maxContinuousWork = $rosterSetting->max_continuous_work ?? 360; // 6 hours max
 
         $viableCandidates = [];
         $sortedSlas = $originalSlas->sortBy('sla_time_in')->values();
 
         Log::debug("Looking for viable candidates in row $originalRowNumber");
 
-        foreach ($originalSlas as $candidateSla) {
+        $sortedSlas = $originalSlas->sortBy('sla_time_in')->values();
+
+        if ($sortedSlas->isEmpty()) {
+            return 0; // no SLAs
+        }
+        $firstStart = Carbon::parse($sortedSlas->first()->sla_time_in);
+        $lastEnd = Carbon::parse($sortedSlas->last()->sla_time_out);
+        $totalRowTime = $firstStart->diffInMinutes($lastEnd);
+
+        $calculateDynamicMinWorkTime = $this->calculateDynamicMinWorkTime($totalRowTime, $maxContinuousWork);
+        $continuousWork = 0;
+        $candidateSlas = collect();
+        foreach ($sortedSlas as $index => $sla) {
+            $duration = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($sla->sla_time_out));
+            $continuousWork += $duration;
+
+            if ($continuousWork >= $calculateDynamicMinWorkTime) {
+                // Start considering SLAs from here onward for removal
+                $candidateSlas->push($sla);
+            }
+        }
+        foreach ($candidateSlas as $candidateSla) {
             $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
 
+            // Check if removing this SLA creates a valid break
             if ($this->rowHasValidBreak($testSLAs, $airportId, $rosterSetting)) {
                 $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
                     ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
 
                 $isolationScore = $this->getIsolationScore($candidateSla, $sortedSlas);
 
+                // NEW: Check how much break gap this creates
+                $gapImpact = $this->calculateGapImpact($candidateSla, $originalSlas);
+
                 $viableCandidates[] = [
                     'sla' => $candidateSla,
                     'duration' => $candidateDuration,
                     'isolation_score' => $isolationScore,
-                    'flight_no' => $candidateSla->flight_no // Add this for debugging
+                    'gap_impact' => $gapImpact
                 ];
-
-                Log::debug("Viable candidate found: " . $candidateSla->flight_no .
-                    " | Duration: " . $candidateDuration .
-                    " | Isolation: " . $isolationScore);
             }
         }
+        // foreach ($originalSlas as $candidateSla) {
+        //     $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
+
+        //     if ($this->rowHasValidBreak($testSLAs, $airportId, $rosterSetting)) {
+        //         $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
+        //             ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
+
+        //         $isolationScore = $this->getIsolationScore($candidateSla, $sortedSlas);
+
+        //         $viableCandidates[] = [
+        //             'sla' => $candidateSla,
+        //             'duration' => $candidateDuration,
+        //             'isolation_score' => $isolationScore,
+        //             'flight_no' => $candidateSla->flight_no // Add this for debugging
+        //         ];
+
+        //         Log::debug("Viable candidate found: " . $candidateSla->flight_no .
+        //             " | Duration: " . $candidateDuration .
+        //             " | Isolation: " . $isolationScore);
+        //     }
+        // }
 
         Log::debug("Total viable candidates: " . count($viableCandidates));
 
@@ -11728,6 +11758,45 @@ class StaffWatchController extends Controller
 
         return ['success' => true, 'data' => $reassignmentData];
     }
+
+    /**
+     * Calculate minimum work before break - simple formula
+     */
+    private function calculateDynamicMinWorkTime($totalDutyMinutes, $maxContinuousWork): int
+    {
+        // If total duty is less than max continuous work, no break needed
+        if ($totalDutyMinutes <= $maxContinuousWork) {
+            return $totalDutyMinutes; // No break required
+        }
+        // Simple formula: total time - maximum continuous work = time before break
+        $timeBeforeBreak = $totalDutyMinutes - $maxContinuousWork;
+        // Ensure minimum 2 hours and don't exceed max continuous work
+        $timeBeforeBreak = max(120, min($maxContinuousWork, $timeBeforeBreak));
+        // Log::debug("Simple min work calculation", [
+        //     'total_duty' => $totalDutyMinutes,
+        //     'max_continuous' => $maxContinuousWork,
+        //     'time_before_break' => $timeBeforeBreak
+        // ]);
+
+        return (int) $timeBeforeBreak;
+    }
+
+    private function calculateGapImpact($slaToRemove, $slasInRow): int
+    {
+        $sorted = $slasInRow->sortBy('sla_time_in')->values();
+        $index = $sorted->search(fn($s) => $s->id === $slaToRemove->id);
+
+        if ($index === false) return 0;
+
+        $prev = $index > 0 ? $sorted[$index - 1] : null;
+        $next = $index < $sorted->count() - 1 ? $sorted[$index + 1] : null;
+
+        if (!$prev || !$next) return 0;
+
+        $newGap = Carbon::parse($prev->sla_time_out)->diffInMinutes(Carbon::parse($next->sla_time_in));
+        return $newGap;
+    }
+
 
     /**
      * Calculates the time gap between two SLAs.
