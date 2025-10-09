@@ -520,7 +520,9 @@ class FlightCommModalResource extends JsonResource
                 'ata'               => formatTimestamps($this->ata),
                 'abn'               => formatTimestamps($this->abn),
                 'tdn'               => formatTimestamps($this->tdn),
-                'pax_mvt_total'     => $this->pax_mvt_total ?? '-',
+                'tsat'              => $this->tsat ? Carbon::parse($this->tsat)->format('H:i') : '',
+                'tobt'              => $this->tobt ? Carbon::parse($this->tobt)->format('H:i') : '',
+                'ctot'              => $this->ctot ? Carbon::parse($this->ctot)->format('H:i') : '',                'pax_mvt_total'     => $this->pax_mvt_total ?? '-',
                 'pax_mvt_inf'       => $this->pax_mvt_inf ?? '-',
                 'pax_total'         => ($this->pax_mvt_total + $this->pax_mvt_inf ?? '-'),
 

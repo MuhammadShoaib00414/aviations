@@ -607,8 +607,8 @@ class StaffReportController extends Controller
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . '-' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
-            $std = date('d M y H:i', strtotime($flight->std));
-            $sta = date('d M y H:i', strtotime($flight->sta));
+            $std = date('Y-m-d H:i', strtotime($flight->std));
+            $sta = date('Y-m-d H:i', strtotime($flight->sta));
 
             // Prepare the data array for the flight
             $result = [

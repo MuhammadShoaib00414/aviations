@@ -103,10 +103,10 @@ class EmailNotificationFhrController extends Controller
                     }
                 })
                 ->addColumn('created_at_formatted', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M y H:i') : '';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('updated_at_formatted', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M y H:i') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
                     $firstId = EmailNotificationFhr::where('name', $row->name)
@@ -140,7 +140,8 @@ class EmailNotificationFhrController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+//            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:email_notification_fhrs,name',
             'airline_id' => 'required|exists:airline,id',
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
@@ -226,8 +227,10 @@ class EmailNotificationFhrController extends Controller
 
     public function update(Request $request, $id)
     {
+        $originalFhr = EmailNotificationFhr::findOrFail($id);
+
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|',
             'airline_id' => 'required|exists:airline,id',
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
@@ -238,7 +241,7 @@ class EmailNotificationFhrController extends Controller
         }
 
         // Get the original FHR record
-        $originalFhr = EmailNotificationFhr::findOrFail($id);
+
         $originalName = $originalFhr->name;
         $originalAirlineId = $originalFhr->airline_id;
 
@@ -365,6 +368,8 @@ class EmailNotificationFhrController extends Controller
                     'atd_minutes' => $request->atd_minutes,
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
+                    'created_by' => $originalFhr->created_by,
+                    'created_by_time' => $originalFhr->created_by_time,
                     'updated_by' => Auth::id(),
                     'updated_by_time' => now()
                 ]);
@@ -424,7 +429,10 @@ class EmailNotificationFhrController extends Controller
      */
     public function destroy(int $id)
     {
+
         $fhr = EmailNotificationFhr::where('id', $id)->first();
+
+
 
         // Save User Activity Here
 
@@ -439,7 +447,9 @@ class EmailNotificationFhrController extends Controller
         );
 
         try {
-            $fhr->forceDelete();
+            EmailNotificationFhr::where('name', $fhr->name)
+                ->delete();
+//            $fhr->forceDelete();
         } catch (\Exception $e) {
             dd($e->getMessage()); // This will show any database errors
         }

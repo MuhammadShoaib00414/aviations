@@ -1256,14 +1256,14 @@
         $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function (e) {
             const targetId = $(e.target).attr('href');
             const tabPane = $(targetId);
-
+            const airportId = $(e.target).attr('h-airport') || 0;
             // Check if this is a lazy loading placeholder
             if (tabPane.find('.lazy-loading-placeholder').length > 0) {
                 const flightId = getCurrentFlightId();
                 const tabType = getTabTypeFromId(targetId);
 
                 if (flightId && tabType) {
-                    loadTabContent(flightId, tabType, targetId);
+                    loadTabContent(flightId,airportId, tabType, targetId);
                 }
             }
         });
@@ -1306,10 +1306,10 @@
         }
 
         // Function to load tab content via AJAX
-        function loadTabContent(flightId, tabType, targetId) {
+        function loadTabContent(flightId,airportId, tabType, targetId) {
             const tabPane = $(targetId);
             const placeholder = tabPane.find('.lazy-loading-placeholder');
-
+            const date = $(".dateFilter").val();
             // Show loading state
             placeholder.html(`
                 <div class="spinner-border text-primary" role="status">
@@ -1324,7 +1324,9 @@
                 method: 'GET',
                 data: {
                     flightId: flightId,
-                    tabType: tabType
+                    tabType: tabType,
+                    airport_id: airportId,
+                    date: date
                 },
                 success: function(response) {
                     // Replace placeholder with actual content

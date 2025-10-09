@@ -53,7 +53,7 @@ class EmployeeShiftRosterService
 
         $dateObj = Carbon::parse($date);
 
-        $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'offDays', 'shift'])
+        $shiftEmployee = Employee::with(['staffAirlineServices', 'approvedLeaves', 'notAvailable', 'dayOff', 'shift'])
             ->where('airport_id', $airportId)
             ->where('is_active', 1)
             ->whereIn('department_id', $excludedDepartment)
@@ -77,7 +77,7 @@ class EmployeeShiftRosterService
                         return $dateObj->between($startDate, $endDate);
                     })->isNotEmpty()
                     // Day off
-                    || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    || $employee->dayOff->where('status', 'off')->where('date', $dateObj->toDateString())->isNotEmpty()
                 );
             });
 
