@@ -71,6 +71,8 @@
 
         .handling-airport-icon .airport-marker.handling {
             position: relative;
+            top: 5px;
+            left: 4px;
             width: 20px;
             height: 20px;
             background: #000cb6;
@@ -85,6 +87,8 @@
 
         .paired-airport-icon .airport-marker.paired {
             position: relative;
+            top: 5px;
+            left: 4px;
             width: 20px;
             height: 20px;
             background: #0077b6;
@@ -180,9 +184,9 @@
                     <div class="col-12 col-lg-4">
                         <div class="pane flex rounded-4 px-4 py-3 border border-dark border-opacity-25 fs-5 h-425px">
                             <div class="row text-center">
-                                <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center">
+                                <div class="col-3 col-lg-12 mb-5 d-flex align-items-center justify-content-center h-50px">
                                     <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
-                                        style="width: 100%; max-width: 128px" loading="lazy">
+                                        style="width: 100%; max-width: 128px;" loading="lazy">
                                 </div>
                                 <div class="col-3 col-lg-4 d-flex flex-column justify-content-center">
                                     <span class="text-muted mb-0 d-block order-2">IATA</span>
@@ -232,7 +236,7 @@
 
                             <div class="row mt-3">
                                 <div class="col">
-                                    <div class="d-flex pt-4 item border-dark border-opacity-25 border-top flex-column">
+                                    <div class="d-flex pt-3 item border-dark border-opacity-25 border-top flex-column h-150px justify-content-center">
                                         <div class="d-flex align-items-center">
                                             <div
                                                 class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
@@ -696,7 +700,7 @@
                     .bindPopup(`
         <strong>${from.name}</strong><br>
         ${from.iata_code} | ${from.icao_code}<br>
-        <strong>Handling Airport</strong>
+        Handling Airport
     `)
                     .addTo(handlingGroup);
 
@@ -749,8 +753,9 @@
 
                         const curve = L.curve(path, {
                             color: 'red',
-                            weight: 1,
-                            opacity: 0.7
+                            weight: 0.8,
+                            opacity: 1,
+                            dashArray: '4, 6'
                         }).addTo(routeGroup);
 
                         routeMap[from.iata_code].push(curve);
@@ -763,16 +768,18 @@
                         r.setStyle({
                             weight: 1.5,
                             color: 'red',
-                            opacity: 1
+                            opacity: 1,
+                            dashArray: null
                         });
                     });
                 });
                 fromMarker.on('mouseout', function() {
                     (routeMap[from.iata_code] || []).forEach(r => {
                         r.setStyle({
-                            weight: 1,
+                            weight: 0.8,
                             color: 'red',
-                            opacity: 0.7
+                            opacity: 1,
+                            dashArray: '4, 6'
                         });
                     });
                 });
