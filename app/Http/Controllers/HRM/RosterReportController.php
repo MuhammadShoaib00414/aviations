@@ -360,7 +360,8 @@ class RosterReportController extends Controller
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
 
                 // Not Available Check
@@ -381,7 +382,8 @@ class RosterReportController extends Controller
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
 
                 $partialAvailable = DB::table('hrm_employee_not_availability')
@@ -400,7 +402,8 @@ class RosterReportController extends Controller
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
             }
 
@@ -455,7 +458,8 @@ class RosterReportController extends Controller
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
             }
 
