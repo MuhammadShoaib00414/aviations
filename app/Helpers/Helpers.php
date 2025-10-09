@@ -883,6 +883,7 @@ if (!function_exists('decimalToTime')) {
 if (!function_exists('createFlightSchedule')) {
     function createFlightSchedule($message)
     {
+        log::info('Message Type: ' . $message->message_type);       
         /*
          * ======================================
          * Adjusting new record for Flight tables
@@ -936,10 +937,11 @@ if (!function_exists('createFlightSchedule')) {
                     $raw_msg = $message->message ?? null;
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
-                }
-                else if (trim($message->message_type) === 'LDS') {
+                }else if (trim($message->message_type) === 'LDS') {
+                    log::info('LDS Handler: ' . $message->message_type);
                     $raw_msg = $message->message ?? null;
                     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                    log::info('LDS Parsed: ' . json_encode($parsed_lds));
                     LDSHandler($parsed_lds, $message, $raw_msg);
                 } 
                 else {
@@ -4385,10 +4387,12 @@ if (!function_exists('LIRHandler')) {
 if (!function_exists('LDSHandler')) {
     function LDSHandler($parsed_LDS, $message, $raw_msg): bool
     {
+      
         if ((!isset($parsed_LDS) || empty($parsed_LDS)) || !isset($parsed_LDS['flight_date'])) {
             \Log::info('Flight details not found in LDS message ' . json_encode($message));
             return true;
         }
+        $allowed_insert = false;
 
         // $flight = Flight::find($message->flight_id);
         // if (!$flight) {
@@ -4435,9 +4439,10 @@ if (!function_exists('LDSHandler')) {
         $airline_iata = $airline ? $airline->iata : null;
 
         $flight_identifier = preg_replace('/\s+/', '', $flight_info_new).'/'.$flight_day;
+        // dd($flight_identifier,Carbon::parse($flight_datetime)->toDateString());
         
         $flight = Flight::where('flight_identifier', $flight_identifier)
-            ->whereDate('flight_datetime', Carbon::parse($flight_datetime)->toDateString())
+            ->whereDate('scheduled_departure_time', Carbon::parse($flight_datetime)->toDateString())
             ->where(function ($query) use ($departure_airportId) {
                 if ($departure_airportId) {
                     $query->where('departure_airport_id', $departure_airportId)
@@ -4453,7 +4458,9 @@ if (!function_exists('LDSHandler')) {
                 }
             })
             ->first();
-
+            // dd($flight);
+          
+        log::info('LDS Flight Found: ' . json_encode($flight));
         if ($flight) {
             //Update existing flight with LDS data
             if (isset($parsed_LDS['pax_adults_actual'])) {
@@ -4466,7 +4473,7 @@ if (!function_exists('LDSHandler')) {
                 $flight->baggage = $parsed_LDS['baggage'];
             }
             if (isset($parsed_LDS['crew'])) {
-                $flight->baggage = $parsed_LDS['crew'];
+                $flight->crew = $parsed_LDS['crew'];
             }
 
             if (isset($aircraft) && !empty($aircraft)) {
@@ -4480,7 +4487,9 @@ if (!function_exists('LDSHandler')) {
             }
 
             $flight->save();
-        } else {
+            log::info('LDS Flight Saved: ' . json_encode($flight));
+        } elseif ($allowed_insert ) {
+            
             //Create new flight record
             $airline_id = $airline->id;
 
@@ -4489,7 +4498,7 @@ if (!function_exists('LDSHandler')) {
                 \Log::info("Not handling flight in LDSHandler");
                 return false;
             }
-
+            log::info('LDS Flight Not Found: ' . json_encode($flight));
             $flight = Flight::create([
                 'airline_id' => $airline_id,
                 'flight_info' => $flight_info_new,
@@ -4510,35 +4519,37 @@ if (!function_exists('LDSHandler')) {
                 'creation_source' => 'LDS',
                 'created_at' => now()->toDateString(),
             ]);
-
+            log::info('LDS Flight Created: ' . json_encode($flight));
             $master_id = __get_flight_number($flight);
             // dd($master_id); 
             $flight->master_id = $master_id;
             $flight->save();
         }
 
-        $attribute_message = [
-            'flight_id' => $flight->id,
-            'message_type' => $message->message_type,
-            'message_id' => $message->id,
-            'message' => $message->message,
-            'is_arrival' => 0,
-            'subject' => $message->subject ?? '',
-            'source' => $message->source ?? '',
-            'received_datetime' => $message->received_datetime,
-            'created_at' => Carbon::now()->toDateTimeString(),
-            'updated_at' => Carbon::now()->toDateTimeString()
-        ];
-
-        $messageRecord = Messages::updateOrCreate(
-            ['message' => $message->message, 'received_datetime' => $message->received_datetime],
-            $attribute_message
-        );
-
+        
+        log::info('LDS Message Record: ' . json_encode($messageRecord));
         if ($flight) {
+            $attribute_message = [
+                'flight_id' => $flight->id,
+                'message_type' => $message->message_type,
+                'message_id' => $message->id,
+                'message' => $message->message,
+                'is_arrival' => 0,
+                'subject' => $message->subject ?? '',
+                'source' => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at' => Carbon::now()->toDateTimeString(),
+                'updated_at' => Carbon::now()->toDateTimeString()
+            ];
+
+            $messageRecord = Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+        
             // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
-
+            log::info('LDS Existing Record: ' . json_encode($existingRecord));
             if ($existingRecord) {
                 $loadsheetData = [
                     'message_id' => $message->id,
@@ -4614,13 +4625,13 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-
+                log::info('LDS Loadsheet Data: ' . json_encode($loadsheetData));
                 // Update existing record
                 $existingRecord->update($parsed_LDS);
+                log::info('LDS Loadsheet Updated: ' . json_encode($existingRecord));
             } else {
                 // Create new record
-                // Map parsed LDS data to loadsheet table structure
-                $loadsheetData = [
+                    $loadsheetData = [
                     'message_id' => $message->id,
                     'flight_id' => $flight->id,
                     'from' => $parsed_LDS['from'] ?? null,
@@ -4694,6 +4705,7 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
+                log::info('LDS Loadsheet Data: ' . json_encode($loadsheetData));
 
                 Loadsheet::create($loadsheetData);
             }
@@ -4715,11 +4727,13 @@ if (!function_exists('LDSHandler')) {
 
             // Try to find existing TRC record
             $trc = TRC::where('flight_id', $flight->id)->first();
-
+            log::info('LDS TRC: ' . json_encode($trc));
             if ($trc) {
+                log::info('LDS TRC Updated: ' . json_encode($trc)); 
                 // Update existing record
                 $trc->update(array_filter($trcData));
             } else {
+                log::info('LDS TRC Created: ' . json_encode($trcData));
                 // Create new record
                 TRC::create(array_filter($trcData));
             }
@@ -4732,11 +4746,13 @@ if (!function_exists('LDSHandler')) {
                 'od' => $parsed_LDS['zone_seat_d'] ?? null,
                 'oe' => $parsed_LDS['zone_seat_e'] ?? null,
             ];
-
+            log::info('LDS Zone Data: ' . json_encode($zoneData));
             $zone = ZoneSeating::where('flight_id', $flight->id)->first();
             if ($zone) {
+                log::info('LDS Zone Updated: ' . json_encode($zone));
                 $zone->update(array_filter($zoneData));
             } else {
+                log::info('LDS Zone Created: ' . json_encode($zoneData));
                 ZoneSeating::create($zoneData);
             }
         }

@@ -356,6 +356,7 @@
 
 @elseif($tabType === 'sod')
     {{-- SOD --}}
+    {{--
     @forelse($filteredMessages as $message)
         <div class="arrivalBody mt-2 sod-body p-3 mb-2">
             {!! nl2br($message['message']) !!}
@@ -371,8 +372,9 @@
             Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
         </div>
     @empty
-        @include('partials/modals/sod-modals')
     @endforelse
+    --}}
+    @include('partials/modals/sod-modals')
 
 @else
     <div class="mt-2 sod-body p-3 mb-2">Unknown tab type: {{ $tabType }}</div>

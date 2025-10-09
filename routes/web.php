@@ -580,6 +580,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule');//->middleware('can:Single Flight Detail Create');
             Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule');//->middleware('can:Create Schedule Create');
             Route::get('flight-schedule/history/{id}',[FlightScheduleController::class, 'flightScheduleHistory'])->name('occ.flightScheduleHistory');//->middleware('can:Flight Schedule History View');
+            Route::get('flight-schedule/update-flight/{id}',[FlightScheduleController::class, 'flightScheduleUpdateHistory']);
+            Route::get('flight-schedule/removed-flight/{id}',[FlightScheduleController::class, 'flightScheduleRemovedHistory']);
+            Route::post('delete-bulk-schedule', [FlightScheduleController::class, 'deleteBulkSchedule'])->name('occ.deleteBulkSchedule');//->middleware('can:Delete Bulk Schedule');
             Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
             // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
             Route::get('/pts-report', [PtsReportController::class, 'index'])->name('occ.PTS-report');
@@ -1401,7 +1404,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
             Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
             Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
-            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
+            Route::get('/flight-info-handling', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
             Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
             Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');

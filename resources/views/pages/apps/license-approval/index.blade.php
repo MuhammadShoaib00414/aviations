@@ -46,7 +46,7 @@
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                        {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}</button>
+                        {{ $logo?->company_abbr ?? $logo?->company_name ?? '' }}</button>
                 </li>
             @endcan
 
@@ -467,8 +467,8 @@
                                         @endcan
                                         @can('License GSRM Create')
                                             <option
-                                                value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
-                                                {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
+                                                value="{{ $logo?->company_abbr ?? $logo?->company_name ?? '' }}">
+                                                {{ $logo?->company_abbr ?? $logo?->company_name ?? '' }}
                                             </option>
                                         @endcan
                                         @can('License Others Create')
@@ -586,8 +586,8 @@
                                         @endcan
                                         @can('License GSRM Create')
                                             <option
-                                                value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
-                                                {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
+                                                value="{{ $logo?->company_abbr ?? $logo?->company_name ?? '' }}">
+                                                {{ $logo?->company_abbr ?? $logo?->company_name ?? '' }}
                                             </option>
                                         @endcan
                                         @can('License Others Create')

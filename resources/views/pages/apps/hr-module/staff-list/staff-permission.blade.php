@@ -3,11 +3,6 @@
         display: none;
     }
 
-    .form-check-input:checked {
-        background-color: rgb(0, 89, 255);
-        border-color: rgb(0, 89, 255);
-    }
-
     .input:focus~label,
     input:valid~label,
     select:valid~label,
@@ -66,13 +61,11 @@
 
     .loader-overlay {
         text-align: center;
-        background: rgb(0 0 0 / 31%);
         position: fixed;
         z-index: 100000;
         height: 100vh;
         width: 100%;
         top: 0px;
-        backdrop-filter: blur(3px);
         left: 0;
         display: none;
     }
@@ -212,7 +205,7 @@
             </div>
         </div>
     @endcan
-    
+
 
     @can('Permissions System Access View')
         <div class="tab-pane fade" id="system-permissions" role="tabpanel">

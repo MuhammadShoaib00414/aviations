@@ -16,6 +16,8 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Country;
+use App\Models\AirlineSetting;
+use App\Models\AirlineCabin;
 use App\Models\Admin\General;
 use App\Models\Admin\Service;
 use App\Models\Admin\Aircraft;
@@ -3059,11 +3061,13 @@ class AirlineController extends Controller
             // ✅ Check HTTP status
             if ($response->successful()) {
                 $data = $response->json();
-                //                dd($data);
+//                                dd($data);
 
-                $airlineData       =   $data['data']['airline'];
-                $aircraftTypesData = $airlineData['aircraft_types'] ?? [];
-                $aircraftData      =   $airlineData['aircraft'] ?? [];
+                $airlineData        = $data['data']['airline'];
+                $aircraftTypesData  = $airlineData['aircraft_types'] ?? [];
+                $aircraftData       = $airlineData['aircraft'] ?? [];
+                $airlineSettingData = $airlineData['setting'] ?? null;
+                $cabinData          = $airlineSettingData['cabins'] ?? [];
 
                 unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
 
@@ -3105,6 +3109,35 @@ class AirlineController extends Controller
                             Aircraft::insert($aircraftToInsert);
                         }
                     }
+
+                    // Insert Airline Settings
+
+                    if (!empty($airlineSettingData)) {
+
+                        unset(
+                            $airlineSettingData['id'],
+                            $airlineSettingData['created_at'],
+                            $airlineSettingData['updated_at'],
+                            $airlineSettingData['cabins']
+                        );
+
+                        $airlineSettingData['airline_id'] = $airline->id;
+                        $airlineSettingData['created_at'] = Carbon::now();
+
+                        $setting = AirlineSetting::create($airlineSettingData);
+
+                        if (!empty($cabinData)) {
+                            $cabinsToInsert = [];
+                            foreach ($cabinData as $cabin) {
+                                unset($cabin['id'], $cabin['created_at'], $cabin['updated_at'], $cabin['airline_setting_id']);
+                                $cabin['airline_setting_id'] = $setting->id;
+                                $cabin['created_at'] = Carbon::now();
+                                $cabinsToInsert[] = $cabin;
+                            }
+                            AirlineCabin::insert($cabinsToInsert);
+                        }
+                    }
+
                 }
 
                 return redirect()->route('admin.airlines.index')->with('success', 'Airline data pulled successfully.');
@@ -3476,8 +3509,8 @@ class AirlineController extends Controller
         )
             ->with([
                 'airline:id,picture,mobile_logo',
-                'departureAirport:id,iata_code,city',
-                'arrivalAirport:id,iata_code,city'
+                'departureAirport:id,iata_code,icao_code,city',
+                'arrivalAirport:id,iata_code,icao_code,city'
             ])
             ->where('aircraft_id', $id)
             ->whereNotNull(['arrival_airport_id', 'departure_airport_id'])
@@ -5121,13 +5154,16 @@ class AirlineController extends Controller
 
     public function pullAirlineMasterData(Request $request)
     {
+
         $iata = $request->input('iata'); // e.g. BA
         $icao = $request->input('icao'); // e.g. BAW
 
-        $airline = Airline::with(['aircraftTypes', 'aircraft'])
+
+        $airline = Airline::with(['aircraftTypes', 'aircraft', 'setting.cabins'])
             ->where('iata', $iata)
             ->orWhere('icao', $icao)
             ->first();
+
 
         if (!$airline) {
             return response()->json([

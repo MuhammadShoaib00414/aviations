@@ -24,6 +24,7 @@
 
         $std_show = $std; // 👈 STD always show for departure
 
+
         if (!empty($atd)) {
             $time_label = 'ATD';
             $date_time = $atd;
@@ -158,6 +159,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
+
                         <span class="ms-3 w-65px d-inline-flex"> {{ $std_show }}</span>
                     @endif
 
@@ -177,6 +179,25 @@
                     @endif
                     <span class="ms-3 w-65px d-inline-flex"> {{ $date_time }}</span>
                     {{-- <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span> --}}
+
+                        {{-- ==== TSAT / TOBT / CTOT ==== --}}
+                        @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt']) || !empty($flight_details['flight']['ctot']))
+                            <span class="ms-3" style="color:#11769e !important; font-weight:600">
+                                @if (!empty($flight_details['flight']['tsat']))
+                                    TSAT {{ $flight_details['flight']['tsat'] }}
+                                @endif
+
+                                @if (!empty($flight_details['flight']['tobt']))
+                                    @if (!empty($flight_details['flight']['tsat'])) | @endif
+                                    TOBT {{ $flight_details['flight']['tobt'] }}
+                                @endif
+
+                                @if (!empty($flight_details['flight']['ctot']))
+                                    @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt'])) | @endif
+                                    CTOT {{ $flight_details['flight']['ctot'] }}
+                                @endif
+                            </span>
+                        @endif
                 </div>
             </div>
             <div class="col">
@@ -822,8 +843,8 @@
                     <input type="hidden" id="attach_flight_id" value="{{ $flight_details['flight']['id'] }}">
 
                     <select id="type" name="type" class="input rounded py-2">
-                        <option selected disabled>select type</option>
-                        <option value="Cargo">Cargo</option>
+                        <option selected disabled>Select Type</option>
+                        <option value="Cargo">CARGO</option>
                         <option value="Ckin">CKIN</option>
                         <option value="Docs">DOCS</option>
                         <option value="Fpln">FPLN</option>
@@ -832,6 +853,7 @@
                         <option value="Lds">LDS</option>
                         <option value="Lir">LIR</option>
                         <option value="Mics">MICS</option>
+                        <option value="Notoc">NOTOC</option>
                         <option value="Ramp">RAMP</option>
                     </select>
                     <input id="file" name="file" type="file" class="input rounded mt-7" />
@@ -1744,7 +1766,7 @@
     $(document).ready(function() {
 
         $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            "#aircraft_type_id_trc,#tsat,#tobt,#ctot, #uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
@@ -3437,9 +3459,52 @@
             </table>`;
         }
 
+        // Group 6 MVT Data
+
+        const group6Data = {
+            tsat: messageData.tsat || '',
+            tobt: messageData.tobt || '',
+            ctot: messageData.ctot || ''
+        };
 
 
-        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
+        let group_6 = '';
+        if (Object.values(group6Data).some(val => val !== '')) {
+            group_6 += `
+        <table class="table chat-table">
+
+            <tbody>`;
+
+            if (group6Data.tsat) {
+                group_6 += `
+            <tr>
+                <td>TSAT</td>
+                <th>${group6Data.tsat}</th>
+            </tr>`;
+            }
+
+            if (group6Data.tobt) {
+                group_6 += `
+            <tr>
+                <td>TOBT</td>
+                <th>${group6Data.tobt}</th>
+            </tr>`;
+            }
+
+            if (group6Data.ctot) {
+                group_6 += `
+            <tr>
+                <td>CTOT</td>
+                <th>${group6Data.ctot}</th>
+            </tr>`;
+            }
+
+            group_6 += `</tbody></table>`;
+        }
+
+
+
+        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5 + group_6;
 
         // if (msg.sender_id == userId) {
         //     html = `
