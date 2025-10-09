@@ -16,7 +16,6 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background-color: rgba(255, 255, 255, 0.7);
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -36,11 +35,19 @@
             }
 
             .table-loader {
-                width: 50px;
-                height: 50px;
-                border: 5px solid #f3f3f3;
-                border-top: 5px solid #009ef7;
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
                 border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                margin: auto;
+                position: relative;
+                top: 10%;
                 animation: spin 1s linear infinite;
             }
 

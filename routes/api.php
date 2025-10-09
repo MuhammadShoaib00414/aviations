@@ -157,10 +157,12 @@ Route::get('/staff-sequence-get-employee-row-data', [StaffWatchController::class
 Route::get('/staff-sequence-get-unassigned-employee-row-data', [StaffWatchController::class, 'getUnassignedEmployeeRowData']);
 Route::post('/check-staff-sequence', [StaffWatchController::class, 'checkStaffRoster']);
 Route::post('/add-duplicate-sla', [StaffWatchController::class, 'addDuplicateSLA']);
+Route::post('/remove-sla', [StaffWatchController::class, 'removeSLA']);
 Route::get('/view-staff-details', [StaffWatchController::class, 'viewPlanningStaffDetails'])->name('viewPlanningStaffDetails');
 Route::get('/get-planning-employee-shift', [StaffWatchController::class, 'getPlanningEmployeeShift'])->name('getPlanningEmployeeShift');
 Route::post('/employee-day-off', [StaffWatchController::class, 'manageEmployeeDayOff']);
-
+Route::get('staff-sequence/change-shift', [StaffWatchController::class, 'showChangeShiftModal']);
+Route::post('staff-sequence/update-shift', [StaffWatchController::class, 'updateShift']);
 
 
 Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');

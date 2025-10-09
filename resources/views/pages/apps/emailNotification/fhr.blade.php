@@ -469,7 +469,8 @@
                                 var fhr = response.data;
                                 $('#fhr_id').val(fhr.id);
                                 $('#fhr_name').val(fhr.name);
-                                $('#airline_id').val(fhr.airline_id);
+                                // $('#airline_id').val(fhr.airline_id);
+                                $('#airline_id').val(fhr.airline_id).trigger('change');
                                 $('#atd_minutes').val(fhr.atd_minutes);
                                 $('#notes').val(fhr.notes);
                                 $('#disabled').prop('checked', fhr.disabled == 1);

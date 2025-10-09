@@ -6,6 +6,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\AirportTerminal;
 use App\Models\Department;
+use App\Models\HRM\Employee;
 use App\Models\HRM\Shift;
 use App\Models\Position;
 use App\Models\RosterSetting;
@@ -39,7 +40,7 @@ class RosterSettingController extends Controller
         $shifts = Shift::orderBy('shift_name', 'asc')->get();
         $departments = Department::orderBy('name', 'asc')->get();
         $positions = Position::orderBy('name', 'asc')->get();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments', 'shifts','positions'));
+        return view('pages.apps.hr-module.RosterSetting.index', compact('services', 'handling_airports', 'departments', 'shifts', 'positions'));
     }
 
     public function fetch(Request $request)
@@ -48,11 +49,13 @@ class RosterSettingController extends Controller
         $airportTerminals = AirportTerminal::whereIn('airport_id', [$request->airport_id])->pluck('terminal_name')->toArray();
         $airportTerminalData = TerminalDistance::whereIn('airport_id', [$request->airport_id])->get();
         $setting = RosterSetting::where('airport_id', $request->airport_id)->first();
+        $employees = Employee::where('airport_id', $request->airport_id)->orderBy('name', 'asc')->get();
 
         return response()->json([
             'setting' => $setting,
             'airportTerminals' => $airportTerminals,
             'airportTerminalData' => $airportTerminalData,
+            'employees' => $employees,
         ]);
     }
 
@@ -217,6 +220,7 @@ class RosterSettingController extends Controller
             'department_shifts' => $request->departments,
             'hidden_positions' => $request->hidden_position_id ? json_encode($request->hidden_position_id) : null,
             'exempt_positions' => $request->exempt_position_id ? json_encode($request->exempt_position_id) : null,
+            'shift_employee' => $request->shift_employee ? json_encode($request->shift_employee) : null,
 
         ];
 
