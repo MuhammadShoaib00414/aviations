@@ -26,6 +26,9 @@
                     style="background-color: #F0A640 !important">Days Off
                 </th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                    style="background-color: #FFC700 !important">Not Available
+                </th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: #E77F7F !important">Leaves
                 </th>
                 @if ($data['status'] == 'approved-pending')
@@ -69,6 +72,14 @@
                                     <div class="mx-auto w-85px"
                                         style="width:60px; height:20px; border-radius:5px; background-color: #F0A640;padding-top:1px">
                                         Day Off</div>
+                                @elseif ($dateData['not_available'])
+                                    <div class="mx-auto w-85px"
+                                        style="width:60px; height:20px; border-radius:5px; background-color: #FFC700;padding-top:1px">
+                                        Not Available</div>
+                                @elseif ($dateData['partial_available'])
+                                    <div class="mx-auto w-85px"
+                                        style="width:60px; height:20px; border-radius:5px; background-color: #FFC700;padding-top:1px">
+                                        Not Available</div>        
                                 @elseif($dateData['leave_type'])
                                     {{-- Display leave with appropriate color --}}
                                     @php
@@ -92,7 +103,8 @@
                                         $timeInHours = $dateData['daily_duty_hours'];
                                         $hours = floor($timeInHours);
                                         $minutes = round(($timeInHours - $hours) * 60);
-                                        $formattedTime = ($hours ? $hours . ' hr ' : '') . ($minutes ? $minutes . ' min' : '');
+                                        $formattedTime =
+                                            ($hours ? $hours . ' hr ' : '') . ($minutes ? $minutes . ' min' : '');
                                     @endphp
                                     {{-- Display duty timings --}}
                                     <div class="text-xs">
@@ -113,6 +125,7 @@
                     {{-- Leave type stats columns --}}
                     <td class="text-center font-weight-bold">{{ $leaveData['formatted_duty_time'] }} </td>
                     <td class="text-center font-weight-bold">{{ $leaveData['total_days_off'] }}</td>
+                    <td class="text-center font-weight-bold">{{ $leaveData['total_not_available'] }}</td>
                     <td class="text-center font-weight-bold">{{ $leaveData['total_approved_leaves'] }}</td>
 
 

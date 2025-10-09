@@ -107,6 +107,12 @@
                 border: 2px solid rgb(255, 149, 0);
             }
 
+            .NotAvailable {
+                background: #ffc700;
+                height: 100px !important;
+                border: 2px solid #ffc700;
+            }
+
 
 
             .card {
@@ -504,6 +510,23 @@
                             </div>
                         </div>
                     </div>
+                @elseif($TodayDutiesRecord['EmployeeNotAvailable'])
+                    <div class="grid-container">
+                        <!-- Full Day Off Card -->
+                        <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                            <div class="row h-75 align-items-center">
+                                <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                    <div class="card position-relative p-3 rounded w-125px NotAvailable h-25px">
+                                        <div class="card-details h-100 d-grid">
+                                            <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                Not Available
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 @elseif($TodayDutiesRecord['todayDuties']->isNotEmpty())
                     <!-- Timeline of Duties and Off Periods -->
                     @foreach ($TodayDutiesRecord['todayDuties'] as $duty)
@@ -834,6 +857,19 @@
                                             </div>
                                         </div>
                                     </div>
+                                @elseif($day['is_not_available'])
+                                    <div class="row h-75 align-items-center">
+                                        <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                            <div class="card position-relative p-3 rounded w-125px NotAvailable h-25px">
+                                                <div class="card-details h-100 d-grid">
+                                                    <p
+                                                        class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                        Not Available
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>    
                                 @elseif ($day['has_duties'])
                                     <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
                                         <span
