@@ -466,8 +466,19 @@
                         </select>
                     </div>
                 </div>
+                <div class="col-3 my-3">
+                    <div class="">
+                        <label class="fs-7 mb-0 ms-2" for="">Select Employee</label>
+                        <select autocomplete="off" class="input rounded h-25px" id="" name="[]"
+                            data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Employee"
+                            multiple="multiple">
+                            <option value="select-all">Select all</option>
+                            <option data-id="" data-name="" value=""></option>
+                        </select>
+                    </div>
+                </div>
             </div>
-            <div class="main-shift-container">
+            <div class="main-shift-container row">
 
             </div>
 
@@ -556,7 +567,7 @@
 
     @push('scripts')
         <script>
-            let departments = @json($department->pluck('abbr', 'id'));
+            let departments = @json($department->pluck('name', 'id'));
             let shifts = @json($shifts);
             // Global tracking object
             let shiftDepartmentTracker = {
@@ -1581,8 +1592,8 @@
                                 })
                             }
 
-                            ShiftElement += `<div class="shift-row row"> 
-                                    <div class="col-2 my-3">
+                            ShiftElement += `<div class="shift-row row mx-1">
+                                    <div class="col-5 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Shift</label>
                                             <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
@@ -1592,14 +1603,14 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-2 my-3">
+                                    <div class="col-5 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
                                             <input class="input rounded h-25px" name="shift_required_staff" type="number" value="${data.required_staff}">
                                         </div>
                                     </div>
                                     <div class="col-2 mt-5 d-flex">
-                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${departmentId}">
+                                        <button type="button" class="button border-0 bg-transparent add-shift-btn ps-1" data-dep-id="${departmentId}">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                                 <path
                                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -1627,8 +1638,8 @@
                             })
                         }
 
-                        ShiftElement += `<div class="shift-row row"> 
-                                    <div class="col-2 my-3">
+                        ShiftElement += `<div class="shift-row row mx-1">
+                                    <div class="col-5 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Shift</label>
                                             <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
@@ -1638,14 +1649,14 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-2 my-3">
+                                    <div class="col-5 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
                                             <input class="input rounded h-25px" name="shift_required_staff" type="number" value="">
                                         </div>
                                     </div>
                                     <div class="col-2 mt-5 d-flex">
-                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${departmentId}">
+                                        <button type="button" class="button border-0 bg-transparent add-shift-btn ps-1" data-dep-id="${departmentId}">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                                 <path
                                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -1667,13 +1678,14 @@
 
 
 
-                    $html = `<div id="shift-department-${departmentId}" class="shift-department">
-                            <p class="ps-2 mb-0 mt-3 fw-semibold department-name">${departmentName}</p>
+                    $html = `<div class="col-6">
+                    <div id="shift-department-${departmentId}" class="shift-department border border-dark border-opacity-50 mb-3">
+                            <p class="ps-6 mb-0 mt-3 fw-semibold department-name">${departmentName}</p>
                             <input class="input rounded h-25px" name="shift_department_ids[]" type="hidden" value="${departmentId}">
                             <div class="child-shift-container">
                                ${ShiftElement}
                             </div>
-                    </div>`;
+                    </div></div>`;
 
                     $('.main-shift-container').append($html)
                     ApplySelect2OnShiftSelect();
@@ -1738,8 +1750,8 @@
                         })
                     }
 
-                    return `<div class="shift-row row"> 
-                                <div class="col-2 my-3">
+                    return `<div class="shift-row row mx-1">
+                                <div class="col-5 my-3">
                                     <div class="">
                                         <label class="fs-7 mb-0 ms-2" for="">Shift</label>
                                         <select autocomplete="off" class="input rounded h-25px department_shift_select" id=""
@@ -1749,14 +1761,14 @@
                                         </select>
                                     </div>
                                 </div>
-                                    <div class="col-2 my-3">
+                                    <div class="col-5 my-3">
                                         <div class="">
                                             <label class="fs-7 mb-0 ms-2" for="">Required Staff</label>
                                             <input class="input rounded h-25px" name="shift_required_staff" type="number">
                                         </div>
                                     </div>
                                     <div class="col-2 mt-5 d-flex">
-                                        <button type="button" class="button ms-1 border-0 bg-transparent add-shift-btn" data-dep-id="${deptId}">
+                                        <button type="button" class="button border-0 bg-transparent add-shift-btn ps-1" data-dep-id="${deptId}">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                                 <path
                                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
