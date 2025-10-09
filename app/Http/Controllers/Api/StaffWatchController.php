@@ -7914,9 +7914,9 @@ class StaffWatchController extends Controller
 
             $staffSequence->delete();
 
-             if($staffSequencesCount == 1){
+            if ($staffSequencesCount == 1) {
                 $this->rearrangeRow($after_row, $airport_id, $date);
-             }
+            }
 
 
             return response()->json(['status' => true, 'message' => 'SLA removed']);
@@ -16310,6 +16310,61 @@ class StaffWatchController extends Controller
             ], 500);
         }
     }
+
+    public function showChangeShiftModal(Request $request)
+    {
+        $staffSequenceId = $request->staff_sequences_id;
+        $employeeId = $request->employee_id;
+        $airportId = $request->airport_id;
+        $date = $request->date;
+
+        $staffSequence = StaffSequence::find($staffSequenceId);
+        $employee = Employee::find($employeeId);
+
+        // Fetch all active shifts
+        $shifts = Shift::where('status', 'active')->get();
+
+        return view('pages.staff-sequence.modals.change-shift', compact('staffSequence', 'employee', 'shifts', 'date', 'airportId'));
+    }
+    public function updateShift(Request $request)
+    {
+        $request->validate([
+            'staff_sequence_id' => 'required|exists:staff_sequences,id',
+            'shift_id' => 'required|exists:shifts,id',
+            'date' => 'required|date',
+            'airport_id' => 'required|integer',
+        ]);
+
+        $staffSequence = StaffSequence::findOrFail($request->staff_sequence_id);
+        $shift = Shift::findOrFail($request->shift_id);
+
+        // Recalculate SLA times based on the selected shift
+        $startTime = Carbon::parse($request->date . ' ' . $shift->start_time);
+        $endTime = Carbon::parse($request->date . ' ' . $shift->end_time);
+
+        // Handle overnight shift (crosses midnight)
+        if ($endTime->lessThanOrEqualTo($startTime)) {
+            $endTime = Carbon::parse($request->date)->addDay()->setTimeFromTimeString($shift->end_time);
+        }
+
+        $staffSequence->update([
+            'shift_name' => $shift->shift_name,
+            'sla_time_in' => $startTime,
+            'sla_time_out' => $endTime,
+            'updated_at' => now(),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Shift updated successfully.',
+            'updated_shift' => [
+                'shift_name' => $shift->shift_name,
+                'start_time' => $startTime->format('H:i'),
+                'end_time' => $endTime->format('H:i'),
+            ]
+        ]);
+    }
+
 
     public function send(Request $request)
     {

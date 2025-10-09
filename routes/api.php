@@ -161,7 +161,8 @@ Route::post('/remove-sla', [StaffWatchController::class, 'removeSLA']);
 Route::get('/view-staff-details', [StaffWatchController::class, 'viewPlanningStaffDetails'])->name('viewPlanningStaffDetails');
 Route::get('/get-planning-employee-shift', [StaffWatchController::class, 'getPlanningEmployeeShift'])->name('getPlanningEmployeeShift');
 Route::post('/employee-day-off', [StaffWatchController::class, 'manageEmployeeDayOff']);
-
+Route::get('staff-sequence/change-shift', [StaffWatchController::class, 'showChangeShiftModal']);
+Route::post('staff-sequence/update-shift', [StaffWatchController::class, 'updateShift']);
 
 
 Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');
