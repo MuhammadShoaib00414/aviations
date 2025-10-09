@@ -469,9 +469,9 @@
                 <div class="col-3 my-3">
                     <div class="">
                         <label class="fs-7 mb-0 ms-2" for="">Select Employee</label>
-                        <select autocomplete="off" class="input rounded h-25px" id="" name="[]"
-                            data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Employee"
-                            multiple="multiple">
+                        <select autocomplete="off" class="input rounded h-25px" id="shift_employee"
+                            name="shift_employee[]" data-allow-clear="true" data-close-on-select="false"
+                            data-placeholder="Select Employee" multiple="multiple">
                             <option value="select-all">Select all</option>
                             <option data-id="" data-name="" value=""></option>
                         </select>
@@ -674,9 +674,11 @@
                 MultiSelect2('#hidden_position_id')
                 MultiSelect2('#exempt_position_id')
 
+
                 setTimeout(() => {
                     $('#exclude_service_id').trigger('change')
                     $('#single_line_service_id').trigger('change')
+                    $('#shift_employee').trigger('change')
                 }, 500);
 
                 $('#assigned_service_id').select2()
@@ -1145,6 +1147,8 @@
                                 .trigger('change');
                             $('#shift_department').val('')
                                 .trigger('change');
+                            $('#shift_employee').val('')
+                                .trigger('change');
                             $('#assigned_service_id').val('').trigger('change');
                             $('select[name="reporting_time_sla[]"]').each(function() {
                                 $(this).val('').trigger('change')
@@ -1363,6 +1367,31 @@
                                 ?.exempt_positions) {
                                 $('#exempt_position_id').val(JSON.parse(response['setting']
                                         ?.exempt_positions))
+                                    .trigger('change');
+                            }
+
+                            if (response['employees']) {
+                                let employeeSelect = $('#shift_employee');
+                                employeeSelect.empty();
+                                employeeSelect.append($('<option>', {
+                                    value: "select-all",
+                                    text: "Select All"
+                                }));
+
+
+                                response['employees'].forEach(function(item) {
+                                    let option = `<option value="${item.id}">${item.name}</option>`;
+                                    employeeSelect.append(option);
+                                })
+                            }
+
+                            MultiSelect2('#shift_employee');
+
+
+                            if (response['setting']
+                                ?.shift_employee) {
+                                $('#shift_employee').val(JSON.parse(response['setting']
+                                        ?.shift_employee))
                                     .trigger('change');
                             }
 

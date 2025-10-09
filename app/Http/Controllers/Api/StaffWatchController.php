@@ -4299,8 +4299,8 @@ class StaffWatchController extends Controller
             ->value('distance');
 
         // $gapStart = Carbon::parse($current->sla_time_out);
-        $gapStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes($distance ?? 20);
-        $gapEnd   = Carbon::parse($next->sla_time_in);
+        $gapStart = Carbon::parse($current->sla_time_out);
+        $gapEnd   = Carbon::parse($current->sla_time_out)->copy()->addMinutes($distance ?? 20);
         $gapMins  = $gapStart->diffInMinutes($gapEnd);
 
         // if ($gapMins < 20) {
@@ -5229,15 +5229,19 @@ class StaffWatchController extends Controller
             $departmentShifts = $rosterSetting?->department_shifts ? json_decode($rosterSetting?->department_shifts, true) : [];
             $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
             $exemptPosition = (isset($rosterSetting) && isset($rosterSetting?->exempt_positions)) ? json_decode($rosterSetting?->exempt_positions) : [];
+            $shiftEmployeeIds = (isset($rosterSetting) && isset($rosterSetting?->shift_employee)) ? json_decode($rosterSetting?->shift_employee) : [];
 
             // $shiftEmployee = $this->ShiftEmployee($airportId, $date, $excludedDepartment, $department);
-            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
             $result = $this->dayOffPlanner->run(
                 $startDate,
                 $airportId,
                 $department_id,
                 $departmentShifts
             );
+
+            $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
+            $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition,$shiftEmployeeIds);
+           
         }
     }
 
@@ -11725,48 +11729,48 @@ class StaffWatchController extends Controller
                 $candidateSlas->push($sla);
             }
         }
-        foreach ($candidateSlas as $candidateSla) {
-            $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
-
-            // Check if removing this SLA creates a valid break
-            if ($this->rowHasValidBreak($testSLAs, $airportId, $rosterSetting)) {
-                $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
-                    ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
-
-                $isolationScore = $this->getIsolationScore($candidateSla, $sortedSlas);
-
-                // NEW: Check how much break gap this creates
-                $gapImpact = $this->calculateGapImpact($candidateSla, $originalSlas);
-
-                $viableCandidates[] = [
-                    'sla' => $candidateSla,
-                    'duration' => $candidateDuration,
-                    'isolation_score' => $isolationScore,
-                    'gap_impact' => $gapImpact
-                ];
-            }
-        }
-        // foreach ($originalSlas as $candidateSla) {
+        // foreach ($candidateSlas as $candidateSla) {
         //     $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
 
+        //     // Check if removing this SLA creates a valid break
         //     if ($this->rowHasValidBreak($testSLAs, $airportId, $rosterSetting)) {
         //         $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
         //             ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
 
         //         $isolationScore = $this->getIsolationScore($candidateSla, $sortedSlas);
 
+        //         // NEW: Check how much break gap this creates
+        //         $gapImpact = $this->calculateGapImpact($candidateSla, $originalSlas);
+
         //         $viableCandidates[] = [
         //             'sla' => $candidateSla,
         //             'duration' => $candidateDuration,
         //             'isolation_score' => $isolationScore,
-        //             'flight_no' => $candidateSla->flight_no // Add this for debugging
+        //             'gap_impact' => $gapImpact
         //         ];
-
-        //         Log::debug("Viable candidate found: " . $candidateSla->flight_no .
-        //             " | Duration: " . $candidateDuration .
-        //             " | Isolation: " . $isolationScore);
         //     }
         // }
+        foreach ($originalSlas as $candidateSla) {
+            $testSLAs = $originalSlas->reject(fn($s) => $s->id === $candidateSla->id)->values();
+
+            if ($this->rowHasValidBreak($testSLAs, $airportId, $rosterSetting)) {
+                $candidateDuration = Carbon::parse($candidateSla->sla_time_in)
+                    ->diffInMinutes(Carbon::parse($candidateSla->sla_time_out));
+
+                $isolationScore = $this->getIsolationScore($candidateSla, $sortedSlas);
+
+                $viableCandidates[] = [
+                    'sla' => $candidateSla,
+                    'duration' => $candidateDuration,
+                    'isolation_score' => $isolationScore,
+                    'flight_no' => $candidateSla->flight_no // Add this for debugging
+                ];
+
+                Log::debug("Viable candidate found: " . $candidateSla->flight_no .
+                    " | Duration: " . $candidateDuration .
+                    " | Isolation: " . $isolationScore);
+            }
+        }
 
         Log::debug("Total viable candidates: " . count($viableCandidates));
 
