@@ -227,8 +227,10 @@ class EmailNotificationFhrController extends Controller
 
     public function update(Request $request, $id)
     {
+        $originalFhr = EmailNotificationFhr::findOrFail($id);
+
         $request->validate([
-            'name' => 'required|string|max:255|unique:email_notification_fhrs,name,' . $id,
+            'name' => 'required|string|max:255|',
             'airline_id' => 'required|exists:airline,id',
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
@@ -239,7 +241,7 @@ class EmailNotificationFhrController extends Controller
         }
 
         // Get the original FHR record
-        $originalFhr = EmailNotificationFhr::findOrFail($id);
+
         $originalName = $originalFhr->name;
         $originalAirlineId = $originalFhr->airline_id;
 
