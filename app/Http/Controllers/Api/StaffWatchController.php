@@ -643,31 +643,31 @@ class StaffWatchController extends Controller
     private function getSLATypeValue($sla_flight, $slaType, $sla_service_count, &$processed_flights)
     {
         $flight_key = $sla_flight->flight_id . '_' . $sla_flight->sla_id;
-        if ($sla_flight->airline_id == 49 && $sla_flight->sla_id == 34) {
-            Log::info($sla_flight->type);
-            Log::info($sla_flight->flight_info);
-            Log::info($sla_flight->aircraft_type_name);
-            Log::info($sla_flight->airline_sla_id);
-            Log::info($sla_flight->abbr);
-            Log::info($sla_service_count);
-            Log::info($sla_flight->service_id);
-            Log::info("-------------------------------------------------------END-------------------------------");
-        }
-
 
         if (in_array($flight_key, $processed_flights)) {
             return null;
         }
+        $processed_flights[] = $flight_key;
+        // STEP 1: Handle A/C Type SLA logic properly
+        if ($sla_service_count > 1 && $sla_flight->type == "A/C Type") {
+            // ✅ Exact A/C match
+            if ($sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+                return "A/C Type";
+            }
 
-        if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
-            $processed_flights[] = $flight_key;
-            // dd($processed_flights);
-            return "A/C Type";
-        } else if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id != $slaType->aircraft_type_id) {
-            $processed_flights[] = $flight_key;
-            return "pickDefault";
-        } else if ($sla_flight->type == "Body Type" && $sla_service_count > 1) {
-            $processed_flights[] = $flight_key;
+            // ❌ No match: check if a Default SLA exists for this airline_sla_id
+            $defaultExists = \App\Models\AirlineSlaService::where('airline_sla_id', $sla_flight->airline_sla_id)
+                ->where('type', 'Default')
+                ->exists();
+
+            if ($defaultExists) {
+                return "pickDefault"; // fallback to default SLA
+            }
+            return "Default";
+        }
+
+        // STEP 2: Handle Body Type SLA
+        if ($sla_flight->type == "Body Type" && $sla_service_count > 1) {
             $flightDuration = Carbon::parse($sla_flight->std)->diffInMinutes($sla_flight->sta);
             $flightBody = $flightDuration > 360 ? "Wide Body" : "Narrow Body";
             if (isset($slaType) && $slaType->body_type == $flightBody) {
@@ -675,13 +675,59 @@ class StaffWatchController extends Controller
             } else {
                 return "pickDefault";
             }
-        } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
-            $processed_flights[] = $flight_key;
+        }
+
+        // STEP 3: Handle Default SLA
+        if ($sla_flight->type == "Default") {
             return "Default";
         }
 
-        // return "Default";
+        return "Default";
     }
+
+
+    // private function getSLATypeValue($sla_flight, $slaType, $sla_service_count, &$processed_flights)
+    // {
+    //     $flight_key = $sla_flight->flight_id . '_' . $sla_flight->sla_id;
+    //     if ($sla_flight->airline_id == 49 && $sla_flight->sla_id == 34) {
+    //         Log::info($sla_flight->type);
+    //         Log::info($sla_flight->flight_info);
+    //         Log::info($sla_flight->aircraft_type_name);
+    //         Log::info($sla_flight->airline_sla_id);
+    //         Log::info($sla_flight->abbr);
+    //         Log::info($sla_service_count);
+    //         Log::info($sla_flight->service_id);
+    //         Log::info("-------------------------------------------------------END-------------------------------");
+    //     }
+
+
+    //     if (in_array($flight_key, $processed_flights)) {
+    //         return null;
+    //     }
+
+    //     if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+    //         $processed_flights[] = $flight_key;
+    //         // dd($processed_flights);
+    //         return "A/C Type";
+    //     } else if ($sla_flight->type == "A/C Type" && $sla_service_count > 1 && $sla_flight->aircraft_type_id != $slaType->aircraft_type_id) {
+    //         $processed_flights[] = $flight_key;
+    //         return "pickDefault";
+    //     } else if ($sla_flight->type == "Body Type" && $sla_service_count > 1) {
+    //         $processed_flights[] = $flight_key;
+    //         $flightDuration = Carbon::parse($sla_flight->std)->diffInMinutes($sla_flight->sta);
+    //         $flightBody = $flightDuration > 360 ? "Wide Body" : "Narrow Body";
+    //         if (isset($slaType) && $slaType->body_type == $flightBody) {
+    //             return "Body Type";
+    //         } else {
+    //             return "pickDefault";
+    //         }
+    //     } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+    //         $processed_flights[] = $flight_key;
+    //         return "Default";
+    //     }
+
+    //     // return "Default";
+    // }
     public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
     {
         if ($abbr == "TRAVEL") {
