@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('loadsheets', function (Blueprint $table) {
+
             $table->dropForeign(['message_id']); // drops the FK
+
             $table->dropIndex('loadsheets_message_id_index');
         });
     }
