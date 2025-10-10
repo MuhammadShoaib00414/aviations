@@ -512,7 +512,13 @@
                         $.each(data['emmployee_service_trisections'], function(index,
                             item) {
                             if (item.date === formattedDate) {
-                                if (item.is_off === 1) {
+                                if (item.is_off === 1 && item.is_holiday === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'Public Holiday';
+                                    statusElement.style.color = '#fff';
+                                }else if (item.is_off === 1) {
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
@@ -680,8 +686,13 @@
                         $.each(data['emmployee_service_trisections_next'], function(
                             index, item) {
                             if (item.date === formattedDate) {
-                                console.log(item);
-                                if (item.is_off === 1) {
+                                if (item.is_off === 1 && item.is_holiday === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'Public Holiday';
+                                    statusElement.style.color = '#fff';
+                                }else if (item.is_off === 1) {
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
