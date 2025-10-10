@@ -123,7 +123,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-number-verify')->everyTwoHours();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
-        // $schedule->command('loadsheet:process')->everyFifteenMinutes();
+        $schedule->command('loadsheet:process')->everyFifteenMinutes();
         // $schedule->command('ucm-loadsheet:process')->everyFifteenMinutes();
         $schedule->command('cpm-loadsheet:process')->everyFifteenMinutes();
         // $schedule->command('ldm-loadsheet:process')->everyFifteenMinutes();

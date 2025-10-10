@@ -1076,6 +1076,7 @@ class FlightScheduleController extends Controller
         $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
             ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
             ->where('status', 'missing')
+            ->where('deleted_at', null)
             ->get();
 
         return DataTables::of($histories)
@@ -1132,7 +1133,7 @@ class FlightScheduleController extends Controller
             Flight::whereIn('id', $ids)->update(['deleted_at' => now()]);
             FlightSequences::whereIn('flight_id', $ids)->delete();
 
-            FlightScheduleHistory::whereIn('flight_id', $ids)->delete();
+            FlightScheduleHistory::whereIn('flight_id', $ids)->update(['deleted_at' => now()]);
 
             Flasher::addSuccess('Selected flight schedule deleted successfully.');
             $response = [

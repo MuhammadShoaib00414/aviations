@@ -330,9 +330,15 @@
 
 
         </ul>
-        <a href=""
-            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">
-           A/C Limitations</a>
+{{--        <a href=""--}}
+{{--            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">--}}
+{{--           A/C Limitations - OPDEF</a>--}}
+
+        <button class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white"
+                data-bs-toggle="modal"
+                data-bs-target="#limitationModel">
+            A/C Limitations - OPDEF
+        </button>
     </div>
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
@@ -1580,6 +1586,49 @@
 
     {{-- Show Staff Pop up model --}}
 
+    {{-- Aircraft Limitation Model--}}
+    <div class="modal fade" id="limitationModel" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form id="aclimitForm">
+                    @csrf
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            A/C Limitations - OPDEF
+                        </h5>
+                        <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-7 mb-3">
+                                <label class="w-175px">A/C Limitations</label>
+                                <div class="input-group">
+                                    <textarea name="message" id="message" rows="4" class="form-control rounded"
+                                              placeholder="Type your message here..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-4">
+                        <button type="submit"
+                                class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save <i class="fa-save fa-solid ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    {{--End Aircraft Limitation Model --}}
+
     <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
         aria-labelledby="toddlersLabel" aria-modal="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -1759,6 +1808,67 @@
         chat_message.value = '';
 
     }
+
+
+    // Save Aircarft Limitation
+
+    $('#aclimitForm').on('submit', function (e) {
+        e.preventDefault();
+
+        let form = $(this);
+        let flight_id = $('#c_flight_id').val();
+        let message = $('#message').val().trim();
+
+        if (message === '') {
+            return;
+        }
+
+        $.ajax({
+            url: 'limitations/store',
+            type: "POST",
+            data: form.serialize() + '&flight_id=' + flight_id,
+            beforeSend: function() {
+                $('.operatorBtn').prop('disabled', true).text('Saving...');
+            },
+            success: function (response) {
+                if (response.success) {
+                    $('#limitationModel').modal('hide');
+                    form[0].reset();
+
+                    (async () => {
+                        try {
+                            const db = window.db;
+                            const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+                            await addDoc(chatRef, {
+                                message: message,
+                                sender_id: userId,       // make sure userId is set globally
+                                message_type: 'limitation',
+                                created_at: new Date(),
+                                read_by: [userId]
+                            });
+
+                            // playSendMessageBeep(); // Firebase save successful
+                        } catch (error) {
+                            console.error("Firebase Error:", error);
+                            alert("Firebase save failed.");
+                        }
+                    })();
+
+
+                } else {
+                    toastr.error(response.message || 'Failed to save.');
+                }
+            },
+            error: function (xhr) {
+                console.error(xhr.responseText);
+                toastr.error('Something went wrong while saving.');
+            },
+            complete: function() {
+                $('.operatorBtn').prop('disabled', false).html('Save <i class="fa-save fa-solid ms-2"></i>');
+            }
+        });
+    });
 
     // Save TRC data
 
@@ -2874,6 +2984,9 @@
                     case "simple":
                         html = simpleMessageView(msg, lastSenderId, msg_id, flight_id);
                         break;
+                    case "limitation":
+                        html = limitationMessageView(msg, lastSenderId, msg_id, flight_id);
+                        break;
                     case "attachment":
                         html = attachmentMessageView(msg, lastSenderId);
                         break;
@@ -3090,6 +3203,114 @@
             alert('Failed to delete message');
         }
     });
+
+
+    // Aircarft Limitation Message View
+    function limitationMessageView(msg, lastSenderId, msg_id, flight_id) {
+
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
+
+        if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
+
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = msg.message; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>` : '';
+
+            html = `<div class="answer right float-end">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                          <span class="messageFromRight fw-bold">Aircraft Limitation</span>
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
+        } else {
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = msg.message;
+            }
+
+            html = `<div class="answer left text-start float-start">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+        }
+
+        return html;
+    }
+
+
+
 
     // Attahment View
 

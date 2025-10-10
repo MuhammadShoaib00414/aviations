@@ -98,9 +98,7 @@ class ScrapeFlightPosition extends Command
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-
             ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
-
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
@@ -108,16 +106,14 @@ class ScrapeFlightPosition extends Command
             ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
                 $query->whereIn('airline_id', $airlineIds);
             })
-
+            ->where('flight_info', 'not like', 'EC%') // 👈 exclude flights starting with EC
             ->get()->toArray();
 
 
         $beforeflights = DB::table('flights')
             ->whereDate('scheduled_departure_time', Carbon::parse($date)->subDay()->toDateString()) // 1 day before
             ->whereDate('scheduled_arrival_time', $date)
-
             ->select('id as flight_id', 'flight_info', 'call_sign', 'scheduled_departure_time', 'scheduled_arrival_time')
-
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
@@ -125,6 +121,7 @@ class ScrapeFlightPosition extends Command
             ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
                 $query->whereIn('airline_id', $airlineIds);
             })
+            ->where('flight_info', 'not like', 'EC%') // 👈 exclude flights starting with EC
             ->get()->toArray();
 
 
@@ -141,10 +138,12 @@ class ScrapeFlightPosition extends Command
             ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
                 $query->whereIn('airline_id', $airlineIds);
             })
+            ->where('flight_info', 'not like', 'EC%') // 👈 exclude flights starting with EC
             ->get()->toArray();
 
         $flights = array_merge($currentflights, $beforeflights, $afterflights);
         
+        // dd(($afterflights));
         // dd(count($flights),count($currentflights), count($beforeflights), count($afterflights));
 
 
