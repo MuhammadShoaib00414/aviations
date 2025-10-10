@@ -136,7 +136,7 @@ class MasterAircraftTypeController extends Controller
 
         $masterAircraftType->save();
 
-        Flasher::addSuccess('Master aircraft type Update');
+        Flasher::addSuccess('Master aircraft type added');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
