@@ -49,9 +49,10 @@ class RosterReportController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
+        $employees = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->where('deleted_at', null)->orderBy('name', 'asc')->get();
         $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
-        return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling'));
+        return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling', 'employees'));
     }
 
     public function RosterReport(Request $request)
@@ -265,9 +266,11 @@ class RosterReportController extends Controller
         }
 
         if ($request->filled('station')) {
-            $employeesQuery->whereHas('airport', function ($q) use ($request) {
-                $q->whereIn('iata_code', (array)$request->station);
-            });
+            $employeesQuery->whereIn('airport_id', (array)$request->station);
+        }
+
+        if ($request->filled('employee')) {
+            $employeesQuery->whereIn('id', (array)$request->employee);
         }
 
         $employees = $employeesQuery->get();
@@ -954,12 +957,24 @@ class RosterReportController extends Controller
     protected function applyFilters($query, $request)
     {
         if ($request->filled('departments')) {
-            $query->whereIn('department_id', (array)$request->departments);
+            $departmentsIds = is_array($request->departments)
+                ? $request->departments
+                : explode(',', $request->departments);
+            $query->whereIn('department_id', $departmentsIds);
         }
 
         if ($request->filled('airports')) {
-            $query->whereHas('airport', fn($q) =>
-            $q->whereIn('iata_code', (array)$request->airports));
+            $airportsIds = is_array($request->airports)
+                ? $request->airports
+                : explode(',', $request->airports);
+            $query->whereIn('airport_id', $airportsIds);
+        }
+
+        if ($request->filled('employees')) {
+            $employeeIds = is_array($request->employees)
+                ? $request->employees
+                : explode(',', $request->employees);
+            $query->whereIn('id', $employeeIds);
         }
     }
 
