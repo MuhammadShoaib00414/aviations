@@ -12,10 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('loadsheets', function (Blueprint $table) {
+            if (Schema::hasColumn('loadsheets', 'message_id')) {
+                try {
+                    $table->dropForeign(['message_id']); // drops the FK
 
-            $table->dropForeign(['message_id']); // drops the FK
-
-            $table->dropIndex('loadsheets_message_id_index');
+                    $table->dropIndex('loadsheets_message_id_index');
+                } catch (\Exception $e) {
+                    // Ignore if it doesn't exist
+                }
+            }
+           
         });
     }
 
