@@ -1525,3 +1525,6 @@ div.dataTables_wrapper .bottom .dataTables_length {
 .text-ellipsis {
     text-overflow: ellipsis;
 }
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice {
+    padding: 0.1rem 0.2rem !important;
+}
