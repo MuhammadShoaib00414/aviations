@@ -1923,6 +1923,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::get('/fligh-comm/add-staff_model', [FlightCommController::class, 'addStaffModel']);
     Route::post('/flight-comm/save-staff', [FlightCommController::class, 'flightCommStaffSave'])->name('flight_comm_staff_save');
+    Route::post('/limitations/store', [FlightCommController::class, 'aircraftLimitationStore']);
+
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

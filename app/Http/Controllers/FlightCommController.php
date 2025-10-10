@@ -46,6 +46,7 @@ use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\AirlineSlaService;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\AircraftLimitation;
 use Yajra\DataTables\Facades\DataTables;
 use App\Jobs\SendFavoriteFlightNotification;
 use App\Http\Resources\FlightCommModalResource;
@@ -1879,4 +1880,22 @@ class FlightCommController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    // Store Aircraft Limitation
+
+    public function aircraftLimitationStore(Request $request)
+    {
+
+        AircraftLimitation::create([
+            'limitation' => $request->message,
+            'flight_id' => $request->flight_id,
+        ]);
+
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+
 }
