@@ -71,9 +71,9 @@
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
                     <th class="px-5">User</th>
-                    <th class="px-5">Date</th>
+                    <th class="px-5">Time</th>
                     <th class="px-5">User</th>
-                    <th class="px-5">Date</th>
+                    <th class="px-5">Time</th>
                 </tr>
                 </tr>
             </thead>
