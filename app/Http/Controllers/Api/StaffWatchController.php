@@ -12915,6 +12915,7 @@ class StaffWatchController extends Controller
         $rosterSetting = RosterSetting::where('airport_id', $airportId)->first();
         $hiddenPosition = (isset($rosterSetting) && isset($rosterSetting?->hidden_positions)) ? json_decode($rosterSetting?->hidden_positions) : [];
         $exemptPosition = (isset($rosterSetting) && isset($rosterSetting?->exempt_positions)) ? json_decode($rosterSetting?->exempt_positions) : [];
+        $shiftEmployeeIds = (isset($rosterSetting) && isset($rosterSetting?->shift_employee)) ? json_decode($rosterSetting?->shift_employee) : [];
         $startDate = Carbon::parse($request->date);
         $endDate = Carbon::parse($request->endDate);
         $datesArray = $startDate->daysUntil($endDate)->toArray();
@@ -12965,6 +12966,7 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'full_time')
                     ->where('is_active', 1)
+                    ->whereNotIn('id', $shiftEmployeeIds)
                     ->whereNotIn('department_id', $excludedDepartment)
                     ->when($request->group_id, function ($query) use ($request) {
                         return $query->whereIn('department_id', $request->group_id);
@@ -12996,6 +12998,7 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'part_time')
                     ->where('is_active', 1)
+                    ->whereNotIn('id', $shiftEmployeeIds)
                     ->whereNotIn('department_id', $excludedDepartment)
                     ->when($request->group_id, function ($query) use ($request) {
                         return $query->whereIn('department_id', $request->group_id);
@@ -13027,6 +13030,7 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'mini_jobber')
                     ->where('is_active', 1)
+                    ->whereNotIn('id', $shiftEmployeeIds)
                     ->whereNotIn('department_id', $excludedDepartment)
                     ->when($request->group_id, function ($query) use ($request) {
                         return $query->whereIn('department_id', $request->group_id);
@@ -13058,6 +13062,7 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airportId)
                     ->where('work_type', 'student')
                     ->where('is_active', 1)
+                    ->whereNotIn('id', $shiftEmployeeIds)
                     ->whereNotIn('department_id', $excludedDepartment)
                     ->when($request->group_id, function ($query) use ($request) {
                         return $query->whereIn('department_id', $request->group_id);
