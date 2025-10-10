@@ -124,6 +124,7 @@ class FilghtSlaService
                 }
             )
             ->where('flights.status', '!=', 'Removed')
+            ->where('airline_sla_services.type', 'Default')
             ->where('airline_sla_services.status', 'Active');
         // if($group_id){
         //     $departure_flights = $departure_flights->where('airline_sla_services.group_id', $group_id);
@@ -200,6 +201,7 @@ class FilghtSlaService
                         ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
+            ->where('airline_sla_services.type', 'Default')
             ->where('airline_sla_services.status', 'Active');
         // if ($group_id) {
         //     $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
@@ -280,6 +282,7 @@ class FilghtSlaService
                 }
             )
             ->where('airline_sla_services.status', 'Active')
+            ->where('airline_sla_services.type', 'Default')
             ->where('flights.status', '!=', 'Removed');
         // if ($group_id) {
         //     $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
@@ -307,10 +310,16 @@ class FilghtSlaService
     public function getSLAType($airline_sla_id)
     {
 
-        $data = DB::table('airline_sla_service_configs')
-            ->where('airline_sla_service_id', $airline_sla_id)
-            ->first();
+        // $data = DB::table('airline_sla_service_configs')
+        //     ->where('airline_sla_service_id', $airline_sla_id)
+        //     ->first();
 
+        $aircraftTypeIds = DB::table('airline_sla_service_configs')
+            ->where('airline_sla_service_id', $airline_sla_id)
+            ->pluck('aircraft_type_id')
+            ->toArray();
+
+        return $aircraftTypeIds;
         return $data;
     }
 
@@ -319,14 +328,12 @@ class FilghtSlaService
 
         return DB::table('airline_sla_services')
             ->where('airline_sla_id', $airline_sla_id)
+            ->where('airline_sla_id', $airline_sla_id)
             ->count();
     }
     
-    public function airlineSlaServicesGetDefault($sla_flight)
+    public function getSelectedAirlineSlaServices($id)
     {
-        return DB::table('airline_sla_services')
-            ->where('airline_sla_id', $sla_flight->airline_sla_id)
-            ->where('type', 'Default')
-            ->first();
+        return DB::table('airline_sla_services')->where('id', $id)->first();
     }
 }
