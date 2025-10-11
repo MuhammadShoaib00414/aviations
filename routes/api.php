@@ -127,6 +127,9 @@ Route::get('/staff-watch/view-flight-staff-details', [StaffWatchController::clas
 Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup']);//->name('addNewFormPopup');
 Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTimelineData']);
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
+Route::get('staff-watch/change-shift', [StaffWatchController::class, 'showChangeShiftModalStaffWatch']);
+Route::post('staff-watch/update-shift', [StaffWatchController::class, 'updateShiftStaffWatch']);
+
 
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 Route::get('/staff-sequence/staff-planning-form-popup', [StaffWatchController::class, 'StaffPlanningFormPopup']);//->name('addNewFormPopup');

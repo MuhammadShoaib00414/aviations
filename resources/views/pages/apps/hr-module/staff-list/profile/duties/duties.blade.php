@@ -515,6 +515,23 @@
                         </div>
                     </div>
                 </div>
+            @elseif($TodayDutiesRecord['EmployeeHolidayOff'] && !$TodayDutiesRecord['todayDuties']->isNotEmpty())
+                <div class="grid-container">
+                    <!-- Full Day Off Card -->
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                <div class="card card-duty position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Public Holiday
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>        
             @elseif($TodayDutiesRecord['EmployeeDayOff'] && !$TodayDutiesRecord['todayDuties']->isNotEmpty())
                 <div class="grid-container">
                     <!-- Full Day Off Card -->
@@ -532,6 +549,7 @@
                         </div>
                     </div>
                 </div>
+            
             @elseif($TodayDutiesRecord['EmployeeNotAvailable'])
                 <div class="grid-container">
                     <!-- Full Day Off Card -->

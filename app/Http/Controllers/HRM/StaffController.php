@@ -3757,7 +3757,7 @@ class StaffController extends Controller
         $EmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
             ->where('status', 'off')
             ->whereDate('date', $todayDate)
-            ->exists();
+            ->first();
 
         $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
             ->where(function ($query) use ($todayDate, $todayDayName) {
@@ -3818,6 +3818,7 @@ class StaffController extends Controller
             'TodayFormattedDutyTime' => $TodayformattedDutyTime,
             'isOnLeave' => $isonLeave,
             'EmployeeDayOff' => $EmployeeDayOff,
+            'EmployeeHolidayOff' => $EmployeeDayOff ? $EmployeeDayOff->is_holiday : false,
             'EmployeeNotAvailable' => $employeeNotAvailable,
             'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
             'todayShiftFormattedTime' => $todayShiftFormattedTime,
@@ -4062,7 +4063,7 @@ class StaffController extends Controller
                 $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee_id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
-                    ->exists();
+                    ->first();
 
 
                 // check not avaibility for the day
@@ -4132,6 +4133,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
+                    'is_holiday_off' => $WeekEmployeeDayOff ? $WeekEmployeeDayOff->is_holiday : false,
                     'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
@@ -4271,7 +4273,7 @@ class StaffController extends Controller
                 $isDayOff = EmployeeAvailability::where('employee_id', $employee->id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
-                    ->exists();
+                    ->first();
 
                 // check not avaibility for the day
                 $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
@@ -4335,6 +4337,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
+                    'is_holiday_off' => $isDayOff ? $isDayOff->is_holiday : false,
                     'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
@@ -5988,7 +5991,7 @@ class StaffController extends Controller
         $EmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
             ->where('status', 'off')
             ->whereDate('date', $todayDate)
-            ->exists();
+            ->first();
 
         $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
             ->where(function ($query) use ($todayDate, $todayDayName) {
@@ -6050,6 +6053,7 @@ class StaffController extends Controller
             'TodayFormattedDutyTime' => $TodayformattedDutyTime,
             'isOnLeave' => $isonLeave,
             'EmployeeDayOff' => $EmployeeDayOff,
+            'EmployeeHolidayOff' => $EmployeeDayOff ? $EmployeeDayOff->is_holiday : false,
             'EmployeeNotAvailable' => $employeeNotAvailable,
             'TodayFormattedDutyBreakTime' => $TodayformattedDutyBreakTime,
             'todayShiftFormattedTime' => $todayShiftFormattedTime,
@@ -6154,7 +6158,7 @@ class StaffController extends Controller
                 $WeekEmployeeDayOff = EmployeeAvailability::where('employee_id', $employee->id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
-                    ->exists();
+                    ->first();
 
                 // check not avaibility for the day
                 $employeeNotAvailable = EmployeeNotAvailability::where('employee_id',  $employee->id)
@@ -6223,6 +6227,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
+                    'is_holiday_off' => $WeekEmployeeDayOff ? $WeekEmployeeDayOff->is_holiday : false,
                     'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),
@@ -6365,7 +6370,7 @@ class StaffController extends Controller
                 $isDayOff = EmployeeAvailability::where('employee_id', $employee->id)
                     ->where('status', 'off')
                     ->whereDate('date', $dateStr)
-                    ->exists();
+                    ->first();
 
                 // check not avaibility for the day
                 $employeeNotAvailable = EmployeeNotAvailability::where('employee_id', $employee->id)
@@ -6432,6 +6437,7 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
+                    'is_holiday_off' => $isDayOff ? $isDayOff->is_holiday : false,
                     'is_not_available' => $employeeNotAvailable,
                     'total_duty_hours' => $formattedDutyTime,
                     'total_period_hours' => number_format($totalPeriodHours, 2),

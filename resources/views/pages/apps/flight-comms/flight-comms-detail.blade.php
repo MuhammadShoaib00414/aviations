@@ -132,7 +132,7 @@
                             {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
                         <span style="color:#11769e !important"
                             class="w-125px d-inline-flex me-1 fw-bold fs-6">{!! $flight_details['flight_comm_aircraft'] !!}</span>
-                        <span style="color:#11769e !important" class="w-115px d-inline-flex me-1 fw-bold">
+                        <span style="color:#11769e !important" class="w-150px d-inline-flex me-1 fw-bold">
                             @if ($gate)
                                 GATE: {{ $gate }}
                             @endif
@@ -224,7 +224,7 @@
             </div>
         </div>
 
-        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block w-100" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
@@ -330,9 +330,6 @@
 
 
         </ul>
-{{--        <a href=""--}}
-{{--            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">--}}
-{{--           A/C Limitations - OPDEF</a>--}}
 
         <button class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white"
                 data-bs-toggle="modal"
@@ -1606,7 +1603,7 @@
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-7 mb-3">
+                            <div class="col-sm-12 mt-4 mb-3">
                                 <label class="w-175px">A/C Limitations</label>
                                 <div class="input-group">
                                     <textarea name="message" id="message" rows="4" class="form-control rounded"

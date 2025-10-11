@@ -185,7 +185,7 @@
                             <option value="{{ $department->id }}" class="group-option">
                                 {{ $department->abbr }}
                             </option>
-                        @endforeach
+                    @endforeach
                     </select>
                     <label class="user-label">Department</label>
                 </div>
@@ -378,6 +378,7 @@
                     });
                 }
             });
+            
 
             jQuery('#airline').on('change', function() {
                 var inputDate = $(".dateFilter").val();
@@ -392,6 +393,15 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport, group_id);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
+            });
+
+            jQuery('#group_id').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airport = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var group_id = jQuery(this).val();
                 customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
