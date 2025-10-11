@@ -176,6 +176,7 @@ class StaffWatchController extends Controller
             $department_id  = $employee->department_id ?? 0;
             $department = $employee->department->abbr ?? '';
             $is_unassigned  = true;
+            $isShiftDuty = 0;
             $isOfficeDuty = false;
             $roster_service = null;
             $employeeId = Crypt::encrypt($employee->id);
@@ -331,6 +332,7 @@ class StaffWatchController extends Controller
                                     $isOfficeDuty = true;
                                 } else {
                                     $abbr = "Office Duty";
+                                    $isShiftDuty = 1;
                                     $flight_service_type = 0;
                                     $isOfficeDuty = true;
                                 }
@@ -434,6 +436,7 @@ class StaffWatchController extends Controller
                                     data-arrivalTime='{$flight_end}'
                                     data-flight_id='employee-{$flight_id}'
                                     data-is_break='{$is_break}'
+                                    data-is_shift_duty='{$isShiftDuty}'
                                     data-is_travel='{$is_travel}'
                                     data-item='employee' data-airline_id='{$airline_id}'
                                     data-sla_id='{$roster_service_data?->servicesairline?->airlineSla?->services->id}'
@@ -16387,6 +16390,62 @@ class StaffWatchController extends Controller
                 'end_time' => $endTime->format('H:i'),
             ]
         ]);
+    }
+
+    public function showChangeShiftModalStaffWatch(Request $request){
+        $roster_service_client_id = $request->roster_service_client_id;
+        $employeeId = $request->employee_id;
+        $airportId = $request->airport_id;
+        $date = $request->date;
+
+        $rosterService = RosterServiceClient::find($roster_service_client_id);
+        $employee = Employee::find($employeeId);
+
+        // Fetch all active shifts
+        $shifts = Shift::where('status', 'active')->get();
+
+        return view('pages.staff-watch.modals.change-shift', compact('rosterService', 'employee', 'shifts', 'date', 'airportId'));
+    }
+
+    public function updateShiftStaffWatch(Request $request){
+
+        $request->validate([
+            'roster_service_client_id' => 'required|exists:roster_service_employee,id',
+            'shift_id' => 'required|exists:shifts,id',
+            'date' => 'required|date',
+            'airport_id' => 'required|integer',
+        ]);
+
+        $rosterService = RosterServiceClient::findOrFail($request->roster_service_client_id);
+        $shift = Shift::findOrFail($request->shift_id);
+
+        // Recalculate SLA times based on the selected shift
+        $startTime = Carbon::parse($request->date . ' ' . $shift->start_time);
+        $endTime = Carbon::parse($request->date . ' ' . $shift->end_time);
+
+        // Handle overnight shift (crosses midnight)
+        if ($endTime->lessThanOrEqualTo($startTime)) {
+            $endTime = Carbon::parse($request->date)->addDay()->setTimeFromTimeString($shift->end_time);
+        }
+
+        $rosterService->update([
+            'time_in' => $startTime,
+            'time_out' => $endTime,
+            'actual_time_in' => null,
+            'actual_time_out' => null,
+            'updated_at' => now(),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Shift updated.',
+            'updated_shift' => [
+                'shift_name' => $shift->shift_name,
+                'start_time' => $startTime->format('H:i'),
+                'end_time' => $endTime->format('H:i'),
+            ]
+        ]);
+
     }
 
 
