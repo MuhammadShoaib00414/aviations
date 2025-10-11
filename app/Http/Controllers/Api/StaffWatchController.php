@@ -1320,7 +1320,18 @@ class StaffWatchController extends Controller
         $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));
+
+        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date',$date)->get();
+        $StartTime = $rosterServices->sortBy('time_in')->first()->time_in ?? null;
+        $EndTime = $rosterServices->sortByDesc('time_out')->first()->time_out ?? null;
+        $start = Carbon::parse($StartTime);
+        $end = Carbon::parse($EndTime);
+        $totalPeriodHours = $start->floatDiffInHours($end);
+        $shiftHours = floor($totalPeriodHours);
+        $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
+        $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
+
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','shiftFormattedTime'));
     }
 
     public function viewPlanningStaffDetails(Request $request)
