@@ -67,7 +67,12 @@
 
                         <td class="text-center">
                             @if ($dateData)
-                                @if ($dateData['is_day_off'])
+                                @if ($dateData['is_day_off'] && $dateData['is_holiday'])
+                                    {{-- Display orange box for off days --}}
+                                    <div class="mx-auto w-85px"
+                                        style="width:60px; height:20px; border-radius:5px; background-color: #F0A640;padding-top:1px">
+                                        Public Holiday</div>
+                                @elseif ($dateData['is_day_off'])
                                     {{-- Display orange box for off days --}}
                                     <div class="mx-auto w-85px"
                                         style="width:60px; height:20px; border-radius:5px; background-color: #F0A640;padding-top:1px">

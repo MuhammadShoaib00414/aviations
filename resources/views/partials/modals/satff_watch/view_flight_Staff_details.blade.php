@@ -210,7 +210,7 @@
 @php($rosterServices = getRosterServices($roster->id ?? 0, null, $employee_id))
 <div class="d-flex justify-content-between">
     <h4 class="mb-0">Assigned Services</h4>
-    <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Duty Time : <b class="totaltime"></b></h4>
+    <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Shift Time : <b class="totaltime">{{ $shiftFormattedTime }}</b></h4>
 </div>
 <div class="row SlaRow gx-10">
     @php($totaltime = 0)
@@ -454,7 +454,7 @@
         }
     });
     $(document).ready(function() {
-        $('.totaltime').html(@json($totaltime));
+       // $('.totaltime').html(@json($totaltime));
 
         function formatMinutes(minutes) {
             if (minutes < 60) {

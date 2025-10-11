@@ -86,7 +86,8 @@
                 transform: rotate(1turn)
             }
         }
-        #RosterTable_wrapper tbody tr{
+
+        #RosterTable_wrapper tbody tr {
             height: 32px !important;
         }
     </style>
@@ -129,9 +130,22 @@
                                 multiple="multiple">
                                 <option value="select-all">Select All</option>
                                 @foreach ($handling as $codes)
-                                    <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                    <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                         data-iata="{{ $codes->iata_code }}">
                                         {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2 mt-4  ">
+                            <label class="ms-2 mb-0">Employee</label>
+                            <select class="input rounded h-25px" id="employee_id" name="employee_id[]"
+                                data-close-on-select="false" data-placeholder="Select Employee" data-allow-clear="true"
+                                multiple="multiple">
+                                <option value="select-all">Select All</option>
+                                @foreach ($employees as $employee)
+                                    <option value="{{ $employee->id }}">
+                                        {{ $employee->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -333,9 +347,22 @@
                                 data-allow-clear="true" multiple="multiple">
                                 <option value="select-all">Select All</option>
                                 @foreach ($handling as $codes)
-                                    <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                    <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                         data-iata="{{ $codes->iata_code }}">
                                         {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2 mt-4  ">
+                            <label class="ms-2 mb-0">Employee</label>
+                            <select class="input rounded h-25px" id="export_employee_id" name="export_employee_id[]"
+                                data-close-on-select="false" data-placeholder="Select Employee" data-allow-clear="true"
+                                multiple="multiple">
+                                <option value="select-all">Select All</option>
+                                @foreach ($employees as $employee)
+                                    <option value="{{ $employee->id }}">
+                                        {{ $employee->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -438,6 +465,7 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
+            let employees = @json($employees);
             $(document).ready(function() {
                 // multi Select Here
                 $('.multiselect').multiselect({
@@ -537,7 +565,7 @@
                 AirportSelect2('#airport');
                 AirportSelect2('#export_airport');
 
-                function DepartmentSelect2(element) {
+                function MultiSelect2(element) {
 
                     $(element).select2({
                         dropdownAutoWidth: true,
@@ -592,8 +620,215 @@
                     });
                 }
 
-                DepartmentSelect2('#department');
-                DepartmentSelect2('#export_department');
+                MultiSelect2('#department');
+                MultiSelect2('#employee_id')
+                MultiSelect2('#export_employee_id')
+                MultiSelect2('#export_department');
+
+                $(document).on('change', '#department', function() {
+                    const selectedDepartments = $(this).val();
+                    const selectedAirports = $('#airport').val();
+                    let filteredEmployees = employees;
+
+                    if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all') &&
+                        selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            const departmentMatch = selectedDepartments.includes(employee.department_id
+                                ?.toString());
+                             
+                            const airportMatch = selectedAirports.includes(employee.airport_id
+                                ?.toString());
+                            return departmentMatch && airportMatch;
+                        });
+
+
+                    } else if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            return selectedDepartments.includes(employee.department_id?.toString());
+                        });
+                    }
+
+                    const $employeeSelect = $('#employee_id');
+                    const previousSelection = $employeeSelect.val() || [];
+
+                    $employeeSelect.empty();
+
+                    $employeeSelect.append(
+                        `<option value="select-all" class="department-select">Select All</option>`
+                    );
+
+                    if (selectedDepartments.length > 0) {
+                        filteredEmployees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    } else {
+                        employees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    }
+
+
+                    MultiSelect2('#employee_id')
+                    $employeeSelect.val(previousSelection).trigger('change');
+                });
+
+                $(document).on('change', '#airport', function() {
+                     const selectedAirports = $(this).val() ;
+                    const selectedDepartments = $('#department').val();
+                    let filteredEmployees = employees;
+
+                    if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all') &&
+                        selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            const departmentMatch = selectedDepartments.includes(employee.department_id
+                                ?.toString());
+                             
+                            const airportMatch = selectedAirports.includes(employee.airport_id
+                                ?.toString());
+                            return departmentMatch && airportMatch;
+                        });
+
+
+                    } else if (selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            return selectedAirports.includes(employee.airport_id?.toString());
+                        });
+                    }
+
+                    const $employeeSelect = $('#employee_id');
+                    const previousSelection = $employeeSelect.val() || [];
+
+                    $employeeSelect.empty();
+
+                    $employeeSelect.append(
+                        `<option value="select-all" class="department-select">Select All</option>`
+                    );
+
+                    if (selectedAirports.length > 0) {
+                        filteredEmployees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    } else {
+                        employees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    }
+
+
+                    MultiSelect2('#employee_id')
+                    $employeeSelect.val(previousSelection).trigger('change');
+                });
+
+
+                $(document).on('change', '#export_department', function() {
+                    const selectedDepartments = $(this).val();
+                    const selectedAirports = $('#export_airport').val();
+                    let filteredEmployees = employees;
+
+                    if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all') &&
+                        selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            const departmentMatch = selectedDepartments.includes(employee.department_id
+                                ?.toString());
+                             
+                            const airportMatch = selectedAirports.includes(employee.airport_id
+                                ?.toString());
+                            return departmentMatch && airportMatch;
+                        });
+
+
+                    } else if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            return selectedDepartments.includes(employee.department_id?.toString());
+                        });
+                    }
+
+                    const $employeeSelect = $('#export_employee_id');
+                    const previousSelection = $employeeSelect.val() || [];
+
+                    $employeeSelect.empty();
+
+                    $employeeSelect.append(
+                        `<option value="select-all" class="department-select">Select All</option>`
+                    );
+
+                    if (selectedDepartments.length > 0) {
+                        filteredEmployees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    } else {
+                        employees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    }
+
+
+                    MultiSelect2('#export_employee_id')
+                    $employeeSelect.val(previousSelection).trigger('change');
+                });
+
+                $(document).on('change', '#export_airport', function() {
+                     const selectedAirports = $(this).val() ;
+                    const selectedDepartments = $('#export_department').val();
+                    let filteredEmployees = employees;
+
+                    if (selectedDepartments.length > 0 && !selectedDepartments.includes('select-all') &&
+                        selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            const departmentMatch = selectedDepartments.includes(employee.department_id
+                                ?.toString());
+                             
+                            const airportMatch = selectedAirports.includes(employee.airport_id
+                                ?.toString());
+                            return departmentMatch && airportMatch;
+                        });
+
+
+                    } else if (selectedAirports.length > 0 && !selectedAirports.includes('select-all')) {
+                        filteredEmployees = employees.filter(employee => {
+                            return selectedAirports.includes(employee.airport_id?.toString());
+                        });
+                    }
+
+                    const $employeeSelect = $('#export_employee_id');
+                    const previousSelection = $employeeSelect.val() || [];
+
+                    $employeeSelect.empty();
+
+                    $employeeSelect.append(
+                        `<option value="select-all" class="department-select">Select All</option>`
+                    );
+
+                    if (selectedAirports.length > 0) {
+                        filteredEmployees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    } else {
+                        employees.forEach(employee => {
+                            $employeeSelect.append(
+                                `<option value="${employee.id}" class="department-select">${employee.name}</option>`
+                            );
+                        });
+                    }
+
+
+                    MultiSelect2('#export_employee_id')
+                    $employeeSelect.val(previousSelection).trigger('change');
+                });
 
                 function DateAndYearFilter(monthSelectElement, yearSelectElement, fromDateElement, toDateElement,
                     DateRadioElement, YearRadioElement) {
@@ -680,6 +915,7 @@
                 $('#exportButton2').on('click', function() {
                     const departments = $('#export_department').val();
                     const airports = $('#export_airport').val();
+                    const employees = $('#export_employee_id').val();
                     const fromDate = $('#ExportFromDate').val();
                     const toDate = $('#ExportToDate').val();
                     const year = $('#ExportYearSelect').val();
@@ -727,6 +963,7 @@
                     params.append('period', "monthly");
                     params.append('departments', departments);
                     params.append('airports', airports);
+                    params.append('employees', employees);
                     params.append('filterOption', $("input[name='ExportfilterOption']:checked").val());
 
 
@@ -826,6 +1063,7 @@
                         fromDate: $('#fromDate').val(),
                         department: $("#department").val(),
                         station: $("#airport").val(),
+                        employee: $("#employee_id").val(),
                         status: $("#status").val(),
                         toDate: $('#toDate').val(),
                         year: $('#yearSelect').val(),
@@ -873,6 +1111,7 @@
                         department: $("#department").val(),
                         station: $("#airport").val(),
                         fromDate: $('#fromDate').val(),
+                        employee: $("#employee_id").val(),
                         toDate: $('#toDate').val(),
                         status: $("#status").val(),
                         SelectedMonth: month,
