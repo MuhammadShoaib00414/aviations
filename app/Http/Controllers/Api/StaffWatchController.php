@@ -471,7 +471,7 @@ class StaffWatchController extends Controller
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
-                                        {$airportname}-{$department}
+                                        {$airportname} - {$department}
                                         <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
                                 </div>"
@@ -617,7 +617,7 @@ class StaffWatchController extends Controller
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
         } else if ($displayStdSta && $department) {
-            $display = "<span>{$airport}-{$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}";
+            $display = "<span>{$airport} - {$department}</span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}";
         } elseif ($displayStdSta) {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'><span>{$abbr}</span></span>{$displayStdSta}<span></span>";
         } else {
@@ -767,7 +767,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$airport}-{$department}</span>
+                                <span class='ms-1'>{$airport} - {$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -803,7 +803,7 @@ class StaffWatchController extends Controller
                 $display = "<span class='{$displayClass}'>
                             <span class='d-flex'>
                                 <span class='ms-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1'>{$airport}-{$department}</span>
+                                <span class='ms-1'>{$airport} - {$department}</span>
                             </span>
                             <span class='ms-1 text-center'>{$abbr}</span>
                             </span>
@@ -1473,6 +1473,8 @@ class StaffWatchController extends Controller
                     'employee_id' => $employee_id,
                     'date' => $formattedDate,
                     'is_off' => 1,
+                    'is_holiday' => $isDayOff->is_holiday,
+                    'off_reason' => $isDayOff->off_reason,
                     'is_leave' => 0,
                     'is_not_available' => 0,
                     'is_partially_available' => 0,
@@ -1504,6 +1506,8 @@ class StaffWatchController extends Controller
             $availability = [
                 'date' => $date,
                 'is_off' => 0,
+                'is_holiday' => 0,
+                'off_reason' => null,
                 'is_leave' => 0,
                 'leave_type' => null,
                 'is_not_available' => 0,
@@ -2412,7 +2416,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' data-is_assigned='false' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$employeeAirport}-{$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' data-is_assigned='false' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'>{$employeeAirport} - {$department}<span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }
@@ -5241,7 +5245,7 @@ class StaffWatchController extends Controller
 
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
             $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition,$shiftEmployeeIds);
-           
+
         }
     }
 
@@ -13580,7 +13584,7 @@ class StaffWatchController extends Controller
 
                 $priorityScore = match ($serviceData['priority_level']) {
                     1 => 100, // Highest priority - zyada weight
-                    2 => 75,  // Medium priority  
+                    2 => 75,  // Medium priority
                     3 => 50,  // Low priority
                     default => 25 // Other priorities
                 };

@@ -258,11 +258,11 @@
 
                     ],
                     order: [
-                        [1, 'asc']
+
                     ],
-                    "columnDefs": [{
-                        "orderable": false, // Columns sortable hain
-                        "sorting": false // Initial state me sorting off
+                    columnDefs: [{
+                        orderable: false,
+                        searchable: false,
                     }],
                 });
                 // Export to CSV
