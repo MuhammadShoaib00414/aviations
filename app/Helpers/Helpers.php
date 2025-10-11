@@ -9077,7 +9077,6 @@ if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
         $flight = Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
-
         $isValid = airlineHandlingAirport($flight->airline_id, $flight->departure_airport_id, $flight->arrival_airport_id);
         if (!$isValid && !empty($flight->departure_airport_id) && !empty($flight->arrival_airport_id)) {
             // \Log::info("updateFlight: Not handling flight: " . $flight->flight_info);
@@ -9278,23 +9277,60 @@ if (!function_exists('updateFlight')) {
                     if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                         $d_arrival_airport_code = str_replace("Diverted to", "", $tdn);
                         $d_arrival_airport_code = trim($d_arrival_airport_code);
-                        dd($d_arrival_airport_code);
                         if (!empty($d_arrival_airport_code)) {
                             $arrival_airport = Airport::where('iata_code', $d_arrival_airport_code)
                                 ->orWhere('icao_code', $d_arrival_airport_code)
                                 ->first();
                             if (!empty($arrival_airport)) {
-                                dd($arrival_airport);
-                                $update_data['arrival_airport_id'] = $arrival_airport->id;
-                                $history_data['arrival_airport_id'] = $arrival_airport->id;
-                                $history_data['old_arrival_airport_id'] = $flight->arrival_airport_id;
+                                $div_departure_airport_id = $flight->arrival_airport_id;
+                                $div_arrival_airport_id = $arrival_airport->id;
+
+                                $flight_identifier = preg_replace('/\s+/', '', $flight_info).'/'.intval($my_date);
+                                $is_existDiv = Flight::where('flight_identifier',$flight->flight_identifier)
+                                    ->whereDate('scheduled_departure_time', Carbon::parse($flight->scheduled_departure_time)->toDateString())
+                                    ->where(function ($query) use ($div_departure_airport_id) {
+                                        if ($div_departure_airport_id) {
+                                            $query->where('departure_airport_id', $div_departure_airport_id)
+                                                ->orWhere('departure_airport_id', 0)
+                                                ->orWhereNull('departure_airport_id');
+                                        }
+                                    })
+                                    ->where(function ($query) use ($div_arrival_airport_id) {
+                                        if ($div_arrival_airport_id) {
+                                            $query->where('arrival_airport_id', $div_arrival_airport_id)
+                                                ->orWhere('arrival_airport_id', 0)
+                                                ->orWhereNull('arrival_airport_id');
+                                        }
+                                    })
+                                    ->first();
+                                if (!$is_existDiv) {
+                                    $duplicate = $flight->replicate();
+
+                                    // Change fields as required
+                                    $duplicate->created_at = Carbon::now();
+                                    $duplicate->created_by_email = 26;
+                                    $duplicate->departure_airport_id = $flight->arrival_airport_id;
+                                    $duplicate->arrival_airport_id = $arrival_airport->id;
+                                    $duplicate->original_arrival_id = null;
+                                    $duplicate->creation_source = "DIV";
+
+                                    // Save the duplicate record (this creates a new ID)
+                                    $duplicate->save();
+                                    $master_id = __get_flight_number($duplicate);
+                                    $duplicate->master_id = $master_id;
+                                    $duplicate->save();
+                                    // dd($arrival_airport);
+                                    // $update_data['arrival_airport_id'] = $arrival_airport->id;
+                                    // $history_data['arrival_airport_id'] = $arrival_airport->id;
+                                    // $history_data['old_arrival_airport_id'] = $flight->arrival_airport_id;
 
 
-                                $update_data['status'] = 'Diverted';
-                                $history_data['status'] = 'Diverted';
-                                $history_data['old_status'] = $flight->status;
+                                    // $update_data['status'] = 'Diverted';
+                                    // $history_data['status'] = 'Diverted';
+                                    // $history_data['old_status'] = $flight->status;
 
-                                dispatch(new \App\Jobs\FlightDivertedJob($flight->id))->onQueue('flight-diverted-job');
+                                    // dispatch(new \App\Jobs\FlightDivertedJob($flight->id))->onQueue('flight-diverted-job');
+                                }
                             }
                         }
                         $tdn = '';
