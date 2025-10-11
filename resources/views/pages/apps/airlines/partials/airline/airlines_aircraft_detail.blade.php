@@ -418,11 +418,11 @@
                      <table class="table table-hover align-middle text-nowrap border-0 mb-0">
                          <thead>
                             <tr>
+                                <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                    scope="col">
+                                    Flight</th>
                                  <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                      style="width: 12%" scope="col">Date</th>
-                                 <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                     scope="col">
-                                     Flight</th>
                                  <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                      style="width: 22%" scope="col">Departures</th>
                                  <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"

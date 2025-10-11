@@ -17,6 +17,9 @@
     .country-select.inside {
         width: 100%;
     }
+    .select2cont .select2-container{
+        width: 175px !important
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css">
 
@@ -143,9 +146,9 @@
                 </label>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center select2cont">
             <label class="fs-7 mb-0 ms-2 w-175px">Weekend Days</label>
-            <select autocomplete="off" class="input rounded h-25px" id="weekend_days" name="weekend_days[]"
+            <select autocomplete="off" class="input rounded h-25px w-175px" id="weekend_days" name="weekend_days[]"
                 data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Days"
                 multiple="multiple">
                 <option value="select-all">Select all</option>
