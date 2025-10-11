@@ -158,13 +158,15 @@ class StaffWatchController extends Controller
             }, function ($query) use ($airportId_id) {
                 return $query->where('airport_id', $airportId_id);
             })
+            ->when((isset($group_id) && !empty($group_id)), function ($query) use ($group_id) {
+                return $query->whereIn('department_id', $group_id);
+            })
             ->when(isset($hiddenPosition) && !empty($hiddenPosition), function ($query) use ($hiddenPosition) {
                 return $query->whereNotIn('designation_id', $hiddenPosition);
             })
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
             ->get();
-
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
         $lastEmpId = null;
@@ -485,12 +487,31 @@ class StaffWatchController extends Controller
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airportId_id, $startDate, $endDate, $group_id, $airline_ids);
 
         if ($group_id) {
-            $SLAs = Service::whereIn('department_id', $group_id)
-                ->pluck('id')
-                ->unique()
-                ->map(fn($id) => (string) $id) // 🔥 cast to string
-                ->toArray();
-            $sla_flights = $sla_flights->whereIn('sla_id', $SLAs);
+            if ($rosterSetting?->department_type == 'by_sla') {
+                $SLAs = Service::whereIn('department_id', $group_id)
+                    ->pluck('id')
+                    ->unique()
+                    ->map(fn($id) => (string) $id) // 🔥 cast to string
+                    ->toArray();
+                $sla_flights = $sla_flights->whereIn('sla_id', $SLAs);
+            } else if ($rosterSetting?->department_type == 'by_staff') {
+                $employeesIds = $employees->pluck('id')->toArray();
+                $employeeSLAs = StaffAirlineSla::where('airport_id', $airport_id)
+                    ->whereIn('staff_id', $employeesIds)
+                    ->get()
+                    ->groupBy('airline_id')
+                    ->map(function ($items) {
+                        return $items->pluck('service_id')->unique()->values();
+                    })
+                    ->toArray();
+                $sla_flights = $sla_flights->filter(function ($sla) use ($employeeSLAs) {
+
+                    $airlineId = $sla->airline_id;
+                    $serviceId = $sla->sla_id;
+
+                    return isset($employeeSLAs[$airlineId]) && in_array($serviceId, $employeeSLAs[$airlineId]);
+                });
+            }
         }
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -756,7 +777,6 @@ class StaffWatchController extends Controller
         $is_initial_grace = $grace['is_initial_grace'] ?? 0;
         $is_end_grace = $grace['is_end_grace'] ?? 0;
         $isTraining = $is_training ? '-T' : '';
-        Log::info("Condition: {$condition_name}");
 
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
@@ -1324,7 +1344,7 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
 
-        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date',$date)->get();
+        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date', $date)->get();
         $StartTime = $rosterServices->sortBy('time_in')->first()->time_in ?? null;
         $EndTime = $rosterServices->sortByDesc('time_out')->first()->time_out ?? null;
         $start = Carbon::parse($StartTime);
@@ -1334,7 +1354,7 @@ class StaffWatchController extends Controller
         $shiftMinutes = round(($totalPeriodHours - $shiftHours) * 60);
         $shiftFormattedTime = ($shiftHours ? $shiftHours . ' hr ' : '') . ($shiftMinutes ? $shiftMinutes . ' min' : '');
 
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date','shiftFormattedTime'));
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date', 'shiftFormattedTime'));
     }
 
     public function viewPlanningStaffDetails(Request $request)
@@ -1942,6 +1962,7 @@ class StaffWatchController extends Controller
                 ->orderBy('row')
                 ->get();
 
+
             if (!empty($employeeSLAs) && $department_type == "by_sla") {
                 $sequences = $sequences->filter(function ($sla) use ($employeeSLAs, $department) {
                     if ($sla->shift_type == 1) {
@@ -1958,8 +1979,7 @@ class StaffWatchController extends Controller
                         $airlineId = $sla->airline_id;
                         $serviceId = $sla->slaService?->airlineSla?->service_id;
 
-                        // If this airline exists in $department AND the service_id is allowed
-                        return isset($department[$airlineId]) && in_array((array) $serviceId, $employeeSLAs[$airlineId]);
+                        return isset($employeeSLAs[$airlineId]) && in_array($serviceId, $employeeSLAs[$airlineId]);
                     }
                 });
             }
@@ -5258,8 +5278,7 @@ class StaffWatchController extends Controller
             );
 
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
-            $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition,$shiftEmployeeIds);
-
+            $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition, $shiftEmployeeIds);
         }
     }
 
@@ -16392,7 +16411,8 @@ class StaffWatchController extends Controller
         ]);
     }
 
-    public function showChangeShiftModalStaffWatch(Request $request){
+    public function showChangeShiftModalStaffWatch(Request $request)
+    {
         $roster_service_client_id = $request->roster_service_client_id;
         $employeeId = $request->employee_id;
         $airportId = $request->airport_id;
@@ -16407,7 +16427,8 @@ class StaffWatchController extends Controller
         return view('pages.staff-watch.modals.change-shift', compact('rosterService', 'employee', 'shifts', 'date', 'airportId'));
     }
 
-    public function updateShiftStaffWatch(Request $request){
+    public function updateShiftStaffWatch(Request $request)
+    {
 
         $request->validate([
             'roster_service_client_id' => 'required|exists:roster_service_employee,id',
@@ -16445,7 +16466,6 @@ class StaffWatchController extends Controller
                 'end_time' => $endTime->format('H:i'),
             ]
         ]);
-
     }
 
 
