@@ -572,7 +572,7 @@ class StaffWatchController extends Controller
                     $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0);
 
                     $sla_flightType = $this->getSLATypeValue($sla_flight);
-                   
+
                     if ($sla_flightType == $sla_flight->type) {
                         for ($i = 1; $i <= $loop_count; $i++) {
                             $jsonData[] = [
@@ -585,7 +585,7 @@ class StaffWatchController extends Controller
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
-                    } else{
+                    } else {
                         $defaultData = $this->filghtSlaService->getSelectedAirlineSlaServices($sla_flightType);
                         $dep_req = $defaultData->dep_staff_req ?? 0;
                         $arr_req = $defaultData->arr_staff_req ?? 0;
@@ -702,6 +702,31 @@ class StaffWatchController extends Controller
                 return $serviceId;
             }
         }
+
+        // Check Body Type SLA Here
+        
+        $bodyTypeData = DB::table('airline_sla_service_configs as cfg')
+            ->join('airline_sla_services as srv', 'cfg.airline_sla_service_id', '=', 'srv.id')
+            ->where('srv.airline_sla_id', $sla_flight->airline_sla_id)
+            ->where('srv.type', 'Body Type')
+            ->select('cfg.airline_sla_service_id', 'cfg.body_type')
+            ->get()
+            ->groupBy('airline_sla_service_id')
+            ->map(function ($group) {
+                return $group->pluck('body_type')->toArray();
+            });
+
+        $flightDuration = Carbon::parse($sla_flight->std)->diffInMinutes($sla_flight->sta);
+        $flightBody = $flightDuration > 360 ? "Wide Body" : "Narrow Body";
+
+
+        foreach ($bodyTypeData as $serviceId => $bodyTypes) {
+            if (in_array($flightBody, $bodyTypes)) {
+                return $serviceId;
+            }
+        }
+
+
         return "Default";
     }
     public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
