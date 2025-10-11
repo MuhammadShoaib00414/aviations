@@ -353,13 +353,14 @@ class RosterReportController extends Controller
                     ->filter(function ($dayOff) use ($dateStr) {
                         return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                     })
-                    ->isNotEmpty();
+                    ->first();
 
                 $dateWiseData[$dateStr] = [
                     'leave_type' => null,
                     'leave_id' => null,
                     'leave_status' => null,
                     'is_day_off' => $isDayOff,
+                    'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
@@ -418,7 +419,7 @@ class RosterReportController extends Controller
                     ->filter(function ($dayOff) use ($dateStr) {
                         return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                     })
-                    ->isNotEmpty();
+                    ->first();
 
 
                 if ($isDayOff) {
@@ -456,6 +457,7 @@ class RosterReportController extends Controller
                     'leave_id' => null,
                     'leave_status' => null,
                     'is_day_off' => $isDayOff,
+                    'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
                     'not_available' => $notAvailable,
                     'partial_available' => $partialAvailable,
                     'duties' => [],
@@ -833,7 +835,7 @@ class RosterReportController extends Controller
                 ->filter(function ($dayOff) use ($dateStr) {
                     return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                 })
-                ->isNotEmpty();
+                ->first();
 
             $notAvailable = DB::table('hrm_employee_not_availability')
                 ->where('employee_id', $employee->id)
@@ -851,6 +853,7 @@ class RosterReportController extends Controller
 
             $result['date_wise_data'][$dateStr] = [
                 'is_day_off' => $isDayOff,
+                'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
                 'is_not_available' => $notAvailable,
                 'is_partial_available' => $partialAvailable,
                 'has_duty' => false,

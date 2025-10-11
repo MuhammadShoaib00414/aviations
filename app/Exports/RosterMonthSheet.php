@@ -80,6 +80,10 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
     {
         if (!$dateData) return '';
 
+        if ($dateData['is_day_off'] && $dateData['is_holiday']) {
+            return 'Public Holiday';
+        }
+
         if ($dateData['is_day_off']) {
             return 'Day Off';
         }
@@ -226,6 +230,14 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
         $dayOffConditional = new Conditional();
         $dayOffConditional->setConditionType(Conditional::CONDITION_EXPRESSION);
         $dayOffConditional->setConditions(['NOT(ISERROR(SEARCH("Day Off",F2)))']);
+        $dayOffConditional->getStyle()->getFill()->setFillType(Fill::FILL_SOLID);
+        $dayOffConditional->getStyle()->getFill()->getStartColor()->setRGB('F0A640');
+        $allConditionals[] = $dayOffConditional;
+
+        // 1. Rule for "Public Holiday"
+        $dayOffConditional = new Conditional();
+        $dayOffConditional->setConditionType(Conditional::CONDITION_EXPRESSION);
+        $dayOffConditional->setConditions(['NOT(ISERROR(SEARCH("Public Holiday",F2)))']);
         $dayOffConditional->getStyle()->getFill()->setFillType(Fill::FILL_SOLID);
         $dayOffConditional->getStyle()->getFill()->getStartColor()->setRGB('F0A640');
         $allConditionals[] = $dayOffConditional;
