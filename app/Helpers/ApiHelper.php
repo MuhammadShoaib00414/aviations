@@ -419,25 +419,25 @@ if (!function_exists('trc_save')) {
 
 
         if (!is_null($request->aircraft_type_id)) {
-            $flight_update_array['aircraft_type_id'] = $request->aircraft_type_id;
+            $flight->aircraft_type_id = $request->aircraft_type_id;
             $flight_seq_update_array['aircraft_type_id'] = $request->aircraft_type_id;
         }
 
         if (!is_null($request->aircraft_id)) {
-            $flight_update_array['aircraft_id'] = $request->aircraft_id;
-            $flight_seq_update_array['aircraft_id'] = $request->aircraft_id;
+            $flight->aircraft_id = $request->aircraft_id;
+//            $flight->aircraft_id = $request->aircraft_id;
         }
 
         if (!is_null($request->baggage_belt_trc)) {
-            $flight_update_array['baggage'] = $request->baggage_belt_trc;
+            $flight->baggage = $request->baggage_belt_trc;
         }
 
         if (!is_null($request->gate_trc)) {
-            $flight_update_array['gate'] = $request->gate_trc;
+            $flight->gate = $request->gate_trc;
         }
 
         if (!is_null($request->stand)) {
-            $flight_update_array['pos'] = $request->stand;
+            $flight->pos = $request->stand;
         }
 
         if (!is_null($request->tsat)){

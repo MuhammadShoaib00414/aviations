@@ -81,6 +81,8 @@ class EmployeePlanningService
                     'employee_id' => $employee_id,
                     'date' => $formattedDate,
                     'is_off' => 1,
+                    'is_holiday' => $isDayOff->is_holiday,
+                    'off_reason' => $isDayOff->off_reason,
                     'is_leave' => 0,
                     'is_not_available' => 0,
                     'is_partially_available' => 0,

@@ -4425,7 +4425,7 @@ if (!function_exists('LDSHandler')) {
         //AC Reg
         $aircraft = "";
         if (isset($parsed_LDS['a_c_reg'])) {
-            $aircraft = registerAircraft($parsed_LDS['a_c_reg'], $airline->id);
+            $aircraft = registerAircraft($parsed_LDS['a_c_reg'], $airline?->id);
         }
         //AC Reg
 
@@ -4622,9 +4622,9 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data: ' . json_encode($loadsheetData));
+                log::info('LDS Loadsheet Data Update: ' . json_encode($loadsheetData));
                 // Update existing record
-                $existingRecord->update($parsed_LDS);
+                $existingRecord->update($loadsheetData);
                 log::info('LDS Loadsheet Updated: ' . json_encode($existingRecord));
             } else {
                 // Create new record
@@ -4702,7 +4702,7 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data: ' . json_encode($loadsheetData));
+                log::info('LDS Loadsheet Data Create: ' . json_encode($loadsheetData));
 
                 Loadsheet::create($loadsheetData);
             }

@@ -2406,25 +2406,25 @@
                                 @can('Asset List Edit')
                                     buttons.push(
                                         `<button class="editBtn editasset w-65px" data-id="${row.id}">Edit</button>`
-                                        );
+                                    );
                                 @endcan
 
                                 // Assign / Unassign button
                                 if (row.is_assigned) {
                                     buttons.push(
                                         `<button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>`
-                                        );
+                                    );
                                 } else {
                                     buttons.push(
                                         `<button class="darkbluebg text-white border-0 w-65px assignToStaff" id="assignToStaff">Assign</button>`
-                                        );
+                                    );
                                 }
 
                                 // Delete button
                                 @can('Asset List Delete')
                                     buttons.push(
                                         `<button class="deleteBtn deleteasset w-65px" data-id="${row.id}">Delete</button>`
-                                        );
+                                    );
                                 @endcan
 
                                 // Handle rounded classes dynamically
@@ -2446,8 +2446,12 @@
                             },
                             defaultContent: ''
                         }
-
-                    ]
+                    ],
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, // Columns sortable hain
+                        "sorting": false, // Initial state me sorting off
+                    }],
                 });
             }
             AssetDataTableFunc();

@@ -225,7 +225,7 @@
                                             <option value="">Select a role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->id }}"
-                                                    {{ $role->id == $position->role_id ? 'selected' : '' }}>
+                                                   >
                                                     {{ $role->name }}
                                                 </option>
                                             @endforeach

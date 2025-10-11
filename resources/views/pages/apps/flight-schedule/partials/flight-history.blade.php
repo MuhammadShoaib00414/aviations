@@ -3,6 +3,10 @@
     @section('title')
         Flight Schedule History
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <div class="row">
         <div class="col-md-1">
             @php
