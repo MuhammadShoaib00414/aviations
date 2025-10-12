@@ -1045,8 +1045,9 @@ $.contextMenu({
             const isBreak = $triggerElement.attr('data-is_break') === "1";
             const reporting_type = $triggerElement.attr('data-reporting_type') === "1";
             const is_travel = $triggerElement.attr('data-is_travel') === "1";
+            const is_shift_duty = $triggerElement.attr('data-is_shift_duty') == "1";
             const items = {
-                        ...(!isBreak ? {
+                        ...(!isBreak && !is_shift_duty ? {
                             "view": {
                                 name: "View All SLA",
                                 icon: "paste"
@@ -1057,6 +1058,12 @@ $.contextMenu({
                             "new": {
                                 name: "Edit Duty",
                                 icon: "add"
+                            },
+                        } : {}),
+                        ...(is_shift_duty ? {
+                            "change_shift": {
+                                name: "Change Shift",
+                                icon: "edit"
                             },
                         } : {}),
 
@@ -1205,6 +1212,47 @@ $.contextMenu({
                             }
                         });
                     }
+                }
+                if (key === "change_shift") {
+                    
+                    $('#loader').show();
+                    let idString = $(this).attr('id');
+                    let parts = idString.split('-');
+                    let prefix = parts[0];
+
+                    let roster_service_client_id = $(this).data('roster_service_client_id');
+                    let employee_id = parts[1];
+                    let date = $('.dateFilter').val();
+                    let airport_id = $('#airport').find(":selected").val();
+     
+                    $.ajax({
+                        url: "{{ url('api/staff-watch/change-shift') }}",
+                        method: 'GET',
+                        data: {
+                            roster_service_client_id: roster_service_client_id,
+                            employee_id: employee_id,
+                            date: date,
+                            airport_id: airport_id,
+                        },
+                        success: function(data) {
+                            $("#viewStaffModalMain").addClass('Width60');
+                            $("#viewStaffModalMain").removeClass('Width900');
+                            $("#viewStafffFormBody").html(data);
+                            $("#viewStaffModalMain").modal('show');
+                            $('select[data-control="select2"]').each(function() {
+                                $(this).select2({
+                                  dropdownParent: $('#viewStaffModalMain'),
+                                  placeholder: $(this).data('placeholder'),
+                                  allowClear: true
+                                });
+                            });
+                            $('#loader').hide();
+                        },
+                        error: function(xhr) {
+                           $('#loader').hide();
+                           renderFlasher('error', 'Error', 'Failed to load Change Shift modal.');
+                        }
+                   });
                 }
             },
             items: items

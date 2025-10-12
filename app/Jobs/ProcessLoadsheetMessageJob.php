@@ -2,22 +2,12 @@
 
 namespace App\Jobs;
 
-use App\Models\Admin\Messages;
-use App\Models\Loadsheet;
-use App\Services\LoadsheetParserService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use Exception;
-use App\Models\Admin\Flight;
-use App\Models\Admin\FlightCommPDF;
-use App\Models\TRC;
-use App\Models\ZoneSeating;
-use App\Models\Admin\Messages as AdminMessages;
-use App\libraries\LDSMessageParser;
 use App\Models\Admin\IMAPMsgs;
 
 
