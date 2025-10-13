@@ -704,7 +704,7 @@ class StaffWatchController extends Controller
         }
 
         // Check Body Type SLA Here
-        
+
         $bodyTypeData = DB::table('airline_sla_service_configs as cfg')
             ->join('airline_sla_services as srv', 'cfg.airline_sla_service_id', '=', 'srv.id')
             ->where('srv.airline_sla_id', $sla_flight->airline_sla_id)
@@ -3449,9 +3449,10 @@ class StaffWatchController extends Controller
                     // $instance = Airline::query()->orderBy('name', 'asc');
                     // $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
                     if ($sla_flight->service_id !== null) {
-                        $sla_service_count = $this->filghtSlaService->airlineSlaServicesCounts($sla_flight->airline_sla_id);
-                        $slaType = $this->filghtSlaService->getSLAType($sla_flight->service_id);
-                        if ($sla_service_count > 1 && $sla_flight->type == "A/C Type" && $sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
+
+                        $sla_flightType = $this->getSLATypeValue($sla_flight);
+
+                        if ($sla_flightType == $sla_flight->type) {
                             for ($i = 1; $i <= $loop_count; $i++) {
                                 $jsonData[] = [
                                     'date'                => $date,
@@ -3472,7 +3473,15 @@ class StaffWatchController extends Controller
                                     'updated_at'          => now(),
                                 ];
                             }
-                        } else if ($sla_flight->type == "Default" && $sla_service_count == 1) {
+                        } else {
+                            $defaultData = $this->filghtSlaService->getSelectedAirlineSlaServices($sla_flightType);
+                            $dep_req = $defaultData->dep_staff_req ?? 0;
+                            $arr_req = $defaultData->arr_staff_req ?? 0;
+                            $turn_req = $defaultData->turn_staff_req ?? 0;
+                            $loop_count         = $dep_req + $arr_req + $turn_req;
+                            if ($loop_count > $staff_count) {
+                                $loop_count     = $loop_count - $staff_count;
+                            }
                             for ($i = 1; $i <= $loop_count; $i++) {
                                 $jsonData[] = [
                                     'date'                => $date,
