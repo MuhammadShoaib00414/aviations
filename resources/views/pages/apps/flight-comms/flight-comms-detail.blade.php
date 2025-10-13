@@ -826,9 +826,8 @@
 
     </div>
 
-    <div class="modal fade" id="attchmentModal" data-bs-backdrop="false" data-bs-keyboard="true"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
+    <div class="modal fade" id="attchmentModal" role="dialog">
+        <div class="modal-dialog" role="document">
             <div class="modal-content bg-light w-75">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -873,7 +872,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="cateringModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-hidden="true">
+    <div class="modal fade" id="cateringModal" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1528,7 +1527,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="viewAttachmentModal">
+    <div class="modal fade" id="viewAttachmentModal" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1545,14 +1544,13 @@
                 </div>
 
                 <div class="modal-body py-4 viewAttachmentBody">
-                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
 
     {{-- Show image pop up     --}}
-    <div class="modal fade" id="viewImageModal">
+    <div class="modal fade" id="viewImageModal" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1584,8 +1582,7 @@
     {{-- Show Staff Pop up model --}}
 
     {{-- Aircraft Limitation Model--}}
-    <div class="modal fade" id="limitationModel" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+    <div class="modal fade" id="limitationModel" role="dialog" >
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <form id="aclimitForm">
@@ -1623,11 +1620,7 @@
         </div>
     </div>
 
-
-    {{--End Aircraft Limitation Model --}}
-
-    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-        aria-labelledby="toddlersLabel" aria-modal="true">
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light modal-dialog-centered">
                 <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
@@ -1666,6 +1659,28 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 
 <script>
+     $(document).on('show.bs.modal', '.modal', function() {
+                var scrollTop = $(window).scrollTop();
+                $(this).css('top', scrollTop + 50 + 'px');
+            });
+            $(document).on('hidden.bs.modal', function() {
+                if ($('.modal.show').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
+            $(document).ready(function() {
+                $(".modal .modal-content").draggable({
+                    handle: ".modal-header"
+                });
+
+                // Reset modal position when it is opened
+                $('.modal').on('show.bs.modal', function() {
+                    $(this).find('.modal-content').css({
+                        top: '',
+                        left: ''
+                    });
+                });
+            });
     var flight_id;
     $(document).ready(function() {
         flight_id = document.getElementById('c_flight_id').value;
