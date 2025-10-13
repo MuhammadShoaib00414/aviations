@@ -797,7 +797,6 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             //        Route::resource('/user-management/users', UserManagementController::class);
             Route::resource('/user-management/roles', RoleManagementController::class);
-            Route::resource('/user-management/permissions', PermissionManagementController::class);
         });
 
         Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
@@ -1282,7 +1281,6 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');
 
             Route::resource('/admin/airlines', AirlineController::class);
-            Route::resource('/otp-network', NetworkOTPController::class);
 
 
             Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
@@ -1294,6 +1292,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airlines/filter/{letter?}', [AirlineController::class, 'AirlineFilter'])->name('airline-filter');
             Route::get('/admin/airlines/detail/{id}', [AirlineController::class, 'AirlineDetail'])->name('airline-detail');
             Route::get('/aircraft/{id}', [AirlineController::class, 'AircraftDetail'])->name('aircraft.detail');
+            Route::post('/fetch-sla-by-airport', [AirlineController::class, 'fetchSLAByAirport'])->name('fetch-sla-by-airport');
             Route::get('/admin/airlines/schedule', [AirlineController::class, 'AirlineSchedule'])->name('airlineSchedule');
             //Approved Staff
             Route::get('/admin/airlines/approved-staff/{id}', [AirlineController::class, 'approvedStaffList'])->name('airline.approvedStaffList');
@@ -2694,7 +2693,6 @@ Route::get('scrape-planes', function ($aircraft = null) {
     return "Aircraft scraping jobs dispatched successfully.";
 })->name('scrape.planes');
 
-Route::get('/roster-load-and-publish/data', 'App\Http\Controllers\RosterLoadAndPublishController@getData');
 
 Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dispatchSyncAircraftDataJob']);
 

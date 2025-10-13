@@ -3061,7 +3061,7 @@ class AirlineController extends Controller
             // ✅ Check HTTP status
             if ($response->successful()) {
                 $data = $response->json();
-//                                dd($data);
+                //                                dd($data);
 
                 $airlineData        = $data['data']['airline'];
                 $aircraftTypesData  = $airlineData['aircraft_types'] ?? [];
@@ -3137,7 +3137,6 @@ class AirlineController extends Controller
                             AirlineCabin::insert($cabinsToInsert);
                         }
                     }
-
                 }
 
                 return redirect()->route('admin.airlines.index')->with('success', 'Airline data pulled successfully.');
@@ -3662,8 +3661,23 @@ class AirlineController extends Controller
     public function AirlineDetail(Request $request, $id)
     {
         $airline = Airline::findOrFail($id);
+        $airports = Airport::where('handling_airport', 1)
+            ->select('id', 'iata_code as code', 'name')
+            ->get();
+
+        // Fetch first airport SLA for default tab
+        $firstAirport = $airports->first();
+        $slaRecords = collect();
+
+        if ($firstAirport) {
+            $slaRecords = Sla::where('airline_id', $airline->id)
+                ->where('airport_id', $firstAirport->id)
+                ->where('is_deleted', 0)
+                ->with(['services:id,name,abbr,color', 'airlineSlaServices'])
+                ->get();
+        }
         $default_map = ClientConfiguration::first();
-       $country_name = $default_map?->country_name;
+        $country_name = $default_map?->country_name;
 
         // Remove anything in parentheses, e.g. "Germany (Deutschland)" → "Germany"
         $country_name = preg_replace('/\s*\(.*?\)\s*/', '', $country_name ?? '');
@@ -3944,7 +3958,7 @@ class AirlineController extends Controller
             ->values();
         // Get all handling airports with coordinates
         $handlingAirports = Airport::where('handling_airport', 1)
-            ->select('id', 'name', 'iata_code','icao_code' , 'city', 'latitude', 'longitude')
+            ->select('id', 'name', 'iata_code', 'icao_code', 'city', 'latitude', 'longitude')
             ->get();
 
         // Get all destination airport codes from handling pairs
@@ -3956,7 +3970,7 @@ class AirlineController extends Controller
 
         // Fetch destination airports (non-handling)
         $destinationAirports = Airport::whereIn('iata_code', $destinationIATAs)
-            ->select('id', 'name', 'iata_code','icao_code', 'city', 'latitude', 'longitude')
+            ->select('id', 'name', 'iata_code', 'icao_code', 'city', 'latitude', 'longitude')
             ->get();
 
         // Merge both sets for full map coverage
@@ -3964,9 +3978,26 @@ class AirlineController extends Controller
 
         return view(
             'pages.apps.airlines.partials.airline.airline_detail',
-            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts', 'handlingAirportsWithDestinations', 'allMapAirports')
+            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts', 'handlingAirportsWithDestinations', 'allMapAirports', 'airports', 'slaRecords')
         );
     }
+public function fetchSLAByAirport(Request $request)
+{
+    $airlineId = $request->airline_id;
+    $airportId = $request->airport_id;
+
+    // Fetch SLA data for given airline + airport
+    $slaRecords = Sla::where('airline_id', $airlineId)
+        ->where('airport_id', $airportId)
+        ->get();
+
+    // Return rendered partial
+    $html = view('pages.apps.airlines.partials.airline.sla-block', compact('slaRecords'))->render();
+
+    return response()->json(['html' => $html]);
+}
+
+
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)
     {
         if (in_array($item->departure_airport_id, $h_airports)) {
