@@ -150,19 +150,21 @@ class DayOffPlannerService
         //     'insufficient_work_days_employees' => $summary['insufficient_work_days']
         // ]);
 
-        return $summary;
+        // Fix: $summary may be undefined; ensure it is always initialized as an array
+        return isset($summary) ? $summary : [];
     }
 
     protected function processShiftEmployee($employee, Carbon $date, &$requiredStaffMap, &$availableStaffMap, &$summary)
     {
         $deptId = $employee->department_id;
 
-        Log::debug('Processing shift employee', [
-            'employee_id'   => $employee->id,
-            'department_id' => $deptId
-        ]);
+        // Log::debug('Processing shift employee', [
+        //     'employee_id'   => $employee->id,
+        //     'department_id' => $deptId
+        // ]);
         $this->ensureAvailabilityRow($employee->id, $employee->airport_id, $deptId, $date);
         $streak = $this->computeConsecutiveWorkStreak($employee->id, $date->copy()->subDay());
+        // dd($streak,$this->settings->max_work_days);
 
         if ($streak >= $this->settings->max_work_days) {
             $this->assignMandatoryOffForShiftEmployee($employee, $date);
@@ -187,19 +189,19 @@ class DayOffPlannerService
             $employeeRank = $eligibleEmployees->search(function ($employeeId) use ($employee) {
                 return $employeeId === $employee->id;
             });
-            Log::info('avilable Employee', [
-                'employees' => $available,
-            ]);
+            // Log::info('avilable Employee', [
+            //     'employees' => $available,
+            // ]);
             // 4. If the employee is within the top N (where N = available staff above requirement), assign them an optional day off.
             if ($employeeRank !== false && $employeeRank < $available) {
                 $availableStaffMap[$deptId]--;
 
-                Log::info('Assigning optional day off - high priority employee', [
-                    'employee_id' => $employee->id,
-                    'priority_rank' => $employeeRank,
-                    'excess_staff' => $required,
-                    'priority_score' => $priorityScore
-                ]);
+                // Log::info('Assigning optional day off - high priority employee', [
+                //     'employee_id' => $employee->id,
+                //     'priority_rank' => $employeeRank,
+                //     'excess_staff' => $required,
+                //     'priority_score' => $priorityScore
+                // ]);
                 return $this->persistSingleOffDay($employee, $date, 'balancing');
             } else {
                 // No preferred off today → keep them working
@@ -239,18 +241,18 @@ class DayOffPlannerService
             ->sortByDesc('score')
             ->pluck('id'); // Return only IDs for easier searching
 
-        Log::debug('Eligible employees by priority', [
-            'total_employees' => $employees->count(),
-            'eligible_count' => $eligibleEmployees->count(),
-            'top_5' => $eligibleEmployees->take(5)->map(function ($employeeId, $index) use ($employeesWithScores) {
-                $employeeData = collect($employeesWithScores)->firstWhere('id', $employeeId);
-                return [
-                    'id' => $employeeId,
-                    'score' => $employeeData['score'] ?? 0,
-                    'rank' => $index + 1
-                ];
-            })->values()->toArray()
-        ]);
+        // Log::debug('Eligible employees by priority', [
+        //     'total_employees' => $employees->count(),
+        //     'eligible_count' => $eligibleEmployees->count(),
+        //     'top_5' => $eligibleEmployees->take(5)->map(function ($employeeId, $index) use ($employeesWithScores) {
+        //         $employeeData = collect($employeesWithScores)->firstWhere('id', $employeeId);
+        //         return [
+        //             'id' => $employeeId,
+        //             'score' => $employeeData['score'] ?? 0,
+        //             'rank' => $index + 1
+        //         ];
+        //     })->values()->toArray()
+        // ]);
 
         return $eligibleEmployees;
     }
@@ -283,17 +285,17 @@ class DayOffPlannerService
    
     protected function assignMandatoryOffForShiftEmployee($employee, Carbon $date): bool
     {
-        Log::info('Assigning mandatory off day for shift employee', [
-            'employee_id' => $employee->id,
-            'date' => $date->toDateString(),
-            'reason' => 'exceeded_max_work_days'
-        ]);
+        // Log::info('Assigning mandatory off day for shift employee', [
+        //     'employee_id' => $employee->id,
+        //     'date' => $date->toDateString(),
+        //     'reason' => 'exceeded_max_work_days'
+        // ]);
         try {
             $employeeCycle = $this->ShiftEmployeeWeekCycle($employee->id);
             // Use cycle week 1 for shift employees (single day off)
             $cycleWeek = $employeeCycle;
             $this->upsertOffRow($employee, $date, 'must_off_shift', $cycleWeek, false);
-            Log::info('Mandatory off day assigned successfully for shift employee', ['employee_id' => $employee->id, 'date' => $date->toDateString(), 'cycle_week' => $cycleWeek]);
+            // Log::info('Mandatory off day assigned successfully for shift employee', ['employee_id' => $employee->id, 'date' => $date->toDateString(), 'cycle_week' => $cycleWeek]);
             return true;
         } catch (\Exception $e) {
             Log::error("Failed to assign mandatory off for shift employee: " . $e->getMessage(), ['employee_id' => $employee->id, 'date' => $date->toDateString(), 'exception' => $e->getTraceAsString()]);
@@ -338,11 +340,11 @@ class DayOffPlannerService
 
     protected function assignOffForEmployee($employee, Carbon $startDate, int $offCount): bool
     {
-        Log::info('Assigning mandatory off day for exceeded work limit', [
-            'employee_id' => $employee->id,
-            'date' => $startDate->toDateString(),
-            'off_count' => $offCount
-        ]);
+        // Log::info('Assigning mandatory off day for exceeded work limit', [
+        //     'employee_id' => $employee->id,
+        //     'date' => $startDate->toDateString(),
+        //     'off_count' => $offCount
+        // ]);
 
         // SIRF CURRENT DATE PE OFF ASSIGN KARO
         // No consecutive, no split, no preferences
@@ -352,11 +354,11 @@ class DayOffPlannerService
         // Direct assign - staffing check bhi skip karo (MUST assign)
         $this->upsertOffRow($employee, $startDate, 'must_off', $cycleWeek, false);
 
-        Log::info('Mandatory off day assigned successfully', [
-            'employee_id' => $employee->id,
-            'date' => $startDate->toDateString(),
-            'week_cycle' => $cycleWeek
-        ]);
+        // Log::info('Mandatory off day assigned successfully', [
+        //     'employee_id' => $employee->id,
+        //     'date' => $startDate->toDateString(),
+        //     'week_cycle' => $cycleWeek
+        // ]);
 
         return true;
     }
@@ -699,11 +701,11 @@ class DayOffPlannerService
     }
     protected function computeConsecutiveWorkStreak(int $employeeId, Carbon $targetDate, int $lookback = 30): int
     {
-        Log::debug('Computing work streak', [
-            'employee_id' => $employeeId,
-            'target_date' => $targetDate->toDateString(),
-            'lookback_days' => $lookback
-        ]);
+        // Log::debug('Computing work streak', [
+        //     'employee_id' => $employeeId,
+        //     'target_date' => $targetDate->toDateString(),
+        //     'lookback_days' => $lookback
+        // ]);
 
         $streak = 0;
         $date = $targetDate->copy();
@@ -740,7 +742,7 @@ class DayOffPlannerService
                         'status' => $row->status,
                         'final_streak' => $streak
                     ]);
-                    // return $streak;
+                    return $streak;
                 case 'leave':
                     if ($this->settings->streak_consider_leave) {
                         $streak++;
@@ -772,10 +774,10 @@ class DayOffPlannerService
             }
         }
 
-        Log::debug('Work streak calculation completed', [
-            'employee_id' => $employeeId,
-            'final_streak' => $streak
-        ]);
+        // Log::debug('Work streak calculation completed', [
+        //     'employee_id' => $employeeId,
+        //     'final_streak' => $streak
+        // ]);
         return $streak;
     }
     // protected function nextCycleCountForEmployee($employeeId)
