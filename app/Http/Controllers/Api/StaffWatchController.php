@@ -708,7 +708,7 @@ class StaffWatchController extends Controller
 
         return "Default";
     }
-    public function ExtraBars($abbr, $displayStdSta = 0, $department = null)
+    public function ExtraBars($abbr, $displayStdSta = 0, $department = null, $airport = null)
     {
         if ($abbr == "TRAVEL") {
             $display = "<span></span><span style='text-align: center;'>{$displayStdSta}</span><span></span>";
