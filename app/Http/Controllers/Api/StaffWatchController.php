@@ -603,7 +603,7 @@ class StaffWatchController extends Controller
                                 "group"         => "<a data-pos='2' data-item='sla' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                                 'time_in'       => Carbon::parse($startDate)->endOfDay(),
                                 'className'     => $sla_flight->abbr,
-                                'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
+                                'content'       => "<div id='flight-{$flight_id}' data-flight_id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$defaultData->id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                                 //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             ];
                         }
@@ -3463,7 +3463,7 @@ class StaffWatchController extends Controller
                                     'date'                => $date,
                                     'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
                                     'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
-                                    'sla_id'              => $sla_flight->service_id,
+                                    'sla_id'              => $defaultData->id,
                                     'airline_id'          => $sla_flight->airline_id,
                                     'flight_no'           => $sla_flight->flight_info,
                                     'flight_id'           => $sla_flight->flight_id,
