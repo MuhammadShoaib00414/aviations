@@ -1572,28 +1572,6 @@
 
 
         <script>
-            $(document).on('show.bs.modal', '.modal', function() {
-                var scrollTop = $(window).scrollTop();
-                $(this).css('top', scrollTop + 50 + 'px');
-            });
-            $(document).on('hidden.bs.modal', function() {
-                if ($('.modal.show').length > 0) {
-                    $('body').addClass('modal-open');
-                }
-            });
-            $(document).ready(function() {
-                $(".modal .modal-content").draggable({
-                    handle: ".modal-header"
-                });
-
-                // Reset modal position when it is opened
-                $('.modal').on('show.bs.modal', function() {
-                    $(this).find('.modal-content').css({
-                        top: '',
-                        left: ''
-                    });
-                });
-            });
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
 

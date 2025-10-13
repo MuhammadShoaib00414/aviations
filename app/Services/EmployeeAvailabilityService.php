@@ -489,9 +489,6 @@ class EmployeeAvailabilityService
                 ->whereDate('date', $date->toDateString())
                 ->where('status', 'off')
                 ->first();
-            // Log::info($employee_name);
-            // Log::info($isDayOff);
-
 
             if ($isDayOff) {
                 $na_start = $date->copy()->setTime(0, 0, 0);
