@@ -150,7 +150,8 @@ class DayOffPlannerService
         //     'insufficient_work_days_employees' => $summary['insufficient_work_days']
         // ]);
 
-        return $summary;
+        // Fix: $summary may be undefined; ensure it is always initialized as an array
+        return isset($summary) ? $summary : [];
     }
 
     protected function processShiftEmployee($employee, Carbon $date, &$requiredStaffMap, &$availableStaffMap, &$summary)
@@ -163,6 +164,7 @@ class DayOffPlannerService
         ]);
         $this->ensureAvailabilityRow($employee->id, $employee->airport_id, $deptId, $date);
         $streak = $this->computeConsecutiveWorkStreak($employee->id, $date->copy()->subDay());
+        // dd($streak,$this->settings->max_work_days);
 
         if ($streak >= $this->settings->max_work_days) {
             $this->assignMandatoryOffForShiftEmployee($employee, $date);
@@ -699,11 +701,11 @@ class DayOffPlannerService
     }
     protected function computeConsecutiveWorkStreak(int $employeeId, Carbon $targetDate, int $lookback = 30): int
     {
-        Log::debug('Computing work streak', [
-            'employee_id' => $employeeId,
-            'target_date' => $targetDate->toDateString(),
-            'lookback_days' => $lookback
-        ]);
+        // Log::debug('Computing work streak', [
+        //     'employee_id' => $employeeId,
+        //     'target_date' => $targetDate->toDateString(),
+        //     'lookback_days' => $lookback
+        // ]);
 
         $streak = 0;
         $date = $targetDate->copy();
@@ -740,7 +742,7 @@ class DayOffPlannerService
                         'status' => $row->status,
                         'final_streak' => $streak
                     ]);
-                    // return $streak;
+                    return $streak;
                 case 'leave':
                     if ($this->settings->streak_consider_leave) {
                         $streak++;
@@ -772,10 +774,10 @@ class DayOffPlannerService
             }
         }
 
-        Log::debug('Work streak calculation completed', [
-            'employee_id' => $employeeId,
-            'final_streak' => $streak
-        ]);
+        // Log::debug('Work streak calculation completed', [
+        //     'employee_id' => $employeeId,
+        //     'final_streak' => $streak
+        // ]);
         return $streak;
     }
     // protected function nextCycleCountForEmployee($employeeId)
