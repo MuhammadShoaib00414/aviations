@@ -331,6 +331,17 @@ class FilghtSlaService
             ->where('airline_sla_id', $airline_sla_id)
             ->count();
     }
+
+    public function getStaffCount($flightId, $serviceId, $startDate, $endDate)
+    {
+        return DB::table('roster_services')
+            ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+            ->where('roster_services.flight_id', $flightId)
+            ->where('roster_services.service_id', $serviceId)
+            ->where('roster_service_employee.is_active', 1)
+            ->whereBetween('roster_service_employee.date', [$startDate, $endDate])
+            ->count();
+    }
     
     public function getSelectedAirlineSlaServices($id)
     {

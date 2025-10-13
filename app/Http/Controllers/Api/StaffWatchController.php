@@ -587,12 +587,13 @@ class StaffWatchController extends Controller
                         }
                     } else {
                         $defaultData = $this->filghtSlaService->getSelectedAirlineSlaServices($sla_flightType);
+                        $stf_count = $this->filghtSlaService->getStaffCount($sla_flight->flight_id,$defaultData->id,$startDate,$endDate);
                         $dep_req = $defaultData->dep_staff_req ?? 0;
                         $arr_req = $defaultData->arr_staff_req ?? 0;
                         $turn_req = $defaultData->turn_staff_req ?? 0;
                         $loop_count         = $dep_req + $arr_req + $turn_req;
-                        if ($loop_count > $staff_count) {
-                            $loop_count     = $loop_count - $staff_count;
+                        if ($loop_count > $stf_count) {
+                            $loop_count     = $loop_count - $stf_count;
                         }
 
                         for ($i = 1; $i <= $loop_count; $i++) {
@@ -638,51 +639,7 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    // private function getSLATypeValue($sla_flight, $slaType, $sla_service_count, &$processed_flights)
-    // {
-    //     $flight_key = $sla_flight->flight_id . '_' . $sla_flight->sla_id;
-
-    //     if (in_array($flight_key, $processed_flights)) {
-    //         return null;
-    //     }
-    //     $processed_flights[] = $flight_key;
-    //     // STEP 1: Handle A/C Type SLA logic properly
-    //     if ($sla_service_count > 1 && $sla_flight->type == "A/C Type") {
-    //         // ✅ Exact A/C match
-    //         if ($sla_flight->aircraft_type_id == $slaType->aircraft_type_id) {
-    //             return "A/C Type";
-    //         }
-
-    //         // ❌ No match: check if a Default SLA exists for this airline_sla_id
-    //         $defaultExists = \App\Models\AirlineSlaService::where('airline_sla_id', $sla_flight->airline_sla_id)
-    //             ->where('type', 'Default')
-    //             ->exists();
-
-    //         if ($defaultExists) {
-    //             return "pickDefault"; // fallback to default SLA
-    //         }
-    //         return "Default";
-    //     }
-
-    //     // STEP 2: Handle Body Type SLA
-    //     if ($sla_flight->type == "Body Type" && $sla_service_count > 1) {
-    //         $flightDuration = Carbon::parse($sla_flight->std)->diffInMinutes($sla_flight->sta);
-    //         $flightBody = $flightDuration > 360 ? "Wide Body" : "Narrow Body";
-    //         if (isset($slaType) && $slaType->body_type == $flightBody) {
-    //             return "Body Type";
-    //         } else {
-    //             return "pickDefault";
-    //         }
-    //     }
-
-    //     // STEP 3: Handle Default SLA
-    //     if ($sla_flight->type == "Default") {
-    //         return "Default";
-    //     }
-
-    //     return "Default";
-    // }
-
+    
 
     private function getSLATypeValue($sla_flight)
     {
@@ -703,7 +660,7 @@ class StaffWatchController extends Controller
             }
         }
 
-        // Check Body Type SLA Here
+        // // Check Body Type SLA Here
 
         $bodyTypeData = DB::table('airline_sla_service_configs as cfg')
             ->join('airline_sla_services as srv', 'cfg.airline_sla_service_id', '=', 'srv.id')
@@ -3475,12 +3432,13 @@ class StaffWatchController extends Controller
                             }
                         } else {
                             $defaultData = $this->filghtSlaService->getSelectedAirlineSlaServices($sla_flightType);
+                            $stf_count = $this->filghtSlaService->getStaffCount($sla_flight->flight_id,$defaultData->id,$startDate,$endDate);
                             $dep_req = $defaultData->dep_staff_req ?? 0;
                             $arr_req = $defaultData->arr_staff_req ?? 0;
                             $turn_req = $defaultData->turn_staff_req ?? 0;
                             $loop_count         = $dep_req + $arr_req + $turn_req;
-                            if ($loop_count > $staff_count) {
-                                $loop_count     = $loop_count - $staff_count;
+                            if ($loop_count > $stf_count) {
+                                $loop_count     = $loop_count - $stf_count;
                             }
                             for ($i = 1; $i <= $loop_count; $i++) {
                                 $jsonData[] = [
