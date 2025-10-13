@@ -877,163 +877,258 @@
                 })
                 $.contextMenu({
                     selector: '.context-menu-two',
-                    callback: function(key, opt, e) {
+                    build($triggerElement, e){
+                        const leave = $triggerElement.attr('data-leave') === "OFF DAY";
+
+                        let items = {
+                            "new": {
+                                name: "Assign flight",
+                                icon: "add"
+                            },
+                            ...(!leave ? {
+                                "day-off": {
+                                    name: "Assign Day Off",
+                                    icon: "add"
+                                },
+                            } : {}),
+                            ...(leave ? {
+                                "day-off": {
+                                    name: "Remove Day Off",
+                                    icon: "delete"
+                                },
+                            } : {}),
+                            "paste": {
+                                name: "Paste",
+                                icon: "add"
+                            },
+                        }
+
+                        return {
+                            callback: function(key, opt, e) {
+                                console.log("clicked key", key);
+                                let dataElem = opt.$trigger
+                                let childElem = opt.$trigger
+
+                                let dataId = opt.$trigger.attr('data-id');
+                                let alredyCopied = $(dataElem).hasClass("copied");
+
+                                if (key === "paste") {
+                                    $('#loader').hide();
+
+                                    let isEmployee = childElem?.attr('data-item') == "employee";
+
+                                    console.log("Paste action ids", selectedStaffIds, dataElem, isEmployee);
 
 
-                        console.log("clicked key", key);
+                                    if (isEmployee) {
+                                        let fromItemPayLoad = {
+                                            selectedStaffIds: selectedStaffIds,
+                                            date: $('.dateFilter').val(),
+                                            flight_id: childElem?.attr('data-id'),
+                                            airline_id: childElem?.attr('data-airline_id'),
+                                            airport_name: childElem?.attr('data-uname')
+                                        }
 
-                        let dataElem = opt.$trigger
-                        let childElem = opt.$trigger
+                                        let pastePayload = {
+                                            ...fromItemPayLoad,
+                                            test: "staff: box-to-box"
+                                        };
 
-                        let dataId = opt.$trigger.attr('data-id');
-                        let alredyCopied = $(dataElem).hasClass("copied");
+                                        $.ajax({
+                                            url: "{{ url('api/staff-box-to-box') }}",
+                                            method: 'POST',
+                                            data: pastePayload,
+                                            success: function(response) {
+                                                if (response.success) {
+                                                    console.log("done");
+                                                    renderFlasher(
+                                                        'success',
+                                                        'Success',
+                                                        `${response.message}`
+                                                    );
+                                                    // toastr.success("Success", `${response.message}`,
+                                                    //     'Success');
+                                                } else {
+                                                    renderFlasher(
+                                                        'error',
+                                                        'Error',
+                                                        `${response.message}`
+                                                    );
+                                                    // toastr.error(`${response.message}`);
+                                                }
+                                                activeElementSidebar = null;
+                                                MOVED_CAN_CALL_API_SIDEBAR = false;
+                                                resetStaffClipboard();
+                                                $('#loader').hide();
+                                            },
+                                            error: function(xhr) {
+                                                console.log("err", xhr)
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    `${xhr.responseJSON.message}`
+                                                );
+                                                // toastr.error(`${xhr.responseJSON.message}`);
+                                                resetStaffClipboard();
+                                                $('#loader').hide();
+                                            }
+                                        });
 
-                        if (key === "paste") {
-                            $('#loader').hide();
+                                    } else {
+                                        console.log("is not employee item")
+                                    }
 
-                            let isEmployee = childElem?.attr('data-item') == "employee";
+                                }
+                                if (key === "new") {
+                                    let idString = $(this).attr('id'); // Get the id of the clicked element
+                                    let parts = idString.split('-');
+                                    let prefix = parts[0];
+                                    if (prefix == 'employee') {
+                                        $('#loader').show()
+                                        let name = $(this).attr('data-name');
+                                        let department_id = $(this).attr('data-department_id');
+                                        let date = $('.dateFilter').val()
+                                        let airport_id = $('#airport').find(":selected").val()
+                                        let airport_name = $('#airport').find(":selected").text();
+                                        let employee_name = name;
+                                        let employee_id = parts[1];
+                                        $.ajax({
+                                            url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
+                                            method: 'GET',
+                                            data: {
+                                                'employee_id': employee_id,
+                                                'employee_name': employee_name,
+                                                'department_id': department_id,
+                                                'date': date,
+                                                'airport_id': airport_id,
+                                                'airport_name': airport_name
+                                            },
+                                            success: function(data) {
+                                                $('#loader').hide();
+                                                $("#addNewStaffFormBody").html(data);
+                                                $("#addNewStaffModalMain").modal('show');
+                                                $('select[data-control="select2"]').each(function() {
+                                                    $(this).select2({
+                                                        dropdownParent: $(
+                                                            '.addNewStaffModalMain'
+                                                        ),
+                                                        closeOnSelect: $(this).data(
+                                                                'close-on-select') ===
+                                                            true,
+                                                        placeholder: $(this).data(
+                                                            'placeholder'),
+                                                        allowClear: $(this).data(
+                                                            'allow-clear') === true
+                                                    });
+                                                });
+                                                $('.dmyDatepicker').datetimepicker({
+                                                    format: 'd-M-Y',
+                                                    timepicker: false
+                                                });
+                                                initDateTimePicker();
+                                            },
+                                            error: function(xhr, status, error) {
+                                                $('#loader').hide();
+                                                var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                    .message ? xhr.responseJSON.message :
+                                                    "Failed to add Flight No ";
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    errorMessage
+                                                );
+                                                // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                            }
+                                        });
+                                    }
+                                }
+                                if (key === "day-off" && !leave) {
+                                    let idString = $(this).attr('id'); // Get the id of the clicked element
+                                    let parts = idString.split('-');
+                                    let prefix = parts[0];
+                                    let employee_id = parts[1];
+                                    if(prefix == 'employee'){
+                                        $('#loader').show();
+                                        let date = $('.dateFilter').val()
+                                        let airport_id = $('#airport').find(":selected").val()
+                                        $.ajax({
+                                            url: "{{ url('api/employee-day-off') }}",
+                                            method: 'POST',
+                                            data: {
+                                                'employee_id': employee_id,
+                                                'date': date,
+                                                'airport_id': airport_id,
+                                                'action' : 'assign'
+                                            },
+                                            success: function(data) {
+                                                $('#loader').hide();
+                                                // Refresh and show success
+                                                var inputDate = $(".dateFilter").val();
+                                                var airlines = jQuery('#airline').val();
+                                                var airport = jQuery('#airport').val();
+                                                customMethod(inputDate, airlines, airport);
 
-                            console.log("Paste action ids", selectedStaffIds, dataElem, isEmployee);
-
-
-                            if (isEmployee) {
-
-                                let fromItemPayLoad = {
-                                    selectedStaffIds: selectedStaffIds,
-                                    date: $('.dateFilter').val(),
-                                    flight_id: childElem?.attr('data-id'),
-                                    airline_id: childElem?.attr('data-airline_id'),
-                                    airport_name: childElem?.attr('data-uname')
+                                                renderFlasher('success', 'Day Off',
+                                                    'Day off assigned successfully');
+                                            },
+                                            error: function(xhr, status, error) {
+                                                $('#loader').hide();
+                                                var errorMessage = xhr.responseJSON?.message ||
+                                                    "Failed to assign day off";
+                                                renderFlasher('error', 'Error', errorMessage);
+                                            }
+                                        });
+                                    }
+                                    
                                 }
 
-                                let pastePayload = {
-                                    ...fromItemPayLoad,
-                                    test: "staff: box-to-box"
-                                };
+                                // For removing day off
+                                if (key === "day-off" && leave) {
+                                    let idString = $(this).attr('id'); // Get the id of the clicked element
+                                    let parts = idString.split('-');
+                                    let prefix = parts[0];
+                                    let employee_id = parts[1];
+                                    if(prefix == 'employee'){
+                                        $('#loader').show();
+                                        let date = $('.dateFilter').val()
+                                        let airport_id = $('#airport').find(":selected").val()
 
-                                $.ajax({
-                                    url: "{{ url('api/staff-box-to-box') }}",
-                                    method: 'POST',
-                                    data: pastePayload,
-                                    success: function(response) {
-                                        if (response.success) {
-                                            console.log("done");
-                                            renderFlasher(
-                                                'success',
-                                                'Success',
-                                                `${response.message}`
-                                            );
-                                            // toastr.success("Success", `${response.message}`,
-                                            //     'Success');
-                                        } else {
-                                            renderFlasher(
-                                                'error',
-                                                'Error',
-                                                `${response.message}`
-                                            );
-                                            // toastr.error(`${response.message}`);
-                                        }
-                                        activeElementSidebar = null;
-                                        MOVED_CAN_CALL_API_SIDEBAR = false;
-                                        resetStaffClipboard();
-                                        $('#loader').hide();
-                                    },
-                                    error: function(xhr) {
-                                        console.log("err", xhr)
-                                        renderFlasher(
-                                            'error',
-                                            'Error',
-                                            `${xhr.responseJSON.message}`
-                                        );
-                                        // toastr.error(`${xhr.responseJSON.message}`);
-                                        resetStaffClipboard();
-                                        $('#loader').hide();
-                                    }
-                                });
+                                        $.ajax({
+                                            url: "{{ url('api/employee-day-off') }}",
+                                            method: 'POST',
+                                            data: {
+                                                'employee_id': employee_id,
+                                                'date': date,
+                                                'airport_id': airport_id,
+                                                'action' : 'remove'
 
-                            } else {
-                                console.log("is not employee item")
-                            }
+                                            },
+                                            success: function(data) {
+                                                $('#loader').hide();
+                                                // Refresh and show success
+                                                var inputDate = $(".dateFilter").val();
+                                                var airlines = jQuery('#airline').val();
+                                                var airport = jQuery('#airport').val();
+                                                customMethod(inputDate, airlines, airport);
 
-                        }
-
-
-
-                        if (key === "new") {
-                            let idString = $(this).attr('id'); // Get the id of the clicked element
-                            let parts = idString.split('-');
-                            let prefix = parts[0];
-                            if (prefix == 'employee') {
-                                $('#loader').show()
-                                let name = $(this).attr('data-name');
-                                let department_id = $(this).attr('data-department_id');
-                                let date = $('.dateFilter').val()
-                                let airport_id = $('#airport').find(":selected").val()
-                                let airport_name = $('#airport').find(":selected").text();
-                                let employee_name = name;
-                                let employee_id = parts[1];
-                                $.ajax({
-                                    url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
-                                    method: 'GET',
-                                    data: {
-                                        'employee_id': employee_id,
-                                        'employee_name': employee_name,
-                                        'department_id': department_id,
-                                        'date': date,
-                                        'airport_id': airport_id,
-                                        'airport_name': airport_name
-                                    },
-                                    success: function(data) {
-                                        $('#loader').hide();
-                                        $("#addNewStaffFormBody").html(data);
-                                        $("#addNewStaffModalMain").modal('show');
-                                        $('select[data-control="select2"]').each(function() {
-                                            $(this).select2({
-                                                dropdownParent: $(
-                                                    '.addNewStaffModalMain'
-                                                ),
-                                                closeOnSelect: $(this).data(
-                                                        'close-on-select') ===
-                                                    true,
-                                                placeholder: $(this).data(
-                                                    'placeholder'),
-                                                allowClear: $(this).data(
-                                                    'allow-clear') === true
-                                            });
+                                                renderFlasher('success', 'Day Off',
+                                                    'Day off removed successfully');
+                                            },
+                                            error: function(xhr, status, error) {
+                                                $('#loader').hide();
+                                                var errorMessage = xhr.responseJSON?.message ||
+                                                    "Failed to remove day off";
+                                                renderFlasher('error', 'Error', errorMessage);
+                                            }
                                         });
-                                        $('.dmyDatepicker').datetimepicker({
-                                            format: 'd-M-Y',
-                                            timepicker: false
-                                        });
-                                        initDateTimePicker();
-                                    },
-                                    error: function(xhr, status, error) {
-                                        $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
-                                            .message ? xhr.responseJSON.message :
-                                            "Failed to add Flight No ";
-                                        renderFlasher(
-                                            'error',
-                                            'Error',
-                                            errorMessage
-                                        );
-                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
-                                });
-                            }
+                                    
+                                }
+                            },
+                            items: items,
                         }
+                        
                     },
-                    items: {
-                        "new": {
-                            name: "Assign flight",
-                            icon: "add"
-                        },
-                        "paste": {
-                            name: "Paste",
-                            icon: "add"
-                        }
-
-                    }
                 });
 
                 $('.context-menu-two').on('click', function(e) {
