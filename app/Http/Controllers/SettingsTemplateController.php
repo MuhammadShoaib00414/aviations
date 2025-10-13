@@ -36,6 +36,7 @@ class SettingsTemplateController extends Controller
         $permissionData = $this->clientPermission();
 
         $query = SettingsTemplate::with('role')->latest();
+//        dd($query);
 
         $user = Auth::user();
         $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
@@ -49,8 +50,13 @@ class SettingsTemplateController extends Controller
 
         $templates = $query->get();
 
-        $logo = ClientConfiguration::first();
+        $logo_test = ClientConfiguration::first();
+        $logo = $logo_test ?? null;
+
+
         $dayOffSetting = company_dayoff_settings::getSettings();
+
+
         return view('pages.apps.settings.index', [
             'templates' => $templates,
             'logo' => $logo,

@@ -45,7 +45,9 @@ class company_dayoff_settings extends Model
 
     public static function getSettings()
     {
-        return static::query()->firstOrFail();
+//        dd('here');
+//        return static::query()->firstOrFail();
+        return static::query()->first();
     }
 };
 // namespace App\Models;
