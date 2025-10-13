@@ -9859,16 +9859,20 @@ if (!function_exists('updateFlight')) {
 
                     // \Log::info($call_function . " Update Missing Data Flight#" . $flight->id . " " . $flight->flight_info);
                 } else {
-                    if ($call_function == "UpdateMissingData") {
-                        $flight->update(['scrapper_failed' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
-                    } elseif ($call_function == "UpdateFlightSTD15MinData") {
-                        $flight->update(['sdt_15_min' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
-                    } elseif ($call_function == "UpdateFlightSDTOneHourData") {
-                        $flight->update(['sdt_one_hour' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
-                    } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
-                        $flight->update(['sdt_three_hours' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
+                    if (!empty($flight->rtr) || !empty($flight->fr) || !empty($flight->frb)) {
+                        $flight->update(['scrapper_failed' => 1]);
+                    } else {
+                        if ($call_function == "UpdateMissingData") {
+                            $flight->update(['scrapper_failed' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
+                        } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                            $flight->update(['sdt_15_min' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
+                        } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                            $flight->update(['sdt_one_hour' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
+                        } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                            $flight->update(['sdt_three_hours' => 2, 'removal_reason' => 'Auto removed by scrapper.', 'status' => 'Removed']);
+                        }
+                        FlightSequences::where('flight_id', $flight->id)->delete();
                     }
-                    FlightSequences::where('flight_id', $flight->id)->delete();
 
                     $message = "CRF\n" . str_replace(' ', '', $flight->flight_info);
                     $controller = new FlightWatchController();
@@ -15335,7 +15339,7 @@ if (!function_exists('insertCRFFlight')) {
                             }
                             //Update end
 
-                            if ($airline_id > 0) {
+                            /*if ($airline_id > 0) {
                                
                                 $duplicates = Flight::where('flight_info', $flight_info)
                                     // ->where('flight_day', intval($my_date))
@@ -15372,7 +15376,7 @@ if (!function_exists('insertCRFFlight')) {
                                         $duplicate->forceDelete();
                                     }
                                 }
-                            }
+                            }*/
                             // \Log::info($flight_info . ' ' . $flight_date . ' csrf flight already exist');
                         }
                     }
