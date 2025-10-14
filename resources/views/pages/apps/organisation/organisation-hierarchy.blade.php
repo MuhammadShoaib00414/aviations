@@ -116,6 +116,15 @@ outline: 2px solid red;
                 console.log('filtering chart', e.srcElement.value);
             }
 
+            function redirectToProfile(employeeId) {
+                // Check if it's the virtual root node
+                if (employeeId === 'ORG_CHART_ROOT') {
+                    return;
+                }
+                // Redirect to employee profile
+                window.open(`/hr/profileview/${employeeId}`, '_blank');
+            }
+
 
 
             fetch('/org-chart-data', {
@@ -200,7 +209,7 @@ outline: 2px solid red;
                     -imageDiffVert - 37
                     }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
 
-                    <div class="text-dark ms-3 mt-2 fs-7 fw-bold"> ${
+                    <div class="text-dark ms-3 mt-2 fs-7 fw-bold" style="cursor: pointer; color: #007bff;" onclick="redirectToProfile('${d.data.encrypt_id}')"> ${
                         d.data.name
                         } </div>
                         <div class="text-dark ms-3 mt-2 fs-8"> ${

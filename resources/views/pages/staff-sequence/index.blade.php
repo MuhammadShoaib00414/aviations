@@ -772,10 +772,9 @@
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
                             let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
-
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
+                            // let isLineService = $(dataEleme).attr('associate') === "item-line";
                             // console.log(isBreak);
-
                             if (key === "view") {
                                 let airline_id = $(this).attr('data-airline_id');
                                 let airport_id = $('#airport').find(":selected").val();

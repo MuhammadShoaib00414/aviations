@@ -131,11 +131,14 @@ class hierarchyController extends Controller
 
             $node = [
                 'id' => $employeeId,
+                'encrypt_id' => encrypt($employeeId),
                 'parentId' => $parentId,
 
                 'name' => $employee->full_name ?? $employee->first_name . ' ' . $employee->last_name,
                 'position' => $employee->positionhierarchy->name ?? 'N/A',
-                'image' =>  $employee->user?->profile_photo_path ? asset($employee->user?->profile_photo_path)  : asset("assets/media/avatars/blank.png"),
+                'image' => $employee->user?->avatar 
+                    ? asset('uploads/avatar/' . $employee->user->avatar)
+                    : asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')),
                 'employeeId' => $employeeId,
                 'airport' => $employee->airport->iata_code ?? 'N/A',
                 'color' => $employee->positionhierarchy?->color ?? '#ffffff',
