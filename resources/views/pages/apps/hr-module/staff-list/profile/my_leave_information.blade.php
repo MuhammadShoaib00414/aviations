@@ -291,6 +291,10 @@
 
         var leaveInformationTable;
 
+        $(document).on('click', '#LeaveManagementTab', function() {
+            initializeMyLeaveInfoDataTable();
+        });
+
         $(document).on('click', '#myLeaveInformationTab', function() {
             initializeMyLeaveInfoDataTable();
         });
