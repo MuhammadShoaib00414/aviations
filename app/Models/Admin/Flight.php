@@ -53,6 +53,7 @@ class Flight extends Model
         'pr_std',
         'std_offset',
         'flight_datetime',
+        'handling_flight_datetime',
         'departure_date',
         'std',
         'ptd',
