@@ -26,7 +26,6 @@ class ProcessFlightRadarJob implements ShouldQueue
      */
     public function handle(): void
     {
-        \Log::info("ProcessFlightRadarJob ".$this->flight_id);
         $callFrom   =   'UpdateMissingData';
         updateFlight($this->flight_id,$callFrom);
     }
