@@ -27,6 +27,10 @@
 
             var assetsTable;
 
+            $(document).on('click','#AssetManagementTab',function(){
+                initializeAssetDataTable();
+            });
+
             $(document).on('click','#assetTab',function(){
                 initializeAssetDataTable();
             });
