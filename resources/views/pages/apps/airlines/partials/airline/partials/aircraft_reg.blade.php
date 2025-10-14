@@ -4,6 +4,17 @@
         Aircraft Registration
     @endsection
     <style>
+    .dataTables_wrapper {
+        overflow: visible !important;
+    }
+
+    /* Aircraft Type group header (sticks above Name/IATA/ICAO) */
+    #kt_table_handling_aircraft_registration_wrapper .dataTables_scrollHead tr:first-child th:nth-of-type(2) {
+        position: sticky;
+        left: 40px;
+        z-index: 3;
+        background: #fff;
+    }
         #kt_table_handling_aircraft_registration_wrapper .dataTables_scrollHead tr:first-child th:nth-of-type(4) {
             position: sticky;
             left: 220px;
@@ -868,6 +879,18 @@
 
     @push('scripts')
         <script>
+             $(document).ready(function() {
+            function updateAircraftHeader() {
+                let table = $('#kt_table_handling_aircraft_registration');
+                let idWidth = table.find('.dataTables_scrollHead tr:first-child th:first-of-type').outerWidth();
+                table.find('.dataTables_scrollHead tr:first-child th:nth-of-type(2)')
+                    .css('left', idWidth + 'px');
+            }
+
+            $(window).on('resize', updateAircraftHeader);
+            setTimeout(updateAircraftHeader, 500);
+
+        });
             $(document).ready(function() {
 
                 $('#airlineID').select2({
