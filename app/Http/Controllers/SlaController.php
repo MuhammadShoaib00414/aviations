@@ -1231,46 +1231,31 @@ class SlaController extends Controller
             //            dd($ass);
             if (!empty($ass)) {
                 $sla = Sla::where('id', $ass->airline_sla_id)->first();
-
+                
                 $type   =   $request->type;
-
+                
                 $existing = AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
-                    ->where('type', '!=', 'Default')
-                    ->get();
+                ->where('type', '!=', 'Default')
+                ->get();
+                // dd($existing);
 
                 foreach ($existing as $entry) {
                     if ($entry->type != $type) {
                         $entry->update(['status' => 'Inactive']);
                     }
                 }
-
-                //                   AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
-                //                    ->where('type', '!=', 'Default')
-                //                    ->update(['status' => 'Inactive']);
-
-
+                
+                // dd($request->all());
 
                 if ($type == "A/C Type") {
-
-                    if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
-
-
-                        //                        if ($request->input('update_service') == 'update') {
-                        //                            $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
-                        //                        }
-
-                        //                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                        //                            $ass->update(['status' => 'Inactive']);
-                        //                        }
-
-
-                        for ($i = 0; $i < count($request->aircraft_type_id); $i++) {
-
-
+                    $previousAircraftSLA = AirlineSlaService::where('airline_sla_id', $request->airline_sla_service_id)
+                        ->where('type', 'A/C Type')
+                        ->first();
+                    if (isset($request->aircraft_type_ids) && count($request->aircraft_type_ids) > 0) {
+                        for ($i = 0; $i < count($request->aircraft_type_ids); $i++) {
                             $parentId = $request->parent_id[$i] ?? null;
                             $aircraftchildData = [];
                             $servicesData = [];
-
                             if (!empty($request->aircraft_child_data)) {
                                 foreach ($request->aircraft_child_data as $child) {
                                     if ($child['parentId'] === $parentId) {

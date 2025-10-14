@@ -669,6 +669,7 @@ class StaffWatchController extends Controller
             ->join('airline_sla_services as srv', 'cfg.airline_sla_service_id', '=', 'srv.id')
             ->where('srv.airline_sla_id', $sla_flight->airline_sla_id)
             ->where('srv.type', '!=', 'Default')
+            ->where('srv.status','Active')
             ->select('cfg.airline_sla_service_id', 'cfg.aircraft_type_id')
             ->get()
             ->groupBy('airline_sla_service_id')
