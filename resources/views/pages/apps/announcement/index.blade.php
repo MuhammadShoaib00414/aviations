@@ -482,6 +482,7 @@
 
             const allAirports = @json($allAirports);
             const AuthEmployeeAirports = @json($airports);
+            let selectedAirports = [];
 
             // Crop Image Work Here
             document.addEventListener('DOMContentLoaded', function() {
@@ -1035,6 +1036,23 @@
                     $("#BtnSubmit").prop("disabled", true);
                     var formData = new FormData(element[0]);
 
+                    if (AnnouncementType != 'add') {
+                        let authAirportIds = @json($airports->pluck('id')->toArray());
+                        const previouslySelectedUnauthorized = allAirports.filter(airport => {
+                            const isAuthorized = authAirportIds.includes(airport.id);
+                            const isSelected = selectedAirports.includes(String(airport.id));
+                            
+
+                            return !isAuthorized && isSelected;
+                        });
+                        // Un authorized airports ko form data mein add karein
+                        previouslySelectedUnauthorized.forEach(airport => {
+                            formData.append('station_id[]', airport.id);
+                        });
+                    }
+
+
+
                     formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
 
@@ -1305,15 +1323,20 @@
                     $('#AnnouncementType').val("edit");
 
                     let airportOptions = '';
-                    let AuthEmployeeAirports = @json($);
+                    selectedAirports = [];
+                    let stationIds = JSON.parse(rowData.station_id);
+                    selectedAirports.push(...stationIds);
+                    let authAirportIds = @json($airports->pluck('id')->toArray()); // Get only IDs
+
                     allAirports.forEach(airport => {
-                        airportOptions += `<option value="${airport.id}" {{ in_array() }}>${airport.iata_code}</option>`;
+                        const isDisabled = !authAirportIds.includes(airport.id);
+                        airportOptions +=
+                            `<option value="${airport.id}" ${isDisabled ? 'disabled' : ''}>${airport.iata_code}</option>`;
                     });
                     $('#station_id').html('<option value="select-all">Select All</option>' + airportOptions);
 
                     let departmentIds = JSON.parse(rowData.department_id);
                     let positionIds = JSON.parse(rowData.position_id);
-                    let stationIds = JSON.parse(rowData.station_id);
 
                     $('#department_id').val(departmentIds).trigger('change');
                     if (rowData.critical_announcement_value == "yes") {
