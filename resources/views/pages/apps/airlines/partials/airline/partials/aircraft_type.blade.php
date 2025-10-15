@@ -2,15 +2,14 @@
     .dataTables_wrapper {
         overflow: visible !important;
     }
-
-    /* Aircraft Type group header (sticks above Name/IATA/ICAO) */
     #kt_table_handling_aircraft_wrapper .dataTables_scrollHead tr:first-child th:nth-of-type(2) {
         position: sticky;
         left: 40px;
-        /* adjust to Id col width */
         z-index: 3;
-        /* above its children */
         background: #fff;
+    }
+    .master-aircraft .select2-container .select2-selection--single {
+        width: 315px !important
     }
 </style>
 <div class="row mt-2">
@@ -159,7 +158,7 @@
 
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="aircraft_type_master_id">Master Aircraft Type</label>
-                            <div class="input-group">
+                            <div class="input-group master-aircraft">
                                 <select class="input rounded h-25px" data-control="select2"
                                     data-close-on-select="true" data-placeholder="Select Master Aircraft Type"
                                     data-allow-clear="true" id="aircraft_type_master_id"
@@ -504,7 +503,7 @@
 
             // Cofig change
 
-            $('#kt_table_handling_aircraft').on('click', '.config-edit.editable', function () {
+            $('#kt_table_handling_aircraft').on('click', '.config-edit.editable', function() {
                 var $this = $(this);
                 var currentValue = $this.data('value');
                 var column = $this.data('column');
@@ -519,13 +518,15 @@
                 $input.focus();
 
                 // Save on blur / enter
-                $input.on('blur keypress', function (e) {
+                $input.on('blur keypress', function(e) {
                     if (e.type === 'blur' || e.which === 13) {
                         var newValue = $input.val();
 
                         if (newValue === '-') {
                             // Do nothing, reset back
-                            $input.replaceWith('<span class="config-edit editable" data-id="'+rowId+'" data-column="'+column+'" data-value="'+currentValue+'">'+ currentValue +'</span>');
+                            $input.replaceWith('<span class="config-edit editable" data-id="' +
+                                rowId + '" data-column="' + column + '" data-value="' +
+                                currentValue + '">' + currentValue + '</span>');
                             return;
                         }
 
@@ -538,13 +539,15 @@
                                 value: newValue,
                                 _token: $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function (response) {
+                            success: function(response) {
                                 if (response.success) {
-                                    $('#flash-message-container').html(response.flasher);
-                                    $('#kt_table_handling_aircraft').DataTable().ajax.reload();
+                                    $('#flash-message-container').html(response
+                                    .flasher);
+                                    $('#kt_table_handling_aircraft').DataTable().ajax
+                                        .reload();
                                 }
                             },
-                            error: function () {
+                            error: function() {
                                 alert('Update failed');
                             }
                         });

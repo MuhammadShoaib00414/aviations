@@ -2849,8 +2849,8 @@ class StaffController extends Controller
         // if (Auth::user()->can('Delete Employee')) {
         $employee = Employee::findOrFail($id);
         $user = User::where('id', '=', $employee->user_id)->first();
-        $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
-        $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
+//        $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
+//        $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
         //        $payslips = PaySlip::where('created_by', $id)->get();
 
         $employee->deleted_at =  now();
@@ -2860,27 +2860,27 @@ class StaffController extends Controller
         //        $employee->delete();
         //        $user->delete();
 
-        foreach ($ContractEmployee as $contractdelete) {
-            $contractdelete->delete();
-        }
+//        foreach ($ContractEmployee as $contractdelete) {
+//            $contractdelete->delete();
+//        }
 
         //        foreach ($payslips as $payslip) {
         //            $payslip->delete();
         //        }
 
-        $dir = storage_path('uploads/document/');
-        foreach ($emp_documents as $emp_document) {
-
-            $emp_document->delete();
-            // \File::delete(storage_path('uploads/document/' . $emp_document->document_value));
-            if (!empty($emp_document->document_value)) {
-
-                $file_path = 'uploads/document/' . $emp_document->document_value;
-                $result = Utility::changeStorageLimit(\Auth::user()->creatorId(), $file_path);
-
-                // unlink($dir . $emp_document->document_value);
-            }
-        }
+//        $dir = storage_path('uploads/document/');
+//        foreach ($emp_documents as $emp_document) {
+//
+//            $emp_document->delete();
+//            // \File::delete(storage_path('uploads/document/' . $emp_document->document_value));
+//            if (!empty($emp_document->document_value)) {
+//
+//                $file_path = 'uploads/document/' . $emp_document->document_value;
+//                $result = Utility::changeStorageLimit(\Auth::user()->creatorId(), $file_path);
+//
+//                // unlink($dir . $emp_document->document_value);
+//            }
+//        }
 
         Flasher::addSuccess('Employee deleted.');
         $response = [
