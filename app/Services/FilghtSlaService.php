@@ -345,6 +345,6 @@ class FilghtSlaService
     
     public function getSelectedAirlineSlaServices($id)
     {
-        return DB::table('airline_sla_services')->where('id', $id)->first();
+        return DB::table('airline_sla_services')->where('id', $id)->where('status','Active')->first();
     }
 }
