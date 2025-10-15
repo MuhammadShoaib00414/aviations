@@ -570,6 +570,7 @@
                 type: "POST",
                 data: {
                     airline_id: selectedAirlines,
+                    employee_id: {{ $employee->id }},
                     _token: "{{ csrf_token() }}"
                 },
                 dataType: 'json',
@@ -705,6 +706,7 @@
                 type: "POST",
                 data: {
                     airport_id: selectedAirports,
+                    employee_id: {{ $employee->id }},
                     _token: "{{ csrf_token() }}"
                 },
                 dataType: 'json',

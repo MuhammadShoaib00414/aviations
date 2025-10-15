@@ -723,25 +723,24 @@ class SlaController extends Controller
 
                 // Check Type
                 if ($airlineSlaService->type === 'A/C Type' || $airlineSlaService->type === 'Body Type' || $airlineSlaService->type === 'Booked Load') {
-                    $airlineSlaService->delete();
+                    $airlineSlaService->update(['status' => 'Inactive']);
                 } else {
                     $sla->is_deleted = true;
                     // Soft delete related Staff AirlineSla
-                    if($sla){
+                    if ($sla) {
                         StaffAirlineSla::where('service_id', $sla->service_id)->where('airport_id', $sla->airport_id)
                             ->update(['deleted_at' => now()]);
                     }
 
                     $sla->save();
-
                 }
 
 
 
-//                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
-//                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
-////                    $sla->delete();
-//                }
+                //                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+                //                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
+                ////                    $sla->delete();
+                //                }
 
             } catch (\Exception $e) {
                 Flasher::addError('Failed to delete AirlineSlaService');
@@ -1237,6 +1236,7 @@ class SlaController extends Controller
                 $existing = AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
                     ->where('type', '!=', 'Default')
                     ->get();
+                // dd($existing);
 
                 foreach ($existing as $entry) {
                     if ($entry->type != $type) {
@@ -1244,33 +1244,21 @@ class SlaController extends Controller
                     }
                 }
 
-                //                   AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
-                //                    ->where('type', '!=', 'Default')
-                //                    ->update(['status' => 'Inactive']);
-
-
+                // dd($request->all());
 
                 if ($type == "A/C Type") {
+                    $previousAircraftSLAs = AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
+                        ->where('type', 'A/C Type')
+                        ->get();
+                    foreach ($previousAircraftSLAs as $entry) {
+                        $entry->update(['status' => 'Inactive']);
+                    }
 
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
-
-
-                        //                        if ($request->input('update_service') == 'update') {
-                        //                            $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
-                        //                        }
-
-                        //                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                        //                            $ass->update(['status' => 'Inactive']);
-                        //                        }
-
-
                         for ($i = 0; $i < count($request->aircraft_type_id); $i++) {
-
-
                             $parentId = $request->parent_id[$i] ?? null;
                             $aircraftchildData = [];
                             $servicesData = [];
-
                             if (!empty($request->aircraft_child_data)) {
                                 foreach ($request->aircraft_child_data as $child) {
                                     if ($child['parentId'] === $parentId) {
@@ -1627,6 +1615,7 @@ class SlaController extends Controller
             }
         } catch (\Exception $e) {
             DB::rollback();
+            dd($e);
             Flasher::addError('Error occurred while adding config');
             return response()->json([
                 'flasher' => Flasher::render(),

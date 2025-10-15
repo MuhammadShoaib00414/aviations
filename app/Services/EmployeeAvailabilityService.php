@@ -518,7 +518,7 @@ class EmployeeAvailabilityService
                                     data-location='{$airport_name}' data-department_id='{$department_id}'
                                     data-name='{$employee_name}' data-leave='OFF DAY'
                                     data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}'
-                                    data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                    data-rmks='-' data-airline='' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
                                         {$airport} - {$department}
                                         <span class='staff_watch_box_center_100'>OFF DAY</span>

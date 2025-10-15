@@ -209,12 +209,12 @@
         </td>
         <td style="padding: 3px 8px!important;" class="text-nowrap">
 
-            {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
+            {{ \Carbon\Carbon::parse($roster->time_in)->format('Y-m-d H:i') }}
 
         </td>
         <td style="padding: 3px 8px!important;" class="text-nowrap">
 
-            {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
+            {{ \Carbon\Carbon::parse($roster->time_out)->format('Y-m-d H:i') }}
         </td>
         <td style="padding: 3px 8px!important;">
             {{ $diffInHoursAndMinutes }}</td>

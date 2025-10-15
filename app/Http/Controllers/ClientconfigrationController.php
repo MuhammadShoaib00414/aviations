@@ -19,55 +19,57 @@ class ClientconfigrationController extends Controller
         return view('pages.apps.settings.companysettings', compact('logos'));
     }
 
+
+
     public function store(Request $request)
     {
-        // Validate the request
         $request->validate([
-            'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // 2MB max
+            'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'name' => 'required|string|max:255',
         ]);
 
-        // Check if a record already exists
         $existingRecord = ClientConfiguration::first();
+        $publicPath = $existingRecord ? $existingRecord->logo_path : null; // Default old path
 
-        // Handle file upload
         if ($request->hasFile('logo')) {
             $file = $request->file('logo');
-            $filename = time() . '_' . $file->getClientOriginalName(); // Unique filename
-            $file->move(public_path('attachments'), $filename); // Save in public/attachments
-            $publicPath = 'attachments/' . $filename; // Relative path for the database
 
-            // Delete the old image file if it exists
-            if ($existingRecord && file_exists(public_path($existingRecord->logo_path))) {
+            // Ensure directory exists
+            $directory = public_path('attachments');
+            if (!file_exists($directory)) {
+                mkdir($directory, 0777, true);
+            }
+
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move($directory, $filename);
+
+            $publicPath = 'attachments/' . $filename;
+
+            // Delete old image if exists
+            if ($existingRecord && $existingRecord->logo_path && file_exists(public_path($existingRecord->logo_path))) {
                 unlink(public_path($existingRecord->logo_path));
             }
         }
 
-        // Update or create the record
         if ($existingRecord) {
-            // Update the existing record
             $existingRecord->update([
                 'name' => $request->input('name'),
                 'logo_path' => $publicPath,
             ]);
         } else {
-            // Create a new record if none exists
             ClientConfiguration::create([
                 'name' => $request->input('name'),
                 'logo_path' => $publicPath,
             ]);
         }
 
-        // Set a flash message for the next request
-        session()->flash('success', 'Image saved');
-
-        // Return a JSON response
         return response()->json([
             'success' => true,
-            'message' => 'Image saved',
-            'imagePath' => asset($publicPath), // Full public URL
+            'message' => 'Image saved successfully!',
+            'imagePath' => asset($publicPath),
         ]);
     }
+
 
     public function updateAllClientConfig(Request $request)
     {
@@ -141,7 +143,7 @@ class ClientconfigrationController extends Controller
         $setting->weekend_days  = $request->weekend_days;
         $setting->save();
 
-        
+
 
         Flasher::addSuccess("Company Setting updated");
 
