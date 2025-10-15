@@ -1760,18 +1760,18 @@ class StaffController extends Controller
 
 
         // $employee->airports()->attach($request['airports_id']);
-        $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-        foreach ($daysOfWeek as $day) {
+        // $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+        // foreach ($daysOfWeek as $day) {
 
-            // Create a new EmployeeNotAvailability instance for each day
-            $availability = new EmployeeNotAvailability([
-                'employee_id' => $employee->id,
-                'days' => $day,
-            ]);
+        //     // Create a new EmployeeNotAvailability instance for each day
+        //     $availability = new EmployeeNotAvailability([
+        //         'employee_id' => $employee->id,
+        //         'days' => $day,
+        //     ]);
 
-            // Save the EmployeeNotAvailability instance
-            $availability->save();
-        }
+        //     // Save the EmployeeNotAvailability instance
+        //     $availability->save();
+        // }
 
         if ($request->hasFile('document')) {
             foreach ($request->document as $key => $document) {
