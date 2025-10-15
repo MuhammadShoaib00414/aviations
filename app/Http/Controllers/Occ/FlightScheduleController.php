@@ -652,7 +652,11 @@ class FlightScheduleController extends Controller
 
         // Group rows by airline code extracted from flt_no (IATA or ICAO)
         $groups = $rows->groupBy(function ($row) {
-            $flt_no = trim($row['flt_no']);
+            if (isset($row['airline'])) {
+                $flt_no = trim($row['airline']).trim($row['flt_no']);
+            } else {
+                $flt_no = trim($row['flt_no']);
+            }
             $clean_flt_no = str_replace(['-', ' '], '', $flt_no);
             $first_three = substr($clean_flt_no, 0, 3);
             $first_three = trim($first_three);
@@ -662,6 +666,7 @@ class FlightScheduleController extends Controller
                 return $first_three;
             }
         });
+
 
         $anySuccess = false;
         $errors = [];
@@ -730,7 +735,12 @@ class FlightScheduleController extends Controller
                     // --- SKIP NOT HANDLING ---
 
                     // --- FLIGHT NUMBER / FLIGHT INFO ---
-                        $flt_no = trim($row['flt_no']);
+                        if (isset($row['airline'])) {
+                            $flt_no = trim($row['airline']).trim($row['flt_no']);
+                        } else {
+                            $flt_no = trim($row['flt_no']);
+                        }
+                        
                         // remove the airline code prefix from flt_no (original logic)
                         $clean_flt_no = str_replace(['-', ' '], '', $flt_no);
                         $fn = $this->extractFlightNumberAfterPrefix($clean_flt_no, $n_airline_code);
