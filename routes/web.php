@@ -135,10 +135,9 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
 
-
-
-
-
+Route::get('/check-database', function () {
+   dd( env('DB_DATABASE'));
+});
 Route::get('/download-log/{filename}', function ($filename) {
     if (!preg_match('/^laravel-\d{4}-\d{2}-\d{2}\.log$/', $filename)) {
         abort(404, 'Invalid filename');
