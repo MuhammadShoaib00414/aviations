@@ -39,6 +39,10 @@
             .dataTables_scrollBody tr:nth-child(odd) td {
                 background-color: inherit !important;
             }
+
+            .master-aircraft .select2-container .select2-selection--single {
+                width: 315px !important
+            }
         </style>
     @endpush
     @section('title')
@@ -178,7 +182,7 @@
 
                             <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-200px" for="aircraft_type_master_id">Master Aircraft Type</label>
-                                <div class="input-group">
+                                <div class="input-group master-aircraft">
                                     <select class="input rounded h-25px" data-control="select2"
                                         data-close-on-select="true" data-placeholder="Select Master Aircraft Type"
                                         data-allow-clear="true" id="aircraft_type_master_id"
@@ -713,7 +717,7 @@
                                 success: function(response) {
                                     if (response.success) {
                                         $('#flash-message-container').html(response
-                                        .flasher);
+                                            .flasher);
                                         $('#aircraftTypeTable').DataTable().ajax.reload();
                                     }
 

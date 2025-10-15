@@ -50,7 +50,7 @@ class FilghtSlaService
         $turn_paired = $turn_paired->where('airline_sla_services.turnaround_service', 1)
             ->where('airline_sla_services.turn_staff_req', '>', 0)
             ->where('airline_sla_services.status', 'Active')
-            ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+            ->whereBetween('flights.handling_flight_datetime', [$startDate, $endDate])
             ->first();
         return $turn_paired;
     }
@@ -132,7 +132,7 @@ class FilghtSlaService
         $departure_flights = $departure_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.dep_staff_req', '>', 0)
-            ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+            ->whereBetween('flights.handling_flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')
@@ -210,7 +210,7 @@ class FilghtSlaService
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.arrival_airport_id', $airportId_id)
             ->where('airline_sla_services.arr_staff_req', '>', 0)
-            ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+            ->whereBetween('flights.handling_flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')
@@ -290,7 +290,7 @@ class FilghtSlaService
         $turnaround_flights = $turnaround_flights->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.turn_staff_req', '>', 0)
-            ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+            ->whereBetween('flights.handling_flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')

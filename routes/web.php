@@ -135,10 +135,9 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
 
-
-
-
-
+Route::get('/check-database', function () {
+   dd( env('DB_DATABASE'));
+});
 Route::get('/download-log/{filename}', function ($filename) {
     if (!preg_match('/^laravel-\d{4}-\d{2}-\d{2}\.log$/', $filename)) {
         abort(404, 'Invalid filename');
@@ -1413,6 +1412,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
             Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
             Route::get('/flight-info-handling', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
+            Route::get('/scrape-seatmap', [AircraftCargoPositionController::class, 'scrape']);
             Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
             Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');
