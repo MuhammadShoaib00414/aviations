@@ -130,8 +130,9 @@ class EmailNotificationFhrController extends Controller
 
 
         $handling_airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
+        $edit_handling_airports = Airport::where('handling_airport', 1)->get();
         $airlines = Airline::whereIn('id', $AuthEmployeeAirlineIds)->orderBy('name', 'asc')->get();
-        return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports'));
+        return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports','edit_handling_airports','AuthEmployeeAirportIds'));
     }
 
     /**
