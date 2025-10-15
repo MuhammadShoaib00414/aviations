@@ -375,6 +375,8 @@
                         data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}" class="airline-option"
+                                data-icao="{{ empty($airline->icao) ? '' : $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"
                                 data-full-name="{{ $airline->full_name }}">
                                 <span>{{ $airline->full_name }}</span>
                             </option>
@@ -849,9 +851,18 @@
                 if (!option.id) {
                     return option.text;
                 }
-                var $option = $(
-                    '<div class="airline-option">' + option.text + '</div>'
-                );
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                }
                 return $option;
             }
 

@@ -171,7 +171,7 @@ class PositionController extends Controller
         $position->type = $request->input('type');
         $position->cross_reporting = $request->input('cross_reporting');
         $position->is_head = $request->has('is_head');
-        $position->role_id = $request->has('role_id');
+        $position->role_id = $request->input('role_id');
         $position->save();
 
         // Save User Activity Here

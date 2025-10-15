@@ -24,9 +24,9 @@
             display: none;
         }
 
-      .link[stroke="#E27396"][stroke-width="5"]:nth-of-type(1) {
-outline: 2px solid red;
-}
+        .link[stroke="#E27396"][stroke-width="5"]:nth-of-type(1) {
+            outline: 2px solid red;
+        }
     </style>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -116,9 +116,13 @@ outline: 2px solid red;
                 console.log('filtering chart', e.srcElement.value);
             }
 
-            function redirectToProfile(employeeId) {
+            function redirectToProfile(employeeId, isMerged) {
                 // Check if it's the virtual root node
                 if (employeeId === 'ORG_CHART_ROOT') {
+                    return;
+                }
+
+                if (isMerged == 'true') {
                     return;
                 }
                 // Redirect to employee profile
@@ -209,7 +213,7 @@ outline: 2px solid red;
                     -imageDiffVert - 37
                     }px;">  ${d.data.image ? `<img src="${d.data.image}" style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;" />` : '<div style="margin-left:${20}px;border-radius:100px;width:40px;height:40px;"></div>'} </div>
 
-                    <div class="text-dark ms-3 mt-2 fs-7 fw-bold" style="cursor: pointer; color: #007bff;" onclick="redirectToProfile('${d.data.encrypt_id}')"> ${
+                    <div class="text-dark ms-3 mt-2 fs-7 fw-bold" style="cursor: pointer; color: #007bff;"  onclick="redirectToProfile('${d.data.encrypt_id}', '${d.data.isMerged ? d.data.isMerged : false}')"> ${
                         d.data.name
                         } </div>
                         <div class="text-dark ms-3 mt-2 fs-8"> ${

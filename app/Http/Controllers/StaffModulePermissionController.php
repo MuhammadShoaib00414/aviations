@@ -21,10 +21,17 @@ use App\Models\HRM\Service;
 use App\Models\HRM\Airline;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\StaffAirport;
+use App\Services\EmployeePermissionService;
 
 class StaffModulePermissionController extends Controller
 {
 
+    private EmployeePermissionService $employeePermissionService;
+
+     public function __construct()
+    {
+        $this->employeePermissionService =  new EmployeePermissionService();
+    }
 
     public function index($id)
     {
@@ -373,12 +380,14 @@ class StaffModulePermissionController extends Controller
     {
 
         $airlineIds = $request->input('airline_id');
+        $employeeId = $request->input('employee_id');
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($employeeId);
 
         $slaData = Sla::whereIn('airline_id', $airlineIds)->get();
 
         $uniqueAirports = collect($slaData)->unique('airport_id');
 
-        $airports = Airport::whereIn('id', $uniqueAirports->pluck('airport_id'))->get(['id', 'icao_code', 'iata_code']);
+        $airports = Airport::whereIn('id',$AuthEmployeeAirportIds)->whereIn('id', $uniqueAirports->pluck('airport_id'))->get(['id', 'icao_code', 'iata_code']);
         //    dd($airports);
         return response()->json(['airports' => $airports]);
     }
@@ -400,6 +409,8 @@ class StaffModulePermissionController extends Controller
     public function getAirlinesByAirports(Request $request)
     {
         $airportIds = $request->input('airport_id');
+        $employeeId = $request->input('employee_id');
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($employeeId);
 
         if (!$airportIds || !is_array($airportIds)) {
             return response()->json(['airlines' => []]); // Return an empty array if input is invalid
@@ -409,7 +420,7 @@ class StaffModulePermissionController extends Controller
             ->distinct()
             ->pluck('airline_id');
 
-        $airlines = Airline::whereIn('id', $uniqueAirlineIds)
+        $airlines = Airline::whereIn('id',$AuthEmployeeAirlineIds)->whereIn('id', $uniqueAirlineIds)
             ->get(['id', 'icao', 'iata', 'name']);
 
         return response()->json(['airlines' => $airlines]);

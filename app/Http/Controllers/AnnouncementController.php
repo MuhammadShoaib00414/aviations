@@ -132,6 +132,7 @@ class AnnouncementController extends Controller
         $departments = Department::orderBy('name', "ASC")->get();
         $positions = Position::orderBy('name', 'ASC')->get();
         $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('name', "ASC")->get();
+        $allAirports = Airport::where('handling_airport', 1)->orderBy('name', "ASC")->get();
 
         // Save User Visit Activity Here
 
@@ -144,7 +145,7 @@ class AnnouncementController extends Controller
             'path' => $request->path(),
         ]);
 
-        return view('pages.apps.announcement.index', compact('departments', 'airports', 'positions'));
+        return view('pages.apps.announcement.index', compact('departments', 'airports', 'positions','allAirports'));
     }
 
 
