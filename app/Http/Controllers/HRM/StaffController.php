@@ -1760,18 +1760,18 @@ class StaffController extends Controller
 
 
         // $employee->airports()->attach($request['airports_id']);
-        $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-        foreach ($daysOfWeek as $day) {
+        // $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+        // foreach ($daysOfWeek as $day) {
 
-            // Create a new EmployeeNotAvailability instance for each day
-            $availability = new EmployeeNotAvailability([
-                'employee_id' => $employee->id,
-                'days' => $day,
-            ]);
+        //     // Create a new EmployeeNotAvailability instance for each day
+        //     $availability = new EmployeeNotAvailability([
+        //         'employee_id' => $employee->id,
+        //         'days' => $day,
+        //     ]);
 
-            // Save the EmployeeNotAvailability instance
-            $availability->save();
-        }
+        //     // Save the EmployeeNotAvailability instance
+        //     $availability->save();
+        // }
 
         if ($request->hasFile('document')) {
             foreach ($request->document as $key => $document) {
@@ -3536,9 +3536,7 @@ class StaffController extends Controller
     public function profiles($id)
     {
 
-        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
-        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
-        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($authEmployeeId);
+      
 
 
         $id = Crypt::decrypt($id);
@@ -3550,6 +3548,10 @@ class StaffController extends Controller
         //        $employee = Employee::find($id);
         $shift = Shift::get();
         $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id', 'gender')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
+
+        $AuthEmployeeAirportIds = $this->employeePermissionService->GetEmployeeAirport($employee->id);
+        $AuthEmployeeAirlineIds = $this->employeePermissionService->GetEmployeeAirline($employee->id);
+
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);

@@ -134,7 +134,7 @@
 
                         {{ $flight?->flight_info ?? 'N/A' }} ( {{ $departure_airport?->iata_code ?? 'N/A' }}
                         -
-                        {{ $arrival_airport?->iata_code ?? 'N/A' }}) PTD | {{ \Carbon\Carbon::parse($flight?->flight_datetime)->format('d-M-Y H:i') }}
+                        {{ $arrival_airport?->iata_code ?? 'N/A' }}) PTD | {{ \Carbon\Carbon::parse($flight?->flight_datetime)->format('Y-m-d H:i') }}
                     </td>
                 </tr>
 
