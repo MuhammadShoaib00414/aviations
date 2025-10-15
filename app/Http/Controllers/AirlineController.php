@@ -3661,19 +3661,58 @@ class AirlineController extends Controller
     public function AirlineDetail(Request $request, $id)
     {
         $airline = Airline::findOrFail($id);
+        $airline_id = $airline->id;
+
         $airports = Airport::where('handling_airport', 1)
+            ->whereIn('id', function ($q) use ($airline_id) {
+                $q->select('airport_id')
+                    ->from('airline_sla')
+                    ->where('airline_id', $airline_id);
+            })
             ->select('id', 'iata_code as code', 'name')
-            ->get();
+            ->get();;
 
         // Fetch first airport SLA for default tab
         $firstAirport = $airports->first();
-        $slaRecords = collect();
+        $sla = collect();
 
         if ($firstAirport) {
-            $slaRecords = Sla::where('airline_id', $airline->id)
-                ->where('airport_id', $firstAirport->id)
-                ->where('is_deleted', 0)
-                ->with(['services:id,name,abbr,color', 'airlineSlaServices'])
+            $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+                ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
+                ->select(
+                    'airline.name as airline_name',
+                    'airline.picture as airline_picture',
+                    'airline.iata as airline_iata',
+                    'airline.icao as airline_icao',
+                    'airline_sla_services.turn_report_type',
+                    'airline_sla_services.turn_release_type',
+                    'airline_sla_services.turn_release_time',
+                    'airline_sla_services.turn_report_time',
+                    'airline_sla_services.turn_staff_req',
+                    'airline_sla_services.arr_staff_req',
+                    'airline_sla_services.dep_staff_req',
+                    'airline_sla_services.abbr',
+                    'airline_sla_services.id AS service_id',
+                    'airline_sla_services.departure_service',
+                    'airline_sla_services.arrival_service',
+                    'airline_sla_services.turnaround_service',
+                    'airline_sla_services.dep_release_time',
+                    'airline_sla_services.dep_report_time',
+                    'airline_sla_services.arr_report_time',
+                    'airline_sla_services.arr_release_time',
+                    'airline_sla_services.arr_report_type',
+                    'airline_sla_services.arr_release_type',
+                    'airline_sla_services.dep_report_type',
+                    'airline_sla_services.dep_release_type'
+                )
+                ->where('airline_sla.airport_id', $firstAirport->id)
+                ->where('airline_sla.airline_id', $airline_id)
+                ->where('airline_sla_services.status', 'Active')
+                ->where(function ($query) {
+                    $query->where('airline_sla_services.turn_staff_req', '>', 0)
+                        ->orWhere('airline_sla_services.dep_staff_req', '>', 0)
+                        ->orWhere('airline_sla_services.arr_staff_req', '>', 0);
+                })
                 ->get();
         }
         $default_map = ClientConfiguration::first();
@@ -3772,7 +3811,7 @@ class AirlineController extends Controller
             ])
             ->where('airline_id', $id)
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
-            ->where('status', '<>', 'Removed')
+           ->whereNotIn('status', ['Cancelled', 'Removed'])
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
@@ -3915,6 +3954,7 @@ class AirlineController extends Controller
 
         $allFlights = Flight::with(['departureAirport', 'arrivalAirport'])
             ->where('airline_id', $airline->id) // 🔑 Only flights for this airline
+             ->whereNotIn('status', ['Cancelled', 'Removed'])
             ->get();
 
         $handlingAirportsWithDestinations = $allFlights
@@ -3978,24 +4018,47 @@ class AirlineController extends Controller
 
         return view(
             'pages.apps.airlines.partials.airline.airline_detail',
-            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts', 'handlingAirportsWithDestinations', 'allMapAirports', 'airports', 'slaRecords')
+            compact('airline', 'aircraft_types', 'flights', 'country_name', 'limitedFlights', 'aircraft_regs', 'limitedAircrafts', 'handlingAirportsWithDestinations', 'allMapAirports', 'airports', 'sla')
         );
     }
-public function fetchSLAByAirport(Request $request)
-{
-    $airlineId = $request->airline_id;
-    $airportId = $request->airport_id;
+    public function fetchSLAByAirport(Request $request)
+    {
+        $validated = $request->validate([
+            'airline_id' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
 
-    // Fetch SLA data for given airline + airport
-    $slaRecords = Sla::where('airline_id', $airlineId)
-        ->where('airport_id', $airportId)
-        ->get();
+        $airline_id    = $validated['airline_id'];
+        $airport_id   = $validated['airport_id'];
+        $airport_name = $request->airport_name;
+        $airport_name = preg_replace('/\s+/', ' ', $airport_name);
 
-    // Return rendered partial
-    $html = view('pages.apps.airlines.partials.airline.sla-block', compact('slaRecords'))->render();
+        // remove spaces around |
+        $airport_name = preg_replace('/\s*\|\s*/', ' | ', $airport_name);
 
-    return response()->json(['html' => $html]);
-}
+        // trim leading/trailing spaces
+        $airport_name = trim($airport_name);
+
+        $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
+            ->select('airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla.airline_id', $airline_id)
+            ->where('airline_sla_services.status', 'Active')
+            ->where(function ($query) {
+                $query->where('airline_sla_services.turn_staff_req', '>', 0)
+                    ->orWhere('airline_sla_services.dep_staff_req', '>', 0)
+                    ->orWhere('airline_sla_services.arr_staff_req', '>', 0);
+            });
+        $sla = $sla->get();
+
+        // Return rendered partial
+        $html = view('pages.apps.airlines.partials.airline.sla-block', compact('sla', 'airport_name'))->render();
+
+        return response()->json(['html' => $html]);
+
+        // return response()->json(['html' => $html]);
+    }
 
 
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)

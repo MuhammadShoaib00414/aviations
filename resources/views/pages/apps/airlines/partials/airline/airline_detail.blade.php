@@ -133,6 +133,40 @@
             width: 16px;
             height: 16px;
         }
+
+        .equal-height.ready {
+            visibility: visible;
+            transition: none;
+            /* prevents flicker */
+        }
+
+        .equal-height {
+            visibility: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .equal-height>[class*="col-"] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .equal-height .content-box {
+            flex-grow: 1;
+            min-height: 250px;
+        }
+
+        .equal-height.row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        @media (max-width: 991px) {
+            .equal-height {
+                flex-direction: column;
+            }
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -153,8 +187,6 @@
                                     ? asset('storage/airline_img/' . $airline->picture)
                                     : asset('storage/airline_img/no_logo.png');
                             @endphp
-                            {{-- <img src="{{ $image_path }}" alt="{{ $airline->iata }}"
-                                style="width: 100%; max-width: 60px" loading="lazy"> --}}
                             <h1 class="text-title ms-3 me-3 mb-0">
                                 {{ $airline->name }}
 
@@ -195,7 +227,7 @@
         <div class="tab-content">
             <div class="tab-pane fade show active" id="General" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <div class="row mt-3">
-                    <div class="d-none d-lg-block col-lg-8">
+                    <div class="col-12 col-lg-8">
                         <div class="map position-relative w-100">
                             <div
                                 style="position: relative; padding-bottom:423px; height: 0; overflow: hidden;border-radius:1rem;border:1px solid #bfbfbf">
@@ -322,82 +354,83 @@
                         </div>
                     </div>
                 </div>
-                <div class="row mt-4">
+                <div class="row equal-height mt-4">
                     <div class="col-12 col-lg-6">
-                        <div class="d-flex align-items-center mb-2">
-                            <h2 id="fleet" class="text-subtitle-2 flex-fill mb-0 ms-6">Fleet</h2>
-                            <a href="javascript:void(0)" class="view-all-fleet" title="View the entire fleet">
-                                View all
-                            </a>
-                        </div>
-                        <div
-                            class="rounded-4 border border-dark border-opacity-25 h-300px table-responsive text-nowrap">
-                            <table class="table align-middle mb-0 border-0">
-                                <tbody>
-                                    @forelse($limitedAircrafts as $type)
-                                        <tr class="border-bottom border-dark border-opacity-25">
-                                            <td style="width: 90%;padding:0.24rem 1rem" class="border-0">
-                                                <a href="javascript:void(0)"
-                                                    data-target="#type-{{ Str::slug($type->name) }}"
-                                                    class="d-flex align-items-center go-to-type">
-                                                    <span class="d-inline-flex me-2">
-                                                        <svg height="30" viewBox="0 0 40 40" width="30"
-                                                            xmlns="http://www.w3.org/2000/svg">
-                                                            <path
-                                                                d="m61.1399988 66.0817022 1.4520953-1.4520952c.4809672-.4809673 1.8759658-2.0593527 4.6722532-1.4898372l3.8617702.9208055 2.4958038-2.4958039c.3188707-.3193545.8409669-.3193545 1.1598376 0l1.6645144 1.6640306c.3188706.3188706.3188706.8409668 0 1.1598375l-.7591928.7591927 3.6783833.8772572 3.4340287-3.4025771c1.086773-1.0775795 2.3153201-1.841611 3.6846736-2.2906428 1.3374179-.4383866 2.2553202-.4804834 2.9849969.104516.0343548.0275806.067258.06.0948386.0943548.5845155.7301605.5424188 1.6480628.104516 2.9854807-.4495157 1.3693534-1.2135471 2.5979006-2.2906428 3.6846736l-3.403061 3.4336416.8772572 3.6788672.7591927-.7591928c.3188707-.3188706.8414508-.3188706 1.1603214 0l1.6640306 1.6640305c.3188706.3188707.3188706.8414508 0 1.1603214l-2.4958039 2.4958039.9203216 3.8612863c.5699994 2.7967713-1.0088699 4.1917698-1.4898371 4.6727371l-1.4520953 1.4520953-5.9414455-12.1707939s-2.2301589 2.1111269-3.0982226 2.9791905c-.8680636.8680636-3.1006419 1.8599981-3.1006419 1.8599981s1.1501601 4.8101563 1.161773 4.8798336c.134516.8230637-.1088709.9333861-.3759674 1.2256439l-2.2920944 2.3656427-3.8593508-6.4117675-6.4122514-3.8593509 2.3656427-2.2925782c.2927416-.2666127.4030641-.5099995 1.2256439-.3754835.0701612.011129 4.8798336 1.1612891 4.8798336 1.1612891s.9919345-2.2320945 1.860482-3.1001581c.8680636-.8680636 2.9787066-3.0982226 2.9787066-3.0982226z"
-                                                                fill="#d3d3d3" fill-opacity=".571"
-                                                                fill-rule="evenodd" transform="translate(-56 -55)" />
-                                                        </svg>
-                                                    </span>
-                                                    {{ $type->name }}
-                                                </a>
-                                            </td>
-                                            <td class="text-end border-0 px-4 py-1">{{ $type->count ?? 0 }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="2" class="text-center px-4 py-1">No aircraft types found
-                                                for
-                                                this airline.</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-6">
-                        <div class="d-flex align-items-center">
-                            <h2 class="text-subtitle-2 flex-fill mb-0 ms-6">SLA</h2>
-                            <ul class="nav nav-tabs nav-line-tabs ps-5" id="airport-filter" role="tablist"
-                                style="border-bottom: none;">
-                                <div class="d-flex w-50">
-                                    @foreach ($airports as $airport)
-                                        <span role="presentation" class="mr-3 nav-item-inner">
-                                            <a href="javascript:void(0)"
-                                                class="nav-link subNav rounded-0 pt-2 pb-1 px-2 fs-6 my-0 me-0 text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2 {{ $loop->first ? 'active' : '' }}"
-                                                data-airport-id="{{ $airport->id }}"
-                                                data-airline-id="{{ $airline->id }}">
-                                                {{ $airport->code }}
-                                                <span class="underline"></span>
-                                            </a>
-                                        </span>
-                                    @endforeach
-
-                                </div>
-                            </ul>
-                        </div>
-
-                        {{-- SLA Content Container --}}
-                        <div id="sla-content"
-                            class="rounded-4 border border-dark border-opacity-25 h-300px px-5 pb-4">
-                            @include('pages.apps.airlines.partials.airline.sla-block', [
-                                'slaRecords' => \App\Models\Admin\Sla::where('airline_id', $airline->id)->where('airport_id', $airports->first()->id ?? null)->get(),
-                            ])
+                        <div class="">
+                            {{-- Fleet Section --}}
+                            <div class="d-flex align-items-center mb-2">
+                                <h2 id="fleet" class="text-subtitle-2 flex-fill mb-0 ms-6">Fleet</h2>
+                                <a href="javascript:void(0)" class="view-all-fleet"
+                                    title="View the entire fleet">View all</a>
+                            </div>
+                            <div
+                                class="rounded-4 border border-dark border-opacity-25 table-responsive text-nowrap content-box">
+                                <table class="table align-middle mb-0 border-0">
+                                    <tbody>
+                                        @forelse($limitedAircrafts as $type)
+                                            <tr class="border-bottom border-dark border-opacity-25">
+                                                <td style="width: 90%;padding:0.24rem 1rem" class="border-0">
+                                                    <a href="javascript:void(0)"
+                                                        data-target="#type-{{ Str::slug($type->name) }}"
+                                                        class="d-flex align-items-center go-to-type">
+                                                        <span class="d-inline-flex me-2">
+                                                            <svg height="30" viewBox="0 0 40 40" width="30"
+                                                                xmlns="http://www.w3.org/2000/svg">
+                                                                <path
+                                                                    d="m61.1399988 66.0817022 1.4520953-1.4520952c.4809672-.4809673 1.8759658-2.0593527 4.6722532-1.4898372l3.8617702.9208055 2.4958038-2.4958039c.3188707-.3193545.8409669-.3193545 1.1598376 0l1.6645144 1.6640306c.3188706.3188706.3188706.8409668 0 1.1598375l-.7591928.7591927 3.6783833.8772572 3.4340287-3.4025771c1.086773-1.0775795 2.3153201-1.841611 3.6846736-2.2906428 1.3374179-.4383866 2.2553202-.4804834 2.9849969.104516.0343548.0275806.067258.06.0948386.0943548.5845155.7301605.5424188 1.6480628.104516 2.9854807-.4495157 1.3693534-1.2135471 2.5979006-2.2906428 3.6846736l-3.403061 3.4336416.8772572 3.6788672.7591927-.7591928c.3188707-.3188706.8414508-.3188706 1.1603214 0l1.6640306 1.6640305c.3188706.3188707.3188706.8414508 0 1.1603214l-2.4958039 2.4958039.9203216 3.8612863c.5699994 2.7967713-1.0088699 4.1917698-1.4898371 4.6727371l-1.4520953 1.4520953-5.9414455-12.1707939s-2.2301589 2.1111269-3.0982226 2.9791905c-.8680636.8680636-3.1006419 1.8599981-3.1006419 1.8599981s1.1501601 4.8101563 1.161773 4.8798336c.134516.8230637-.1088709.9333861-.3759674 1.2256439l-2.2920944 2.3656427-3.8593508-6.4117675-6.4122514-3.8593509 2.3656427-2.2925782c.2927416-.2666127.4030641-.5099995 1.2256439-.3754835.0701612.011129 4.8798336 1.1612891 4.8798336 1.1612891s.9919345-2.2320945 1.860482-3.1001581c.8680636-.8680636 2.9787066-3.0982226 2.9787066-3.0982226z"
+                                                                    fill="#d3d3d3" fill-opacity=".571"
+                                                                    fill-rule="evenodd"
+                                                                    transform="translate(-56 -55)" />
+                                                            </svg>
+                                                        </span>
+                                                        {{ $type->name }}
+                                                    </a>
+                                                </td>
+                                                <td class="text-end border-0 px-4 py-1">{{ $type->count ?? 0 }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="2" class="text-center px-4 py-1">No aircraft types
+                                                    found
+                                                    for
+                                                    this airline.</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
+                    <div class="col-12 col-lg-6">
+                        <div class="">
+                            {{-- SLA Section --}}
+                            <div class="d-flex align-items-center">
+                                <h2 class="text-subtitle-2 flex-fill mb-0 ms-6">SLA</h2>
+                                <ul class="nav nav-tabs nav-line-tabs ps-5" id="airport-filter" role="tablist"
+                                    style="border-bottom: none;">
+                                    <div class="d-flex w-50">
+                                        @foreach ($airports as $airport)
+                                            <span role="presentation" class="mr-3 nav-item-inner"> <a
+                                                    href="javascript:void(0)"
+                                                    class="nav-link subNav rounded-0 pt-2 pb-1 px-2 fs-6 my-0 me-0 text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2 {{ $loop->first ? 'active' : '' }}"
+                                                    data-airport-id="{{ $airport->id }}"
+                                                    data-airline-id="{{ $airline->id }}"
+                                                    style="margin-top: 0px !important"> {{ $airport->code }} <span
+                                                        class="underline"></span> </a> </span>
+                                        @endforeach
+                                    </div>
+                                </ul>
+                            </div>
+                            <div id="sla-content"
+                                class="rounded-4 border border-dark border-opacity-25 px-5 pb-4 content-box">
+                                @include('pages.apps.airlines.partials.airline.sla-block', ['sla' => $sla])
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="row mt-4">
+
+                <div class="row mt-12">
                     <div class="col">
                         <div class="d-flex align-items-center mb-2">
                             <h2 id="upcoming" class="text-subtitle-2 flex-fill mb-0 ms-6">Today's Flights</h2>
@@ -896,6 +929,35 @@
                         }
                     });
                 });
+
+                function equalizeHeights() {
+                    const boxes = document.querySelectorAll('.equal-height .content-box');
+                    let max = 0;
+
+                    boxes.forEach(b => {
+                        b.style.height = 'auto';
+                        max = Math.max(max, b.offsetHeight);
+                    });
+
+                    boxes.forEach(b => b.style.height = max + 'px');
+                }
+
+                // Delay equalization slightly and show section only after equal heights are set
+                window.addEventListener('load', () => {
+                    requestAnimationFrame(() => {
+                        equalizeHeights();
+                        document.querySelector('.equal-height')?.classList.add('ready');
+                    });
+                });
+
+                window.addEventListener('resize', () => {
+                    clearTimeout(window._resizeTimer);
+                    window._resizeTimer = setTimeout(equalizeHeights, 150);
+                });
+
+                // After AJAX SLA content loads
+                $(document).ajaxComplete(equalizeHeights);
+
                 // Handle "View all fleet" click
                 const fleetViewAll = document.querySelector(".view-all-fleet");
                 if (fleetViewAll) {
