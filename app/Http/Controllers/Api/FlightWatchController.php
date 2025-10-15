@@ -691,7 +691,7 @@ class FlightWatchController extends Controller
             'arrivalAirport:id,icao_code,iata_code',
             'airline:id,name,iata,icao,picture',
             'aircraft:id,name,iata_code,icao_code,airline_id',
-            'aircraft.aircraftType:id,icao'
+            'aircraft.aircraftType:id,icao,iata_name'
         ])
         ->whereHas('flight', function($query) {
             $query->where('status', '!=', 'Removed');
@@ -752,9 +752,15 @@ class FlightWatchController extends Controller
             $aircraft_regisration = $schedule->flight?->aircraft?->name ?? '';
 
             if (!empty($aircraft_regisration)) {
-                $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                $icao_or_iata = $schedule->flight->aircraftType?->icao ?? $schedule->flight->aircraftType?->iata_name;
+                $aircraft_type_icao = $icao_or_iata ? "($icao_or_iata)" : '';
+
+                // $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
             } else {
-                $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? $schedule->flight->aircraftType?->icao : '';
+                $icao_or_iata = $schedule->flight->aircraftType?->icao ?? $schedule->flight->aircraftType?->iata_name;
+                $aircraft_type_icao = $icao_or_iata ? $icao_or_iata : '';
+
+                // $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? $schedule->flight->aircraftType?->icao : '';
             }
 
             $airline = $schedule->airline;
