@@ -73,7 +73,7 @@
         @can('Announcements Create')
             <div class="add-button col text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewAnnouncement">
+                    id="addNewAnnouncementBtn">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Announcement
                 </button>
@@ -480,6 +480,9 @@
                 'txt': 'text.png',
             };
 
+            const allAirports = @json($allAirports);
+            const AuthEmployeeAirports = @json($airports);
+
             // Crop Image Work Here
             document.addEventListener('DOMContentLoaded', function() {
                 // File inputs
@@ -731,7 +734,7 @@
                     }
                 });
 
-                
+
 
                 $('#station_id').select2({
                     dropdownAutoWidth: true,
@@ -739,7 +742,7 @@
                     closeOnSelect: false
                 });
 
-                
+
                 $('#station_id').on('select2:select', function(e) {
                     const selectedValue = e.params.data.id;
                     const $select = $(this);
@@ -885,6 +888,17 @@
 
                     $("#BtnSubmit").prop("disabled", false);
                     DeleteTemFile();
+                });
+
+                $('#addNewAnnouncementBtn').on('click', function() {
+                    let airportOptions = '';
+                    AuthEmployeeAirports.forEach(airport => {
+                        airportOptions += `<option value="${airport.id}">${airport.iata_code}</option>`;
+                    });
+                    $('#station_id').html('<option value="select-all">Select All</option>' + airportOptions);
+
+
+                    $('#addNewAnnouncement').modal('show');
                 });
                 // Number Selected Position here
 
@@ -1289,12 +1303,19 @@
                     $('#end_date').val(rowData.end_date_input);
                     $('#AnnouncementId').val(rowData.id);
                     $('#AnnouncementType').val("edit");
+
+                    let airportOptions = '';
+                    let AuthEmployeeAirports = @json($);
+                    allAirports.forEach(airport => {
+                        airportOptions += `<option value="${airport.id}" {{ in_array() }}>${airport.iata_code}</option>`;
+                    });
+                    $('#station_id').html('<option value="select-all">Select All</option>' + airportOptions);
+
                     let departmentIds = JSON.parse(rowData.department_id);
                     let positionIds = JSON.parse(rowData.position_id);
                     let stationIds = JSON.parse(rowData.station_id);
 
                     $('#department_id').val(departmentIds).trigger('change');
-                    $('#station_id').val(stationIds).trigger('change');
                     if (rowData.critical_announcement_value == "yes") {
                         $('#critical_announcement').prop('checked', true);
                     }
@@ -1305,6 +1326,7 @@
 
 
                     setTimeout(function() {
+                        $('#station_id').val(stationIds).trigger('change');
                         $('#position_id').val(positionIds).trigger('change');
                     }, 300);
                     NumberSelectedPosition()
