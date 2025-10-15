@@ -50,13 +50,13 @@ class AircraftCargoPositionController extends Controller
         // Process flight-specific data if flight_id is provided
         if ($request->has('flight_id') && $request->input('flight_id')) {
             $flightId = $request->input('flight_id');
-            
+
             // Get flight cargo data
             $flight_data = $this->getFlightCargoData($request);
-            
+
             // Get CPM parsed message
             $cpm_data = $this->getCpmParsedMessage($flightId);
-            
+
             // Get seat map iframe source
             $iframeSrc = $this->getSeatMapIframeSrc($flightId);
         }
@@ -79,11 +79,11 @@ class AircraftCargoPositionController extends Controller
     {
         $previousMonth = Carbon::now()->subMonth()->format('Y-m');
         $currentMonth = Carbon::now()->format('Y-m');
-        
+
         return Flight::query()
-            ->where(function($query) use ($previousMonth, $currentMonth) {
+            ->where(function ($query) use ($previousMonth, $currentMonth) {
                 $query->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$previousMonth])
-                      ->orWhereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth]);
+                    ->orWhereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth]);
             })
             ->whereHas('cpmMessages')
             ->with([
@@ -107,11 +107,11 @@ class AircraftCargoPositionController extends Controller
     private function getFlightCargoData(Request $request)
     {
         $data = $this->getFlightData($request);
-        
+
         if ($data->getStatusCode() === 200) {
             return json_decode($data->getContent(), true);
         }
-        
+
         return ['cpm' => []];
     }
 
@@ -155,21 +155,21 @@ class AircraftCargoPositionController extends Controller
 
             // Get airline URL from seatmaps.com
             $airlineUrl = $this->findAirlineUrl($airlineName);
-            
+
             if (!$airlineUrl) {
                 return null;
             }
 
             // Get aircraft URL from airline page
             $aircraftUrl = $this->findAircraftUrl($airlineUrl, $aircraftName);
-            
+            // dd($aircraftUrl);
             if (!$aircraftUrl) {
                 return null;
             }
 
             // Extract plane ID and construct iframe URL
             return $this->extractSeatMapUrl($aircraftUrl);
-            
+
         } catch (\Exception $e) {
             Log::error("Error fetching seat map: " . $e->getMessage());
             return null;
@@ -185,7 +185,7 @@ class AircraftCargoPositionController extends Controller
     private function findAirlineUrl($airlineName)
     {
         $html = $this->curlGet('https://seatmaps.com/airlines/');
-        
+
         if (!$html) {
             return null;
         }
@@ -194,7 +194,7 @@ class AircraftCargoPositionController extends Controller
         $dom = new \DOMDocument();
         $dom->loadHTML($html);
         libxml_clear_errors();
-        
+
         $xpath = new \DOMXPath($dom);
         $nodes = $xpath->query("//div[contains(@class, 'content-items')]//a");
 
@@ -220,7 +220,7 @@ class AircraftCargoPositionController extends Controller
     private function findAircraftUrl($airlineUrl, $aircraftName)
     {
         $html = $this->curlGet($airlineUrl);
-        
+
         if (!$html) {
             return null;
         }
@@ -229,17 +229,33 @@ class AircraftCargoPositionController extends Controller
         $dom = new \DOMDocument();
         $dom->loadHTML($html);
         libxml_clear_errors();
-        
+
         $xpath = new \DOMXPath($dom);
         $aircraftNodes = $xpath->query("//div[contains(@class, 'tabs-content')]//ul/li/a");
 
         foreach ($aircraftNodes as $aircraftNode) {
+            // $title = trim($aircraftNode->getAttribute('title'));
+
+            // $href = $aircraftNode->getAttribute('href');
+
+            // if (stripos($title, $aircraftName) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+
             $title = trim($aircraftNode->getAttribute('title'));
             $href = $aircraftNode->getAttribute('href');
 
+            // First check for exact match
             if (stripos($title, $aircraftName) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
+
+            // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
+            $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
+            if (stripos($title, $aircraftBase) !== false) {
+                return 'https://seatmaps.com' . $href;
+            }
+
         }
 
         return null;
@@ -254,13 +270,13 @@ class AircraftCargoPositionController extends Controller
     private function extractSeatMapUrl($aircraftUrl)
     {
         $html = $this->curlGet($aircraftUrl);
-        
+
         if (!$html) {
             return null;
         }
 
         $planeId = $this->extractPlaneId($html);
-        
+
         if ($planeId) {
             return "https://seatmaps.com/seatmaps/{$planeId}.html?seatbar=hide&tooltip_on_hover=true";
         }
@@ -269,7 +285,7 @@ class AircraftCargoPositionController extends Controller
     }
 
 
-    
+
 
     /**
      * Get flight data including CPM and LDM information via API
