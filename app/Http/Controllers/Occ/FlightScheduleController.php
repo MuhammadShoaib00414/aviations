@@ -221,7 +221,7 @@ class FlightScheduleController extends Controller
                                         'created_by_id'            =>   $user_id,
                                         'create_type'              =>   'Upload',
                                         'creation_source'          =>   'Upload Schedule',
-                                        'created_by_email'         => 2,
+                                        // 'created_by_email'         => 2,
                                         'created_at'               => now(),
                                         'updated_at'               => now(),
                                     ];
@@ -264,7 +264,7 @@ class FlightScheduleController extends Controller
                                         'updated_by_id'            => $user_id,
                                         'create_type'              => 'Upload',
                                         'creation_source'          => 'Upload Schedule',
-                                        'created_by_email'         => 3,
+                                        // 'created_by_email'         => 3,
                                         'updated_at'               => now(),
                                     ];
 
