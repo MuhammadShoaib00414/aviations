@@ -110,13 +110,14 @@
                     <th rowspan="1" class="text-danger">FLT No</th>
                     <th rowspan="1" class="text-danger">EFF Date</th>
                     <th rowspan="1">End Date</th>
-                    <th rowspan="1" nowrap="nowrap">FREQ (days)</th>
+                    <th rowspan="1" nowrap="nowrap">Days</th>
                     <th rowspan="1" class="text-danger">Origin</th>
-                    <th rowspan="1" class="text-danger" nowrap="nowrap">DEP Time (UTC)</th>
+                    <th rowspan="1" class="text-danger" nowrap="nowrap">DEP Time</th>
                     <th rowspan="1" class="text-danger">DESTN</th>
-                    <th rowspan="1" class="text-danger" nowrap="nowrap">ARR Time (UTC)</th>
+                    <th rowspan="1" class="text-danger" nowrap="nowrap">ARR Time</th>
                     <th rowspan="1">A/C Type </th>
                     <th rowspan="1">A/C REG</th>
+                    <th rowspan="1">SVC Type</th>
                     <th rowspan="1">CFG-F</th>
                     <th rowspan="1">CFG-C</th>
                     <th rowspan="1">CFG-Y</th>
@@ -138,6 +139,7 @@
                     <td>03:00</td>
                     <td>320</td>
                     <td nowrap="nowrap">EC-ABC</td>
+                    <td>J</td>
                     <td>14</td>
                     <td>160</td>
                     <td>14</td>
@@ -157,6 +159,7 @@
                     <td>10:00</td>
                     <td>160</td>
                     <td>EC-FGB</td>
+                    <td>J</td>
                     <td>50</td>
                     <td>130</td>
                     <td>15</td>
@@ -200,13 +203,14 @@
                     <th rowspan="1" class="text-danger">FLT No</th>
                     <th rowspan="1" class="text-danger">EFF Date</th>
                     <th rowspan="1">End Date</th>
-                    <th rowspan="1" nowrap="nowrap">FREQ (days)</th>
+                    <th rowspan="1" nowrap="nowrap">Days</th>
                     <th rowspan="1" class="text-danger">Origin</th>
-                    <th rowspan="1" class="text-danger" nowrap="nowrap">DEP Time (UTC)</th>
+                    <th rowspan="1" class="text-danger" nowrap="nowrap">DEP Time</th>
                     <th rowspan="1" class="text-danger">DESTN</th>
-                    <th rowspan="1" class="text-danger" nowrap="nowrap">ARR Time (UTC)</th>
+                    <th rowspan="1" class="text-danger" nowrap="nowrap">ARR Time</th>
                     <th rowspan="1" nowrap="nowrap">A/C Type </th>
                     <th rowspan="1">A/C REG</th>
+                    <th rowspan="1">SVC Type</th>
                     <th rowspan="1">CFG-F</th>
                     <th rowspan="1">CFG-C</th>
                     <th rowspan="1">CFG-Y</th>
@@ -229,6 +233,7 @@
                     <td>03:00</td>
                     <td>320</td>
                     <td nowrap="nowrap">EC-ABC</td>
+                    <td nowrap="nowrap">J</td>
                     <td>14</td>
                     <td>30</td>
                     <td>02</td>
@@ -249,6 +254,7 @@
                     <td>10:00</td>
                     <td>160</td>
                     <td>EC-FGB</td>
+                    <td>J</td>
                     <td>50</td>
                     <td></td>
                     <td>15</td>
