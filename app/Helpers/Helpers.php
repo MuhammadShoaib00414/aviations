@@ -5986,6 +5986,25 @@ if (!function_exists('getAvailableDateTime')) {
     }
 }
 
+if (!function_exists('fetchHandlingFlightDateTime')) {
+    function fetchHandlingFlightDateTime($flight)
+    {
+        $h_airports = Cache::remember('h_airports', 3600, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+
+        $handling_flight_datetime = null;
+
+        if (in_array($flight->departure_airport_id, $h_airports)) {
+            $handling_flight_datetime = $flight->scheduled_departure_time;
+        } elseif (in_array($flight->arrival_airport_id, $h_airports)) {
+            $handling_flight_datetime = $flight->scheduled_arrival_time;
+        }
+
+        return $handling_flight_datetime;
+    }
+}
+
 if (!function_exists('checkOverlap')) {
     function checkOverlap($flight1, $flight2)
     {

@@ -21,6 +21,12 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         $arrival_datetime   = $flight->scheduled_arrival_time;
         $departure_datetime = $flight->scheduled_departure_time;
 
+        $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
+        if (!empty($handling_flight_datetime)) {
+            $flight->handling_flight_datetime = $handling_flight_datetime;
+        }
+        
+
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
             // $flight->scheduled_arrival_time     = $flight_dates['arrival'];
             // $flight->scheduled_departure_time   = $flight_dates['departure'];
@@ -83,6 +89,8 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             }
 
             $flight->saveQuietly();
+        } else {
+            $flight->saveQuietly();
         }
     }
 
@@ -96,6 +104,11 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         $flight_datetime    = $flight->flight_datetime;
         $arrival_datetime   = $flight->scheduled_arrival_time;
         $departure_datetime = $flight->scheduled_departure_time;
+
+        $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
+        if (!empty($handling_flight_datetime)) {
+            $flight->handling_flight_datetime = $handling_flight_datetime;
+        }
 
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
             $flight->scheduled_arrival_time     = Carbon::parse($flight_dates['arrival'])->toDateTimeString();
@@ -154,6 +167,8 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
                 $flight->scheduled_departure_time = $flightTime->copy()->subMinutes($diffInMinutes)->toDateTimeString();
             }
 
+            $flight->saveQuietly();
+        } else {
             $flight->saveQuietly();
         }
     }

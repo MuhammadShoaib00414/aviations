@@ -133,20 +133,24 @@
             <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
                 <thead>
                     <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Date</th>
-                        <th class="text-center align-middle text-nowrap px-5">Day</th>
-                        <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                        <th class="text-center align-middle text-nowrap px-5">Station</th>
-                        <th class="text-center align-middle text-nowrap px-5">Clock In</th>
-                        <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
-                        <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
-                        <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                        <th class="text-center align-middle text-nowrap px-5">Created At</th>
-                        <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                        <th class="text-center align-middle text-nowrap px-5">Updated At</th>
-                        <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
-                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Date</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Day</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Staff Name</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Station</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Clock In</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Clock Out</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Total Hours</th>
+                        <th class="text-center align-middle text-nowrap px-5" colspan="2">Created</th>
+                        <th class="text-center align-middle text-nowrap px-5" colspan="2">Updated</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Attendance Info</th>
+                        <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
+                    <tr>
+                        <th class="px-3">User</th>
+                        <th class="px-3">Time</th>
+                        <th class="px-3">User</th>
+                        <th class="px-3">Time</th>
+                    </tr>
                     </tr>
                 </thead>
                 <tbody>
