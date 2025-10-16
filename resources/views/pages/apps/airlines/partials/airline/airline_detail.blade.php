@@ -167,6 +167,21 @@
                 flex-direction: column;
             }
         }
+
+        .pane {
+            display: flex;
+            flex-direction: column;
+            height: 425px;
+        }
+
+        .pane>.d-flex.flex-column.h-100 {
+            flex: 1;
+        }
+
+        .pane .flex-grow-1 {
+            flex: 1;
+            min-height: 0;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -259,11 +274,12 @@
                                     <span class="fw-semibold mb-0 d-block order-1">{{ $airline->iata_form }}</span>
                                 </div>
                             </div>
-                            <div class="row mt-3">
-                                <div class="col">
-                                    <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
+                            <div class="d-flex flex-column h-100 justify-content-between">
+                                <hr class="my-3">
+                                <div class="d-flex flex-column justify-content-center py-0">
+                                    <div class="d-flex item align-items-center">
                                         <div
-                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
+                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
                                             <i class="fa-radio fa-solid" style="color: #4b5675 !important"></i>
                                         </div>
                                         <div class="d-flex flex-column">
@@ -273,12 +289,11 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col">
-                                    <div class="d-flex item pt-4 border-dark border-opacity-25 border-top">
+                                <hr class="my-3">
+                                <div class="d-flex flex-column justify-content-center py-0">
+                                    <div class="d-flex item align-items-center">
                                         <div
-                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4">
+                                            class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
                                             <i class="fa-solid fa-plane-up" style="color: #4b5675 !important"></i>
                                         </div>
                                         <div class="d-flex flex-column">
@@ -289,12 +304,9 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row mt-3">
-                                <div class="col">
-                                    <div
-                                        class="d-flex pt-3 item border-dark border-opacity-25 border-top flex-column h-150px justify-content-center">
+                                <hr class="my-3">
+                                <div class="d-flex flex-column justify-content-center py-0">
+                                    <div class="d-flex item flex-column">
                                         <div class="d-flex align-items-center">
                                             <div
                                                 class="d-flex justify-content-center align-items-center p-4 bg-secondary rounded-3 me-4 h-45px">
@@ -322,37 +334,40 @@
                                             </div>
                                             <span class="text-muted mt-3">Online Destinations</span>
                                         </div>
+
                                     </div>
                                 </div>
-                            </div>
-                            {{-- @php
-                                // Manual overrides for Wikipedia links
-                                $wikiOverrides = [
-                                    'AeroItalia SRL' => 'https://en.wikipedia.org/wiki/AeroItalia',
-                                    'GP Aviation' => 'https://de.wikipedia.org/wiki/GP_Aviation',
-                                    'Iberia' => 'https://en.wikipedia.org/wiki/Iberia_(airline)',
-                                    'Hibernian Airlines' => 'https://de.wikipedia.org/wiki/Hibernian_Airlines',
-                                    'Leav Aviation' => 'https://de.wikipedia.org/wiki/Leav_Aviation',
-                                    'SkyUp Airlines Europe' => 'https://en.wikipedia.org/wiki/SkyUp_Airlines',
-                                    'Star East Airlines' => 'https://de.wikipedia.org/wiki/Star_East_Airlines',
-                                ];
-                                $wikiUrl =
-                                    $wikiOverrides[$airline->name] ??
-                                    'https://en.wikipedia.org/wiki/' . str_replace(' ', '_', $airline->name);
-                            @endphp
 
-                            <div class="row">
-                                <div class="col d-flex justify-content-center align-items-center">
-                                    <a href="{{ $wikiUrl }}" target="_blank" title="View on Wikipedia">
-                                        <button
-                                            class="submitButton submitButton-info d-flex justify-content-center align-items-center w-100px">
-                                            Wikipedia
-                                        </button>
-                                    </a>
-                                </div>
-                            </div> --}}
+                            </div>
+
                         </div>
                     </div>
+                    {{-- @php
+                        // Manual overrides for Wikipedia links
+                        $wikiOverrides = [
+                            'AeroItalia SRL' => 'https://en.wikipedia.org/wiki/AeroItalia',
+                            'GP Aviation' => 'https://de.wikipedia.org/wiki/GP_Aviation',
+                            'Iberia' => 'https://en.wikipedia.org/wiki/Iberia_(airline)',
+                            'Hibernian Airlines' => 'https://de.wikipedia.org/wiki/Hibernian_Airlines',
+                            'Leav Aviation' => 'https://de.wikipedia.org/wiki/Leav_Aviation',
+                            'SkyUp Airlines Europe' => 'https://en.wikipedia.org/wiki/SkyUp_Airlines',
+                            'Star East Airlines' => 'https://de.wikipedia.org/wiki/Star_East_Airlines',
+                        ];
+                        $wikiUrl =
+                            $wikiOverrides[$airline->name] ??
+                            'https://en.wikipedia.org/wiki/' . str_replace(' ', '_', $airline->name);
+                    @endphp
+
+                    <div class="row">
+                        <div class="col d-flex justify-content-center align-items-center">
+                            <a href="{{ $wikiUrl }}" target="_blank" title="View on Wikipedia">
+                                <button
+                                    class="submitButton submitButton-info d-flex justify-content-center align-items-center w-100px">
+                                    Wikipedia
+                                </button>
+                            </a>
+                        </div>
+                    </div> --}}
                 </div>
                 <div class="row equal-height mt-4">
                     <div class="col-12 col-lg-6">

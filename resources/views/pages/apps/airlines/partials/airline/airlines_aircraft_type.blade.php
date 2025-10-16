@@ -22,12 +22,19 @@
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                 scope="col">
                                 MVT</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">
+                                IATA</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">
+                                ICAO</th>
+                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
+                                scope="col">
+                                Subfleet</th>
                             <th colspan="4"
                                 class="p-3 border-bottom border-dark border-opacity-25 bg-secondary text-center bg-opacity-75"
                                 scope="col">
                                 Configuration</th>
-                            <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
-                                scope="col">HEX Code</th>
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
                                 scope="col">Flexi Config</th>
                             <th class="p-3 border-bottom border-dark border-opacity-25 bg-secondary bg-opacity-75"
@@ -35,10 +42,19 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($aircraft_regs->where('aircraft_type_id', $type->id) as $ac)
+                        @php
+                            $type_ids = \App\Models\Admin\AircraftType::where('id', $type->id)
+                                ->orWhere('parent', $type->id)
+                                ->pluck('id');
+                        @endphp
+
+                        @forelse($aircraft_regs->whereIn('aircraft_type_id', $type_ids) as $ac)
                             <tr class=" border-bottom border-dark border-opacity-25">
                                 <td class="p-3 border-0">{{ $ac->name }}</td>
-                                <td class="p-3 border-0">{{ $ac->mvy }}</td>
+                                <td class="p-3 border-0">{{ $ac->mvt_name }}</td>
+                                <td class="p-3 border-0">{{ $type->iata_name }}</td>
+                                <td class="p-3 border-0">{{ $type->icao }}</td>
+                                <td class="p-3 border-0">{{ $type->sub_fleet_id }}</td>
                                 @php
                                     $cabins = optional($ac->airline->setting)->cabins ?? collect();
                                 @endphp
@@ -60,6 +76,15 @@
                                     @endif
                                 </td>
 
+
+                                <td class="p-3 border-0">
+                                    @php $premium = $cabins->where('cabin_type', 'Premium economy'); @endphp
+                                    @if ($ac->config_w && $premium->isNotEmpty())
+                                    {{ $premium->pluck('symbol')->implode('/') }} {{ $ac->config_w }}
+                                    @else
+                                    -
+                                    @endif
+                                </td>
                                 <td class="p-3 border-0">
                                     @php $economy = $cabins->where('cabin_type', 'Economy class'); @endphp
                                     @if ($ac->config_y && $economy->isNotEmpty())
@@ -68,17 +93,6 @@
                                         -
                                     @endif
                                 </td>
-
-                                <td class="p-3 border-0">
-                                    @php $premium = $cabins->where('cabin_type', 'Premium economy'); @endphp
-                                    @if ($ac->config_w && $premium->isNotEmpty())
-                                        {{ $premium->pluck('symbol')->implode('/') }} {{ $ac->config_w }}
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-
-                                <td class="p-3 border-0">{{ $ac->hex_code ?? '-' }}</td>
                                 <td class="p-3 border-0">
                                     @if ($ac->flexi_config === 1)
                                         <span class="badge badge-light-success">Yes</span>
