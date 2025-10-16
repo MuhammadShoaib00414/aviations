@@ -24,6 +24,7 @@
 
         $std_show = $std; // 👈 STD always show for departure
 
+
         if (!empty($atd)) {
             $time_label = 'ATD';
             $date_time = $atd;
@@ -126,12 +127,12 @@
                             $gate = $flight_details['flight']['gate'] ?? null;
                             $pos = $flight_details['flight']['pos'] ?? null;
                         @endphp
-                        <a class="rightPanelAirlineNo fweight500 fs-2 w-175px d-inline-flex me-1" target="_blank"
+                        <a class="rightPanelAirlineNo fweight500 fs-3 w-175px d-inline-flex me-1" target="_blank"
                             href="#">{{ $flight_details['flight']['flight_info'] }} |
                             {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
                         <span style="color:#11769e !important"
-                            class="w-125px d-inline-flex me-1 fw-bold fs-5">{!! $flight_details['flight_comm_aircraft'] !!}</span>
-                        <span style="color:#11769e !important" class="w-115px d-inline-flex me-1 fw-bold">
+                            class="w-125px d-inline-flex me-1 fw-bold fs-6">{!! $flight_details['flight_comm_aircraft'] !!}</span>
+                        <span style="color:#11769e !important" class="w-150px d-inline-flex me-1 fw-bold">
                             @if ($gate)
                                 GATE: {{ $gate }}
                             @endif
@@ -158,6 +159,7 @@
                         <div class="badge h-20px lightBlueBtn" style="font-size:12px!important">
                             STD
                         </div>
+
                         <span class="ms-3 w-65px d-inline-flex"> {{ $std_show }}</span>
                     @endif
 
@@ -180,7 +182,7 @@
 
                         {{-- ==== TSAT / TOBT / CTOT ==== --}}
                         @if (!empty($flight_details['flight']['tsat']) || !empty($flight_details['flight']['tobt']) || !empty($flight_details['flight']['ctot']))
-                            <span class="ms-3" style="color:#11769e !important; font-weight:600">
+                            <span class="ms-3" style="color:#079bd6 !important; font-weight:600">
                                 @if (!empty($flight_details['flight']['tsat']))
                                     TSAT {{ $flight_details['flight']['tsat'] }}
                                 @endif
@@ -201,7 +203,7 @@
             <div class="col">
                 <div class="d-flex justify-content-between align-items-center">
                     <span style="color:#11769e !important"
-                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_com_capacity'] !!}</span>
+                        class="ps-5 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_com_capacity'] !!}</span>
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms-data?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
                             class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn mt-2  btn-active-danger btn-active-color-white">I/B
@@ -216,13 +218,13 @@
                 </div>
                 <div class="d-flex justify-content-between align-items-center">
                     <span style="color:#11769e !important"
-                        class="ps-10 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
+                        class="ps-5 d-inline-flex gap-1 h-20px mt-1">{!! $flight_details['flight_comms_actual_pax'] !!}</span>
                     <div class="h-30px"></div>
                 </div>
             </div>
         </div>
 
-        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6 d-block w-100" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
@@ -328,9 +330,12 @@
 
 
         </ul>
-        <a href=""
-            class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white">
-           A/C Limitations</a>
+
+        <button class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-1 text-light deleteBtn my-2 d-block btn-active-danger btn-active-color-white"
+                data-bs-toggle="modal"
+                data-bs-target="#limitationModel">
+            A/C Limitations - OPDEF
+        </button>
     </div>
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
@@ -821,9 +826,8 @@
 
     </div>
 
-    <div class="modal fade" id="attchmentModal" data-bs-backdrop="false" data-bs-keyboard="true"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
+    <div class="modal fade" id="attchmentModal" role="dialog">
+        <div class="modal-dialog" role="document">
             <div class="modal-content bg-light w-75">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -868,7 +872,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="cateringModal" data-bs-backdrop="false" data-bs-keyboard="true" aria-hidden="true">
+    <div class="modal fade" id="cateringModal" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1523,7 +1527,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="viewAttachmentModal">
+    <div class="modal fade" id="viewAttachmentModal" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1540,14 +1544,13 @@
                 </div>
 
                 <div class="modal-body py-4 viewAttachmentBody">
-                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
 
     {{-- Show image pop up     --}}
-    <div class="modal fade" id="viewImageModal">
+    <div class="modal fade" id="viewImageModal" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -1578,8 +1581,46 @@
 
     {{-- Show Staff Pop up model --}}
 
-    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-        aria-labelledby="toddlersLabel" aria-modal="true">
+    {{-- Aircraft Limitation Model--}}
+    <div class="modal fade" id="limitationModel" role="dialog" >
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form id="aclimitForm">
+                    @csrf
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            A/C Limitations - OPDEF
+                        </h5>
+                        <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 mt-4 mb-3">
+                                <label class="w-175px">A/C Limitations</label>
+                                <div class="input-group">
+                                    <textarea name="message" id="message" rows="4" class="form-control rounded"
+                                              placeholder="Type your message here..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-4">
+                        <button type="submit"
+                                class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save <i class="fa-save fa-solid ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light modal-dialog-centered">
                 <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
@@ -1618,6 +1659,28 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 
 <script>
+     $(document).on('show.bs.modal', '.modal', function() {
+                var scrollTop = $(window).scrollTop();
+                $(this).css('top', scrollTop + 50 + 'px');
+            });
+            $(document).on('hidden.bs.modal', function() {
+                if ($('.modal.show').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
+            $(document).ready(function() {
+                $(".modal .modal-content").draggable({
+                    handle: ".modal-header"
+                });
+
+                // Reset modal position when it is opened
+                $('.modal').on('show.bs.modal', function() {
+                    $(this).find('.modal-content').css({
+                        top: '',
+                        left: ''
+                    });
+                });
+            });
     var flight_id;
     $(document).ready(function() {
         flight_id = document.getElementById('c_flight_id').value;
@@ -1757,6 +1820,67 @@
         chat_message.value = '';
 
     }
+
+
+    // Save Aircarft Limitation
+
+    $('#aclimitForm').on('submit', function (e) {
+        e.preventDefault();
+
+        let form = $(this);
+        let flight_id = $('#c_flight_id').val();
+        let message = $('#message').val().trim();
+
+        if (message === '') {
+            return;
+        }
+
+        $.ajax({
+            url: 'limitations/store',
+            type: "POST",
+            data: form.serialize() + '&flight_id=' + flight_id,
+            beforeSend: function() {
+                $('.operatorBtn').prop('disabled', true).text('Saving...');
+            },
+            success: function (response) {
+                if (response.success) {
+                    $('#limitationModel').modal('hide');
+                    form[0].reset();
+
+                    (async () => {
+                        try {
+                            const db = window.db;
+                            const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+                            await addDoc(chatRef, {
+                                message: message,
+                                sender_id: userId,       // make sure userId is set globally
+                                message_type: 'limitation',
+                                created_at: new Date(),
+                                read_by: [userId]
+                            });
+
+                            // playSendMessageBeep(); // Firebase save successful
+                        } catch (error) {
+                            console.error("Firebase Error:", error);
+                            alert("Firebase save failed.");
+                        }
+                    })();
+
+
+                } else {
+                    toastr.error(response.message || 'Failed to save.');
+                }
+            },
+            error: function (xhr) {
+                console.error(xhr.responseText);
+                toastr.error('Something went wrong while saving.');
+            },
+            complete: function() {
+                $('.operatorBtn').prop('disabled', false).html('Save <i class="fa-save fa-solid ms-2"></i>');
+            }
+        });
+    });
 
     // Save TRC data
 
@@ -2872,6 +2996,9 @@
                     case "simple":
                         html = simpleMessageView(msg, lastSenderId, msg_id, flight_id);
                         break;
+                    case "limitation":
+                        html = limitationMessageView(msg, lastSenderId, msg_id, flight_id);
+                        break;
                     case "attachment":
                         html = attachmentMessageView(msg, lastSenderId);
                         break;
@@ -3088,6 +3215,114 @@
             alert('Failed to delete message');
         }
     });
+
+
+    // Aircarft Limitation Message View
+    function limitationMessageView(msg, lastSenderId, msg_id, flight_id) {
+
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
+
+        if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
+
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = msg.message; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>` : '';
+
+            html = `<div class="answer right float-end">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                          <span class="messageFromRight fw-bold">Aircraft Limitation</span>
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
+        } else {
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = msg.message;
+            }
+
+            html = `<div class="answer left text-start float-start">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+        }
+
+        return html;
+    }
+
+
+
 
     // Attahment View
 

@@ -17,6 +17,9 @@
     .country-select.inside {
         width: 100%;
     }
+    .select2cont .select2-container{
+        width: 175px !important
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css">
 
@@ -143,9 +146,9 @@
                 </label>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center select2cont">
             <label class="fs-7 mb-0 ms-2 w-175px">Weekend Days</label>
-            <select autocomplete="off" class="input rounded h-25px" id="weekend_days" name="weekend_days[]"
+            <select autocomplete="off" class="input rounded h-25px w-175px" id="weekend_days" name="weekend_days[]"
                 data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Days"
                 multiple="multiple">
                 <option value="select-all">Select all</option>
@@ -226,7 +229,7 @@
 
     <script>
         $("#country_selector").countrySelect({
-            defaultCountry: "{{ strtolower($logo->country_code) }}"
+            defaultCountry: "{{ strtolower($logo?->country_code) }}"
         });
         $('#client-config-form').on('submit', function(e) {
             e.preventDefault();
@@ -310,78 +313,14 @@
         let CompanySettings = false;
         $('a[href="#Companysettings"]').on('shown.bs.tab', function() {
             if (!CompanySettings) {
-                let weekendDays = @json($dayOffSetting->weekend_days);
+                let weekendDays = @json($dayOffSetting?->weekend_days);
                 CompanySettings = true;
                 console.log(weekendDays)
                 $('#weekend_days').val(weekendDays).trigger('change')
             }
         });
 
-        //         $("#country_selector").countrySelect({
-        //             defaultCountry: "{{ strtolower($logo->country_code) }}"
-        //         });
 
-        //         $('#country_selector').on('change', function() {
-        //             let countryData = $("#country_selector").countrySelect("getSelectedCountryData");
-
-        //             let countryName = countryData.name;
-        //             let countryCode = countryData.iso2.toUpperCase(); // Optional: uppercase like 'GB'
-        //             console.log(countryCode,countryName)
-        //             $.ajax({
-        //                 method: 'POST',
-        //                 data: {
-        //                     _token: '{{ csrf_token() }}',
-        //                     country_name: countryName,
-        //                     country_code: countryCode
-        //                 },
-        //                 success: function(response) {
-        //                     window.location.href = window.location.pathname +
-        //                                     '#Companysettings';
-        //                                 window.location.reload();
-        //                     console.log("Saved to client_configurations:", response);
-        //                 }
-        //             });
-        //         });
-
-        //          // Submit via AJAX
-        //     $('#client-config-form').on('submit', function (e) {
-        //         e.preventDefault();
-
-        //         $.ajax({
-        //             method: 'POST',
-        //             data: {
-        //                 _token: '{{ csrf_token() }}',
-        //                 company_name: $('#company_name').val(),
-        //             },
-        //             success: function (response) {
-        //                 $('#flash-message-container').html(response.flasher);
-        //                 // $('#response-message').text(response.message).css('color', 'green');
-        //             },
-        //             error: function (xhr) {
-        //                 $('#response-message').text('Something went wrong.').css('color', 'red');
-        //             }
-        //         });
-        //     });
-
-        //     $('#Noti_Sound').on('submit', function(e) {
-        //     e.preventDefault();
-
-        //     // Create FormData object
-        //     var formData = new FormData(this);
-
-        //     $.ajax({
-        //         method: 'POST',
-        //         data: formData,
-        //         processData: false,  // Important for file upload
-        //         contentType: false,  // Important for file upload
-        //         success: function(response) {
-        //             $('#flash-message-container').html(response.flasher);
-        //         },
-        //         error: function(xhr) {
-        //             $('#response-message').text('Something went wrong.').css('color', 'red');
-        //         }
-        //     });
-        // });
     </script>
 @endpush
 

@@ -6,7 +6,7 @@
                     <tbody>
                         <tr>
                             <td rowspan="4" class="mt-n2 m-0 p-0">
-                                <div class="d-flex justify-content-start">
+                                <div class="d-flex justify-content-start">`
                                     <div class="h-45px">
                                         <a style="font-size: 1.35rem;font-weight: bold;color: #032E66;margin-top:7px;margin-left:7px"
                                             href="#" id="flight-number">
@@ -261,8 +261,8 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_15" aria-selected="false"
                         tabindex="-1" role="tab" id="oths_tab">OTHS</a>
                 </li>
-                <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
-                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_16" aria-selected="false"
+                <li class="nav-item" role="presentation"  {!! check_msg_available($flight_messages, 'SOD') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" h-airport="{{$handling_airport}}" href="#kt_tab_pane_16" aria-selected="false"
                         role="tab" tabindex="-1" id="sod_tab">SOD</a>
                 </li>
             </ul>

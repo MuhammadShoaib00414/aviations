@@ -5,12 +5,11 @@ namespace App\Console\Commands;
 use Exception;
 use Carbon\Carbon;
 use App\Models\Admin\IMAPMsgs;
-use App\Models\Admin\Messages;
-use App\Models\Loadsheet;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\ProcessLoadsheetMessageJob;
 use Google\Protobuf\Internal\Message;
+
 
 class ProcessLoadsheetMessages extends Command
 {
@@ -33,55 +32,32 @@ class ProcessLoadsheetMessages extends Command
      *
      * @return int
      */
-    // public function handle()
-    // {
-
-    //     $today = Carbon::today();
-    //     $messages = Messages::where('message_type', 'LDS')
-
-    //     ->get();
-
-
-    //     $totalMessages = $messages->count();
-    //    dd($totalMessages);
-    //     $this->info("Found {$totalMessages} LDS messages to process");
-
-    //     $processedCount = 0;
-    //     $skippedCount = 0;
-
-    //     foreach ($messages as $msg) {
-    //         // Check if loadsheet already exists for this message
-    //         $existingLoadsheet = Loadsheet::where('message_id', $msg->id)->first();
-    //         if ($existingLoadsheet) {
-    //             $skippedCount++;
-    //             continue;
-    //         }   
-    //         ProcessLoadsheetMessageJob::dispatch($msg)->onQueue('process-loadsheet-messages');
-    //         $processedCount++;
-    //     }
-    //     return 0; // Success
-    // }
     public function handle()
     {
-        $today = Carbon::today();
 
-        $messages = Messages::where('message_type', 'LDS')->get();
-        $totalMessages = $messages->count();
-        // dd($totalMessages);
-        $this->info("Found {$totalMessages} LDS messages to process");
 
-        $processedCount = 0;
+        Log::info('LdsParseData function started.');
 
-        foreach ($messages as $msg) {
-            // Always dispatch the job, no skipping
-            $this->info("Dispatching job for message: {$msg->id}");
-            ProcessLoadsheetMessageJob::dispatch($msg)->onQueue('process-loadsheet-messages');
-            $processedCount++;
+        // $new_message = IMAPMsgs::where('message_type', 'LDS')
+        //     ->whereMonth('created_at', Carbon::now()->month)
+        //     ->whereYear('created_at', Carbon::now()->year)
+        //     ->get();
+        $new_message = IMAPMsgs::where('message_type', 'LDS')
+        ->whereDate('created_at', Carbon::today())
+        ->get();
+
+
+    //   dd(count($new_message));
+        // dd(count($new_message));
+        $this->info('Fetched LDS messages from IMAPMsgs.' . $new_message->count());
+
+        foreach ($new_message as $key => $message) {
+            $this->info('Processing LDS message.' . $message->id ?? null);
+            ProcessLoadsheetMessageJob::dispatch($message->id)
+                ->onQueue('process-loadsheet-messages');
         }
 
-        $this->info("Dispatched {$processedCount} LDS messages for processing.");
-
-        return 0; // Success
+        Log::info('LdsParseData function completed.');
     }
 
 }

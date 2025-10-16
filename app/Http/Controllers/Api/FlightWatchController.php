@@ -187,10 +187,9 @@ class FlightWatchController extends Controller
             ->pluck('airline_id')
             ->toArray();
 
-
-//       $h_airports = Cache::remember('h_airports', 3600, function() {
-//           return Airport::where('handling_airport', 1)->pluck('id')->toArray();
-//       });
+        // $h_airports = Cache::remember('h_airports', 3600, function() {
+        // return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        // });
 
          $h_airports = $AuthEmployeeAirportIds;
 
@@ -210,7 +209,7 @@ class FlightWatchController extends Controller
                 'arrivalAirport:id,icao_code,iata_code,handling_airport',
                 'airline:id,name,iata,icao,picture',
                 'aircraft:id,name,iata_code,icao_code,airline_id',
-                'aircraft.aircraftType:id,icao'
+                'aircraft.aircraftType:id,icao,iata_name'
             ])
             ->whereHas('flight', function ($q) {
                 $q->where('status', '!=', 'Removed');
@@ -311,7 +310,9 @@ class FlightWatchController extends Controller
             $arrivalAirport = $schedule->arrivalAirport?->iata_code ?? '';
             $flight_info = $schedule->flight_info;
             $aircraft_regisration = $flight->aircraft?->name ?? '';
-            $aircraft_type_icao = $flight->aircraftType?->icao ? '(' . $flight->aircraftType->icao . ')' : '&nbsp;';
+            // $aircraft_type_icao = $flight->aircraftType?->icao ? '(' . $flight->aircraftType->icao . ')' : '&nbsp;';
+            $icao_or_iata = $flight->aircraftType?->icao ?? $flight->aircraftType?->iata_name;
+            $aircraft_type_icao = $icao_or_iata ? "($icao_or_iata)" : '&nbsp;';
 
             // Determine handling airport info
             $isDepartureHandling = $schedule->departureAirport?->handling_airport === 1;
@@ -690,7 +691,7 @@ class FlightWatchController extends Controller
             'arrivalAirport:id,icao_code,iata_code',
             'airline:id,name,iata,icao,picture',
             'aircraft:id,name,iata_code,icao_code,airline_id',
-            'aircraft.aircraftType:id,icao'
+            'aircraft.aircraftType:id,icao,iata_name'
         ])
         ->whereHas('flight', function($query) {
             $query->where('status', '!=', 'Removed');
@@ -751,9 +752,15 @@ class FlightWatchController extends Controller
             $aircraft_regisration = $schedule->flight?->aircraft?->name ?? '';
 
             if (!empty($aircraft_regisration)) {
-                $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                $icao_or_iata = $schedule->flight->aircraftType?->icao ?? $schedule->flight->aircraftType?->iata_name;
+                $aircraft_type_icao = $icao_or_iata ? "($icao_or_iata)" : '';
+
+                // $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
             } else {
-                $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? $schedule->flight->aircraftType?->icao : '';
+                $icao_or_iata = $schedule->flight->aircraftType?->icao ?? $schedule->flight->aircraftType?->iata_name;
+                $aircraft_type_icao = $icao_or_iata ? $icao_or_iata : '';
+
+                // $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? $schedule->flight->aircraftType?->icao : '';
             }
 
             $airline = $schedule->airline;
@@ -1460,11 +1467,14 @@ private function calculateFlightInfo($schedule)
         });
 
         // Determine tab based on handling airports
+        $handling_airport = null;
         $tab = "all";
         if (in_array($flightSchedules->departure_airport_id, $h_airports)) {
             $tab = "departure";
+            $handling_airport = $flightSchedules->departure_airport_id;
         } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
             $tab = "arrival";
+            $handling_airport = $flightSchedules->arrival_airport_id;
         }
 
         // Cache roster services for 1 hour
@@ -1536,7 +1546,7 @@ private function calculateFlightInfo($schedule)
 
         return view('partials.modals.flight_details_popup_data', compact(
             'flight_details', 'flight_messages', 'flight_delays', 'tab',
-            'groupedFlightRosters', 'current_flight_id', 'flights', 'startDate', 'endDate'
+            'groupedFlightRosters', 'current_flight_id', 'flights', 'startDate', 'endDate','handling_airport'
         ));
     }
 
@@ -2029,7 +2039,7 @@ private function calculateFlightInfo($schedule)
 
                             $scheduled_departure_time = $stdParse->format("Y-m-d H:i:s");
                             $scheduled_arrival_time   = $staParse->format("Y-m-d H:i:s");
-                            
+
                             $std_offset     =   null;
                             $sta_offset     =   null;
                             if (!empty($departureAirportTZ)) {
@@ -7216,6 +7226,8 @@ private function calculateFlightInfo($schedule)
         $flightId = $request->get('flightId');
         $tabType = $request->get('tabType');
 
+        $date = $request->date;
+        $airport_id = $request->get('airport_id')??null;
         if (!$flightId || !$tabType) {
             return response()->json(['error' => 'Flight ID and tab type are required'], 400);
         }
@@ -7223,15 +7235,15 @@ private function calculateFlightInfo($schedule)
         // Cache key for this specific tab content
         $cacheKey = "lazy_tab_content_{$flightId}_{$tabType}";
 
-        return Cache::remember($cacheKey, 300, function () use ($flightId, $tabType) {
-            return $this->fetchLazyTabContent($flightId, $tabType);
+        return Cache::remember($cacheKey, 300, function () use ($flightId, $tabType,$date,$airport_id) {
+            return $this->fetchLazyTabContent($flightId, $tabType, $date ,$airport_id);
         });
     }
 
     /**
      * Fetch lazy tab content based on tab type
      */
-    private function fetchLazyTabContent($flightId, $tabType)
+    private function fetchLazyTabContent($flightId, $tabType,$date,$airport_id)
     {
         // Get flight messages for this specific flight
         $flightMessagesCacheKey = "flight_messages_{$flightId}";
@@ -7246,13 +7258,65 @@ private function calculateFlightInfo($schedule)
             $flight_messages = collect($flight_messages);
         }
 
+        $flights = [];
+        $groupedFlightRosters = [];
+        $startDate = null;
+        $endDate = null;
+        if ($tabType == 'sod') {
+
+
+            $flight_id = $flightId;
+            $date = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
+            $startDate = Carbon::parse($date . ' 00:00:00');
+            $endDate = Carbon::parse($date . ' 11:59:59');
+
+            $firstQuery = DB::table('flights')
+                ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+                ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+                ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                ->where('flights.id', $flight_id)
+                ->where('flights.departure_airport_id', $airport_id)
+                ->where('airline_sla.airport_id', $airport_id)
+                ->where('airline_sla_services.dep_staff_req', '>=', 1)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status', '!=', 'Removed')
+                ->whereNull('flights.deleted_at');
+            $secondQuery = DB::table('flights')
+                ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+                ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+                ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                ->where('flights.id', $flight_id)
+                ->where('flights.arrival_airport_id', $airport_id)
+                ->where('airline_sla.airport_id', $airport_id)
+                ->where('airline_sla_services.arr_staff_req', '>=', 1)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status', '!=', 'Removed')
+                ->whereNull('flights.deleted_at');
+            $thirdQuery = DB::table('flights')
+                ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+                ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+                ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                ->where('flights.id', $flight_id)
+                ->where('flights.departure_airport_id', $airport_id)
+                ->where('airline_sla.airport_id', $airport_id)
+                ->where('airline_sla_services.turn_staff_req', '>=', 1)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status', '!=', 'Removed')
+                ->whereNull('flights.deleted_at');
+
+            $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
+
+            // if Roster Data exist
+            $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+        }
+
         // Filter messages based on tab type
         $filteredMessages = $this->filterMessagesByTabType($flight_messages, $tabType);
-
+        $flight_id = $flightId;
         // Render the specific tab content
         $view = view(
             'partials.modals.lazy_tab_content',
-            compact('filteredMessages', 'tabType')
+            compact('filteredMessages', 'tabType','flights','groupedFlightRosters','flight_id','startDate','endDate')
         );
 
         return $view->render();

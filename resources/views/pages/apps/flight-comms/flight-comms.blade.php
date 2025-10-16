@@ -28,6 +28,7 @@
                 border-width: 0 !important;
                 padding: 0 !important;
             }
+
             .gatePost {
                 font-size: 1rem !important;
                 color: #11769e !important;
@@ -63,8 +64,8 @@
             }
 
             /*.tab-pane {
-                                                        animation: slideIn 0.5s ease-in-out;
-                                                    }*/
+                                                            animation: slideIn 0.5s ease-in-out;
+                                                        }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -127,9 +128,11 @@
                 color: #cf9561 !important;
 
             }
-.w-87px{
-    width: 87px;
-}
+
+            .w-87px {
+                width: 87px;
+            }
+
             .chat-body .answer.left .avatar .status {
                 right: 4px;
             }
@@ -205,7 +208,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                        min-width: 315px;*/
+                                                            min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -301,6 +304,7 @@
             .message-text {
                 font-size: 12px !important;
             }
+
             .w-350px {
                 width: 370xp !important;
             }
@@ -887,6 +891,7 @@
                 bottom: 0px;
                 top: 2px;
             }
+
             .sticky {
                 position: -webkit-sticky;
                 position: sticky;
@@ -1101,6 +1106,7 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
+
             .delete-chat-btn {
                 opacity: 0;
                 transition: all 0.3s ease;
@@ -1122,7 +1128,17 @@
                 position: relative;
                 margin-bottom: 10px;
             }
-            .cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}
+
+            .cross-background::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');
+                pointer-events: none
+            }
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src=""></audio>
@@ -1547,8 +1563,6 @@
                 return unreadCount;
             }
             //when new message end
-
-
         </script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1558,7 +1572,6 @@
 
 
         <script>
-
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
 
@@ -1594,16 +1607,15 @@
                 depFlightsTable = $('#allDeparturesFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [
-                        {
+                    columns: [{
                             data: 'timeline_item',
                             name: 'timeline_item',
                             orderable: false,
                             searchable: true
                         },
                         {
-                            data: '_match',   // helper column
-                            visible: false,   // hidden
+                            data: '_match', // helper column
+                            visible: false, // hidden
                             defaultContent: 0 // agar data me na ho to 0 assign ho jaye
                         }
                     ],
@@ -1614,7 +1626,9 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                        var filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
                         var displayMessage = filteredRecords == depTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${depTotalRecords} total Flights)`;
@@ -1626,13 +1640,13 @@
 
 
                 // Custom filter box
-                $('#searchDeparturesFlight').on('input', function () {
+                $('#searchDeparturesFlight').on('input', function() {
                     let val = $(this).val().toLowerCase().trim();
 
                     // split input into words by space
                     let words = val.split(/\s+/).filter(w => w.length > 0);
 
-                    depFlightsTable.rows().every(function () {
+                    depFlightsTable.rows().every(function() {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
 
@@ -1667,16 +1681,15 @@
                 arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [
-                        {
+                    columns: [{
                             data: 'timeline_item',
                             name: 'timeline_item',
                             orderable: false,
                             searchable: true
                         },
                         {
-                            data: '_match',   // helper column
-                            visible: false,   // hidden
+                            data: '_match', // helper column
+                            visible: false, // hidden
                             defaultContent: 0
                         }
                     ],
@@ -1687,7 +1700,9 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                        var filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
                         var displayMessage = filteredRecords == arrTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${arrTotalRecords} total Flights)`;
@@ -1698,13 +1713,13 @@
                 $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
                 // custom search + reorder
-                $('#searchArrivalsFlight').on('input', function () {
+                $('#searchArrivalsFlight').on('input', function() {
                     let val = $(this).val().toLowerCase().trim();
 
                     // split input into words by space
                     let words = val.split(/\s+/).filter(w => w.length > 0);
 
-                    arrFlightsTable.rows().every(function () {
+                    arrFlightsTable.rows().every(function() {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
 
@@ -1738,16 +1753,15 @@
                 allFlightsTable = $('#allFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [
-                        {
+                    columns: [{
                             data: 'timeline_item',
                             name: 'timeline_item',
                             orderable: false,
                             searchable: true
                         },
                         {
-                            data: '_match',   // helper column
-                            visible: false,   // hidden
+                            data: '_match', // helper column
+                            visible: false, // hidden
                             defaultContent: 0
                         }
                     ],
@@ -1758,7 +1772,9 @@
                     drawCallback: function(settings) {
                         var api = this.api();
                         var info = api.page.info();
-                        var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                        var filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
                         var displayMessage = filteredRecords == allTotalRecords ?
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
                             `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${allTotalRecords} total Flights)`;
@@ -1769,13 +1785,13 @@
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
                 // custom search
-                $('#searchAllFlight').on('input', function () {
+                $('#searchAllFlight').on('input', function() {
                     let val = $(this).val().toLowerCase().trim();
 
                     // split input into words by space
                     let words = val.split(/\s+/).filter(w => w.length > 0);
 
-                    allFlightsTable.rows().every(function () {
+                    allFlightsTable.rows().every(function() {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
 
@@ -1810,16 +1826,15 @@
                 my_flightsFlightsTable = $('#myFlightTable').DataTable({
                     processing: true,
                     data: data,
-                    columns: [
-                        {
+                    columns: [{
                             data: 'timeline_item',
                             name: 'timeline_item',
                             orderable: false,
                             searchable: true
                         },
                         {
-                            data: '_match',       // helper column
-                            visible: false,       // hidden
+                            data: '_match', // helper column
+                            visible: false, // hidden
                             defaultContent: 0
                         }
                     ],
@@ -1829,7 +1844,9 @@
                     order: [],
                     drawCallback: function(settings) {
                         const api = this.api();
-                        const filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                        const filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
                         const displayMessage = filteredRecords == my_flightsTotalRecords ?
                             `Showing ${filteredRecords} Flights` :
                             `Showing ${filteredRecords} Flights (Filtered from ${my_flightsTotalRecords} total Flights)`;
@@ -1840,13 +1857,13 @@
                 $('#my-total-flights').text(`Showing ${data.length} Flights`);
 
                 // custom search
-                $('#searchMYFlight').on('input', function () {
+                $('#searchMYFlight').on('input', function() {
                     let val = $(this).val().toLowerCase().trim();
 
                     // split input into words by space
                     let words = val.split(/\s+/).filter(w => w.length > 0);
 
-                    my_flightsFlightsTable.rows().every(function () {
+                    my_flightsFlightsTable.rows().every(function() {
                         let rowData = this.data();
                         let cellText = (rowData.timeline_item || '').toLowerCase();
 
@@ -2048,7 +2065,7 @@
 
 
 
-                $(document).on('click', '.chatSaveChangesTop', function () {
+                $(document).on('click', '.chatSaveChangesTop', function() {
                     // Get current active tab ID
                     var clickTab = $('#flightCommsTabs .nav-link.active').attr('href');
                     // alert(clickTab);
@@ -2169,9 +2186,9 @@
                         data.all_flights.forEach(flight => {
                             const flightId = String(flight.flight_id);
                             const count = unreadMap[flightId] || 0;
-                            const totalCount = unreadMap[flight.flight_id+"_total"] || 0;
-                            if(totalCount > 0){
-                                $(".timeline-item"+flight.flight_id).addClass("leftPanelItem");
+                            const totalCount = unreadMap[flight.flight_id + "_total"] || 0;
+                            if (totalCount > 0) {
+                                $(".timeline-item" + flight.flight_id).addClass("leftPanelItem");
                             }
                             if (count > 0) {
                                 const counter_html = `
@@ -2200,7 +2217,9 @@
                         // ✅ First get messages that user has NOT read (more efficient)
                         const unreadQuery = window.query(
                             messagesRef,
-                            window.where("read_by", "not-in", [[userId]]), // Proper syntax for not-in
+                            window.where("read_by", "not-in", [
+                                [userId]
+                            ]), // Proper syntax for not-in
                             window.orderBy("created_at", "desc"),
                             window.limit(30)
                         );

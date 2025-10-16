@@ -132,6 +132,7 @@ class AnnouncementController extends Controller
         $departments = Department::orderBy('name', "ASC")->get();
         $positions = Position::orderBy('name', 'ASC')->get();
         $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->orderBy('name', "ASC")->get();
+        $allAirports = Airport::where('handling_airport', 1)->orderBy('name', "ASC")->get();
 
         // Save User Visit Activity Here
 
@@ -144,7 +145,7 @@ class AnnouncementController extends Controller
             'path' => $request->path(),
         ]);
 
-        return view('pages.apps.announcement.index', compact('departments', 'airports', 'positions'));
+        return view('pages.apps.announcement.index', compact('departments', 'airports', 'positions','allAirports'));
     }
 
 
@@ -280,13 +281,13 @@ class AnnouncementController extends Controller
                     return html_entity_decode($row->position_id);
                 })
                 ->addColumn('announcement_date', function ($row) {
-                    return Carbon::parse($row->announcement_date)->format('d M Y');
+                    return Carbon::parse($row->announcement_date)->format('Y-m-d');
                 })
                 ->addColumn('announcement_date_input', function ($row) {
                     return $row->announcement_date;
                 })
                 ->addColumn('end_date', function ($row) {
-                    return Carbon::parse($row->end_date)->format('d M Y');
+                    return Carbon::parse($row->end_date)->format('Y-m-d');
                 })
                 ->addColumn('end_date_input', function ($row) {
                     return $row->end_date;
@@ -296,14 +297,14 @@ class AnnouncementController extends Controller
                     return  $employee ? $employee->name : '';
                 })
                 ->addColumn('updated_by_date', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y H:i') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('created_by', function ($row) {
                     $employee = Employee::where('user_id', $row->created_by)->first(["id", "name"]);
                     return  $employee ? $employee->name : '';
                 })
                 ->addColumn('created_by_date', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M Y H:i') : '';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '';
                 })
 
                 ->addColumn('action', function ($row) {
@@ -519,8 +520,8 @@ class AnnouncementController extends Controller
             ['key' => 'Stations', 'value' =>  !empty($stations) ? implode(', ', $stations) : 'N/A'],
             ['key' => 'Departments', 'value' =>  !empty($departments) ? implode(', ', $departments) : 'N/A'],
             ['key' => 'Positions', 'value' =>  !empty($positions) ? implode(', ', $positions) : 'N/A'],
-            ['key' => 'Announcement Date', 'value' =>  $request->filled('announcement_date') ? Carbon::parse($request->input('announcement_date'))->format('Y m d') : 'N/A'],
-            ['key' => 'End Date', 'value' =>  $request->input('end_date') ? Carbon::parse($request->input('end_date'))->format('Y m d') : 'N/A'],
+            ['key' => 'Announcement Date', 'value' =>  $request->filled('announcement_date') ? Carbon::parse($request->input('announcement_date'))->format('Y-m-d') : 'N/A'],
+            ['key' => 'End Date', 'value' =>  $request->input('end_date') ? Carbon::parse($request->input('end_date'))->format('Y-m-d') : 'N/A'],
         ];
 
         $module = Module::where('name', 'General Announcement')->first();
@@ -662,8 +663,8 @@ class AnnouncementController extends Controller
             'Stations' => !empty($stations) ? implode(', ', $stations) : 'N/A',
             'Departments' => !empty($departments) ? implode(', ', $departments) : 'N/A',
             'Positions' => !empty($positions) ? implode(', ', $positions) : 'N/A',
-            'Announcement Date' => $announcement->announcement_date ? Carbon::parse($announcement->announcement_date)->format('Y m d') : 'N/A',
-            'End Date' => $announcement->end_date ? Carbon::parse($announcement->end_date)->format('Y m d') : 'N/A',
+            'Announcement Date' => $announcement->announcement_date ? Carbon::parse($announcement->announcement_date)->format('Y-m-d') : 'N/A',
+            'End Date' => $announcement->end_date ? Carbon::parse($announcement->end_date)->format('Y-m-d') : 'N/A',
         ];
 
 
@@ -679,8 +680,8 @@ class AnnouncementController extends Controller
             'Stations' => !empty($request->station_id) ? implode(', ', Airport::whereIn('id', (array)$request->station_id)->pluck('iata_code')->toArray()) : 'N/A',
             'Departments' => !empty($request->department_id) ? implode(', ', Department::whereIn('id', (array)$request->department_id)->pluck('name')->toArray()) : 'N/A',
             'Positions' => !empty($request->position_id) ? implode(', ', Position::whereIn('id', (array)$request->position_id)->pluck('name')->toArray()) : 'N/A',
-            'Announcement Date' => $request->announcement_date ? Carbon::parse($request->announcement_date)->format('Y m d') : 'N/A',
-            'End Date' => $request->end_date ? Carbon::parse($request->end_date)->format('Y m d') : 'N/A',
+            'Announcement Date' => $request->announcement_date ? Carbon::parse($request->announcement_date)->format('Y-m-d') : 'N/A',
+            'End Date' => $request->end_date ? Carbon::parse($request->end_date)->format('Y-m-d') : 'N/A',
         ];
 
 

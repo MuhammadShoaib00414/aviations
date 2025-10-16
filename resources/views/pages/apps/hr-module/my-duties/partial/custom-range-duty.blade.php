@@ -29,6 +29,18 @@
                                 </div>
                             </div>
                         </div>
+                    @elseif($day['is_holiday_off'] && !$day['has_duties'])
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Public Holiday
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>    
                     @elseif($day['is_day_off'] && !$day['has_duties'])
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
@@ -36,6 +48,18 @@
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @elseif($day['is_not_available'])
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
+                                <div class="card position-relative p-3 rounded w-125px NotAvailable h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Not Available
                                         </p>
                                     </div>
                                 </div>
@@ -321,7 +345,7 @@
                                                 @if ($duty->roster_type_id == 1)
                                                     {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}{{ $duty->is_training ? '-T' : '' }}
                                                 @elseif($duty->roster_type_id == 2)
-                                                    {{ $condition_name != '-' ? $condition_name : (($condition_name == '-' && $service_abbr == '-') ? 'Office Duty' : $service_abbr) }}
+                                                    {{ $condition_name != '-' ? $condition_name : ($condition_name == '-' && $service_abbr == '-' ? 'Office Duty' : $service_abbr) }}
                                                 @endif
                                             </p>
                                             <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}"

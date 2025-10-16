@@ -71,9 +71,9 @@
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
                     <th class="px-5">User</th>
-                    <th class="px-5">Date</th>
+                    <th class="px-5">Time</th>
                     <th class="px-5">User</th>
-                    <th class="px-5">Date</th>
+                    <th class="px-5">Time</th>
                 </tr>
                 </tr>
             </thead>
@@ -174,6 +174,103 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="editFhr" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="modal-title">Edit FHR</span>
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="edit_fhr_form">
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <input type="hidden" name="fhr_id" id="edit_fhr_id">
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class="w-115px">Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="name" id="edit_fhr_name"
+                                        autocomplete="off" class="input rounded " value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class="w-115px">Airline</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="airline_id"
+                                        id="edit_airline_id">
+                                        <option value="">Select Airline</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}" data-icao="{{ $airline->icao }}"
+                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"
+                                                data-name="{{ $airline->name }}">
+                                                {{ empty($airline->iata) ? ' ' : $airline->iata }} |
+                                                {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class=" w-90px mb-0">Station</label>
+                                <label class="mb-0">Recipients Email List (Separate Emails With Semicolon
+                                    ';')</label>
+                            </div>
+                            @foreach ($edit_handling_airports as $airport)
+                                <div class="col-sm-12 d-flex mt-7">
+                                    <label class="w-115px">{{ $airport->iata_code }}</label>
+                                    <div class="input-group">
+                                        <textarea {{ !in_array($airport->id, $AuthEmployeeAirportIds) ? 'readonly' : '' }}
+                                            name="airpot_ids[][{{ $airport->id }}]" id="edit_{{ strtolower($airport->iata_code) }}_emails"
+                                            autocomplete="off" class="input rounded email-validation" rows="1"></textarea>
+                                        <span class="text-danger error-message"
+                                            style="display: none; font-size: 14px;">Invalid email
+                                            format!</span>
+                                    </div>
+                                </div>
+                            @endforeach
+
+
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class="w-115px">ATD (+mins)</label>
+                                <div class="input-group">
+                                    <input type="number" name="atd_minutes" id="edit_atd_minutes"
+                                        class="input rounded" value="0">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class=" w-115px">Notes</label>
+                                <div class="input-group">
+                                    <textarea name="notes" id="edit_notes" autocomplete="off" class="input rounded"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class=" w-115px">Disabled</label>
+                                <div class="input-group">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                            name="disabled" role="switch" id="edit_disabled">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
 
     @push('scripts')
         <script>
@@ -224,6 +321,54 @@
                         });
                     }
                 });
+
+                $('#edit_airline_id').select2({
+                    dropdownParent: $('#editFhr'),
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirlineOption,
+                    templateSelection: formatAirlineOption,
+                });
+
+                function formatAirlineOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    } else {
+                        var $option = $(
+                            '<div class="airline-option">' +
+                            '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                            option.text.split('|')[2].trim() +
+                            '</div>'
+                        );
+                    }
+                    return $option;
+                }
+
+                $('#edit_airline_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#edit_airline_id').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+                    if (numSelected > 0) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
+
             });
 
 
@@ -402,9 +547,8 @@
                     var formData = $(this).serialize() + '&_token=' + '{{ csrf_token() }}';
 
                     var fhrId = $('#fhr_id').val();
-                    var url = fhrId ? "{{ route('admin.FHR.update', ':id') }}".replace(':id', fhrId) :
-                        "{{ route('admin.FHR.store') }}";
-                    var method = fhrId ? 'PUT' : 'POST';
+                    var url = "{{ route('admin.FHR.store') }}";
+                    var method = 'POST';
                     $.ajax({
                         url: url,
                         method: method,
@@ -412,6 +556,41 @@
                         success: function(response) {
                             if (response.success) {
                                 $('#createFhr').modal('hide');
+                                $('#airline_id').val(null).trigger('change');
+                                $('#fhr-form')[0].reset();
+                                table.ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+
+                                // toastr.success(response.message);
+                            }
+                        },
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                var errors = xhr.responseJSON.errors;
+                                $.each(errors, function(key, value) {
+                                    toastr.error(value[0]);
+                                });
+                            } else {
+                                toastr.error('Something went wrong. Please try again.');
+                            }
+                        }
+                    });
+                });
+
+                $('#edit_fhr_form').on('submit', function(e) {
+                    e.preventDefault();
+                    var formData = $(this).serialize() + '&_token=' + '{{ csrf_token() }}';
+
+                    var fhrId = $('#edit_fhr_id').val();
+                    var url = "{{ route('admin.FHR.update', ':id') }}".replace(':id', fhrId);
+                    var method = 'PUT';
+                    $.ajax({
+                        url: url,
+                        method: method,
+                        data: formData,
+                        success: function(response) {
+                            if (response.success) {
+                                $('#editFhr').modal('hide');
                                 table.ajax.reload();
                                 $('#flash-message-container').html(response.flasher);
 
@@ -448,7 +627,6 @@
                     $('#modal-title').text('Edit FHR');
 
                     // Show modal first to improve user experience
-                    $('#createFhr').modal('show');
 
                     // Now fetch the data
                     $.ajax({
@@ -465,12 +643,12 @@
                                 $('#flash-message-container').html(response.flasher);
 
                                 var fhr = response.data;
-                                $('#fhr_id').val(fhr.id);
-                                $('#fhr_name').val(fhr.name);
-                                $('#airline_id').val(fhr.airline_id);
-                                $('#atd_minutes').val(fhr.atd_minutes);
-                                $('#notes').val(fhr.notes);
-                                $('#disabled').prop('checked', fhr.disabled == 1);
+                                $('#edit_fhr_id').val(fhr.id);
+                                $('#edit_fhr_name').val(fhr.name);
+                                $('#edit_airline_id').val(fhr.airline_id).trigger('change');
+                                $('#edit_atd_minutes').val(fhr.atd_minutes);
+                                $('#edit_notes').val(fhr.notes);
+                                $('#edit_disabled').prop('checked', fhr.disabled == 1);
 
                                 // Clear all email fields first
                                 $('textarea[id$="_emails"]').val('');
@@ -481,7 +659,7 @@
                                 if (fhr.airpot_ids && Array.isArray(fhr.airpot_ids)) {
                                     // Map airport IDs to their IATA codes for easier reference
                                     var airportMap = {};
-                                    @foreach ($handling_airports as $airport)
+                                    @foreach ($edit_handling_airports as $airport)
                                         airportMap['{{ $airport->id }}'] =
                                             '{{ strtolower($airport->iata_code) }}';
                                     @endforeach
@@ -493,13 +671,17 @@
                                         for (var airport_id in item) {
                                             if (airportMap[airport_id]) {
                                                 var iataCode = airportMap[airport_id];
-                                                var textareaId = '#' + iataCode + '_emails';
+                                                var textareaId = '#edit_' + iataCode +
+                                                    '_emails';
                                                 console.log('Setting value for', textareaId,
                                                     'to', item[airport_id]);
                                                 $(textareaId).val(item[airport_id]);
                                             }
                                         }
                                     });
+
+                                    $('#editFhr').modal('show');
+
                                 } else {
                                     console.error(
                                         'No airpot_ids found in response or not an array');

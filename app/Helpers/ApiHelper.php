@@ -40,7 +40,7 @@ if (!function_exists('trc_save')) {
         $flight_update_array = [];
         $flight_seq_update_array = [];
 
-        // Get Flight Data Here 
+        // Get Flight Data Here
 
 
         if ($trc_exist) {
@@ -419,25 +419,36 @@ if (!function_exists('trc_save')) {
 
 
         if (!is_null($request->aircraft_type_id)) {
-            $flight_update_array['aircraft_type_id'] = $request->aircraft_type_id;
+            $flight->aircraft_type_id = $request->aircraft_type_id;
             $flight_seq_update_array['aircraft_type_id'] = $request->aircraft_type_id;
         }
 
         if (!is_null($request->aircraft_id)) {
-            $flight_update_array['aircraft_id'] = $request->aircraft_id;
-            $flight_seq_update_array['aircraft_id'] = $request->aircraft_id;
+            $flight->aircraft_id = $request->aircraft_id;
+//            $flight->aircraft_id = $request->aircraft_id;
         }
 
         if (!is_null($request->baggage_belt_trc)) {
-            $flight_update_array['baggage'] = $request->baggage_belt_trc;
+            $flight->baggage = $request->baggage_belt_trc;
         }
 
         if (!is_null($request->gate_trc)) {
-            $flight_update_array['gate'] = $request->gate_trc;
+            $flight->gate = $request->gate_trc;
         }
 
         if (!is_null($request->stand)) {
-            $flight_update_array['pos'] = $request->stand;
+            $flight->pos = $request->stand;
+        }
+
+        if (!is_null($request->tsat)){
+            $flight->tsat = $request->tsat;
+        }
+
+        if (!is_null($request->tobt)){
+            $flight->tobt = $request->tobt;
+        }
+        if(!is_null($request->ctot)){
+            $flight->ctot = $request->ctot;
         }
 
         if (count($flight_update_array) > 0) {
@@ -447,6 +458,10 @@ if (!function_exists('trc_save')) {
         if (count($flight_seq_update_array) > 0) {
             $flightSeq->update($flight_seq_update_array);
         }
+
+        $flight->save();
+
+
 
 
         //            $notifier->notify($chat);
@@ -922,7 +937,7 @@ if (!function_exists('ssr_save')) {
 
 
         $module = Module::where('name', 'SSR')->first();
-        // Get Flight Data Here 
+        // Get Flight Data Here
         $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
 
         SaveUserActivity(
@@ -948,7 +963,7 @@ if (!function_exists('arr_save')) {
         $flight_id = $request->flight_id;
         $arr_exist = Arr::where('flight_id', $flight_id)->first();
 
-        // Get Flight Data Here 
+        // Get Flight Data Here
 
         $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
 
@@ -1109,7 +1124,7 @@ if (!function_exists('pts_save')) {
     {
 
         $flight_id = $request->flight_id;
-        // Get Flight Data Here 
+        // Get Flight Data Here
 
         $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
 
@@ -1538,7 +1553,7 @@ if (!function_exists('dsr_save')) {
 
         $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
 
-        // Get Flight Data Here 
+        // Get Flight Data Here
 
         $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
 
@@ -1730,7 +1745,7 @@ if (!function_exists('fhr_save')) {
         $records = $request->records;
 
 
-        // Get Data Here 
+        // Get Data Here
         $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
         $module = Module::where('name', 'Flight Comms FHR')->first();
         $createdRecords = [];

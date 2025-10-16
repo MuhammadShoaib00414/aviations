@@ -655,7 +655,7 @@
                     const isEvent = $triggerElement.attr('data-is_event') == "1";
                     const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
                     const isTraining = $triggerElement.attr('data-is_training') === "1";
-
+                    const isDuplicate = $triggerElement.attr('data-is_duplicate') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
 
                     let items;
@@ -666,6 +666,10 @@
                                 name: "Remove Duty",
                                 icon: "delete"
                             }
+                            // "Change Shift": {
+                            //     name: "Change Shift",
+                            //     icon: "exchange"
+                            // }
                         };
                     } else {
                         items = {
@@ -688,8 +692,12 @@
                                     icon: "add"
                                 },
                             } : {}),
-
-
+                            ...(isDuplicate || isTraining ? {
+                                "remove-sla" : {
+                                    name: "Remove SLA",
+                                    icon: "delete",
+                                }
+                            } : {}),
                             ...(isBreak ? {
                                 "remove_break": {
                                     name: "Remove Break",
@@ -764,10 +772,9 @@
                             let sequencesId = opt.$trigger.attr('data-staff_sequences');
                             let airline_id = opt.$trigger.attr('data-airline_id');
                             let isBreak = $(this).attr('data-is_break');
-
                             let isLineService = opt.$trigger.attr('associate') === "item-line";
+                            // let isLineService = $(dataEleme).attr('associate') === "item-line";
                             // console.log(isBreak);
-
                             if (key === "view") {
                                 let airline_id = $(this).attr('data-airline_id');
                                 let airport_id = $('#airport').find(":selected").val();
@@ -873,6 +880,57 @@
                                         data: {
                                             'staff_sequence_id': staff_sequence_id,
                                             'is_training': 1,
+                                        },
+                                        success: function(data) {
+                                            $('#loader').hide();
+                                            resetSequenceClipboard();
+                                            if (data.status == true) {
+                                                renderFlasher(
+                                                    'success',
+                                                    'Success',
+                                                    data.message
+
+                                                );
+                                            } else {
+                                                renderFlasher(
+                                                    'error',
+                                                    'Error',
+                                                    data.message
+                                                );
+                                            }
+
+
+                                        },
+                                        error: function(xhr, status, error) {
+                                            $('#loader').hide();
+                                            var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                                .message ? xhr.responseJSON.message :
+                                                "Failed to add Flight No ";
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                errorMessage
+                                            );
+                                            // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                        }
+                                    });
+                                }
+                            }
+
+                            if (key === "remove-sla") {
+                                let staff_sequence_id = $(this).attr('data-staff_sequences');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+                                if (staff_sequence_id) {
+                                    $('#loader').show();
+
+                                    $.ajax({
+                                        url: "{{ url('api/remove-sla') }}",
+                                        method: 'POST',
+                                        data: {
+                                            'staff_sequence_id': staff_sequence_id,
+                                            'date': date,
+                                            'airport_id': airport_id,
                                         },
                                         success: function(data) {
                                             $('#loader').hide();
@@ -1025,6 +1083,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/add-terminal') }}",
@@ -1038,6 +1098,19 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        if (data.success == true) {
+                                            renderFlasher(
+                                                'success',
+                                                'Success',
+                                                data.message
+                                            );
+                                        } else {
+                                            renderFlasher(
+                                                'error',
+                                                'Error',
+                                                data.message
+                                            );
+                                        }
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1060,6 +1133,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/add-break') }}",
@@ -1073,6 +1148,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1095,6 +1175,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -1108,6 +1190,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1130,6 +1217,8 @@
                                 let date = $('.dateFilter').val().split(' - ')[0];
                                 let airport_id = $('#airport').find(":selected").val();
                                 let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
 
                                 $.ajax({
                                     url: "{{ url('api/staff-sequence/remove-break') }}",
@@ -1143,6 +1232,11 @@
                                     success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
                                     },
                                     error: function(xhr, status, error) {
                                         $('#loader').hide();
@@ -1503,6 +1597,7 @@
                     let isTraining = $triggerElement.attr('data-is_training') === "1";
                     const shift_type = $triggerElement.attr('data-shift_type') === "1";
                     const leave = $triggerElement.attr('data-leave') === "OFF DAY";
+                    const isAssigned = $triggerElement.attr('data-is_assigned') == "true";
                     let items;
                     if (shift_type) {
                         // Only show Remove Duty when shift_type is 1
@@ -1510,26 +1605,30 @@
                             "remove": {
                                 name: "Remove Duty",
                                 icon: "delete"
+                            },
+                            "Change_Shift": {
+                                name: "Change Shift",
+                                icon: "edit"
                             }
                         };
                     } else {
                         // Show all as before
                         items = {
-                            // ...(!isBreak && !isTerminal ? {"view": {
-                            //     name: "View All SLA",
-                            //     icon: "paste"
-                            // }} : {}),
+                            ...(!isBreak && !isTerminal && isAssigned ? {"view": {
+                                name: "View All SLA",
+                                icon: "paste"
+                            }} : {}),
 
-                            // ...(!isTraining && !isBreak && !isTerminal ? {
-                            //     "duplicate": {
-                            //         name: "Add New SLA",
-                            //         icon: "add"
-                            //     },
-                            // } : {}),
-                            ...(!leave ? {
+                            ...(!isTraining && !isBreak && !isTerminal && isAssigned ? {
+                                "duplicate": {
+                                    name: "Add New SLA",
+                                    icon: "add"
+                                },
+                            } : {}),
+                            ...(!leave && !isAssigned ? {
                                 "day-off": {
                                     name: "Assign Day Off",
-                                    icon: "delete"
+                                    icon: "add"
                                 },
                             } : {}),
                             ...(leave ? {
@@ -1538,11 +1637,22 @@
                                     icon: "delete"
                                 },
                             } : {}),
-
-                            // "remove": {
-                            //     name: "Remove Duty",
-                            //     icon: "delete"
-                            // },
+                            ...(isBreak ? {
+                                "remove_break": {
+                                    name: "Remove Break",
+                                    icon: "delete"
+                                }
+                            } : {}),
+                            ...(isTerminal ? {
+                                "remove_terminal": {
+                                    name: "Remove Terminal",
+                                    icon: "delete"
+                                }
+                            } : {}),
+                            ...(isAssigned && !isBreak && !isTerminal ? {"remove": {
+                                name: "Remove Duty",
+                                icon: "delete"
+                            },} : {}),
                             ...(!isBreak && !isTerminal ? {
                                 "assign-line": {
                                     name: "Assign Line",
@@ -1706,6 +1816,43 @@
                                     }
                                 });
                             }
+                            if (key === "Change_Shift") {
+                                 $("#viewModal").modal('show');
+                                 $('#loader').show();
+
+                                 let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                 let employee_id = $(this).attr('data-employee_id');
+                                 let date = $('.dateFilter').val().split(' - ')[0];
+                                 let airport_id = $('#airport').find(":selected").val();
+     
+                                 $.ajax({
+                                     url: "{{ url('api/staff-sequence/change-shift') }}",
+                                     method: 'GET',
+                                     data: {
+                                         staff_sequences_id: staff_sequences_id,
+                                          employee_id: employee_id,
+                                         date: date,
+                                         airport_id: airport_id,
+                                     },
+                                     success: function(data) {
+                                         $("#viewModal").addClass('Width60');
+                                         $("#viewModalBody").html(data);
+                                         $('select[data-control="select2"]').each(function() {
+                                             $(this).select2({
+                                                 dropdownParent: $('#viewModal'),
+                                                 placeholder: $(this).data('placeholder'),
+                                                 allowClear: true
+                                             });
+                                         });
+                                         $('#loader').hide();
+                                     },
+                                     error: function(xhr) {
+                                         $('#loader').hide();
+                                         renderFlasher('error', 'Error', 'Failed to load Change Shift modal.');
+                                     }
+                            });
+                            }
+
                             if (key === "sla-detail") {
                                 $("#viewModal").modal('show');
                                 $('#loader').show()
@@ -1937,6 +2084,88 @@
                                             .message ?
                                             xhr
                                             .responseJSON.message : "Failed to add Flight No ";
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                            
+                            if (key === "remove_break") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                         renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        renderFlasher(
+                                            'error',
+                                            'Error',
+                                            errorMessage
+                                        );
+                                        // toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+
+                            if (key === "remove_terminal") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val().split(' - ')[0];
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $('#loader').show();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                        renderFlasher(
+                                            'success',
+                                            'Success',
+                                            data.message
+                                        );
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         renderFlasher(
                                             'error',
                                             'Error',

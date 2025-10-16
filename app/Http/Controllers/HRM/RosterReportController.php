@@ -49,9 +49,10 @@ class RosterReportController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
+        $employees = Employee::whereIn('airport_id', $AuthEmployeeAirportIds)->where('deleted_at', null)->orderBy('name', 'asc')->get();
         $handling = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
-        return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling'));
+        return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling', 'employees'));
     }
 
     public function RosterReport(Request $request)
@@ -265,9 +266,11 @@ class RosterReportController extends Controller
         }
 
         if ($request->filled('station')) {
-            $employeesQuery->whereHas('airport', function ($q) use ($request) {
-                $q->whereIn('iata_code', (array)$request->station);
-            });
+            $employeesQuery->whereIn('airport_id', (array)$request->station);
+        }
+
+        if ($request->filled('employee')) {
+            $employeesQuery->whereIn('id', (array)$request->employee);
         }
 
         $employees = $employeesQuery->get();
@@ -322,6 +325,7 @@ class RosterReportController extends Controller
             $totalPendingLeaves = 0;
             $totalApprovedLeaves = 0;
             $totalDaysOff = 0;
+            $totalNotAvailable = 0;
             $totalBalance = 0;
             $totalDutyHours = 0;
 
@@ -349,17 +353,61 @@ class RosterReportController extends Controller
                     ->filter(function ($dayOff) use ($dateStr) {
                         return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                     })
-                    ->isNotEmpty();
+                    ->first();
 
                 $dateWiseData[$dateStr] = [
                     'leave_type' => null,
                     'leave_id' => null,
                     'leave_status' => null,
                     'is_day_off' => $isDayOff,
+                    'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
-                    'has_duty' => false
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
+                ];
+
+                // Not Available Check
+
+                $notAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 2)
+                    ->whereDate('from_date_time', '<=', $dateStr)
+                    ->whereDate('to_date_time', '>=', $dateStr)
+                    ->exists();
+
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => false,
+                    'not_available' => $notAvailable,
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
+                ];
+
+                $partialAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 0)
+                    ->where('days', $dayOfWeek)
+                    ->exists();
+
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => false,
+                    'not_available' => false,
+                    'partial_available' => $partialAvailable,
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0,
                 ];
             }
 
@@ -371,11 +419,37 @@ class RosterReportController extends Controller
                     ->filter(function ($dayOff) use ($dateStr) {
                         return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                     })
-                    ->isNotEmpty();
+                    ->first();
 
 
                 if ($isDayOff) {
                     $totalDaysOff++;
+                }
+
+
+                $notAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 2)
+                    ->whereDate('from_date_time', '<=', $dateStr)
+                    ->whereDate('to_date_time', '>=', $dateStr)
+                    ->exists();
+
+                if ($notAvailable) {
+                    $totalNotAvailable++;
+                }
+
+
+
+
+                $partialAvailable = DB::table('hrm_employee_not_availability')
+                    ->where('employee_id', $employee->id)
+                    ->where('time_index', 0)
+                    ->where('days', $dayOfWeek)
+                    ->exists();
+
+
+                if ($partialAvailable) {
+                    $totalNotAvailable++;
                 }
 
                 $dateWiseData[$dateStr] = [
@@ -383,11 +457,14 @@ class RosterReportController extends Controller
                     'leave_id' => null,
                     'leave_status' => null,
                     'is_day_off' => $isDayOff,
+                    'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
+                    'not_available' => $notAvailable,
+                    'partial_available' => $partialAvailable,
                     'duties' => [],
                     'first_duty_start' => null,
                     'last_duty_end' => null,
                     'has_duty' => false,
-                    'daily_duty_hours' => 0
+                    'daily_duty_hours' => 0,
                 ];
             }
 
@@ -480,6 +557,7 @@ class RosterReportController extends Controller
                 'position' => $employee->position->name ?? 'N/A',
                 'station' => $employee->airport->iata_code ?? 'N/A',
                 'total_days_off' => $totalDaysOff,
+                'total_not_available' => $totalNotAvailable,
                 'total_pending_leaves' => $totalPendingLeaves,
                 'total_approved_leaves' => $totalApprovedLeaves,
                 'date_wise_data' => $dateWiseData,
@@ -739,6 +817,7 @@ class RosterReportController extends Controller
             'date_wise_data' => [],
             'totals' => [
                 'days_off' => 0,
+                'total_not_available' => 0,
                 'pending_leaves' => 0,
                 'approved_leaves' => 0,
                 'duty_hours' => 0,
@@ -750,15 +829,33 @@ class RosterReportController extends Controller
         $current = $startDate->copy();
         while ($current <= $endDate) {
             $dateStr = $current->format('Y-m-d');
+            $dayOfWeek = strtolower($current->format('l'));
             $isDayOff = $employee->dayOff
                 ->where('status', 'off')
                 ->filter(function ($dayOff) use ($dateStr) {
                     return Carbon::parse($dayOff->date)->format('Y-m-d') == $dateStr; // Ya: $dayOff->date->format('Y-m-d') == $dateStr
                 })
-                ->isNotEmpty();
+                ->first();
+
+            $notAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee->id)
+                ->where('time_index', 2)
+                ->whereDate('from_date_time', '<=', $dateStr)
+                ->whereDate('to_date_time', '>=', $dateStr)
+                ->exists();
+
+
+            $partialAvailable = DB::table('hrm_employee_not_availability')
+                ->where('employee_id', $employee->id)
+                ->where('time_index', 0)
+                ->where('days', $dayOfWeek)
+                ->exists();
 
             $result['date_wise_data'][$dateStr] = [
                 'is_day_off' => $isDayOff,
+                'is_holiday' => $isDayOff ? $isDayOff?->is_holiday : false,
+                'is_not_available' => $notAvailable,
+                'is_partial_available' => $partialAvailable,
                 'has_duty' => false,
                 'total_hours' => 0,
                 'duties' => [],
@@ -766,6 +863,8 @@ class RosterReportController extends Controller
             ];
 
             if ($isDayOff) $result['totals']['days_off']++;
+            if ($notAvailable) $result['totals']['total_not_available']++;
+            if ($partialAvailable) $result['totals']['total_not_available']++;
             $current->addDay();
         }
 
@@ -861,12 +960,24 @@ class RosterReportController extends Controller
     protected function applyFilters($query, $request)
     {
         if ($request->filled('departments')) {
-            $query->whereIn('department_id', (array)$request->departments);
+            $departmentsIds = is_array($request->departments)
+                ? $request->departments
+                : explode(',', $request->departments);
+            $query->whereIn('department_id', $departmentsIds);
         }
 
         if ($request->filled('airports')) {
-            $query->whereHas('airport', fn($q) =>
-            $q->whereIn('iata_code', (array)$request->airports));
+            $airportsIds = is_array($request->airports)
+                ? $request->airports
+                : explode(',', $request->airports);
+            $query->whereIn('airport_id', $airportsIds);
+        }
+
+        if ($request->filled('employees')) {
+            $employeeIds = is_array($request->employees)
+                ? $request->employees
+                : explode(',', $request->employees);
+            $query->whereIn('id', $employeeIds);
         }
     }
 

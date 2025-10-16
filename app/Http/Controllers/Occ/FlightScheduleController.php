@@ -221,7 +221,7 @@ class FlightScheduleController extends Controller
                                         'created_by_id'            =>   $user_id,
                                         'create_type'              =>   'Upload',
                                         'creation_source'          =>   'Upload Schedule',
-                                        'created_by_email'         => 2,
+                                        // 'created_by_email'         => 2,
                                         'created_at'               => now(),
                                         'updated_at'               => now(),
                                     ];
@@ -264,7 +264,7 @@ class FlightScheduleController extends Controller
                                         'updated_by_id'            => $user_id,
                                         'create_type'              => 'Upload',
                                         'creation_source'          => 'Upload Schedule',
-                                        'created_by_email'         => 3,
+                                        // 'created_by_email'         => 3,
                                         'updated_at'               => now(),
                                     ];
 
@@ -652,7 +652,11 @@ class FlightScheduleController extends Controller
 
         // Group rows by airline code extracted from flt_no (IATA or ICAO)
         $groups = $rows->groupBy(function ($row) {
-            $flt_no = trim($row['flt_no']);
+            if (isset($row['airline'])) {
+                $flt_no = trim($row['airline']).trim($row['flt_no']);
+            } else {
+                $flt_no = trim($row['flt_no']);
+            }
             $clean_flt_no = str_replace(['-', ' '], '', $flt_no);
             $first_three = substr($clean_flt_no, 0, 3);
             $first_three = trim($first_three);
@@ -662,6 +666,7 @@ class FlightScheduleController extends Controller
                 return $first_three;
             }
         });
+
 
         $anySuccess = false;
         $errors = [];
@@ -730,7 +735,12 @@ class FlightScheduleController extends Controller
                     // --- SKIP NOT HANDLING ---
 
                     // --- FLIGHT NUMBER / FLIGHT INFO ---
-                        $flt_no = trim($row['flt_no']);
+                        if (isset($row['airline'])) {
+                            $flt_no = trim($row['airline']).trim($row['flt_no']);
+                        } else {
+                            $flt_no = trim($row['flt_no']);
+                        }
+                        
                         // remove the airline code prefix from flt_no (original logic)
                         $clean_flt_no = str_replace(['-', ' '], '', $flt_no);
                         $fn = $this->extractFlightNumberAfterPrefix($clean_flt_no, $n_airline_code);
@@ -1076,6 +1086,7 @@ class FlightScheduleController extends Controller
         $histories = FlightScheduleHistory::where('import_flight_schedule_id', $id)
             ->with('flight:id,flight_info,departure_airport_id,arrival_airport_id,std,sta')
             ->where('status', 'missing')
+            ->where('deleted_at', null)
             ->get();
 
         return DataTables::of($histories)
@@ -1132,7 +1143,7 @@ class FlightScheduleController extends Controller
             Flight::whereIn('id', $ids)->update(['deleted_at' => now()]);
             FlightSequences::whereIn('flight_id', $ids)->delete();
 
-            FlightScheduleHistory::whereIn('flight_id', $ids)->delete();
+            FlightScheduleHistory::whereIn('flight_id', $ids)->update(['deleted_at' => now()]);
 
             Flasher::addSuccess('Selected flight schedule deleted successfully.');
             $response = [

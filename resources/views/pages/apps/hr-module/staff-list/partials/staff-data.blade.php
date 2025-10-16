@@ -346,7 +346,7 @@
             $(document).on('click', '.staffDelBtn', function() {
                 let id = $(this).data('id');
 
-                if (confirm("Are you sure you want to delete this schedule?")) {
+                if (confirm("Are you sure you want to delete this Employee?")) {
                     $.ajax({
                         url: '/hr/staff/' + id,
                         type: 'GET',

@@ -3066,10 +3066,110 @@ class AirlineController extends Controller
                 $airlineData        = $data['data']['airline'];
                 $aircraftTypesData  = $airlineData['aircraft_types'] ?? [];
                 $aircraftData       = $airlineData['aircraft'] ?? [];
-                $airlineSettingData = $airlineData['airline_setting'] ?? null;
+                $airlineSettingData = $airlineData['setting'] ?? null;
                 $cabinData          = $airlineSettingData['cabins'] ?? [];
 
+
+
+                // Save Image
+
+//                if (!empty($airlineData['picture'])) {
+//                    try {
+//
+//                        $imageUrl = $airlineData['picture']; // Master API se image URL
+//                        $imageContents = file_get_contents($imageUrl);
+//                        dd($imageContents);
+//
+//
+//                        if ($imageContents !== false) {
+//
+//                            // ✅ Ensure directory exists
+//                            $directory = public_path('storage/airline_img');
+//                            if (!file_exists($directory)) {
+//                                mkdir($directory, 0777, true);
+//                            }
+//
+//                            // ✅ Create unique filename to avoid conflicts
+//                            $filename = uniqid('airline_') . '.' . pathinfo($imageUrl, PATHINFO_EXTENSION);
+//                            $savePath = $directory . '/' . $filename;
+//
+//                            // ✅ Save the image file
+//                            file_put_contents($savePath, $imageContents);
+//
+//                            // ✅ Save relative path to DB
+//                            $airlineData['picture'] = 'storage/airline_img/' . $filename;
+//                        }
+//                    } catch (\Exception $e) {
+//                        \Log::error('Image download failed: ' . $e->getMessage());
+//                    }
+//                }
+
+//                if (!empty($airlineData['picture'])) {
+//                    try {
+//
+//                        $imageUrl = $airlineData['picture']; // Master API se URL
+//
+//                        if ($imageUrl) {
+//                            try {
+//                                // 1️⃣ Download image with timeout
+//                                $response = Http::timeout(30)->get($imageUrl);
+//
+//
+//                                // 2️⃣ Check if request was successful
+//                                if ($response->successful()) {
+//                                    dd('ll');
+//
+//                                    $directory = public_path('storage/airline_img');
+//                                    if (!file_exists($directory)) {
+//                                        mkdir($directory, 0777, true);
+//                                    }
+//
+//                                    // 3️⃣ Generate unique filename
+//                                    $extension = pathinfo(parse_url($imageUrl, PHP_URL_PATH), PATHINFO_EXTENSION);
+//                                    if (!$extension) $extension = 'jpg'; // fallback
+//
+//                                    $filename = uniqid('airline_') . '.' . $extension;
+//                                    $savePath = $directory . '/' . $filename;
+//
+//                                    // 4️⃣ Save image to disk
+//                                    file_put_contents($savePath, $response->body());
+//
+//                                    // 5️⃣ Update path for DB
+//                                    $airlineData['picture'] = 'storage/airline_img/' . $filename;
+//                                } else {
+//                                    \Log::error('Failed to download image. Status: ' . $response->status() . ' URL: ' . $imageUrl);
+//                                }
+//
+//                            } catch (\Exception $e) {
+//                                \Log::error('Error downloading image: ' . $e->getMessage());
+//                            }
+//                        }
+//
+//
+////                        if ($response->successful()) {
+////                            $directory = public_path('storage/airline_img');
+////                            if (!file_exists($directory)) {
+////                                mkdir($directory, 0777, true);
+////                            }
+////
+////                            $filename = uniqid('airline_') . '.' . pathinfo($imageUrl, PATHINFO_EXTENSION);
+////                            $savePath = $directory . '/' . $filename;
+////
+////                            file_put_contents($savePath, $response->body());
+////
+////                            $airlineData['picture'] = 'storage/airline_img/' . $filename;
+////                        } else {
+////                            \Log::error('Failed to download image, status: ' . $response->status());
+////                        }
+//
+//                    } catch (\Exception $e) {
+//                        \Log::error('Image download failed: ' . $e->getMessage());
+//                    }
+//                }
+
                 unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
+                
+
 
                 // Add created_at as current timestamp
                 $airlineData['created_at'] = Carbon::now();
@@ -3111,13 +3211,14 @@ class AirlineController extends Controller
                     }
 
                     // Insert Airline Settings
+
                     if (!empty($airlineSettingData)) {
 
                         unset(
                             $airlineSettingData['id'],
                             $airlineSettingData['created_at'],
                             $airlineSettingData['updated_at'],
-                            $airlineSettingData['cabins'] // remove nested data
+                            $airlineSettingData['cabins']
                         );
 
                         $airlineSettingData['airline_id'] = $airline->id;
@@ -3125,8 +3226,7 @@ class AirlineController extends Controller
 
                         $setting = AirlineSetting::create($airlineSettingData);
 
-                        // Insert related cabins
-                        if (!empty($cabinData) && count($cabinData) > 0) {
+                        if (!empty($cabinData)) {
                             $cabinsToInsert = [];
                             foreach ($cabinData as $cabin) {
                                 unset($cabin['id'], $cabin['created_at'], $cabin['updated_at'], $cabin['airline_setting_id']);
@@ -5248,13 +5348,16 @@ class AirlineController extends Controller
 
     public function pullAirlineMasterData(Request $request)
     {
+
         $iata = $request->input('iata'); // e.g. BA
         $icao = $request->input('icao'); // e.g. BAW
+
 
         $airline = Airline::with(['aircraftTypes', 'aircraft', 'setting.cabins'])
             ->where('iata', $iata)
             ->orWhere('icao', $icao)
             ->first();
+
 
         if (!$airline) {
             return response()->json([

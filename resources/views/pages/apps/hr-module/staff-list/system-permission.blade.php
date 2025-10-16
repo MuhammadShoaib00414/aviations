@@ -261,7 +261,7 @@
                 }
             });
 
-             $('#permission-airport-select').select2({
+            $('#permission-airport-select').select2({
                 dropdownAutoWidth: true,
                 templateResult: formatAirportOption,
                 templateSelection: formatAirportSelection,
@@ -492,7 +492,7 @@
             });
 
 
-           
+
 
             $('#AirportSelectionForm').submit(function(event) {
                 event.preventDefault();
@@ -511,6 +511,8 @@
                         if (response.status) {
                             AuthAirport();
                             $('#permission-airport-select').val('').trigger('change');
+                            window.location.href =
+                                "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
                         }
 
 
@@ -600,6 +602,8 @@
                         if (response.status) {
                             AuthAirline();
                             $('#permission-airline-select').val('').trigger('change');
+                            window.location.href =
+                                "{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id), 'source' => 'permission_tab']) }}"
                         }
 
 

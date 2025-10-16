@@ -113,7 +113,7 @@
                                         {{ $service?->arrival_service == 1 ? 'STA' : 'STD' }}
                                     </div>
                                     <div class="text-warning fs-8">
-                                        {{ $flightsArrivalTime->format('d M y H:i') }}
+                                        {{ $flightsArrivalTime->format('Y-m-d H:i') }}
                                     </div>
                                 </div>
                             </div>
@@ -172,8 +172,8 @@
                                             $startTime && $endTime
                                                 ? $endTime->diff($startTime)->format('%H:%I')
                                                 : 'N/A';
-                                        $formattedStartTime = $startTime ? $startTime->format('j-M-y H:i') : 'N/A';
-                                        $formattedEndTime = $endTime ? $endTime->format('j-M-y H:i') : 'N/A';
+                                        $formattedStartTime = $startTime ? $startTime->format('Y-m-d H:i') : 'N/A';
+                                        $formattedEndTime = $endTime ? $endTime->format('Y-m-d H:i') : 'N/A';
                                         $employeeCount = \DB::table('roster_service_employee')
                                             ->where('roster_service_id', $flightt->id)
                                             ->count();
@@ -193,12 +193,12 @@
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
                                         <td>
                                             {{ $employeeroster && $employeeroster->time_in
-                                                ? \Carbon\Carbon::parse($employeeroster->time_in)->format('j-M-y H:i')
+                                                ? \Carbon\Carbon::parse($employeeroster->time_in)->format('Y-m-d H:i')
                                                 : '' }}
                                         </td>
                                         <td>
                                             {{ $employeeroster && $employeeroster->time_out
-                                                ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i')
+                                                ? \Carbon\Carbon::parse($employeeroster->time_out)->format('Y-m-d H:i')
                                                 : '' }}
                                         </td>
 

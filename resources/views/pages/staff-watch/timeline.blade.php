@@ -171,6 +171,8 @@
                         data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}" class="airline-option"
+                                data-icao="{{ empty($airline->icao) ? '' : $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}"
                                 data-full-name="{{ $airline->full_name }}">
                                 <span>{{ $airline->full_name }}</span>
                             </option>
@@ -185,7 +187,7 @@
                             <option value="{{ $department->id }}" class="group-option">
                                 {{ $department->abbr }}
                             </option>
-                        @endforeach
+                    @endforeach
                     </select>
                     <label class="user-label">Department</label>
                 </div>
@@ -326,13 +328,22 @@
                 minimumResultsForSearch: -1
             });
 
-            function formatAirlineOption(option) {
+             function formatAirlineOption(option) {
                 if (!option.id) {
                     return option.text;
                 }
-                var $option = $(
-                    '<div class="airline-option">' + option.text + '</div>'
-                );
+                if (option.text === "select all") {
+                    var $option = $('<div class="airline-option">Select All</div>');
+                } else {
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                }
                 return $option;
             }
 
@@ -378,6 +389,7 @@
                     });
                 }
             });
+            
 
             jQuery('#airline').on('change', function() {
                 var inputDate = $(".dateFilter").val();
@@ -392,6 +404,15 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport, group_id);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
+            });
+
+            jQuery('#group_id').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airport = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var group_id = jQuery(this).val();
                 customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });

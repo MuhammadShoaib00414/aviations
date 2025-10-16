@@ -3850,9 +3850,11 @@
                         }
                     @endif
                 ],
+                 "order": [],
                 columnDefs: [{
                     targets: 1,
                     orderable: true,
+                    "sorting": false,
                     type: 'data-attribute',
                 }],
                 drawCallback: function(settings) {

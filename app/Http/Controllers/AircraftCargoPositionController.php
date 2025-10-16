@@ -13,6 +13,7 @@ use App\Libraries\UCMMessageParser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use App\Models\Admin\Flight;
 use Carbon\Carbon;
 
@@ -40,13 +41,51 @@ class AircraftCargoPositionController extends Controller
      */
     public function showCPM(Request $request)
     {
+        $flights = $this->getAvailableFlights();
+        $flight_data = ['cpm' => []];
+        $cpm_data = null;
+        $iframeSrc = null;
+        $seatMapHtml = null;
+
+        // Process flight-specific data if flight_id is provided
+        if ($request->has('flight_id') && $request->input('flight_id')) {
+            $flightId = $request->input('flight_id');
+
+            // Get flight cargo data
+            $flight_data = $this->getFlightCargoData($request);
+
+            // Get CPM parsed message
+            $cpm_data = $this->getCpmParsedMessage($flightId);
+
+            // Get seat map iframe source
+            $iframeSrc = $this->getSeatMapIframeSrc($flightId);
+        }
+
+        return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact(
+            'flights',
+            'flight_data',
+            'cpm_data',
+            'seatMapHtml',
+            'iframeSrc'
+        ));
+    }
+
+    /**
+     * Get available flights with CPM messages from previous and current month
+     * 
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    private function getAvailableFlights()
+    {
         $previousMonth = Carbon::now()->subMonth()->format('Y-m');
-        // $currentMonth = Carbon::now()->format('Y-m');
-        $flights = Flight::query()
-            // ->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth])
-            ->orWhereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$previousMonth])
-            ->whereHas('cpmMessages') // must have CPM
-            // ->whereHas('ldmMessages') // must have LDM
+        $currentMonth = Carbon::now()->format('Y-m');
+
+        return Flight::query()
+            ->where(function ($query) use ($previousMonth, $currentMonth) {
+                $query->whereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$previousMonth])
+                    ->orWhereRaw("DATE_FORMAT(flight_datetime, '%Y-%m') = ?", [$currentMonth]);
+            })
+            ->whereHas('cpmMessages')
             ->with([
                 'aircraft:id,iata_code',
                 'messages' => function ($query) {
@@ -57,35 +96,193 @@ class AircraftCargoPositionController extends Controller
             ->orderBy('flight_datetime', 'desc')
             ->select('id', 'flight_info', 'flight_datetime', 'aircraft_id')
             ->get();
-
-        $flight_data = ['cpm' => []];
-        $cpm_data = null;
-
-        // If flight_id is provided, get the flight data
-        if ($request->has('flight_id') && $request->input('flight_id')) {
-            $flightId = $request->input('flight_id');
-            $data = $this->getFlightData($request);
-
-            // Check if the response is successful
-            if ($data->getStatusCode() === 200) {
-                // Decode JSON response into array
-                $flight_data = json_decode($data->getContent(), true);
-            }
-
-            // Get CPM data using the flight_id from request
-            $cpm_data = CpmParsedMessage::where('flight_id', $flightId)
-                ->with([
-                    'details',
-                    'flight.messages' => function ($query) {
-                        $query->where('message_type', 'CPM');
-                    }
-                ])
-                ->first();
-        }
-        return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact('flights', 'flight_data', 'cpm_data'));
     }
 
+    /**
+     * Get flight cargo data
+     * 
+     * @param Request $request
+     * @return array
+     */
+    private function getFlightCargoData(Request $request)
+    {
+        $data = $this->getFlightData($request);
 
+        if ($data->getStatusCode() === 200) {
+            return json_decode($data->getContent(), true);
+        }
+
+        return ['cpm' => []];
+    }
+
+    /**
+     * Get CPM parsed message for a flight
+     * 
+     * @param int $flightId
+     * @return CpmParsedMessage|null
+     */
+    private function getCpmParsedMessage($flightId)
+    {
+        return CpmParsedMessage::where('flight_id', $flightId)
+            ->with([
+                'details',
+                'flight.messages' => function ($query) {
+                    $query->where('message_type', 'CPM');
+                }
+            ])
+            ->first();
+    }
+
+    /**
+     * Get seat map iframe source for a flight
+     * 
+     * @param int $flightId
+     * @return string|null
+     */
+    private function getSeatMapIframeSrc($flightId)
+    {
+        try {
+            $flight = Flight::select('id', 'airline_id', 'aircraft_type_id')
+                ->with(['airline:id,name', 'aircraftType:id,name'])
+                ->find($flightId);
+
+            if (!$flight || !$flight->airline || !$flight->aircraftType) {
+                return null;
+            }
+
+            $airlineName = trim($flight->airline->name);
+            $aircraftName = trim($flight->aircraftType->name);
+
+            // Get airline URL from seatmaps.com
+            $airlineUrl = $this->findAirlineUrl($airlineName);
+
+            if (!$airlineUrl) {
+                return null;
+            }
+
+            // Get aircraft URL from airline page
+            $aircraftUrl = $this->findAircraftUrl($airlineUrl, $aircraftName);
+            // dd($aircraftUrl);
+            if (!$aircraftUrl) {
+                return null;
+            }
+
+            // Extract plane ID and construct iframe URL
+            return $this->extractSeatMapUrl($aircraftUrl);
+
+        } catch (\Exception $e) {
+            Log::error("Error fetching seat map: " . $e->getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Find airline URL on seatmaps.com
+     * 
+     * @param string $airlineName
+     * @return string|null
+     */
+    private function findAirlineUrl($airlineName)
+    {
+        $html = $this->curlGet('https://seatmaps.com/airlines/');
+
+        if (!$html) {
+            return null;
+        }
+
+        libxml_use_internal_errors(true);
+        $dom = new \DOMDocument();
+        $dom->loadHTML($html);
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($dom);
+        $nodes = $xpath->query("//div[contains(@class, 'content-items')]//a");
+
+        foreach ($nodes as $node) {
+            $title = trim($node->getAttribute('title'));
+            $href = $node->getAttribute('href');
+
+            if (strcasecmp($title, $airlineName) === 0) {
+                return 'https://seatmaps.com' . $href;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Find aircraft URL on airline page
+     * 
+     * @param string $airlineUrl
+     * @param string $aircraftName
+     * @return string|null
+     */
+    private function findAircraftUrl($airlineUrl, $aircraftName)
+    {
+        $html = $this->curlGet($airlineUrl);
+
+        if (!$html) {
+            return null;
+        }
+
+        libxml_use_internal_errors(true);
+        $dom = new \DOMDocument();
+        $dom->loadHTML($html);
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($dom);
+        $aircraftNodes = $xpath->query("//div[contains(@class, 'tabs-content')]//ul/li/a");
+
+        foreach ($aircraftNodes as $aircraftNode) {
+            // $title = trim($aircraftNode->getAttribute('title'));
+
+            // $href = $aircraftNode->getAttribute('href');
+
+            // if (stripos($title, $aircraftName) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+
+            $title = trim($aircraftNode->getAttribute('title'));
+            $href = $aircraftNode->getAttribute('href');
+
+            // First check for exact match
+            if (stripos($title, $aircraftName) !== false) {
+                return 'https://seatmaps.com' . $href;
+            }
+
+            // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
+            $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
+            if (stripos($title, $aircraftBase) !== false) {
+                return 'https://seatmaps.com' . $href;
+            }
+
+        }
+
+        return null;
+    }
+
+    /**
+     * Extract seat map URL from aircraft page
+     * 
+     * @param string $aircraftUrl
+     * @return string|null
+     */
+    private function extractSeatMapUrl($aircraftUrl)
+    {
+        $html = $this->curlGet($aircraftUrl);
+
+        if (!$html) {
+            return null;
+        }
+
+        $planeId = $this->extractPlaneId($html);
+
+        if ($planeId) {
+            return "https://seatmaps.com/seatmaps/{$planeId}.html?seatbar=hide&tooltip_on_hover=true";
+        }
+
+        return null;
+    }
 
 
 
@@ -252,7 +449,7 @@ class AircraftCargoPositionController extends Controller
         }
         unset($compartment);
 
-       // ✅ Ensure CPT-5 exists even if no ULDs mapped there
+        // ✅ Ensure CPT-5 exists even if no ULDs mapped there
         if (!isset($cptData['CPT-5'])) {
             $cptData['CPT-5'] = [
                 'weight_kgs' => 0,
@@ -501,6 +698,133 @@ class AircraftCargoPositionController extends Controller
                 'mail_pcs' => $ldmData->mail_pcs
             ]
         ];
+    }
+
+    public function scrape(Request $request)
+    {
+        $url = 'https://seatmaps.com/airlines/a3-aegean-airlines/atr-72-600/';
+        $html = $this->curlGet($url);
+
+        if (!$html) {
+            return response()->json(['error' => 'Could not fetch HTML'], 500);
+        }
+
+        // Extract the part with class="tabs-content"
+        $tabsContentHtml = $this->extractTabsContent($html);
+
+        return response()->json([
+            'tabs_content' => $tabsContentHtml,
+        ]);
+    }
+
+    protected function curlGet(string $url): ?string
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        // set a user agent (some sites block default UA)
+        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; MyScraper/1.0)');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        // optional: follow redirects
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        // optional: set timeout
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 20);
+
+        $result = curl_exec($ch);
+        $err = curl_error($ch);
+        curl_close($ch);
+
+        if ($result === false) {
+            Log::error("cURL error: {$err}");
+            return null;
+        }
+        return $result;
+    }
+
+    /**
+     * Extract plane ID from data-plane-id attribute
+     * 
+     * @param string $html
+     * @return string|null
+     */
+    protected function extractPlaneId(string $html): ?string
+    {
+        libxml_use_internal_errors(true);
+        $doc = new \DOMDocument();
+        $doc->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($doc);
+        // Search for div with class containing 'embed-seat-map-close-btn' and data-plane-id attribute
+        $nodes = $xpath->query("//div[contains(@class, 'embed-seat-map-close-btn')][@data-plane-id]");
+
+        if ($nodes->length === 0) {
+            return null;
+        }
+
+        $node = $nodes->item(0);
+        return $node->getAttribute('data-plane-id');
+    }
+
+    /**
+     * Extract iframe src attribute from HTML
+     * 
+     * @param string $html
+     * @return string|null
+     */
+    protected function extractIframeSrc(string $html): ?string
+    {
+        libxml_use_internal_errors(true);
+        $doc = new \DOMDocument();
+        $doc->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($doc);
+        $nodes = $xpath->query("//iframe[@id='seat-map-iframe']");
+
+        if ($nodes->length === 0) {
+            return null;
+        }
+
+        $iframe = $nodes->item(0);
+        return $iframe->getAttribute('src');
+    }
+
+    /**
+     * Extract tabs content section from HTML
+     * 
+     * @param string $html
+     * @return string|null
+     */
+    protected function extractTabsContent(string $html): ?string
+    {
+
+        // Option A: Use DOMDocument + DOMXPath
+        libxml_use_internal_errors(true);
+        $doc = new \DOMDocument();
+        $doc->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($doc);
+        // select by class "tabs-content"
+        // $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' tabs-content ' , ' ' , ' tabs-content-left ')]");
+        $nodes = $xpath->query("//iframe[@id='seat-map-iframe']");
+
+
+        if ($nodes->length === 0) {
+            return null;
+        }
+
+        // If multiple, you can loop; here, just return first
+        $node = $nodes->item(0);
+
+        // Get the inner HTML of that node
+        $innerHtml = '';
+        foreach ($node->childNodes as $child) {
+            $innerHtml .= $doc->saveHTML($child);
+        }
+
+        return $innerHtml;
     }
 
 

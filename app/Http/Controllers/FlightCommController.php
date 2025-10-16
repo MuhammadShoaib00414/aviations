@@ -2,25 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\PDFController;
-use App\Services\FlightDataService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Auth as FacadesAuth;
-use Smalot\PdfParser\Parser;
-
-use App\Models\Admin\AirlineSSRSetting;
 use Carbon\Carbon;
 use App\Models\Arr;
 use App\Models\Dsr;
 use App\Models\Fhr;
 use App\Models\Occ;
-use Illuminate\Support\Facades\Log;
 use App\Models\Pts;
+
 use App\Models\TRC;
 use App\Models\Chat;
 use App\Models\CKIN;
 use App\Models\User;
+use App\Models\Module;
 use App\Models\ChatSsr;
 use App\Models\Catering;
 use App\Models\Admin\Sla;
@@ -28,6 +21,8 @@ use App\Models\HRM\Roster;
 use App\Models\ZoneSeating;
 use App\Models\Admin\Flight;
 use App\Models\HRM\Employee;
+use Illuminate\Http\Request;
+use Smalot\PdfParser\Parser;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\ChatRecipient;
@@ -37,20 +32,27 @@ use App\Models\FavoriteFlight;
 use App\Models\HRM\RosterService;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightNumber;
+use App\Models\AircraftLimitation;
 use Illuminate\Support\Facades\DB;
+use App\libraries\LDSMessageParser;
 use App\Models\HRM\StaffAirlineSla;
+use App\Services\FlightDataService;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Log;
 use App\Models\Admin\FlightSchedule;
 use App\Services\FlightChatNotifier;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\FlightSequences;
+use App\Http\Controllers\PDFController;
 use App\Models\Admin\AirlineSlaService;
+use App\Models\Admin\AirlineSSRSetting;
 use App\Models\HRM\RosterServiceClient;
 use Yajra\DataTables\Facades\DataTables;
+use App\Services\EmployeePermissionService;
 use App\Jobs\SendFavoriteFlightNotification;
 use App\Http\Resources\FlightCommModalResource;
-use App\Services\EmployeePermissionService;
-use App\Models\Module;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class FlightCommController extends Controller
 {
@@ -1106,7 +1108,9 @@ class FlightCommController extends Controller
                 copy(public_path($destinationPath . $file_name), $pdfFilePath);
 
                 // Get the flight record
+               
                 $flight = Flight::find($request->flight_id);
+              
                 if (!$flight) {
                     // Delete the uploaded files
                     @unlink($pdfFilePath);
@@ -1121,24 +1125,31 @@ class FlightCommController extends Controller
                         'showToast' => true
                     ], 400);
                 }
-
+               
                 // Get flight number from PDF
                 $parser = new Parser();
                 $pdf = $parser->parseFile($pdfFilePath);
                 $pdfText = $pdf->getText();
-
+                
                 // Extract flight number from PDF (using the same logic as PDFController)
-                $parsedData = app(FlightDataService::class)->parseFlightData($pdfText);
+                // $parsedData = app(FlightDataService::class)->parseFlightData($pdfText);
+
+                $parsedData = (new LDSMessageParser($pdfText))->parse();
+              
+                // dd($parsedData['flight_date'], $flight->scheduled_departure_time);
+                // LDSHandler($parsed_lds, $message, $pdfText);
 
                 // Validate flight date from PDF matches flight datetime
-                if (!empty($parsedData['flight_date']) && !empty($flight->flight_datetime)) {
+                if (!empty($parsedData['flight_date']) && !empty($flight->scheduled_departure_time)) {
+                    // dd($parsedData['flight_date'], $flight->scheduled_departure_time);
                     // Parse PDF date format (e.g., "02AUG25" to date)
                     $pdfDate = $parsedData['flight_date'];
+                    
                     try {
                         // Convert PDF date format like "02AUG25" to Carbon date
-                        $pdfDateTime = \Carbon\Carbon::createFromFormat('dMy', $pdfDate);
-                        $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime);
-
+                        $pdfDateTime = Carbon::createFromFormat('dMy', $pdfDate);
+                        $flightDateTime = Carbon::parse($flight->scheduled_departure_time);
+// dd($pdfDateTime, $flightDateTime);
                         // Compare only the date part (ignore time)
                         if (!$pdfDateTime->isSameDay($flightDateTime)) {
                             // Delete the uploaded files
@@ -1156,11 +1167,12 @@ class FlightCommController extends Controller
                         }
                     } catch (\Exception $e) {
                         // If date parsing fails, log but continue (don't block the upload)
-                        \Log::warning('Failed to parse flight date from PDF: ' . $pdfDate);
+                        log::warning('Failed to parse flight date from PDF: ' . $pdfDate);
                     }
                 }
 
                 $flightNumber = str_replace(' ', '', $flight->flight_info);
+
                 if (!empty($parsedData['flight']) && $flightNumber !== $parsedData['flight']) {
                     // Delete the uploaded files
                     @unlink($pdfFilePath);
@@ -1184,8 +1196,10 @@ class FlightCommController extends Controller
                     ], 400);
                 }
 
+              
                 // Process the PDF if flight numbers match
-                app(PDFController::class)->processPDF($pdfFilePath, $request->flight_id);
+                LDSPDFHandler($parsedData, $chat, $pdfText,$flight);
+                // app(PDFController::class)->processPDF($pdfFilePath, $request->flight_id);
             }
 
             return response()->json([
@@ -1879,4 +1893,22 @@ class FlightCommController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    // Store Aircraft Limitation
+
+    public function aircraftLimitationStore(Request $request)
+    {
+
+        AircraftLimitation::create([
+            'limitation' => $request->message,
+            'flight_id' => $request->flight_id,
+        ]);
+
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
+
+
 }

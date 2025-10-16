@@ -3,11 +3,6 @@
         display: none;
     }
 
-    .form-check-input:checked {
-        background-color: rgb(0, 89, 255);
-        border-color: rgb(0, 89, 255);
-    }
-
     .input:focus~label,
     input:valid~label,
     select:valid~label,

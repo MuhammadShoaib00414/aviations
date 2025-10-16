@@ -56,7 +56,6 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\ChoosePanelController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
-use App\Http\Controllers\AircraftCargoPositionController;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Api\ScrapperController;
@@ -71,7 +70,6 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PaxReportController;
-
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\Occ\SCMReportController;
 use App\Http\Controllers\Occ\ULDReportController;
@@ -81,35 +79,27 @@ use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
-
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
-
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
-
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
-
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
-
 use App\Http\Controllers\HRM\PayRollHourController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\FlightNumberDataController;
-
-
 use App\Http\Controllers\HRM\BiddingLeaveController;
 use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
-
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\FlightPositionNewController;
@@ -129,11 +119,13 @@ use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
+use App\Http\Controllers\AircraftCargoPositionController;
 use App\Http\Controllers\Occ\PaxTransferReportController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
@@ -143,8 +135,19 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
 
-
-
+Route::get('/check-database', function () {
+   dd( env('DB_DATABASE'));
+});
+Route::get('/download-log/{filename}', function ($filename) {
+    if (!preg_match('/^laravel-\d{4}-\d{2}-\d{2}\.log$/', $filename)) {
+        abort(404, 'Invalid filename');
+    }
+    $path = storage_path("logs/{$filename}");
+    if (!file_exists($path)) {
+        abort(404, 'Log file not found');
+    }
+    return response()->download($path);
+})->middleware(['auth']); // protect route (optional)
 
 Route::get('/testing/{date}', function ($date) {
     // $startDate = Carbon::now()->format('Y-m-d');
@@ -261,6 +264,10 @@ Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse
 Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
 Route::get('delete-duplicate/{id}', [ApiTestingController::class, 'deleteDuplicateFlight'])->name('deleteDuplicateFlight');
 Route::get('auto-schedule', [ApiTestingController::class, 'autoSchedule'])->name('autoSchedule');
+
+
+
+
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -579,9 +586,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate');//->middleware('can:Single Flight Detail Edit');
             Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule');//->middleware('can:Single Flight Detail Create');
             Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule');//->middleware('can:Create Schedule Create');
-            Route::get('flight-schedule/history/{id}',[FlightScheduleController::class, 'flightScheduleHistory'])->name('occ.flightScheduleHistory');//->middleware('can:Flight Schedule History View');
-            Route::get('flight-schedule/update-flight/{id}',[FlightScheduleController::class, 'flightScheduleUpdateHistory']);
-            Route::get('flight-schedule/removed-flight/{id}',[FlightScheduleController::class, 'flightScheduleRemovedHistory']);
+            Route::get('flight-schedule/history/{id}', [FlightScheduleController::class, 'flightScheduleHistory'])->name('occ.flightScheduleHistory');//->middleware('can:Flight Schedule History View');
+            Route::get('flight-schedule/update-flight/{id}', [FlightScheduleController::class, 'flightScheduleUpdateHistory']);
+            Route::get('flight-schedule/removed-flight/{id}', [FlightScheduleController::class, 'flightScheduleRemovedHistory']);
             Route::post('delete-bulk-schedule', [FlightScheduleController::class, 'deleteBulkSchedule'])->name('occ.deleteBulkSchedule');//->middleware('can:Delete Bulk Schedule');
             Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
             // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
@@ -1394,7 +1401,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
             Route::get('/del-license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
 
-           // License Log
+            // License Log
             Route::get('license-logs', [LicenseApprovalController::class, 'licenseLog'])->name('license-approval-log');
             Route::get('license-logs-data', [LicenseApprovalController::class, 'licenseLogData'])->name('license.logs.data');
 
@@ -1403,7 +1410,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
             Route::view('/Aircraft-cargo', 'pages.apps.aircraft-cargo.index');
             Route::view('/CPM-Demo', 'pages.apps.aircraft-cargo.cpm-cargo');
-            Route::get('/aircraft-cargo-position', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
+            Route::get('/flight-info-handling', [AircraftCargoPositionController::class, 'showCPM'])->name('aircraft-cargo.cpm');
+            Route::get('/scrape-seatmap', [AircraftCargoPositionController::class, 'scrape']);
             Route::get('/api/cpm-data', [AircraftCargoPositionController::class, 'getCPMDataAPI'])->name('api.cpm-data');
             Route::get('/api/flight-data', [AircraftCargoPositionController::class, 'getFlightData'])->name('api.flight-data');
             Route::view('/all-notifications', 'pages.apps.notification.index');
@@ -1662,7 +1670,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('get-opt-delaycode-data', [OTPNetworkController::class, 'getDelayCode'])->name('get-opt-delaycode-data');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-//            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
+            //            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
             Route::get('flight-position-old', [FlightPositionController::class, 'index']);
 
@@ -1917,6 +1925,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::get('/fligh-comm/add-staff_model', [FlightCommController::class, 'addStaffModel']);
     Route::post('/flight-comm/save-staff', [FlightCommController::class, 'flightCommStaffSave'])->name('flight_comm_staff_save');
+    Route::post('/limitations/store', [FlightCommController::class, 'aircraftLimitationStore']);
+
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

@@ -202,12 +202,12 @@ class DeviceController extends Controller
                         case 'rejected':
                             if (auth()->user()->can('Rejected Devices Delete')) {
                                 $btnGroup .= '
-                            <button class="blueBtn restoreBtn rounded-start w-45px" data-id="' . $device->id . '">Restore</button>';
+                            <button class="blueBtn restoreBtn rounded-start w-55px" data-id="' . $device->id . '">Restore</button>';
                             }
 
                             if (auth()->user()->can('Rejected Devices Delete')) {
                                 $btnGroup .= '
-                                <button class="deleteBtn rounded-end w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
+                                <button class="deleteBtn rounded-end w-55px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                             ';
                             }
                             break;

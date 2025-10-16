@@ -1,12 +1,12 @@
-
 @push('styles')
     <style>
         .tableStandard td {
             padding: 3px 8px !important;
         }
+
         .dt-buttons.btn-group.flex-wrap {
             display: none !important;
-}
+        }
     </style>
 @endpush
 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
@@ -153,24 +153,24 @@
                             <td style="padding: 3px 0px!important;" class="p-0">
                                 <div class="data-table table-responsive align-middle">
 
-                                  @include('pages.apps.hr-module.staff-roaster.partial.roster-staff-list')
+                                    @include('pages.apps.hr-module.staff-roaster.partial.roster-staff-list')
 
                                 </div>
-                             </td>
-                         </tr>
-    @endforeach
-    </tbody>
-    </table>
-</div>
-</div>
-<div class="tab-pane fade  " id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
-    <div class="data-table table-responsive align-top">
-        @include('pages.apps.hr-module.staff-roaster.partial.flights')
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
-</div>
-<div class="tab-pane fade  " id="SettingsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
-    @include('pages.apps.hr-module.staff-roaster.partial.general-settings')
-</div>
+    <div class="tab-pane fade  " id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive align-top">
+            @include('pages.apps.hr-module.staff-roaster.partial.flights')
+        </div>
+    </div>
+    <div class="tab-pane fade  " id="SettingsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @include('pages.apps.hr-module.staff-roaster.partial.general-settings')
+    </div>
 </div>
 @push('scripts')
     <script>
@@ -216,61 +216,66 @@
 
             // Target the actual table inside the StaffListLoad div
             var StaffListLoad = $('#StaffListLoad table.tableStandard').DataTable({
-    searching: true,
-    paging: true,
-    fixedHeader: true,
-    buttons: false,
-    initComplete: function() {
-        const $tableWrapper = $(this).closest('.dataTables_wrapper');
-        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody').first();
-        enableHorizontalScrollOnDrag($scrollBody);
-    },
-    pageLength: 500,
-    lengthMenu: [
-        [10, 25, 50, 100, 500, -1],
-        [10, 25, 50, 100, 500, "All"]
-    ],
-    buttons: [{
-            extend: 'excelHtml5',
-            title: () => "Roster",
-            filename: 'Roster_' + new Date().toISOString().slice(0, 10),
-            exportOptions: {
-                columns: ':visible' // Export only visible columns
-            }
-        },
-        {
-            extend: 'csvHtml5',
-            text: 'CSV',
-            title: () => "Roster"
-        },
-        {
-            extend: 'pdfHtml5',
-            title: () => "Roster",
-            orientation: 'landscape',
-            pageSize: 'A2',
-            customize: (doc) => {
-                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                doc.content[1].layout = {
-                    hLineWidth: () => 0.5,
-                    vLineWidth: () => 0.1,
-                    paddingLeft: () => 4,
-                    paddingRight: () => 4
-                };
-            }
-        }
-    ],
-    dom: 'Blfrtip' // Added 'B' to include the buttons in the DOM
-});
+                searching: true,
+                paging: true,
+                fixedHeader: true,
+                buttons: false,
+                initComplete: function() {
+                    const $tableWrapper = $(this).closest('.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody').first();
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Roster",
+                        filename: 'Roster_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Roster"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Roster",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    }
+                ],
+                "order": [],
+                "columnDefs": [{
+                    "orderable": true, // Columns sortable hain
+                    "sorting": false, // Initial state me sorting off
+                }],
+                dom: 'Blfrtip' // Added 'B' to include the buttons in the DOM
+            });
 
 
 
-// Initialize datepicker
-$('.datepicker').datetimepicker({
-    format: 'Y-m-d',
-    timepicker: false,
-    scrollMonth: false,
-    scrollInput: false
-});
+            // Initialize datepicker
+            $('.datepicker').datetimepicker({
+                format: 'Y-m-d',
+                timepicker: false,
+                scrollMonth: false,
+                scrollInput: false
+            });
 
 
         });
