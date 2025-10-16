@@ -13651,7 +13651,7 @@ class StaffWatchController extends Controller
                             // Remove from pool
                             $employeeTypes[$type]->forget($index);
                             $assigned = true;
-                            break 2; // Exit both loops
+                            break 1; // Exit both loops
                         }
                     }
                     // if (!$assigned) {
