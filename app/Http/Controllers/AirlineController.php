@@ -3073,104 +3073,32 @@ class AirlineController extends Controller
 
                 // Save Image
 
-//                if (!empty($airlineData['picture'])) {
-//                    try {
-//
-//                        $imageUrl = $airlineData['picture']; // Master API se image URL
-//                        $imageContents = file_get_contents($imageUrl);
-//                        dd($imageContents);
-//
-//
-//                        if ($imageContents !== false) {
-//
-//                            // ✅ Ensure directory exists
-//                            $directory = public_path('storage/airline_img');
-//                            if (!file_exists($directory)) {
-//                                mkdir($directory, 0777, true);
-//                            }
-//
-//                            // ✅ Create unique filename to avoid conflicts
-//                            $filename = uniqid('airline_') . '.' . pathinfo($imageUrl, PATHINFO_EXTENSION);
-//                            $savePath = $directory . '/' . $filename;
-//
-//                            // ✅ Save the image file
-//                            file_put_contents($savePath, $imageContents);
-//
-//                            // ✅ Save relative path to DB
-//                            $airlineData['picture'] = 'storage/airline_img/' . $filename;
-//                        }
-//                    } catch (\Exception $e) {
-//                        \Log::error('Image download failed: ' . $e->getMessage());
-//                    }
-//                }
+                if (!empty($airlineData['picture'])) {
 
-//                if (!empty($airlineData['picture'])) {
-//                    try {
-//
-//                        $imageUrl = $airlineData['picture']; // Master API se URL
-//
-//                        if ($imageUrl) {
-//                            try {
-//                                // 1️⃣ Download image with timeout
-//                                $response = Http::timeout(30)->get($imageUrl);
-//
-//
-//                                // 2️⃣ Check if request was successful
-//                                if ($response->successful()) {
-//                                    dd('ll');
-//
-//                                    $directory = public_path('storage/airline_img');
-//                                    if (!file_exists($directory)) {
-//                                        mkdir($directory, 0777, true);
-//                                    }
-//
-//                                    // 3️⃣ Generate unique filename
-//                                    $extension = pathinfo(parse_url($imageUrl, PHP_URL_PATH), PATHINFO_EXTENSION);
-//                                    if (!$extension) $extension = 'jpg'; // fallback
-//
-//                                    $filename = uniqid('airline_') . '.' . $extension;
-//                                    $savePath = $directory . '/' . $filename;
-//
-//                                    // 4️⃣ Save image to disk
-//                                    file_put_contents($savePath, $response->body());
-//
-//                                    // 5️⃣ Update path for DB
-//                                    $airlineData['picture'] = 'storage/airline_img/' . $filename;
-//                                } else {
-//                                    \Log::error('Failed to download image. Status: ' . $response->status() . ' URL: ' . $imageUrl);
-//                                }
-//
-//                            } catch (\Exception $e) {
-//                                \Log::error('Error downloading image: ' . $e->getMessage());
-//                            }
-//                        }
-//
-//
-////                        if ($response->successful()) {
-////                            $directory = public_path('storage/airline_img');
-////                            if (!file_exists($directory)) {
-////                                mkdir($directory, 0777, true);
-////                            }
-////
-////                            $filename = uniqid('airline_') . '.' . pathinfo($imageUrl, PATHINFO_EXTENSION);
-////                            $savePath = $directory . '/' . $filename;
-////
-////                            file_put_contents($savePath, $response->body());
-////
-////                            $airlineData['picture'] = 'storage/airline_img/' . $filename;
-////                        } else {
-////                            \Log::error('Failed to download image, status: ' . $response->status());
-////                        }
-//
-//                    } catch (\Exception $e) {
-//                        \Log::error('Image download failed: ' . $e->getMessage());
-//                    }
-//                }
+                    $imageUrl = $airlineData['picture'];
+                    $fullImageUrl = 'https://master.avsysdev.com/storage/airline_img/' . ltrim($imageUrl, '/');
+
+                    $directory = public_path('storage/airline_img');
+                    if (!file_exists($directory)) {
+                        mkdir($directory, 0777, true); // Ensure the directory exists and is writable
+                    }
+
+                    // Use original filename
+                    $filename = basename($imageUrl);
+                    $filepath = $directory . '/' . $filename;
+
+                    // Download image
+                    $response = Http::timeout(30)->get($fullImageUrl);
+                    if ($response->successful()) {
+                        file_put_contents($filepath, $response->body());
+                    } else {
+                        $airlineData['picture'] = null;
+                    }
+                }
 
                 unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
+
                 
-
-
                 // Add created_at as current timestamp
                 $airlineData['created_at'] = Carbon::now();
 
