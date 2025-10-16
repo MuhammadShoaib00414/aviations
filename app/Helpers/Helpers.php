@@ -15840,7 +15840,7 @@ function SaveUserActivity(array $params)
     $user = \Auth::user();
     $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
 
-    // <!-- if (!$isSystemAdmin) { -->
+     if (!$isSystemAdmin) { 
         UserActivity::create([
             'module_id' => $mergedParams['moduleId'],
             'user_id' => auth()->user()->id,
@@ -15852,7 +15852,7 @@ function SaveUserActivity(array $params)
             'staff_id' => $mergedParams['staffId'],
             'airline_id' => $mergedParams['airlineId'],
         ]);
-    // <!-- } -->
+     } 
 }
 
 
