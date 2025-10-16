@@ -42,6 +42,7 @@ class AircraftCargoPositionController extends Controller
     public function showCPM(Request $request)
     {
         $flights = $this->getAvailableFlights();
+       
         $flight_data = ['cpm' => []];
         $cpm_data = null;
         $iframeSrc = null;
@@ -59,6 +60,11 @@ class AircraftCargoPositionController extends Controller
 
             // Get seat map iframe source
             $iframeSrc = $this->getSeatMapIframeSrc($flightId);
+
+            $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
+            ->with(['airline:id,name', 'aircraftType:id,name'])
+            ->find($flightId);
+           
         }
 
         return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact(
@@ -66,7 +72,8 @@ class AircraftCargoPositionController extends Controller
             'flight_data',
             'cpm_data',
             'seatMapHtml',
-            'iframeSrc'
+            'iframeSrc',
+            'flightdata'
         ));
     }
 
@@ -165,7 +172,7 @@ class AircraftCargoPositionController extends Controller
 
             // Get aircraft URL from airline page
             $aircraftUrl = $this->findAircraftUrl($airlineUrl, $aircraftName);
-
+            // dd($aircraftUrl);
             if (!$aircraftUrl) {
                 return null;
             }
@@ -259,18 +266,20 @@ class AircraftCargoPositionController extends Controller
             //     return 'https://seatmaps.com' . $href;
             // }
             // 1. Exact match
+
+            // 1. Exact match
             if (stripos($title, $aircraftName) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 
-            // 2. Try base model match (e.g. Airbus A220-100 vs Airbus A220-103)
-            $aircraftBase = preg_replace('/\-\d+.*$/', '-', $aircraftName); // Removes suffix after number
-            if (stripos($title, $aircraftBase) !== false) {
+            // 2. Match base model (e.g. Airbus A320 vs Airbus A320-272N)
+            $aircraftBase = preg_replace('/\-\d+.*/', '', $aircraftName); // Remove suffix like -272N
+            if (stripos($title, trim($aircraftBase)) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 
-            // 3. Handle cases like “Boeing 737-800 Winglets” → “Boeing 737-800”
-            preg_match('/([A-Za-z\s]+[\d\-]+)/', $aircraftName, $matches);
+            // 3. Handle variations like “Boeing 737-800 Winglets” → “Boeing 737-800”
+            preg_match('/([A-Za-z\s]+\d{3,4}[\-\d]*)/', $aircraftName, $matches);
             if (!empty($matches[1]) && stripos($title, trim($matches[1])) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
