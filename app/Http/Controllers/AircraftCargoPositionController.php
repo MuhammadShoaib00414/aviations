@@ -153,6 +153,9 @@ class AircraftCargoPositionController extends Controller
             $airlineName = trim($flight->airline->name);
             $aircraftName = trim($flight->aircraftType->name);
 
+            if ($airlineName == 'TUI fly Deutschland') {
+                $airlineName = 'TUI fly (germany)';
+            }
             // Get airline URL from seatmaps.com
             $airlineUrl = $this->findAirlineUrl($airlineName);
 
@@ -162,7 +165,7 @@ class AircraftCargoPositionController extends Controller
 
             // Get aircraft URL from airline page
             $aircraftUrl = $this->findAircraftUrl($airlineUrl, $aircraftName);
-            // dd($aircraftUrl);
+
             if (!$aircraftUrl) {
                 return null;
             }
@@ -245,14 +248,30 @@ class AircraftCargoPositionController extends Controller
             $title = trim($aircraftNode->getAttribute('title'));
             $href = $aircraftNode->getAttribute('href');
 
-            // First check for exact match
+            // // First check for exact match
+            // if (stripos($title, $aircraftName) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+
+            // // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
+            // $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
+            // if (stripos($title, $aircraftBase) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+            // 1. Exact match
             if (stripos($title, $aircraftName) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 
-            // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
-            $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
+            // 2. Try base model match (e.g. Airbus A220-100 vs Airbus A220-103)
+            $aircraftBase = preg_replace('/\-\d+.*$/', '-', $aircraftName); // Removes suffix after number
             if (stripos($title, $aircraftBase) !== false) {
+                return 'https://seatmaps.com' . $href;
+            }
+
+            // 3. Handle cases like “Boeing 737-800 Winglets” → “Boeing 737-800”
+            preg_match('/([A-Za-z\s]+[\d\-]+)/', $aircraftName, $matches);
+            if (!empty($matches[1]) && stripos($title, trim($matches[1])) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 

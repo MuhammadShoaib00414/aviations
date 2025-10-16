@@ -44,6 +44,7 @@ class Flight extends Model
         'scheduled_arrival_time',
         'scheduled_departure_time',
         'flight_datetime',
+        'handling_flight_datetime',
         'departure_date',
         'std',
         'ptd',
