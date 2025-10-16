@@ -188,15 +188,15 @@ class RolesPermissionsSeeder extends Seeder
         // -----------------------------
         $clientRole = Role::firstOrCreate([
             'name' => 'Super Admin',
-            'role_level' => 2,
+            'role_level' => 1,
         ]);
 
         $clientUser = User::firstOrCreate(
             ['email' => 'client@avsys.com'],
             [
                 'name' => 'Client',
-                'password' => Hash::make('client123'),
-                'type' => 'Admin',
+                'password' => Hash::make('123456'),
+                'type' => 'Super Admin',
             ]
         );
 
@@ -207,7 +207,7 @@ class RolesPermissionsSeeder extends Seeder
                 'first_name' => 'Client',
                 'last_name' => 'User',
                 'email' => 'client@avsys.com',
-                'password' => Hash::make('client123'),
+                'password' => Hash::make('123456'),
                 'created_by' => $clientUser->id, // Created by system admin
             ]
         );
