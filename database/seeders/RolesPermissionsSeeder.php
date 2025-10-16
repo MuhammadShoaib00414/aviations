@@ -133,6 +133,9 @@ class RolesPermissionsSeeder extends Seeder
 //            }
 //        }
 
+        // -----------------------------
+        // SYSTEM ADMIN
+        // -----------------------------
 
         $systemAdminRole = Role::firstOrCreate([
             'name' => 'System Admin',
@@ -178,6 +181,100 @@ class RolesPermissionsSeeder extends Seeder
         ]);
 
         $this->command->info('✅ System Admin user and role created successfully!');
+
+
+        // -----------------------------
+        // CLIENT USER
+        // -----------------------------
+        $clientRole = Role::firstOrCreate([
+            'name' => 'Super Admin',
+            'role_level' => 2,
+        ]);
+
+        $clientUser = User::firstOrCreate(
+            ['email' => 'client@avsys.com'],
+            [
+                'name' => 'Client',
+                'password' => Hash::make('client123'),
+                'type' => 'Client',
+            ]
+        );
+
+        Employee::firstOrCreate(
+            ['user_id' => $clientUser->id],
+            [
+                'name' => 'Client',
+                'first_name' => 'Client',
+                'last_name' => 'User',
+                'email' => 'client@avsys.com',
+                'password' => Hash::make('client123'),
+                'created_by' => $clientUser->id, // Created by system admin
+            ]
+        );
+
+        // -----------------------------
+        // Assign only allowed permissions to client
+        // -----------------------------
+
+        $excludedPermissions = [
+            'Admin Error Inbox',
+            'Admin Error',
+            'Admin Error Create',
+            'Admin Error View',
+            'Admin Error Edit',
+            'Admin Error Delete',
+            'Admin Error Attachment',
+            'Admin Error Attachment View',
+            'Admin Error Attachment Edit',
+            'Admin Error Attachment Delete',
+            'Master Aircraft Type',
+            'Master Aircraft Type Create',
+            'Master Aircraft Type View',
+            'Master Aircraft Type Edit',
+            'Master Aircraft Type Delete',
+            'Setting',
+            'Main Dashboard',
+            'Main Dashboard Create',
+            'Main Dashboard View',
+            'Main Dashboard Edit',
+            'Main Dashboard Delete',
+            'Company Settings',
+            'Company Settings Create',
+            'Company Settings View',
+            'Notification Settings',
+            'Notification Settings View',
+            'Notification Settings Edit',
+            'System Security',
+            'System Control',
+            'System Access',
+            'System Access View',
+            'Security Monitoring',
+            'Security Monitoring View',
+            'Security Dashboard',
+            'Security Dashboard View',
+            'Live Traffic',
+            'Live Traffic View',
+            'Login History',
+            'Login History View',
+        ];
+
+        $clientPermissions = Permission::whereNotIn('name', $excludedPermissions)->pluck('id')->toArray();
+
+        foreach ($clientPermissions as $permissionId) {
+            DB::table('role_has_permissions')->insertOrIgnore([
+                'permission_id' => $permissionId,
+                'role_id' => $clientRole->id,
+            ]);
+        }
+
+        DB::table('model_has_roles')->insertOrIgnore([
+            'role_id' => $clientRole->id,
+            'model_type' => User::class,
+            'model_id' => $clientUser->id,
+        ]);
+
+        $this->command->info('✅ Client user and role created successfully!');
+
     }
 }
 
