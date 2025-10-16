@@ -45,8 +45,10 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-body p-4">
-                <strong>Airline:</strong> {{ $flightdata->airline->name }}
-                <strong>Aircraft:</strong> {{ $flightdata->aircraftType->name }}
+                    @if($flightdata)
+                        <strong>Airline:</strong> {{ $flightdata->airline->name }}
+                        <strong>Aircraft:</strong> {{ $flightdata->aircraftType->name }}
+                    @endif
                     <div class="frame-wrapper">
                       
                         @if(isset($iframeSrc) && $iframeSrc)

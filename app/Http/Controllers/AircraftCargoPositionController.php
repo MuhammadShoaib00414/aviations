@@ -59,12 +59,13 @@ class AircraftCargoPositionController extends Controller
             $cpm_data = $this->getCpmParsedMessage($flightId);
 
             // Get seat map iframe source
-            $iframeSrc = $this->getSeatMapIframeSrc($flightId);
-
-            $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
-            ->with(['airline:id,name', 'aircraftType:id,name'])
-            ->find($flightId);
-           
+            $iframeSrc = $this->getSeatMapIframeSrc($flightId);           
+        }
+        $flightdata = null;
+        if ($request->has('flight_id') && $request->input('flight_id')) {
+          $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
+        ->with(['airline:id,name', 'aircraftType:id,name'])
+        ->find($request->input('flight_id'));
         }
 
         return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact(
