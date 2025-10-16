@@ -176,5 +176,8 @@
         width: 30%;
         min-height: 872px;
     }
-</style>
 
+    .watermark {
+        display: none !important;
+    }
+</style>

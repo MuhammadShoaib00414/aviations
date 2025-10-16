@@ -43,14 +43,20 @@ class AircraftCargoPositionController extends Controller
     {
         $flights = $this->getAvailableFlights();
        
+        // Initialize default values
         $flight_data = ['cpm' => []];
         $cpm_data = null;
         $iframeSrc = null;
-        $seatMapHtml = null;
+        $flightdata = null;
 
         // Process flight-specific data if flight_id is provided
-        if ($request->has('flight_id') && $request->input('flight_id')) {
-            $flightId = $request->input('flight_id');
+        $flightId = $request->filled('flight_id') ? $request->input('flight_id') : null;
+        
+        if ($flightId) {
+            // Fetch flight data with relationships in a single query
+            $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
+                ->with(['airline:id,name', 'aircraftType:id,name'])
+                ->find($flightId);
 
             // Get flight cargo data
             $flight_data = $this->getFlightCargoData($request);
@@ -59,20 +65,13 @@ class AircraftCargoPositionController extends Controller
             $cpm_data = $this->getCpmParsedMessage($flightId);
 
             // Get seat map iframe source
-            $iframeSrc = $this->getSeatMapIframeSrc($flightId);           
-        }
-        $flightdata = null;
-        if ($request->has('flight_id') && $request->input('flight_id')) {
-          $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
-        ->with(['airline:id,name', 'aircraftType:id,name'])
-        ->find($request->input('flight_id'));
+            $iframeSrc = $this->getSeatMapIframeSrc($flightId);
         }
 
         return view('pages.apps.aircraft-cargo.aircraft-cargo-position', compact(
             'flights',
             'flight_data',
             'cpm_data',
-            'seatMapHtml',
             'iframeSrc',
             'flightdata'
         ));

@@ -46,8 +46,10 @@
             <div class="card">
                 <div class="card-body p-4">
                     @if($flightdata)
-                        <strong>Airline:</strong> {{ $flightdata->airline->name }}
-                        <strong>Aircraft:</strong> {{ $flightdata->aircraftType->name }}
+                        <div class="mb-3">
+                            <strong>Airline:</strong> {{ $flightdata->airline?->name ?? 'N/A' }}
+                            <strong class="ms-4">Aircraft:</strong> {{ $flightdata->aircraftType?->name ?? 'N/A' }}
+                        </div>
                     @endif
                     <div class="frame-wrapper">
                       
