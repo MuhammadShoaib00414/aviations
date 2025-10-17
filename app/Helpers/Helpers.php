@@ -9621,6 +9621,11 @@ if (!function_exists('updateFlight')) {
                             $update_data['sta_offset'] = $sta_offset;
                         }
 
+                        $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
+                        if (!empty($handling_flight_datetime)) {
+                            $update_data['handling_flight_datetime'] = $handling_flight_datetime;
+                        }
+
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
                             if ($flight->created_by_email === 0) {
