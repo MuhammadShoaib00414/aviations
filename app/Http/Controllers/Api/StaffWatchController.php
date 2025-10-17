@@ -3329,8 +3329,8 @@ class StaffWatchController extends Controller
                     $roster_services = $roster_services->where(function ($query) use ($employee, $roster) {
                         $query->where('employee_id', $employee->id)
                             ->where('is_active', 1)
-                            ->where('roster_id', $roster->id)
-                            ->where('roster_type_id', '!=', 2);
+                            ->where('roster_id', $roster->id);
+                            // ->where('roster_type_id', '!=', 2);
                     })
                         ->get();
                     if ($roster_services) {
@@ -3339,13 +3339,13 @@ class StaffWatchController extends Controller
                             $roster_service      = $roster_service->rosterService;
                             $service             = $roster_service->slaService;
                             $roster_flight       = $roster_service->flight;
+                            $duty_name           = null;
 
-
-                            if ($roster_service_data->roster_type_id == 2) {
+                            if ($roster_service_data->roster_type_id == 2 && $roster_type == 'bring') {
                                 $service         = $roster_service_data->empService;
                                 $roster_flight   = $roster_service_data->empflight;
+                                $duty_name       = "OFFICE DUTY";
                             }
-
 
 
                             $flight_info = $roster_flight->flight_info ?? '';
@@ -3358,6 +3358,7 @@ class StaffWatchController extends Controller
                                     // $row         = $roster_service_data->row;
                                     $row         = 0;
                                 }
+
                                 // if ($roster_services->isNotEmpty()) {
                                 //     dd($roster_services,$row);
                                 // }
@@ -3378,9 +3379,11 @@ class StaffWatchController extends Controller
                                     'sla_time_out'        => $roster_service_data->time_out,
                                     'sla_id'              => $roster_service_data->sla_id,
                                     'airline_id'          => $roster_service_data->airline_id,
-                                    'flight_no'           => $flight_info,
+                                    'flight_no'           => $flight_info ?? null,
                                     'flight_id'           => $roster_service_data->flight_id,
                                     'airport_id'          => $airport_id,
+                                    'shift_type'          => $roster_service_data->shift_type ?? null,
+                                    'shift_name'          => $duty_name,
                                     'dep_service'         => $roster_service_data->dep_service ?? 0,
                                     'arr_service'         => $roster_service_data->arr_service ?? 0,
                                     'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
@@ -5403,9 +5406,10 @@ class StaffWatchController extends Controller
                 $department_id,
                 $departmentShifts
             );
-
+            if($roster_type == 'fresh'){
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
             $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition, $shiftEmployeeIds);
+            }
         }
     }
 
