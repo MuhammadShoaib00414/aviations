@@ -69,7 +69,7 @@ class UpdateMissingData extends Command
             //     Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
             //     Carbon::now()->addDays(6)->endOfDay()->toDateTimeString()
             // ])
-            ->where('flight_datetime', '>=', Carbon::today()->startOfDay()->toDateTimeString())
+            // ->where('flight_datetime', '>=', Carbon::today()->startOfDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
             ->orderBy('flight_datetime', 'ASC')
             ->first();

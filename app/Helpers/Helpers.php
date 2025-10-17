@@ -9477,19 +9477,50 @@ if (!function_exists('updateFlight')) {
                     $arrival_airport_id = 0;
                     $da_timezone = "";
                     $aa_timezone = "";
+
                     $departure_airport = Airport::where('iata_code', $result['from'])
                         ->orWhere('icao_code', $result['from'])
                         ->first();
                     if (!empty($departure_airport)) {
                         $departure_airport_id = $departure_airport->id;
                         $da_timezone = $departure_airport->tz_database_time_zone;
+                        
+                        if (empty($flight->std_offset)) {
+                            if (!empty($da_timezone)) {
+                                $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
+                                
+                                //Timezone update in airport
+                                    $decimal_offset = str_replace(':', '.', $std_offset);
+                                    $decimal_offset = str_replace('+', '', $decimal_offset);
+                                    $departure_airport->timezone = $decimal_offset;
+                                    $departure_airport->save();
+                                //Timezone update in airport
+
+                                $update_data['std_offset'] = $std_offset;
+                            }
+                        }
                     }
+
                     $arrival_airport = Airport::where('iata_code', $result['to'])
                         ->orWhere('icao_code', $result['to'])
                         ->first();
                     if (!empty($arrival_airport)) {
                         $arrival_airport_id = $arrival_airport->id;
                         $aa_timezone = $arrival_airport->tz_database_time_zone;
+
+                        if (empty($flight->sta_offset)) {
+                            if (!empty($aa_timezone)) {
+                                $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
+                                $update_data['sta_offset'] = $sta_offset;
+
+                                //Timezone update in airport
+                                    $decimal_sta_offset = str_replace(':', '.', $sta_offset);
+                                    $decimal_sta_offset = str_replace('+', '', $decimal_sta_offset);
+                                    $arrival_airport->timezone = $decimal_sta_offset;
+                                    $arrival_airport->save();
+                                //Timezone update in airport
+                            }
+                        }
                     }
 
                     if (!empty($flight->departure_airport_id) && $flight->departure_airport_id === $arrival_airport_id) {
@@ -9610,21 +9641,17 @@ if (!function_exists('updateFlight')) {
                         $history_data['old_cancellation_reason'] = $flight->cancellation_reason;
                     }
 
+                    
 
-                    if ($call_function == "UpdateMissingData") {
-                        if (!empty($da_timezone)) {
-                            $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
-                            $update_data['std_offset'] = $std_offset;
-                        }
-                        if (!empty($aa_timezone)) {
-                            $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
-                            $update_data['sta_offset'] = $sta_offset;
-                        }
-
+                    if (empty($flight->handling_flight_datetime)) {
                         $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
                         if (!empty($handling_flight_datetime)) {
                             $update_data['handling_flight_datetime'] = $handling_flight_datetime;
                         }
+                    }
+
+                    if ($call_function == "UpdateMissingData") {
+
 
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
@@ -15409,9 +15436,9 @@ if (!function_exists('insertCRFFlight')) {
                         FlightSequences::insert($sequencesToInsert);
                     }
 
-                    $startDate = Carbon::now()->format('Y-m-d');
-                    $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
-                    dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
+                    // $startDate = Carbon::now()->format('Y-m-d');
+                    // $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
+                    // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
                 }
             }
         } catch (Exception $e) {
