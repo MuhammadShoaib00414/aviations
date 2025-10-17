@@ -7,6 +7,9 @@ use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use App\Models\User;
+use App\Models\Position;
+use App\Models\Department;
+use App\Models\Admin\Airport;
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -133,9 +136,16 @@ class RolesPermissionsSeeder extends Seeder
 //            }
 //        }
 
+
         // -----------------------------
         // SYSTEM ADMIN
         // -----------------------------
+
+        // Update Handling Airport Null
+
+        Airport::where('handling_airport', 1)->update(['handling_airport' => null]);
+
+        $this->command->info('✅ Updated handling_airport field to null where it was 1!');
 
         $systemAdminRole = Role::firstOrCreate([
             'name' => 'System Admin',
@@ -183,13 +193,42 @@ class RolesPermissionsSeeder extends Seeder
         $this->command->info('✅ System Admin user and role created successfully!');
 
 
+
+
         // -----------------------------
         // CLIENT USER
         // -----------------------------
+
+
         $clientRole = Role::firstOrCreate([
             'name' => 'Super Admin',
             'role_level' => 1,
         ]);
+
+        // Create Department for ClientUser
+
+        $adminDepartment = Department::firstOrCreate([
+                'name' => 'Admin',
+                 'abbr' => 'ADM',
+        ]);
+
+        $this->command->info('🏢 Department "Admin" created successfully!');
+
+        // Create Position for ClientUser
+        $position = Position::firstOrCreate([
+            'name' => 'Admin Manger',
+            'color' => '#007bff',
+            'report_to' => null,
+            'alternate_report_to' => null,
+            'cross_reporting' => 0,
+            'department_id' => $adminDepartment->id,
+            'type' => 'Management',
+            'is_head' => 0,
+            'role_id' => $clientRole->id,
+            'parent_id' => 0,
+        ]);
+        $this->command->info('💼 Position "Admin Manager" created successfully!');
+
 
         $clientUser = User::firstOrCreate(
             ['email' => 'client@avsys.com'],
@@ -209,6 +248,8 @@ class RolesPermissionsSeeder extends Seeder
                 'last_name' => 'User',
                 'email' => 'client@avsys.com',
                 'password' => Hash::make('123456'),
+                'department_id' => $adminDepartment->id,
+                'designation_id' => $position->id,
                 'created_by' => $clientUser->id, // Created by system admin
             ]
         );
