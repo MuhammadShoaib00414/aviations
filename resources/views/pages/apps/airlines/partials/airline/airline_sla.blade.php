@@ -250,8 +250,7 @@
     </div>
 </div>
 
-<div class="modal fade " id="editservicesSla" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade " id="editservicesSla" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -795,8 +794,7 @@
 
 {{-- {{dd($aircraft_types)}} --}}
 
-<div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="serviceSettingModal" role="dialog">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
             <form method="POST" id="serviceSettingForm">
@@ -833,23 +831,7 @@
                     <div class="row ps-5 mb-2" data-air-parent-id="parent-0">
 
                         <input type="hidden" name="parent_id[]" value="parent-0">
-
-
-
-                        <div class="col-lg-2 mt-3">
-                            {{--                            <div class="input-group"> --}}
-                            {{--                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id" --}}
-                            {{--                                    class="select2 input rounded aircraft_type_id"> --}}
-                            {{--                                    <option value="select-all">Select All</option> --}}
-                            {{--                                    @if (isset($aircraft_types) && count($aircraft_types) > 0) --}}
-                            {{--                                        @foreach ($aircraft_types as $aircraft_type) --}}
-                            {{--                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }} --}}
-                            {{--                                            </option> --}}
-                            {{--                                        @endforeach --}}
-                            {{--                                    @endif --}}
-                            {{--                                </select> --}}
-                            {{--                                <label class="user-label aircraft_type">A/C Type</label> --}}
-                            {{--                            </div> --}}
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
                                     class="input rounded aircraft_type_data select2-aircraft">
@@ -864,14 +846,14 @@
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_minimum[]"
                                     autocomplete="off" class="input rounded h-25px" value="">
@@ -960,7 +942,7 @@
 
 
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="aircraft_release_time[]" id=""
@@ -1035,7 +1017,7 @@
                             </div>
 
                         </div>
-                        <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                        <div class="col mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button type="button"
                                     class="button  px-2  border-0 bg-transparent addMoreAircraftTypeBtn"
@@ -1089,21 +1071,21 @@
 
                     {{-- Wide Body --}}
                     <div class="row ps-5">
-                        <div class="col-lg-2 mt-3">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="d-flex align-items-center">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                     id="wide_body" value="Wide Body">
                                 <span class="fs-7 ms-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="wb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="wb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
@@ -1178,7 +1160,7 @@
                         </div>
 
 
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="wd_release_time" id="wd_release_time"
@@ -1251,7 +1233,7 @@
                             </div>
 
                         </div>
-                        <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                        <div class="col mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button class="submitButton my-0 text-nowrap w-60px addMoreWideBodyBtn"
                                     aria-expanded="false" type="button">Config
@@ -1268,22 +1250,22 @@
 
                     {{-- Narrow Body --}}
                     <div class="row mt-3 ps-5">
-                        <div class="col-lg-2 col-sm-6 mt-3">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6 pe-1">
                             <div class="d-flex align-items-center">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                     id="narrow_body" value="Narrow Body">
-                                <span class="fs-7 ms-2 bg-transparent text-dark" for="narrow_body">Narrow
+                                <span class="fs-7 ms-2 bg-transparent text-dark text-nowrap" for="narrow_body">Narrow
                                     Body</span>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="nb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="nb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
@@ -1361,7 +1343,7 @@
 
 
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="nb_release_time" id="nb_release_time"
@@ -1435,7 +1417,7 @@
 
                         </div>
 
-                        <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                        <div class="col mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button class="submitButton my-0 text-nowrap w-60px addMoreNarrowBodyBtn"
                                     type="button">Config
@@ -1465,21 +1447,21 @@
                         {{-- Set Id --}}
                         <input type="hidden" name="parent_ids[]" value="parent_0">
 
-                        <div class="col-lg-2 col-sm-6 mt-3">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
-                                <label class="user-label h-1px">No of Booked Passengers</label>
+                                <label class="user-label h-1px">Booked Pax No.</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_minimum[]"
                                     autocomplete="off" class="input rounded h-25px" value="">
@@ -1564,7 +1546,7 @@
 
 
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_release_time[]"
@@ -1642,7 +1624,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                        <div class="col mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                                 <button type="button"
                                     class="button  px-2  border-0 bg-transparent addMoreBookedLoadBtn"
@@ -1705,7 +1687,7 @@
 
 
             $('.select2-aircraft').select2({
-                placeholder: "Select A/C Type",
+                placeholder: "Select",
                 allowClear: true,
                 dropdownAutoWidth: true,
                 dropdownParent: $('#serviceSettingModal')
@@ -2183,7 +2165,7 @@
             newChild.innerHTML = `
                 <input type="hidden" name="parent_id[]" value="${parent_id}">
                     <div class="row ps-5 mb-2">
-                        <div class="col-lg-2 mt-3">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple
                                     class="select2 input rounded aircraft_type_ids">
@@ -2198,14 +2180,14 @@
                                  <label class="user-label aircraft_type">A/C Type</label>
                                </div>
                             </div>
-                            <div class="col-lg-1 mt-3 w-115px">
+                            <div class="col-lg-1 mt-3 w-115px col-sm-6">
                                 <div class="input-group">
                                     <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                         class="input rounded h-25px" value="">
                                     <label class="user-label h-1px">Staff Required</label>
                                 </div>
                             </div>
-                            <div class="col-lg-1 mt-3 w-115px">
+                            <div class="col-lg-1 mt-3 w-115px col-sm-6">
                                 <div class="input-group">
                                     <input type="number" min="0" name="aircraft_staff_minimum[]" autocomplete="off"
                                         class="input rounded h-25px" value="">
@@ -2272,7 +2254,7 @@
                                                     </div>
 
                                                 </div>
-                                <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                <div class="col-lg-3 col-sm-6 mt-3">
                                     <div class=" d-flex">
                                         <label class="w-130px">Release Time</label>
                                         <input type="number" min="0" name="aircraft_release_time[]" id=""
@@ -2330,7 +2312,7 @@
                                         </div>
                                     </div>
                         </div>
-                             <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                             <div class="col mt-1">
                         <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
                             <button class="submitButton my-0 text-nowrap addMoreAircrafChildBtn" aria-expanded="false"
                             type="button">Config</button>
@@ -2356,7 +2338,7 @@
 
 
             $('.aircraft_type_ids').select2({
-                placeholder: "Select A/C Type",
+                placeholder: "Select",
                 allowClear: true,
                 dropdownAutoWidth: true,
                 dropdownParent: $('#serviceSettingModal')
@@ -2513,7 +2495,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="aircraft_child_release_time[]" id="aircraft_child_release_tim"
@@ -2706,7 +2688,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="wd_child_release_time[]" id="wd_child_release_time"
@@ -2898,7 +2880,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="nb_child_release_time[]" id="nb_child_release_time"
@@ -3016,21 +2998,21 @@
 
                <input type="hidden" name="parent_ids[]" value="${parentId}">
                <div class="row ps-5 mb-2">
-                        <div class="col-lg-2 col-sm-6 mt-3">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
-                                <label class="user-label h-1px">No of Booked Passengers</label>
+                                <label class="user-label h-1px">Booked Pax No.</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
                                 <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
-                        <div class="col-lg-1 mt-3 w-115px">
+                        <div class="col-lg-1 mt-3 w-115px col-sm-6">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
@@ -3095,7 +3077,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_release_time[]" id=""
@@ -3153,7 +3135,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-1 col-sm-6 mt-1 w-150px">
+                        <div class="col mt-1">
                             <div class=" px-0 d-flex align-items-center h-40px justify-content-end">
 
                                 <button class="submitButton my-0 text-nowrap addMoreBookedLoadChildBtn"
@@ -3276,7 +3258,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                        <div class="col-lg-3 col-sm-6 mt-3">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
                                 <input type="number" min="0" name="book_child_release_time[]" id="book_child_release_tim"
@@ -4984,7 +4966,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                <div class="col-lg-3 col-sm-6 mt-3">
                                     <div class=" d-flex">
                                         <label class="w-130px">Release Time</label>
                                         <input type="number" min="0" name="aircraft_child_release_time[]" id="aircraft_child_release_time" value="${entry.release_time || ''}"
@@ -5181,7 +5163,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                <div class="col-lg-3 col-sm-6 mt-3">
                                     <div class=" d-flex">
                                         <label class="w-130px">Release Time</label>
                                          <input type="number" id="wd_child_release_time"
@@ -5384,7 +5366,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                            <div class="col-lg-3 col-sm-6 mt-3">
                                 <div class=" d-flex">
                                     <label class="w-130px">Release Time</label>
                                     <input type="number" id="nb_child_release_time"
@@ -5596,7 +5578,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
+                                    <div class="col-lg-3 col-sm-6 mt-3">
                                         <div class=" d-flex">
                                             <label class="w-130px">Release Time</label>
                                             <input type="number" min="0" name="book_child_release_time[]" id="" value="${entry.release_time || ''}"
@@ -5707,7 +5689,7 @@
             }
 
             $('.aircraft_type_id').select2({
-                placeholder: "Select A/C Type",
+                placeholder: "Select",
                 allowClear: true,
                 dropdownAutoWidth: true
             });
