@@ -52,7 +52,7 @@ class PublicHolidayController extends Controller
             return count(array_intersect($stationIds, $AuthEmployeeAirportIds)) > 0;
         });
         $airports = Airport::whereIn('id', $AuthEmployeeAirportIds)->where('handling_airport', 1)->get();
-        return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));
+        return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports', 'AuthEmployeeAirportIds'));
     }
 
     public function create()
@@ -141,6 +141,27 @@ class PublicHolidayController extends Controller
             // Find the PublicHoliday record by its ID
             $publicHoliday = PublicHoliday::findOrFail($id);
 
+            // Get previously selected airports from database
+            $previousSelectedAirports = $publicHoliday->station_id ? json_decode($publicHoliday->station_id) :[];
+
+            // Get authorized airports for current user
+            $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+            $authAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+
+            // Find unauthorized airports that were previously selected but not in request
+            $unauthorizedButPreviouslySelected = array_diff(
+                $previousSelectedAirports,
+                $request->airline_ids ?? [],
+                $authAirportIds
+            );
+
+            // Merge them with requested airports
+            $finalAirlineIds = array_merge(
+                $request->airline_ids ?? [],
+                $unauthorizedButPreviouslySelected
+            );
+
+
             // Save User Activity Here
 
             $oldairport = $publicHoliday->station_id != null ? Airport::whereIn('id', json_decode($publicHoliday->station_id))->pluck('iata_code')->toArray() : [];
@@ -154,7 +175,7 @@ class PublicHolidayController extends Controller
             ];
 
 
-            $newairport = !empty($request->airline_ids) ? Airport::whereIn('id', $request->airline_ids)->pluck('iata_code')->toArray() : [];
+            $newairport = !empty($finalAirlineIds) ? Airport::whereIn('id', $finalAirlineIds)->pluck('iata_code')->toArray() : [];
 
             $newValues = [
                 'Name' =>  $request->name ? ucwords($request->name) : '',
@@ -211,7 +232,7 @@ class PublicHolidayController extends Controller
             // Update the PublicHoliday fields
             $publicHoliday->name = $request->name;
             $publicHoliday->abbr = $request->abbr;
-            $publicHoliday->station_id = json_encode($request->airline_ids);
+            $publicHoliday->station_id = json_encode($finalAirlineIds);
             $publicHoliday->date = $request->date;
             $publicHoliday->notes = $request->notes;
             $publicHoliday->updated_by = \Auth::id();

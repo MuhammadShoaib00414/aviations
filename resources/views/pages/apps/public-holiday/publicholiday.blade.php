@@ -126,7 +126,7 @@
                             $airportNames = 'No station available';
                         } else {
                             // Fetch airports matching the station IDs
-                            $airportss = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
+                            $airportss = App\Models\Admin\Airport::whereIn('id',$AuthEmployeeAirportIds)->whereIn('id', $stationIds)->get();
 
                             // Prepare a string of airport codes
                             $airportNames = $airportss
@@ -266,7 +266,9 @@
                                                             <option value="{{ $airport->id }}"
                                                                 data-icao="{{ $airport->icao_code }}"
                                                                 data-iata="{{ $airport->iata_code }}"
-                                                                @if (!empty($stationIds) && in_array($airport->id, old('airline_ids', $stationIds))) selected @endif>
+                                                                @if (!empty($stationIds) && in_array($airport->id, old('airline_ids', $stationIds))) selected @endif
+                                                                {{ !in_array($airport->id, $AuthEmployeeAirportIds) ? 'disabled' : '' }}
+                                                                >
                                                                 {{ $airport->iata_code }} |
                                                                 {{ $airport->icao_code }}
                                                             </option>
