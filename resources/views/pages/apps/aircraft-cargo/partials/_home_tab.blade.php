@@ -45,7 +45,14 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-body p-4">
+                    @if($flightdata)
+                        <div class="mb-3">
+                            <strong>Airline:</strong> {{ $flightdata->airline?->name ?? 'N/A' }}
+                            <strong class="ms-4">Aircraft:</strong> {{ $flightdata->aircraftType?->name ?? 'N/A' }}
+                        </div>
+                    @endif
                     <div class="frame-wrapper">
+                      
                         @if(isset($iframeSrc) && $iframeSrc)
                             <iframe id="seat-map-iframe" title="Seat map" class="seat-map" src="{{ $iframeSrc }}"
                                 frameborder="0">

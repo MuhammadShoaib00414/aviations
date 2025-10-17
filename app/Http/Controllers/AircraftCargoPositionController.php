@@ -42,14 +42,21 @@ class AircraftCargoPositionController extends Controller
     public function showCPM(Request $request)
     {
         $flights = $this->getAvailableFlights();
+       
+        // Initialize default values
         $flight_data = ['cpm' => []];
         $cpm_data = null;
         $iframeSrc = null;
-        $seatMapHtml = null;
+        $flightdata = null;
 
         // Process flight-specific data if flight_id is provided
-        if ($request->has('flight_id') && $request->input('flight_id')) {
-            $flightId = $request->input('flight_id');
+        $flightId = $request->filled('flight_id') ? $request->input('flight_id') : null;
+        
+        if ($flightId) {
+            // Fetch flight data with relationships in a single query
+            $flightdata = Flight::select('id', 'airline_id', 'aircraft_type_id')
+                ->with(['airline:id,name', 'aircraftType:id,name'])
+                ->find($flightId);
 
             // Get flight cargo data
             $flight_data = $this->getFlightCargoData($request);
@@ -65,8 +72,8 @@ class AircraftCargoPositionController extends Controller
             'flights',
             'flight_data',
             'cpm_data',
-            'seatMapHtml',
-            'iframeSrc'
+            'iframeSrc',
+            'flightdata'
         ));
     }
 
@@ -153,6 +160,9 @@ class AircraftCargoPositionController extends Controller
             $airlineName = trim($flight->airline->name);
             $aircraftName = trim($flight->aircraftType->name);
 
+            if ($airlineName == 'TUI fly Deutschland') {
+                $airlineName = 'TUI fly (germany)';
+            }
             // Get airline URL from seatmaps.com
             $airlineUrl = $this->findAirlineUrl($airlineName);
 
@@ -245,14 +255,32 @@ class AircraftCargoPositionController extends Controller
             $title = trim($aircraftNode->getAttribute('title'));
             $href = $aircraftNode->getAttribute('href');
 
-            // First check for exact match
+            // // First check for exact match
+            // if (stripos($title, $aircraftName) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+
+            // // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
+            // $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
+            // if (stripos($title, $aircraftBase) !== false) {
+            //     return 'https://seatmaps.com' . $href;
+            // }
+            // 1. Exact match
+
+            // 1. Exact match
             if (stripos($title, $aircraftName) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 
-            // If no exact match, try partial family match (e.g. Airbus A220-100 vs Airbus A220-103)
-            $aircraftBase = preg_replace('/\-\d+$/', '-', $aircraftName); // Remove number part after '-'
-            if (stripos($title, $aircraftBase) !== false) {
+            // 2. Match base model (e.g. Airbus A320 vs Airbus A320-272N)
+            $aircraftBase = preg_replace('/\-\d+.*/', '', $aircraftName); // Remove suffix like -272N
+            if (stripos($title, trim($aircraftBase)) !== false) {
+                return 'https://seatmaps.com' . $href;
+            }
+
+            // 3. Handle variations like “Boeing 737-800 Winglets” → “Boeing 737-800”
+            preg_match('/([A-Za-z\s]+\d{3,4}[\-\d]*)/', $aircraftName, $matches);
+            if (!empty($matches[1]) && stripos($title, trim($matches[1])) !== false) {
                 return 'https://seatmaps.com' . $href;
             }
 

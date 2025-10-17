@@ -173,8 +173,11 @@
     }
 
     .seat-map {
-        width: 50%;
-        min-height: 500px;
+        width: 30%;
+        min-height: 872px;
+    }
+
+    .watermark {
+        display: none !important;
     }
 </style>
-
