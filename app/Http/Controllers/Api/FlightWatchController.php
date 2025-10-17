@@ -6655,9 +6655,9 @@ private function calculateFlightInfo($schedule)
 
         if ($reply == 1) {
             DB::commit();
-            $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
-            $endDate = Carbon::now()->addDays(90)->format('Y-m-d');
-            dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate,$endDate))->onQueue('update-future-flights');
+            // $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
+            // $endDate = Carbon::now()->addDays(90)->format('Y-m-d');
+            // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate,$endDate))->onQueue('update-future-flights');
             return ajax_form_response("", true, $msg);
         } else {
             DB::rollback();
