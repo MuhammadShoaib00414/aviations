@@ -65,13 +65,13 @@ class UpdateMissingData extends Command
                       ->orWhereNull('sta')
                       ->orWhereNull('tdn');
             })
-            ->whereBetween('scheduled_arrival_time', [
-                Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
-                Carbon::now()->addDays(6)->endOfDay()->toDateTimeString()
-            ])
-            // ->where('scheduled_arrival_time', '>=', Carbon::today()->startOfDay()->toDateTimeString())
+            // ->whereBetween('scheduled_arrival_time', [
+            //     Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
+            //     Carbon::now()->addDays(6)->endOfDay()->toDateTimeString()
+            // ])
+            ->where('flight_datetime', '>=', Carbon::today()->startOfDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
-            ->orderBy('scheduled_departure_time', 'ASC')
+            ->orderBy('flight_datetime', 'ASC')
             ->first();
         if($flight && function_exists('updateFlight')) {
             $callFrom   =   'UpdateMissingData';
