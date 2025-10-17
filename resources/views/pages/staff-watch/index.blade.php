@@ -1149,7 +1149,7 @@ $.contextMenu({
                             },
                         } : {}),
 
-                        ...(!isBreak ? {
+                        ...(!isBreak && !is_shift_duty ? {
                             "new": {
                                 name: "Edit Duty",
                                 icon: "add"
