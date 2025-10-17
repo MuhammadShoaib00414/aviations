@@ -197,6 +197,7 @@ class RolesPermissionsSeeder extends Seeder
                 'name' => 'Client',
                 'password' => Hash::make('123456'),
                 'type' => 'Super Admin',
+                'user_type' => 'client_user',
             ]
         );
 
