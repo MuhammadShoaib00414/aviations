@@ -852,6 +852,12 @@ div.timeline-frame div.QH-CKI {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.QH-GATE,
+div.timeline-frame div.QH-GATE {
+    background: #964b4b;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
 /*Trainees*/
 .CKIN-T,
 .GATE-T,
@@ -1085,6 +1091,15 @@ div.timeline-frame div.GATE3 {
 }
 .TURN .IconCircle.bg-white {
     color: #d300b4;
+}
+.QH-CKI .IconCircle.bg-white {
+    color: #975e95;
+}
+.QH-GATE .IconCircle.bg-white {
+    color: #964b4b;
+}
+.QHOST .IconCircle.bg-white {
+    color: #d47a04;
 }
 .sod_updated,
 div.timeline-frame div.sod_updated {
