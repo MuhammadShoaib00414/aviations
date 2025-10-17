@@ -3627,7 +3627,9 @@ class StaffController extends Controller
         //            $query->where('handling_airport', 1);
         //        })->with('airports')->get();
 
-        $airportData = Airport::whereIn('id', $AuthEmployeeAirportIds)->select('id', 'iata_code', 'icao_code')
+        $authEmployeeId = Auth::user()?->employee()?->first()?->id ?? null;
+        $AuthUserAirportIds = $this->employeePermissionService->GetEmployeeAirport($authEmployeeId);
+        $airportData = Airport::whereIn('id', $AuthUserAirportIds)->select('id', 'iata_code', 'icao_code')
             ->whereIn('handling_airport', [1, 2])->get();
 
 
