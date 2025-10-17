@@ -9630,6 +9630,7 @@ if (!function_exists('updateFlight')) {
                         }
                         $tdn = '';
                     }
+                    
                     if (!empty($tdn) && $tdn === "cancelled") {
                         $tdn = "";
                         $update_data['status'] = 'Cancelled';
@@ -9641,7 +9642,6 @@ if (!function_exists('updateFlight')) {
                         $history_data['old_cancellation_reason'] = $flight->cancellation_reason;
                     }
 
-                    
 
                     if (empty($flight->handling_flight_datetime)) {
                         $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
@@ -9651,7 +9651,6 @@ if (!function_exists('updateFlight')) {
                     }
 
                     if ($call_function == "UpdateMissingData") {
-
 
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
@@ -15203,7 +15202,7 @@ if (!function_exists('insertCRFFlight')) {
                             );
                         } else {
                             //Update begin
-                            $std = $datum['std'];
+                            /*$std = $datum['std'];
                             $abn = $datum['abn'];
                             $sta = $datum['sta'];
                             $tdn = $datum['tdn'];
@@ -15387,7 +15386,7 @@ if (!function_exists('insertCRFFlight')) {
                                 $history_data['updated_at'] = now();
                                 $history_data['function_name'] = "insertCRFFlight";
                                 CrawlerHistory::create($history_data);
-                            }
+                            }*/
                             //Update end
 
                             /*if ($airline_id > 0) {
