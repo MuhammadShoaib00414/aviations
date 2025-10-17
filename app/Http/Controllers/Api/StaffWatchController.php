@@ -1436,7 +1436,7 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
 
-        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date', $date)->get();
+        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date', $date)->where('is_active', 1)->get();
         $StartTime = $rosterServices->sortBy('time_in')->first()->time_in ?? null;
         $EndTime = $rosterServices->sortByDesc('time_out')->first()->time_out ?? null;
         $start = Carbon::parse($StartTime);
