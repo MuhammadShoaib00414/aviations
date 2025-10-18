@@ -105,7 +105,7 @@ class FetchIMAPManual extends Command
                 }
             } catch (\Exception $e) {
 
-                Mail::to('osamasavvy@gmail.com')
+                Mail::to('waqar79@gmail.com')
                     ->send(new IMAPMsgFailedMail($message->getUid()?? ''));
 
                 // error log karo aur loop continue kare
