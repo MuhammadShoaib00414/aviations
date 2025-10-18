@@ -5668,7 +5668,7 @@ if (!function_exists('updateImapStatus')) {
      */
     function updateImapStatus($id)
     {
-        Log::info("messagessssssssssssssssssssss". $id);
+        //Log::info("messagessssssssssssssssssssss". $id);
         IMAPMsgs::where('id', $id)->update(['is_pending' => 0]);
         return true;
     }
