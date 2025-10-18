@@ -131,7 +131,7 @@
     <div class="data-table">
         <div id="airline-service-container">
             <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
-                <thead>
+                <thead class="h-20px">
                     <tr>
                         <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
                         <th class="text-center align-middle text-nowrap px-5" rowspan="2">Date</th>
