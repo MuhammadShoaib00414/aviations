@@ -41,10 +41,28 @@ class AdjustFlightTimings extends Command
         if($flight) {
             $flight->scheduled_arrival_time = Carbon::parse($flight->scheduled_arrival_time)->addDay();
             if($flight->sta !== null && $flight->std !== null) {
-                $sta = Carbon::parse($flight->sta);
-                $std = Carbon::parse($flight->std);
-                if($sta->lt($std)) {
-                    $flight->sta = $sta->addDay();
+                if(!empty($flight->etd)){
+                    $sta = Carbon::parse($flight->sta);
+                    $std = Carbon::parse($flight->std);
+                    $etd = Carbon::parse($flight->etd);
+
+                    if ($etd->greaterThan($sta)) {
+                        $diffInSeconds = $etd->diffInSeconds($std);
+                        $sta = $sta->addSeconds($diffInSeconds);
+                        $flight->scheduled_arrival_time = $sta->format('Y-m-d H:i:s');
+                    } else {
+                        $sta = Carbon::parse($flight->sta);
+                        $std = Carbon::parse($flight->std);
+                        if($sta->lt($std)) {
+                            $flight->sta = $sta->addDay();
+                        }
+                    }
+                } else {
+                    $sta = Carbon::parse($flight->sta);
+                    $std = Carbon::parse($flight->std);
+                    if($sta->lt($std)) {
+                        $flight->sta = $sta->addDay();
+                    }
                 }
             }
             if($flight->pta !== null && $flight->ptd !== null) {
