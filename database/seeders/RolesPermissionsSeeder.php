@@ -153,7 +153,7 @@ class RolesPermissionsSeeder extends Seeder
             ]);
 
         $user = User::firstOrCreate(
-            ['email' => 'admin@avsys.com'],
+            ['email' => 'admin@avsysdev.com'],
             [
                 'name' => 'System Admin',
                 'password' => Hash::make('123456'),
@@ -168,7 +168,7 @@ class RolesPermissionsSeeder extends Seeder
                 'name' => 'System Admin',
                 'first_name' => 'System',
                 'last_name' => 'Admin',
-                'email' => 'admin@avsys.com',
+                'email' => 'admin@avsysdev.com',
                 'password' => Hash::make('123456'),
                 'created_by' => $user->id
 
@@ -231,7 +231,7 @@ class RolesPermissionsSeeder extends Seeder
 
 
         $clientUser = User::firstOrCreate(
-            ['email' => 'client@avsys.com'],
+            ['email' => 'client@avsysdev.com'],
             [
                 'name' => 'Client',
                 'password' => Hash::make('123456'),
@@ -246,7 +246,7 @@ class RolesPermissionsSeeder extends Seeder
                 'name' => 'Client',
                 'first_name' => 'Client',
                 'last_name' => 'User',
-                'email' => 'client@avsys.com',
+                'email' => 'client@avsysdev.com',
                 'password' => Hash::make('123456'),
                 'department_id' => $adminDepartment->id,
                 'designation_id' => $position->id,
