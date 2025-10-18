@@ -93,7 +93,6 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
             $flight->saveQuietly();
         }
 
-        \Log::info("Create FlightObserver working flight_id". $flight->id);
     }
 
     /**
@@ -173,8 +172,6 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         } else {
             $flight->saveQuietly();
         }
-
-        \Log::info("Update FlightObserver working flight_id". $flight->id);
 
     }
 
