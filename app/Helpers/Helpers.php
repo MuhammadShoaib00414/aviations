@@ -2044,6 +2044,15 @@ if (!function_exists('MVTHandler')) {
                 }
                 if ($etd) {
                     $flight_exist->etd = $etd;
+                    /*if (!empty($flight_exist->sta)) {
+                        $etd_time = Carbon::parse($etd);
+                        $sta_time = Carbon::parse($flight_exist->sta);
+
+                        // Sirf tab 2 ghante add kare jab ETD STA se bara ho
+                        if ($etd_time->greaterThan($sta_time)) {
+                            $flight_exist->sta = $etd_time->addHours(2)->format('Y-m-d H:i:s');
+                        }
+                    }*/
                 }
                 if ($atd && $isUpdateAtd) {
                     $flight_exist->atd = $atd;
