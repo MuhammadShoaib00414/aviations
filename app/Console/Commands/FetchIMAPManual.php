@@ -9,6 +9,9 @@ use App\Models\Admin\IMAPMsgs;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Models\RawData;
+use App\Jobs\CreateFlightScheduleJob;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\IMAPMsgFailedMail;
 
 class FetchIMAPManual extends Command
 {
@@ -90,16 +93,21 @@ class FetchIMAPManual extends Command
                             'received_datetime' => $message_received, // 👈 null allowed hona chahiye migration me
                             'created_at'        => Carbon::now()->toDateTimeString(),
                             'updated_at'        => Carbon::now()->toDateTimeString(),
-                            'is_manual'         => 1
+                            'is_manual'         => 1,
+                            'is_pending'        => 1
                         ]);
                         $this->info("Message# {$message_id} saved with type {$message_type}");
 
-                        createFlightSchedule($new_message);
+                        CreateFlightScheduleJob::dispatch($new_message)->onQueue('flight-schedule-job');
                     } else {
                         $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
                     }
                 }
             } catch (\Exception $e) {
+
+                Mail::to('osamasavvy@gmail.com')
+                    ->send(new IMAPMsgFailedMail($message->getUid()?? ''));
+
                 // error log karo aur loop continue kare
                 Log::error("Message processing failed: " . $e->getMessage(), [
                     'message_id' => $message->getUid() ?? null

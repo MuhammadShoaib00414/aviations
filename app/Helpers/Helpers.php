@@ -1240,6 +1240,7 @@ if (!function_exists('LDMHandler')) {
         );
         $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
         updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
+        updateImapStatus($message->id);
 
         $flight_sector = FlightSectorLdm::where('flight_id', $flight->id)
             ->first();
@@ -1659,6 +1660,7 @@ if (!function_exists('MVTHandler')) {
                     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                     $attribute_message
                 );
+                updateImapStatus($message->id);
             }
             return true;
         }
@@ -2296,7 +2298,7 @@ if (!function_exists('MVTHandler')) {
             $attribute_message
         );
         updateRawMsgs($parsedMessage['flight_info'], $desiredDate, $flight->id);
-
+        updateImapStatus($message->id);
         if (isset($parsedMessage['flight_delay']) and !empty($parsedMessage['flight_delay'])) {
             FlightDelays::where('flight_id', $flight->id)->delete();
             foreach ($parsedMessage['flight_delay'] as $delay) {
@@ -2697,6 +2699,7 @@ if (!function_exists('PNLHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -2948,6 +2951,7 @@ if (!function_exists('PRLHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3208,6 +3212,7 @@ if (!function_exists('PALHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3454,6 +3459,7 @@ if (!function_exists('CALHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
 
         return true;
@@ -3711,6 +3717,7 @@ if (!function_exists('PSMHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3968,6 +3975,7 @@ if (!function_exists('PTMHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4230,6 +4238,7 @@ if (!function_exists('TPMHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4378,6 +4387,7 @@ if (!function_exists('LIRHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4543,7 +4553,7 @@ if (!function_exists('LDSHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
-        
+            updateImapStatus($message->id);
             // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
             log::info('LDS Existing Record: ' . json_encode($existingRecord));
@@ -4804,7 +4814,8 @@ if (!function_exists('LDSPDFHandler')) {
             $messageRecord = Messages::updateOrCreate(
                 ['message' => $raw_msg, 'received_datetime' => now()],
                 $attribute_message
-            ); 
+            );
+            updateImapStatus($message->id);
            // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
             if ($existingRecord) {
@@ -5624,7 +5635,7 @@ if (!function_exists('DIVHandler')) {
                     'updated_at' => Carbon::now()->toDateTimeString()
                 ];
                 Messages::create($attribute_message_old);
-
+                updateImapStatus($message->id);
                 // flightSequenceByFlightNumber($original_flight_datetime);
 
                 return true;
@@ -5657,8 +5668,27 @@ if (!function_exists('ACDMHandler')) {
                 'updated_at' => Carbon::now()->toDateTimeString()
             ];
             Messages::create($attribute_message_new);
+            updateImapStatus($message->id);
         }
 
+        return true;
+    }
+}
+
+if (!function_exists('updateImapStatus')) {
+    /**
+     * Include additional Msgs using identifier.
+     *
+     * @param $identifier
+     * @param $date
+     * @param $flight_id
+     *
+     * @return boolean
+     */
+    function updateImapStatus($id)
+    {
+        Log::info("messagessssssssssssssssssssss". $id);
+        IMAPMsgs::where('id', $id)->update(['is_pending' => 0]);
         return true;
     }
 }
@@ -5709,6 +5739,7 @@ if (!function_exists('updateRawMsgs')) {
                     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                     $new_message
                 );
+                updateImapStatus($message->id);
             }
         }
         return true;
@@ -15200,6 +15231,7 @@ if (!function_exists('insertCRFFlight')) {
                                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                                 $attribute_message
                             );
+                            updateImapStatus($message->id);
                         } else {
                             //Update begin
                             /*$std = $datum['std'];
