@@ -13399,7 +13399,7 @@ class StaffWatchController extends Controller
                         continue;
                     }
 
-                    $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                    $isAlreadyAssigned = StaffSequence::where('employee_id', $employeeId)
                         ->where('airport_id', $airportId)
                         ->whereDate('date', $date)
                         ->exists();
@@ -13451,7 +13451,7 @@ class StaffWatchController extends Controller
                             continue;
                         }
 
-                        $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                        $isAlreadyAssigned = StaffSequence::where('employee_id', $employeeId)
                             ->where('airport_id', $airportId)
                             ->whereDate('date', $date)
                             ->exists();
@@ -16591,6 +16591,8 @@ class StaffWatchController extends Controller
         $rosterService->update([
             'time_in' => $startTime,
             'time_out' => $endTime,
+            'sla_time_in' => $startTime,
+            'sla_time_out' => $endTime,
             'actual_time_in' => null,
             'actual_time_out' => null,
             'updated_at' => now(),

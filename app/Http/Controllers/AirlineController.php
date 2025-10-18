@@ -3061,18 +3061,13 @@ class AirlineController extends Controller
             // ✅ Check HTTP status
             if ($response->successful()) {
                 $data = $response->json();
-                //                                dd($data);
-
                 $airlineData        = $data['data']['airline'];
                 $aircraftTypesData  = $airlineData['aircraft_types'] ?? [];
                 $aircraftData       = $airlineData['aircraft'] ?? [];
                 $airlineSettingData = $airlineData['setting'] ?? null;
                 $cabinData          = $airlineSettingData['cabins'] ?? [];
 
-
-
                 // Save Image
-
                 if (!empty($airlineData['picture'])) {
 
                     $imageUrl = $airlineData['picture'];
@@ -3096,7 +3091,7 @@ class AirlineController extends Controller
                     }
                 }
 
-                unset($airlineData['id'], $airlineData['created_at'], $airlineData['updated_at']);
+                unset($airlineData['created_at'], $airlineData['updated_at']);
 
 
                 // Add created_at as current timestamp
@@ -3139,9 +3134,7 @@ class AirlineController extends Controller
                     }
 
                     // Insert Airline Settings
-
                     if (!empty($airlineSettingData)) {
-
                         unset(
                             $airlineSettingData['id'],
                             $airlineSettingData['created_at'],
