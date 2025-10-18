@@ -299,7 +299,7 @@
                         @if (!empty($rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '')))
                         -
                         @endif
-                        {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'OFFICE DUTYS')) }}
+                        {{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? ($rosterService->condition->abbr ?? 'OFFICE DUTY')) }}
                         @endif
                     </span>
                     <span class="d-flex">
