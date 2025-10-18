@@ -883,7 +883,6 @@ if (!function_exists('decimalToTime')) {
 if (!function_exists('createFlightSchedule')) {
     function createFlightSchedule($message)
     {
-        log::info('Message Type: ' . $message->message_type);       
         /*
          * ======================================
          * Adjusting new record for Flight tables
@@ -938,10 +937,8 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 }else if (trim($message->message_type) === 'LDS') {
-                    log::info('LDS Handler: ' . $message->message_type);
                     $raw_msg = $message->message ?? null;
                     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
-                    log::info('LDS Parsed: ' . json_encode($parsed_lds));
                     LDSHandler($parsed_lds, $message, $raw_msg);
                 } 
                 else {
@@ -4460,7 +4457,6 @@ if (!function_exists('LDSHandler')) {
             ->first();
             // dd($flight);
           
-        log::info('LDS Flight Found: ' . json_encode($flight));
         if ($flight) {
             //Update existing flight with LDS data
             if (isset($parsed_LDS['pax_adults_actual'])) {
@@ -4487,7 +4483,6 @@ if (!function_exists('LDSHandler')) {
             }
 
             $flight->save();
-            log::info('LDS Flight Saved: ' . json_encode($flight));
         } elseif ($allowed_insert ) {
             
             //Create new flight record
@@ -4498,7 +4493,6 @@ if (!function_exists('LDSHandler')) {
                 \Log::info("Not handling flight in LDSHandler");
                 return false;
             }
-            log::info('LDS Flight Not Found: ' . json_encode($flight));
             $flight = Flight::create([
                 'airline_id' => $airline_id,
                 'flight_info' => $flight_info_new,
@@ -4519,7 +4513,6 @@ if (!function_exists('LDSHandler')) {
                 'creation_source' => 'LDS',
                 'created_at' => now()->toDateString(),
             ]);
-            log::info('LDS Flight Created: ' . json_encode($flight));
             $master_id = __get_flight_number($flight);
             // dd($master_id); 
             $flight->master_id = $master_id;
@@ -4546,7 +4539,6 @@ if (!function_exists('LDSHandler')) {
         
             // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
-            log::info('LDS Existing Record: ' . json_encode($existingRecord));
             if ($existingRecord) {
                 $loadsheetData = [
                     'message_id' => $message->id,
@@ -4622,10 +4614,8 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data Update: ' . json_encode($loadsheetData));
                 // Update existing record
                 $existingRecord->update($loadsheetData);
-                log::info('LDS Loadsheet Updated: ' . json_encode($existingRecord));
             } else {
                 // Create new record
                     $loadsheetData = [
@@ -4702,8 +4692,6 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data Create: ' . json_encode($loadsheetData));
-
                 Loadsheet::create($loadsheetData);
             }
 
@@ -4724,13 +4712,10 @@ if (!function_exists('LDSHandler')) {
 
             // Try to find existing TRC record
             $trc = TRC::where('flight_id', $flight->id)->first();
-            log::info('LDS TRC: ' . json_encode($trc));
             if ($trc) {
-                log::info('LDS TRC Updated: ' . json_encode($trc)); 
                 // Update existing record
                 $trc->update(array_filter($trcData));
             } else {
-                log::info('LDS TRC Created: ' . json_encode($trcData));
                 // Create new record
                 TRC::create(array_filter($trcData));
             }
@@ -4743,17 +4728,13 @@ if (!function_exists('LDSHandler')) {
                 'od' => $parsed_LDS['zone_seat_d'] ?? null,
                 'oe' => $parsed_LDS['zone_seat_e'] ?? null,
             ];
-            log::info('LDS Zone Data: ' . json_encode($zoneData));
             $zone = ZoneSeating::where('flight_id', $flight->id)->first();
             if ($zone) {
-                log::info('LDS Zone Updated: ' . json_encode($zone));
                 $zone->update(array_filter($zoneData));
             } else {
-                log::info('LDS Zone Created: ' . json_encode($zoneData));
                 ZoneSeating::create($zoneData);
             }
         }
-
 
         return true;
     }
@@ -15134,6 +15115,7 @@ if (!function_exists('insertCRFFlight')) {
                                     }
                                 }
                             }
+                            
                             $flight_new = Flight::create($update_data);
                             $master_id = __get_flight_number($flight_new);
                             $flight_new->master_id = $master_id;
