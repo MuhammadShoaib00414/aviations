@@ -132,6 +132,11 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:delay-notifications')->everyMinute();
 
         // $schedule->command('sync-aircraft-fr')->everyMinute();
+
+        $schedule->command('imap:archive --chunk=2000')
+            ->dailyAt('00:10') // runs every day at 00:10 AM
+            ->withoutOverlapping()
+            ->runInBackground();
     }
 
     /**
