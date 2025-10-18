@@ -149,7 +149,7 @@ class RolesPermissionsSeeder extends Seeder
 
         $systemAdminRole = Role::firstOrCreate([
             'name' => 'System Admin',
-            'role_level' => 12,
+            'role_level' => 1,
             ]);
 
         $user = User::firstOrCreate(
@@ -202,7 +202,7 @@ class RolesPermissionsSeeder extends Seeder
 
         $clientRole = Role::firstOrCreate([
             'name' => 'Super Admin',
-            'role_level' => 1,
+            'role_level' => 12,
         ]);
 
         // Create Department for ClientUser
@@ -314,6 +314,10 @@ class RolesPermissionsSeeder extends Seeder
             'model_type' => User::class,
             'model_id' => $clientUser->id,
         ]);
+
+        Permission::whereNotIn('name', $excludedPermissions)->update(['is_show' => 1]);
+
+       
 
         $this->command->info('✅ Client user and role created successfully!');
 
