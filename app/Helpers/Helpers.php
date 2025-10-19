@@ -9710,13 +9710,11 @@ if (!function_exists('updateFlight')) {
                     }
 
                     if ($call_function == "UpdateMissingData") {
+
                         if (!empty($sta) && $sta != "—" && ($flight->sta === "" || $flight->sta === null)) {
                             if (!empty($std) && $std != "—") {
-                                $std = $result['date'] . " " . $std;
-                                $sta = $result['date'] . " " . $sta;
-
-                                $stdParse = \Carbon\Carbon::parse($result['date'] . " " . $std);
-                                $staParse = \Carbon\Carbon::parse($result['date'] . " " . $sta);
+                                $stdParse = Carbon::parse($result['date'] . " " . $std);
+                                $staParse = Carbon::parse($result['date'] . " " . $sta);
 
                                 if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
                                     $staParse->addDay();    // STA me 1 din add kar do
@@ -9732,19 +9730,12 @@ if (!function_exists('updateFlight')) {
                                 $history_data['old_sta'] = $flight->sta;
                             }
                         }
-                    } else {
+                    } else {                        
                         if (!empty($sta) && $sta != "—") {
-                            // $update_data['sta'] = $result['date'] . " " . $sta;
-
-                            // $history_data['sta'] = $result['date'] . " " . $sta;
-                            // $history_data['old_sta'] = $flight->sta;
-
                             if (!empty($std) && $std != "—") {
-                                $std = $result['date'] . " " . $std;
-                                $sta = $result['date'] . " " . $sta;
 
-                                $stdParse = \Carbon\Carbon::parse($result['date'] . " " . $std);
-                                $staParse = \Carbon\Carbon::parse($result['date'] . " " . $sta);
+                                $stdParse = Carbon::parse($result['date'] . " " . $std);
+                                $staParse = Carbon::parse($result['date'] . " " . $sta);
 
                                 if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
                                     $staParse->addDay();    // STA me 1 din add kar do
