@@ -124,6 +124,7 @@ class FilghtSlaService
                 }
             )
             ->where('flights.status', '!=', 'Removed')
+            ->where('flights.deleted_at', 'null')
             ->where('airline_sla_services.type', 'Default')
             ->where('airline_sla_services.status', 'Active');
         // if($group_id){
@@ -202,6 +203,7 @@ class FilghtSlaService
                 }
             )
             ->where('airline_sla_services.type', 'Default')
+            ->where('flights.deleted_at', 'null')
             ->where('airline_sla_services.status', 'Active');
         // if ($group_id) {
         //     $arrival_flights = $arrival_flights->where('airline_sla_services.group_id', $group_id);
@@ -283,6 +285,7 @@ class FilghtSlaService
             )
             ->where('airline_sla_services.status', 'Active')
             ->where('airline_sla_services.type', 'Default')
+            ->where('flights.deleted_at', 'null')
             ->where('flights.status', '!=', 'Removed');
         // if ($group_id) {
         //     $turnaround_flights = $turnaround_flights->where('airline_sla_services.group_id', $group_id);
