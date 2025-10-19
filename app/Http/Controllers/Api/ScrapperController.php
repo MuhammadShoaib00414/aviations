@@ -1471,9 +1471,9 @@ class ScrapperController extends Controller
             }
 
         }
-        $startDate = Carbon::now()->format('Y-m-d');
-        $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
-        dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
+        // $startDate = Carbon::now()->format('Y-m-d');
+        // $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
+        // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
                     
         Flasher::addSuccess('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
         return response()->json('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
