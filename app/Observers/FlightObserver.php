@@ -23,7 +23,7 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
 
         $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
         if (!empty($handling_flight_datetime)) {
-            $flight->handling_flight_datetime = \Carbon\Carbon::parse($handling_flight_datetime)->startOfDay();
+            $flight->handling_flight_datetime = Carbon::parse($handling_flight_datetime)->startOfDay();
         }
         
 
@@ -108,7 +108,7 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
 
         $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
         if (!empty($handling_flight_datetime)) {
-            $flight->handling_flight_datetime = \Carbon\Carbon::parse($handling_flight_datetime)->startOfDay();
+            $flight->handling_flight_datetime = Carbon::parse($handling_flight_datetime)->startOfDay();
         }
 
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
