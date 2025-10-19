@@ -9711,17 +9711,54 @@ if (!function_exists('updateFlight')) {
 
                     if ($call_function == "UpdateMissingData") {
                         if (!empty($sta) && $sta != "—" && ($flight->sta === "" || $flight->sta === null)) {
-                            $update_data['sta'] = $result['date'] . " " . $sta;
+                            if (!empty($std) && $std != "—") {
+                                $std = $result['date'] . " " . $std;
+                                $sta = $result['date'] . " " . $sta;
 
-                            $history_data['sta'] = $result['date'] . " " . $sta;
-                            $history_data['old_sta'] = $flight->sta;
+                                $stdParse = \Carbon\Carbon::parse($result['date'] . " " . $std);
+                                $staParse = \Carbon\Carbon::parse($result['date'] . " " . $sta);
+
+                                if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
+                                    $staParse->addDay();    // STA me 1 din add kar do
+                                }
+                                $update_data['sta'] = $staParse->format('Y-m-d H:i:s');
+
+                                $history_data['sta'] = $staParse->format('Y-m-d H:i:s');
+                                $history_data['old_sta'] = $flight->sta;
+                            } else {
+                                $update_data['sta'] = $result['date'] . " " . $sta;
+
+                                $history_data['sta'] = $result['date'] . " " . $sta;
+                                $history_data['old_sta'] = $flight->sta;
+                            }
                         }
                     } else {
                         if (!empty($sta) && $sta != "—") {
-                            $update_data['sta'] = $result['date'] . " " . $sta;
+                            // $update_data['sta'] = $result['date'] . " " . $sta;
 
-                            $history_data['sta'] = $result['date'] . " " . $sta;
-                            $history_data['old_sta'] = $flight->sta;
+                            // $history_data['sta'] = $result['date'] . " " . $sta;
+                            // $history_data['old_sta'] = $flight->sta;
+
+                            if (!empty($std) && $std != "—") {
+                                $std = $result['date'] . " " . $std;
+                                $sta = $result['date'] . " " . $sta;
+
+                                $stdParse = \Carbon\Carbon::parse($result['date'] . " " . $std);
+                                $staParse = \Carbon\Carbon::parse($result['date'] . " " . $sta);
+
+                                if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
+                                    $staParse->addDay();    // STA me 1 din add kar do
+                                }
+                                $update_data['sta'] = $staParse->format('Y-m-d H:i:s');
+
+                                $history_data['sta'] = $staParse->format('Y-m-d H:i:s');
+                                $history_data['old_sta'] = $flight->sta;
+                            } else {
+                                $update_data['sta'] = $result['date'] . " " . $sta;
+
+                                $history_data['sta'] = $result['date'] . " " . $sta;
+                                $history_data['old_sta'] = $flight->sta;
+                            }
                         }
                     }
 

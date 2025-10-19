@@ -56,18 +56,67 @@ class FlightWatchModalResource extends JsonResource
             $aircraft_aircraft_gate .= " | {$capacityString}";
         } else {
             $aircraft_config = "";
-            if ($this->aircraft?->aircraftType?->config_a) {
-                $aircraft_config .= 'A'.$this->aircraft?->aircraftType?->config_a.' ';
+            if(!empty($this->aircraft)) {
+                
+                $cabins = optional($this->airline->setting)->cabins ?? collect();
+                if ($this->aircraft?->config_a) {
+                    $firstCabins = $cabins->where('cabin_type', 'First class');
+
+                    if ($this->aircraft?->config_a === null || $firstCabins->isEmpty()) {
+                        $aircraft_config .= '';
+                    }
+
+                    $symbols = $firstCabins->pluck('symbol')->implode('/');
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_a;
+                }
+
+                if ($this->aircraft?->config_c) {
+                    $businessCabins = $cabins->where('cabin_type', 'Business class');
+
+                    if ($this->aircraft?->config_c === null || $businessCabins->isEmpty()) {
+                        $aircraft_config .= '';
+                    }
+                    $symbols = $businessCabins->pluck('symbol')->implode('/');
+
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_c;
+                }
+
+                if ($this->aircraft?->config_w) {
+                    $premiumCabins = $cabins->where('cabin_type', 'Premium economy');
+
+                    if ($this->aircraft?->config_w === null || $premiumCabins->isEmpty()) {
+                        $aircraft_config .= '';
+                    }
+
+                    $symbols = $premiumCabins->pluck('symbol')->implode('/');
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_w;
+                }
+
+                if ($this->aircraft?->config_y) {
+                    $economyCabins = $cabins->where('cabin_type', 'Economy class');
+                    if ($this->aircraft?->config_y === null || $economyCabins->isEmpty()) {
+                        $aircraft_config .= '';
+                    }
+                    
+                    $symbols = $economyCabins->pluck('symbol')->implode('/');
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_y;
+                }
+
+            } else {
+                if ($this->aircraftType?->config_a) {
+                    $aircraft_config .= 'A'.$this->aircraftType?->config_a.' ';
+                }
+                if ($this->aircraftType?->config_c) {
+                    $aircraft_config .= 'C'.$this->aircraftType?->config_c.' ';
+                }
+                if ($this->aircraftType?->config_w) {
+                    $aircraft_config .= 'W'.$this->aircraftType?->config_w.' ';
+                }
+                if ($this->aircraftType?->config_y) {
+                    $aircraft_config .= 'Y'.$this->aircraftType?->config_y.' ';
+                }
             }
-            if ($this->aircraft?->aircraftType?->config_c) {
-                $aircraft_config .= 'C'.$this->aircraft?->aircraftType?->config_c.' ';
-            }
-            if ($this->aircraft?->aircraftType?->config_w) {
-                $aircraft_config .= 'W'.$this->aircraft?->aircraftType?->config_w.' ';
-            }
-            if ($this->aircraft?->aircraftType?->config_y) {
-                $aircraft_config .= 'Y'.$this->aircraft?->aircraftType?->config_y.' ';
-            }
+            
             if (!empty($aircraft_config)) {
                 $aircraft_aircraft_gate .= " | {$aircraft_config}";
             }
