@@ -67,7 +67,7 @@ class FlightWatchModalResource extends JsonResource
                     }
 
                     $symbols = $firstCabins->pluck('symbol')->implode('/');
-                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_a;
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_a.' ';
                 }
 
                 if ($this->aircraft?->config_c) {
@@ -78,7 +78,7 @@ class FlightWatchModalResource extends JsonResource
                     }
                     $symbols = $businessCabins->pluck('symbol')->implode('/');
 
-                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_c;
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_c.' ';
                 }
 
                 if ($this->aircraft?->config_w) {
@@ -89,7 +89,7 @@ class FlightWatchModalResource extends JsonResource
                     }
 
                     $symbols = $premiumCabins->pluck('symbol')->implode('/');
-                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_w;
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_w.' ';
                 }
 
                 if ($this->aircraft?->config_y) {
@@ -99,7 +99,7 @@ class FlightWatchModalResource extends JsonResource
                     }
                     
                     $symbols = $economyCabins->pluck('symbol')->implode('/');
-                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_y;
+                    $aircraft_config .= $symbols . ' ' . $this->aircraft?->config_y.' ';
                 }
 
             } else {
