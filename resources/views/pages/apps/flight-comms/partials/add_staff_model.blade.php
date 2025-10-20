@@ -130,8 +130,8 @@
                     <div class="row mb-2">
                         <div class="col-10 p-0">
 
-                            <div style="background: {{ $rosterService->airline_sla_service->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
-                                 class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
+                            <div style="border-width: 0 !important; padding: 0 !important;"
+                                 class="{{ $rosterService->service->sla_service->abbr ?? '' }} text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
                                 {{ $rosterService->service->sla_service->abbr ?? '' }}
                             </div>
                         </div>
@@ -361,7 +361,8 @@
                                 <div class="col-sm-4 mt-2">
                                     <div class="row mb-2">
                                         <div class="col-10 p-0">
-                                            <div style =" background:` + color + `!important; border-width: 0 !important; padding: 0 !important;"; class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` +
+                                            <div style ="border-width: 0 !important; padding: 0 !important;"; class="` +
+                        abbr + ` text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` +
                         abbr + `</div>
                                         </div>
                                     </div>
@@ -533,94 +534,5 @@
         $(document).on('click', '.removeRow', function() {
             $(this).closest('.dynamic-row').remove();
         });
-
-        {{--$('#saveReportButton').on('click', function(event) {--}}
-        {{--    event.preventDefault();--}}
-        {{--    var services = $('input[name="employee_id[]"]').map(function() {--}}
-        {{--        return {--}}
-        {{--            service_id: $(this).data('service_id'),--}}
-        {{--            departure_service: $(this).data('departure_service'),--}}
-        {{--            arrival_service: $(this).data('arrival_service'),--}}
-        {{--            turnaround_service: $(this).data('turnaround_service'),--}}
-        {{--            employee_id: $(this).val(),--}}
-        {{--            department_id: $(this).data('department_id')--}}
-        {{--        };--}}
-        {{--    }).get();--}}
-
-        {{--    var serviceTimes = [];--}}
-        {{--    var totalElements = $('input[name="start_time_sla[]"]').length;--}}
-        {{--    for (var i = 0; i < totalElements; i++) {--}}
-        {{--        var startTimeSla = $('input[name="start_time_sla[]"]').eq(i).val();--}}
-        {{--        var startTimeAct = $('input[name="start_time_act[]"]').eq(i).val();--}}
-        {{--        var startTimePln = $('input[name="start_time_pln[]"]').eq(i).val();--}}
-        {{--        var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();--}}
-        {{--        var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();--}}
-        {{--        var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();--}}
-
-        {{--        serviceTimes.push({--}}
-        {{--            startTimeSla: startTimeSla,--}}
-        {{--            startTimeAct: startTimeAct,--}}
-        {{--            startTimePln: startTimePln,--}}
-        {{--            releaseTimeSla: releaseTimeSla,--}}
-        {{--            releaseTimePln: releaseTimePln,--}}
-        {{--            releaseTimeAct: releaseTimeAct,--}}
-        {{--        });--}}
-        {{--    }--}}
-        {{--    $('#loader').show()--}}
-        {{--    $.ajax({--}}
-        {{--        url: '{{ route('flight_comm_staff_save') }}',--}}
-        {{--        type: 'POST',--}}
-        {{--        headers: {--}}
-        {{--            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-        {{--        },--}}
-        {{--        data: {--}}
-        {{--            _token: '{{ csrf_token() }}',--}}
-        {{--            airport_id: $('#airport').find(":selected").val(),--}}
-        {{--            date: $('.dateFilter').val(),--}}
-        {{--            airline_id: $('.airline_id').val(),--}}
-        {{--            flight_id: $('.flight_id').val(),--}}
-        {{--            flight_scheduled_arrival_time: $('.flight_scheduled_arrival_time').val(),--}}
-        {{--            flight_scheduled_departure_time: $('.flight_scheduled_departure_time')--}}
-        {{--                .val(),--}}
-        {{--            services: services,--}}
-        {{--            serviceTimes: serviceTimes,--}}
-        {{--            sendChat: $('#sendChat').val(),--}}
-
-        {{--        },--}}
-        {{--        success: function(response) {--}}
-
-        {{--            // Handle success--}}
-        {{--            $('#loader').hide();--}}
-
-        {{--            $("#addNewStaffModalMain").modal('hide');--}}
-        {{--            var inputDate = $(".dateFilter").val();--}}
-        {{--            var airlines = jQuery('#airline').val();--}}
-        {{--            var airport = jQuery('#airport').val();--}}
-        {{--            customMethod(inputDate, airlines, airport);--}}
-        {{--            // toastr.success("Success", "Roster created successfully.", 'Success');--}}
-        {{--            renderFlasher(--}}
-        {{--                'success', // Type (success/error/warning/info)--}}
-        {{--                'Staff Watch', // Title--}}
-        {{--                'Roster created successfully.' // Message--}}
-        {{--            );--}}
-        {{--        },--}}
-        {{--        error: function(xhr) {--}}
-        {{--            $('#loader').hide();--}}
-        {{--            // Handle error--}}
-        {{--            if (xhr.status === 422) {--}}
-        {{--                let errors = JSON.parse(xhr.responseText).errors;--}}
-        {{--                let errorMessage = '';--}}
-        {{--                for (let key in errors) {--}}
-        {{--                    errorMessage += errors[key].join('<br>');--}}
-        {{--                }--}}
-        {{--                $('#reportResult').html('<div class="alert alert-danger">' +--}}
-        {{--                    errorMessage + '</div>');--}}
-        {{--            } else {--}}
-        {{--                console.log(xhr.responseText);--}}
-        {{--                alert('An error occurred. Please try again.');--}}
-        {{--            }--}}
-        {{--        }--}}
-        {{--    });--}}
-        {{--});--}}
     });
 </script>
