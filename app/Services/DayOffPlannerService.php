@@ -104,53 +104,45 @@ class DayOffPlannerService
                 }
             }
         }
-        // if (empty($departmentShifts)) {
-        //     return [];
-        // }
+        if (empty($departmentShifts)) {
+            return [];
+        }
 
-        // // STEP 1: Build required staff map once
-        // $departmentTotalRequiredStaff = [];
-        // foreach ($departmentShifts as $deptShift) {
-        //     $deptId = $deptShift['department_id'];
-        //     $totalRequired = 0;
-        //     foreach ($deptShift['shifts'] as $shift) {
-        //         $totalRequired += $shift['required_staff'];
-        //     }
-        //     $departmentTotalRequiredStaff[$deptId] = $totalRequired;
-        // }
+        // STEP 1: Build required staff map once
+        $departmentTotalRequiredStaff = [];
+        foreach ($departmentShifts as $deptShift) {
+            $deptId = $deptShift['department_id'];
+            $totalRequired = 0;
+            foreach ($deptShift['shifts'] as $shift) {
+                $totalRequired += $shift['required_staff'];
+            }
+            $departmentTotalRequiredStaff[$deptId] = $totalRequired;
+        }
 
-        // // STEP 2: Build available staff per department once
-        // $departmentIds = array_keys($departmentTotalRequiredStaff);
-        // $availableStaffMap = $this->getAvailableStaffCountByDepartment($airportId, $targetDate, $departmentIds);
+        // STEP 2: Build available staff per department once
+        $departmentIds = array_keys($departmentTotalRequiredStaff);
+        $availableStaffMap = $this->getAvailableStaffCountByDepartment($airportId, $targetDate, $departmentIds);
 
-        // // STEP 3: Get employees
-        // $shiftEmployees = Employee::with('offDays')->where('airport_id', $airportId)
-        //     ->where('is_active', 1)
-        //     ->whereIn('department_id', $departmentIds)
-        //     ->get();
+        // STEP 3: Get employees
+        $shiftEmployees = Employee::with('offDays')->where('airport_id', $airportId)
+            ->where('is_active', 1)
+            ->whereIn('department_id', $departmentIds)
+            ->get();
 
-        // // STEP 4: Process employees one by one
-        // foreach ($shiftEmployees as $emp) {
-        //     $this->processShiftEmployee(
-        //         $emp,
-        //         $targetDate,
-        //         $departmentTotalRequiredStaff,
-        //         $availableStaffMap,
-        //         $summary
-        //     );
-        // }
+        // STEP 4: Process employees one by one
+        foreach ($shiftEmployees as $emp) {
+            $this->processShiftEmployee(
+                $emp,
+                $targetDate,
+                $departmentTotalRequiredStaff,
+                $availableStaffMap,
+                $summary
+            );
+        }
 
-        // Log::info('DayOffPlannerService completed', [
-        //     'total_employees' => $employees->count(),
-        //     // 'assigned_count' => count($summary['assigned']),
-        //     'balanced_count' => count($summary['balanced']),
-        //     'skipped_count' => count($summary['skipped']),
-        //     'insufficient_work_days_count' => count($summary['insufficient_work_days']),
-        //     'assigned_employees' => $summary['assigned'],
-        //     'balanced_employees' => $summary['balanced'],
-        //     'skipped_employees' => $summary['skipped'],
-        //     'insufficient_work_days_employees' => $summary['insufficient_work_days']
-        // ]);
+        Log::info('DayOffPlannerService completed', [
+            'total_employees' => $employees->count(),
+        ]);
 
         // Fix: $summary may be undefined; ensure it is always initialized as an array
         return isset($summary) ? $summary : [];
@@ -1359,7 +1351,7 @@ class DayOffPlannerService
             'second_last' => $secondLastCycle
         ];
     }
-    protected function getEligibleEmployeesWithScores(int $airportId, ?int $departmentId, Carbon $date)
+    protected function getEligibleEmployeesWithScores(int $airportId, array|int|null $departmentId = null, Carbon $date)
 {
     return Employee::where('airport_id', $airportId)
         ->when($departmentId, fn($q) => $q->where('department_id', $departmentId))
