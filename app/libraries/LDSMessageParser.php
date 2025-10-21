@@ -18,7 +18,7 @@ class LDSMessageParser
     {
             $data = [];
             $lines = explode("\n", $this->message);
-            
+            // dd($lines);
             foreach ($lines as $index => $line) {
 
                 $line = trim($line);
@@ -278,6 +278,14 @@ class LDSMessageParser
                     $data['flight_day'] = $matches[2];
                     $data['flight_date'] = $matches[3];
                 }
+                if (preg_match('/(\d{1,2})\s*([A-Z]{3})\s*(\d{2,4})\s*(\d{4})Z/', $line, $matches)) {
+                    $data['flight_date'] = str_pad($matches[1], 2, '0', STR_PAD_LEFT)
+                        . strtoupper($matches[2])
+                        . substr($matches[3], -2);
+                   // $data['flight_time'] = substr($matches[4], 0, 2) . ':' . substr($matches[4], 2, 2); // 0530 → 05:30
+                }
+                
+                
 
                 // Parse route and aircraft: DEL FRA VT-TSO   2/11
                 if (preg_match('/^([A-Z]{3})\s+([A-Z]{3})\s+([A-Z0-9\-]+)\s+(\d+)\/(\d+)$/', $line, $matches)) {

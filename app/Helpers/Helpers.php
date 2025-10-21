@@ -4759,9 +4759,61 @@ if (!function_exists('LDSHandler')) {
     }
 }
 
+
+if (!function_exists('parseFlightDate')) {
+    /**
+     * Parse a flight date in format like '20OCT25' → '2025-10-20'
+     *
+     * @param  string  $value
+     * @return string|null
+     */
+    function parseFlightDate(?string $value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        $value = strtoupper(trim($value));
+
+        $monthMap = [
+            'JAN' => '01',
+            'FEB' => '02',
+            'MAR' => '03',
+            'APR' => '04',
+            'MAY' => '05',
+            'JUN' => '06',
+            'JUL' => '07',
+            'AUG' => '08',
+            'SEP' => '09',
+            'OCT' => '10',
+            'NOV' => '11',
+            'DEC' => '12',
+        ];
+
+        if (preg_match('/(\d{2})([A-Z]{3})(\d{2})/', $value, $matches)) {
+            $day = $matches[1];
+            $month = $monthMap[$matches[2]] ?? null;
+            $year = '20' . $matches[3]; // assume 20xx
+
+            if ($month) {
+                try {
+                    return Carbon::createFromFormat('Y-m-d', "{$year}-{$month}-{$day}")
+                        ->format('Y-m-d');
+                } catch (\Exception $e) {
+                    return null;
+                }
+            }
+        }
+
+        return null;
+    }
+}
+
+
 if (!function_exists('LDSPDFHandler')) {
     function LDSPDFHandler($parsed_LDS, $message, $raw_msg,$flight): bool
     {
+      
         $airline_iata = $parsed_LDS['airline_code'] ?? '';
         $flight_number = $parsed_LDS['flight'] ?? '';
         $flightInfo = $flight_number;
@@ -4818,7 +4870,7 @@ if (!function_exists('LDSPDFHandler')) {
                     'ac_type' => $parsed_LDS['aircraft_type'] ?? null,
                     'version' => $parsed_LDS['version'] ?? null,
                     'crew' => $parsed_LDS['crew'] ?? null,
-                    'flight_date' => $parsed_LDS['flight_date'] ? Carbon::createFromFormat('dMY', $parsed_LDS['flight_date'])->format('Y-m-d') : null,
+                    'flight_date' => parseFlightDate($parsed_LDS['flight_date']),
                     'time' => $parsed_LDS['time'] ?? null,
                     'file_type' => $parsed_LDS['file_type'] ?? null,
                     'edno' => $parsed_LDS['edno'] ?? null,
@@ -4885,6 +4937,7 @@ if (!function_exists('LDSPDFHandler')) {
                   $existingRecord->update($loadsheetData);
                
             } else {
+              
                 // Create new record
                     $loadsheetData = [
                     'message_id' => $message->id,
@@ -4896,7 +4949,7 @@ if (!function_exists('LDSPDFHandler')) {
                     'ac_type' => $parsed_LDS['aircraft_type'] ?? null,
                     'version' => $parsed_LDS['version'] ?? null,
                     'crew' => $parsed_LDS['crew'] ?? null,
-                    'flight_date' => $parsed_LDS['flight_date'] ? Carbon::createFromFormat('dMY', $parsed_LDS['flight_date'])->format('Y-m-d') : null,
+                    'flight_date' => parseFlightDate($parsed_LDS['flight_date']),
                     'time' => $parsed_LDS['time'] ?? null,
                     'file_type' => $parsed_LDS['file_type'] ?? null,
                     'edno' => $parsed_LDS['edno'] ?? null,
