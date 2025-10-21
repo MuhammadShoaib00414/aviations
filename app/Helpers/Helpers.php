@@ -883,7 +883,6 @@ if (!function_exists('decimalToTime')) {
 if (!function_exists('createFlightSchedule')) {
     function createFlightSchedule($message)
     {
-        log::info('Message Type: ' . $message->message_type);       
         /*
          * ======================================
          * Adjusting new record for Flight tables
@@ -938,10 +937,8 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 }else if (trim($message->message_type) === 'LDS') {
-                    log::info('LDS Handler: ' . $message->message_type);
                     $raw_msg = $message->message ?? null;
                     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
-                    log::info('LDS Parsed: ' . json_encode($parsed_lds));
                     LDSHandler($parsed_lds, $message, $raw_msg);
                 } 
                 else {
@@ -1240,6 +1237,7 @@ if (!function_exists('LDMHandler')) {
         );
         $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
         updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
+        updateImapStatus($message->id);
 
         $flight_sector = FlightSectorLdm::where('flight_id', $flight->id)
             ->first();
@@ -1659,6 +1657,7 @@ if (!function_exists('MVTHandler')) {
                     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                     $attribute_message
                 );
+                updateImapStatus($message->id);
             }
             return true;
         }
@@ -2045,6 +2044,15 @@ if (!function_exists('MVTHandler')) {
                 }
                 if ($etd) {
                     $flight_exist->etd = $etd;
+                    /*if (!empty($flight_exist->sta)) {
+                        $etd_time = Carbon::parse($etd);
+                        $sta_time = Carbon::parse($flight_exist->sta);
+
+                        // Sirf tab 2 ghante add kare jab ETD STA se bara ho
+                        if ($etd_time->greaterThan($sta_time)) {
+                            $flight_exist->sta = $etd_time->addHours(2)->format('Y-m-d H:i:s');
+                        }
+                    }*/
                 }
                 if ($atd && $isUpdateAtd) {
                     $flight_exist->atd = $atd;
@@ -2296,7 +2304,7 @@ if (!function_exists('MVTHandler')) {
             $attribute_message
         );
         updateRawMsgs($parsedMessage['flight_info'], $desiredDate, $flight->id);
-
+        updateImapStatus($message->id);
         if (isset($parsedMessage['flight_delay']) and !empty($parsedMessage['flight_delay'])) {
             FlightDelays::where('flight_id', $flight->id)->delete();
             foreach ($parsedMessage['flight_delay'] as $delay) {
@@ -2697,6 +2705,7 @@ if (!function_exists('PNLHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -2948,6 +2957,7 @@ if (!function_exists('PRLHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3208,6 +3218,7 @@ if (!function_exists('PALHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3454,6 +3465,7 @@ if (!function_exists('CALHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
 
         return true;
@@ -3711,6 +3723,7 @@ if (!function_exists('PSMHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -3968,6 +3981,7 @@ if (!function_exists('PTMHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4230,6 +4244,7 @@ if (!function_exists('TPMHandler')) {
                 $attribute_message
             );
             // flightSequenceByFlightNumber($flight->flight_datetime);
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4378,6 +4393,7 @@ if (!function_exists('LIRHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
+            updateImapStatus($message->id);
         }
         return true;
     }
@@ -4460,7 +4476,6 @@ if (!function_exists('LDSHandler')) {
             ->first();
             // dd($flight);
           
-        log::info('LDS Flight Found: ' . json_encode($flight));
         if ($flight) {
             //Update existing flight with LDS data
             if (isset($parsed_LDS['pax_adults_actual'])) {
@@ -4487,7 +4502,6 @@ if (!function_exists('LDSHandler')) {
             }
 
             $flight->save();
-            log::info('LDS Flight Saved: ' . json_encode($flight));
         } elseif ($allowed_insert ) {
             
             //Create new flight record
@@ -4498,7 +4512,6 @@ if (!function_exists('LDSHandler')) {
                 \Log::info("Not handling flight in LDSHandler");
                 return false;
             }
-            log::info('LDS Flight Not Found: ' . json_encode($flight));
             $flight = Flight::create([
                 'airline_id' => $airline_id,
                 'flight_info' => $flight_info_new,
@@ -4519,7 +4532,6 @@ if (!function_exists('LDSHandler')) {
                 'creation_source' => 'LDS',
                 'created_at' => now()->toDateString(),
             ]);
-            log::info('LDS Flight Created: ' . json_encode($flight));
             $master_id = __get_flight_number($flight);
             // dd($master_id); 
             $flight->master_id = $master_id;
@@ -4543,10 +4555,9 @@ if (!function_exists('LDSHandler')) {
                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                 $attribute_message
             );
-        
+            updateImapStatus($message->id);
             // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
-            log::info('LDS Existing Record: ' . json_encode($existingRecord));
             if ($existingRecord) {
                 $loadsheetData = [
                     'message_id' => $message->id,
@@ -4622,10 +4633,8 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data Update: ' . json_encode($loadsheetData));
                 // Update existing record
                 $existingRecord->update($loadsheetData);
-                log::info('LDS Loadsheet Updated: ' . json_encode($existingRecord));
             } else {
                 // Create new record
                     $loadsheetData = [
@@ -4702,8 +4711,6 @@ if (!function_exists('LDSHandler')) {
                     'raw_message' => $raw_msg ?? null,
                     'processed_at' => now(),
                 ];
-                log::info('LDS Loadsheet Data Create: ' . json_encode($loadsheetData));
-
                 Loadsheet::create($loadsheetData);
             }
 
@@ -4724,13 +4731,10 @@ if (!function_exists('LDSHandler')) {
 
             // Try to find existing TRC record
             $trc = TRC::where('flight_id', $flight->id)->first();
-            log::info('LDS TRC: ' . json_encode($trc));
             if ($trc) {
-                log::info('LDS TRC Updated: ' . json_encode($trc)); 
                 // Update existing record
                 $trc->update(array_filter($trcData));
             } else {
-                log::info('LDS TRC Created: ' . json_encode($trcData));
                 // Create new record
                 TRC::create(array_filter($trcData));
             }
@@ -4743,17 +4747,13 @@ if (!function_exists('LDSHandler')) {
                 'od' => $parsed_LDS['zone_seat_d'] ?? null,
                 'oe' => $parsed_LDS['zone_seat_e'] ?? null,
             ];
-            log::info('LDS Zone Data: ' . json_encode($zoneData));
             $zone = ZoneSeating::where('flight_id', $flight->id)->first();
             if ($zone) {
-                log::info('LDS Zone Updated: ' . json_encode($zone));
                 $zone->update(array_filter($zoneData));
             } else {
-                log::info('LDS Zone Created: ' . json_encode($zoneData));
                 ZoneSeating::create($zoneData);
             }
         }
-
 
         return true;
     }
@@ -4856,7 +4856,8 @@ if (!function_exists('LDSPDFHandler')) {
             $messageRecord = Messages::updateOrCreate(
                 ['message' => $raw_msg, 'received_datetime' => now()],
                 $attribute_message
-            ); 
+            );
+            updateImapStatus($message->id);
            // Handle Loadsheet record
             $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
             if ($existingRecord) {
@@ -5677,7 +5678,7 @@ if (!function_exists('DIVHandler')) {
                     'updated_at' => Carbon::now()->toDateTimeString()
                 ];
                 Messages::create($attribute_message_old);
-
+                updateImapStatus($message->id);
                 // flightSequenceByFlightNumber($original_flight_datetime);
 
                 return true;
@@ -5710,8 +5711,27 @@ if (!function_exists('ACDMHandler')) {
                 'updated_at' => Carbon::now()->toDateTimeString()
             ];
             Messages::create($attribute_message_new);
+            updateImapStatus($message->id);
         }
 
+        return true;
+    }
+}
+
+if (!function_exists('updateImapStatus')) {
+    /**
+     * Include additional Msgs using identifier.
+     *
+     * @param $identifier
+     * @param $date
+     * @param $flight_id
+     *
+     * @return boolean
+     */
+    function updateImapStatus($id)
+    {
+        //Log::info("messagessssssssssssssssssssss". $id);
+        IMAPMsgs::where('id', $id)->update(['is_pending' => 0]);
         return true;
     }
 }
@@ -5762,6 +5782,7 @@ if (!function_exists('updateRawMsgs')) {
                     ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                     $new_message
                 );
+                updateImapStatus($message->id);
             }
         }
         return true;
@@ -9530,19 +9551,50 @@ if (!function_exists('updateFlight')) {
                     $arrival_airport_id = 0;
                     $da_timezone = "";
                     $aa_timezone = "";
+
                     $departure_airport = Airport::where('iata_code', $result['from'])
                         ->orWhere('icao_code', $result['from'])
                         ->first();
                     if (!empty($departure_airport)) {
                         $departure_airport_id = $departure_airport->id;
                         $da_timezone = $departure_airport->tz_database_time_zone;
+                        
+                        if (empty($flight->std_offset)) {
+                            if (!empty($da_timezone)) {
+                                $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
+                                
+                                //Timezone update in airport
+                                    $decimal_offset = str_replace(':', '.', $std_offset);
+                                    $decimal_offset = str_replace('+', '', $decimal_offset);
+                                    $departure_airport->timezone = $decimal_offset;
+                                    $departure_airport->save();
+                                //Timezone update in airport
+
+                                $update_data['std_offset'] = $std_offset;
+                            }
+                        }
                     }
+
                     $arrival_airport = Airport::where('iata_code', $result['to'])
                         ->orWhere('icao_code', $result['to'])
                         ->first();
                     if (!empty($arrival_airport)) {
                         $arrival_airport_id = $arrival_airport->id;
                         $aa_timezone = $arrival_airport->tz_database_time_zone;
+
+                        if (empty($flight->sta_offset)) {
+                            if (!empty($aa_timezone)) {
+                                $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
+                                $update_data['sta_offset'] = $sta_offset;
+
+                                //Timezone update in airport
+                                    $decimal_sta_offset = str_replace(':', '.', $sta_offset);
+                                    $decimal_sta_offset = str_replace('+', '', $decimal_sta_offset);
+                                    $arrival_airport->timezone = $decimal_sta_offset;
+                                    $arrival_airport->save();
+                                //Timezone update in airport
+                            }
+                        }
                     }
 
                     if (!empty($flight->departure_airport_id) && $flight->departure_airport_id === $arrival_airport_id) {
@@ -9652,6 +9704,7 @@ if (!function_exists('updateFlight')) {
                         }
                         $tdn = '';
                     }
+                    
                     if (!empty($tdn) && $tdn === "cancelled") {
                         $tdn = "";
                         $update_data['status'] = 'Cancelled';
@@ -9664,15 +9717,14 @@ if (!function_exists('updateFlight')) {
                     }
 
 
+                    if (empty($flight->handling_flight_datetime)) {
+                        $handling_flight_datetime = fetchHandlingFlightDateTime($flight);
+                        if (!empty($handling_flight_datetime)) {
+                            $update_data['handling_flight_datetime'] = $handling_flight_datetime;
+                        }
+                    }
+
                     if ($call_function == "UpdateMissingData") {
-                        if (!empty($da_timezone)) {
-                            $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
-                            $update_data['std_offset'] = $std_offset;
-                        }
-                        if (!empty($aa_timezone)) {
-                            $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
-                            $update_data['sta_offset'] = $sta_offset;
-                        }
 
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
@@ -9711,18 +9763,46 @@ if (!function_exists('updateFlight')) {
                     }
 
                     if ($call_function == "UpdateMissingData") {
+
                         if (!empty($sta) && $sta != "—" && ($flight->sta === "" || $flight->sta === null)) {
-                            $update_data['sta'] = $result['date'] . " " . $sta;
+                            if (!empty($std) && $std != "—") {
+                                $stdParse = Carbon::parse($result['date'] . " " . $std);
+                                $staParse = Carbon::parse($result['date'] . " " . $sta);
 
-                            $history_data['sta'] = $result['date'] . " " . $sta;
-                            $history_data['old_sta'] = $flight->sta;
+                                if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
+                                    $staParse->addDay();    // STA me 1 din add kar do
+                                }
+                                $update_data['sta'] = $staParse->format('Y-m-d H:i:s');
+
+                                $history_data['sta'] = $staParse->format('Y-m-d H:i:s');
+                                $history_data['old_sta'] = $flight->sta;
+                            } else {
+                                $update_data['sta'] = $result['date'] . " " . $sta;
+
+                                $history_data['sta'] = $result['date'] . " " . $sta;
+                                $history_data['old_sta'] = $flight->sta;
+                            }
                         }
-                    } else {
+                    } else {                        
                         if (!empty($sta) && $sta != "—") {
-                            $update_data['sta'] = $result['date'] . " " . $sta;
+                            if (!empty($std) && $std != "—") {
 
-                            $history_data['sta'] = $result['date'] . " " . $sta;
-                            $history_data['old_sta'] = $flight->sta;
+                                $stdParse = Carbon::parse($result['date'] . " " . $std);
+                                $staParse = Carbon::parse($result['date'] . " " . $sta);
+
+                                if ($staParse->lt($stdParse)) {  // agar STA, STD se chhoti hai
+                                    $staParse->addDay();    // STA me 1 din add kar do
+                                }
+                                $update_data['sta'] = $staParse->format('Y-m-d H:i:s');
+
+                                $history_data['sta'] = $staParse->format('Y-m-d H:i:s');
+                                $history_data['old_sta'] = $flight->sta;
+                            } else {
+                                $update_data['sta'] = $result['date'] . " " . $sta;
+
+                                $history_data['sta'] = $result['date'] . " " . $sta;
+                                $history_data['old_sta'] = $flight->sta;
+                            }
                         }
                     }
 
@@ -15156,6 +15236,7 @@ if (!function_exists('insertCRFFlight')) {
                                     }
                                 }
                             }
+                            
                             $flight_new = Flight::create($update_data);
                             $master_id = __get_flight_number($flight_new);
                             $flight_new->master_id = $master_id;
@@ -15222,9 +15303,10 @@ if (!function_exists('insertCRFFlight')) {
                                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                                 $attribute_message
                             );
+                            updateImapStatus($message->id);
                         } else {
                             //Update begin
-                            $std = $datum['std'];
+                            /*$std = $datum['std'];
                             $abn = $datum['abn'];
                             $sta = $datum['sta'];
                             $tdn = $datum['tdn'];
@@ -15408,7 +15490,7 @@ if (!function_exists('insertCRFFlight')) {
                                 $history_data['updated_at'] = now();
                                 $history_data['function_name'] = "insertCRFFlight";
                                 CrawlerHistory::create($history_data);
-                            }
+                            }*/
                             //Update end
 
                             /*if ($airline_id > 0) {
@@ -15457,9 +15539,9 @@ if (!function_exists('insertCRFFlight')) {
                         FlightSequences::insert($sequencesToInsert);
                     }
 
-                    $startDate = Carbon::now()->format('Y-m-d');
-                    $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
-                    dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
+                    // $startDate = Carbon::now()->format('Y-m-d');
+                    // $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
+                    // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
                 }
             }
         } catch (Exception $e) {
@@ -15893,7 +15975,7 @@ function SaveUserActivity(array $params)
     $user = \Auth::user();
     $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
 
-    if (!$isSystemAdmin) {
+     if (!$isSystemAdmin) { 
         UserActivity::create([
             'module_id' => $mergedParams['moduleId'],
             'user_id' => auth()->user()->id,
@@ -15905,7 +15987,7 @@ function SaveUserActivity(array $params)
             'staff_id' => $mergedParams['staffId'],
             'airline_id' => $mergedParams['airlineId'],
         ]);
-    }
+     } 
 }
 
 

@@ -1203,7 +1203,7 @@ private function calculateFlightInfo($schedule)
             'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code,timezone',
             'arrivalAirport:id,country_id,name,city,icao_code,iata_code,timezone',
-            'aircraft:id,name,aircraft_type_id',
+            'aircraft:id,name,config_a,config_c,config_w,config_y,aircraft_type_id',
             'aircraft.aircraftType:id,icao,iata_name,config_a,config_c,config_w,config_y',
             'trcs'
         )
@@ -1408,7 +1408,7 @@ private function calculateFlightInfo($schedule)
             'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code,timezone',
             'arrivalAirport:id,country_id,name,city,icao_code,iata_code,timezone',
-            'aircraft:id,name,aircraft_type_id',
+            'aircraft:id,name,config_a,config_c,config_w,config_y,aircraft_type_id',
             'aircraft.aircraftType:id,icao,iata_name,config_a,config_c,config_w,config_y'
         ])
         ->where('id', $flight_id)
@@ -6655,9 +6655,9 @@ private function calculateFlightInfo($schedule)
 
         if ($reply == 1) {
             DB::commit();
-            $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
-            $endDate = Carbon::now()->addDays(90)->format('Y-m-d');
-            dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate,$endDate))->onQueue('update-future-flights');
+            // $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
+            // $endDate = Carbon::now()->addDays(90)->format('Y-m-d');
+            // dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate,$endDate))->onQueue('update-future-flights');
             return ajax_form_response("", true, $msg);
         } else {
             DB::rollback();

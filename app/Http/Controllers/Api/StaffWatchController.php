@@ -1436,7 +1436,7 @@ class StaffWatchController extends Controller
             return $service->airline ? $service->airline->id : null;
         });
 
-        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date', $date)->get();
+        $rosterServices = RosterServiceClient::where('employee_id', $employee_id)->whereDate('date', $date)->where('is_active', 1)->get();
         $StartTime = $rosterServices->sortBy('time_in')->first()->time_in ?? null;
         $EndTime = $rosterServices->sortByDesc('time_out')->first()->time_out ?? null;
         $start = Carbon::parse($StartTime);
@@ -3329,8 +3329,8 @@ class StaffWatchController extends Controller
                     $roster_services = $roster_services->where(function ($query) use ($employee, $roster) {
                         $query->where('employee_id', $employee->id)
                             ->where('is_active', 1)
-                            ->where('roster_id', $roster->id)
-                            ->where('roster_type_id', '!=', 2);
+                            ->where('roster_id', $roster->id);
+                            // ->where('roster_type_id', '!=', 2);
                     })
                         ->get();
                     if ($roster_services) {
@@ -3339,37 +3339,23 @@ class StaffWatchController extends Controller
                             $roster_service      = $roster_service->rosterService;
                             $service             = $roster_service->slaService;
                             $roster_flight       = $roster_service->flight;
+                            $duty_name           = null;
 
-
-                            if ($roster_service_data->roster_type_id == 2) {
+                            if ($roster_service_data->roster_type_id == 2 && $roster_type == 'bring') {
                                 $service         = $roster_service_data->empService;
                                 $roster_flight   = $roster_service_data->empflight;
+                                $duty_name       = "OFFICE DUTY";
                             }
 
-
-
                             $flight_info = $roster_flight->flight_info ?? '';
-                            if ($roster_service_data->sla_id != null) {
+                            if ($roster_service_data->sla_id != null && $roster_service_data->roster_type_id == 1) {
                                 if ($roster_type == 'fresh') {
                                     $emp         = null;
                                     $row         = null;
                                 } else {
                                     $emp         = $roster_service_data->employee_id;
-                                    // $row         = $roster_service_data->row;
                                     $row         = 0;
                                 }
-                                // if ($roster_services->isNotEmpty()) {
-                                //     dd($roster_services,$row);
-                                // }
-                                if (!in_array($emp, array_column($empdetails, 'employee_id'))) {
-                                    $Currentrow++;
-                                    $empdetails[] = [
-                                        'employee_id' => $emp,
-                                        'row'         => $Currentrow,
-                                    ];
-                                }
-                                $rowNumber = collect($empdetails)
-                                    ->firstWhere('employee_id', $emp)['row'] ?? null;
                                 $jsonDataEmp[] = [
                                     'date'                => $date,
                                     'employee_id'         => $emp,
@@ -3378,9 +3364,34 @@ class StaffWatchController extends Controller
                                     'sla_time_out'        => $roster_service_data->time_out,
                                     'sla_id'              => $roster_service_data->sla_id,
                                     'airline_id'          => $roster_service_data->airline_id,
-                                    'flight_no'           => $flight_info,
+                                    'flight_no'           => $flight_info ?? null,
                                     'flight_id'           => $roster_service_data->flight_id,
                                     'airport_id'          => $airport_id,
+                                    'shift_type'          => $roster_service_data->shift_type ?? null,
+                                    'shift_name'          => $duty_name,
+                                    'dep_service'         => $roster_service_data->dep_service ?? 0,
+                                    'arr_service'         => $roster_service_data->arr_service ?? 0,
+                                    'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
+                                    'is_active'           => 1,
+                                    'created_at'          => now(),
+                                    'updated_at'          => now(),
+                                ];
+                            }else if ($roster_service_data->shift_type != null && $roster_service_data->roster_type_id == 2 && $roster_type == 'bring') {
+                                    $emp         = $roster_service_data->employee_id;
+                                    $row         = 0;
+                                $jsonDataEmp[] = [
+                                    'date'                => $date,
+                                    'employee_id'         => $emp,
+                                    'row'                 => $row,
+                                    'sla_time_in'         => $roster_service_data->time_in,
+                                    'sla_time_out'        => $roster_service_data->time_out,
+                                    'sla_id'              => $roster_service_data->sla_id ?? 0,
+                                    'airline_id'          => $roster_service_data->airline_id ?? 0,
+                                    'flight_no'           => $flight_info ?? null,
+                                    'flight_id'           => $roster_service_data->flight_id ?? 0,
+                                    'airport_id'          => $airport_id,
+                                    'shift_type'          => $roster_service_data->shift_type ?? null,
+                                    'shift_name'          => $duty_name,
                                     'dep_service'         => $roster_service_data->dep_service ?? 0,
                                     'arr_service'         => $roster_service_data->arr_service ?? 0,
                                     'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
@@ -5403,9 +5414,10 @@ class StaffWatchController extends Controller
                 $department_id,
                 $departmentShifts
             );
-
+            if($roster_type == 'fresh'){
             $shiftEmployee = $this->employeeShiftRosterService->makeRoster($airportId, $date, $excludedDepartment, $department, $departmentShifts, $hiddenPosition, $exemptPosition);
             $shiftEmployeeRoster = $this->employeeShiftRosterService->makeRosterForSelectedEmployees($airportId, $date, $department, $hiddenPosition, $exemptPosition, $shiftEmployeeIds);
+            }
         }
     }
 
@@ -13387,7 +13399,7 @@ class StaffWatchController extends Controller
                         continue;
                     }
 
-                    $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                    $isAlreadyAssigned = StaffSequence::where('employee_id', $employeeId)
                         ->where('airport_id', $airportId)
                         ->whereDate('date', $date)
                         ->exists();
@@ -13439,7 +13451,7 @@ class StaffWatchController extends Controller
                             continue;
                         }
 
-                        $isAlreadyAssigned = StaffSequence::where('employee_id', $employee->id)
+                        $isAlreadyAssigned = StaffSequence::where('employee_id', $employeeId)
                             ->where('airport_id', $airportId)
                             ->whereDate('date', $date)
                             ->exists();
@@ -13651,7 +13663,7 @@ class StaffWatchController extends Controller
                             // Remove from pool
                             $employeeTypes[$type]->forget($index);
                             $assigned = true;
-                            break 2; // Exit both loops
+                            break 1; // Exit both loops
                         }
                     }
                     // if (!$assigned) {
@@ -16579,6 +16591,8 @@ class StaffWatchController extends Controller
         $rosterService->update([
             'time_in' => $startTime,
             'time_out' => $endTime,
+            'sla_time_in' => $startTime,
+            'sla_time_out' => $endTime,
             'actual_time_in' => null,
             'actual_time_out' => null,
             'updated_at' => now(),

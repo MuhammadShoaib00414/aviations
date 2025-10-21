@@ -284,7 +284,7 @@
                 <div class="favorite-icon"
                 data-id="{{ $item->id }}"
                 onclick="toggleFavorite(this)"
-                style="position: absolute; top: 1px; right: 8px; cursor: pointer; z-index: 10;">
+                style="position: absolute; top: 1px; right: 8px; cursor: pointer; z-index: 9;">
                @if ($item->is_favorite)
                    <i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>
                @else

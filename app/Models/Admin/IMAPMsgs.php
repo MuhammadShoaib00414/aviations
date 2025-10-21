@@ -11,7 +11,7 @@ class IMAPMsgs extends Model
     protected $table = "imap_msgs";
     protected $fillable = [
         'merge_message_id','message_type', 'message_no', 'message', 'subject', 'source', 'attachment', 'received_datetime',
-        'is_manual', 'created_at'
+        'is_manual', 'created_at','is_pending'
     ];
     const message_types = [
         'RQM', 'L O A D S H E E T','LOADSHEET FINAL', 'CAL', 'PDM', 'MVT', 'MVA', 'CPM', 'LDM', 'ADL', 'PSM', 'PTM', 'CGO', 'SSM',

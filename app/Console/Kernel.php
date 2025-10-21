@@ -20,10 +20,14 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
 
         $today = Carbon::today();
-        // $schedule->command('app:flight-sequences '.$today->copy()->subDays(3)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->subDays(3)->toDateString())->everyTwoMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences ' . $today->toDateString())->everyTwoMinutes();
+        
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyTwoMinutes();
+        
+
         $schedule->command('send:license-reminders')->daily();
         // $schedule->command('send:license-reminders')->everyFiveMinutes();
         $schedule->command('auto-timeout:employees')->hourly();
@@ -99,7 +103,7 @@ class Kernel extends ConsoleKernel
         
 
         $schedule->command('app:update-missing-data')->everyMinute();
-        $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
+        $schedule->command('app:update-flight-s-t-d15-min-data')->everyTwoMinutes();
         $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
         $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
 
@@ -132,6 +136,11 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:delay-notifications')->everyMinute();
 
         // $schedule->command('sync-aircraft-fr')->everyMinute();
+
+        $schedule->command('imap:archive --chunk=2000')
+            ->dailyAt('00:10') // runs every day at 00:10 AM
+            ->withoutOverlapping()
+            ->runInBackground();
     }
 
     /**

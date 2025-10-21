@@ -293,13 +293,27 @@
                 });
             });
 
-            function copyToClipboard(element) {
-                var $temp = $("<input>");
-                $("body").append($temp);
-                $temp.val($(element).text()).select();
-                document.execCommand("copy");
-                $temp.remove();
-            }
+            function copyToClipboard(selector) {
+    let headerText = '';
+
+    // Loop through all rows in thead
+    $(selector).find('tr').each(function() {
+        let rowData = [];
+        $(this).find('th').each(function() {
+            rowData.push($(this).text().trim());
+        });
+        headerText += rowData.join('\t') + '\n'; // Tabs between columns, newline between rows
+    });
+
+    // Copy to clipboard
+    const temp = $('<textarea>');
+    $('body').append(temp);
+    temp.val(headerText).select();
+    document.execCommand('copy');
+    temp.remove();
+
+    alert('Table headers copied successfully!');
+}
         </script>
     @endpush
 
